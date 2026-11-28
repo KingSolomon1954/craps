@@ -12,6 +12,7 @@ add_library(cui STATIC
     src/core/CuiThread.cpp
     src/core/CuiUtils.cpp
     src/core/LineInput.cpp
+    src/core/MessageLog.cpp
     src/core/WorkOrderDispatcher.cpp
     src/dialogs/DialogBetAmount.cpp
     src/dialogs/DialogConfirm.cpp
@@ -49,6 +50,7 @@ add_library(cui STATIC
     src/panels/PlayerAreaOnePlayer.cpp
     src/panels/WindowAnimation.cpp
     src/panels/WindowHouseBrief.cpp
+    src/panels/WindowMessageArea.cpp
     src/panels/WindowNavBar.cpp
     src/panels/WindowPlayerArea.cpp
     src/panels/WindowPlayerBrief.cpp

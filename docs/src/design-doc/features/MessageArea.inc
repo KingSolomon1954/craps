@@ -1,0 +1,101 @@
+Message Area Purpose
+^^^^^^^^^^^^^^^^^^^^
+
+The Message Area is the player's running commentary on the game. It tells
+the player, in short colored lines, what just happened that is worth
+knowing: who made a bet and for how much, that a QuickBets list was saved,
+what a buddy did, that the shooter came out or sevened out, that a record
+was broken. It is the one place on the table screen where the story of the
+session can be read back.
+
+It is **not** for errors, which go to the error dialog and the log, and it is
+**not** a log. There is no severity and nothing is written to a file. The
+messages are not kept between runs.
+
+Message Area Behavior
+^^^^^^^^^^^^^^^^^^^^^
+
+* The newest message is at the top. Older ones are further down.
+* Most messages fit on one line. A longer message continues on following
+  lines, indented two spaces, and is never cut off.
+* The area keeps the last 200 messages. Older ones are dropped.
+* Parts of a message are colored. A player's name has the player's color,
+  money won is green, money lost is red, a bet name is cyan, and a point or
+  other thing to notice is yellow. Plain text takes the color of the
+  message's category: table news is yellow, feedback is cyan, records are
+  bold green, and bets and buddy news are the normal color.
+* An arrow at the top right means newer messages are above the view, and an
+  arrow at the bottom right means older ones are below.
+* **Scrolling.** ``Up`` and ``Down`` move one line. ``PgUp`` and ``PgDn``
+  move a screenful. ``Home`` returns to the newest message and ``End``
+  jumps to the oldest. The keys work on the table screen while no menu or
+  dialog is open, including while the dice are rolling.
+* When the player has scrolled back, a new message does not move the lines
+  being read. ``Home`` shows it.
+
+Message Area Participants
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* ``Ctrl::GameMessage`` is one message: a category and a list of styled
+  segments. It is plain data in ``lib-controller`` so any View can use it.
+* ``Ctrl::UslGameMessage`` carries a ``GameMessage`` from the Controller to
+  the View, for things only the Controller knows.
+* ``MessageLog`` (``lib-cui``) keeps the messages, wraps them and tracks the
+  scroll position. It has no ncurses code and is unit tested.
+* ``WindowMessageArea`` (``lib-cui``) draws the log and handles the scroll
+  keys.
+* The Model knows nothing about messages.
+
+Message Area API
+^^^^^^^^^^^^^^^^
+
+A message is built from segments, each with a style:
+
+.. code-block:: c++
+
+   Ctrl::GameMessage(Ctrl::MessageCategory::Bet)
+       .player(playerId, "Alice")      // in Alice's color
+       .plain(" bets ")
+       .win("$25")                     // green
+       .plain(" on ")
+       .info("Pass Line");             // cyan
+
+**Categories:** ``Bet``, ``Feedback``, ``Buddy``, ``Table``, ``Milestone``.
+
+**Styles:** ``Plain``, ``Bold``, ``Player``, ``Win``, ``Lose``, ``Info``,
+``Highlight``. A View chooses the actual colors or fonts.
+
+**From the CUI** (on the CUI thread, such as in an ``Operation`` or in
+``WorkOrderDispatcher``):
+
+.. code-block:: c++
+
+   WindowMessageArea::instance().post(message);
+   SurfaceManager::instance().draw();       // post() does not redraw
+
+**From the Controller:** build the message, put it in a ``UslGameMessage``
+and publish it. ``CuiReceiver`` queues it for the CUI thread and
+``WorkOrderDispatcher`` posts it and redraws.
+
+Like every other unsolicited event, a ``UslGameMessage`` is held while the
+dice are animating and released when they land. A message about a roll
+therefore does not spoil the roll. See :ref:`Roll Animation Synchronization`.
+
+Message Area Rules for Callers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Post only from the CUI thread. A timer callback queues work for the CUI
+  thread, as for any other window.
+* Say one thing per message and keep it short. Put the who and the amount
+  in segments, not in a long sentence.
+* Do not post errors or diagnostics.
+* Do not post what the player already sees change, such as the dice
+  coming to rest, unless the message adds meaning.
+
+Message Area Future Work
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* All-time records, such as the longest shooter roll ever, belong with the
+  statistics. The API already supports them: a Milestone message is posted
+  whenever the statistics code finds a record.
+* A GUI will draw the same ``GameMessage`` data with its own look.

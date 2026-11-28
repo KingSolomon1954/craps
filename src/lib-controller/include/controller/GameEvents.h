@@ -9,6 +9,7 @@
 #include <controller/BetFlags.h>
 #include <controller/BetSpec.h>
 #include <controller/BuddyFollow.h>
+#include <controller/GameMessage.h>
 #include <controller/RollHistoryFormat.h>
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
@@ -86,6 +87,7 @@ enum class EventType
     UslTableSwitched,
     UslPlayerRenamed,
     UslRollHistoryFormatChanged,
+    UslGameMessage,
 
     UslTableBetsChanged,
     UslTableSessionStatsChanged,
@@ -717,6 +719,20 @@ struct UslRollHistoryFormatChanged : public GameEvent
 
     UslRollHistoryFormatChanged()
         : GameEvent{EventSource::Controller, EventType::UslRollHistoryFormatChanged}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// Something worth telling the player, for the View's Message Area.
+/// Sent for things only the Controller knows (buddy activity,
+/// records). Not for errors or logging.
+struct UslGameMessage : public GameEvent
+{
+    GameMessage message;
+
+    UslGameMessage()
+        : GameEvent{EventSource::Controller, EventType::UslGameMessage}
     {}
 };
 

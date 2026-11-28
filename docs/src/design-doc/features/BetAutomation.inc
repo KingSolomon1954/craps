@@ -237,7 +237,7 @@ As built:
   switch, one entry or all points of a bet type (a point of 0), the 3-4-5
   preset and clearing. The Set or Unset of ``DialogBetAmount`` is a ``Set``
   with the entered amount.
-* Until the Message area exists, the middle of the bottom bar shows
+* Until the Message area is used for it, the middle of the bottom bar shows
   *AutoOdds on* while it is on, and *AutoOdds: n placed* after a pass until
   the next roll. Odds that could not be placed are listed in a notice, unless
   the player is in the middle of another dialog; the log has them all.

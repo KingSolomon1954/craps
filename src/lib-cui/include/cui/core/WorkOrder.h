@@ -75,6 +75,7 @@ using GameEvent = std::variant<
     Ctrl::UslTableSwitched,
     Ctrl::UslPlayerRenamed,
     Ctrl::UslRollHistoryFormatChanged,
+    Ctrl::UslGameMessage,
     Ctrl::UslAutoOddsApplied,
     
     Ctrl::RspMakeBet,

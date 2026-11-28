@@ -15,7 +15,7 @@
 #include <cui/panels/WindowTitleBar.h>
 #include <cui/panels/WindowRollHistory.h>
 #include <cui/panels/WindowPlayerArea.h>
-// #include <cui/panels/WindowMessages.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <cui/panels/WindowAnimation.h>
 #include <cui/panels/WindowHouseBrief.h>
 #include <cui/panels/WindowPlayerBrief.h>
@@ -67,7 +67,7 @@ ScreenCrapsTable::draw()  // Override
     WindowTitleBar::instance().draw();
     WindowRollHistory::instance().draw();
     WindowPlayerArea::instance().draw();
-//  WindowMessages::instance().draw();
+    WindowMessageArea::instance().draw();
     WindowAnimation::instance().draw();
     WindowHouseBrief::instance().draw();
     WindowPlayerBrief::instance().draw();
@@ -172,6 +172,18 @@ ScreenCrapsTable::handleKey(int ch)
         return true;
     case 'V':
         showNavBarViewsMenu();
+        return true;
+
+    // Scroll the Message Area. Only reaches here when no menu or
+    // dialog is on top of the table.
+    case KEY_UP:
+    case KEY_DOWN:
+    case KEY_PPAGE:
+    case KEY_NPAGE:
+    case KEY_HOME:
+    case KEY_END:
+        WindowMessageArea::instance().handleKey(ch);
+        SurfaceManager::instance().draw();
         return true;
 
     default:

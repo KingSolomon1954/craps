@@ -11,6 +11,7 @@
 #include <cui/managers/OperationManager.h>
 #include <cui/panels/WindowAnimation.h>
 #include <cui/panels/WindowHouseBrief.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <cui/panels/WindowPlayerBrief.h>
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/panels/WindowRollHistory.h>
@@ -336,6 +337,16 @@ WorkOrderDispatcher::process(const Ctrl::UslRollHistoryFormatChanged& ev)
 {
     (void) ev;      // WindowRollHistory reads the setting as it draws
     LOG_TRACE("WorkOrderDispatcher::process(UslRollHistoryFormatChanged)");
+    SurfaceManager::instance().draw();
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::UslGameMessage& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(UslGameMessage)");
+    WindowMessageArea::instance().post(ev.message);
     SurfaceManager::instance().draw();
 }
 

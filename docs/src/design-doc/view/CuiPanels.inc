@@ -58,3 +58,25 @@ Colors for the game and for each player.
 
 * ``WorkOrderDispatcher``: syncs it with the roster
 * The panels and dialogs: ask it for colors
+
+WindowMessageArea CRC Card
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The running commentary on the game, newest first.
+
+**Responsibilities**
+
+* **Show messages** in color, newest at the top, wrapping the few that
+  are longer than a line.
+* **Scroll** with the arrow, page, Home and End keys.
+* **Show where it is** with arrows when there are lines out of view.
+* **Accept messages** from the CUI through ``post()``. See
+  :ref:`Message Area API`.
+
+**Collaborators**
+
+* ``MessageLog``: keeps the messages, wraps them and holds the scroll position
+* ``ScreenCrapsTable``: passes it the scroll keys
+* ``WorkOrderDispatcher``: posts the Controller's ``UslGameMessage``
+* ``ColorManager``: the colors
+* ``Ctrl::GameMessage``: what it shows
