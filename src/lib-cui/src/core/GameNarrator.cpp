@@ -1,0 +1,394 @@
+//----------------------------------------------------------------
+//
+// File: GameNarrator.cpp
+//
+//----------------------------------------------------------------
+
+#include <cui/core/GameNarrator.h>
+#include <cui/panels/WindowMessageArea.h>
+#include <controller/CrapsReaders.h>
+#include <craps/EnumBetName.h>
+#include <gen/MoneyUtils.h>
+
+using namespace Cui;
+using Ctrl::GameMessage;
+using Ctrl::MessageCategory;
+using Gen::MoneyUtils::toString;
+
+//----------------------------------------------------------------
+
+namespace {
+
+class CtrlRoster : public NarratorRoster
+{
+public:
+    std::string name(const Craps::PlayerId& id) const override
+    {
+        for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+            if (p.playerId == id) return p.name;
+        return "A player";
+    }
+
+    bool isBuddy(const Craps::PlayerId& id) const override
+    {
+        for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+            if (p.playerId == id) return p.kind == Ctrl::PlayerKind::Buddy;
+        return false;
+    }
+
+    std::size_t buddiesAtTable() const override
+    {
+        std::size_t n = 0;
+        for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+            if (p.atTable && p.kind == Ctrl::PlayerKind::Buddy) ++n;
+        return n;
+    }
+
+    std::string tableName() const override
+    {
+        return Ctrl::CrapsReaders::readTableName();
+    }
+};
+
+} // namespace
+
+//----------------------------------------------------------------
+
+GameNarrator&
+GameNarrator::instance()
+{
+    static CtrlRoster roster;
+    static GameNarrator narrator(roster,
+        [](const GameMessage& m) { WindowMessageArea::instance().post(m); });
+    return narrator;
+}
+
+//----------------------------------------------------------------
+
+std::string
+GameNarrator::betLabel(BetName b, unsigned pivot)
+{
+    std::string s = EnumBetName::toString(b);
+    if (pivot != 0) s += " " + std::to_string(pivot);
+    return s;
+}
+
+//----------------------------------------------------------------
+//
+// With many buddies, their bets are counted, not listed. Returns true
+// if this buddy's bet was counted.
+//
+bool
+GameNarrator::tallyThisBuddy(const Craps::PlayerId& id)
+{
+    if (!roster_.isBuddy(id)) return false;
+    if (roster_.buddiesAtTable() <= MaxBuddiesListed) return false;
+
+    for (auto& [pid, t] : tally_)
+    {
+        if (pid == id) { ++t.bets; return true; }
+    }
+    tally_.push_back({id, {roster_.name(id), 1}});
+    return true;
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onBetMade(const Ctrl::UslBetMade& ev)
+{
+    odds_[ev.betId] = ev.oddsAmount;
+    if (tallyThisBuddy(ev.playerId)) return;
+
+    GameMessage m(roster_.isBuddy(ev.playerId) ? MessageCategory::Buddy
+                                               : MessageCategory::Bet);
+    m.player(ev.playerId, roster_.name(ev.playerId))
+     .plain(" bets ").win(toString(ev.contractAmount))
+     .plain(" on ").info(betLabel(ev.betName, ev.pivot));
+    if (ev.oddsAmount > 0)
+        m.plain(" with ").win(toString(ev.oddsAmount)).plain(" odds");
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onBetChanged(const Ctrl::UslBetChanged& ev)
+{
+    const Gen::Money before = odds_.contains(ev.betId) ? odds_[ev.betId] : 0;
+    odds_[ev.betId] = ev.oddsAmount;
+    if (tallyThisBuddy(ev.playerId)) return;
+
+    GameMessage m(roster_.isBuddy(ev.playerId) ? MessageCategory::Buddy
+                                               : MessageCategory::Bet);
+    m.player(ev.playerId, roster_.name(ev.playerId));
+
+    if (ev.oddsAmount > before)
+    {
+        m.plain(" put ").win(toString(ev.oddsAmount - before))
+         .plain(" odds on ").info(betLabel(ev.betName, ev.pivot));
+    }
+    else
+    {
+        m.plain(" changed ").info(betLabel(ev.betName, ev.pivot))
+         .plain(" to ").win(toString(ev.contractAmount));
+        if (ev.oddsAmount > 0)
+            m.plain(" with ").win(toString(ev.oddsAmount)).plain(" odds");
+    }
+    post(m);
+}
+
+//----------------------------------------------------------------
+//
+// While the dice are in play, a removed bet was taken by the table: a
+// loser, or a winner that comes down. Otherwise the player took it down.
+//
+void
+GameNarrator::onBetRemoved(const Ctrl::UslBetRemoved& ev)
+{
+    odds_.erase(ev.betId);
+
+    if (inRoll_)
+    {
+        gone_.push_back({ev.playerId, ev.betName, 0});
+        return;
+    }
+    if (roster_.isBuddy(ev.playerId) &&
+        roster_.buddiesAtTable() > MaxBuddiesListed)
+        return;
+
+    GameMessage m(roster_.isBuddy(ev.playerId) ? MessageCategory::Buddy
+                                               : MessageCategory::Bet);
+    m.player(ev.playerId, roster_.name(ev.playerId))
+     .plain(" took down ").info(betLabel(ev.betName, 0));
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+GameNarrator::Result&
+GameNarrator::resultFor(const Craps::PlayerId& id)
+{
+    for (auto& r : results_)
+        if (r.id == id) return r;
+    results_.push_back({id});
+    return results_.back();
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onBetResolved(const Ctrl::UslBetResolved& ev)
+{
+    auto& r = resultFor(ev.playerId);
+    r.won        += ev.amountWin;
+    r.lost       += ev.amountLose;
+    r.returned   += ev.returnToPlayer;
+    r.commission += ev.commission;
+}
+
+//----------------------------------------------------------------
+//
+// The Model's count of winning and losing bets replaces our own.
+//
+void
+GameNarrator::onPlayerLastRollStats(const Craps::PlayerId& id,
+                                    const Craps::LastRollStats& stats)
+{
+    if (!inRoll_) return;
+    auto& r = resultFor(id);
+    r.betsWon  = static_cast<unsigned>(stats.numBetsWin);
+    r.betsLost = static_cast<unsigned>(stats.numBetsLose);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onBettingClosed()
+{
+    flushRoll();                       // Should be empty; just in case
+    inRoll_ = true;
+
+    if (tally_.empty()) return;
+
+    GameMessage m(MessageCategory::Buddy);
+    m.plain("Buddies bet: ");
+    bool first = true;
+    for (const auto& [id, t] : tally_)
+    {
+        if (!first) m.plain(", ");
+        first = false;
+        m.player(id, t.name).plain(" " + std::to_string(t.bets));
+    }
+    post(m);
+    tally_.clear();
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onBettingOpened()
+{
+    flushRoll();
+}
+
+//----------------------------------------------------------------
+//
+// Report the roll. Order: table state, bets the table took (not on a
+// seven-out), one line per player, new shooter.
+//
+void
+GameNarrator::flushRoll()
+{
+    for (const auto& m : tableLines_) post(m);
+
+    if (!sevenOut_)
+    {
+        for (const auto& g : gone_)
+        {
+            if (roster_.isBuddy(g.id) &&
+                roster_.buddiesAtTable() > MaxBuddiesListed)
+                continue;
+            GameMessage m(roster_.isBuddy(g.id) ? MessageCategory::Buddy
+                                                : MessageCategory::Bet);
+            m.player(g.id, roster_.name(g.id))
+             .plain("'s ").info(betLabel(g.betName, g.pivot))
+             .plain(" bet is gone");
+            post(m);
+        }
+    }
+
+    for (const auto& r : results_)
+    {
+        if (r.won == 0 && r.lost == 0 && r.returned == 0) continue;
+
+        GameMessage m(roster_.isBuddy(r.id) ? MessageCategory::Buddy
+                                            : MessageCategory::Bet);
+        m.player(r.id, roster_.name(r.id));
+        bool any = false;
+        auto sep = [&] { m.plain(any ? ", " : " "); any = true; };
+
+        if (r.won > 0)      { sep(); m.plain("won ").win(toString(r.won)); }
+        if (r.lost > 0)     { sep(); m.plain("lost ").lose(toString(r.lost)); }
+        if (r.returned > 0)
+        {
+            sep();
+            m.info(toString(r.returned)).plain(" returned, bets off");
+        }
+        if (r.commission > 0)
+            m.plain(" (commission ").plain(toString(r.commission)).plain(")");
+        if (sevenOut_)
+        {
+            m.plain(", " + std::to_string(r.betsWon) + "W," +
+                    std::to_string(r.betsLost) + "L");
+        }
+        post(m);
+    }
+
+    for (const auto& m : shooterLines_) post(m);
+
+    tableLines_.clear();
+    gone_.clear();
+    results_.clear();
+    shooterLines_.clear();
+    sevenOut_ = false;
+    inRoll_   = false;
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onPointEstablished(unsigned point)
+{
+    GameMessage m(MessageCategory::Table);
+    m.plain("Point is ").highlight(std::to_string(point));
+    if (inRoll_) tableLines_.push_back(m); else post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onSevenOut()
+{
+    GameMessage m(MessageCategory::Table);
+    m.lose("Seven out");
+    sevenOut_ = true;
+    if (inRoll_) tableLines_.push_back(m); else post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onPassLineWinner()
+{
+    GameMessage m(MessageCategory::Table);
+    m.win("Pass line wins").plain(", shooter comes out again");
+    if (inRoll_) tableLines_.push_back(m); else post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onNewShooter(const Craps::PlayerId& id)
+{
+    GameMessage m(MessageCategory::Table);
+    m.player(id, roster_.name(id)).plain(" is the new shooter");
+    if (inRoll_) shooterLines_.push_back(m); else post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onPlayerJoined(const Craps::PlayerId& id)
+{
+    GameMessage m(roster_.isBuddy(id) ? MessageCategory::Buddy
+                                      : MessageCategory::Table);
+    m.player(id, roster_.name(id)).plain(" joined the table");
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onPlayerLeft(const Craps::PlayerId& id)
+{
+    GameMessage m(roster_.isBuddy(id) ? MessageCategory::Buddy
+                                      : MessageCategory::Table);
+    m.player(id, roster_.name(id)).plain(" left the table");
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onTableSwitched()
+{
+    GameMessage m(MessageCategory::Table);
+    m.plain("Now at table ").info(roster_.tableName());
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onUserPlayerSwitched(const Craps::PlayerId& toId)
+{
+    GameMessage m(MessageCategory::Feedback);
+    m.plain("Now playing as ").player(toId, roster_.name(toId));
+    post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onAutoOddsApplied(const Ctrl::UslAutoOddsApplied& ev)
+{
+    if (ev.headline.empty()) return;
+    GameMessage m(MessageCategory::Feedback);
+    m.plain(ev.headline);
+    if (ev.skipped > 0)
+        m.plain(", ").lose(std::to_string(ev.skipped) + " not placed");
+    post(m);
+}
+
+//----------------------------------------------------------------

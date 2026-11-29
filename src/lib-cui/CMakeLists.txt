@@ -11,6 +11,7 @@ add_library(cui STATIC
     src/core/CuiSender.cpp
     src/core/CuiThread.cpp
     src/core/CuiUtils.cpp
+    src/core/GameNarrator.cpp
     src/core/LineInput.cpp
     src/core/MessageLog.cpp
     src/core/WorkOrderDispatcher.cpp

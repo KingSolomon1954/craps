@@ -6,6 +6,7 @@
 
 #include <cui/core/WorkOrderDispatcher.h>
 #include <cui/core/RollLog.h>
+#include <cui/core/GameNarrator.h>
 #include <cui/managers/ColorManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/managers/OperationManager.h>
@@ -187,6 +188,8 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBettingClosed& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBettingClosed)");
+    GameNarrator::instance().onBettingClosed();
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -229,7 +232,6 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslResolveBetsEnd& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslResolveBetsEnd)");
-
     WindowHouseBrief::instance().onResolveBetsEnd();
     WindowPlayerBrief::instance().onResolveBetsEnd();
     WindowPlayerArea::instance().onResolveBetsEnd();
@@ -242,9 +244,11 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslPointEstablished& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslPointEstablished)");
+    GameNarrator::instance().onPointEstablished(ev.point);
 
     WindowTitleBar::instance().onPointEstablished   (ev.point);
     WindowRollHistory::instance().onPointEstablished(ev.point);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -253,9 +257,11 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslSevenOut& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslSevenOut)");
+    GameNarrator::instance().onSevenOut();
 
     WindowTitleBar::instance().onSevenOut();
     WindowRollHistory::instance().onSevenOut();
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -264,9 +270,11 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslPassLineWinner& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslPassLineWinner)");
+    GameNarrator::instance().onPassLineWinner();
 
     WindowTitleBar::instance().onPassLineWinner();
     WindowRollHistory::instance().onPassLineWinner();
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -275,9 +283,11 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslNewShooter& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslNewShooter)");
+    GameNarrator::instance().onNewShooter(ev.playerId);
 
     WindowPlayerBrief::instance().onNewShooter(ev.playerId);
     WindowAnimation::instance().onNewShooter  (ev.playerId);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -286,6 +296,8 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBettingOpened& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBettingOpened)");
+    GameNarrator::instance().onBettingOpened();
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -294,6 +306,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBetMade& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBetMade)");
+    GameNarrator::instance().onBetMade(ev);
 
     WindowPlayerArea::instance().onBetMade(
         ev.playerId,
@@ -311,6 +324,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBetResolved& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBetResolved)");
+    GameNarrator::instance().onBetResolved(ev);
 
     WindowPlayerArea::instance().onBetResolved(
         ev.playerId,
@@ -319,15 +333,6 @@ WorkOrderDispatcher::process(const Ctrl::UslBetResolved& ev)
         ev.amountWin,
         ev.amountLose);
     SurfaceManager::instance().draw();
-    // TODO    
-    // WindowMessageArea::instance().onBetResolved(
-    //     ev.playerId,
-    //     ev.betName,
-    //     ev.betId,
-    //     ev.amountWin,
-    //     ev.amountLose,
-    //     ev.returnedToPlayer,
-    //     ev.commission);
 }
 
 //----------------------------------------------------------------
@@ -356,6 +361,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBetRemoved& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBetRemoved)");
+    GameNarrator::instance().onBetRemoved(ev);
 
     WindowPlayerArea::instance().onBetRemoved(ev.playerId, ev.betId);
     SurfaceManager::instance().draw();
@@ -367,6 +373,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslBetChanged& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBetChanged)");
+    GameNarrator::instance().onBetChanged(ev);
 
     WindowPlayerArea::instance().onBetChanged(
         ev.playerId,
@@ -449,6 +456,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslPlayerLastRollStatsChanged& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslPlayerLastRollStatsChanged)");
+    GameNarrator::instance().onPlayerLastRollStats(ev.playerId, ev.stats);
 
     WindowPlayerBrief::instance().onPlayerLastRollStatsChanged(
         ev.playerId, ev.stats);
@@ -525,6 +533,8 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslAutoOddsApplied& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslAutoOddsApplied)");
+    GameNarrator::instance().onAutoOddsApplied(ev);
+    SurfaceManager::instance().draw();
     OperationManager::instance().onAutoOddsApplied(ev);
 }
 
@@ -591,8 +601,9 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslUserPlayerSwitched& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslUserPlayerSwitched)");
-    (void) ev;
     refreshRoster();
+    GameNarrator::instance().onUserPlayerSwitched(ev.toPlayerId);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -609,6 +620,7 @@ WorkOrderDispatcher::process(const Ctrl::UslTableSwitched& ev)
     WindowTitleBar::instance().onTableSwitched();
     WindowAnimation::instance().onTableSwitched();
     refreshRoster();
+    GameNarrator::instance().onTableSwitched();
 }
 
 //----------------------------------------------------------------

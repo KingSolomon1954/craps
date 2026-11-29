@@ -44,6 +44,8 @@ Message Area Participants
   scroll position. It has no ncurses code and is unit tested.
 * ``WindowMessageArea`` (``lib-cui``) draws the log and handles the scroll
   keys.
+* ``GameNarrator`` (``lib-cui``) decides what is worth saying about each
+  event. See :ref:`Message Area Contents`.
 * The Model knows nothing about messages.
 
 Message Area API
@@ -80,6 +82,86 @@ and publish it. ``CuiReceiver`` queues it for the CUI thread and
 Like every other unsolicited event, a ``UslGameMessage`` is held while the
 dice are animating and released when they land. A message about a roll
 therefore does not spoil the roll. See :ref:`Roll Animation Synchronization`.
+
+Message Area Contents
+^^^^^^^^^^^^^^^^^^^^^
+
+``GameNarrator`` (``lib-cui``) turns events into messages. It has no
+ncurses code and is unit tested with a fake roster and a list in place of the
+Message Area. ``WorkOrderDispatcher`` calls it as each event is released.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 35 25
+
+   * - Message
+     - Event
+     - Category
+   * - *Alice bets $25 on PassLine*, with odds if any
+     - ``UslBetMade``
+     - Bet (Buddy for a buddy)
+   * - *Alice changed Place 6 to $18*, or *Alice put $30 odds on DontPass 6*
+     - ``UslBetChanged``
+     - Bet or Buddy
+   * - *Alice took down Place 6* (the player removed it), or *Alice's Any711 bet is gone* (the table took it)
+     - ``UslBetRemoved``
+     - Bet or Buddy
+   * - *Alice won $30, lost $10, $25 returned, bets off*
+     - ``UslBetResolved``, ``UslPlayerLastRollStatsChanged``
+     - Bet or Buddy
+   * - *Point is 6*, *Seven out*, *Pass line wins*
+     - ``UslPointEstablished``, ``UslSevenOut``, ``UslPassLineWinner``
+     - Table
+   * - *Bob is the new shooter*
+     - ``UslNewShooter``
+     - Table
+   * - *Now at table X*
+     - ``UslTableSwitched``
+     - Table
+   * - *Now playing as Dave*
+     - ``UslUserPlayerSwitched``
+     - Feedback
+   * - *AutoOdds: 2 placed, 1 not placed*
+     - ``UslAutoOddsApplied``
+     - Feedback
+
+The rolls themselves are not reported: the dice and the roll history show
+them.
+
+**Order within a roll.** The Model reports a roll in an order that does
+not read well: bets removed, then each bet's result, then the point or
+seven-out, then the new shooter. The narrator holds all of it from
+``UslBettingClosed`` until ``UslBettingOpened`` and then reports in this
+order: table state, bets the table took, one line per player, new shooter.
+Since the newest message is on top, the player reads the roll from the
+bottom up.
+
+**One line per player per roll.** ``UslBetResolved`` arrives once per bet.
+The narrator adds up each player's winnings, losses and money returned from
+bets that were off. A roll that changes nothing for a player says nothing
+about that player.
+
+**Seven-out.** A seven-out removes every bet, so the bets are not listed
+one by one. Each player's line ends with the number of winning and losing
+bets from ``UslPlayerLastRollStatsChanged``, such as
+*YourMajesty won $25, lost $25, 1W,1L*.
+
+**Taken down or gone.** While the dice are in play, a bet removed is one
+the table took, so the message says the bet is gone. At any other time the
+player removed it, so it says it was taken down.
+
+**Odds.** The narrator remembers the odds on each bet. When odds
+increase, the message gives the amount just put on, not the total.
+
+**Buddies.** At most two buddies at the table, and each buddy bet gets its
+own line. With three or more, buddy bets are counted and one line is posted
+when betting closes, such as *Buddies bet: Alice 4, Tom 3, Sam 1*. The
+user's own bets and those of other user players are always listed.
+
+**Joins and leaves.** The Model announces a join for every player at
+startup and at every table switch, so those events are not reported.
+Messages about a buddy joining or leaving come from the user's own request
+to the Controller.
 
 Message Area Rules for Callers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
