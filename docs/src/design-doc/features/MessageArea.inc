@@ -125,6 +125,34 @@ Message Area. ``WorkOrderDispatcher`` calls it as each event is released.
      - ``UslAutoOddsApplied``
      - Feedback
 
+Feedback for what the player did comes from the ``Operation`` that did it,
+with ``Operation::say()``, which posts the message and redraws:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 55 45
+
+   * - Message
+     - Operation
+   * - *QuickBets "Fast Start": 3 placed, 1 skipped*
+     - Apply QuickBets
+   * - *Saved ... to QuickBets*, *Renamed ...*, *Removed ... from ...*
+     - Save to QuickBets, Manage QuickBets
+   * - *Set ... to ...* for bet flags
+     - Bet Flags
+   * - *AutoOdds is on.*, *AutoOdds cleared.*
+     - AutoOdds
+   * - *Animation speed: Fast*, *Roll history format: 7,8,6*, *Buddies on table
+       switch: Stay*
+     - Settings
+   * - *Created player Dave*, *Deleted player Dave*, *Alice is now named Al*
+     - Player management
+   * - *John joined the table*, *John left the table*
+     - Buddy Joins, Buddy Leaves
+
+Making, removing and undoing a bet are not repeated here: the bet events
+already produce their messages.
+
 The rolls themselves are not reported: the dice and the roll history show
 them.
 

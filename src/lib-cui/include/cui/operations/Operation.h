@@ -7,6 +7,7 @@
 #pragma once
 
 #include <controller/GameEvents.h>
+#include <controller/GameMessage.h>
 #include <cui/bases/SurfaceBase.h>
 #include <cui/dialogs/DialogPicker.h>
 #include <cui/dialogs/DialogTextInput.h>
@@ -103,6 +104,9 @@ protected:
     void showError(const Gen::ErrorPass& error,
                    const char* defaultType = "Betting Error",
                    const char* defaultName = "Unable to Make Bet");
+
+    /// Tell the player in the Message Area, and redraw so it shows.
+    void say(const Ctrl::GameMessage& message);
 
     /// Show a notice. It does not wait for anything.
     void showNotice(const std::string& brief, const std::string& detail);

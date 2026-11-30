@@ -99,6 +99,9 @@ ApplyQuickBetsOperation::onRspApplyQuickBets(const Ctrl::RspApplyQuickBets& rsp)
     // Unwind to the table as after any bet. Say so if some bets were
     // not placed; a clean result needs no message.
     SurfaceManager::instance().popToRoot();
+    say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+            .plain("QuickBets ").info("\"" + rsp.name + "\"")
+            .plain(": " + rsp.headline));
     if (rsp.skipped > 0)
     {
         showNotice("QuickBets \"" + rsp.name + "\": " + rsp.headline,
@@ -132,6 +135,8 @@ EditQuickBetsOperation::onRspEditQuickBets(const Ctrl::RspEditQuickBets& rsp)
 
     // Stay where we are: the bet amount dialog or the Configure menu
     finish();
+    say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+            .plain(rsp.message));
     showNotice(doneTitle(), rsp.message);
 }
 

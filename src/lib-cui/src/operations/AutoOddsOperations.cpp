@@ -54,7 +54,8 @@ AutoOddsOperation::onRspEditAutoOdds(const Ctrl::RspEditAutoOdds& rsp)
     }
 
     finish();
-    SurfaceManager::instance().draw();      // The status line may have changed
+    say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+            .plain(rsp.message));           // Also redraws the status line
     showNotice("AutoOdds", rsp.message);
 }
 
