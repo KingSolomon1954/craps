@@ -109,6 +109,9 @@ BuddyFollowOperation::onPick(bool accepted, const Craps::PlayerId&,
     if (accepted && tag < Ctrl::AllBuddyFollows.size())
     {
         CuiSender::instance().reqSetBuddyFollow(Ctrl::AllBuddyFollows[tag]);
+        say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+                .plain("Buddies on table switch: ")
+                .info(label(Ctrl::AllBuddyFollows[tag])));
     }
     finish();
 }
@@ -147,6 +150,9 @@ AnimationSpeedOperation::onPick(bool accepted, const Craps::PlayerId&,
     {
         CuiSender::instance().reqSetAnimationSpeed(
             Ctrl::AllAnimationSpeeds[tag]);
+        say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+                .plain("Animation speed: ")
+                .info(label(Ctrl::AllAnimationSpeeds[tag])));
     }
     finish();
 }
@@ -184,6 +190,9 @@ RollHistoryFormatOperation::onPick(bool accepted, const Craps::PlayerId&,
     {
         CuiSender::instance().reqSetRollHistoryFormat(
             Ctrl::AllRollHistoryFormats[tag]);
+        say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+                .plain("Roll history format: ")
+                .info(sample(Ctrl::AllRollHistoryFormats[tag])));
     }
     finish();
 }

@@ -7,6 +7,7 @@
 #include <cui/operations/Operation.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <cui/dialogs/DialogConfirm.h>
 #include <gen/Logger.h>
 
@@ -122,6 +123,15 @@ void
 Operation::showNotice(const std::string& brief, const std::string& detail)
 {
     OperationManager::instance().showNotice(brief, detail);
+}
+
+//----------------------------------------------------------------
+
+void
+Operation::say(const Ctrl::GameMessage& message)
+{
+    WindowMessageArea::instance().post(message);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------

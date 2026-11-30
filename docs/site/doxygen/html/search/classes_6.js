@@ -2,5 +2,7 @@ var searchData=
 [
   ['gameevent_0',['GameEvent',['../structCtrl_1_1GameEvent.html',1,'Ctrl']]],
   ['gamemain_1',['GameMain',['../classCtrl_1_1GameMain.html',1,'Ctrl']]],
-  ['gbl_2',['Gbl',['../classGbl.html',1,'']]]
+  ['gamemessage_2',['GameMessage',['../structCtrl_1_1GameMessage.html',1,'Ctrl']]],
+  ['gamenarrator_3',['GameNarrator',['../classCui_1_1GameNarrator.html',1,'Cui']]],
+  ['gbl_4',['Gbl',['../classGbl.html',1,'']]]
 ];

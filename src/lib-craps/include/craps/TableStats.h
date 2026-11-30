@@ -53,6 +53,9 @@ public:
 
 private:
     void countDiceNumbers     (unsigned roll);
+    void countDroughts        (unsigned roll);
+    void bumpPassWin          ();
+    void bumpPassLose         ();
     void countRepeaters       (unsigned point, unsigned roll);
     void countPointNumbers    (unsigned point, unsigned roll);
     void countAllPoints       (unsigned roll);

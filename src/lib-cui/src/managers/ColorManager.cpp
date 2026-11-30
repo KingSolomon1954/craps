@@ -69,6 +69,11 @@ ColorManager::initColorPairs()
     init_pair(DialogErrorAddinfo,   COLOR_CYAN,    -1);
     init_pair(DialogErrorTrace,     COLOR_MAGENTA, -1);
 
+    init_pair(MessageWin,           COLOR_GREEN,   -1);
+    init_pair(MessageLose,          COLOR_RED,     -1);
+    init_pair(MessageInfo,          COLOR_CYAN,    -1);
+    init_pair(MessageHighlight,     COLOR_YELLOW,  -1);
+
     bkgd(' ' | COLOR_PAIR(DefaultScreen));
 }
 
@@ -130,6 +135,10 @@ ColorManager::pair(Color color) const
         case Color::DialogErrorRepair:   return DialogErrorRepair;
         case Color::DialogErrorAddinfo:  return DialogErrorAddinfo;
         case Color::DialogErrorTrace:    return DialogErrorTrace;
+        case Color::MessageWin:          return MessageWin;
+        case Color::MessageLose:         return MessageLose;
+        case Color::MessageInfo:         return MessageInfo;
+        case Color::MessageHighlight:    return MessageHighlight;
             
         default: assert(false && "Unhandled color");
     }

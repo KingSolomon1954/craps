@@ -3,7 +3,7 @@ var searchData=
   ['illegalstateerror_0',['IllegalStateError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdafa0a913ca043aaf6ec6ced807f58f9cd',1,'Gen::ErrorPass']]],
   ['independent_1',['Independent',['../namespaceCui.html#a51c160f309688c51ff594f45a456406fae9e003c325eec6946ed1d23c6ac90a21',1,'Cui']]],
   ['indeterminate_2',['Indeterminate',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aaa2d00c353d1f9a5f07852650030dbd53',1,'Gen::ErrorPass']]],
-  ['info_3',['Info',['../classCui_1_1DialogMessage.html#af5b787ee277db064a60404f63c0d6e74a4059b0251f66a18cb56f544728796875',1,'Cui::DialogMessage']]],
+  ['info_3',['Info',['../classCui_1_1DialogMessage.html#af5b787ee277db064a60404f63c0d6e74a4059b0251f66a18cb56f544728796875',1,'Cui::DialogMessage::Info'],['../namespaceCtrl.html#a2463a5b82e9c7302ea8d59d365908ca8a4059b0251f66a18cb56f544728796875',1,'Ctrl::Info']]],
   ['inputoutputerror_4',['InputOutputError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda9cfa5241be697fa1d7305ae1a5600df5',1,'Gen::ErrorPass']]],
   ['invalid_5',['Invalid',['../group__free.html#gga7182e663179cba6d21c5a6619ffc4c84a4bbb8f967da6d1a610596d7257179c2b',1,'EnumBetName.h']]],
   ['invalidaccesserror_6',['InvalidAccessError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda55777caec574160a99fc59e60b3aa3b9',1,'Gen::ErrorPass']]],

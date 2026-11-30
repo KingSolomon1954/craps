@@ -53,6 +53,8 @@ private:
     void process(const Ctrl::UslBetResolved& ev);
     void process(const Ctrl::UslBetRemoved& ev);
     void process(const Ctrl::UslRollHistoryFormatChanged& ev);
+    void process(const Ctrl::UslGameMessage& ev);
+    void process(const Ctrl::UslRecordBroken& ev);
     void process(const Ctrl::UslBetChanged& ev);
     
     void process(const Ctrl::UslTableBetsChanged& ev);

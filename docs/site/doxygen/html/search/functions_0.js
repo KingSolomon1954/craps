@@ -2,7 +2,7 @@ var searchData=
 [
   ['activesurface_0',['activeSurface',['../classCui_1_1SurfaceManager.html#aad434831e96e01893f0808f2dd68403f',1,'Cui::SurfaceManager']]],
   ['activetableid_1',['activeTableId',['../classCui_1_1CuiUtils.html#a8f35de9ddb732a888ff8298a89590719',1,'Cui::CuiUtils']]],
-  ['add_2',['add',['../classCtrl_1_1PlayerManifest.html#a7c192acb2c72e17a0dca037f486ffc29',1,'Ctrl::PlayerManifest::add()'],['../classCtrl_1_1UndoGroup.html#a529f7540ceb3fcf121da707f02bbc51a',1,'Ctrl::UndoGroup::add()'],['../classCui_1_1RollLog.html#a6d4481bb80d8ae20ef9f16896d0e0b55',1,'Cui::RollLog::add()']]],
+  ['add_2',['add',['../structCtrl_1_1GameMessage.html#a0882b6900dabf572e5cceadc7bfeba64',1,'Ctrl::GameMessage::add()'],['../classCtrl_1_1PlayerManifest.html#a7c192acb2c72e17a0dca037f486ffc29',1,'Ctrl::PlayerManifest::add()'],['../classCtrl_1_1UndoGroup.html#a529f7540ceb3fcf121da707f02bbc51a',1,'Ctrl::UndoGroup::add()'],['../classCui_1_1RollLog.html#a6d4481bb80d8ae20ef9f16896d0e0b55',1,'Cui::RollLog::add()']]],
   ['addbet_3',['addBet',['../classCtrl_1_1QuickBets.html#aa58d6653aae260e95690c967fd6e6d8c',1,'Ctrl::QuickBets::addBet()'],['../classCraps_1_1CrapsTable.html#aa38424436e6fb64ff80332631d5ffacb',1,'Craps::CrapsTable::addBet()']]],
   ['additionalinfo_4',['additionalInfo',['../classGen_1_1ErrorPass.html#af15dcbf4ab4fe9156015ae9af1083e8a',1,'Gen::ErrorPass']]],
   ['addlayer_5',['addLayer',['../classGen_1_1MultiLayerConfig.html#a65cd7fa9ceb90ca5bea2bbffd441f095',1,'Gen::MultiLayerConfig::addLayer(const std::string &amp;name, const ConfigLayer &amp;layer)'],['../classGen_1_1MultiLayerConfig.html#a0b6d4185eafe4ac1fa8e8bad0af2d5f9',1,'Gen::MultiLayerConfig::addLayer(const std::string &amp;name)']]],
@@ -21,7 +21,12 @@ var searchData=
   ['applyquickbets_18',['applyQuickBets',['../classCui_1_1OperationManager.html#af4cd384524245d712713f96cd4d93920',1,'Cui::OperationManager']]],
   ['appname_19',['appName',['../classGen_1_1BuildInfo.html#ae4d01a1dc0e501d2bd1ce952da8143bf',1,'Gen::BuildInfo']]],
   ['armtimer_20',['armTimer',['../classGen_1_1TimerManager.html#a51d9c36ad8e44c1089536b2ca65020ed',1,'Gen::TimerManager']]],
-  ['autoodds_21',['autoOdds',['../classCtrl_1_1PlayerPrefs.html#a55822de3db6e26da3de98620b775a994',1,'Ctrl::PlayerPrefs::autoOdds()'],['../classCtrl_1_1PlayerPrefs.html#a54944407365b8d0d2af4c9d9f7b2f9a6',1,'Ctrl::PlayerPrefs::autoOdds() const']]],
-  ['autooddssetorunset_22',['autoOddsSetOrUnset',['../classCui_1_1OperationManager.html#af51d98c92ee9a70703d9763d2430ac03',1,'Cui::OperationManager']]],
-  ['autooddsstatus_23',['autoOddsStatus',['../classCui_1_1OperationManager.html#a6460f2e7ad2e48351826396c96c46a93',1,'Cui::OperationManager']]]
+  ['askconfirmation_21',['askConfirmation',['../classCui_1_1Operation.html#a5a712a17b22d23a9789ec876a4a22d2a',1,'Cui::Operation']]],
+  ['askname_22',['askName',['../classCui_1_1PlayerOperation.html#a90e1478544f7cb92ea5281d7acc0d44f',1,'Cui::PlayerOperation']]],
+  ['asktext_23',['askText',['../classCui_1_1Operation.html#ab7dca845af373b1d9613c66b160beab1',1,'Cui::Operation']]],
+  ['autoodds_24',['autoOdds',['../classCtrl_1_1PlayerPrefs.html#a55822de3db6e26da3de98620b775a994',1,'Ctrl::PlayerPrefs::autoOdds()'],['../classCtrl_1_1PlayerPrefs.html#a54944407365b8d0d2af4c9d9f7b2f9a6',1,'Ctrl::PlayerPrefs::autoOdds() const']]],
+  ['autooddssetorunset_25',['autoOddsSetOrUnset',['../classCui_1_1OperationManager.html#af51d98c92ee9a70703d9763d2430ac03',1,'Cui::OperationManager']]],
+  ['autooddsstatus_26',['autoOddsStatus',['../classCui_1_1OperationManager.html#a6460f2e7ad2e48351826396c96c46a93',1,'Cui::OperationManager']]],
+  ['awaitpick_27',['awaitPick',['../classCui_1_1Operation.html#ad03d4590c10de8da165e5560e014baff',1,'Cui::Operation']]],
+  ['awaitresponse_28',['awaitResponse',['../classCui_1_1Operation.html#a7945dbff3d7c2ac7bb647c8ebd92ef7f',1,'Cui::Operation']]]
 ];

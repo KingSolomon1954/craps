@@ -29,7 +29,11 @@ enum class Color
     DialogErrorCause,
     DialogErrorRepair,
     DialogErrorAddinfo,
-    DialogErrorTrace
+    DialogErrorTrace,
+    MessageWin,
+    MessageLose,
+    MessageInfo,
+    MessageHighlight
 };
 
 enum class PlayerColor : std::size_t
@@ -100,6 +104,10 @@ private:
     static constexpr short DialogErrorRepair   = 18;
     static constexpr short DialogErrorAddinfo  = 19;
     static constexpr short DialogErrorTrace    = 20;
+    static constexpr short MessageWin          = 21;
+    static constexpr short MessageLose         = 22;
+    static constexpr short MessageInfo         = 23;
+    static constexpr short MessageHighlight    = 24;
 
     static constexpr std::array<short, MaxPlayerColors>
         PlayerColorPairs{

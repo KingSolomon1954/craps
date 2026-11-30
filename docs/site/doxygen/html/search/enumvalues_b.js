@@ -10,5 +10,6 @@ var searchData=
   ['notworking_7',['NotWorking',['../namespaceCtrl_1_1BetFlags.html#a3286a15c9036eaadf2b45dbef95988dfa4ef163ffccbcd278c86abc12ea1d5a2a',1,'Ctrl::BetFlags']]],
   ['notworkingnextroll_8',['NotWorkingNextRoll',['../namespaceCtrl_1_1BetFlags.html#a3286a15c9036eaadf2b45dbef95988dfacb0048d869d61b713b2870065296d17e',1,'Ctrl::BetFlags']]],
   ['nullpointererror_9',['NullPointerError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda8518d1afc0e42bc1d38ed395cb258b9a',1,'Gen::ErrorPass']]],
-  ['nullvalueerror_10',['NullValueError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdaf904db9195ece10a6e8880d9715368da',1,'Gen::ErrorPass']]]
+  ['nullvalueerror_10',['NullValueError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdaf904db9195ece10a6e8880d9715368da',1,'Gen::ErrorPass']]],
+  ['numberrun_11',['NumberRun',['../namespaceCraps.html#a6d61b8a0c224dec6ef11be2dea4870e0a287fac17db07bae944f43a32d10acabe',1,'Craps']]]
 ];

@@ -11,5 +11,6 @@ var searchData=
   ['vieweventhandlers_8',['ViewEventHandlers',['../classCtrl_1_1ViewEventHandlers.html',1,'Ctrl']]],
   ['vieweventhandlers_2eh_9',['ViewEventHandlers.h',['../ViewEventHandlers_8h.html',1,'']]],
   ['viewinterface_10',['ViewInterface',['../classCtrl_1_1ViewInterface.html',1,'Ctrl']]],
-  ['viewinterface_2eh_11',['ViewInterface.h',['../ViewInterface_8h.html',1,'']]]
+  ['viewinterface_2eh_11',['ViewInterface.h',['../ViewInterface_8h.html',1,'']]],
+  ['visiblerows_12',['visibleRows',['../classCui_1_1MessageLog.html#a9951181fbeb3cd334c34c5061d96762d',1,'Cui::MessageLog']]]
 ];

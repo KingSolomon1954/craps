@@ -6,6 +6,7 @@
 
 #include <cui/operations/PlayerOperations.h>
 #include <cui/core/CuiSender.h>
+#include <cui/core/GameNarrator.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/operations/OperationText.h>
 #include <controller/CrapsReaders.h>
@@ -76,6 +77,11 @@ PlayerOperation::sendManage(Ctrl::PlayerAction action,
                             const std::string& name,
                             const std::string& description)
 {
+    subjectName_.clear();
+    for (const Info& p : Ctrl::CrapsReaders::readPlayerRoster())
+    {
+        if (p.playerId == id) subjectName_ = p.name;
+    }
     awaitResponse(CuiSender::instance().reqManagePlayer(
         action, id, name, description));
 }
@@ -92,7 +98,46 @@ PlayerOperation::onRspManagePlayer(const Ctrl::RspManagePlayer& rsp)
     }
 
     finish();
+    sayManaged(rsp);
     onManaged(rsp);
+}
+
+//----------------------------------------------------------------
+//
+// Tell the player what happened in the Message Area. Joins and leaves
+// are said here and not from the Model's events, because the Model
+// also announces every player at startup and on every table switch.
+//
+void
+PlayerOperation::sayManaged(const Ctrl::RspManagePlayer& rsp)
+{
+    using Ctrl::GameMessage;
+    using Ctrl::MessageCategory;
+
+    switch (rsp.action)
+    {
+    case Ctrl::PlayerAction::Rename:
+        say(GameMessage(MessageCategory::Feedback)
+                .plain(subjectName_ + " is now named ")
+                .player(rsp.playerId, rsp.name));
+        break;
+    case Ctrl::PlayerAction::Create:
+        say(GameMessage(MessageCategory::Feedback)
+                .plain("Created player ").player(rsp.playerId, rsp.name));
+        break;
+    case Ctrl::PlayerAction::Delete:
+        say(GameMessage(MessageCategory::Feedback)
+                .plain("Deleted player " + subjectName_));
+        break;
+    case Ctrl::PlayerAction::BuddyJoins:
+        GameNarrator::instance().onPlayerJoined(rsp.playerId);
+        SurfaceManager::instance().draw();
+        break;
+    case Ctrl::PlayerAction::BuddyLeaves:
+        GameNarrator::instance().onPlayerLeft(rsp.playerId);
+        SurfaceManager::instance().draw();
+        break;
+    }
 }
 
 //----------------------------------------------------------------

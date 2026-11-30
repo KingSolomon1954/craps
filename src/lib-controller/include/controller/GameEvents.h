@@ -9,10 +9,12 @@
 #include <controller/BetFlags.h>
 #include <controller/BetSpec.h>
 #include <controller/BuddyFollow.h>
+#include <controller/GameMessage.h>
 #include <controller/RollHistoryFormat.h>
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
 #include <craps/LastRollStats.h>
+#include <craps/RecordWatch.h>
 #include <gen/MoneyUtils.h>
 #include <gen/ErrorPass.h>
 #include <string>
@@ -86,6 +88,8 @@ enum class EventType
     UslTableSwitched,
     UslPlayerRenamed,
     UslRollHistoryFormatChanged,
+    UslGameMessage,
+    UslRecordBroken,
 
     UslTableBetsChanged,
     UslTableSessionStatsChanged,
@@ -717,6 +721,38 @@ struct UslRollHistoryFormatChanged : public GameEvent
 
     UslRollHistoryFormatChanged()
         : GameEvent{EventSource::Controller, EventType::UslRollHistoryFormatChanged}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// A streak beat the session or all-time record, or ended after doing
+/// so. See Craps::RecordWatch.
+struct UslRecordBroken : public GameEvent
+{
+    Craps::RecordKind  kind   = Craps::RecordKind::NumberRun;
+    unsigned           number = 0;      ///< The dice number, if the kind has one
+    unsigned           length = 0;
+    Craps::RecordScope scope  = Craps::RecordScope::Session;
+    bool               ended  = false;  ///< length is final
+    Craps::PlayerId    shooterId;       ///< Who was shooting when the roll began
+
+    UslRecordBroken()
+        : GameEvent{EventSource::Model, EventType::UslRecordBroken}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// Something worth telling the player, for the View's Message Area.
+/// Sent for things only the Controller knows (buddy activity,
+/// records). Not for errors or logging.
+struct UslGameMessage : public GameEvent
+{
+    GameMessage message;
+
+    UslGameMessage()
+        : GameEvent{EventSource::Controller, EventType::UslGameMessage}
     {}
 };
 

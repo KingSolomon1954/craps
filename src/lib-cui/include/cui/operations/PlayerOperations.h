@@ -66,6 +66,12 @@ protected:
 
     /// The request succeeded. The operation has already finished.
     virtual void onManaged(const Ctrl::RspManagePlayer& rsp);
+
+    /// The player's name before the request, for messages
+    std::string subjectName_;
+
+private:
+    void sayManaged(const Ctrl::RspManagePlayer& rsp);
 };
 
 /// An operation that begins by picking one player from the roster. The

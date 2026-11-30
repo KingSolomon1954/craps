@@ -170,6 +170,8 @@ BetFlagsOperation::onRspSetBetFlags(const Ctrl::RspSetBetFlags& rsp)
 
     // Unwind to the table as after any bet, then say what was done.
     SurfaceManager::instance().popToRoot();
+    say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+            .plain(rsp.message));
     showNotice("Bet Flags", rsp.message);
     finish();
 }

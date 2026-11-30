@@ -157,6 +157,16 @@ What has happened, counted.
   part, and the money that moved.
 * **Count the dice:** every number, the numbers that were points, the
   repeats of a number before a seven, and the hardway wins.
+* **Keep the longest streaks:** the most times in a row each number was
+  rolled, the most rolls by one shooter, the most hardway wins in a row for
+  each hardway number, the longest drought for each number, the most pass
+  line wins or losses in a row, and the most points made by one shooter.
+  Each is a ``Counter``: ``run()`` is the streak in progress and
+  ``longest()`` is the record.
+* **Notice records.** ``RecordWatch`` compares the streaks in progress with
+  the session and all-time records after each roll, and ``CrapsTable``
+  publishes ``UslRecordBroken`` for each one that beats a record. See
+  :ref:`Message Area Contents`.
 * **Keep two sets:** the current session, and all time. A session is merged
   into the all-time set when it ends.
 * **Keep a history of sessions,** up to a limit.

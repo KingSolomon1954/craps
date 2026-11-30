@@ -10,6 +10,7 @@
 #include <craps/CrapsBet.h>
 #include <craps/CrapsTypes.h>
 #include <craps/DecisionRecord.h>
+#include <craps/RecordWatch.h>
 #include <craps/Dice.h>
 #include <craps/LastRollStats.h>
 #include <craps/TableConfig.h>
@@ -174,6 +175,7 @@ private:
     Dice testRollDice_;
     TableStats currentStats_;
     TableStats alltimeStats_;
+    RecordWatch recordWatch_;
     LastRollStats lastRollStats_;
     RecentRolls recentRolls_;  // Front element is oldest roll
 
@@ -214,6 +216,7 @@ private:
     bool resolveBets();
     void advanceState();
     void advanceShooter();
+    void publishRecords(const PlayerId& shooterId);
     void bumpRecentRolls(const Dice& dice);
     bool evaluateBets();
     void dispenseResults();

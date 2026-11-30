@@ -25,16 +25,15 @@
 
 ### Want illegal bets to be unselectable in menus (grayed-out)
 
-### Update Readme.md for GitHub consumption
-
 ### Implement Buddy Automation
 
 ### Implement WindowMessageArea
 
 ## Done
 
-(Done) Refactored OperationManager
+(Done) Refactored OperationManager\
 (Done) Updated docs with shared intros and content\
+(Done) Updated Readme.md for GitHub consumption\
 (Done) Design doc re-organization and contents\
 (Done) Completed Switch Table feature\
 (Done) Implemented doBetFlags in MenuBetting\

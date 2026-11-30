@@ -34,5 +34,6 @@ var searchData=
   ['dontpass_31',['DontPass',['../classCui_1_1CuiUtils.html#ac3570d034fd1d230278d915fbd5ebc3eac50f72b6d79cf5cdaf28235c0f903371',1,'Cui::CuiUtils::DontPass'],['../group__free.html#gga7182e663179cba6d21c5a6619ffc4c84ac50f72b6d79cf5cdaf28235c0f903371',1,'DontPass:&#160;EnumBetName.h']]],
   ['dontpassodds_32',['DontPassOdds',['../classCui_1_1CuiUtils.html#ac3570d034fd1d230278d915fbd5ebc3eae015cc2ea42df33d4f332f697a0802fe',1,'Cui::CuiUtils']]],
   ['down_33',['Down',['../structCraps_1_1TableRules.html#aad6d4556e8922496865bf06aa77fb994a08a38277b0309070706f6652eeae9a53',1,'Craps::TableRules']]],
-  ['draw_34',['Draw',['../namespaceCui.html#adb03d7c06b3a5eceef297ac7693d61eca2d03c2d5a7ec65ef4619e0582c272ec2',1,'Cui']]]
+  ['draw_34',['Draw',['../namespaceCui.html#adb03d7c06b3a5eceef297ac7693d61eca2d03c2d5a7ec65ef4619e0582c272ec2',1,'Cui']]],
+  ['drought_35',['Drought',['../namespaceCraps.html#a6d61b8a0c224dec6ef11be2dea4870e0aeb851d8734999927589c75fde9f5910e',1,'Craps']]]
 ];

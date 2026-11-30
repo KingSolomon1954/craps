@@ -770,6 +770,8 @@ void
 CrapsTable::rollDice()
 {
     declareBettingClosed();
+    const PlayerId shooterId = pCurrentShooter_ ? pCurrentShooter_->getPlayerId()
+                                                : PlayerId();
     throwDice();
     bumpRecentRolls(dice_);
     currentStats_.recordDiceRoll(point_, dice_);
@@ -782,7 +784,32 @@ CrapsTable::rollDice()
     }
     advanceState();            // Updates point, updates shooter
     lastRollStats_.rollCount = getNumRolls();
+    publishRecords(shooterId);
     declareBettingOpen();
+}
+
+//----------------------------------------------------------------
+
+//----------------------------------------------------------------
+//
+// Say which streaks beat a record on this roll. The shooter is the one
+// who threw, not the one who is next.
+//
+void
+CrapsTable::publishRecords(const PlayerId& shooterId)
+{
+    for (const auto& rb : recordWatch_.update(currentStats_.rollStats,
+                                              alltimeStats_.rollStats))
+    {
+        Ctrl::UslRecordBroken ev;
+        ev.kind      = rb.kind;
+        ev.number    = rb.number;
+        ev.length    = rb.length;
+        ev.scope     = rb.scope;
+        ev.ended     = rb.ended;
+        ev.shooterId = shooterId;
+        Gen::EventManager::instance().publish(ev);
+    }
 }
 
 //----------------------------------------------------------------
@@ -1247,6 +1274,7 @@ CrapsTable::resetStats()
 {
     recentRolls_.clear();
     currentStats_.reset();
+    recordWatch_.reset();
     houseBank_.resetStats();
 }
 

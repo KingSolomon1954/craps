@@ -27,6 +27,23 @@ Counter::repeats() const
 
 //-----------------------------------------------------------------
 
+unsigned
+Counter::run() const
+{
+    return armed ? curRepeats + 1 : 0;
+}
+
+//-----------------------------------------------------------------
+
+unsigned
+Counter::longest() const
+{
+    if (maxRepeats > 0) return maxRepeats + 1;
+    return (armed || count_ > 0) ? 1 : 0;
+}
+
+//-----------------------------------------------------------------
+
 void
 Counter::bump()
 {
@@ -134,6 +151,7 @@ RollStats::reset()
     {
         numberCounts[i].reset();
         pointNumberCounts[i].reset();
+        droughts[i].reset();
     }
 
     for (unsigned i : {4, 5, 6, 8, 9, 10})
@@ -170,6 +188,9 @@ RollStats::reset()
     elevensOnComeOutRoll.reset();
     twelvesOnComeOutRoll.reset();
     crapsOnComeOutRoll.reset();
+    passLineWins.reset();
+    passLineLose.reset();
+    pointsMadeInHand.reset();
     pointRepeaters.reset();
     placeRepeaters.reset();
 }
@@ -183,6 +204,7 @@ RollStats::merge(const RollStats& session)
     {
         numberCounts[i].merge(session.numberCounts[i]);
         pointNumberCounts[i].merge(session.pointNumberCounts[i]);
+        droughts[i].merge(session.droughts[i]);
     }
 
     for (unsigned i : {4, 5, 6, 8, 9, 10})
@@ -219,6 +241,9 @@ RollStats::merge(const RollStats& session)
     elevensOnComeOutRoll.merge(session.elevensOnComeOutRoll);
     twelvesOnComeOutRoll.merge(session.twelvesOnComeOutRoll);
     crapsOnComeOutRoll.merge(session.crapsOnComeOutRoll);
+    passLineWins.merge(session.passLineWins);
+    passLineLose.merge(session.passLineLose);
+    pointsMadeInHand.merge(session.pointsMadeInHand);
     pointRepeaters.merge(session.pointRepeaters);
     placeRepeaters.merge(session.placeRepeaters);
 }
@@ -338,6 +363,11 @@ RollStats::singleCountsToYAML(YAML::Node& node) const
     node["elevensOnComeOutRoll"] = elevensOnComeOutRoll.toYAML();
     node["twelvesOnComeOutRoll"] = twelvesOnComeOutRoll.toYAML();
     node["crapsOnComeOutRoll"]   = crapsOnComeOutRoll.toYAML();
+    node["passLineWins"]         = passLineWins.toYAML();
+    node["passLineLose"]         = passLineLose.toYAML();
+    node["pointsMadeInHand"]     = pointsMadeInHand.toYAML();
+    for (unsigned i = 2; i <= 12; ++i)
+        node["droughts"][std::to_string(i)] = droughts[i].toYAML();
 }
     
 //-----------------------------------------------------------------
@@ -433,6 +463,25 @@ RollStats::singleCountsFromYAML(const YAML::Node& node)
     elevensOnComeOutRoll.fromYAML(node["elevensOnComeOutRoll"]);
     twelvesOnComeOutRoll.fromYAML(node["twelvesOnComeOutRoll"]);
     crapsOnComeOutRoll.fromYAML  (node["crapsOnComeOutRoll"]);
+
+    // The "longest" counters came later. Files saved before them lack
+    // these keys, so start those from zero rather than fail.
+    auto optional = [](Counter& counter, const YAML::Node& n)
+    {
+        if (n.IsDefined() && n.IsMap()) counter.fromYAML(n);
+        else                            counter.reset();
+    };
+    optional(passLineWins,     node["passLineWins"]);
+    optional(passLineLose,     node["passLineLose"]);
+    optional(pointsMadeInHand, node["pointsMadeInHand"]);
+    const YAML::Node droughtNode = node["droughts"];
+    for (unsigned i = 2; i <= 12; ++i)
+    {
+        // Indexing a missing node throws, so ask first
+        optional(droughts[i], droughtNode.IsDefined()
+                                  ? droughtNode[std::to_string(i)]
+                                  : YAML::Node());
+    }
 }
 
 //-----------------------------------------------------------------

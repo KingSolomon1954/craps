@@ -200,6 +200,18 @@ CuiReceiver::CuiReceiver()
             this->onRollHistoryFormatChanged(ev);
         });
 
+    Gen::EventManager::instance().subscribe<Ctrl::UslRecordBroken>(
+        [this](const Ctrl::UslRecordBroken& ev)
+        {
+            this->onRecordBroken(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::UslGameMessage>(
+        [this](const Ctrl::UslGameMessage& ev)
+        {
+            this->onGameMessage(ev);
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::UslBetRemoved>(
         [this](const Ctrl::UslBetRemoved& ev)
         {
@@ -486,6 +498,26 @@ CuiReceiver::onRollHistoryFormatChanged(
     const Ctrl::UslRollHistoryFormatChanged& ev) const
 {
     LOG_TRACE("CuiReceiver::onRollHistoryFormatChanged()");
+    WorkOrderEvent wo{.event = ev};
+    CuiThread::instance().enqueueWork(std::move(wo));
+}
+
+//----------------------------------------------------------------
+
+void
+CuiReceiver::onRecordBroken(const Ctrl::UslRecordBroken& ev) const
+{
+    LOG_TRACE("CuiReceiver::onRecordBroken()");
+    WorkOrderEvent wo{.event = ev};
+    CuiThread::instance().enqueueWork(std::move(wo));
+}
+
+//----------------------------------------------------------------
+
+void
+CuiReceiver::onGameMessage(const Ctrl::UslGameMessage& ev) const
+{
+    LOG_TRACE("CuiReceiver::onGameMessage()");
     WorkOrderEvent wo{.event = ev};
     CuiThread::instance().enqueueWork(std::move(wo));
 }

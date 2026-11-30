@@ -9,11 +9,15 @@ var searchData=
   ['betexecutor_2eh_6',['BetExecutor.h',['../BetExecutor_8h.html',1,'']]],
   ['betflags_2ecpp_7',['BetFlags.cpp',['../BetFlags_8cpp.html',1,'']]],
   ['betflags_2eh_8',['BetFlags.h',['../BetFlags_8h.html',1,'']]],
-  ['betspec_2ecpp_9',['BetSpec.cpp',['../BetSpec_8cpp.html',1,'']]],
-  ['betspec_2eh_10',['BetSpec.h',['../BetSpec_8h.html',1,'']]],
-  ['betstats_2ecpp_11',['BetStats.cpp',['../BetStats_8cpp.html',1,'']]],
-  ['betstats_2eh_12',['BetStats.h',['../BetStats_8h.html',1,'']]],
-  ['buddyfollow_2eh_13',['BuddyFollow.h',['../BuddyFollow_8h.html',1,'']]],
-  ['buildinfo_2ecpp_14',['BuildInfo.cpp',['../BuildInfo_8cpp.html',1,'']]],
-  ['buildinfo_2eh_15',['BuildInfo.h',['../BuildInfo_8h.html',1,'']]]
+  ['betflagsoperation_2ecpp_9',['BetFlagsOperation.cpp',['../BetFlagsOperation_8cpp.html',1,'']]],
+  ['betflagsoperation_2eh_10',['BetFlagsOperation.h',['../BetFlagsOperation_8h.html',1,'']]],
+  ['betoperations_2ecpp_11',['BetOperations.cpp',['../BetOperations_8cpp.html',1,'']]],
+  ['betoperations_2eh_12',['BetOperations.h',['../BetOperations_8h.html',1,'']]],
+  ['betspec_2ecpp_13',['BetSpec.cpp',['../BetSpec_8cpp.html',1,'']]],
+  ['betspec_2eh_14',['BetSpec.h',['../BetSpec_8h.html',1,'']]],
+  ['betstats_2ecpp_15',['BetStats.cpp',['../BetStats_8cpp.html',1,'']]],
+  ['betstats_2eh_16',['BetStats.h',['../BetStats_8h.html',1,'']]],
+  ['buddyfollow_2eh_17',['BuddyFollow.h',['../BuddyFollow_8h.html',1,'']]],
+  ['buildinfo_2ecpp_18',['BuildInfo.cpp',['../BuildInfo_8cpp.html',1,'']]],
+  ['buildinfo_2eh_19',['BuildInfo.h',['../BuildInfo_8h.html',1,'']]]
 ];

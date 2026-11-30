@@ -26,6 +26,7 @@ TableStats::recordDiceRoll(unsigned point, const Dice& dice)
 
     disarmSomeCounts (point, roll);
     countDiceNumbers (roll);
+    countDroughts    (roll);
     countRepeaters   (point, roll);
     countPointNumbers(point, roll);
     countComeOutRolls(point);
@@ -65,6 +66,37 @@ TableStats::countDiceNumbers(unsigned roll)
             rollStats.numberCounts[i].disarm();
         }
     }
+}
+
+//-----------------------------------------------------------------
+//
+// For each number, the run of rolls since it last appeared.
+//
+void
+TableStats::countDroughts(unsigned roll)
+{
+    for (unsigned i = 2; i < 13; i++)
+    {
+        if (i == roll) rollStats.droughts[i].disarm();
+        else           rollStats.droughts[i].bump();
+    }
+}
+
+//-----------------------------------------------------------------
+//
+// Pass line decisions in a row. A 12 on the come out is a loss for
+// the pass line.
+//
+void
+TableStats::bumpPassWin()
+{
+    rollStats.passLineWins.bump(); rollStats.passLineLose.disarm();
+}
+
+void
+TableStats::bumpPassLose()
+{
+    rollStats.passLineLose.bump(); rollStats.passLineWins.disarm();
 }
 
 //-----------------------------------------------------------------
@@ -260,6 +292,7 @@ TableStats::update2(unsigned point)
         rollStats.twosOnComeOutRoll.bump();  // see disarmSomeCounts()
         rollStats.crapsOnComeOutRoll.bump(); // see disarmSomeCounts()
         rollStats.passLoseComeOut.bump(); rollStats.passWinsComeOut.disarm();
+        bumpPassLose();
         rollStats.dontPassWinsComeOut.bump(); rollStats.dontPassLoseComeOut.disarm();
     }
     else
@@ -279,6 +312,7 @@ TableStats::update3(unsigned point)
         rollStats.threesOnComeOutRoll.bump(); // see disarmSomeCounts()
         rollStats.crapsOnComeOutRoll.bump();  // see disarmSomeCounts()
         rollStats.passLoseComeOut.bump(); rollStats.passWinsComeOut.disarm();
+        bumpPassLose();
         rollStats.dontPassWinsComeOut.bump(); rollStats.dontPassLoseComeOut.disarm();
     }
     else
@@ -298,11 +332,14 @@ TableStats::update7(unsigned point)
         rollStats.passWinsComeOut.bump();     rollStats.passLoseComeOut.disarm();
         rollStats.dontPassLoseComeOut.bump(); rollStats.dontPassWinsComeOut.disarm();
         rollStats.sevensOnComeOutRoll.bump(); // see disarmSomeCounts()
+        bumpPassWin();
     }
     else
     {
         countPassLinePntLose(point);
         countDontPassPntWins(point);
+        bumpPassLose();
+        rollStats.pointsMadeInHand.disarm();  // The hand is over
         rollStats.comeWinsComeOut.bump();     rollStats.comeLoseComeOut.disarm();
         rollStats.dontComeLoseComeOut.bump(); rollStats.dontComeWinsComeOut.disarm();
 
@@ -333,6 +370,7 @@ TableStats::update11(unsigned point)
     if (point == 0)
     {
         rollStats.elevensOnComeOutRoll.bump();  // see disarmSomeCounts()
+        bumpPassWin();
         rollStats.passWinsComeOut.bump(); rollStats.passLoseComeOut.disarm();
         rollStats.dontPassLoseComeOut.bump(); rollStats.dontPassWinsComeOut.disarm();
     }
@@ -353,6 +391,7 @@ TableStats::update12(unsigned point)
         rollStats.twelvesOnComeOutRoll.bump(); // see disarmSomeCounts()
         rollStats.crapsOnComeOutRoll.bump();   // see disarmSomeCounts()
         rollStats.passLoseComeOut.bump(); rollStats.passWinsComeOut.disarm();
+        bumpPassLose();
         rollStats.dontPassLoseComeOut.disarm(); // dontPassWin.bump();  // push
     }
     else
@@ -371,6 +410,8 @@ TableStats::updatePointRoll(unsigned point, unsigned roll)
     {
         countPassLinePntWins(roll);
         countDontPassPntLose(roll);
+        bumpPassWin();
+        rollStats.pointsMadeInHand.bump();
         rollStats.sevenOuts.disarm();
     }
     countComePntWins(point, roll);
