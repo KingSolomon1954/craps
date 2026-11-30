@@ -13,10 +13,12 @@ var searchData=
   ['playermanager_2eh_10',['PlayerManager.h',['../PlayerManager_8h.html',1,'']]],
   ['playermanifest_2ecpp_11',['PlayerManifest.cpp',['../PlayerManifest_8cpp.html',1,'']]],
   ['playermanifest_2eh_12',['PlayerManifest.h',['../PlayerManifest_8h.html',1,'']]],
-  ['playerprefs_2ecpp_13',['PlayerPrefs.cpp',['../PlayerPrefs_8cpp.html',1,'']]],
-  ['playerprefs_2eh_14',['PlayerPrefs.h',['../PlayerPrefs_8h.html',1,'']]],
-  ['playerstats_2ecpp_15',['PlayerStats.cpp',['../PlayerStats_8cpp.html',1,'']]],
-  ['playerstats_2eh_16',['PlayerStats.h',['../PlayerStats_8h.html',1,'']]],
-  ['properties_2ecpp_17',['Properties.cpp',['../Properties_8cpp.html',1,'']]],
-  ['properties_2eh_18',['Properties.h',['../Properties_8h.html',1,'']]]
+  ['playeroperations_2ecpp_13',['PlayerOperations.cpp',['../PlayerOperations_8cpp.html',1,'']]],
+  ['playeroperations_2eh_14',['PlayerOperations.h',['../PlayerOperations_8h.html',1,'']]],
+  ['playerprefs_2ecpp_15',['PlayerPrefs.cpp',['../PlayerPrefs_8cpp.html',1,'']]],
+  ['playerprefs_2eh_16',['PlayerPrefs.h',['../PlayerPrefs_8h.html',1,'']]],
+  ['playerstats_2ecpp_17',['PlayerStats.cpp',['../PlayerStats_8cpp.html',1,'']]],
+  ['playerstats_2eh_18',['PlayerStats.h',['../PlayerStats_8h.html',1,'']]],
+  ['properties_2ecpp_19',['Properties.cpp',['../Properties_8cpp.html',1,'']]],
+  ['properties_2eh_20',['Properties.h',['../Properties_8h.html',1,'']]]
 ];

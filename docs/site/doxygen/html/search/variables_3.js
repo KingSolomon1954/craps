@@ -20,5 +20,6 @@ var searchData=
   ['dontpasspntcnts_17',['dontPassPntCnts',['../classCraps_1_1RollStats.html#ada871dc89ba9a29cff60b43a936569c8',1,'Craps::RollStats']]],
   ['dontpassstr_18',['DontPassStr',['../EnumBetName_8cpp.html#a94ad7aa66c86e3d0af5251ce5d8f345c',1,'EnumBetName.cpp']]],
   ['dontpasswinscomeout_19',['dontPassWinsComeOut',['../classCraps_1_1RollStats.html#afa3916f1274267e772be2ab6e923a0a1',1,'Craps::RollStats']]],
-  ['duration_20',['duration',['../structCraps_1_1SessionHistory_1_1Summary.html#ac9d8480462fba126e1aef3502a4ebbcf',1,'Craps::SessionHistory::Summary']]]
+  ['droughts_20',['droughts',['../classCraps_1_1RollStats.html#a6e44baab03f3cc15cda7d321afd6b5f2',1,'Craps::RollStats']]],
+  ['duration_21',['duration',['../structCraps_1_1SessionHistory_1_1Summary.html#ac9d8480462fba126e1aef3502a4ebbcf',1,'Craps::SessionHistory::Summary']]]
 ];

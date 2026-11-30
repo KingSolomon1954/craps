@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lastfills_0',['LastFills',['../classCtrl_1_1LastFill.html#a9f1ebde1375a6d28e806a4ba6ce0667c',1,'Ctrl::LastFill']]]
+  ['info_0',['Info',['../classCui_1_1PlayerOperation.html#aa2f739ef7ad568ed8d1546c07036cc23',1,'Cui::PlayerOperation']]]
 ];

@@ -183,6 +183,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#purpose">Purpose</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#use-cases">Use Cases</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#responsibilities">Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operation-crc-card">Operation CRC Card</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operations">Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-an-operation">Adding an Operation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#collaborators">Collaborators</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#operating-constraints">Operating Constraints</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#completion">Completion</a></li>
@@ -199,6 +202,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#windowplayerarea-crc-card">WindowPlayerArea CRC Card</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#windowanimation-crc-card">WindowAnimation CRC Card</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#colormanager-crc-card">ColorManager CRC Card</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#windowmessagearea-crc-card">WindowMessageArea CRC Card</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#graphical-user-interface">Graphical User Interface</a><ul>
@@ -275,6 +279,16 @@
 <li class="toctree-l4"><a class="reference internal" href="#table-switch-rules">Table Switch Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#table-switch-persistence">Table Switch Persistence</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#table-switch-related-features">Table Switch Related Features</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#message-area">Message Area</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-purpose">Message Area Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-behavior">Message Area Behavior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-participants">Message Area Participants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-api">Message Area API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-contents">Message Area Contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-rules-for-callers">Message Area Rules for Callers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#message-area-future-work">Message Area Future Work</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#statistics">Statistics</a></li>
@@ -426,28 +440,29 @@ engineers may find it useful.</p>
 <li><p><a class="reference internal" href="#undo-of-bet-changes" id="id37">Undo of Bet Changes</a></p></li>
 <li><p><a class="reference internal" href="#players-and-buddies" id="id38">Players and Buddies</a></p></li>
 <li><p><a class="reference internal" href="#table-switching" id="id39">Table Switching</a></p></li>
-<li><p><a class="reference internal" href="#statistics" id="id40">Statistics</a></p></li>
+<li><p><a class="reference internal" href="#message-area" id="id40">Message Area</a></p></li>
+<li><p><a class="reference internal" href="#statistics" id="id41">Statistics</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#library-general" id="id41">Library General</a></p>
+<li><p><a class="reference internal" href="#library-general" id="id42">Library General</a></p>
 <ul>
-<li><p><a class="reference internal" href="#other-classes-in-lib-gen" id="id42">Other Classes in lib-gen</a></p></li>
-<li><p><a class="reference internal" href="#errorpass" id="id43">ErrorPass</a></p></li>
-<li><p><a class="reference internal" href="#eventmanager" id="id44">EventManager</a></p></li>
-<li><p><a class="reference internal" href="#logger" id="id45">Logger</a></p></li>
-<li><p><a class="reference internal" href="#timermanager" id="id46">TimerManager</a></p></li>
-<li><p><a class="reference internal" href="#multilayerconfig" id="id47">MultiLayerConfig</a></p></li>
+<li><p><a class="reference internal" href="#other-classes-in-lib-gen" id="id43">Other Classes in lib-gen</a></p></li>
+<li><p><a class="reference internal" href="#errorpass" id="id44">ErrorPass</a></p></li>
+<li><p><a class="reference internal" href="#eventmanager" id="id45">EventManager</a></p></li>
+<li><p><a class="reference internal" href="#logger" id="id46">Logger</a></p></li>
+<li><p><a class="reference internal" href="#timermanager" id="id47">TimerManager</a></p></li>
+<li><p><a class="reference internal" href="#multilayerconfig" id="id48">MultiLayerConfig</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#collateral-design" id="id48">Collateral Design</a></p>
+<li><p><a class="reference internal" href="#collateral-design" id="id49">Collateral Design</a></p>
 <ul>
-<li><p><a class="reference internal" href="#language" id="id49">Language</a></p></li>
-<li><p><a class="reference internal" href="#building" id="id50">Building</a></p></li>
-<li><p><a class="reference internal" href="#cots" id="id51">COTS</a></p></li>
-<li><p><a class="reference internal" href="#packaging" id="id52">Packaging</a></p></li>
-<li><p><a class="reference internal" href="#automated-unit-testing" id="id53">Automated Unit Testing</a></p></li>
-<li><p><a class="reference internal" href="#automated-component-testing" id="id54">Automated Component Testing</a></p></li>
-<li><p><a class="reference internal" href="#automated-integration-testing" id="id55">Automated Integration Testing</a></p></li>
+<li><p><a class="reference internal" href="#language" id="id50">Language</a></p></li>
+<li><p><a class="reference internal" href="#building" id="id51">Building</a></p></li>
+<li><p><a class="reference internal" href="#cots" id="id52">COTS</a></p></li>
+<li><p><a class="reference internal" href="#packaging" id="id53">Packaging</a></p></li>
+<li><p><a class="reference internal" href="#automated-unit-testing" id="id54">Automated Unit Testing</a></p></li>
+<li><p><a class="reference internal" href="#automated-component-testing" id="id55">Automated Component Testing</a></p></li>
+<li><p><a class="reference internal" href="#automated-integration-testing" id="id56">Automated Integration Testing</a></p></li>
 </ul>
 </li>
 </ul>
@@ -1791,6 +1806,16 @@ against it.</p>
 part, and the money that moved.</p></li>
 <li><p><strong>Count the dice:</strong> every number, the numbers that were points, the
 repeats of a number before a seven, and the hardway wins.</p></li>
+<li><p><strong>Keep the longest streaks:</strong> the most times in a row each number was
+rolled, the most rolls by one shooter, the most hardway wins in a row for
+each hardway number, the longest drought for each number, the most pass
+line wins or losses in a row, and the most points made by one shooter.
+Each is a <code class="docutils literal notranslate"><span class="pre">Counter</span></code>: <code class="docutils literal notranslate"><span class="pre">run()</span></code> is the streak in progress and
+<code class="docutils literal notranslate"><span class="pre">longest()</span></code> is the record.</p></li>
+<li><p><strong>Notice records.</strong> <code class="docutils literal notranslate"><span class="pre">RecordWatch</span></code> compares the streaks in progress with
+the session and all-time records after each roll, and <code class="docutils literal notranslate"><span class="pre">CrapsTable</span></code>
+publishes <code class="docutils literal notranslate"><span class="pre">UslRecordBroken</span></code> for each one that beats a record. See
+<a class="reference internal" href="#message-area-contents"><span class="std std-ref">Message Area Contents</span></a>.</p></li>
 <li><p><strong>Keep two sets:</strong> the current session, and all time. A session is merged
 into the all-time set when it ends.</p></li>
 <li><p><strong>Keep a history of sessions,</strong> up to a limit.</p></li>
@@ -2383,49 +2408,174 @@ refreshes the colors and the panels that show players.</p></li>
 <h3><a class="toc-backref" href="#id29" role="doc-backlink">OperationManager CRC Card</a><a class="headerlink" href="#operationmanager-crc-card" title="Link to this heading"></a></h3>
 <section id="purpose">
 <h4>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> coordinates the lifecycle of multi-stage user operations in the CUI.</p>
-<p>An operation represents a user-initiated task that may involve navigating a chain of menus, obtaining user confirmation, issuing an asynchronous request to the Craps Engine, processing the corresponding response, and presenting any resulting errors.</p>
-<p>The manager maintains the state of the active operation and determines what action should occur as the operation progresses through its stages.</p>
-<p>Although betting is a primary use case, <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> is not specific to betting. It supports any CUI operation that requires coordinated interaction across menus, dialogs, and asynchronous request/response events.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> runs the multi-stage tasks that the person starts from
+the CUI, one at a time.</p>
+<p>A task, called an <strong>operation</strong>, may involve navigating a chain of menus and
+dialogs, obtaining the person’s confirmation, issuing an asynchronous request
+to the Craps Engine, processing the corresponding response, and presenting
+any resulting error.</p>
+<p>The work is split in two:</p>
+<ul class="simple">
+<li><p>Each operation is its own class, derived from <code class="docutils literal notranslate"><span class="pre">Operation</span></code>, in
+<code class="docutils literal notranslate"><span class="pre">lib-cui/src/operations/</span></code>. It knows its own steps, what to show next, and
+what request to send. It exists only while its operation is running.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> starts an operation, remembers what it is waiting for,
+and hands it each dialog answer and each response. It knows nothing of what
+any operation does.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> is not specific to betting. It supports any CUI
+operation that needs coordinated interaction across menus, dialogs and
+asynchronous request/response events.</p>
 </section>
 <section id="use-cases">
 <h4>Use Cases<a class="headerlink" href="#use-cases" title="Link to this heading"></a></h4>
 <section id="making-a-bet">
 <h5>Making a bet<a class="headerlink" href="#making-a-bet" title="Link to this heading"></a></h5>
-<p>A player navigates through one or more betting menus to configure a bet. When the player has completed the required selections, the CUI issues a <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code> request event to the Craps Engine.</p>
-<p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> tracks the operation, associates the request with its eventual response, and determines the next action based on the result.</p>
+<p>A player navigates through one or more betting menus to configure a bet. When
+the player has completed the required selections, the menu calls
+<code class="docutils literal notranslate"><span class="pre">OperationManager::makeBet()</span></code>, which starts a <code class="docutils literal notranslate"><span class="pre">MakeBetOperation</span></code>. The
+operation issues a <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code> request event to the Craps Engine and waits.</p>
 <ul class="simple">
-<li><p><strong>Success:</strong> The betting menu chain is unwound, returning the player to the appropriate underlying screen.</p></li>
-<li><p><strong>Failure:</strong> An error dialog is presented. After the player acknowledges the error, the error dialog is dismissed and the betting menu chain is unwound or otherwise restored according to the intended interaction.</p></li>
+<li><p><strong>Success:</strong> The betting menu chain is unwound, returning the player to the
+appropriate underlying screen, and the operation finishes.</p></li>
+<li><p><strong>Failure:</strong> An error dialog is presented. After the player acknowledges the
+error, the operation finishes and the player is left where the operation
+says: for a bet, back at the table.</p></li>
 </ul>
 </section>
 <section id="quitting-the-game">
 <h5>Quitting the game<a class="headerlink" href="#quitting-the-game" title="Link to this heading"></a></h5>
-<p>When the player requests to quit, the CUI presents a <code class="docutils literal notranslate"><span class="pre">DialogConfirmation</span></code>. The manager associates the confirmation response with the pending quit operation.</p>
+<p>When the player requests to quit, the menu calls
+<code class="docutils literal notranslate"><span class="pre">OperationManager::confirmQuit()</span></code>. A <code class="docutils literal notranslate"><span class="pre">QuitOperation</span></code> presents a
+<code class="docutils literal notranslate"><span class="pre">DialogConfirm</span></code>.</p>
 <ul class="simple">
-<li><p><strong>Confirmed:</strong> The manager initiates the quit request by publishing the appropriate asynchronous request event.</p></li>
-<li><p><strong>Cancelled:</strong> The operation is abandoned, and the player returns to the preceding interface without issuing the quit request.</p></li>
+<li><p><strong>Confirmed:</strong> The operation publishes the quit request.</p></li>
+<li><p><strong>Cancelled:</strong> The operation finishes without issuing the request, and the
+player returns to the preceding screen.</p></li>
 </ul>
-<p>Other operations requiring confirmation or multi-stage interaction follow the same general pattern.</p>
+<p>Other operations follow the same pattern.</p>
 </section>
 </section>
 <section id="responsibilities">
 <h4>Responsibilities<a class="headerlink" href="#responsibilities" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><strong>Track the active operation.</strong> Maintain the identity, type, and current stage of the operation in progress.</p></li>
-<li><p><strong>Coordinate multi-stage workflows.</strong> Track progress through menu selection, confirmation, request submission, response processing, error acknowledgement, and completion as applicable.</p></li>
-<li><p><strong>Initiate asynchronous requests.</strong> Publish the appropriate request event when the operation reaches the stage at which the request should be issued. For example, publish <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code> when a bet has been fully configured.</p></li>
-<li><p><strong>Correlate requests and responses.</strong> Retain the correlation ID and any necessary operation context so that an incoming response event can be matched to the active request and operation.</p></li>
-<li><p><strong>Process operation results.</strong> Determine whether the response indicates success or failure and advance the operation accordingly.</p></li>
-<li><p><strong>Coordinate error handling.</strong> On failure, request presentation of the appropriate error dialog, retain the operation context while the dialog is active, and process the player’s acknowledgement.</p></li>
-<li><p><strong>Manage surface-stack transitions.</strong> Initiate the appropriate dismissal or unwinding of menus and dialogs when the operation succeeds, is cancelled, or finishes error handling. Leave actual surface-stack manipulation to <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code>.</p></li>
-<li><p><strong>Handle confirmation outcomes.</strong> Associate confirmation responses with the operation that requested them and proceed according to the player’s decision.</p></li>
-<li><p><strong>Complete or cancel operations.</strong> Release the active operation’s state when its lifecycle has finished, ensuring that subsequent operations can begin.</p></li>
+<li><p><strong>Start an operation.</strong> Make the <code class="docutils literal notranslate"><span class="pre">Operation</span></code> the menu asked for, if none
+is running, and tell it to start.</p></li>
+<li><p><strong>Track what it is waiting for.</strong> Hold the stage (a response, a pick, a text
+entry, a confirmation or an error acknowledgement) and the correlation ID
+of the request in flight.</p></li>
+<li><p><strong>Pass on dialog answers.</strong> Hand a pick, a text, a confirmation or an
+error acknowledgement to the running operation, if it is the kind of answer
+it is waiting for.</p></li>
+<li><p><strong>Correlate requests and responses.</strong> Pass a response to the running
+operation only if it carries the correlation ID of the request in flight.
+Anything else is logged and ignored.</p></li>
+<li><p><strong>Show errors and notices.</strong> Present the error dialog or the notice an
+operation asks for.</p></li>
+<li><p><strong>Release finished operations.</strong> Keep the one that has just finished until
+the hook that finished it returns, then drop it when the next one starts.</p></li>
+<li><p><strong>Keep the AutoOdds status line.</strong> The one piece of state that does not
+belong to an operation.</p></li>
 </ul>
+</section>
+<section id="operation-crc-card">
+<h4>Operation CRC Card<a class="headerlink" href="#operation-crc-card" title="Link to this heading"></a></h4>
+<p>One multi-stage task, from the first dialog to the last.</p>
+<p><strong>Responsibilities</strong></p>
+<ul class="simple">
+<li><p><strong>Say what the first dialog is</strong> (<code class="docutils literal notranslate"><span class="pre">start()</span></code>).</p></li>
+<li><p><strong>Decide what each answer means</strong> and what comes next: another dialog, a
+request, a notice or the end. It overrides only the hooks its task can
+receive: <code class="docutils literal notranslate"><span class="pre">onPick</span></code>, <code class="docutils literal notranslate"><span class="pre">onText</span></code>, <code class="docutils literal notranslate"><span class="pre">onConfirm</span></code>, <code class="docutils literal notranslate"><span class="pre">onQuickBetsChoice</span></code>,
+<code class="docutils literal notranslate"><span class="pre">onErrorAcknowledged</span></code> and the <code class="docutils literal notranslate"><span class="pre">onRsp</span></code> hook for each response.</p></li>
+<li><p><strong>Own its state.</strong> The choices offered, the step it is on and what the
+person has picked are members of the operation, so a finished operation
+leaves nothing behind.</p></li>
+<li><p><strong>Say where the person is left</strong> after success, cancel and error: back on
+the menu that started it, or unwound to the table.</p></li>
+</ul>
+<p>An operation reaches the screen only through the helpers the base class
+provides (<code class="docutils literal notranslate"><span class="pre">pickFrom</span></code>, <code class="docutils literal notranslate"><span class="pre">askText</span></code>, <code class="docutils literal notranslate"><span class="pre">askConfirmation</span></code>, <code class="docutils literal notranslate"><span class="pre">showError</span></code>,
+<code class="docutils literal notranslate"><span class="pre">showNotice</span></code>, <code class="docutils literal notranslate"><span class="pre">awaitResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">finish</span></code> and <code class="docutils literal notranslate"><span class="pre">finishAtRoot</span></code>). A hook
+that is not overridden logs a warning and ignores the response, or ends the
+operation if it is a dialog answer, so that the person is never left stuck.</p>
+<p><strong>Collaborators</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code>: starts it and passes it what happens</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CuiSender</span></code>: publishes its request</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CrapsReaders</span></code>: what it needs to know to offer choices</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code>: unwinds the menus</p></li>
+<li><p>The dialogs: <code class="docutils literal notranslate"><span class="pre">DialogPicker</span></code>, <code class="docutils literal notranslate"><span class="pre">DialogTextInput</span></code>, <code class="docutils literal notranslate"><span class="pre">DialogConfirm</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DialogError</span></code></p></li>
+</ul>
+</section>
+<section id="operations">
+<h4>Operations<a class="headerlink" href="#operations" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Started from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MakeBetOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoveBetOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">UndoBetOperation</span></code></p></td>
+<td><p>The betting menus and <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code>. See <a class="reference internal" href="#betting"><span class="std std-ref">Betting</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BetFlagsOperation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MenuBetFlags</span></code>. See <a class="reference internal" href="#bet-flags"><span class="std std-ref">Bet Flags</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ApplyQuickBetsOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">SaveToQuickBetsOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ManageQuickBetsOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">ConfigureAutoOddsOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SetAutoOddsOperation</span></code></p></td>
+<td><p>The betting menu, <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code> and <code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code>. See
+<a class="reference internal" href="#bet-automation"><span class="std std-ref">Bet Automation</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ShowPlayersOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">SwitchPlayerOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">RenamePlayerOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">CreatePlayerOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DeletePlayerOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">BuddyJoinsOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BuddyLeavesOperation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MenuPlayers</span></code>. See <a class="reference internal" href="#players-and-buddies"><span class="std std-ref">Players and Buddies</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ListTablesOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">SwitchTableOperation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MenuTable</span></code>. See <a class="reference internal" href="#table-switching"><span class="std std-ref">Table Switching</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BuddyFollowOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">AnimationSpeedOperation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">RollHistoryFormatOperation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QuitOperation</span></code></p></td>
+<td><p>The main menu.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="adding-an-operation">
+<h4>Adding an Operation<a class="headerlink" href="#adding-an-operation" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Derive a class from <code class="docutils literal notranslate"><span class="pre">Operation</span></code>, in a header under
+<code class="docutils literal notranslate"><span class="pre">include/cui/operations/</span></code> and a source file under <code class="docutils literal notranslate"><span class="pre">src/operations/</span></code>,
+and add the source to <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">start()</span></code>, show the first dialog with <code class="docutils literal notranslate"><span class="pre">pickFrom()</span></code>, <code class="docutils literal notranslate"><span class="pre">askText()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">askConfirmation()</span></code>, or send the request with <code class="docutils literal notranslate"><span class="pre">awaitResponse()</span></code>.</p></li>
+<li><p>Override the hook for each answer the operation can receive. Keep each
+hook short: a <code class="docutils literal notranslate"><span class="pre">switch</span></code> on a <code class="docutils literal notranslate"><span class="pre">Step</span></code> that calls a method named for what
+it does.</p></li>
+<li><p>End with <code class="docutils literal notranslate"><span class="pre">finish()</span></code>, or <code class="docutils literal notranslate"><span class="pre">finishAtRoot()</span></code> to unwind to the table. Do
+not touch the manager’s state.</p></li>
+<li><p>Add a function to <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> that calls
+<code class="docutils literal notranslate"><span class="pre">begin(std::make_unique&lt;YourOperation&gt;())</span></code>.</p></li>
+<li><p>A new kind of response needs an <code class="docutils literal notranslate"><span class="pre">onRsp</span></code> hook in <code class="docutils literal notranslate"><span class="pre">Operation</span></code> and a
+forwarding function in <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code>, which names the hook once.</p></li>
+</ol>
 </section>
 <section id="collaborators">
 <h4>Collaborators<a class="headerlink" href="#collaborators" title="Link to this heading"></a></h4>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Operation</span></code> and its subclasses: the work that is started and run</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">CuiSender</span></code>: publishes the requests the operations issue</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WorkOrderDispatcher</span></code>: delivers the responses and results to it</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code>: pushes, pops and unwinds the menus and dialogs</p></li>
@@ -2433,24 +2583,23 @@ refreshes the colors and the panels that show players.</p></li>
 <li><p>Dialogs, such as <code class="docutils literal notranslate"><span class="pre">DialogPicker</span></code>, <code class="docutils literal notranslate"><span class="pre">DialogConfirm</span></code>, <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code>
 and <code class="docutils literal notranslate"><span class="pre">DialogError</span></code>: collect choices and confirmations, and report
 results</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">CrapsReaders</span></code>: what it needs to know to offer choices</p></li>
 </ul>
 </section>
 <section id="operating-constraints">
 <h4>Operating Constraints<a class="headerlink" href="#operating-constraints" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><strong>One active operation at a time.</strong> The CUI may have at most one operation managed by <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> in progress. A new operation must not overwrite or interfere with an existing operation.</p></li>
+<li><p><strong>One active operation at a time.</strong> The CUI may have at most one operation in progress. A request to start another is refused and does nothing.</p></li>
 <li><p><strong>Asynchronous request/response processing.</strong> Issuing a request does not imply that the operation has succeeded. The operation remains active until its result has been processed and any required follow-up interaction has completed.</p></li>
 <li><p><strong>Correlation-based response matching.</strong> A response must be associated with the request that produced it. Unmatched, stale, or unrelated responses must not advance or complete the active operation.</p></li>
 <li><p><strong>CUI thread ownership.</strong> All operation-state transitions and resulting CUI actions must respect the CUI’s thread-ownership rules. Incoming events from other threads must be routed to the CUI thread before they cause UI or operation-state changes.</p></li>
-<li><p><strong>Separation of responsibilities.</strong> <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> coordinates operations; menus collect choices; dialogs communicate information and collect confirmation or acknowledgement; <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code> manages the surface stack; and the Craps Engine executes game operations and reports their results.</p></li>
+<li><p><strong>Separation of responsibilities.</strong> <code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> starts operations and routes to them; each <code class="docutils literal notranslate"><span class="pre">Operation</span></code> decides what happens next; menus collect choices; dialogs communicate information and collect confirmation or acknowledgement; <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code> manages the surface stack; and the Craps Engine executes game operations and reports their results.</p></li>
 </ul>
 </section>
 <section id="completion">
 <h4>Completion<a class="headerlink" href="#completion" title="Link to this heading"></a></h4>
 <p>An operation is complete when its intended outcome has been reached and all required user interaction and CUI cleanup have finished.</p>
 <p>Depending on the operation, completion may follow a successful response, cancellation of a confirmation, or acknowledgement of an error.</p>
-<p>Once complete, the manager releases the operation’s state and becomes available to coordinate the next operation.</p>
+<p>Once complete, the operation is released and the manager is available to start the next one.</p>
 </section>
 </section>
 <section id="roll-history-and-roll-log">
@@ -2577,6 +2726,27 @@ table.</p></li>
 <li><p>The panels and dialogs: ask it for colors</p></li>
 </ul>
 </section>
+<section id="windowmessagearea-crc-card">
+<h4>WindowMessageArea CRC Card<a class="headerlink" href="#windowmessagearea-crc-card" title="Link to this heading"></a></h4>
+<p>The running commentary on the game, newest first.</p>
+<p><strong>Responsibilities</strong></p>
+<ul class="simple">
+<li><p><strong>Show messages</strong> in color, newest at the top, wrapping the few that
+are longer than a line.</p></li>
+<li><p><strong>Scroll</strong> with the arrow, page, Home and End keys.</p></li>
+<li><p><strong>Show where it is</strong> with arrows when there are lines out of view.</p></li>
+<li><p><strong>Accept messages</strong> from the CUI through <code class="docutils literal notranslate"><span class="pre">post()</span></code>. See
+<a class="reference internal" href="#message-area-api"><span class="std std-ref">Message Area API</span></a>.</p></li>
+</ul>
+<p><strong>Collaborators</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MessageLog</span></code>: keeps the messages, wraps them and holds the scroll position</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ScreenCrapsTable</span></code>: passes it the scroll keys</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WorkOrderDispatcher</span></code>: posts the Controller’s <code class="docutils literal notranslate"><span class="pre">UslGameMessage</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ColorManager</span></code>: the colors</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl::GameMessage</span></code>: what it shows</p></li>
+</ul>
+</section>
 </section>
 <section id="graphical-user-interface">
 <h3><a class="toc-backref" href="#id32" role="doc-backlink">Graphical User Interface</a><a class="headerlink" href="#graphical-user-interface" title="Link to this heading"></a></h3>
@@ -2646,9 +2816,10 @@ has been settled.</p></td>
 name, the pivot and the amount. They ask the table, through
 <code class="docutils literal notranslate"><span class="pre">CrapsReaders</span></code>, whether the bet is allowed and what the limits are, so
 the person is told early. They do not decide anything.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> runs the Make Bet, Remove Bet and Odds operations. It
-sends the request, waits for the matching response and unwinds the menus.
-See <a class="reference internal" href="#operationmanager-crc-card"><span class="std std-ref">OperationManager CRC Card</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> starts the Make Bet and Remove Bet operations
+(<code class="docutils literal notranslate"><span class="pre">MakeBetOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoveBetOperation</span></code>). Each sends its request,
+waits for the matching response and unwinds the menus. See
+<a class="reference internal" href="#operationmanager-crc-card"><span class="std std-ref">OperationManager CRC Card</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">EventHandler</span></code> answers <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code>, <code class="docutils literal notranslate"><span class="pre">ReqOddsBet</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ReqRemoveBet</span></code> and records an undo step for each change that succeeds.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Player</span></code> makes, changes and removes the bets of one player and moves the
@@ -2664,7 +2835,7 @@ person picks it in <code class="docutils literal notranslate"><span class="pre">
 enters an amount in <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code>, which shows the table’s
 minimum, maximum and increment for that bet. The choices are collected
 in a <code class="docutils literal notranslate"><span class="pre">CarrierBet</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> sends <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code> with the player, bet name, pivot
+<li><p><code class="docutils literal notranslate"><span class="pre">MakeBetOperation</span></code> sends <code class="docutils literal notranslate"><span class="pre">ReqMakeBet</span></code> with the player, bet name, pivot
 and amount.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">EventHandler</span></code> calls <code class="docutils literal notranslate"><span class="pre">Player::makeOrChangeBet()</span></code>. A player has one
 bet for each spot, as at a real table, so asking for a bet the player
@@ -2684,7 +2855,7 @@ and <code class="docutils literal notranslate"><span class="pre">UslPlayerBalanc
 with <code class="docutils literal notranslate"><span class="pre">RspMakeBet</span></code>. It has <code class="docutils literal notranslate"><span class="pre">accepted</span></code>, the <code class="docutils literal notranslate"><span class="pre">betId</span></code>, and for a change
 it has <code class="docutils literal notranslate"><span class="pre">changed</span></code> and the <code class="docutils literal notranslate"><span class="pre">previousAmount</span></code>. A refusal has the reason.</p></li>
 <li><p>The View updates the player area from the events and the
-<code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> closes the dialogs on the response. A refusal is shown
+<code class="docutils literal notranslate"><span class="pre">MakeBetOperation</span></code> closes the dialogs on the response. A refusal is shown
 to the person in an error dialog and nothing has changed.</p></li>
 </ol>
 <p>Odds are a second request, <code class="docutils literal notranslate"><span class="pre">ReqOddsBet</span></code>, on a bet that already has its
@@ -2821,7 +2992,7 @@ handler always writes it to the log.</p></li>
 <p>For QuickBets, as built:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MenuBetting</span></code> <code class="docutils literal notranslate"><span class="pre">q</span></code> calls <code class="docutils literal notranslate"><span class="pre">OperationManager::applyQuickBets()</span></code>, which
-reads the entries with <code class="docutils literal notranslate"><span class="pre">CrapsReaders::readQuickBets()</span></code> and shows
+starts an <code class="docutils literal notranslate"><span class="pre">ApplyQuickBetsOperation</span></code>. It reads the entries with <code class="docutils literal notranslate"><span class="pre">CrapsReaders::readQuickBets()</span></code> and shows
 them in <code class="docutils literal notranslate"><span class="pre">DialogPicker</span></code>. The pick list carries each entry’s name, so
 the request still names the right entry if the list changes.</p></li>
 <li><p>The pick sends <code class="docutils literal notranslate"><span class="pre">ReqApplyQuickBets</span></code> (player id and entry name).</p></li>
@@ -2833,20 +3004,20 @@ and always answers with <code class="docutils literal notranslate"><span class="
 and one line for each skipped bet. <code class="docutils literal notranslate"><span class="pre">accepted</span></code> means the entry was
 applied, even if some bets were skipped. A refused request has an error
 instead.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OperationManager::onRspApplyQuickBets()</span></code> unwinds the menus, and shows a
-notice only when something was skipped.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ApplyQuickBetsOperation::onRspApplyQuickBets()</span></code> unwinds the menus, and
+shows a notice only when something was skipped.</p></li>
 </ol>
 <p>The bet and balance events that the placements cause redraw the screens in
 the usual way. The View does not need to know which bets were placed.</p>
 <p>Saving a bet into QuickBets, as built:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code> <code class="docutils literal notranslate"><span class="pre">q</span></code> puts the typed amount into <code class="docutils literal notranslate"><span class="pre">CarrierBet</span></code> and
-calls <code class="docutils literal notranslate"><span class="pre">OperationManager::quickBetsSetOrAdd()</span></code>. That makes a <code class="docutils literal notranslate"><span class="pre">BetSpec</span></code>
-from the carrier. Line odds get pivot 0, because they sit on the line bet.
+calls <code class="docutils literal notranslate"><span class="pre">OperationManager::quickBetsSetOrAdd()</span></code>, which starts a
+<code class="docutils literal notranslate"><span class="pre">SaveToQuickBetsOperation</span></code>. That makes a <code class="docutils literal notranslate"><span class="pre">BetSpec</span></code> from the carrier. Line odds get pivot 0, because they sit on the line bet.
 A bet that cannot be saved, such as Come odds, is refused with a notice.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DialogQuickBetsSetAdd</span></code> offers a new entry (<code class="docutils literal notranslate"><span class="pre">1</span></code>) or the existing
 entries (<code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, …). It reports with
-<code class="docutils literal notranslate"><span class="pre">OperationManager::onQuickBetsChoice()</span></code>. A new entry asks for a name in
+<code class="docutils literal notranslate"><span class="pre">SaveToQuickBetsOperation::onQuickBetsChoice()</span></code>. A new entry asks for a name in
 <code class="docutils literal notranslate"><span class="pre">DialogTextInput</span></code>, whose validator uses <code class="docutils literal notranslate"><span class="pre">QuickBets::checkName()</span></code> and
 refuses duplicates ignoring case.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ReqEditQuickBets</span></code> carries the action (create or add), the name and the
@@ -2857,8 +3028,9 @@ answers with <code class="docutils literal notranslate"><span class="pre">RspEdi
 back at <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code>, since the operation has no menus to unwind.</p></li>
 </ol>
 <p>Managing entries, as built. <code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code> <code class="docutils literal notranslate"><span class="pre">q</span></code> calls
-<code class="docutils literal notranslate"><span class="pre">OperationManager::manageQuickBets()</span></code>. It is a chain of steps, each of which
-pops itself and reports back, so <code class="docutils literal notranslate"><span class="pre">manageStep_</span></code> says which one answered:</p>
+<code class="docutils literal notranslate"><span class="pre">OperationManager::manageQuickBets()</span></code>, which starts a
+<code class="docutils literal notranslate"><span class="pre">ManageQuickBetsOperation</span></code>. It is a chain of steps, each of which pops
+itself and reports back, so the operation’s <code class="docutils literal notranslate"><span class="pre">step_</span></code> says which one answered:</p>
 <ol class="arabic simple">
 <li><p>Pick the entry in <code class="docutils literal notranslate"><span class="pre">DialogPicker</span></code>.</p></li>
 <li><p>Pick the action: rename, change an amount, remove a bet or delete.</p></li>
@@ -2960,7 +3132,7 @@ entries, since the player did not choose them.</p></li>
 switch, one entry or all points of a bet type (a point of 0), the 3-4-5
 preset and clearing. The Set or Unset of <code class="docutils literal notranslate"><span class="pre">DialogBetAmount</span></code> is a <code class="docutils literal notranslate"><span class="pre">Set</span></code>
 with the entered amount.</p></li>
-<li><p>Until the Message area exists, the middle of the bottom bar shows
+<li><p>Until the Message area is used for it, the middle of the bottom bar shows
 <em>AutoOdds on</em> while it is on, and <em>AutoOdds: n placed</em> after a pass until
 the next roll. Odds that could not be placed are listed in a notice, unless
 the player is in the middle of another dialog; the log has them all.</p></li>
@@ -3634,13 +3806,291 @@ does.</p></li>
 </ul>
 </section>
 </section>
+<section id="message-area">
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Message Area</a><a class="headerlink" href="#message-area" title="Link to this heading"></a></h3>
+<section id="message-area-purpose">
+<h4>Message Area Purpose<a class="headerlink" href="#message-area-purpose" title="Link to this heading"></a></h4>
+<p>The Message Area is the player’s running commentary on the game. It tells
+the player, in short colored lines, what just happened that is worth
+knowing: who made a bet and for how much, that a QuickBets list was saved,
+what a buddy did, that the shooter came out or sevened out, that a record
+was broken. It is the one place on the table screen where the story of the
+session can be read back.</p>
+<p>It is <strong>not</strong> for errors, which go to the error dialog and the log, and it is
+<strong>not</strong> a log. There is no severity and nothing is written to a file. The
+messages are not kept between runs.</p>
+</section>
+<section id="message-area-behavior">
+<h4>Message Area Behavior<a class="headerlink" href="#message-area-behavior" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>The newest message is at the top. Older ones are further down.</p></li>
+<li><p>Most messages fit on one line. A longer message continues on following
+lines, indented two spaces, and is never cut off.</p></li>
+<li><p>The area keeps the last 200 messages. Older ones are dropped.</p></li>
+<li><p>Parts of a message are colored. A player’s name has the player’s color,
+money won is green, money lost is red, a bet name is cyan, and a point or
+other thing to notice is yellow. Plain text takes the color of the
+message’s category: table news is yellow, feedback is cyan, records are
+bold green, and bets and buddy news are the normal color.</p></li>
+<li><p>An arrow at the top right means newer messages are above the view, and an
+arrow at the bottom right means older ones are below.</p></li>
+<li><p><strong>Scrolling.</strong> <code class="docutils literal notranslate"><span class="pre">Up</span></code> and <code class="docutils literal notranslate"><span class="pre">Down</span></code> move one line. <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> and <code class="docutils literal notranslate"><span class="pre">PgDn</span></code>
+move a screenful. <code class="docutils literal notranslate"><span class="pre">Home</span></code> returns to the newest message and <code class="docutils literal notranslate"><span class="pre">End</span></code>
+jumps to the oldest. The keys work on the table screen while no menu or
+dialog is open, including while the dice are rolling.</p></li>
+<li><p>When the player has scrolled back, a new message does not move the lines
+being read. <code class="docutils literal notranslate"><span class="pre">Home</span></code> shows it.</p></li>
+</ul>
+</section>
+<section id="message-area-participants">
+<h4>Message Area Participants<a class="headerlink" href="#message-area-participants" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl::GameMessage</span></code> is one message: a category and a list of styled
+segments. It is plain data in <code class="docutils literal notranslate"><span class="pre">lib-controller</span></code> so any View can use it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl::UslGameMessage</span></code> carries a <code class="docutils literal notranslate"><span class="pre">GameMessage</span></code> from the Controller to
+the View, for things only the Controller knows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MessageLog</span></code> (<code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>) keeps the messages, wraps them and tracks the
+scroll position. It has no ncurses code and is unit tested.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WindowMessageArea</span></code> (<code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>) draws the log and handles the scroll
+keys.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GameNarrator</span></code> (<code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>) decides what is worth saying about each
+event. See <a class="reference internal" href="#message-area-contents"><span class="std std-ref">Message Area Contents</span></a>.</p></li>
+<li><p>The Model knows nothing about messages.</p></li>
+</ul>
+</section>
+<section id="message-area-api">
+<h4>Message Area API<a class="headerlink" href="#message-area-api" title="Link to this heading"></a></h4>
+<p>A message is built from segments, each with a style:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Ctrl</span><span class="o">::</span><span class="n">GameMessage</span><span class="p">(</span><span class="n">Ctrl</span><span class="o">::</span><span class="n">MessageCategory</span><span class="o">::</span><span class="n">Bet</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">player</span><span class="p">(</span><span class="n">playerId</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Alice&quot;</span><span class="p">)</span><span class="w">      </span><span class="c1">// in Alice&#39;s color</span>
+<span class="w">    </span><span class="p">.</span><span class="n">plain</span><span class="p">(</span><span class="s">&quot; bets &quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">win</span><span class="p">(</span><span class="s">&quot;$25&quot;</span><span class="p">)</span><span class="w">                     </span><span class="c1">// green</span>
+<span class="w">    </span><span class="p">.</span><span class="n">plain</span><span class="p">(</span><span class="s">&quot; on &quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Pass Line&quot;</span><span class="p">);</span><span class="w">             </span><span class="c1">// cyan</span>
+</pre></div>
+</div>
+<p><strong>Categories:</strong> <code class="docutils literal notranslate"><span class="pre">Bet</span></code>, <code class="docutils literal notranslate"><span class="pre">Feedback</span></code>, <code class="docutils literal notranslate"><span class="pre">Buddy</span></code>, <code class="docutils literal notranslate"><span class="pre">Table</span></code>, <code class="docutils literal notranslate"><span class="pre">Milestone</span></code>.</p>
+<p><strong>Styles:</strong> <code class="docutils literal notranslate"><span class="pre">Plain</span></code>, <code class="docutils literal notranslate"><span class="pre">Bold</span></code>, <code class="docutils literal notranslate"><span class="pre">Player</span></code>, <code class="docutils literal notranslate"><span class="pre">Win</span></code>, <code class="docutils literal notranslate"><span class="pre">Lose</span></code>, <code class="docutils literal notranslate"><span class="pre">Info</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Highlight</span></code>. A View chooses the actual colors or fonts.</p>
+<p><strong>From the CUI</strong> (on the CUI thread, such as in an <code class="docutils literal notranslate"><span class="pre">Operation</span></code> or in
+<code class="docutils literal notranslate"><span class="pre">WorkOrderDispatcher</span></code>):</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">WindowMessageArea</span><span class="o">::</span><span class="n">instance</span><span class="p">().</span><span class="n">post</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
+<span class="n">SurfaceManager</span><span class="o">::</span><span class="n">instance</span><span class="p">().</span><span class="n">draw</span><span class="p">();</span><span class="w">       </span><span class="c1">// post() does not redraw</span>
+</pre></div>
+</div>
+<p><strong>From the Controller:</strong> build the message, put it in a <code class="docutils literal notranslate"><span class="pre">UslGameMessage</span></code>
+and publish it. <code class="docutils literal notranslate"><span class="pre">CuiReceiver</span></code> queues it for the CUI thread and
+<code class="docutils literal notranslate"><span class="pre">WorkOrderDispatcher</span></code> posts it and redraws.</p>
+<p>Like every other unsolicited event, a <code class="docutils literal notranslate"><span class="pre">UslGameMessage</span></code> is held while the
+dice are animating and released when they land. A message about a roll
+therefore does not spoil the roll. See <a class="reference internal" href="#roll-animation-synchronization"><span class="std std-ref">Roll Animation Synchronization</span></a>.</p>
+</section>
+<section id="message-area-contents">
+<h4>Message Area Contents<a class="headerlink" href="#message-area-contents" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">GameNarrator</span></code> (<code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>) turns events into messages. It has no
+ncurses code and is unit tested with a fake roster and a list in place of the
+Message Area. <code class="docutils literal notranslate"><span class="pre">WorkOrderDispatcher</span></code> calls it as each event is released.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Event</p></th>
+<th class="head"><p>Category</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Alice bets $25 on PassLine</em>, with odds if any</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslBetMade</span></code></p></td>
+<td><p>Bet (Buddy for a buddy)</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Alice changed Place 6 to $18</em>, or <em>Alice put $30 odds on DontPass 6</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslBetChanged</span></code></p></td>
+<td><p>Bet or Buddy</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Alice took down Place 6</em> (the player removed it), or <em>Alice’s Any711 bet is gone</em> (the table took it)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslBetRemoved</span></code></p></td>
+<td><p>Bet or Buddy</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Alice won $30, lost $10, $25 returned, bets off</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslBetResolved</span></code>, <code class="docutils literal notranslate"><span class="pre">UslPlayerLastRollStatsChanged</span></code></p></td>
+<td><p>Bet or Buddy</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Point is 6</em>, <em>Seven out</em>, <em>Pass line wins</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslPointEstablished</span></code>, <code class="docutils literal notranslate"><span class="pre">UslSevenOut</span></code>, <code class="docutils literal notranslate"><span class="pre">UslPassLineWinner</span></code></p></td>
+<td><p>Table</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Bob is the new shooter</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslNewShooter</span></code></p></td>
+<td><p>Table</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Now at table X</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslTableSwitched</span></code></p></td>
+<td><p>Table</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Now playing as Dave</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslUserPlayerSwitched</span></code></p></td>
+<td><p>Feedback</p></td>
+</tr>
+<tr class="row-even"><td><p><em>AutoOdds: 2 placed, 1 not placed</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UslAutoOddsApplied</span></code></p></td>
+<td><p>Feedback</p></td>
+</tr>
+</tbody>
+</table>
+<p>Feedback for what the player did comes from the <code class="docutils literal notranslate"><span class="pre">Operation</span></code> that did it,
+with <code class="docutils literal notranslate"><span class="pre">Operation::say()</span></code>, which posts the message and redraws:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Operation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>QuickBets “Fast Start”: 3 placed, 1 skipped</em></p></td>
+<td><p>Apply QuickBets</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Saved … to QuickBets</em>, <em>Renamed …</em>, <em>Removed … from …</em></p></td>
+<td><p>Save to QuickBets, Manage QuickBets</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Set … to …</em> for bet flags</p></td>
+<td><p>Bet Flags</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>AutoOdds is on.</em>, <em>AutoOdds cleared.</em></p></td>
+<td><p>AutoOdds</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Animation speed: Fast</em>, <em>Roll history format: 7,8,6</em>, <em>Buddies on table
+switch: Stay</em></p></td>
+<td><p>Settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Created player Dave</em>, <em>Deleted player Dave</em>, <em>Alice is now named Al</em></p></td>
+<td><p>Player management</p></td>
+</tr>
+<tr class="row-even"><td><p><em>John joined the table</em>, <em>John left the table</em></p></td>
+<td><p>Buddy Joins, Buddy Leaves</p></td>
+</tr>
+</tbody>
+</table>
+<p>Making, removing and undoing a bet are not repeated here: the bet events
+already produce their messages.</p>
+<p><strong>Records.</strong> The Model reports streaks that beat a record in
+<code class="docutils literal notranslate"><span class="pre">UslRecordBroken</span></code>. <code class="docutils literal notranslate"><span class="pre">Craps::RecordWatch</span></code> finds them after each roll by
+comparing the session’s longest-streak counters with the session’s earlier
+best and with the all-time stats, which do not change during a session.
+Each streak is reported once when it first beats a record and reaches a
+minimum length, so ordinary streaks stay quiet. When a reported streak ends,
+it is reported again only if it grew since the first report. A streak first
+reported as a session best is reported again if it goes on to beat the
+all-time record. With no all-time history yet, only session bests are
+reported. The narrator holds these with the roll and posts them last.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Streak</p></th>
+<th class="head"><p>Minimum</p></th>
+<th class="head"><p>Message</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Same number in a row</p></td>
+<td><p>3</p></td>
+<td><p><em>7 has rolled 4 times in a row - new session best</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Rolls by one shooter</p></td>
+<td><p>10</p></td>
+<td><p><em>Paige’s hand is at 10 rolls - new session best</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Hardway wins in a row</p></td>
+<td><p>3</p></td>
+<td><p><em>Hard 6 has won 3 times in a row - new session best</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Rolls without a number</p></td>
+<td><p>25, more for 2, 3, 11 and 12</p></td>
+<td><p><em>No 7 in 25 rolls - new session best</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Pass line wins or losses in a row</p></td>
+<td><p>5</p></td>
+<td><p><em>Pass line has won 5 in a row - new session best</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Points made by one shooter</p></td>
+<td><p>3</p></td>
+<td><p><em>Paige has made 3 points this hand - new all-time record</em></p></td>
+</tr>
+</tbody>
+</table>
+<p>The hand that ends a seven-out counts the seven, so a hand reported at 10
+rolls can end at 12.</p>
+<p>The rolls themselves are not reported: the dice and the roll history show
+them.</p>
+<p><strong>Order within a roll.</strong> The Model reports a roll in an order that does
+not read well: bets removed, then each bet’s result, then the point or
+seven-out, then the new shooter. The narrator holds all of it from
+<code class="docutils literal notranslate"><span class="pre">UslBettingClosed</span></code> until <code class="docutils literal notranslate"><span class="pre">UslBettingOpened</span></code> and then reports in this
+order: table state, bets the table took, one line per player, new shooter.
+Since the newest message is on top, the player reads the roll from the
+bottom up.</p>
+<p><strong>One line per player per roll.</strong> <code class="docutils literal notranslate"><span class="pre">UslBetResolved</span></code> arrives once per bet.
+The narrator adds up each player’s winnings, losses and money returned from
+bets that were off. A roll that changes nothing for a player says nothing
+about that player.</p>
+<p><strong>Seven-out.</strong> A seven-out removes every bet, so the bets are not listed
+one by one. Each player’s line ends with the number of winning and losing
+bets from <code class="docutils literal notranslate"><span class="pre">UslPlayerLastRollStatsChanged</span></code>, such as
+<em>YourMajesty won $25, lost $25, 1W,1L</em>.</p>
+<p><strong>Taken down or gone.</strong> While the dice are in play, a bet removed is one
+the table took, so the message says the bet is gone. At any other time the
+player removed it, so it says it was taken down.</p>
+<p><strong>Odds.</strong> The narrator remembers the odds on each bet. When odds
+increase, the message gives the amount just put on, not the total.</p>
+<p><strong>Buddies.</strong> At most two buddies at the table, and each buddy bet gets its
+own line. With three or more, buddy bets are counted and one line is posted
+when betting closes, such as <em>Buddies bet: Alice 4, Tom 3, Sam 1</em>. The
+user’s own bets and those of other user players are always listed.</p>
+<p><strong>Joins and leaves.</strong> The Model announces a join for every player at
+startup and at every table switch, so those events are not reported.
+Messages about a buddy joining or leaving come from the user’s own request
+to the Controller.</p>
+</section>
+<section id="message-area-rules-for-callers">
+<h4>Message Area Rules for Callers<a class="headerlink" href="#message-area-rules-for-callers" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Post only from the CUI thread. A timer callback queues work for the CUI
+thread, as for any other window.</p></li>
+<li><p>Say one thing per message and keep it short. Put the who and the amount
+in segments, not in a long sentence.</p></li>
+<li><p>Do not post errors or diagnostics.</p></li>
+<li><p>Do not post what the player already sees change, such as the dice
+coming to rest, unless the message adds meaning.</p></li>
+</ul>
+</section>
+<section id="message-area-future-work">
+<h4>Message Area Future Work<a class="headerlink" href="#message-area-future-work" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>All-time records, such as the longest shooter roll ever, belong with the
+statistics. The API already supports them: a Milestone message is posted
+whenever the statistics code finds a record.</p></li>
+<li><p>A GUI will draw the same <code class="docutils literal notranslate"><span class="pre">GameMessage</span></code> data with its own look.</p></li>
+</ul>
+</section>
+</section>
 <section id="statistics">
-<h3><a class="toc-backref" href="#id40" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 </section>
 <section id="library-general">
-<h2><a class="toc-backref" href="#id41" role="doc-backlink">Library General</a><a class="headerlink" href="#library-general" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id42" role="doc-backlink">Library General</a><a class="headerlink" href="#library-general" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">lib-gen</span></code> is a C++ library of general purpose, cross cutting design
 elements. Nothing in it knows about craps, and no other project library is
 below it. Every other library (<code class="docutils literal notranslate"><span class="pre">lib-craps</span></code>, <code class="docutils literal notranslate"><span class="pre">lib-controller</span></code>,
@@ -3650,7 +4100,7 @@ console color (<code class="docutils literal notranslate"><span class="pre">rang
 describes the elements themselves, as CRC cards, so that they can be used in
 another application.</p>
 <section id="other-classes-in-lib-gen">
-<h3><a class="toc-backref" href="#id42" role="doc-backlink">Other Classes in lib-gen</a><a class="headerlink" href="#other-classes-in-lib-gen" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">Other Classes in lib-gen</a><a class="headerlink" href="#other-classes-in-lib-gen" title="Link to this heading"></a></h3>
 <p>The smaller classes are not given cards of their own.</p>
 <table class="docutils align-default">
 <colgroup>
@@ -3695,7 +4145,7 @@ lower case, with hyphens for spaces.</p></td>
 </table>
 </section>
 <section id="errorpass">
-<h3><a class="toc-backref" href="#id43" role="doc-backlink">ErrorPass</a><a class="headerlink" href="#errorpass" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id44" role="doc-backlink">ErrorPass</a><a class="headerlink" href="#errorpass" title="Link to this heading"></a></h3>
 <section id="errorpass-crc-card">
 <h4>ErrorPass CRC Card<a class="headerlink" href="#errorpass-crc-card" title="Link to this heading"></a></h4>
 <p>An error, carried as a value.</p>
@@ -3731,7 +4181,7 @@ one in a response event for the View to show</p></li>
 </section>
 </section>
 <section id="eventmanager">
-<h3><a class="toc-backref" href="#id44" role="doc-backlink">EventManager</a><a class="headerlink" href="#eventmanager" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id45" role="doc-backlink">EventManager</a><a class="headerlink" href="#eventmanager" title="Link to this heading"></a></h3>
 <section id="eventmanager-crc-card">
 <h4>EventManager CRC Card<a class="headerlink" href="#eventmanager-crc-card" title="Link to this heading"></a></h4>
 <p>An asynchronous publish and subscribe bus.</p>
@@ -3761,7 +4211,7 @@ subscribe or publish without deadlock.</p>
 </section>
 </section>
 <section id="logger">
-<h3><a class="toc-backref" href="#id45" role="doc-backlink">Logger</a><a class="headerlink" href="#logger" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id46" role="doc-backlink">Logger</a><a class="headerlink" href="#logger" title="Link to this heading"></a></h3>
 <section id="logger-crc-card">
 <h4>Logger CRC Card<a class="headerlink" href="#logger-crc-card" title="Link to this heading"></a></h4>
 <p>One log for the whole program.</p>
@@ -3791,7 +4241,7 @@ the screen starts</p></li>
 </section>
 </section>
 <section id="timermanager">
-<h3><a class="toc-backref" href="#id46" role="doc-backlink">TimerManager</a><a class="headerlink" href="#timermanager" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id47" role="doc-backlink">TimerManager</a><a class="headerlink" href="#timermanager" title="Link to this heading"></a></h3>
 <section id="timermanager-crc-card">
 <h4>TimerManager CRC Card<a class="headerlink" href="#timermanager-crc-card" title="Link to this heading"></a></h4>
 <p>Many timers on one thread.</p>
@@ -3813,7 +4263,7 @@ callback queues the drawing for the CUI thread</p></li>
 </section>
 </section>
 <section id="multilayerconfig">
-<h3><a class="toc-backref" href="#id47" role="doc-backlink">MultiLayerConfig</a><a class="headerlink" href="#multilayerconfig" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id48" role="doc-backlink">MultiLayerConfig</a><a class="headerlink" href="#multilayerconfig" title="Link to this heading"></a></h3>
 <section id="multilayerconfig-crc-card">
 <h4>MultiLayerConfig CRC Card<a class="headerlink" href="#multilayerconfig-crc-card" title="Link to this heading"></a></h4>
 <p>Settings from several places, read as one.</p>
@@ -3840,33 +4290,33 @@ session layer on top, and fills them. See <a class="reference internal" href="#p
 </section>
 </section>
 <section id="collateral-design">
-<h2><a class="toc-backref" href="#id48" role="doc-backlink">Collateral Design</a><a class="headerlink" href="#collateral-design" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id49" role="doc-backlink">Collateral Design</a><a class="headerlink" href="#collateral-design" title="Link to this heading"></a></h2>
 <section id="language">
-<h3><a class="toc-backref" href="#id49" role="doc-backlink">Language</a><a class="headerlink" href="#language" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id50" role="doc-backlink">Language</a><a class="headerlink" href="#language" title="Link to this heading"></a></h3>
 <p>Implementation language is C++.</p>
 </section>
 <section id="building">
-<h3><a class="toc-backref" href="#id50" role="doc-backlink">Building</a><a class="headerlink" href="#building" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id51" role="doc-backlink">Building</a><a class="headerlink" href="#building" title="Link to this heading"></a></h3>
 <p>Uses the standard project build architecture.</p>
 </section>
 <section id="cots">
-<h3><a class="toc-backref" href="#id51" role="doc-backlink">COTS</a><a class="headerlink" href="#cots" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id52" role="doc-backlink">COTS</a><a class="headerlink" href="#cots" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="packaging">
-<h3><a class="toc-backref" href="#id52" role="doc-backlink">Packaging</a><a class="headerlink" href="#packaging" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id53" role="doc-backlink">Packaging</a><a class="headerlink" href="#packaging" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="automated-unit-testing">
-<h3><a class="toc-backref" href="#id53" role="doc-backlink">Automated Unit Testing</a><a class="headerlink" href="#automated-unit-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">Automated Unit Testing</a><a class="headerlink" href="#automated-unit-testing" title="Link to this heading"></a></h3>
 <p>Classes are unit tested using the COTS doctest framework.</p>
 </section>
 <section id="automated-component-testing">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink">Automated Component Testing</a><a class="headerlink" href="#automated-component-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Automated Component Testing</a><a class="headerlink" href="#automated-component-testing" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="automated-integration-testing">
-<h3><a class="toc-backref" href="#id55" role="doc-backlink">Automated Integration Testing</a><a class="headerlink" href="#automated-integration-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id56" role="doc-backlink">Automated Integration Testing</a><a class="headerlink" href="#automated-integration-testing" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 </section>

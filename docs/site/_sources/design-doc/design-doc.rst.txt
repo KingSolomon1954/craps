@@ -313,6 +313,11 @@ Table Switching
 
 .. include:: features/TableSwitch.inc
 
+Message Area
+------------
+
+.. include:: features/MessageArea.inc
+
 Statistics
 ----------
 

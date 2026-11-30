@@ -18,5 +18,7 @@ var searchData=
   ['logerror_15',['logError',['../classGen_1_1Logger.html#a982d0787cc43350bc914fe5ed72f69c9',1,'Gen::Logger']]],
   ['loginfo_16',['logInfo',['../classGen_1_1Logger.html#a149be49eef4e894acfb90d6495f5c980',1,'Gen::Logger']]],
   ['logtrace_17',['logTrace',['../classGen_1_1Logger.html#af5f598abb42256110dbec5d09b891969',1,'Gen::Logger']]],
-  ['logwarn_18',['logWarn',['../classGen_1_1Logger.html#a0e72be2fb4e65fb38f3fd3dd48102c41',1,'Gen::Logger']]]
+  ['logwarn_18',['logWarn',['../classGen_1_1Logger.html#a0e72be2fb4e65fb38f3fd3dd48102c41',1,'Gen::Logger']]],
+  ['longest_19',['longest',['../structCraps_1_1Counter.html#ad46073e68ca6da18f09c650e508ea61c',1,'Craps::Counter']]],
+  ['lose_20',['lose',['../structCtrl_1_1GameMessage.html#a171c416f5c5e7d86f2b14d9b9e7b48eb',1,'Ctrl::GameMessage']]]
 ];

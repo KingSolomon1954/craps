@@ -6,5 +6,10 @@ var searchData=
   ['quickbets_3',['quickBets',['../classCtrl_1_1PlayerPrefs.html#a9ba9917dc775865fc0d2f07ea3cccd9c',1,'Ctrl::PlayerPrefs::quickBets()'],['../classCtrl_1_1PlayerPrefs.html#a5d2e039f5f1db05b95b2a16d2a6bb8b0',1,'Ctrl::PlayerPrefs::quickBets() const']]],
   ['quickbets_2ecpp_4',['QuickBets.cpp',['../QuickBets_8cpp.html',1,'']]],
   ['quickbets_2eh_5',['QuickBets.h',['../QuickBets_8h.html',1,'']]],
-  ['quickbetssetoradd_6',['quickBetsSetOrAdd',['../classCui_1_1OperationManager.html#ad28a4196aaccd50f143275a1617f0c3c',1,'Cui::OperationManager']]]
+  ['quickbetsoperations_2ecpp_6',['QuickBetsOperations.cpp',['../QuickBetsOperations_8cpp.html',1,'']]],
+  ['quickbetsoperations_2eh_7',['QuickBetsOperations.h',['../QuickBetsOperations_8h.html',1,'']]],
+  ['quickbetssetoradd_8',['quickBetsSetOrAdd',['../classCui_1_1OperationManager.html#ad28a4196aaccd50f143275a1617f0c3c',1,'Cui::OperationManager']]],
+  ['quitoperation_9',['QuitOperation',['../classCui_1_1QuitOperation.html',1,'Cui']]],
+  ['quitoperation_2ecpp_10',['QuitOperation.cpp',['../QuitOperation_8cpp.html',1,'']]],
+  ['quitoperation_2eh_11',['QuitOperation.h',['../QuitOperation_8h.html',1,'']]]
 ];

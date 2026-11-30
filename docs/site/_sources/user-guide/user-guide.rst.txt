@@ -25,6 +25,7 @@ The guide is arranged by what you want to do:
 * **Players** and **Tables** cover who is playing and where.
 * **Undo**, **QuickBets**, **AutoOdds** and **Bet Flags** cover the ways to
   place, change and take back bets with fewer keystrokes.
+* **The Message Area** explains the running commentary on the table screen.
 * **Configuring** |AppName| covers the files the game keeps, and the
   settings you may change.
 * **Statistics** explains the records the game keeps of how you, the table
@@ -58,6 +59,8 @@ User Interface Overview
 .. include:: AutoOdds.inc
 
 .. include:: BetFlags.inc
+
+.. include:: MessageArea.inc
 
 .. include:: Configuration.inc
 
