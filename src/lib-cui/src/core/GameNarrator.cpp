@@ -286,11 +286,13 @@ GameNarrator::flushRoll()
     }
 
     for (const auto& m : shooterLines_) post(m);
+    for (const auto& m : recordLines_)  post(m);
 
     tableLines_.clear();
     gone_.clear();
     results_.clear();
     shooterLines_.clear();
+    recordLines_.clear();
     sevenOut_ = false;
     inRoll_   = false;
 }
@@ -334,6 +336,62 @@ GameNarrator::onNewShooter(const Craps::PlayerId& id)
     GameMessage m(MessageCategory::Table);
     m.player(id, roster_.name(id)).plain(" is the new shooter");
     if (inRoll_) shooterLines_.push_back(m); else post(m);
+}
+
+//----------------------------------------------------------------
+
+//----------------------------------------------------------------
+//
+// A streak beat a record, or ended after doing so. Reported with the roll.
+//
+void
+GameNarrator::onRecordBroken(const Ctrl::UslRecordBroken& ev)
+{
+    using Craps::RecordKind;
+    const std::string n   = std::to_string(ev.number);
+    const std::string len = std::to_string(ev.length);
+
+    GameMessage m(MessageCategory::Milestone);
+    auto shooter = [&] { m.player(ev.shooterId, roster_.name(ev.shooterId)); };
+
+    switch (ev.kind)
+    {
+    case RecordKind::NumberRun:
+        if (ev.ended) m.plain(n + "s ended at " + len + " in a row");
+        else          m.plain(n + " has rolled " + len + " times in a row");
+        break;
+    case RecordKind::Hand:
+        shooter();
+        if (ev.ended) m.plain("'s hand ended at " + len + " rolls");
+        else          m.plain("'s hand is at " + len + " rolls");
+        break;
+    case RecordKind::HardwayRun:
+        if (ev.ended) m.plain("Hard " + n + " ended at " + len + " wins in a row");
+        else          m.plain("Hard " + n + " has won " + len + " times in a row");
+        break;
+    case RecordKind::Drought:
+        if (ev.ended) m.plain(n + " rolled after " + len + " rolls without one");
+        else          m.plain("No " + n + " in " + len + " rolls");
+        break;
+    case RecordKind::PassWins:
+        if (ev.ended) m.plain("Pass line winning streak ended at " + len);
+        else          m.plain("Pass line has won " + len + " in a row");
+        break;
+    case RecordKind::PassLose:
+        if (ev.ended) m.plain("Pass line losing streak ended at " + len);
+        else          m.plain("Pass line has lost " + len + " in a row");
+        break;
+    case RecordKind::PointsInHand:
+        shooter();
+        if (ev.ended) m.plain("'s hand ended with " + len + " points made");
+        else          m.plain(" has made " + len + " points this hand");
+        break;
+    }
+
+    m.plain(" - ").win(ev.scope == Craps::RecordScope::AllTime
+                           ? "new all-time record" : "new session best");
+
+    if (inRoll_) recordLines_.push_back(m); else post(m);
 }
 
 //----------------------------------------------------------------

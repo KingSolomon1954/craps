@@ -54,6 +54,7 @@ private:
     void onBetRemoved                (const Ctrl::UslBetRemoved& ev)                const;
     void onRollHistoryFormatChanged  (const Ctrl::UslRollHistoryFormatChanged& ev) const;
     void onGameMessage               (const Ctrl::UslGameMessage& ev) const;
+    void onRecordBroken              (const Ctrl::UslRecordBroken& ev) const;
     void onBetChanged                (const Ctrl::UslBetChanged& ev)                const;
     void onBetResolved               (const Ctrl::UslBetResolved& ev)               const;
 

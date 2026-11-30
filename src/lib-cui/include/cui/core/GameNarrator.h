@@ -38,8 +38,9 @@ public:
     calls them on the CUI thread, as the events are released.
 @li Everything that results from a roll is held until betting opens
     again and then reported in a fixed order: table state (point, seven
-    out), bets the table took, one result line per player, and the new
-    shooter. The Model's events arrive in a different order.
+    out), bets the table took, one result line per player, the new
+    shooter, and any records broken. The Model's events arrive in a
+    different order.
 @li On a seven-out the bets the table took are not listed one by one.
     Each player's result line carries a count, such as 1W,1L.
 @li A bet the player removes is reported as taken down. A bet the table
@@ -72,6 +73,7 @@ public:
     void onBetResolved   (const Ctrl::UslBetResolved& ev);
     void onPlayerLastRollStats(const Craps::PlayerId& id,
                                const Craps::LastRollStats& stats);
+    void onRecordBroken  (const Ctrl::UslRecordBroken& ev);
     void onBettingClosed();
     void onBettingOpened();
     void onPointEstablished(unsigned point);
@@ -118,6 +120,7 @@ private:
     std::vector<GoneBet>  gone_;                   // taken by the table
     std::vector<Ctrl::GameMessage> tableLines_;    // point, seven out, ...
     std::vector<Ctrl::GameMessage> shooterLines_;
+    std::vector<Ctrl::GameMessage> recordLines_;   // streaks and records
     std::map<Craps::BetId, Gen::Money> odds_;      // last odds seen per bet
     std::vector<std::pair<Craps::PlayerId, BuddyTally>> tally_;
 };

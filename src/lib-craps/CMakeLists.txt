@@ -22,6 +22,7 @@ add_library(craps STATIC
     src/Repeaters.cpp
     src/RollStats.cpp
     src/SessionHistory.cpp
+    src/RecordWatch.cpp
     src/TableStats.cpp
     src/TableRules.cpp
 )

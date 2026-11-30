@@ -226,6 +226,41 @@ TEST_CASE("Narrator: three or more buddies are summarized at betting close")
     CHECK(f.out.size() == 2);
 }
 
+TEST_CASE("Narrator: records are reported after the roll")
+{
+    Fixture f;
+    f.narrator.onBettingClosed();
+
+    Ctrl::UslRecordBroken rec;
+    rec.kind = Craps::RecordKind::NumberRun;
+    rec.number = 7; rec.length = 4;
+    rec.scope = Craps::RecordScope::AllTime;
+    f.narrator.onRecordBroken(rec);
+    f.narrator.onSevenOut();
+    f.narrator.onNewShooter("Paige");
+    CHECK(f.out.empty());
+    f.narrator.onBettingOpened();
+
+    REQUIRE(f.out.size() == 3);
+    CHECK(f.line(0) == "Seven out");
+    CHECK(f.line(1) == "Paige is the new shooter");
+    CHECK(f.line(2) == "7 has rolled 4 times in a row - new all-time record");
+    CHECK(f.out[2].category == MessageCategory::Milestone);
+}
+
+TEST_CASE("Narrator: hand records name the shooter")
+{
+    Fixture f;
+    Ctrl::UslRecordBroken rec;
+    rec.kind = Craps::RecordKind::Hand;
+    rec.length = 31; rec.ended = true;
+    rec.shooterId = "Paige";
+    rec.scope = Craps::RecordScope::Session;
+    f.narrator.onRecordBroken(rec);          // Outside a roll: immediate
+    REQUIRE(f.out.size() == 1);
+    CHECK(f.line(0) == "Paige's hand ended at 31 rolls - new session best");
+}
+
 TEST_CASE("Narrator: table state outside a roll is immediate")
 {
     Fixture f;

@@ -348,6 +348,16 @@ WorkOrderDispatcher::process(const Ctrl::UslRollHistoryFormatChanged& ev)
 //----------------------------------------------------------------
 
 void
+WorkOrderDispatcher::process(const Ctrl::UslRecordBroken& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(UslRecordBroken)");
+    GameNarrator::instance().onRecordBroken(ev);
+    SurfaceManager::instance().draw();
+}
+
+//----------------------------------------------------------------
+
+void
 WorkOrderDispatcher::process(const Ctrl::UslGameMessage& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslGameMessage)");

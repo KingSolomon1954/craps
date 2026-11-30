@@ -153,6 +153,46 @@ with ``Operation::say()``, which posts the message and redraws:
 Making, removing and undoing a bet are not repeated here: the bet events
 already produce their messages.
 
+**Records.** The Model reports streaks that beat a record in
+``UslRecordBroken``. ``Craps::RecordWatch`` finds them after each roll by
+comparing the session's longest-streak counters with the session's earlier
+best and with the all-time stats, which do not change during a session.
+Each streak is reported once when it first beats a record and reaches a
+minimum length, so ordinary streaks stay quiet. When a reported streak ends,
+it is reported again only if it grew since the first report. A streak first
+reported as a session best is reported again if it goes on to beat the
+all-time record. With no all-time history yet, only session bests are
+reported. The narrator holds these with the roll and posts them last.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 20 40
+
+   * - Streak
+     - Minimum
+     - Message
+   * - Same number in a row
+     - 3
+     - *7 has rolled 4 times in a row - new session best*
+   * - Rolls by one shooter
+     - 10
+     - *Paige's hand is at 10 rolls - new session best*
+   * - Hardway wins in a row
+     - 3
+     - *Hard 6 has won 3 times in a row - new session best*
+   * - Rolls without a number
+     - 25, more for 2, 3, 11 and 12
+     - *No 7 in 25 rolls - new session best*
+   * - Pass line wins or losses in a row
+     - 5
+     - *Pass line has won 5 in a row - new session best*
+   * - Points made by one shooter
+     - 3
+     - *Paige has made 3 points this hand - new all-time record*
+
+The hand that ends a seven-out counts the seven, so a hand reported at 10
+rolls can end at 12.
+
 The rolls themselves are not reported: the dice and the roll history show
 them.
 
