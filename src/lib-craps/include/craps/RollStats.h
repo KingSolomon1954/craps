@@ -24,6 +24,14 @@ struct Counter
 
     unsigned count()   const;
     unsigned repeats() const;
+
+    /// Length of the run in progress: events in a row since the last
+    /// disarm(). 0 when not armed. Not saved.
+    unsigned run()     const;
+
+    /// Length of the longest run ever seen, including merged sessions.
+    /// repeats() is one less, since a run's first event is not a repeat.
+    unsigned longest() const;
     void bump();
     void disarm();
     void reset();
@@ -99,6 +107,16 @@ public:
     Counter elevensOnComeOutRoll;
     Counter twelvesOnComeOutRoll;
     Counter crapsOnComeOutRoll;
+
+    // "Longest" streaks. Each Counter's longest() is the record and its
+    // run() is the streak in progress. See also numberCounts, shooterCounts,
+    // hardwayCounts, pointRolls, comeOutRolls and the field counts.
+    std::array<Counter, 13> droughts {};   // Rolls in a row without number
+                                           // 2-12. droughts[7] is the
+                                           // longest stretch with no 7.
+    Counter passLineWins;                  // Pass line decisions won in a row
+    Counter passLineLose;                  // Pass line decisions lost in a row
+    Counter pointsMadeInHand;              // Points made by one shooter
 
     // Number of hits of a number before a 7, see Repeaters.
     Repeaters pointRepeaters{NonSevenNums};  // Any 7 ends a run
