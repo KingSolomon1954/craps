@@ -144,6 +144,14 @@ ScreenStats::buildLines() const
     {
         return StatsReports::tableDice(tableSnap_, nav_.view());
     }
+    if (page == "Roll History" && nav_.kind() == StatsKind::Table)
+    {
+        // The roll log is the View's own, for the table in play.
+        const bool inPlay = nav_.hasSubject() && nav_.subject().atTable &&
+                            !tableSnap_.fromFile;
+        return StatsReports::rollHistory(RollLog::instance().rolls(),
+                                         inPlay, nav_.view());
+    }
     if (page == "Streaks" && nav_.kind() == StatsKind::Table)
     {
         return StatsReports::tableStreaks(tableSnap_, nav_.view());
@@ -320,6 +328,12 @@ attrFor(StatsStyle style)
     case StatsStyle::Win:       return COLOR_PAIR(cm.pair(Color::MessageWin));
     case StatsStyle::Lose:      return COLOR_PAIR(cm.pair(Color::MessageLose));
     case StatsStyle::Highlight: return COLOR_PAIR(cm.pair(Color::MessageHighlight)) | A_BOLD;
+    case StatsStyle::RollSevenOut:
+        return A_BOLD | COLOR_PAIR(cm.pair(Color::SevenOut));
+    case StatsStyle::RollPassWin:
+        return A_BOLD | COLOR_PAIR(cm.pair(Color::PassLineWinner));
+    case StatsStyle::RollPoint:
+        return A_BOLD | COLOR_PAIR(cm.pair(Color::Point));
     case StatsStyle::Plain:     break;
     }
     return A_NORMAL;

@@ -94,6 +94,18 @@ signedPercent(long long part, unsigned long long whole)
 //----------------------------------------------------------------
 
 std::string
+signedPoints(double points)
+{
+    char buf[32];
+    std::snprintf(buf, sizeof buf, "%+.1f", points);
+    std::string s = buf;
+    if (s == "-0.0") s = "+0.0";             // No negative zero
+    return s;
+}
+
+//----------------------------------------------------------------
+
+std::string
 average(unsigned long long total, unsigned long long count)
 {
     if (count == 0) return Dash;

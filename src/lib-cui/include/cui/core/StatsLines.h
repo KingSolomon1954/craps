@@ -11,7 +11,11 @@
 namespace Cui {
 
 /// How a value is drawn.
-enum class StatsStyle { Plain, Bold, Win, Lose, Dim, Highlight };
+enum class StatsStyle
+{
+    Plain, Bold, Win, Lose, Dim, Highlight,
+    RollSevenOut, RollPassWin, RollPoint   ///< The roll history's colors
+};
 
 /// One "label ...... value" pair.
 struct StatsPair

@@ -8,6 +8,7 @@
 #include <cui/core/StatsFormat.h>
 #include <craps/BetStats.h>
 #include <craps/RollStats.h>
+#include <cstdio>
 #include <algorithm>
 #include <array>
 
@@ -432,6 +433,223 @@ StatsReports::tableStreaks(const Ctrl::TableStatsSnapshot& snap, StatsView view)
     item("Twos in a row",     rs.twosOnComeOutRoll);
     item("Threes in a row",   rs.threesOnComeOutRoll);
     item("Twelves in a row",  rs.twelvesOnComeOutRoll);
+
+    zipRows(out, std::move(left), std::move(right));
+    return out;
+}
+
+//----------------------------------------------------------------
+
+namespace {
+
+// The roll grid: newest first, down a column and then across.
+constexpr std::size_t GridRows = 15;
+constexpr std::size_t GridCols = 8;
+static_assert(GridRows * GridCols == RollLog::Capacity);
+
+// Chi-square limit for 10 degrees of freedom (11 totals) at 95%.
+constexpr double ChiSquareLimit = 18.307;
+constexpr std::size_t FewestRollsToJudge = 30;
+
+std::string
+rollText(const RollEntry& r)
+{
+    return std::to_string(r.d1 + r.d2) + "(" + std::to_string(r.d1) + "," +
+           std::to_string(r.d2) + ")";
+}
+
+StatsStyle
+rollStyle(const RollEntry& r)
+{
+    if (r.sevenOut)       return StatsStyle::RollSevenOut;
+    if (r.passLineWinner) return StatsStyle::RollPassWin;
+    if (r.point)          return StatsStyle::RollPoint;
+    return StatsStyle::Plain;
+}
+
+// "7", "7, 8" or "7, 8+" for several: the numbers with this count.
+std::string
+numbersWith(const std::array<unsigned, 13>& counts, unsigned target)
+{
+    std::string out;
+    unsigned shown = 0;
+    bool more = false;
+    for (unsigned n = 2; n <= 12; n++)
+    {
+        if (counts[n] != target) continue;
+        if (shown == 2) { more = true; break; }
+        if (shown > 0) out += ", ";
+        out += std::to_string(n);
+        shown++;
+    }
+    return out + (more ? "+" : "");
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::rollHistory(const std::deque<RollEntry>& rolls,
+                          bool tableInPlay, StatsView view)
+{
+    StatsLines out;
+
+    if (view != StatsView::Session)
+    {
+        out.note("Roll history is kept for the current session only. "
+                 "Press Tab for the Session view.");
+        return out;
+    }
+    if (!tableInPlay)
+    {
+        out.note("Roll history is kept only for the table in play.");
+        return out;
+    }
+    if (rolls.empty())
+    {
+        out.note("No rolls yet this session.");
+        return out;
+    }
+
+    const std::size_t shown = std::min(rolls.size(), RollLog::Capacity);
+
+    // Counts of each total, and when each was last seen.
+    std::array<unsigned, 13> counts{};
+    std::array<long, 13>     lastSeen;
+    lastSeen.fill(-1);
+    unsigned sevenOuts = 0, passWins = 0, points = 0;
+    for (std::size_t i = 0; i < shown; i++)
+    {
+        const RollEntry& r = rolls[i];
+        const unsigned n = r.d1 + r.d2;
+        if (n < 2 || n > 12) continue;
+        counts[n]++;
+        if (lastSeen[n] < 0) lastSeen[n] = static_cast<long>(i);
+        if (r.sevenOut)       sevenOuts++;
+        if (r.passLineWinner) passWins++;
+        if (r.point)          points++;
+    }
+
+    unsigned most = 0, least = ~0U;
+    for (unsigned n = 2; n <= 12; n++)
+    {
+        most  = std::max(most,  counts[n]);
+        least = std::min(least, counts[n]);
+    }
+
+    double chi = 0.0;
+    for (unsigned n = 2; n <= 12; n++)
+    {
+        const double expected =
+            static_cast<double>(shown) * WaysToRoll[n] / WaysInAll;
+        const double d = counts[n] - expected;
+        chi += d * d / expected;
+    }
+
+    // Left: the grid, then the distribution
+    std::vector<Row> left, right;
+
+    left.push_back({
+        {"Rolls this session, newest first", 2, false, StatsStyle::Bold},
+        {"Read down, then to the next column", 79, true, StatsStyle::Dim}});
+
+    for (std::size_t row = 0; row < GridRows; row++)
+    {
+        Row cells;
+        for (std::size_t col = 0; col < GridCols; col++)
+        {
+            const std::size_t i = col * GridRows + row;
+            if (i >= shown) break;
+            cells.push_back({rollText(rolls[i]),
+                             static_cast<int>(8 + col * 10), true,
+                             rollStyle(rolls[i])});
+        }
+        left.push_back(std::move(cells));
+    }
+    left.push_back({});
+
+    left.push_back({{"These " + F::count(shown) + " rolls compared with " 
+                     "fair dice", 2, false, StatsStyle::Bold}});
+    left.push_back({
+        {"No.",       2,  false, StatsStyle::Dim},
+        {"Count",     33, true,  StatsStyle::Dim},
+        {"Actual",    41, true,  StatsStyle::Dim},
+        {"Exp'd",     48, true,  StatsStyle::Dim},
+        {"Dev.",      55, true,  StatsStyle::Dim},
+        {"Last seen", 66, true,  StatsStyle::Dim}});
+
+    for (unsigned n = 2; n <= 12; n++)
+    {
+        const double actualPct = 100.0 * counts[n] / static_cast<double>(shown);
+        const double expectPct = 100.0 * WaysToRoll[n] / WaysInAll;
+        const std::string seen =
+            lastSeen[n] < 0  ? std::string(F::Dash)
+          : lastSeen[n] == 0 ? std::string("now")
+                             : std::to_string(lastSeen[n]) + " ago";
+
+        left.push_back({
+            {std::to_string(n), 2, false, StatsStyle::Plain},
+            {F::bar(most == 0 ? 0.0 : static_cast<double>(counts[n]) / most,
+                    StatsLayout::GraphBarWidth), 6, false,
+             StatsStyle::Bold},
+            {F::countOrDash(counts[n]),                33, true, StatsStyle::Plain},
+            {F::percent(counts[n], shown),             41, true, StatsStyle::Plain},
+            {F::percent(WaysToRoll[n], WaysInAll),     48, true, StatsStyle::Dim},
+            {F::signedPoints(actualPct - expectPct),   55, true, StatsStyle::Plain},
+            {seen,                                     66, true, StatsStyle::Plain}});
+    }
+
+    // Right: the legend beside the grid, then the summary and the fairness
+    // of the dice beside the distribution.
+    constexpr int LegendCol  = 84;
+    constexpr int PanelLabel = 70;
+    constexpr int PanelValue = 95;
+
+    right.push_back({});
+    right.push_back({{"Colors", LegendCol, false, StatsStyle::Bold}});
+    right.push_back({{"Seven out",     LegendCol, false, StatsStyle::RollSevenOut}});
+    right.push_back({{"Pass line win", LegendCol, false, StatsStyle::RollPassWin}});
+    right.push_back({{"Point set",     LegendCol, false, StatsStyle::RollPoint}});
+    right.push_back({{"Other roll",    LegendCol, false, StatsStyle::Plain}});
+    // Down to the distribution heading, which is 17 lines below the first
+    while (right.size() < 1 + GridRows + 1) right.push_back({});
+
+    auto panel = [&](const std::string& label, const std::string& value)
+    {
+        right.push_back({{label, PanelLabel, false, StatsStyle::Plain},
+                         {value, PanelValue, true,  StatsStyle::Plain}});
+    };
+    right.push_back({{"Summary", PanelLabel, false, StatsStyle::Bold}});
+    panel("Rolls shown",     F::count(shown));
+    panel("Seven-outs",      F::countOrDash(sevenOuts));
+    panel("Pass line wins",  F::countOrDash(passWins));
+    panel("Points set",      F::countOrDash(points));
+    panel("Most rolled",     numbersWith(counts, most)  + " (" +
+                             F::count(most) + ")");
+    panel("Least rolled",    numbersWith(counts, least) + " (" +
+                             F::count(least) + ")");
+    right.push_back({});
+    right.push_back({{"Fair dice?", PanelLabel, false, StatsStyle::Bold}});
+
+    std::string verdict;
+    if (shown < FewestRollsToJudge)
+    {
+        verdict = "Too few rolls to judge.";
+    }
+    else
+    {
+        char buf[64];
+        std::snprintf(buf, sizeof buf, "Chi-square %.1f (limit %.1f): ",
+                      chi, ChiSquareLimit);
+        verdict = std::string(buf) +
+                  (chi <= ChiSquareLimit ? "normal variation."
+                                         : "unusual for fair dice.");
+    }
+    for (const auto& text : F::wrap(verdict, 26))
+    {
+        right.push_back({{text, PanelLabel, false, StatsStyle::Dim}});
+    }
 
     zipRows(out, std::move(left), std::move(right));
     return out;

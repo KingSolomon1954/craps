@@ -25,6 +25,9 @@ Statistics Behavior
   which stays in view. The WindowNavBar shows the keys of the statistics
   screen to the left of its divider, and Help and Quit to the right, as on
   the table screen. Help and Quit work from any statistics screen.
+* A line of tabs under the title names the screens, with the current one
+  highlighted. The labels are short: Overview, Dice, Streaks, Repeaters,
+  Line Bets, Props/Hard, Bets, Bank/Sessions and History.
 * ``Left`` and ``Right`` move to the previous and next screen of the subject.
   The screen's name and position, such as ``Dice 2 of 8``, are shown in the
   title.
@@ -110,6 +113,23 @@ Statistics Screens For A Table
        session history: date, duration, bets, intake, payout, balance and
        players for the sessions kept, and the number of sessions, first
        session date and longest session.
+
+   * - Roll History
+     - The last 120 rolls of the table in play, newest first, in a grid that
+       reads down a column and then across to the next. Each roll shows
+       its total and dice, such as ``7(3,4)``, in the colors the table
+       screen's roll history uses: seven out, pass line win and point set.
+       A legend names the colors and a line says which way to read the
+       grid. Beside it, a summary of the rolls shown: seven-outs, pass line
+       wins, points set, and the most and least rolled numbers. Below the
+       grid, the distribution of just these rolls against fair dice: count,
+       actual share, expected share, the deviation in percentage points, a
+       bar, and how many rolls ago each number last came. A last line says
+       whether the deviation is normal variation or unusual for fair dice,
+       by a chi-square test against the 95% limit, and says there are too
+       few rolls to judge when there are fewer than 30. The roll log is
+       kept in memory for the current session only. The All-Time view and
+       a table not in play show a note saying so.
 
 Statistics Screens For A Player
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -222,6 +242,9 @@ for any table or player, and the screens that show them.
   handling. It reads a snapshot when it opens and when the subject changes,
   not on each draw, because the game is paused and the statistics cannot
   change.
+* ``RollLog``, the View's memory of recent rolls with the flags that give
+  them their colors, is the source of the Roll History screen. It is not
+  part of a snapshot because the model keeps only the dice.
 * ``StatsNavigator``, which keeps the subject, the screen and Session or
   All-Time. It has no ncurses.
 * ``StatsReports`` builds the lines of each screen from a snapshot, as

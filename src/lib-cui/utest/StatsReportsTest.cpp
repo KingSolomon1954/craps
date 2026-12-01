@@ -414,6 +414,182 @@ TEST_CASE("Table dice of a table not in play has a note in the session view")
 
 //----------------------------------------------------------------
 
+namespace {
+
+RollEntry
+roll(unsigned d1, unsigned d2, bool sevenOut = false, bool passWin = false,
+     bool point = false)
+{
+    RollEntry r;
+    r.d1 = d1;
+    r.d2 = d2;
+    r.sevenOut = sevenOut;
+    r.passLineWinner = passWin;
+    r.point = point;
+    return r;
+}
+
+// The first cell with this text, anywhere on the screen
+const StatsCell*
+findCell(const StatsLines& out, const std::string& text)
+{
+    for (const auto& line : out.lines())
+        for (const auto& cell : line.cells)
+            if (cell.text == text) return &cell;
+    return nullptr;
+}
+
+bool
+anyCellContains(const StatsLines& out, const std::string& part)
+{
+    for (const auto& line : out.lines())
+        for (const auto& cell : line.cells)
+            if (cell.text.find(part) != std::string::npos) return true;
+    return false;
+}
+
+// Newest first: 7 2 7 4 12 7 10 3 7 7
+std::deque<RollEntry>
+tenRolls()
+{
+    return {roll(3, 4, true), roll(1, 1), roll(3, 4), roll(2, 2),
+            roll(6, 6),       roll(3, 4), roll(5, 5, false, false, true),
+            roll(1, 2),       roll(3, 4), roll(4, 3, false, true)};
+}
+
+} // namespace
+
+TEST_CASE("Roll history notes when there is nothing to show")
+{
+    std::deque<RollEntry> none;
+
+    auto allTime = StatsReports::rollHistory(tenRolls(), true, StatsView::AllTime);
+    REQUIRE(allTime.size() == 1);
+    CHECK(allTime.lines()[0].text.find("current session") != std::string::npos);
+
+    auto notInPlay = StatsReports::rollHistory(tenRolls(), false, StatsView::Session);
+    REQUIRE(notInPlay.size() == 1);
+    CHECK(notInPlay.lines()[0].text.find("table in play") != std::string::npos);
+
+    auto empty = StatsReports::rollHistory(none, true, StatsView::Session);
+    REQUIRE(empty.size() == 1);
+    CHECK(empty.lines()[0].text.find("No rolls") != std::string::npos);
+}
+
+TEST_CASE("Roll history grid cells and their colors")
+{
+    auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);
+
+    // The newest roll is the first cell, and it was a seven out
+    const StatsCell* newest = findCell(out, "7(3,4)");
+    REQUIRE(newest != nullptr);
+    CHECK(newest->style == StatsStyle::RollSevenOut);
+
+    const StatsCell* point = findCell(out, "10(5,5)");
+    REQUIRE(point != nullptr);
+    CHECK(point->style == StatsStyle::RollPoint);
+
+    const StatsCell* win = findCell(out, "7(4,3)");
+    REQUIRE(win != nullptr);
+    CHECK(win->style == StatsStyle::RollPassWin);
+
+    const StatsCell* plain = findCell(out, "2(1,1)");
+    REQUIRE(plain != nullptr);
+    CHECK(plain->style == StatsStyle::Plain);
+}
+
+TEST_CASE("Roll history reads down a column then across")
+{
+    std::deque<RollEntry> rolls;
+    for (unsigned i = 0; i < 20; i++) rolls.push_back(roll(1 + i % 6, 1));
+
+    auto out = StatsReports::rollHistory(rolls, true, StatsView::Session);
+
+    // Roll 0 is the top of column 0. Roll 15 is the top of column 1.
+    const StatsCell* first = findCell(out, "2(1,1)");        // Roll 0
+    REQUIRE(first != nullptr);
+    CHECK(first->col == 8);
+
+    const StatsLine* gridTop = nullptr;
+    for (const auto& line : out.lines())
+        if (line.kind == StatsLine::Kind::Cells && line.cells.size() >= 2 &&
+            line.cells[0].text == "2(1,1)") { gridTop = &line; break; }
+    REQUIRE(gridTop != nullptr);
+    CHECK(gridTop->cells[1].col == 18);                       // Next column
+    CHECK(gridTop->cells[1].text == "5(4,1)");           // Roll 15
+}
+
+TEST_CASE("Roll history distribution, deviation and last seen")
+{
+    auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);
+
+    auto seven = out.row("7");
+    REQUIRE(seven.size() >= 7);
+    CHECK(seven[2] == "5");              // Count
+    CHECK(seven[3] == "50.0%");          // Actual
+    CHECK(seven[4] == "16.7%");          // Expected
+    CHECK(seven[5] == "+33.3");          // Deviation
+    CHECK(seven[6] == "now");
+
+    auto two = out.row("2");
+    REQUIRE(two.size() >= 7);
+    CHECK(two[2] == "1");
+    CHECK(two[5] == "+7.2");
+    CHECK(two[6] == "1 ago");
+
+    auto twelve = out.row("12");
+    REQUIRE(twelve.size() >= 7);
+    CHECK(twelve[6] == "4 ago");
+
+    auto nine = out.row("9");
+    REQUIRE(nine.size() >= 7);
+    CHECK(nine[2] == F::Dash);           // Never rolled
+    CHECK(nine[6] == F::Dash);
+    CHECK(nine[5] == "-11.1");           // 0.0 against 11.1
+}
+
+TEST_CASE("Roll history summary counts")
+{
+    auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);
+
+    CHECK(after(out, "Rolls shown")    == "10");
+    CHECK(after(out, "Seven-outs")     == "1");
+    CHECK(after(out, "Pass line wins") == "1");
+    CHECK(after(out, "Points set")     == "1");
+    CHECK(after(out, "Most rolled")    == "7 (5)");
+}
+
+TEST_CASE("Roll history says there are too few rolls to judge fairness")
+{
+    auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);
+    CHECK(anyCellContains(out, "Too few rolls to judge"));
+}
+
+TEST_CASE("Roll history fair dice and unfair dice")
+{
+    // Every way two dice can fall once: exactly as expected
+    std::deque<RollEntry> fair;
+    for (unsigned a = 1; a <= 6; a++)
+        for (unsigned b = 1; b <= 6; b++) fair.push_back(roll(a, b));
+
+    auto fairOut = StatsReports::rollHistory(fair, true, StatsView::Session);
+    CHECK(anyCellContains(fairOut, "Chi-square 0.0"));
+    CHECK(anyCellContains(fairOut, "normal variation"));
+
+    // Thirty-six sixes
+    std::deque<RollEntry> stuck(36, roll(6, 6));
+    auto stuckOut = StatsReports::rollHistory(stuck, true, StatsView::Session);
+    CHECK(anyCellContains(stuckOut, "unusual"));
+}
+
+TEST_CASE("Roll history fills at most the screen")
+{
+    std::deque<RollEntry> many(RollLog::Capacity, roll(3, 4));
+    auto out = StatsReports::rollHistory(many, true, StatsView::Session);
+    CHECK(out.size() <= 30);
+    CHECK(after(out, "Rolls shown") == "120");
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");

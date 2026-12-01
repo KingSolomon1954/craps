@@ -20,17 +20,18 @@ StatsNavigator::pages(StatsKind kind)
         {"Streaks",                  "Streaks"},
         {"Repeaters",                "Repeaters"},
         {"Line Bets",                "Line Bets"},
-        {"Proposition And Hardways", "Props & Hardways"},
+        {"Proposition And Hardways", "Props/Hard"},
         {"Bets",                     "Bets"},
-        {"Bank And Sessions",        "Bank & Sessions"},
+        {"Bank And Sessions",        "Bank/Sessions"},
+        {"Roll History",             "History"},
     };
     static const std::vector<StatsPageInfo> playerPages = {
         {"Overview",                 "Overview"},
         {"Line Bets",                "Line Bets"},
-        {"Proposition And Hardways", "Props & Hardways"},
+        {"Proposition And Hardways", "Props/Hard"},
         {"Bets",                     "Bets"},
         {"Repeaters",                "Repeaters"},
-        {"Bank And Sessions",        "Bank & Sessions"},
+        {"Bank And Sessions",        "Bank/Sessions"},
     };
     return (kind == StatsKind::Table) ? tablePages : playerPages;
 }

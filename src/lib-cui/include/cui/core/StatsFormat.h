@@ -39,6 +39,10 @@ std::string ratio(unsigned long long part, unsigned long long whole);
 /// "-4.0%". A whole of zero gives the Dash.
 std::string signedPercent(long long part, unsigned long long whole);
 
+/// A difference in percentage points with a sign and one decimal:
+/// 2.54 -> "+2.5", -1.8 -> "-1.8".
+std::string signedPoints(double points);
+
 /// An average amount with cents: (125, 10) -> "$12.50". A count of zero
 /// gives the Dash.
 std::string average(unsigned long long total, unsigned long long count);

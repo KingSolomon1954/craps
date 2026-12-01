@@ -82,11 +82,11 @@ TEST_CASE("StatsNavigator pages wrap and match the kind")
 {
     StatsNavigator nav;
     nav.open(StatsKind::Table, subjects(1), 0);
-    CHECK(nav.numPages() == 8);
+    CHECK(nav.numPages() == 9);
 
     nav.prevPage();
-    CHECK(nav.pageIndex() == 7);
-    CHECK(nav.page().name == "Bank And Sessions");
+    CHECK(nav.pageIndex() == 8);
+    CHECK(nav.page().name == "Roll History");
     nav.nextPage();
     CHECK(nav.pageIndex() == 0);
     CHECK(nav.page().name == "Overview");
