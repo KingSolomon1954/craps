@@ -1,0 +1,214 @@
+Statistics Purpose
+^^^^^^^^^^^^^^^^^^
+
+The game collects a great deal about dice, bets, money and sessions, for each
+table and for each player. The Statistics screens are where the player reads
+all of it. Every statistic that is collected has a place on one of these
+screens, so nothing is kept that cannot be seen.
+
+The screens are read only. They never change the game. LastRollStats, the
+short summary of the previous roll, is not a statistic to browse. It feeds
+the Message Area and is not shown here.
+
+Statistics Behavior
+^^^^^^^^^^^^^^^^^^^
+
+* Pressing ``S`` on the table screen opens Statistics. ``Esc`` backs out one
+  level, and from the first level returns to the table.
+* The first level offers two branches: **Table** and **Player**.
+* Each branch opens a **subject picker**. The Table picker lists every known
+  table. The Player picker lists every known player and buddy, whether or not
+  they are seated. Those at the table now are highlighted. The table or
+  player in play when ``S`` was pressed starts selected.
+* Choosing a subject opens its first screen. Each screen is a full screen
+  display. It covers the terminal down to the rule above the WindowNavBar,
+  which stays in view. The WindowNavBar shows the keys of the statistics
+  screen to the left of its divider, and Help and Quit to the right, as on
+  the table screen. Help and Quit work from any statistics screen.
+* ``Left`` and ``Right`` move to the previous and next screen of the subject.
+  The screen's name and position, such as ``Dice 2 of 8``, are shown in the
+  title.
+* ``Tab`` switches between **Session** and **All-Time**. The choice stays
+  while moving between screens and subjects. The session view reads the
+  statistics of the current session. The all-time view reads the saved
+  all-time statistics, which do not include the current session until it
+  ends.
+* ``n`` and ``p`` change the subject without leaving the screen. On a
+  player's Bets screen, ``n`` shows the next player's Bets screen. The order
+  is that of the picker. The order wraps at either end. The title always
+  names the current subject.
+* A list taller than the screen scrolls with ``Up``, ``Down``, ``PgUp``
+  and ``PgDn``, as the Message Area does.
+* A statistic with nothing recorded shows a dash, not zero, so that "never
+  happened" is not confused with "happened zero times".
+* Statistics are read from the Controller when a screen opens and when the
+  screen, view or subject changes. They do not change under the player's
+  eyes, because the game is paused while Statistics are showing.
+* **The game is paused.** While a statistics screen is showing, keys go only
+  to that screen, so nothing can be bet or rolled. Anything the game does on
+  its own, such as buddy betting, automatic rolls or a roll timer, waits
+  until the screen is closed. Statistics cannot be opened while the dice
+  are in the air. A message in the Message Area says to wait until they
+  have landed.
+
+Statistics Screens For A Table
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 82
+
+   * - Screen
+     - Contents
+   * - Overview
+     - Rolls, shooters, seven-outs, average rolls per hand, points
+       established and points made. Come out outcomes: naturals (7, 11),
+       craps (2, 3, 12) and points. Money taken in and paid out by the table
+       and what the table kept. Biggest single bet, win and loss.
+   * - Dice
+     - Count of each number 2 through 12 as a horizontal bar graph, with
+       the share of rolls and the share to be expected. A second graph for
+       rolls made while a point was on. Hard and easy counts for 4, 6, 8
+       and 10.
+   * - Streaks
+     - The longest streak of each number in a row, the longest drought
+       (rolls in a row without that number, the 7 included), longest hand,
+       longest run of hardway wins for each number, longest run of field
+       wins and losses, longest pass line winning and losing runs and
+       most points made by one shooter. The session view also shows the
+       streak in progress next to the record.
+   * - Repeaters
+     - For each number, how many times it was hit before a 7 ended the run,
+       as a small table of hits against times. One part for point numbers,
+       one for place and one for the numbers at large.
+   * - Line Bets
+     - Pass, Come, Don't Pass and Don't Come: wins and losses on each point
+       number and on the come out, with the do side and the don't side
+       totaled.
+   * - Proposition And Hardways
+     - Hardway wins, easy-way losses and seven losses for 4, 6, 8 and 10.
+       Field wins and losses. Every other one-roll bet by number.
+   * - Bets
+     - A scrollable ledger with a row for every bet type: times bet, won,
+       lost, amount wagered, net result, and the part of each that was odds.
+       Totals for all bets. The most won, lost and bet on one bet, and the
+       most bets and money on the table in one roll.
+   * - Bank And Sessions
+     - The table's bank: deposits, withdrawals, refills, and the sessions
+       with the most deposited and withdrawn, with dates. Below it the
+       session history: date, duration, bets, intake, payout, balance and
+       players for the sessions kept, and the number of sessions, first
+       session date and longest session.
+
+Statistics Screens For A Player
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A player's dice are the table's dice, so a player has no Dice or Streaks
+screens. A player's own bets and money have the same shape as a table's.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 82
+
+   * - Screen
+     - Contents
+   * - Overview
+     - Net winnings, bets made, win rate, amount wagered, biggest single win,
+       loss and bet, and sessions played.
+   * - Line Bets
+     - The player's Pass, Come, Don't Pass and Don't Come results by point,
+       the same layout as the table's.
+   * - Proposition And Hardways
+     - The player's hardway, field and one-roll bets, the same layout as the
+       table's.
+   * - Bets
+     - The ledger, the same layout and totals as the table's, for this
+       player's bets only.
+   * - Repeaters
+     - Point, place and buy repeaters, counting only what this player took
+       part in.
+   * - Bank And Sessions
+     - The player's bank and session history, the same layout as the
+       table's, with the table's name in place of the player count.
+
+Statistics Presentation
+^^^^^^^^^^^^^^^^^^^^^^^
+
+* Bar graphs are horizontal and use block characters. One row per number,
+  the number at left, the bar, then count and percent at right. The longest
+  bar is scaled to the room available, so a graph looks the same on any
+  terminal at least 100 columns wide.
+* Everything else is a table of aligned columns with a title line, a rule
+  under the column heads, and money right aligned. Money won is green, money
+  lost is red and a record is highlighted, using the same colors as the
+  Message Area.
+* A line that is wider than the screen is never wrapped. The screen is
+  designed so this cannot happen at 100 columns.
+
+Statistics Coverage
+^^^^^^^^^^^^^^^^^^^
+
+Every collected statistic belongs to a screen, according to this table.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Statistic
+     - Collected for
+     - Screen
+   * - Number counts, point-phase counts
+     - Table
+     - Dice
+   * - Rolls, shooters, seven-outs, come out outcomes, points
+     - Table
+     - Overview
+   * - Longest streaks, droughts, points per hand, pass line runs
+     - Table
+     - Streaks
+   * - Repeaters, point and place
+     - Table, Player
+     - Repeaters
+   * - Pass, Come, Don't Pass, Don't Come by point
+     - Table, Player
+     - Line Bets
+   * - Hardway wins and losses, field wins and losses
+     - Table, Player
+     - Proposition And Hardways
+   * - Per bet type outcomes, totals, maximums, per-roll maximums,
+       odds amounts, average distance
+     - Table, Player
+     - Bets
+   * - Repeaters, buy
+     - Player
+     - Repeaters
+   * - Bank statistics
+     - Table, Player
+     - Bank And Sessions
+   * - Session history
+     - Table, Player
+     - Bank And Sessions
+
+Statistics Participants
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The statistics already exist in the Model, and ``CrapsReaders`` already
+reads them, so no new Model code is needed beyond filling gaps found while
+building.
+
+* ``StatsMenu``, the first level and the subject pickers.
+* ``ScreenStats``, a full screen with the title, the current subject, the
+  Session or All-Time choice and the key handling. It owns a list of pages.
+* ``StatsPage``, one screen of statistics. It reads what it needs from
+  ``CrapsReaders`` when it is opened and draws it. A page for a table and a
+  page for a player share the same drawing code where the layouts match.
+* ``BarGraph``, a small helper that draws a horizontal bar graph.
+* ``CrapsReaders`` supplies the data. A reader for a player's all-time bank
+  statistics is needed in addition to those that exist.
+
+Statistics Future Work
+^^^^^^^^^^^^^^^^^^^^^^
+
+* A compare screen, to set two players, or two tables, side by side.
+* Showing statistics for the roll history in progress.
+* Saving a screen to a text file.

@@ -39,6 +39,7 @@ public:
 
     /// @name Observers
     /// @{
+    bool isAnimating() const { return state_ == AnimationState::Animating; }
     /// @}
     
 private:

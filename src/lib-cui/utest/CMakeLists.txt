@@ -10,6 +10,7 @@ add_executable(cui-ut
     RollLogTest.cpp
     MessageLogTest.cpp
     GameNarratorTest.cpp
+    StatsNavigatorTest.cpp
 )
 
 target_link_libraries(cui-ut

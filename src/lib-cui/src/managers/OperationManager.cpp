@@ -15,6 +15,7 @@
 #include <cui/operations/QuickBetsOperations.h>
 #include <cui/operations/QuitOperation.h>
 #include <cui/operations/SettingsOperations.h>
+#include <cui/operations/StatsOperations.h>
 #include <cui/operations/TableOperations.h>
 #include <gen/Logger.h>
 #include <string>
@@ -119,6 +120,14 @@ OperationManager::tableOperation(TableOp op)
         return begin(std::make_unique<SwitchTableOperation>());
     }
     return false;
+}
+
+//----------------------------------------------------------------
+
+bool
+OperationManager::statsOperation(StatsKind kind)
+{
+    return begin(std::make_unique<ShowStatsOperation>(kind));
 }
 
 //----------------------------------------------------------------

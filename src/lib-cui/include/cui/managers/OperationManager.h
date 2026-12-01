@@ -11,6 +11,7 @@
 #include <controller/BetSpec.h>
 #include <controller/GameEvents.h>
 #include <cui/bases/SurfaceBase.h>
+#include <cui/core/StatsNavigator.h>
 #include <cui/managers/CarrierBet.h>
 #include <cui/operations/Operation.h>
 #include <gen/ErrorPass.h>
@@ -97,6 +98,7 @@ public:
     bool chooseAnimationSpeed();        // The dice animation speed
     bool chooseRollHistoryFormat();     // How rolls are listed
     bool confirmQuit();                 // Confirmation to quit
+    bool statsOperation(StatsKind kind); // Pick a table or player, show stats
     /// @}
 
     /// @name Events

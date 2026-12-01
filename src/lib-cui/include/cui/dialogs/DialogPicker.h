@@ -51,8 +51,9 @@ public:
     void onAttach(SurfaceBase* pParent)  override;
     void onDetach()                      override;
     void setLocation(WindowPosition pos) override;
+    /// @param initial the item that starts selected
     void configure(std::string_view title, std::vector<Item> items,
-                   Mode mode);
+                   Mode mode, std::size_t initial = 0);
     /// @}
 
     /// @name Observers

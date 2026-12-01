@@ -321,7 +321,7 @@ Message Area
 Statistics
 ----------
 
-TBS
+.. include:: features/Statistics.inc
 
 Library General
 ===============
