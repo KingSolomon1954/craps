@@ -44,6 +44,24 @@ resultStyle(long long amount)
     return StatsStyle::Plain;
 }
 
+using Row = std::vector<StatsCell>;
+
+// Put two columns of rows side by side, line by line.
+void
+zipRows(StatsLines& out, std::vector<Row> left, std::vector<Row> right)
+{
+    const std::size_t lines = std::max(left.size(), right.size());
+    left.resize(lines);
+    right.resize(lines);
+    for (std::size_t k = 0; k < lines; k++)
+    {
+        Row row = std::move(left[k]);
+        for (auto& c : right[k]) row.push_back(std::move(c));
+        if (row.empty()) out.blank();
+        else             out.cells(std::move(row));
+    }
+}
+
 // Sessions played and the longest, for the all-time view.
 void
 sessionsSection(StatsLines& out, const Craps::SessionHistory& h)
@@ -255,7 +273,6 @@ StatsReports::tableDice(const Ctrl::TableStatsSnapshot& snap, StatsView view)
 
     // Hard ways on the left and the dice probabilities on the right,
     // line by line.
-    using Row = std::vector<StatsCell>;
     std::vector<Row> left, right;
 
     left.push_back({{"Hard Ways", 2, false, StatsStyle::Bold}});
@@ -306,16 +323,117 @@ StatsReports::tableDice(const Ctrl::TableStatsSnapshot& snap, StatsView view)
             {std::to_string(WaysToRoll[n]) + "/36",   79, true,  StatsStyle::Plain}});
     }
 
-    const std::size_t lines = std::max(left.size(), right.size());
-    left.resize(lines);
-    right.resize(lines);
-    for (std::size_t k = 0; k < lines; k++)
+    zipRows(out, std::move(left), std::move(right));
+    return out;
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableStreaks(const Ctrl::TableStatsSnapshot& snap, StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::RollStats& rs =
+        (session ? snap.session : snap.alltime).rollStats;
+
+    // The streak in progress is only known for the session of a table in
+    // play. It is not saved.
+    const bool showNow = session && !snap.fromFile;
+
+    StatsLines out;
+    if (session && snap.fromFile)
     {
-        Row row = std::move(left[k]);
-        for (auto& c : right[k]) row.push_back(std::move(c));
-        if (row.empty()) out.blank();
-        else             out.cells(std::move(row));
+        out.note(NotInPlay).blank();
     }
+
+    constexpr int LabelCol = 56;
+    constexpr int ValueEnd = 95;
+
+    std::vector<Row> left, right;
+
+    // Left: each number
+    left.push_back({{"Numbers", 2, false, StatsStyle::Bold}});
+    Row head = {{"Number",      2,  false, StatsStyle::Dim},
+                {"Longest run", 19, true,  StatsStyle::Dim}};
+    if (showNow) head.push_back({"Now", 26, true, StatsStyle::Dim});
+    head.push_back({"Longest drought", 44, true, StatsStyle::Dim});
+    if (showNow) head.push_back({"Now", 51, true, StatsStyle::Dim});
+    left.push_back(std::move(head));
+
+    for (unsigned n = 2; n <= 12; n++)
+    {
+        Row row = {{std::to_string(n), 2, false, StatsStyle::Plain},
+                   {F::countOrDash(rs.numberCounts[n].longest()), 19, true,
+                    StatsStyle::Plain}};
+        if (showNow)
+            row.push_back({F::countOrDash(rs.numberCounts[n].run()), 26,
+                           true, StatsStyle::Dim});
+        row.push_back({F::countOrDash(rs.droughts[n].longest()), 44, true,
+                       StatsStyle::Plain});
+        if (showNow)
+            row.push_back({F::countOrDash(rs.droughts[n].run()), 51, true,
+                           StatsStyle::Dim});
+        left.push_back(std::move(row));
+    }
+
+    left.push_back({});
+    for (const auto& text : F::wrap(
+             "A run is the most times in a row a number came. A drought is "
+             "the most rolls in a row without it. For 7, the drought is the "
+             "longest stretch with no seven." +
+             std::string(showNow ? " Now is the streak in progress." : ""),
+             48))
+    {
+        left.push_back({{text, 2, false, StatsStyle::Dim}});
+    }
+
+    // Right: everything else
+    auto heading = [&](const char* text)
+    {
+        right.push_back({{text, LabelCol, false, StatsStyle::Bold}});
+    };
+    auto item = [&](const std::string& label, const Craps::Counter& c)
+    {
+        right.push_back({{label, LabelCol, false, StatsStyle::Plain},
+                         {F::countOrDash(c.longest()), ValueEnd, true,
+                          StatsStyle::Plain}});
+    };
+
+    heading("Hands");
+    item("Most rolls by one shooter",       rs.shooterCounts);
+    item("Most points made by one shooter", rs.pointsMadeInHand);
+    item("Most point rolls in a row",       rs.pointRolls);
+    right.push_back({});
+
+    heading("Pass Line");
+    item("Wins in a row",   rs.passLineWins);
+    item("Losses in a row", rs.passLineLose);
+    right.push_back({});
+
+    heading("Field Bet");
+    item("Wins in a row",   rs.fieldBetWins);
+    item("Losses in a row", rs.fieldBetLose);
+    right.push_back({});
+
+    heading("Hard Ways");
+    for (unsigned n : {4U, 6U, 8U, 10U})
+    {
+        item("Hard " + std::to_string(n) + " wins in a row",
+             rs.hardwayCounts[n].wins);
+    }
+    right.push_back({});
+
+    heading("Come Out Rolls");
+    item("Come out rolls in a row",     rs.comeOutRolls);
+    item("Naturals (pass wins) in a row", rs.passWinsComeOut);
+    item("Craps (pass losses) in a row",  rs.passLoseComeOut);
+    item("Sevens in a row",   rs.sevensOnComeOutRoll);
+    item("Elevens in a row",  rs.elevensOnComeOutRoll);
+    item("Twos in a row",     rs.twosOnComeOutRoll);
+    item("Threes in a row",   rs.threesOnComeOutRoll);
+    item("Twelves in a row",  rs.twelvesOnComeOutRoll);
+
+    zipRows(out, std::move(left), std::move(right));
     return out;
 }
 

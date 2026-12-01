@@ -78,12 +78,16 @@ Statistics Screens For A Table
        right, the dice probabilities: the number of ways to roll each total
        and the chance as a fraction of 36.
    * - Streaks
-     - The longest streak of each number in a row, the longest drought
-       (rolls in a row without that number, the 7 included), longest hand,
-       longest run of hardway wins for each number, longest run of field
-       wins and losses, longest pass line winning and losing runs and
-       most points made by one shooter. The session view also shows the
-       streak in progress next to the record.
+     - On the left, a row for each number 2 through 12: the most times it
+       came in a row, and the longest drought, which is the most rolls in a
+       row without it. For 7 the drought is the longest stretch with no
+       seven. The session view also shows the streak in progress next to
+       each record. On the right: the most rolls by one shooter, most
+       points made by one shooter, most point rolls in a row, longest runs
+       of pass line wins and losses, field wins and losses, hardway wins
+       for each number, and come out rolls: naturals, craps and each of 2,
+       3, 7, 11 and 12 in a row. The streaks of the Come, Don't Pass and
+       Don't Come bets belong to the Line Bets screen.
    * - Repeaters
      - For each number, how many times it was hit before a 7 ended the run,
        as a small table of hits against times. One part for point numbers,

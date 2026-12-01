@@ -18,6 +18,7 @@ namespace StatsReports {
 
 StatsLines tableOverview (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
 StatsLines tableDice     (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
+StatsLines tableStreaks  (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
 StatsLines playerOverview(const Ctrl::PlayerStatsSnapshot& snap, StatsView view);
 
 /// A screen that is not built yet.

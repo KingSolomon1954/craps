@@ -312,6 +312,97 @@ TEST_CASE("Table dice probabilities")
     CHECK(occurrences("Sum")  == 1);
 }
 
+namespace {
+
+// The text of the cell after the one with this label, anywhere on the screen.
+std::string
+after(const StatsLines& out, const std::string& label)
+{
+    for (const auto& line : out.lines())
+    {
+        for (std::size_t i = 0; i + 1 < line.cells.size(); i++)
+        {
+            if (line.cells[i].text == label) return line.cells[i + 1].text;
+        }
+    }
+    return {};
+}
+
+void
+fillStreaks(Craps::RollStats& rs)
+{
+    for (int i = 0; i < 4; i++)  rs.numberCounts[6].bump();
+    rs.numberCounts[6].disarm();
+    for (int i = 0; i < 2; i++)  rs.numberCounts[6].bump();    // Now 2
+    for (int i = 0; i < 12; i++) rs.droughts[7].bump();
+    for (int i = 0; i < 25; i++) rs.shooterCounts.bump();
+    for (int i = 0; i < 3; i++)  rs.hardwayCounts[8].wins.bump();
+    for (int i = 0; i < 5; i++)  rs.passLineWins.bump();
+}
+
+} // namespace
+
+TEST_CASE("Table streaks of the session show the streak in progress")
+{
+    Ctrl::TableStatsSnapshot snap;
+    fillStreaks(snap.session.rollStats);
+
+    auto out = StatsReports::tableStreaks(snap, StatsView::Session);
+
+    auto six = out.row("6");
+    REQUIRE(six.size() >= 5);
+    CHECK(six[1] == "4");            // Longest run
+    CHECK(six[2] == "2");            // Now
+    CHECK(six[3] == F::Dash);        // No drought of sixes counted
+    CHECK(six[4] == F::Dash);
+
+    auto seven = out.row("7");
+    REQUIRE(seven.size() >= 5);
+    CHECK(seven[3] == "12");
+    CHECK(seven[4] == "12");
+
+    CHECK(after(out, "Most rolls by one shooter") == "25");
+    CHECK(after(out, "Hard 8 wins in a row")      == "3");
+    CHECK(after(out, "Hard 4 wins in a row")      == F::Dash);
+    CHECK(after(out, "Wins in a row")             == "5");     // Pass Line
+}
+
+TEST_CASE("Table streaks of all time have no streak in progress")
+{
+    Ctrl::TableStatsSnapshot snap;
+    fillStreaks(snap.alltime.rollStats);
+
+    auto out = StatsReports::tableStreaks(snap, StatsView::AllTime);
+
+    auto six = out.row("6");
+    REQUIRE(six.size() >= 3);
+    CHECK(six[1] == "4");
+    CHECK(six[2] == F::Dash);        // The drought, not Now
+
+    auto seven = out.row("7");
+    REQUIRE(seven.size() >= 3);
+    CHECK(seven[2] == "12");
+
+    // Column heads: Number, Longest run, Longest drought, no Now
+    auto heads = out.row("Number");
+    REQUIRE(heads.size() >= 3);
+    CHECK(heads[1] == "Longest run");
+    CHECK(heads[2] == "Longest drought");
+}
+
+TEST_CASE("Table streaks of a table not in play has a note in the session view")
+{
+    Ctrl::TableStatsSnapshot snap;
+    snap.fromFile = true;
+    auto out = StatsReports::tableStreaks(snap, StatsView::Session);
+    REQUIRE(out.size() > 0);
+    CHECK(out.lines()[0].kind == StatsLine::Kind::Note);
+
+    auto heads = out.row("Number");
+    REQUIRE(heads.size() >= 3);
+    CHECK(heads[2] == "Longest drought");    // No Now column
+}
+
 TEST_CASE("Table dice of a table not in play has a note in the session view")
 {
     Ctrl::TableStatsSnapshot snap;

@@ -144,6 +144,10 @@ ScreenStats::buildLines() const
     {
         return StatsReports::tableDice(tableSnap_, nav_.view());
     }
+    if (page == "Streaks" && nav_.kind() == StatsKind::Table)
+    {
+        return StatsReports::tableStreaks(tableSnap_, nav_.view());
+    }
     return StatsReports::notBuilt(page);
 }
 
