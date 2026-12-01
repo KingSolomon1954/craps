@@ -152,6 +152,12 @@ ScreenStats::buildLines() const
         return StatsReports::rollHistory(RollLog::instance().rolls(),
                                          inPlay, nav_.view());
     }
+    if (page == "Bets")
+    {
+        return (nav_.kind() == StatsKind::Table)
+            ? StatsReports::tableBets (tableSnap_,  nav_.view())
+            : StatsReports::playerBets(playerSnap_, nav_.view());
+    }
     if (page == "Proposition And Hardways")
     {
         return (nav_.kind() == StatsKind::Table)

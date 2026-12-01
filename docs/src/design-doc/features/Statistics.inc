@@ -118,10 +118,16 @@ Statistics Screens For A Table
        bet would have done had it been made every time, whether or not
        anyone bet. A note under the blocks says so.
    * - Bets
-     - A scrollable ledger with a row for every bet type: times bet, won,
-       lost, amount wagered, net result, and the part of each that was odds.
-       Totals for all bets. The most won, lost and bet on one bet, and the
-       most bets and money on the table in one roll.
+     - A ledger with a row for every kind of bet: Pass Line, Come, Don't
+       Pass, Don't Come, Place, Buy, Lay, Hardway, Field, Any Craps, Any
+       Seven, Any 7 or 11, C & E, Horn and World. The columns are bets
+       decided, won, lost, win percent, money wagered, net result, the part
+       of the net that came from odds, and the average rolls a bet stayed
+       up. A last row totals all bets. Below the ledger, the biggest bet,
+       win, loss and bet that stayed up, and the most bets and money on the
+       table, won, lost and kept in one roll. The kinds of bet fit on one
+       screen, so nothing scrolls. The table's ledger counts the bets of every
+       player at it.
    * - Bank And Sessions
      - The table's bank: deposits, withdrawals, refills, and the sessions
        with the most deposited and withdrawn, with dates. Below it the

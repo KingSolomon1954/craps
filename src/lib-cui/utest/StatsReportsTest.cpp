@@ -1023,6 +1023,132 @@ TEST_CASE("Player props and hardways with nothing recorded show dashes")
           == StatsLine::Kind::Note);
 }
 
+//----------------------------------------------------------------
+
+namespace {
+
+// Bets ledger rows: label, bets, won, lost, win %, wagered, net, odds net,
+// avg rolls
+constexpr std::size_t BlBets = 1, BlWon = 2, BlLost = 3, BlPct = 4,
+                      BlWager = 5, BlNet = 6, BlOdds = 7, BlRolls = 8;
+
+void
+fillBets(Craps::BetStats& bs)
+{
+    auto& pass = bs.byBet["PassLine6"];
+    pass.wins.count = 3;   pass.wins.amount = 30;   pass.wins.amountBet = 30;
+    pass.wins.oddsAmount = 12;  pass.wins.totDistance = 9;
+    pass.losses.count = 1; pass.losses.amount = 10; pass.losses.amountBet = 10;
+    pass.losses.totDistance = 3;
+
+    auto& horn = bs.byBet["Horn"];
+    horn.losses.count = 2; horn.losses.amount = 10; horn.losses.amountBet = 10;
+    horn.losses.totDistance = 2;
+
+    bs.totNumBetsAllBets = 6;  bs.totNumWinsAllBets = 3;  bs.totNumLoseAllBets = 3;
+    bs.totAmtAllBets     = 50; bs.totAmtWinsAllBets = 30; bs.totAmtLoseAllBets = 20;
+    bs.maxAmtBetOneBet = 25;   bs.maxAmtWinOneBet = 18;   bs.maxAmtLoseOneBet = 10;
+    bs.maxAmtKeepOneBet = 40;
+    bs.numBetsOneRoll.max = 7;     bs.amtBetsOneRoll.max = 120;
+    bs.numBetsWinOneRoll.max = 2;  bs.amtBetsWinOneRoll.max = 50;
+    bs.numBetsLoseOneRoll.max = 3; bs.amtBetsLoseOneRoll.max = 60;
+    bs.numBetsKeepOneRoll.max = 5; bs.amtBetsKeepOneRoll.max = 90;
+}
+
+} // namespace
+
+TEST_CASE("Table bets ledger has a row for every kind of bet")
+{
+    Ctrl::TableStatsSnapshot s;
+    fillBets(s.alltime.betStats);
+    auto out = StatsReports::tableBets(s, StatsView::AllTime);
+
+    for (const char* label : {"Pass Line", "Come", "Don't Pass", "Don't Come",
+                              "Place", "Buy", "Lay", "Hardway", "Field",
+                              "Any Craps", "Any Seven", "Any 7 or 11",
+                              "C & E", "Horn", "World", "All Bets"})
+        CHECK_MESSAGE(out.row(label).size() == 9, label);
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Table bets ledger numbers")
+{
+    Ctrl::TableStatsSnapshot s;
+    fillBets(s.alltime.betStats);
+    auto out = StatsReports::tableBets(s, StatsView::AllTime);
+
+    const auto pass = out.row("Pass Line");
+    CHECK(pass[BlBets]  == "4");
+    CHECK(pass[BlWon]   == "3");
+    CHECK(pass[BlLost]  == "1");
+    CHECK(pass[BlPct]   == F::percent(3, 4));
+    CHECK(pass[BlWager] == F::moneyOrDash(40));
+    CHECK(pass[BlNet]   == F::signedMoney(20));
+    CHECK(pass[BlOdds]  == F::signedMoney(12));
+    CHECK(pass[BlRolls] == F::ratio(12, 4));
+
+    const auto horn = out.row("Horn");
+    CHECK(horn[BlNet]   == F::signedMoney(-10));
+    CHECK(horn[BlRolls] == F::ratio(2, 2));
+
+    const auto all = out.row("All Bets");
+    CHECK(all[BlBets]  == "6");
+    CHECK(all[BlWon]   == "3");
+    CHECK(all[BlLost]  == "3");
+    CHECK(all[BlWager] == F::moneyOrDash(50));
+    CHECK(all[BlNet]   == F::signedMoney(10));
+    CHECK(all[BlOdds]  == F::signedMoney(12));
+}
+
+TEST_CASE("Bets ledger shows dashes for a bet never decided")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableBets(s, StatsView::AllTime);
+    const auto lay = out.row("Lay");
+    for (std::size_t i = 1; i < lay.size(); i++)
+        CHECK_MESSAGE(lay[i] == std::string(F::Dash), i);
+}
+
+TEST_CASE("Bets ledger biggest and most in one roll")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    fillBets(s.alltime.betStats);
+    auto out = StatsReports::playerBets(s, StatsView::AllTime);
+
+    CHECK(out.valueOf("Bet")  == F::moneyOrDash(25));
+    CHECK(out.valueOf("Win")  == F::moneyOrDash(18));
+    CHECK(out.valueOf("Loss") == F::moneyOrDash(10));
+    CHECK(out.valueOf("Bet that stayed up")   == F::moneyOrDash(40));
+    CHECK(out.valueOf("Bets on the table")    == "7");
+    CHECK(out.valueOf("Money on the table")   == F::moneyOrDash(120));
+    CHECK(out.valueOf("Bets won")             == "2");
+    CHECK(out.valueOf("Money won")            == F::moneyOrDash(50));
+    CHECK(out.valueOf("Bets lost")            == "3");
+    CHECK(out.valueOf("Money lost")           == F::moneyOrDash(60));
+    CHECK(out.valueOf("Bets that stayed up")  == "5");
+    CHECK(out.valueOf("Money that stayed up") == F::moneyOrDash(90));
+}
+
+TEST_CASE("Bets ledger session and all-time use their own numbers and notes")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    s.alltime.betStats.maxAmtBetOneBet = 25;
+    s.session.betStats.maxAmtBetOneBet = 5;
+    CHECK(StatsReports::playerBets(s, StatsView::Session).valueOf("Bet") == F::moneyOrDash(5));
+    CHECK(StatsReports::playerBets(s, StatsView::AllTime).valueOf("Bet") == F::moneyOrDash(25));
+
+    s.fromFile = true;
+    CHECK(StatsReports::playerBets(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+    CHECK(StatsReports::playerBets(s, StatsView::AllTime).lines()[0].kind
+          != StatsLine::Kind::Note);
+
+    Ctrl::TableStatsSnapshot t;
+    t.fromFile = true;
+    CHECK(StatsReports::tableBets(t, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");

@@ -1293,6 +1293,162 @@ StatsReports::playerPropsHard(const Ctrl::PlayerStatsSnapshot& snap,
 
 //----------------------------------------------------------------
 
+namespace {
+
+// The bets ledger: a row for every kind of bet.
+constexpr int BlBetsEnd   = 20;
+constexpr int BlWonEnd    = 28;
+constexpr int BlLostEnd   = 36;
+constexpr int BlPctEnd    = 44;
+constexpr int BlWagerEnd  = 55;
+constexpr int BlNetEnd    = 66;
+constexpr int BlOddsEnd   = 77;
+constexpr int BlRollsEnd  = 88;
+
+struct LedgerBet
+{
+    const char* label;
+    BetName     name;
+};
+
+constexpr LedgerBet LedgerBets[] = {
+    {"Pass Line",   BetName::PassLine},
+    {"Come",        BetName::Come},
+    {"Don't Pass",  BetName::DontPass},
+    {"Don't Come",  BetName::DontCome},
+    {"Place",       BetName::Place},
+    {"Buy",         BetName::Buy},
+    {"Lay",         BetName::Lay},
+    {"Hardway",     BetName::Hardway},
+    {"Field",       BetName::Field},
+    {"Any Craps",   BetName::AnyCraps},
+    {"Any Seven",   BetName::AnySeven},
+    {"Any 7 or 11", BetName::Any711},
+    {"C & E",       BetName::CandE},
+    {"Horn",        BetName::Horn},
+    {"World",       BetName::World}
+};
+
+// Average rolls a bet stayed up before it was decided.
+std::string
+blRolls(unsigned long long totDistance, unsigned long long decided)
+{
+    return F::ratio(totDistance, decided);
+}
+
+Row
+blRow(const std::string& label, unsigned long long won, unsigned long long lost,
+      Gen::Money wagered, long long net, long long oddsNet,
+      unsigned long long totDistance, bool bold)
+{
+    const unsigned long long decided = won + lost;
+    const bool none = (decided == 0);
+    return {{label, 2, false, bold ? StatsStyle::Bold : StatsStyle::Plain},
+            {F::countOrDash(decided), BlBetsEnd,  true, StatsStyle::Plain},
+            {F::countOrDash(won),     BlWonEnd,   true, StatsStyle::Plain},
+            {F::countOrDash(lost),    BlLostEnd,  true, StatsStyle::Plain},
+            {F::percent(won, decided), BlPctEnd,  true, StatsStyle::Plain},
+            {F::moneyOrDash(wagered), BlWagerEnd, true, StatsStyle::Plain},
+            {none ? std::string(F::Dash) : F::signedMoney(net), BlNetEnd, true,
+             none ? StatsStyle::Plain : resultStyle(net)},
+            {(none || oddsNet == 0) ? std::string(F::Dash)
+                                    : F::signedMoney(oddsNet), BlOddsEnd,
+             true, (none || oddsNet == 0) ? StatsStyle::Dim : resultStyle(oddsNet)},
+            {none ? std::string(F::Dash) : blRolls(totDistance, decided),
+             BlRollsEnd, true, StatsStyle::Plain}};
+}
+
+StatsLines
+betsLedger(const Craps::BetStats& bs, bool noteNotInPlay)
+{
+    StatsLines out;
+    if (noteNotInPlay)
+        out.note(NotInPlay).blank();
+
+    out.cells({{"Bet", 2, false, StatsStyle::Dim},
+               {"Bets",      BlBetsEnd,  true, StatsStyle::Dim},
+               {"Won",       BlWonEnd,   true, StatsStyle::Dim},
+               {"Lost",      BlLostEnd,  true, StatsStyle::Dim},
+               {"Win %",     BlPctEnd,   true, StatsStyle::Dim},
+               {"Wagered",   BlWagerEnd, true, StatsStyle::Dim},
+               {"Net",       BlNetEnd,   true, StatsStyle::Dim},
+               {"Odds Net",  BlOddsEnd,  true, StatsStyle::Dim},
+               {"Avg Rolls", BlRollsEnd, true, StatsStyle::Dim}});
+
+    long long oddsNetTot = 0;
+    unsigned long long distTot = 0;
+    for (const auto& b : LedgerBets)
+    {
+        const auto o = bs.tally(b.name);
+        const long long oddsNet = diff(o.wins.oddsAmount, o.losses.oddsAmount);
+        const unsigned long long dist =
+            static_cast<unsigned long long>(o.wins.totDistance) +
+            o.losses.totDistance;
+        oddsNetTot += oddsNet;
+        distTot    += dist;
+        out.cells(blRow(b.label, o.wins.count, o.losses.count,
+                        o.wins.amountBet + o.losses.amountBet,
+                        diff(o.wins.amount, o.losses.amount), oddsNet, dist,
+                        false));
+    }
+    out.cells(blRow("All Bets", bs.totNumWinsAllBets, bs.totNumLoseAllBets,
+                    bs.totAmtAllBets,
+                    diff(bs.totAmtWinsAllBets, bs.totAmtLoseAllBets),
+                    oddsNetTot, distTot, true));
+
+    out.blank().heading("Biggest");
+    out.pairs("Bet",  F::moneyOrDash(bs.maxAmtBetOneBet),
+              "Win",  F::moneyOrDash(bs.maxAmtWinOneBet),
+              StatsStyle::Plain, StatsStyle::Win);
+    out.pairs("Loss", F::moneyOrDash(bs.maxAmtLoseOneBet),
+              "Bet that stayed up", F::moneyOrDash(bs.maxAmtKeepOneBet),
+              StatsStyle::Lose, StatsStyle::Plain);
+
+    out.blank().heading("Most In One Roll");
+    out.pairs("Bets on the table",   F::countOrDash(bs.numBetsOneRoll.max),
+              "Money on the table",  F::moneyOrDash(bs.amtBetsOneRoll.max));
+    out.pairs("Bets won",            F::countOrDash(bs.numBetsWinOneRoll.max),
+              "Money won",           F::moneyOrDash(bs.amtBetsWinOneRoll.max),
+              StatsStyle::Win, StatsStyle::Win);
+    out.pairs("Bets lost",           F::countOrDash(bs.numBetsLoseOneRoll.max),
+              "Money lost",          F::moneyOrDash(bs.amtBetsLoseOneRoll.max),
+              StatsStyle::Lose, StatsStyle::Lose);
+    out.pairs("Bets that stayed up", F::countOrDash(bs.numBetsKeepOneRoll.max),
+              "Money that stayed up", F::moneyOrDash(bs.amtBetsKeepOneRoll.max));
+
+    out.blank();
+    for (const auto& line : F::wrap(
+             "Bets is the number decided. Wagered includes odds. Odds Net is "
+             "the part of Net that came from odds. Avg Rolls is how long a "
+             "bet stayed up before it was decided.", 94))
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+    return out;
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableBets(const Ctrl::TableStatsSnapshot& snap, StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    return betsLedger((session ? snap.session : snap.alltime).betStats,
+                      session && snap.fromFile);
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerBets(const Ctrl::PlayerStatsSnapshot& snap, StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    return betsLedger((session ? snap.session : snap.alltime).betStats,
+                      session && snap.fromFile);
+}
+
+//----------------------------------------------------------------
+
 StatsLines
 StatsReports::notBuilt(const std::string& pageName)
 {
