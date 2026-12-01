@@ -1052,6 +1052,247 @@ StatsReports::playerLineBets(const Ctrl::PlayerStatsSnapshot& snap,
 
 //----------------------------------------------------------------
 
+namespace {
+
+// Props and hardways: one grid for both kinds of subject.
+constexpr int PhWinsEnd = 16;
+constexpr int PhLossEnd = 26;
+constexpr int PhPctEnd  = 35;
+constexpr int PhC4End   = 46;
+constexpr int PhC5End   = 57;
+constexpr int PhC6End   = 67;
+constexpr int PhC7End   = 77;
+constexpr int PhOnCol   = 63;   // "Wins on" text of the one roll bets
+
+struct PropBet
+{
+    const char*          label;
+    BetName              name;
+    const Craps::DiceNums* wins;   // The rolls that win it
+};
+
+const PropBet PropBets[] = {
+    {"Field",       BetName::Field,    &Craps::FieldNums},
+    {"Any Craps",   BetName::AnyCraps, &Craps::CrapsNums},
+    {"Any Seven",   BetName::AnySeven, nullptr},
+    {"Any 7 or 11", BetName::Any711,   &Craps::NaturalNums},
+    {"C & E",       BetName::CandE,    &Craps::BookEnds},
+    {"Horn",        BetName::Horn,     &Craps::BookEnds},
+    {"World",       BetName::World,    &Craps::WorldNums}
+};
+
+std::string
+phWinsOn(const PropBet& b)
+{
+    std::vector<unsigned> v;
+    if (b.wins) v.assign(b.wins->begin(), b.wins->end());
+    else        v = {7};
+    std::sort(v.begin(), v.end());
+    std::string text;
+    for (const unsigned n : v)
+        text += (text.empty() ? "" : ", ") + std::to_string(n);
+    return text;
+}
+
+StatsCell
+phCell(const std::string& text, int end, StatsStyle st = StatsStyle::Plain)
+{
+    return {text, end, true, st};
+}
+
+Row
+phHead(const std::string& first, const std::string& c4, const std::string& c5,
+       const std::string& c6, const std::string& c7)
+{
+    Row r = {{first, 2, false, StatsStyle::Dim},
+             phCell("Wins",   PhWinsEnd, StatsStyle::Dim),
+             phCell("Losses", PhLossEnd, StatsStyle::Dim),
+             phCell("Win %",  PhPctEnd,  StatsStyle::Dim),
+             phCell(c4, PhC4End, StatsStyle::Dim),
+             phCell(c5, PhC5End, StatsStyle::Dim)};
+    if (!c6.empty()) r.push_back(phCell(c6, PhC6End, StatsStyle::Dim));
+    if (!c7.empty()) r.push_back(phCell(c7, PhC7End, StatsStyle::Dim));
+    return r;
+}
+
+std::string
+phPct(unsigned long long wins, unsigned long long losses)
+{
+    return F::percent(wins, wins + losses);
+}
+
+void
+phNote(StatsLines& out, const std::string& text)
+{
+    out.blank();
+    for (const auto& line : F::wrap(text, 94))
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+}
+
+// Money columns of a player's bet.
+std::string
+phNet(const Craps::BetOutcomeStats& o)
+{
+    if (o.wins.count + o.losses.count == 0) return F::Dash;
+    return F::signedMoney(diff(o.wins.amount, o.losses.amount));
+}
+
+Gen::Money
+phWagered(const Craps::BetOutcomeStats& o)
+{
+    return o.wins.amountBet + o.losses.amountBet;
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tablePropsHard(const Ctrl::TableStatsSnapshot& snap,
+                             StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::RollStats& rs =
+        (session ? snap.session : snap.alltime).rollStats;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    out.cells({{"Hard Ways", 2, false, StatsStyle::Bold}});
+    out.cells(phHead("Number", "W Run", "Lost easy", "Lost 7", ""));
+    unsigned long long totWins = 0, totLoss = 0, totEasy = 0, totSeven = 0;
+    for (const unsigned n : {4U, 6U, 8U, 10U})
+    {
+        const auto& pc = rs.hardwayCounts[n];
+        const auto lost = rs.simulatedHardwayLosses(n);
+        totWins  += pc.wins.count();
+        totLoss  += pc.lose.count();
+        totEasy  += lost.easy;
+        totSeven += lost.seven;
+        out.cells({{std::to_string(n), 2, false, StatsStyle::Plain},
+                   phCell(F::countOrDash(pc.wins.count()), PhWinsEnd),
+                   phCell(F::countOrDash(pc.lose.count()), PhLossEnd),
+                   phCell(phPct(pc.wins.count(), pc.lose.count()), PhPctEnd),
+                   phCell(F::countOrDash(pc.wins.longest()), PhC4End),
+                   phCell(F::countOrDash(lost.easy),  PhC5End),
+                   phCell(F::countOrDash(lost.seven), PhC6End)});
+    }
+    out.cells({{"Total", 2, false, StatsStyle::Bold},
+               phCell(F::countOrDash(totWins), PhWinsEnd),
+               phCell(F::countOrDash(totLoss), PhLossEnd),
+               phCell(phPct(totWins, totLoss), PhPctEnd),
+               phCell("", PhC4End),
+               phCell(F::countOrDash(totEasy),  PhC5End),
+               phCell(F::countOrDash(totSeven), PhC6End)});
+
+    out.blank();
+    out.cells({{"One Roll Bets", 2, false, StatsStyle::Bold}});
+    Row head = phHead("Bet", "W Run", "L Run", "", "");
+    head.push_back({"Wins on", PhOnCol, false, StatsStyle::Dim});
+    out.cells(std::move(head));
+    for (const auto& b : PropBets)
+    {
+        const auto wl = rs.simulatedCounts(b.name);
+        const bool field = (b.name == BetName::Field);
+        out.cells({{b.label, 2, false, StatsStyle::Plain},
+                   phCell(F::countOrDash(wl.wins),   PhWinsEnd),
+                   phCell(F::countOrDash(wl.losses), PhLossEnd),
+                   phCell(phPct(wl.wins, wl.losses), PhPctEnd),
+                   phCell(field ? F::countOrDash(rs.fieldBetWins.longest())
+                                : std::string(), PhC4End),
+                   phCell(field ? F::countOrDash(rs.fieldBetLose.longest())
+                                : std::string(), PhC5End),
+                   {phWinsOn(b), PhOnCol, false, StatsStyle::Dim}});
+    }
+
+    phNote(out,
+        "What each bet would have done had it been made every time, whether "
+        "or not anyone bet. A hardway loses to the easy way of its number or "
+        "to a seven. W Run and L Run are the most wins or losses in a row. "
+        "Wins on lists the rolls that win a one roll bet.");
+    return out;
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerPropsHard(const Ctrl::PlayerStatsSnapshot& snap,
+                              StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::BetStats& bs =
+        (session ? snap.session : snap.alltime).betStats;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    auto money = [](const Craps::BetOutcomeStats& o)
+    {
+        return resultStyle(diff(o.wins.amount, o.losses.amount));
+    };
+
+    out.cells({{"Hard Ways", 2, false, StatsStyle::Bold}});
+    out.cells(phHead("Number", "Wagered", "Net", "Lost easy", "Lost 7"));
+    for (const unsigned n : {4U, 6U, 8U, 10U})
+    {
+        const auto o    = bs.tallyPoint(BetName::Hardway, n);
+        const auto lost = bs.tallyHardwayLosses(n);
+        out.cells({{std::to_string(n), 2, false, StatsStyle::Plain},
+                   phCell(F::countOrDash(o.wins.count),   PhWinsEnd),
+                   phCell(F::countOrDash(o.losses.count), PhLossEnd),
+                   phCell(phPct(o.wins.count, o.losses.count), PhPctEnd),
+                   phCell(F::moneyOrDash(phWagered(o)), PhC4End),
+                   phCell(phNet(o), PhC5End, money(o)),
+                   phCell(F::countOrDash(lost.easy.count),  PhC6End),
+                   phCell(F::countOrDash(lost.seven.count), PhC7End)});
+    }
+    {
+        const auto o = bs.tally(BetName::Hardway);
+        unsigned long long easy = 0, seven = 0;
+        for (const unsigned n : {4U, 6U, 8U, 10U})
+        {
+            const auto lost = bs.tallyHardwayLosses(n);
+            easy  += lost.easy.count;
+            seven += lost.seven.count;
+        }
+        out.cells({{"Total", 2, false, StatsStyle::Bold},
+                   phCell(F::countOrDash(o.wins.count),   PhWinsEnd),
+                   phCell(F::countOrDash(o.losses.count), PhLossEnd),
+                   phCell(phPct(o.wins.count, o.losses.count), PhPctEnd),
+                   phCell(F::moneyOrDash(phWagered(o)), PhC4End),
+                   phCell(phNet(o), PhC5End, money(o)),
+                   phCell(F::countOrDash(easy),  PhC6End),
+                   phCell(F::countOrDash(seven), PhC7End)});
+    }
+
+    out.blank();
+    out.cells({{"One Roll Bets", 2, false, StatsStyle::Bold}});
+    Row head = phHead("Bet", "Wagered", "Net", "", "");
+    head.push_back({"Wins on", PhOnCol + 7, false, StatsStyle::Dim});
+    out.cells(std::move(head));
+    for (const auto& b : PropBets)
+    {
+        const auto o = bs.tally(b.name);
+        out.cells({{b.label, 2, false, StatsStyle::Plain},
+                   phCell(F::countOrDash(o.wins.count),   PhWinsEnd),
+                   phCell(F::countOrDash(o.losses.count), PhLossEnd),
+                   phCell(phPct(o.wins.count, o.losses.count), PhPctEnd),
+                   phCell(F::moneyOrDash(phWagered(o)), PhC4End),
+                   phCell(phNet(o), PhC5End, money(o)),
+                   {phWinsOn(b), PhOnCol + 7, false, StatsStyle::Dim}});
+    }
+
+    phNote(out,
+        "This player's bets. Net is the money won less the money lost. A "
+        "hardway loses to the easy way of its number or to a seven. Wins on "
+        "lists the rolls that win a one roll bet.");
+    return out;
+}
+
+//----------------------------------------------------------------
+
 StatsLines
 StatsReports::notBuilt(const std::string& pageName)
 {

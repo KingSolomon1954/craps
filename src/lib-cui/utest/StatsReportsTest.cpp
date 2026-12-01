@@ -866,6 +866,163 @@ TEST_CASE("Player line bets of a player not in play has a note in the session vi
           == StatsLine::Kind::Note);
 }
 
+//----------------------------------------------------------------
+
+namespace {
+
+// Props and hardways rows: label, wins, losses, win %, c4, c5, c6, c7
+constexpr std::size_t PhWins = 1, PhLoss = 2, PhPct = 3, PhC4 = 4, PhC5 = 5,
+                      PhC6 = 6, PhC7 = 7;
+
+void
+addLoss(Craps::BetStats& bs, const std::string& key, unsigned count)
+{
+    bs.byBet[key].losses.count = count;
+}
+
+} // namespace
+
+TEST_CASE("Table hardways show wins, losses and the way each was lost")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& rs = s.alltime.rollStats;
+    rs.hardwayCounts[6].wins.count_     = 5;
+    rs.hardwayCounts[6].wins.maxRepeats = 1;    // Longest run is 2
+    rs.hardwayCounts[6].lose.count_     = 7;
+    rs.hardwayEasy[6].count_            = 4;
+    rs.hardwaySeven[6].count_           = 3;
+    rs.hardwayCounts[8].wins.count_     = 1;
+
+    auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);
+    const auto six = out.row("6");
+    REQUIRE(six.size() >= 7);
+    CHECK(six[PhWins] == "5");
+    CHECK(six[PhLoss] == "7");
+    CHECK(six[PhPct]  == F::percent(5, 12));
+    CHECK(six[PhC4]   == "2");
+    CHECK(six[PhC5]   == "4");
+    CHECK(six[PhC6]   == "3");
+
+    const auto total = out.row("Total");
+    REQUIRE(total.size() >= 7);
+    CHECK(total[PhWins] == "6");
+    CHECK(total[PhLoss] == "7");
+}
+
+TEST_CASE("Table one roll bets are counted from the numbers rolled")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& rs = s.alltime.rollStats;
+    rs.numberCounts[7].count_  = 10;
+    rs.numberCounts[6].count_  = 30;
+    rs.numberCounts[2].count_  = 1;
+    rs.numberCounts[12].count_ = 2;
+    rs.fieldBetWins.count_     = 9;
+    rs.fieldBetLose.count_     = 11;
+    rs.fieldBetWins.maxRepeats = 3;             // Longest run is 4
+
+    auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);
+
+    const auto seven = out.row("Any Seven");
+    CHECK(seven[PhWins] == "10");
+    CHECK(seven[PhLoss] == "33");
+    CHECK(seven.back()  == "7");
+
+    const auto craps = out.row("Any Craps");
+    CHECK(craps[PhWins] == "3");
+    CHECK(craps.back()  == "2, 3, 12");
+
+    const auto horn = out.row("Horn");
+    CHECK(horn[PhWins] == "3");
+    CHECK(horn.back()  == "2, 3, 11, 12");
+
+    const auto field = out.row("Field");
+    CHECK(field[PhWins] == "9");
+    CHECK(field[PhLoss] == "11");
+    CHECK(field[PhC4]   == "4");
+    CHECK(field[PhC5]   == "1");              // Losses, but never twice in a row
+    CHECK(field.back()  == "2, 3, 4, 9, 10, 11, 12");
+}
+
+TEST_CASE("Table props and hardways with nothing recorded show dashes")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);
+    CHECK(out.row("4")[PhWins] == std::string(F::Dash));
+    CHECK(out.row("4")[PhPct]  == std::string(F::Dash));
+    CHECK(out.row("World")[PhWins] == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Table props and hardways sessions and notes")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.session.rollStats.hardwayCounts[4].wins.count_ = 1;
+    s.alltime.rollStats.hardwayCounts[4].wins.count_ = 8;
+    CHECK(StatsReports::tablePropsHard(s, StatsView::Session).row("4")[PhWins] == "1");
+    CHECK(StatsReports::tablePropsHard(s, StatsView::AllTime).row("4")[PhWins] == "8");
+
+    s.fromFile = true;
+    CHECK(StatsReports::tablePropsHard(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
+TEST_CASE("Player hardways show money and the way each was lost")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto& bs = s.alltime.betStats;
+    addOutcome(bs, BetName::Hardway, "8", 2, 70, 3, 15);
+    bs.byBet["Hardway8"].wins.amountBet   = 10;
+    bs.byBet["Hardway8"].losses.amountBet = 15;
+    addLoss(bs, "Hardway8@8", 1);
+    addLoss(bs, "Hardway8@7", 2);
+
+    auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);
+    const auto eight = out.row("8");
+    REQUIRE(eight.size() >= 8);
+    CHECK(eight[PhWins] == "2");
+    CHECK(eight[PhLoss] == "3");
+    CHECK(eight[PhC4]   == F::moneyOrDash(25));
+    CHECK(eight[PhC5]   == F::signedMoney(55));
+    CHECK(eight[PhC6]   == "1");
+    CHECK(eight[PhC7]   == "2");
+    CHECK(out.row("Total")[PhWins] == "2");
+}
+
+TEST_CASE("Player one roll bets show wins, losses and net")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto& bs = s.alltime.betStats;
+    addOutcome(bs, BetName::AnySeven, "", 1, 40, 4, 20);
+    addOutcome(bs, BetName::Field, "5", 0, 0, 2, 10);     // Field is per number
+    addOutcome(bs, BetName::Field, "12", 1, 20, 0, 0);
+
+    auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);
+    const auto seven = out.row("Any Seven");
+    CHECK(seven[PhWins] == "1");
+    CHECK(seven[PhLoss] == "4");
+    CHECK(seven[PhC5]   == F::signedMoney(20));
+    CHECK(seven.back()  == "7");
+
+    const auto field = out.row("Field");
+    CHECK(field[PhWins] == "1");
+    CHECK(field[PhLoss] == "2");
+    CHECK(field[PhC5]   == F::signedMoney(10));
+}
+
+TEST_CASE("Player props and hardways with nothing recorded show dashes")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);
+    CHECK(out.row("6")[PhWins] == std::string(F::Dash));
+    CHECK(out.row("Horn")[PhC5] == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+
+    s.fromFile = true;
+    CHECK(StatsReports::playerPropsHard(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");

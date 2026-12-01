@@ -109,8 +109,14 @@ Statistics Screens For A Table
        bet. A 12 on the come out is a push for the don't side and is not
        counted. A note under the blocks says so.
    * - Proposition And Hardways
-     - Hardway wins, easy-way losses and seven losses for 4, 6, 8 and 10.
-       Field wins and losses. Every other one-roll bet by number.
+     - Two blocks. Hard Ways has a row for 4, 6, 8 and 10 and a total: wins,
+       losses, win percent, the most wins in a row, and the losses to the
+       easy way and to a seven. One Roll Bets has a row each for Field, Any
+       Craps, Any Seven, Any 7 or 11, C & E, Horn and World: wins, losses
+       and win percent, with the most wins and losses in a row for the
+       Field, and a list of the rolls that win the bet. These are what each
+       bet would have done had it been made every time, whether or not
+       anyone bet. A note under the blocks says so.
    * - Bets
      - A scrollable ledger with a row for every bet type: times bet, won,
        lost, amount wagered, net result, and the part of each that was odds.
@@ -162,8 +168,10 @@ screens. A player's own bets and money have the same shape as a table's.
        net money won or lost, and the part of the net that came from odds.
        A dash stands for no bets decided.
    * - Proposition And Hardways
-     - The player's hardway, field and one-roll bets, the same layout as the
-       table's.
+     - The player's hardway and one roll bets in the table's layout. The
+       columns are wins, losses, win percent, the money wagered and the net
+       won or lost. A hardway row also has the losses to the easy way and to
+       a seven.
    * - Bets
      - The ledger, the same layout and totals as the table's, for this
        player's bets only.
