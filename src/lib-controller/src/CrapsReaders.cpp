@@ -296,6 +296,17 @@ CrapsReaders::readPlayerSessionHistory(
 
 //----------------------------------------------------------------
 
+Gen::ReturnCode
+CrapsReaders::readPlayerStatsSnapshot(
+    const Craps::PlayerId& playerId,
+    PlayerStatsSnapshot& snapshot,
+    Gen::ErrorPass& ep)
+{
+    return Gbl::pPlayerMgr->readStatsSnapshot(playerId, snapshot, ep);
+}
+
+//----------------------------------------------------------------
+
 const PlayerManifest::PlayerList&
 CrapsReaders::readPlayerList()
 {
@@ -911,6 +922,17 @@ CrapsReaders::readTableLastRollStats(
     }
     lastRollStats = pTable->getLastRollStats();
     return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
+
+Gen::ReturnCode
+CrapsReaders::readTableStatsSnapshot(
+    const Craps::TableId& tableId,
+    TableStatsSnapshot& snapshot,
+    Gen::ErrorPass& ep)
+{
+    return Gbl::pTableMgr->readStatsSnapshot(tableId, snapshot, ep);
 }
 
 //----------------------------------------------------------------

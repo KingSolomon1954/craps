@@ -7,6 +7,10 @@
 #include <cui/screens/ScreenStats.h>
 #include <cui/core/CuiUtils.h>
 #include <cui/managers/ColorManager.h>
+#include <cui/core/StatsFormat.h>
+#include <cui/core/StatsReports.h>
+#include <controller/CrapsReaders.h>
+#include <gen/ErrorPass.h>
 #include <cui/layouts/LayoutConsole.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/panels/WindowNavBar.h>
@@ -85,6 +89,62 @@ ScreenStats::open(StatsKind kind, std::vector<StatsSubject> subjects,
                   std::size_t index)
 {
     nav_.open(kind, std::move(subjects), index);
+    load();
+}
+
+//----------------------------------------------------------------
+
+void
+ScreenStats::load()
+{
+    loadError_.clear();
+    tableSnap_  = {};
+    playerSnap_ = {};
+    if (!nav_.hasSubject()) return;
+
+    Gen::ErrorPass ep;
+    Gen::ReturnCode rc = Gen::ReturnCode::Fail;
+    if (nav_.kind() == StatsKind::Table)
+    {
+        rc = Ctrl::CrapsReaders::readTableStatsSnapshot(
+                 nav_.subject().id, tableSnap_, ep);
+    }
+    else
+    {
+        rc = Ctrl::CrapsReaders::readPlayerStatsSnapshot(
+                 nav_.subject().id, playerSnap_, ep);
+    }
+
+    if (rc != Gen::ReturnCode::Success)
+    {
+        loadError_ = ep.fullDesc();
+        if (loadError_.empty()) loadError_ = "Reason unknown.";
+        LOG_ERROR("ScreenStats::load(): " + loadError_);
+    }
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+ScreenStats::buildLines() const
+{
+    if (!loadError_.empty())
+    {
+        return StatsReports::unavailable(loadError_);
+    }
+
+    const std::string& page = nav_.page().name;
+    if (page == "Overview")
+    {
+        return (nav_.kind() == StatsKind::Table)
+            ? StatsReports::tableOverview (tableSnap_,  nav_.view())
+            : StatsReports::playerOverview(playerSnap_, nav_.view());
+    }
+    if (page == "Dice" && nav_.kind() == StatsKind::Table)
+    {
+        return StatsReports::tableDice(tableSnap_, nav_.view());
+    }
+    return StatsReports::notBuilt(page);
 }
 
 //----------------------------------------------------------------
@@ -206,37 +266,191 @@ ScreenStats::drawTabs()
 
 //----------------------------------------------------------------
 //
-// Stage 1: say which screen this will be. The screens themselves come
-// in later stages.
+// The name of the screen, then its lines.
 //
 void
 ScreenStats::drawBody()
 {
-    int row = BodyTop;
     wattron(pWin_, A_BOLD);
-    put(pWin_, row, 2,
+    put(pWin_, BodyTop, 2,
         nav_.page().name + "  (screen " +
         std::to_string(nav_.pageIndex() + 1) + " of " +
         std::to_string(nav_.numPages()) + ")");
     wattroff(pWin_, A_BOLD);
-    row += 2;
 
     if (!nav_.hasSubject())
     {
-        put(pWin_, row, 2, std::string("There is no ") +
+        put(pWin_, BodyTop + 2, 2, std::string("There is no ") +
             (nav_.kind() == StatsKind::Table ? "table" : "player") +
             " to show.");
         return;
     }
 
-    const auto& s = nav_.subject();
-    put(pWin_, row++, 2, "Subject: " + s.name);
-    put(pWin_, row++, 2, std::string("Showing: ") +
-                         StatsNavigator::viewName(nav_.view()) +
-                         " statistics");
-    row++;
-    put(pWin_, row, 2, "The statistics for this screen are not shown yet.");
-    (void) BodyBot;
+    drawLines(buildLines());
+}
+
+//----------------------------------------------------------------
+
+namespace {
+
+// Columns on the screen. Each UTF-8 character is one.
+int
+columnsOf(const std::string& s)
+{
+    int n = 0;
+    for (unsigned char c : s)
+    {
+        if ((c & 0xC0) != 0x80) n++;
+    }
+    return n;
+}
+
+attr_t
+attrFor(StatsStyle style)
+{
+    auto& cm = ColorManager::instance();
+    switch (style)
+    {
+    case StatsStyle::Bold:      return A_BOLD;
+    case StatsStyle::Dim:       return A_DIM;
+    case StatsStyle::Win:       return COLOR_PAIR(cm.pair(Color::MessageWin));
+    case StatsStyle::Lose:      return COLOR_PAIR(cm.pair(Color::MessageLose));
+    case StatsStyle::Highlight: return COLOR_PAIR(cm.pair(Color::MessageHighlight)) | A_BOLD;
+    case StatsStyle::Plain:     break;
+    }
+    return A_NORMAL;
+}
+
+constexpr int LeftCol    = StatsLayout::PairLeftCol;
+constexpr int RightCol   = StatsLayout::PairRightCol;
+constexpr int PairWidth  = StatsLayout::PairWidth;
+constexpr int FirstLine  = BodyTop + 2;
+
+} // namespace
+
+//----------------------------------------------------------------
+
+void
+ScreenStats::drawLines(const StatsLines& lines)
+{
+    int row = FirstLine;
+    for (const auto& line : lines.lines())
+    {
+        if (row > BodyBot) break;
+
+        switch (line.kind)
+        {
+        case StatsLine::Kind::Blank:
+            break;
+        case StatsLine::Kind::Heading:
+            wattron(pWin_, A_BOLD | A_UNDERLINE);
+            put(pWin_, row, LeftCol, line.text);
+            wattroff(pWin_, A_BOLD | A_UNDERLINE);
+            break;
+        case StatsLine::Kind::Note:
+            wattron(pWin_, A_DIM);
+            put(pWin_, row, LeftCol, line.text);
+            wattroff(pWin_, A_DIM);
+            break;
+        case StatsLine::Kind::Pairs:
+            drawPair(row, LeftCol, PairWidth, line.left);
+            if (line.hasRight)
+            {
+                drawPair(row, RightCol, PairWidth, line.right);
+            }
+            break;
+        case StatsLine::Kind::Cells:
+            for (const auto& cell : line.cells)
+            {
+                drawCell(row, cell);
+            }
+            break;
+        case StatsLine::Kind::Bars:
+            drawBar(row, StatsLayout::GraphLeftCol, line.leftBar);
+            if (line.hasRightBar)
+            {
+                drawBar(row, StatsLayout::GraphRightCol, line.rightBar);
+            }
+            break;
+        }
+        row++;
+    }
+}
+
+//----------------------------------------------------------------
+
+void
+ScreenStats::drawCell(int row, const StatsCell& cell)
+{
+    const int cols  = columnsOf(cell.text);
+    const int start = cell.alignRight ? cell.col - cols + 1 : cell.col;
+
+    const attr_t attrs = attrFor(cell.style);
+    wattron(pWin_, attrs);
+    put(pWin_, row, start, cell.text);
+    wattroff(pWin_, attrs);
+}
+
+//----------------------------------------------------------------
+//
+// "6  ████████████░  1,234  13.9%  13.9%", from the origin column.
+//
+void
+ScreenStats::drawBar(int row, int origin, const StatsBar& b)
+{
+    using namespace StatsLayout;
+
+    drawCell(row, {b.label, origin + 1, true, StatsStyle::Plain});
+
+    const std::string bar =
+        StatsFormat::bar(b.fraction, GraphBarWidth);
+    wattron(pWin_, A_BOLD);
+    put(pWin_, row, origin + GraphBarOff, bar);
+    wattroff(pWin_, A_BOLD);
+
+    drawCell(row, {b.count,    origin + GraphCountEnd, true,
+                   StatsStyle::Plain});
+    drawCell(row, {b.share,    origin + GraphShareEnd, true,
+                   StatsStyle::Plain});
+    drawCell(row, {b.expected, origin + GraphExpEnd,   true,
+                   StatsStyle::Dim});
+}
+
+//----------------------------------------------------------------
+//
+// "Label ............. value", the value ending at the right edge of the
+// width.
+//
+void
+ScreenStats::drawPair(int row, int col, int width, const StatsPair& pair)
+{
+    const int valueCols = columnsOf(pair.value);
+    int labelCols       = columnsOf(pair.label);
+
+    const int maxLabel = width - valueCols - 2;
+    std::string label  = pair.label;
+    if (labelCols > maxLabel && maxLabel > 0)
+    {
+        label.resize(static_cast<std::size_t>(maxLabel));   // ASCII labels
+        labelCols = maxLabel;
+    }
+
+    put(pWin_, row, col, label);
+
+    const int dotsFrom = col + labelCols + 1;
+    const int dotsTo   = col + width - valueCols - 1;
+    if (dotsTo > dotsFrom)
+    {
+        wattron(pWin_, A_DIM);
+        put(pWin_, row, dotsFrom,
+            std::string(static_cast<std::size_t>(dotsTo - dotsFrom), '.'));
+        wattroff(pWin_, A_DIM);
+    }
+
+    const attr_t attrs = attrFor(pair.style);
+    wattron(pWin_, attrs);
+    put(pWin_, row, col + width - valueCols, pair.value);
+    wattroff(pWin_, attrs);
 }
 
 //----------------------------------------------------------------
@@ -278,8 +492,8 @@ ScreenStats::handleKey(int ch)
     case KEY_LEFT:   nav_.prevPage();    break;
     case KEY_RIGHT:  nav_.nextPage();    break;
     case '\t':       nav_.toggleView();  break;
-    case 'n':        nav_.nextSubject(); break;
-    case 'p':        nav_.prevSubject(); break;
+    case 'n':        nav_.nextSubject(); load(); break;
+    case 'p':        nav_.prevSubject(); load(); break;
     case 'H':
     case 'Q':        // Help and Quit are the table screen's, kept here
         return WindowNavBar::instance().handleKey(ch);

@@ -11,6 +11,7 @@
 #include <vector>
 #include <controller/TableManifest.h>
 #include <controller/TableDescription.h>
+#include <controller/StatsSnapshot.h>
 #include <controller/YamlFile.h>
 #include <craps/CrapsTypes.h>
 #include <gen/ErrorPass.h>
@@ -58,6 +59,11 @@ public:
     std::string getCurrentFileName() const;
     Craps::CrapsTable* getTable(const Craps::TableId& tableId,
                                 Gen::ErrorPass& ep) const;
+    /// Copy a table's statistics. A table not in play is read from its
+    /// file and kept nowhere, so nothing in the game changes.
+    Gen::ReturnCode readStatsSnapshot(const Craps::TableId& tableId,
+                                      TableStatsSnapshot& snapshot,
+                                      Gen::ErrorPass& ep);
     /// @}
 
 private:

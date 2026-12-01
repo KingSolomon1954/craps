@@ -14,7 +14,10 @@ add_library(cui STATIC
     src/core/GameNarrator.cpp
     src/core/LineInput.cpp
     src/core/MessageLog.cpp
+    src/core/StatsFormat.cpp
+    src/core/StatsLines.cpp
     src/core/StatsNavigator.cpp
+    src/core/StatsReports.cpp
     src/core/WorkOrderDispatcher.cpp
     src/dialogs/DialogBetAmount.cpp
     src/dialogs/DialogConfirm.cpp

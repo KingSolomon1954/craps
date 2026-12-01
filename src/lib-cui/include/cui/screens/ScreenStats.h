@@ -6,7 +6,10 @@
 #pragma once
 
 #include <cui/bases/ScreenBase.h>
+#include <cui/core/StatsLines.h>
 #include <cui/core/StatsNavigator.h>
+#include <controller/StatsSnapshot.h>
+#include <string>
 
 namespace Cui {
 
@@ -44,10 +47,24 @@ private:
     void drawTabs();
     void drawBody();
     void drawNavBar();
+    void drawLines(const StatsLines& lines);
+    void drawPair(int row, int col, int width, const StatsPair& pair);
+    void drawCell(int row, const StatsCell& cell);
+    void drawBar(int row, int origin, const StatsBar& bar);
     void back();
+
+    /// Read the statistics of the current subject. Done when the screen
+    /// opens and when the subject changes, not on every draw: the game is
+    /// paused while this screen shows, so they do not change.
+    void load();
+    StatsLines buildLines() const;
 
     StatsNavigator nav_;
     WindowPosition winPos_{};
+
+    Ctrl::TableStatsSnapshot  tableSnap_;
+    Ctrl::PlayerStatsSnapshot playerSnap_;
+    std::string               loadError_;     // Empty if the read worked
 };
 
 /*-----------------------------------------------------------*//**
@@ -61,10 +78,9 @@ private:
     n and p change the table or player and stay on the same screen.
     Esc or . goes back. H and Q are Help and Quit, as on the table screen.
 @li Covers rows 0 through 38. The WindowNavBar below shows its keys.
-@li Keeps no statistics itself. Each screen reads what it shows when it
-    is drawn.
-@li In this stage the body is a placeholder; the screens are filled in
-    by later stages. See "Statistics" in the design document.
+@li Reads a snapshot of the subject's statistics when it opens and when
+    the subject changes. The screens are built from the snapshot by
+    StatsReports. A screen that is not built yet says so.
 */
 } // namespace Cui
 //----------------------------------------------------------------

@@ -11,6 +11,8 @@ add_executable(cui-ut
     MessageLogTest.cpp
     GameNarratorTest.cpp
     StatsNavigatorTest.cpp
+    StatsFormatTest.cpp
+    StatsReportsTest.cpp
 )
 
 target_link_libraries(cui-ut

@@ -62,14 +62,21 @@ Statistics Screens For A Table
      - Contents
    * - Overview
      - Rolls, shooters, seven-outs, average rolls per hand, points
-       established and points made. Come out outcomes: naturals (7, 11),
-       craps (2, 3, 12) and points. Money taken in and paid out by the table
-       and what the table kept. Biggest single bet, win and loss.
+       established and points made, and points made per hand and bets
+       decided per roll. Come out outcomes: naturals (7, 11), craps (2, 3,
+       12) and points. Money taken in and paid out by the table and what the
+       table kept, the table's hold as a share of what was wagered, and the
+       average bet, win and loss. Biggest single bet, win and loss.
    * - Dice
      - Count of each number 2 through 12 as a horizontal bar graph, with
-       the share of rolls and the share to be expected. A second graph for
-       rolls made while a point was on. Hard and easy counts for 4, 6, 8
-       and 10.
+       the actual share of rolls and the share expected from fair dice, and
+       the total number of rolls in the graph's title. A second graph beside
+       it for rolls made while a point was on. Under the graphs, on the
+       left, the hard ways: for 4, 6, 8 and 10 how often the number came
+       hard, how often the easy way ended it, how often a seven ended it,
+       the win rate of a hardway bet and the rate to be expected. On the
+       right, the dice probabilities: the number of ways to roll each total
+       and the chance as a fraction of 36.
    * - Streaks
      - The longest streak of each number in a row, the longest drought
        (rolls in a row without that number, the 7 included), longest hand,
@@ -114,7 +121,8 @@ screens. A player's own bets and money have the same shape as a table's.
      - Contents
    * - Overview
      - Net winnings, bets made, win rate, amount wagered, biggest single win,
-       loss and bet, and sessions played.
+       loss and bet, the average bet, win and loss, the return on what was
+       wagered, and sessions played.
    * - Line Bets
      - The player's Pass, Come, Don't Pass and Don't Come results by point,
        the same layout as the table's.
@@ -192,19 +200,36 @@ Every collected statistic belongs to a screen, according to this table.
 Statistics Participants
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The statistics already exist in the Model, and ``CrapsReaders`` already
-reads them, so no new Model code is needed beyond filling gaps found while
-building.
+The statistics already exist in the Model. What is new is a way to read them
+for any table or player, and the screens that show them.
 
-* ``StatsMenu``, the first level and the subject pickers.
-* ``ScreenStats``, a full screen with the title, the current subject, the
-  Session or All-Time choice and the key handling. It owns a list of pages.
-* ``StatsPage``, one screen of statistics. It reads what it needs from
-  ``CrapsReaders`` when it is opened and draws it. A page for a table and a
-  page for a player share the same drawing code where the layouts match.
-* ``BarGraph``, a small helper that draws a horizontal bar graph.
-* ``CrapsReaders`` supplies the data. A reader for a player's all-time bank
-  statistics is needed in addition to those that exist.
+* ``Ctrl::TableStatsSnapshot`` and ``Ctrl::PlayerStatsSnapshot`` are copies of
+  a subject's statistics: the session and the all-time statistics and the bank
+  statistics of each. A snapshot also says whether it was read from a file.
+* ``CrapsReaders::readTableStatsSnapshot()`` and
+  ``readPlayerStatsSnapshot()`` make a snapshot. A table or player that is in
+  play is copied from memory. Any other is read from its file into an object
+  that is thrown away, so nothing is loaded into the game and nothing is
+  changed. Such a subject has no session statistics, because it took no part
+  in this session. Its session view says so, and the all-time view shows
+  what the file holds.
+* ``StatsMenu`` (``MenuStats``), the first level and the subject pickers.
+* ``ScreenStats``, a full screen with the title, the tabs and the key
+  handling. It reads a snapshot when it opens and when the subject changes,
+  not on each draw, because the game is paused and the statistics cannot
+  change.
+* ``StatsNavigator``, which keeps the subject, the screen and Session or
+  All-Time. It has no ncurses.
+* ``StatsReports`` builds the lines of each screen from a snapshot, as
+  ``StatsLines``: headings, notes, and pairs of a label and a value, one or
+  two to a line. ``StatsFormat`` makes the text of the numbers: counts with
+  commas, money, percents, and the dash for nothing recorded. Neither uses
+  ncurses, so the numbers on the screens are unit tested.
+* ``ScreenStats`` draws the lines, with a row of dots between a label and its
+  value and the value right aligned. A screen that has not been built yet
+  says so.
+* ``BarGraph``, a small helper that draws a horizontal bar graph, arrives with
+  the Dice screen.
 
 Statistics Future Work
 ^^^^^^^^^^^^^^^^^^^^^^
