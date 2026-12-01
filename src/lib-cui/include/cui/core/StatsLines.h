@@ -119,6 +119,9 @@ public:
     /// text. Empty if none. For tests.
     std::vector<std::string> row(const std::string& firstCell) const;
 
+    /// Every Cells row whose first cell has this text, in order. For tests.
+    std::vector<std::vector<std::string>> rows(const std::string& firstCell) const;
+
 private:
     std::vector<StatsLine> lines_;
 };

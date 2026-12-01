@@ -92,9 +92,14 @@ Statistics Screens For A Table
        3, 7, 11 and 12 in a row. The streaks of the Come, Don't Pass and
        Don't Come bets belong to the Line Bets screen.
    * - Repeaters
-     - For each number, how many times it was hit before a 7 ended the run,
-       as a small table of hits against times. One part for point numbers,
-       one for place and one for the numbers at large.
+     - Two blocks. Point repeaters cover every number but seven, and any 7
+       ends the run. Place repeaters cover the point numbers, count only
+       the rolls made while a point is on, and a seven out ends the run.
+       A row is one number. Its columns are how many runs ended with 1 to
+       9 hits and with 10 or more, then the total runs, the average hits
+       per run and the most in one run. The place block adds a column for
+       runs that ended with no hits, and the point block has none. A note
+       under the blocks says what the counts mean.
    * - Line Bets
      - Pass, Come, Don't Pass and Don't Come: wins and losses on each point
        number and on the come out, with the do side and the don't side
@@ -157,8 +162,11 @@ screens. A player's own bets and money have the same shape as a table's.
      - The ledger, the same layout and totals as the table's, for this
        player's bets only.
    * - Repeaters
-     - Point, place and buy repeaters, counting only what this player took
-       part in.
+     - Three blocks laid out as the table's: Pass Line And Come (any 7
+       ends the run), Place Bets and Buy Bets (a seven out ends the run),
+       counting only what this player took part in. Place and Buy have a
+       column for a bet that lost before it won. Each block has a row for
+       each point number.
    * - Bank And Sessions
      - The player's bank and session history, the same layout as the
        table's, with the table's name in place of the player count.

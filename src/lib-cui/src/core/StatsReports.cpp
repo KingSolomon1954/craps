@@ -716,6 +716,135 @@ StatsReports::playerOverview(const Ctrl::PlayerStatsSnapshot& snap,
 
 //----------------------------------------------------------------
 
+namespace {
+
+// Repeaters: how many runs ended with each number of hits.
+constexpr int RepZeroEnd   = 11;
+constexpr int RepHitsStep  = 6;      // Hits 1 to 9 end at 17, 23, ... 65
+constexpr unsigned RepHitsShown = 9; // Then "10+"
+constexpr int RepRunsEnd   = 79;
+constexpr int RepAvgEnd    = 86;
+constexpr int RepBestEnd   = 93;
+
+void
+repeatersBlock(StatsLines& out, const std::string& title,
+               const Craps::Repeaters& reps, const Craps::DiceNums& numbers,
+               bool showZero)
+{
+    out.heading(title);
+
+    Row head = {{"Number", 2, false, StatsStyle::Dim},
+                {showZero ? "0" : "", RepZeroEnd, true, StatsStyle::Dim}};
+    for (unsigned h = 1; h <= RepHitsShown; h++)
+        head.push_back({std::to_string(h), RepZeroEnd + RepHitsStep * int(h),
+                        true, StatsStyle::Dim});
+    head.push_back({"10+", RepZeroEnd + RepHitsStep * int(RepHitsShown + 1),
+                    true, StatsStyle::Dim});
+    head.push_back({"Runs", RepRunsEnd, true, StatsStyle::Dim});
+    head.push_back({"Avg",  RepAvgEnd,  true, StatsStyle::Dim});
+    head.push_back({"Best", RepBestEnd, true, StatsStyle::Dim});
+    out.cells(std::move(head));
+
+    for (const unsigned n : numbers)
+    {
+        const auto& b = reps.buckets(n);
+
+        unsigned long long runs = 0, hits = 0, over = 0;
+        unsigned best = 0;
+        for (const auto& [h, times] : b)
+        {
+            runs += times;
+            hits += static_cast<unsigned long long>(h) * times;
+            if (times > 0) best = std::max(best, h);
+            if (h > RepHitsShown) over += times;
+        }
+
+        auto cell = [&](unsigned long long v, int end)
+        {
+            return StatsCell{F::countOrDash(v), end, true,
+                             v == 0 ? StatsStyle::Dim : StatsStyle::Plain};
+        };
+
+        Row row = {{std::to_string(n), 2, false, StatsStyle::Plain}};
+        if (showZero) row.push_back(cell(reps.times(n, 0), RepZeroEnd));
+        else          row.push_back({"", RepZeroEnd, true, StatsStyle::Dim});
+        for (unsigned h = 1; h <= RepHitsShown; h++)
+            row.push_back(cell(reps.times(n, h), RepZeroEnd + RepHitsStep * int(h)));
+        row.push_back(cell(over, RepZeroEnd + RepHitsStep * int(RepHitsShown + 1)));
+        row.push_back(cell(runs, RepRunsEnd));
+        row.push_back({F::ratio(hits, runs), RepAvgEnd, true,
+                       StatsStyle::Plain});
+        row.push_back({runs == 0 ? std::string(F::Dash) : std::to_string(best),
+                       RepBestEnd, true, StatsStyle::Plain});
+        out.cells(std::move(row));
+    }
+}
+
+void
+repeatersNotes(StatsLines& out, bool zeroNote)
+{
+    out.blank();
+    std::string text =
+        "Each count is how many runs ended with that many hits of the number. "
+        "Avg is hits per run and Best is the most in one run.";
+    if (zeroNote)
+        text += " A 0 is a bet that lost before it won.";
+    for (const auto& line : F::wrap(text, 94))
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableRepeaters(const Ctrl::TableStatsSnapshot& snap,
+                             StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::RollStats& rs =
+        (session ? snap.session : snap.alltime).rollStats;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    repeatersBlock(out, "Point Repeaters  (any 7 ends the run)",
+                   rs.pointRepeaters, Craps::NonSevenNums, false);
+    out.blank();
+    repeatersBlock(out, "Place Repeaters  (a seven out ends the run)",
+                   rs.placeRepeaters, Craps::PointNums, true);
+    repeatersNotes(out, true);
+    return out;
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerRepeaters(const Ctrl::PlayerStatsSnapshot& snap,
+                              StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::PlayerStats& ps = session ? snap.session : snap.alltime;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    repeatersBlock(out, "Pass Line And Come  (any 7 ends the run)",
+                   ps.pointRepeaters, Craps::PointNums, false);
+    out.blank();
+    repeatersBlock(out, "Place Bets  (a seven out ends the run)",
+                   ps.placeRepeaters, Craps::PointNums, true);
+    out.blank();
+    repeatersBlock(out, "Buy Bets  (a seven out ends the run)",
+                   ps.buyRepeaters, Craps::PointNums, true);
+    repeatersNotes(out, true);
+    return out;
+}
+
+//----------------------------------------------------------------
+
 StatsLines
 StatsReports::notBuilt(const std::string& pageName)
 {

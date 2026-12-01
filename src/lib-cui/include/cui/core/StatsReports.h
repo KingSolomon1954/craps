@@ -21,12 +21,14 @@ namespace StatsReports {
 StatsLines tableOverview (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
 StatsLines tableDice     (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
 StatsLines tableStreaks  (const Ctrl::TableStatsSnapshot&  snap, StatsView view);
+StatsLines tableRepeaters(const Ctrl::TableStatsSnapshot&  snap, StatsView view);
 /// The recent rolls, newest first, as RollLog keeps them. It is the log of the
 /// table in play, so a table not in play, or the All-Time view, gets a note.
 StatsLines rollHistory   (const std::deque<RollEntry>& rolls,
                           bool tableInPlay, StatsView view);
 
 StatsLines playerOverview(const Ctrl::PlayerStatsSnapshot& snap, StatsView view);
+StatsLines playerRepeaters(const Ctrl::PlayerStatsSnapshot& snap, StatsView view);
 
 /// A screen that is not built yet.
 StatsLines notBuilt(const std::string& pageName);

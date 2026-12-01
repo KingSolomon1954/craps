@@ -150,6 +150,25 @@ StatsLines::row(const std::string& firstCell) const
 
 //----------------------------------------------------------------
 
+std::vector<std::vector<std::string>>
+StatsLines::rows(const std::string& firstCell) const
+{
+    std::vector<std::vector<std::string>> all;
+    for (const auto& l : lines_)
+    {
+        if (l.kind == StatsLine::Kind::Cells && !l.cells.empty() &&
+            l.cells[0].text == firstCell)
+        {
+            std::vector<std::string> v;
+            for (const auto& c : l.cells) v.push_back(c.text);
+            all.push_back(std::move(v));
+        }
+    }
+    return all;
+}
+
+//----------------------------------------------------------------
+
 std::string
 StatsLines::valueOf(const std::string& label) const
 {

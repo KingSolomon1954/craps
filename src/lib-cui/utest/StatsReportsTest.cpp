@@ -590,6 +590,138 @@ TEST_CASE("Roll history fills at most the screen")
     CHECK(after(out, "Rolls shown") == "120");
 }
 
+//----------------------------------------------------------------
+
+namespace {
+
+// Indexes of a repeaters row: number, zero, hits 1 to 9, 10+, runs, avg, best
+constexpr std::size_t IxZero = 1, IxOne = 2, IxTwo = 3, IxTen = 11,
+                      IxRuns = 12, IxAvg = 13, IxBest = 14;
+
+void
+hitRun(Craps::Repeaters& r, unsigned number, unsigned hits)
+{
+    for (unsigned k = 0; k < hits; k++) r.hit(number);
+    r.endRun();
+}
+
+} // namespace
+
+TEST_CASE("Table repeaters rows count runs by hits")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& pr = s.alltime.rollStats.pointRepeaters;
+    hitRun(pr, 6, 1);
+    hitRun(pr, 6, 1);
+    hitRun(pr, 6, 3);
+    hitRun(pr, 6, 12);
+
+    auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);
+    const auto rows = out.rows("6");
+    REQUIRE(rows.size() == 2);           // Point block, then place block
+    const auto& r = rows[0];
+    REQUIRE(r.size() == 15);
+    CHECK(r[IxOne]  == "2");
+    CHECK(r[IxTwo]  == F::countOrDash(0));
+    CHECK(r[4]      == "1");             // 3 hits
+    CHECK(r[IxTen]  == "1");             // 12 hits is 10+
+    CHECK(r[IxRuns] == "4");
+    CHECK(r[IxAvg]  == F::ratio(17, 4));
+    CHECK(r[IxBest] == "12");
+    CHECK(r[IxZero] == "");              // Point repeaters have no zeros
+}
+
+TEST_CASE("Table repeaters list every number but seven in the point block")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);
+    CHECK(out.rows("7").empty());
+    CHECK(out.rows("2").size()  == 1);   // Not a place number
+    CHECK(out.rows("12").size() == 1);
+    CHECK(out.rows("4").size()  == 2);
+}
+
+TEST_CASE("Table repeaters place block shows zero hit runs")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& pl = s.alltime.rollStats.placeRepeaters;
+    pl.endRun(true);                     // Every number lost with no hits
+    hitRun(pl, 8, 2);
+
+    auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);
+    const auto rows = out.rows("8");
+    REQUIRE(rows.size() == 2);
+    const auto& r = rows[1];
+    CHECK(r[IxZero] == "1");
+    CHECK(r[IxTwo]  == "1");
+    CHECK(r[IxRuns] == "2");
+    CHECK(r[IxAvg]  == F::ratio(2, 2));
+    CHECK(r[IxBest] == "2");
+}
+
+TEST_CASE("Table repeaters with nothing recorded show dashes")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);
+    const auto r = out.rows("6")[0];
+    CHECK(r[IxRuns] == std::string(F::Dash));
+    CHECK(r[IxAvg]  == std::string(F::Dash));
+    CHECK(r[IxBest] == std::string(F::Dash));
+}
+
+TEST_CASE("Table repeaters session and all-time use their own numbers")
+{
+    Ctrl::TableStatsSnapshot s;
+    hitRun(s.session.rollStats.pointRepeaters, 5, 1);
+    hitRun(s.alltime.rollStats.pointRepeaters, 5, 2);
+    hitRun(s.alltime.rollStats.pointRepeaters, 5, 2);
+
+    CHECK(StatsReports::tableRepeaters(s, StatsView::Session).rows("5")[0][IxRuns] == "1");
+    CHECK(StatsReports::tableRepeaters(s, StatsView::AllTime).rows("5")[0][IxRuns] == "2");
+}
+
+TEST_CASE("Table repeaters of a table not in play has a note in the session view")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.fromFile = true;
+    auto a = StatsReports::tableRepeaters(s, StatsView::Session);
+    CHECK(a.lines()[0].kind == StatsLine::Kind::Note);
+    auto b = StatsReports::tableRepeaters(s, StatsView::AllTime);
+    CHECK(b.lines()[0].kind != StatsLine::Kind::Note);
+}
+
+TEST_CASE("Player repeaters have pass line, place and buy blocks")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    hitRun(s.alltime.pointRepeaters, 6, 2);
+    hitRun(s.alltime.placeRepeaters, 6, 1);
+    hitRun(s.alltime.buyRepeaters,   6, 4);
+
+    auto out = StatsReports::playerRepeaters(s, StatsView::AllTime);
+    const auto rows = out.rows("6");
+    REQUIRE(rows.size() == 3);
+    CHECK(rows[0][IxTwo]  == "1");
+    CHECK(rows[1][IxOne]  == "1");
+    CHECK(rows[2][5]      == "1");       // 4 hits
+    CHECK(rows[2][IxBest] == "4");
+    CHECK(out.rows("2").empty());        // Only point numbers
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Player repeaters of a player not in play has a note in the session view")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    s.fromFile = true;
+    CHECK(StatsReports::playerRepeaters(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
+TEST_CASE("Table repeaters fit the screen")
+{
+    Ctrl::TableStatsSnapshot s;
+    CHECK(StatsReports::tableRepeaters(s, StatsView::AllTime).size() <= 30);
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");
