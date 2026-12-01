@@ -722,6 +722,150 @@ TEST_CASE("Table repeaters fit the screen")
     CHECK(StatsReports::tableRepeaters(s, StatsView::AllTime).size() <= 30);
 }
 
+//----------------------------------------------------------------
+
+namespace {
+
+// Indexes of a line bets row: label, wins, losses, win %, col 4, col 5
+constexpr std::size_t LbRight = 6;   // A right block follows 6 cells
+constexpr std::size_t LbWins = 1, LbLoss = 2, LbPct = 3, LbC4 = 4, LbC5 = 5;
+
+void
+addOutcome(Craps::BetStats& bs, BetName name, const std::string& suffix,
+           unsigned wins, Gen::Money winAmt, unsigned losses, Gen::Money loseAmt,
+           Gen::Money winOdds = 0)
+{
+    auto& o = bs.byBet[EnumBetName::toString(name) + suffix];
+    o.wins.count        = wins;
+    o.wins.amount       = winAmt;
+    o.wins.oddsAmount   = winOdds;
+    o.losses.count      = losses;
+    o.losses.amount     = loseAmt;
+}
+
+} // namespace
+
+TEST_CASE("Table line bets rows count wins, losses and runs by point")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& rs = s.alltime.rollStats;
+    rs.passPntCnts[6].wins.count_      = 6;
+    rs.passPntCnts[6].wins.maxRepeats  = 2;     // Longest run is 3
+    rs.passPntCnts[6].lose.count_      = 2;
+    rs.passWinsComeOut.count_          = 10;
+    rs.passLoseComeOut.count_          = 5;
+
+    auto out = StatsReports::tableLineBets(s, StatsView::AllTime);
+    const auto six = out.rows("6");
+    REQUIRE(six.size() == 2);                   // Pass block, then Come block
+    CHECK(six[0][LbWins] == "6");
+    CHECK(six[0][LbLoss] == "2");
+    CHECK(six[0][LbPct]  == F::percent(6, 8));
+    CHECK(six[0][LbC4]   == "3");
+    CHECK(six[0][LbC5]   == "1");
+
+    const auto outRows = out.rows("Come out");
+    REQUIRE(outRows.size() == 2);               // Pass and Come
+    CHECK(outRows[0][LbWins] == "10");
+    CHECK(outRows[0][LbLoss] == "5");
+
+    const auto total = out.rows("Total");
+    REQUIRE(total.size() == 2);
+    CHECK(total[0][LbWins] == "16");            // 6 + 10
+    CHECK(total[0][LbLoss] == "7");             // 2 + 5
+}
+
+TEST_CASE("Table line bets has a block for each of the four bets")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.alltime.rollStats.dontPassPntCnts[8].wins.count_ = 4;
+    s.alltime.rollStats.dontComePntCnts[8].lose.count_ = 3;
+    s.alltime.rollStats.comePntCnts[8].wins.count_     = 7;
+
+    auto out = StatsReports::tableLineBets(s, StatsView::AllTime);
+    const auto eight = out.rows("8");
+    REQUIRE(eight.size() == 2);                 // Top and bottom line
+    CHECK(eight[0][LbWins] == F::Dash);         // Pass line, left
+    CHECK(eight[0][LbRight + LbWins] == "4");   // Don't Pass, right
+    CHECK(eight[1][LbWins] == "7");             // Come, left
+    CHECK(eight[1][LbRight + LbLoss] == "3");   // Don't Come, right
+}
+
+TEST_CASE("Table line bets with nothing recorded show dashes")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableLineBets(s, StatsView::AllTime);
+    const auto r = out.rows("4")[0];
+    CHECK(r[LbWins] == std::string(F::Dash));
+    CHECK(r[LbPct]  == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Table line bets session and all-time use their own numbers")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.session.rollStats.passPntCnts[5].wins.count_ = 1;
+    s.alltime.rollStats.passPntCnts[5].wins.count_ = 9;
+    CHECK(StatsReports::tableLineBets(s, StatsView::Session).rows("5")[0][LbWins] == "1");
+    CHECK(StatsReports::tableLineBets(s, StatsView::AllTime).rows("5")[0][LbWins] == "9");
+}
+
+TEST_CASE("Table line bets of a table not in play has a note in the session view")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.fromFile = true;
+    CHECK(StatsReports::tableLineBets(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+    CHECK(StatsReports::tableLineBets(s, StatsView::AllTime).lines()[0].kind
+          != StatsLine::Kind::Note);
+}
+
+TEST_CASE("Player line bets show counts, net and odds by point")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto& bs = s.alltime.betStats;
+    addOutcome(bs, BetName::PassLine, "6", 4, 500, 1, 100, 200);
+    addOutcome(bs, BetName::PassLine, "",  2, 20,  3, 30);   // Come out
+
+    auto out = StatsReports::playerLineBets(s, StatsView::AllTime);
+    const auto six = out.rows("6");
+    REQUIRE(six.size() == 2);
+    CHECK(six[0][LbWins] == "4");
+    CHECK(six[0][LbLoss] == "1");
+    CHECK(six[0][LbPct]  == F::percent(4, 5));
+    CHECK(six[0][LbC4]   == F::signedMoney(400));
+    CHECK(six[0][LbC5]   == F::signedMoney(200));
+
+    const auto co = out.rows("Come out");
+    CHECK(co[0][LbWins] == "2");
+    CHECK(co[0][LbC4]   == F::signedMoney(-10));
+
+    const auto total = out.rows("Total");
+    REQUIRE(total.size() == 2);                 // Only the left blocks are read
+    CHECK(total[0][LbWins] == "6");
+    CHECK(total[0][LbLoss] == "4");
+    CHECK(total[0][LbC4]   == F::signedMoney(390));
+}
+
+TEST_CASE("Player line bets with nothing recorded show dashes")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto out = StatsReports::playerLineBets(s, StatsView::AllTime);
+    const auto r = out.rows("9")[0];
+    CHECK(r[LbWins] == std::string(F::Dash));
+    CHECK(r[LbC4]   == std::string(F::Dash));
+    CHECK(r[LbC5]   == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Player line bets of a player not in play has a note in the session view")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    s.fromFile = true;
+    CHECK(StatsReports::playerLineBets(s, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");

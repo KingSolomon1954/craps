@@ -101,9 +101,13 @@ Statistics Screens For A Table
        runs that ended with no hits, and the point block has none. A note
        under the blocks says what the counts mean.
    * - Line Bets
-     - Pass, Come, Don't Pass and Don't Come: wins and losses on each point
-       number and on the come out, with the do side and the don't side
-       totaled.
+     - Four blocks in two rows: Pass Line beside Don't Pass, then Come beside
+       Don't Come. Each block has a row for the come out and for each point
+       number, and a total. The columns are wins, losses, win percent, and
+       the most wins and the most losses in a row. These are what each bet
+       would have done had it been made every time, whether or not anyone
+       bet. A 12 on the come out is a push for the don't side and is not
+       counted. A note under the blocks says so.
    * - Proposition And Hardways
      - Hardway wins, easy-way losses and seven losses for 4, 6, 8 and 10.
        Field wins and losses. Every other one-roll bet by number.
@@ -154,7 +158,9 @@ screens. A player's own bets and money have the same shape as a table's.
        wagered, and sessions played.
    * - Line Bets
      - The player's Pass, Come, Don't Pass and Don't Come results by point,
-       the same layout as the table's.
+       in the table's layout. The columns are wins, losses, win percent, the
+       net money won or lost, and the part of the net that came from odds.
+       A dash stands for no bets decided.
    * - Proposition And Hardways
      - The player's hardway, field and one-roll bets, the same layout as the
        table's.

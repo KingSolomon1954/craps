@@ -845,6 +845,213 @@ StatsReports::playerRepeaters(const Ctrl::PlayerStatsSnapshot& snap,
 
 //----------------------------------------------------------------
 
+namespace {
+
+constexpr int LbLeftOrigin  = 2;
+constexpr int LbRightOrigin = 50;
+
+// Offsets from a block's origin, last column of each.
+constexpr int LbWinsEnd = 13;
+constexpr int LbLossEnd = 20;
+constexpr int LbPctEnd  = 27;
+constexpr int LbCol4End = 36;   // W Run (table) or Net (player)
+constexpr int LbCol5End = 45;   // L Run (table) or Odds (player)
+
+struct LineBetNames
+{
+    const char* title;
+    BetName name;
+};
+
+constexpr LineBetNames LineBetBlocks[4] = {
+    {"Pass Line",  BetName::PassLine},
+    {"Don't Pass", BetName::DontPass},
+    {"Come",       BetName::Come},
+    {"Don't Come", BetName::DontCome}
+};
+
+Row
+lbHead(int x, bool money)
+{
+    return {{"",                    x,               false, StatsStyle::Dim},
+            {"Wins",   x + LbWinsEnd, true, StatsStyle::Dim},
+            {"Losses", x + LbLossEnd, true, StatsStyle::Dim},
+            {"Win %",  x + LbPctEnd,  true, StatsStyle::Dim},
+            {money ? "Net"  : "W Run", x + LbCol4End, true, StatsStyle::Dim},
+            {money ? "Odds" : "L Run", x + LbCol5End, true, StatsStyle::Dim}};
+}
+
+// One row of a table block.
+Row
+tableLbRow(int x, const std::string& label, unsigned wins, unsigned losses,
+           const std::string& winRun, const std::string& loseRun)
+{
+    return {{label, x, false, StatsStyle::Plain},
+            {F::countOrDash(wins),   x + LbWinsEnd, true, StatsStyle::Plain},
+            {F::countOrDash(losses), x + LbLossEnd, true, StatsStyle::Plain},
+            {F::percent(wins, static_cast<unsigned long long>(wins) + losses),
+                                     x + LbPctEnd,  true, StatsStyle::Plain},
+            {winRun,  x + LbCol4End, true, StatsStyle::Plain},
+            {loseRun, x + LbCol5End, true, StatsStyle::Plain}};
+}
+
+std::vector<Row>
+tableLbBlock(int x, const char* title, const std::array<Craps::PointCounts, 11>& pnts,
+             const Craps::Counter& outWins, const Craps::Counter& outLose)
+{
+    std::vector<Row> rows;
+    rows.push_back({{title, x, false, StatsStyle::Bold}});
+    rows.push_back(lbHead(x, false));
+    rows.push_back(tableLbRow(x, "Come out", outWins.count(), outLose.count(),
+                              F::countOrDash(outWins.longest()),
+                              F::countOrDash(outLose.longest())));
+    unsigned wins = outWins.count(), losses = outLose.count();
+    for (const unsigned p : PointNumbers)
+    {
+        const auto& pc = pnts[p];
+        rows.push_back(tableLbRow(x, std::to_string(p), pc.wins.count(),
+                                  pc.lose.count(),
+                                  F::countOrDash(pc.wins.longest()),
+                                  F::countOrDash(pc.lose.longest())));
+        wins   += pc.wins.count();
+        losses += pc.lose.count();
+    }
+    Row total = tableLbRow(x, "Total", wins, losses, "", "");
+    total[0].style = StatsStyle::Bold;
+    rows.push_back(std::move(total));
+    return rows;
+}
+
+// A bet's money result and the part of it that was odds.
+std::string
+lbMoney(const Craps::BetOutcomeStats& o, bool odds)
+{
+    const long long net = odds ? diff(o.wins.oddsAmount, o.losses.oddsAmount)
+                               : diff(o.wins.amount,     o.losses.amount);
+    if (o.wins.count + o.losses.count == 0) return F::Dash;
+    return F::signedMoney(net);
+}
+
+StatsStyle
+lbStyle(const Craps::BetOutcomeStats& o)
+{
+    return resultStyle(diff(o.wins.amount, o.losses.amount));
+}
+
+Row
+playerLbRow(int x, const std::string& label, const Craps::BetOutcomeStats& o,
+            bool bold = false)
+{
+    const StatsStyle st = lbStyle(o);
+    return {{label, x, false, bold ? StatsStyle::Bold : StatsStyle::Plain},
+            {F::countOrDash(o.wins.count),   x + LbWinsEnd, true, StatsStyle::Plain},
+            {F::countOrDash(o.losses.count), x + LbLossEnd, true, StatsStyle::Plain},
+            {F::percent(o.wins.count,
+                        static_cast<unsigned long long>(o.wins.count) +
+                        o.losses.count),     x + LbPctEnd,  true, StatsStyle::Plain},
+            {lbMoney(o, false), x + LbCol4End, true, st},
+            {lbMoney(o, true),  x + LbCol5End, true,
+             o.wins.oddsAmount == 0 && o.losses.oddsAmount == 0
+                 ? StatsStyle::Dim
+                 : resultStyle(diff(o.wins.oddsAmount, o.losses.oddsAmount))}};
+}
+
+std::vector<Row>
+playerLbBlock(int x, const char* title, BetName name,
+              const Craps::BetStats& bs)
+{
+    std::vector<Row> rows;
+    rows.push_back({{title, x, false, StatsStyle::Bold}});
+    rows.push_back(lbHead(x, true));
+    rows.push_back(playerLbRow(x, "Come out",
+                               bs.tally(name, Craps::BetScope::ComeOut)));
+    for (const unsigned p : PointNumbers)
+        rows.push_back(playerLbRow(x, std::to_string(p),
+                                   bs.tallyPoint(name, p)));
+    rows.push_back(playerLbRow(x, "Total", bs.tally(name), true));
+    return rows;
+}
+
+void
+lbNotes(StatsLines& out, const std::string& text)
+{
+    out.blank();
+    for (const auto& line : F::wrap(text, 94))
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+}
+
+// Four blocks, two to a line: the do side and the don't side.
+void
+lbLayout(StatsLines& out, std::vector<Row> passLine, std::vector<Row> dontPass,
+         std::vector<Row> come, std::vector<Row> dontCome)
+{
+    zipRows(out, std::move(passLine), std::move(dontPass));
+    out.blank();
+    zipRows(out, std::move(come), std::move(dontCome));
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableLineBets(const Ctrl::TableStatsSnapshot& snap,
+                            StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::RollStats& rs =
+        (session ? snap.session : snap.alltime).rollStats;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    constexpr int L = LbLeftOrigin, R = LbRightOrigin;
+    lbLayout(out,
+        tableLbBlock(L, "Pass Line",  rs.passPntCnts,     rs.passWinsComeOut,     rs.passLoseComeOut),
+        tableLbBlock(R, "Don't Pass", rs.dontPassPntCnts, rs.dontPassWinsComeOut, rs.dontPassLoseComeOut),
+        tableLbBlock(L, "Come",       rs.comePntCnts,     rs.comeWinsComeOut,     rs.comeLoseComeOut),
+        tableLbBlock(R, "Don't Come", rs.dontComePntCnts, rs.dontComeWinsComeOut, rs.dontComeLoseComeOut));
+
+    lbNotes(out,
+        "What each bet would have done had it been made every time, whether "
+        "or not anyone bet. A row is the number a bet was decided on, or the "
+        "come out. W Run and L Run are the most wins or losses in a row. A 12 "
+        "on the come out is a push for Don't Pass and Don't Come and is not "
+        "counted.");
+    return out;
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerLineBets(const Ctrl::PlayerStatsSnapshot& snap,
+                             StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    const Craps::BetStats& bs =
+        (session ? snap.session : snap.alltime).betStats;
+
+    StatsLines out;
+    if (session && snap.fromFile)
+        out.note(NotInPlay).blank();
+
+    constexpr int L = LbLeftOrigin, R = LbRightOrigin;
+    lbLayout(out,
+        playerLbBlock(L, LineBetBlocks[0].title, LineBetBlocks[0].name, bs),
+        playerLbBlock(R, LineBetBlocks[1].title, LineBetBlocks[1].name, bs),
+        playerLbBlock(L, LineBetBlocks[2].title, LineBetBlocks[2].name, bs),
+        playerLbBlock(R, LineBetBlocks[3].title, LineBetBlocks[3].name, bs));
+
+    lbNotes(out,
+        "This player's bets, decided on the number in the row or on the come "
+        "out. Net is the money won less the money lost, odds included. Odds is "
+        "the part of Net that came from odds.");
+    return out;
+}
+
+//----------------------------------------------------------------
+
 StatsLines
 StatsReports::notBuilt(const std::string& pageName)
 {

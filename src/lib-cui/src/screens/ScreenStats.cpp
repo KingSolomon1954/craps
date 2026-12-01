@@ -152,6 +152,12 @@ ScreenStats::buildLines() const
         return StatsReports::rollHistory(RollLog::instance().rolls(),
                                          inPlay, nav_.view());
     }
+    if (page == "Line Bets")
+    {
+        return (nav_.kind() == StatsKind::Table)
+            ? StatsReports::tableLineBets (tableSnap_,  nav_.view())
+            : StatsReports::playerLineBets(playerSnap_, nav_.view());
+    }
     if (page == "Repeaters")
     {
         return (nav_.kind() == StatsKind::Table)
