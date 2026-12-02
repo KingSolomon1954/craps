@@ -8,8 +8,6 @@
 
 ### Need unit test ConfigManagerTest
 
-### LocationManager needs smarter options for window placement
-
 ### Implement a Timed Roll option
 
 ### Want DialogBetAmount to show whether off-on-comeout
