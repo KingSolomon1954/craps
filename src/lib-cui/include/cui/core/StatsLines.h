@@ -49,6 +49,7 @@ namespace StatsLayout {
 constexpr int PairLeftCol  = 2;      ///< A pair on the left of a line
 constexpr int PairRightCol = 52;     ///< A pair on the right
 constexpr int PairWidth    = 44;
+constexpr int MaxLines     = 30;     ///< Lines that fit in the body
 
 constexpr int GraphLeftCol  = 2;     ///< Origin of a graph on the left
 constexpr int GraphRightCol = 50;    ///< Origin of a graph on the right
@@ -104,6 +105,12 @@ public:
     StatsLines& bars(StatsBar left);
     StatsLines& bars(StatsBar left, StatsBar right);
 
+    /// For a screen with more rows than fit: the first row shown and the
+    /// last first row there can be. Both 0 when nothing scrolls.
+    StatsLines& scrollRange(int pos, int max) { scrollPos_ = pos; scrollMax_ = max; return *this; }
+    int scrollPos() const { return scrollPos_; }
+    int scrollMax() const { return scrollMax_; }
+
     const std::vector<StatsLine>& lines() const { return lines_; }
     std::size_t size()                    const { return lines_.size(); }
 
@@ -124,6 +131,8 @@ public:
 
 private:
     std::vector<StatsLine> lines_;
+    int scrollPos_ = 0;
+    int scrollMax_ = 0;
 };
 
 } // namespace Cui

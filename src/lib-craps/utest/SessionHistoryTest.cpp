@@ -148,3 +148,88 @@ TEST_CASE("SessionHistory:max sessions")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("SessionHistory:best and worst net session")
+{
+    SessionHistory sh;
+    CHECK_FALSE(sh.getBestNetSession().valid);
+    CHECK_FALSE(sh.getWorstNetSession().valid);
+
+    sh.addSessionSummary(1, 10, 100, 400);   // +300
+    CHECK(sh.getBestNetSession().valid);
+    CHECK(sh.getBestNetSession().net  == 300);
+    CHECK(sh.getWorstNetSession().net == 300);   // Only one so far
+
+    sh.addSessionSummary(1, 10, 200, 150);   // -50
+    sh.addSessionSummary(1, 10, 100, 130);   // +30
+    CHECK(sh.getBestNetSession().net  == 300);
+    CHECK(sh.getWorstNetSession().net == -50);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SessionHistory:best and worst outlive the list")
+{
+    SessionHistory sh;
+    sh.setMaxSessions(2);
+    sh.addSessionSummary(1, 10, 100, 900);   // +800, trimmed away below
+    sh.addSessionSummary(1, 10, 100, 120);
+    sh.addSessionSummary(1, 10, 100, 110);
+    CHECK(sh.getSessionCount() == 2);
+    CHECK(sh.getBestNetSession().net == 800);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SessionHistory:best and worst yaml roundtrip")
+{
+    SessionHistory original;
+    original.addSessionSummary(1, 10, 100, 400);
+    original.addSessionSummary(1, 10, 200, 150);
+
+    SessionHistory loaded;
+    loaded.fromYAML(original.toYAML());
+
+    CHECK(loaded.getBestNetSession().valid);
+    CHECK(loaded.getBestNetSession().net  == 300);
+    CHECK(loaded.getWorstNetSession().net == -50);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SessionHistory:best and worst come from the list when not saved")
+{
+    // A file saved before the best and worst were kept has neither.
+    std::ostringstream yamlStream;
+    yamlStream << "numSessionsAlltime: 3\n"
+               << "firstSessionDate: 2025-06-25T14:30:00.000000000\n"
+               << "longestSessionAlltime: 0d 00:01:04\n"
+               << "history:\n";
+    const unsigned intake[]  = {100, 200, 100};
+    const unsigned payout[]  = {400, 150, 130};
+    for (unsigned i = 0; i < 3; ++i)
+    {
+        yamlStream << "  - numPlayers: 1\n"
+                   << "    numBets: 10\n"
+                   << "    amtIntake: " << intake[i] << "\n"
+                   << "    amtPayout: " << payout[i] << "\n"
+                   << "    date: 2025-06-25T14:30:00.000000000\n"
+                   << "    duration: 0d 00:00:08\n";
+    }
+
+    SessionHistory sh;
+    sh.fromYAML(YAML::Load(yamlStream.str()));
+    CHECK(sh.getBestNetSession().valid);
+    CHECK(sh.getBestNetSession().net  == 300);
+    CHECK(sh.getWorstNetSession().net == -50);
+
+    SessionHistory empty;
+    std::ostringstream none;
+    none << "numSessionsAlltime: 0\n"
+         << "firstSessionDate: 2025-06-25T14:30:00.000000000\n"
+         << "longestSessionAlltime: 0d 00:00:00\n";
+    empty.fromYAML(YAML::Load(none.str()));
+    CHECK_FALSE(empty.getBestNetSession().valid);
+}
+
+//----------------------------------------------------------------

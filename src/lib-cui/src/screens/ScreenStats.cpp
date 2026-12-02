@@ -89,6 +89,7 @@ ScreenStats::open(StatsKind kind, std::vector<StatsSubject> subjects,
                   std::size_t index)
 {
     nav_.open(kind, std::move(subjects), index);
+    scroll_ = 0;
     load();
 }
 
@@ -151,6 +152,12 @@ ScreenStats::buildLines() const
                             !tableSnap_.fromFile;
         return StatsReports::rollHistory(RollLog::instance().rolls(),
                                          inPlay, nav_.view());
+    }
+    if (page == "Bank And Sessions")
+    {
+        return (nav_.kind() == StatsKind::Table)
+            ? StatsReports::tableBank (tableSnap_,  nav_.view(), scroll_)
+            : StatsReports::playerBank(playerSnap_, nav_.view(), scroll_);
     }
     if (page == "Bets")
     {
@@ -322,7 +329,9 @@ ScreenStats::drawBody()
         return;
     }
 
-    drawLines(buildLines());
+    const StatsLines lines = buildLines();
+    scroll_ = lines.scrollPos();   // As the report clamped it
+    drawLines(lines);
 }
 
 //----------------------------------------------------------------
@@ -531,11 +540,15 @@ ScreenStats::handleKey(int ch)
 {
     switch (ch)
     {
-    case KEY_LEFT:   nav_.prevPage();    break;
-    case KEY_RIGHT:  nav_.nextPage();    break;
-    case '\t':       nav_.toggleView();  break;
-    case 'n':        nav_.nextSubject(); load(); break;
-    case 'p':        nav_.prevSubject(); load(); break;
+    case KEY_LEFT:   nav_.prevPage();    scroll_ = 0; break;
+    case KEY_RIGHT:  nav_.nextPage();    scroll_ = 0; break;
+    case '\t':       nav_.toggleView();  scroll_ = 0; break;
+    case 'n':        nav_.nextSubject(); scroll_ = 0; load(); break;
+    case 'p':        nav_.prevSubject(); scroll_ = 0; load(); break;
+    case KEY_UP:     scroll_ = std::max(0, scroll_ - 1);  break;
+    case KEY_DOWN:   scroll_++;                           break;
+    case KEY_PPAGE:  scroll_ = std::max(0, scroll_ - 10); break;
+    case KEY_NPAGE:  scroll_ += 10;                       break;
     case 'H':
     case 'Q':        // Help and Quit are the table screen's, kept here
         return WindowNavBar::instance().handleKey(ch);

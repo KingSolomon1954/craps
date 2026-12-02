@@ -23,6 +23,11 @@ struct PlayerStatsSnapshot
     Craps::PlayerStats alltime;       ///< Saved, without the session
     Craps::BankStats   bankSession;
     Craps::BankStats   bankAlltime;
+
+    /// Bank balances. The original is 0 when it was not kept.
+    Gen::Money originalStartBalance = 0;   ///< When first created
+    Gen::Money sessionStartBalance  = 0;   ///< When this session began
+    Gen::Money balance              = 0;   ///< Now
 };
 
 /// The same for a table.
@@ -36,6 +41,11 @@ struct TableStatsSnapshot
     Craps::TableStats  alltime;
     Craps::BankStats   bankSession;
     Craps::BankStats   bankAlltime;
+
+    /// Bank balances. The original is 0 when it was not kept.
+    Gen::Money originalStartBalance = 0;   ///< When first created
+    Gen::Money sessionStartBalance  = 0;   ///< When this session began
+    Gen::Money balance              = 0;   ///< Now
 };
 
 /*-----------------------------------------------------------*//**

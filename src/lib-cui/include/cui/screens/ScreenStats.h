@@ -60,6 +60,7 @@ private:
     StatsLines buildLines() const;
 
     StatsNavigator nav_;
+    int            scroll_ = 0;   ///< First row of a list that scrolls
     WindowPosition winPos_{};
 
     Ctrl::TableStatsSnapshot  tableSnap_;

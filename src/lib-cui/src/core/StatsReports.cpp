@@ -1449,6 +1449,272 @@ StatsReports::playerBets(const Ctrl::PlayerStatsSnapshot& snap, StatsView view)
 
 //----------------------------------------------------------------
 
+namespace {
+
+// Bank and sessions.
+constexpr int SsDurEnd     = 33;
+constexpr int SsBetsEnd    = 41;
+constexpr int SsIntakeEnd  = 52;
+constexpr int SsPayoutEnd  = 63;
+constexpr int SsBalanceEnd = 75;
+constexpr int SsResultEnd  = 84;
+constexpr int SsPlayersEnd = 93;
+constexpr int SsHintEnd    = 95;
+constexpr int SsMinRows    = 3;
+
+// "2026-11-30T10:20:30", whatever the fraction of a second the date has.
+std::string
+shortDate(const Gen::Timepoint& when)
+{
+    return when.toString().substr(0, 19);
+}
+
+std::string
+bankDate(Gen::Money amount, const Gen::Timepoint& when)
+{
+    return amount == 0 ? std::string(F::Dash) : shortDate(when);
+}
+
+// What the subject kept. A player keeps payout less intake and the table
+// keeps the reverse.
+long long
+kept(Gen::Money intake, Gen::Money payout, bool ofTable)
+{
+    return ofTable ? diff(intake, payout) : diff(payout, intake);
+}
+
+// "+$1,234  2026-11-30", or the dash when there is no such session.
+std::string
+netSessionText(bool valid, long long net, const Gen::Timepoint& date)
+{
+    if (!valid) return F::Dash;
+    return F::signedMoney(net) + "  " + date.toString().substr(0, 10);
+}
+
+struct BankReportData
+{
+    const Craps::BankStats&      bank;
+    const Craps::SessionHistory& hist;
+    const Craps::BetStats&       bets;       // All-time, for the averages
+    Gen::Money original;
+    Gen::Money sessionStart;
+    Gen::Money balance;
+    bool session;
+    bool fromFile;
+    bool ofTable;
+};
+
+void
+bankTop(StatsLines& out, const BankReportData& d)
+{
+    const Craps::BankStats& b = d.bank;
+
+    out.heading("Bank");
+    out.pairs("Starting bank",
+              d.original == 0 ? std::string(F::Dash) : F::money(d.original),
+              "Bank at session start", F::money(d.sessionStart));
+
+    const long long change = d.session ? diff(d.balance, d.sessionStart)
+                                       : diff(d.balance, d.original);
+    const bool known = d.session || d.original != 0;
+    out.pairs("Bank now", F::money(d.balance),
+              d.session ? "Change this session" : "Change since install",
+              known ? F::signedMoney(change) : std::string(F::Dash),
+              StatsStyle::Plain, known ? resultStyle(change) : StatsStyle::Plain);
+
+    out.pairs("Deposits",    F::countOrDash(b.numDeposits),
+              "Amount deposited", F::moneyOrDash(b.amtDeposited));
+    out.pairs("Withdrawals", F::countOrDash(b.numWithdrawals),
+              "Amount withdrawn", F::moneyOrDash(b.amtWithdrawn));
+    out.pairs("Refills",     F::countOrDash(b.numRefills),
+              "Amount refilled", F::moneyOrDash(b.amtRefilled));
+}
+
+void
+bankSessionView(StatsLines& out, const BankReportData& d)
+{
+    const Craps::BankStats& b = d.bank;
+    const long long bal = kept(b.amtDeposited, b.amtWithdrawn, d.ofTable);
+    const bool any = (b.amtDeposited != 0 || b.amtWithdrawn != 0);
+
+    out.pairs(d.ofTable ? "Table kept" : "Player kept",
+              any ? F::signedMoney(bal) : std::string(F::Dash),
+              "Result %", F::signedPercent(bal, b.amtDeposited),
+              any ? resultStyle(bal) : StatsStyle::Plain,
+              any ? resultStyle(bal) : StatsStyle::Plain);
+    out.blank();
+    out.note("The list of sessions and the averages are part of the "
+             "All-Time statistics. Press Tab to see them.");
+}
+
+void
+bankAlltimeTop(StatsLines& out, const BankReportData& d)
+{
+    const Craps::BankStats& b = d.bank;
+    out.pairs("Most deposited in a session",
+              F::moneyOrDash(b.maxAmtDepositedSession),
+              "On", bankDate(b.maxAmtDepositedSession,
+                             b.maxAmtDepositedSessionDate));
+    out.pairs("Most withdrawn in a session",
+              F::moneyOrDash(b.maxAmtWithdrawnSession),
+              "On", bankDate(b.maxAmtWithdrawnSession,
+                             b.maxAmtWithdrawnSessionDate));
+
+    const Craps::SessionHistory& h = d.hist;
+    const unsigned played = h.getNumSessionsAlltime();
+    const long long bal = kept(b.amtDeposited, b.amtWithdrawn, d.ofTable);
+
+    out.blank().heading("Sessions");
+    out.pairs("Sessions played", F::countOrDash(played),
+              "Longest session",
+              played == 0 ? std::string(F::Dash)
+                          : F::duration(h.getLongestSessionAlltime()));
+    out.pairs("First session",
+              played == 0 ? std::string(F::Dash)
+                          : shortDate(h.getFirstSessionDate()),
+              "Result % all sessions", F::signedPercent(bal, b.amtDeposited),
+              StatsStyle::Plain,
+              b.amtDeposited == 0 ? StatsStyle::Plain : resultStyle(bal));
+
+    // A player's best session has the most payout over intake. The table's
+    // has the least.
+    const auto& hi = h.getBestNetSession();
+    const auto& lo = h.getWorstNetSession();
+    const auto& best  = d.ofTable ? lo : hi;
+    const auto& worst = d.ofTable ? hi : lo;
+    const long long bestNet  = d.ofTable ? -best.net  : best.net;
+    const long long worstNet = d.ofTable ? -worst.net : worst.net;
+    out.pairs("Best session",  netSessionText(best.valid,  bestNet,  best.date),
+              "Worst session", netSessionText(worst.valid, worstNet, worst.date),
+              best.valid  ? resultStyle(bestNet)  : StatsStyle::Plain,
+              worst.valid ? resultStyle(worstNet) : StatsStyle::Plain);
+
+    // Averages per session. The all-time statistics hold every session
+    // that has ended, and the session count is the same count.
+    const Craps::BetStats& bs = d.bets;
+    out.pairs("Avg bets per session", F::ratio(bs.totNumBetsAllBets, played),
+              "Avg wagered per session", F::average(bs.totAmtAllBets, played));
+    out.pairs("Avg bets won per session", F::ratio(bs.totNumWinsAllBets, played),
+              "Avg bets lost per session", F::ratio(bs.totNumLoseAllBets, played),
+              StatsStyle::Win, StatsStyle::Lose);
+    out.pairs("Avg intake per session", F::average(b.amtDeposited, played),
+              "Avg payout per session", F::average(b.amtWithdrawn, played));
+    out.pair ("Avg balance per session",
+              played == 0 ? std::string(F::Dash)
+                          : F::signedMoney(bal / static_cast<long long>(played)),
+              played == 0 ? StatsStyle::Plain : resultStyle(bal));
+}
+
+void
+bankHistory(StatsLines& out, const BankReportData& d, int scroll)
+{
+    const Craps::SessionHistory& h = d.hist;
+
+    std::string note = d.ofTable
+        ? "Balance is what the table kept: intake less payout. "
+        : "Balance is what the player kept: payout less intake. ";
+    note += "Result % is balance over intake.";
+    const auto noteLines = F::wrap(note, 94);
+
+    // Newest first. As many sessions as the lines left will hold: the
+    // blank, the heading, the column heads and the note take theirs.
+    const auto& all = h.getSessions();
+    const int total = static_cast<int>(all.size());
+    const int used  = static_cast<int>(out.size()) + 3 +
+                      static_cast<int>(noteLines.size());
+    const int rows  = std::max(SsMinRows, StatsLayout::MaxLines - used);
+    const int maxScroll = std::max(0, total - rows);
+    scroll = std::clamp(scroll, 0, maxScroll);
+    const int last = std::min(total, scroll + rows);
+
+    std::string hint = "Newest first.";
+    if (maxScroll > 0)
+        hint = "Showing " + std::to_string(scroll + 1) + " to " +
+               std::to_string(last) + " of " + std::to_string(total) +
+               ", newest first. Up and Down scroll.";
+
+    out.blank();
+    out.cells({{"Session History", 2,         false, StatsStyle::Bold},
+               {hint,              SsHintEnd, true,  StatsStyle::Dim}});
+    out.cells({{"Date",     2,             false, StatsStyle::Dim},
+               {"Duration", SsDurEnd,      true,  StatsStyle::Dim},
+               {"Bets",     SsBetsEnd,     true,  StatsStyle::Dim},
+               {"Intake",   SsIntakeEnd,   true,  StatsStyle::Dim},
+               {"Payout",   SsPayoutEnd,   true,  StatsStyle::Dim},
+               {"Balance",  SsBalanceEnd,  true,  StatsStyle::Dim},
+               {"Result %", SsResultEnd,   true,  StatsStyle::Dim},
+               {"Players",  SsPlayersEnd,  true,  StatsStyle::Dim}});
+
+    for (int k = scroll; k < last; k++)
+    {
+        const auto& s = all[static_cast<std::size_t>(total - 1 - k)];
+        const long long bal = kept(s.amtIntake, s.amtPayout, d.ofTable);
+        out.cells({{shortDate(s.date),                 2,            false, StatsStyle::Plain},
+                   {F::duration(s.duration),       SsDurEnd,     true,  StatsStyle::Plain},
+                   {F::countOrDash(s.numBets),     SsBetsEnd,    true,  StatsStyle::Plain},
+                   {F::moneyOrDash(s.amtIntake),   SsIntakeEnd,  true,  StatsStyle::Plain},
+                   {F::moneyOrDash(s.amtPayout),   SsPayoutEnd,  true,  StatsStyle::Plain},
+                   {F::signedMoney(bal),           SsBalanceEnd, true,  resultStyle(bal)},
+                   {F::signedPercent(bal, s.amtIntake), SsResultEnd, true, resultStyle(bal)},
+                   {F::countOrDash(s.numPlayers),  SsPlayersEnd, true,  StatsStyle::Plain}});
+    }
+    if (total == 0)
+        out.cells({{"No sessions have been saved yet.", 2, false, StatsStyle::Dim}});
+
+    for (const auto& line : noteLines)
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+
+    out.scrollRange(scroll, maxScroll);
+}
+
+StatsLines
+bankReport(const BankReportData& d, int scroll)
+{
+    StatsLines out;
+    if (d.session && d.fromFile)
+        out.note(NotInPlay).blank();
+
+    bankTop(out, d);
+    if (d.session)
+    {
+        bankSessionView(out, d);
+        return out;
+    }
+    bankAlltimeTop(out, d);
+    bankHistory(out, d, scroll);
+    return out;
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableBank(const Ctrl::TableStatsSnapshot& snap, StatsView view,
+                        int scroll)
+{
+    const bool session = (view == StatsView::Session);
+    return bankReport({session ? snap.bankSession : snap.bankAlltime,
+                       snap.alltime.sessionHistory, snap.alltime.betStats,
+                       snap.originalStartBalance, snap.sessionStartBalance,
+                       snap.balance, session, snap.fromFile, true}, scroll);
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerBank(const Ctrl::PlayerStatsSnapshot& snap, StatsView view,
+                         int scroll)
+{
+    const bool session = (view == StatsView::Session);
+    return bankReport({session ? snap.bankSession : snap.bankAlltime,
+                       snap.alltime.sessionHistory, snap.alltime.betStats,
+                       snap.originalStartBalance, snap.sessionStartBalance,
+                       snap.balance, session, snap.fromFile, false}, scroll);
+}
+
+//----------------------------------------------------------------
+
 StatsLines
 StatsReports::notBuilt(const std::string& pageName)
 {

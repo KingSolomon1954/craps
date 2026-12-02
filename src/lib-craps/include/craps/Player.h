@@ -106,6 +106,7 @@ public:
     const LastRollStats& getLastRollStats()                       const;
     const PlayerStats&   getCurrentStats()                        const;
     const PlayerStats&   getAlltimeStats()                        const;
+    const Bank&          getBank()                                const;
     const BankStats&     getBankCurrentStats()                    const;
     const BankStats&     getBankAlltimeStats()                    const;
     bool                 haveBet(const BetId& betId)              const;

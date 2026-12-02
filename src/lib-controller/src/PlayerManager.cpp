@@ -786,6 +786,9 @@ PlayerManager::readStatsSnapshot(const Craps::PlayerId& playerId,
         snapshot.bankSession = fromFile ? Craps::BankStats{}
                                         : p.getBankCurrentStats();
         snapshot.bankAlltime = p.getBankAlltimeStats();
+        snapshot.originalStartBalance = p.getBank().getOriginalStartBalance();
+        snapshot.sessionStartBalance  = p.getBank().getSessionStartBalance();
+        snapshot.balance              = p.getBank().getBalance();
     };
 
     std::lock_guard<std::mutex> lock(mutex_);

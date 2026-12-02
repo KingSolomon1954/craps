@@ -113,6 +113,9 @@ TableManager::readStatsSnapshot(const Craps::TableId& tableId,
         snapshot.bankSession = fromFile ? Craps::BankStats{}
                                         : t.getBankCurrentStats();
         snapshot.bankAlltime = t.getBankAlltimeStats();
+        snapshot.originalStartBalance = t.getBank().getOriginalStartBalance();
+        snapshot.sessionStartBalance  = t.getBank().getSessionStartBalance();
+        snapshot.balance              = t.getBank().getBalance();
     };
 
     for (const auto* t : tables_)

@@ -20,7 +20,8 @@ Bank::Bank(
     Gen::Money sessionStartBalance,
     Gen::Money refillThreshold,
     Gen::Money refillAmount)
-    : sessionStartBalance_(sessionStartBalance)
+    : originalStartBalance_(sessionStartBalance)
+    , sessionStartBalance_(sessionStartBalance)
     , refillThreshold_(refillThreshold)
     , refillAmount_(refillAmount)
 {
@@ -77,6 +78,25 @@ Gen::Money
 Bank::getBalance() const
 {
     return sessionStartBalance_ + amtDeposited_ + amtRefilled_ - amtWithdrawn_; 
+}
+
+//----------------------------------------------------------------
+//
+// The balance this bank was created with. A bank saved before this was
+// kept has 0, meaning unknown.
+//
+Gen::Money
+Bank::getOriginalStartBalance() const
+{
+    return originalStartBalance_;
+}
+
+//----------------------------------------------------------------
+
+Gen::Money
+Bank::getSessionStartBalance() const
+{
+    return sessionStartBalance_;
 }
 
 //----------------------------------------------------------------

@@ -34,12 +34,25 @@ public:
     // Oldest summary in first position. Most recent summary in last.
     using Sessions = std::vector<Summary>;
 
+    /// The best or worst session so far by net: payout less intake. A
+    /// table's view of it is the reverse. Kept for every session ever
+    /// played, not only the ones still in the list.
+    struct NetSession
+    {
+        bool           valid = false;   ///< False until a session is recorded
+        long long      net   = 0;
+        Gen::Timepoint date;
+        bool operator==(const NetSession&) const = default;
+    };
+
     // Getters
     unsigned                 getNumSessionsAlltime()    const;
     Gen::Timepoint           getFirstSessionDate()      const;
     Gen::Timepoint::Duration getLongestSessionAlltime() const;
     Gen::Timepoint           getCurSessionStartTime()   const;
     const Sessions&          getSessions()              const;
+    const NetSession&        getBestNetSession()        const;   ///< Most payout over intake
+    const NetSession&        getWorstNetSession()       const;   ///< Least payout over intake
     size_t                   getSessionCount()          const;
     size_t                   getMaxSessions()           const;
 
@@ -62,9 +75,12 @@ private:
     Gen::Timepoint firstSessionDate_;
     Gen::Timepoint::Duration longestSessionAlltime_ = std::chrono::seconds::zero();
     Sessions sessions_;
+    NetSession bestNet_;
+    NetSession worstNet_;
     size_t maxSessions_ = 50;
     
     void trimToMaxSessions();
+    void noteNet(const Summary& sum);
 };
 
 /*-----------------------------------------------------------*//**

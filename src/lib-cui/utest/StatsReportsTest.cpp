@@ -1149,6 +1149,271 @@ TEST_CASE("Bets ledger session and all-time use their own numbers and notes")
           == StatsLine::Kind::Note);
 }
 
+//----------------------------------------------------------------
+
+namespace {
+
+// Session rows: date, duration, bets, intake, payout, balance, result %,
+// players
+constexpr std::size_t SsBets = 2, SsIntake = 3, SsPayout = 4, SsBalance = 5,
+                      SsResult = 6, SsPlayers = 7;
+
+void
+addSessions(Craps::SessionHistory& h, unsigned count)
+{
+    for (unsigned k = 1; k <= count; k++)
+        h.addSessionSummary(k, 10 * k, 100 * k, 150 * k);   // Bets 10k, in 100k
+}
+
+// The rows of the session list: the Cells rows of eight cells that are not
+// the column heads.
+std::vector<std::vector<std::string>>
+sessionRows(const StatsLines& out)
+{
+    std::vector<std::vector<std::string>> rows;
+    for (const auto& l : out.lines())
+    {
+        if (l.kind != StatsLine::Kind::Cells || l.cells.size() != 8)
+            continue;
+        if (l.cells[0].text == "Date")
+            continue;
+        std::vector<std::string> r;
+        for (const auto& c : l.cells) r.push_back(c.text);
+        rows.push_back(std::move(r));
+    }
+    return rows;
+}
+
+} // namespace
+
+TEST_CASE("Table bank all-time numbers")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto& b = s.bankAlltime;
+    b.numDeposits = 4;  b.amtDeposited = 4000;
+    b.numWithdrawals = 3; b.amtWithdrawn = 5200;
+    b.numRefills = 1;   b.amtRefilled = 500;
+    b.maxAmtDepositedSession = 2500;
+    b.maxAmtWithdrawnSession = 0;
+
+    auto out = StatsReports::tableBank(s, StatsView::AllTime);
+    CHECK(out.valueOf("Deposits")          == "4");
+    CHECK(out.valueOf("Amount deposited")  == F::moneyOrDash(4000));
+    CHECK(out.valueOf("Withdrawals")       == "3");
+    CHECK(out.valueOf("Amount withdrawn")  == F::moneyOrDash(5200));
+    CHECK(out.valueOf("Refills")           == "1");
+    CHECK(out.valueOf("Amount refilled")   == F::moneyOrDash(500));
+    CHECK(out.valueOf("Most deposited in a session") == F::moneyOrDash(2500));
+    CHECK(out.valueOf("Most withdrawn in a session") == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Bank session view shows only the session's bank and no list")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    s.bankSession.numDeposits  = 2;
+    s.bankSession.amtDeposited = 300;
+    s.bankAlltime.numDeposits  = 9;
+    addSessions(s.alltime.sessionHistory, 3);
+
+    auto out = StatsReports::playerBank(s, StatsView::Session);
+    CHECK(out.valueOf("Deposits") == "2");
+    CHECK(out.valueOf("Most deposited in a session").empty());
+    CHECK(sessionRows(out).empty());
+
+    CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf("Deposits") == "9");
+}
+
+TEST_CASE("Session list is newest first with the balance the subject kept")
+{
+    Ctrl::PlayerStatsSnapshot p;
+    addSessions(p.alltime.sessionHistory, 3);
+    auto rows = sessionRows(StatsReports::playerBank(p, StatsView::AllTime));
+    REQUIRE(rows.size() == 3);
+    CHECK(rows[0][SsBets]    == "30");              // The third is newest
+    CHECK(rows[0][SsIntake]  == F::moneyOrDash(300));
+    CHECK(rows[0][SsPayout]  == F::moneyOrDash(450));
+    CHECK(rows[0][SsBalance] == F::signedMoney(150));    // Payout less intake
+    CHECK(rows[0][SsResult]  == F::signedPercent(150, 300));   // Of intake
+    CHECK(rows[0][SsPlayers] == "3");
+    CHECK(rows[2][SsBets]    == "10");
+
+    Ctrl::TableStatsSnapshot t;
+    addSessions(t.alltime.sessionHistory, 2);
+    auto trows = sessionRows(StatsReports::tableBank(t, StatsView::AllTime));
+    REQUIRE(trows.size() == 2);
+    CHECK(trows[0][SsBalance] == F::signedMoney(-100));  // Intake less payout
+    CHECK(trows[0][SsResult]  == F::signedPercent(-100, 200));
+}
+
+TEST_CASE("Session list scrolls and clamps")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    addSessions(s.alltime.sessionHistory, 20);
+
+    auto top = StatsReports::playerBank(s, StatsView::AllTime, 0);
+    auto rows = sessionRows(top);
+    const int shown = static_cast<int>(rows.size());
+    REQUIRE(shown >= 3);
+    REQUIRE(shown < 20);
+    CHECK(rows[0][SsBets] == "200");
+    CHECK(top.scrollPos() == 0);
+    CHECK(top.scrollMax() == 20 - shown);
+    CHECK(static_cast<int>(top.size()) <= StatsLayout::MaxLines);
+
+    auto mid = StatsReports::playerBank(s, StatsView::AllTime, 3);
+    CHECK(sessionRows(mid)[0][SsBets] == "170");
+    CHECK(mid.scrollPos() == 3);
+    CHECK(static_cast<int>(mid.size()) <= StatsLayout::MaxLines);
+
+    auto past = StatsReports::playerBank(s, StatsView::AllTime, 99);
+    CHECK(past.scrollPos() == 20 - shown);
+    auto prows = sessionRows(past);
+    CHECK(static_cast<int>(prows.size()) == shown);
+    CHECK(prows.back()[SsBets] == "10");           // The oldest
+
+    auto before = StatsReports::playerBank(s, StatsView::AllTime, -5);
+    CHECK(before.scrollPos() == 0);
+}
+
+TEST_CASE("Session list that fits has nothing to scroll")
+{
+    Ctrl::TableStatsSnapshot s;
+    addSessions(s.alltime.sessionHistory, 5);
+    auto out = StatsReports::tableBank(s, StatsView::AllTime, 4);
+    CHECK(out.scrollMax() == 0);
+    CHECK(out.scrollPos() == 0);
+    CHECK(sessionRows(out).size() == 5);
+}
+
+TEST_CASE("Bank with no sessions says so")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableBank(s, StatsView::AllTime);
+    CHECK(sessionRows(out).empty());
+    CHECK(out.row("No sessions have been saved yet.").size() == 1);
+}
+
+TEST_CASE("Bank of a subject not in play has a note in the session view")
+{
+    Ctrl::TableStatsSnapshot t;
+    t.fromFile = true;
+    CHECK(StatsReports::tableBank(t, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+    CHECK(StatsReports::tableBank(t, StatsView::AllTime).lines()[0].kind
+          != StatsLine::Kind::Note);
+
+    Ctrl::PlayerStatsSnapshot p;
+    p.fromFile = true;
+    CHECK(StatsReports::playerBank(p, StatsView::Session).lines()[0].kind
+          == StatsLine::Kind::Note);
+}
+
+TEST_CASE("Bank shows the starting bank, the bank at session start and now")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    s.originalStartBalance = 30000;
+    s.sessionStartBalance  = 32000;
+    s.balance              = 31000;
+
+    auto all = StatsReports::playerBank(s, StatsView::AllTime);
+    CHECK(all.valueOf("Starting bank")          == F::money(30000));
+    CHECK(all.valueOf("Bank at session start")  == F::money(32000));
+    CHECK(all.valueOf("Bank now")               == F::money(31000));
+    CHECK(all.valueOf("Change since install")   == F::signedMoney(1000));
+
+    auto ses = StatsReports::playerBank(s, StatsView::Session);
+    CHECK(ses.valueOf("Change this session")    == F::signedMoney(-1000));
+
+    s.originalStartBalance = 0;                 // Saved before it was kept
+    CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf("Starting bank")
+          == std::string(F::Dash));
+    CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf("Change since install")
+          == std::string(F::Dash));
+}
+
+TEST_CASE("Bank best and worst session are the player's and reversed for a table")
+{
+    Ctrl::PlayerStatsSnapshot p;
+    p.alltime.sessionHistory.addSessionSummary(1, 10, 100, 400);   // +300
+    p.alltime.sessionHistory.addSessionSummary(1, 10, 200, 150);   // -50
+    p.alltime.sessionHistory.addSessionSummary(1, 10, 100, 130);   // +30
+    auto po = StatsReports::playerBank(p, StatsView::AllTime);
+    CHECK(po.valueOf("Best session").find(F::signedMoney(300))  == 0);
+    CHECK(po.valueOf("Worst session").find(F::signedMoney(-50)) == 0);
+
+    Ctrl::TableStatsSnapshot t;
+    t.alltime.sessionHistory.addSessionSummary(1, 10, 100, 400);   // Table -300
+    t.alltime.sessionHistory.addSessionSummary(1, 10, 200, 150);   // Table +50
+    auto to = StatsReports::tableBank(t, StatsView::AllTime);
+    CHECK(to.valueOf("Best session").find(F::signedMoney(50))    == 0);
+    CHECK(to.valueOf("Worst session").find(F::signedMoney(-300)) == 0);
+
+    Ctrl::PlayerStatsSnapshot none;
+    CHECK(StatsReports::playerBank(none, StatsView::AllTime).valueOf("Best session")
+          == std::string(F::Dash));
+}
+
+TEST_CASE("Bank averages per session")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    // Four sessions have ended.
+    for (unsigned k = 0; k < 4; k++)
+        s.alltime.sessionHistory.beginNextSession();
+    auto& bs = s.alltime.betStats;
+    bs.totNumBetsAllBets = 100;  bs.totNumWinsAllBets = 45;  bs.totNumLoseAllBets = 55;
+    bs.totAmtAllBets     = 2000;
+    s.bankAlltime.amtDeposited = 1000;
+    s.bankAlltime.amtWithdrawn = 1400;
+
+    auto out = StatsReports::playerBank(s, StatsView::AllTime);
+    REQUIRE(s.alltime.sessionHistory.getNumSessionsAlltime() == 4);
+    CHECK(out.valueOf("Avg bets per session")       == F::ratio(100, 4));
+    CHECK(out.valueOf("Avg wagered per session")    == F::average(2000, 4));
+    CHECK(out.valueOf("Avg bets won per session")   == F::ratio(45, 4));
+    CHECK(out.valueOf("Avg bets lost per session")  == F::ratio(55, 4));
+    CHECK(out.valueOf("Avg intake per session")     == F::average(1000, 4));
+    CHECK(out.valueOf("Avg payout per session")     == F::average(1400, 4));
+    CHECK(out.valueOf("Avg balance per session")    == F::signedMoney(100));
+    CHECK(out.valueOf("Result % all sessions")      == F::signedPercent(400, 1000));
+}
+
+TEST_CASE("Bank averages are dashes before any session has ended")
+{
+    Ctrl::TableStatsSnapshot s;
+    auto out = StatsReports::tableBank(s, StatsView::AllTime);
+    CHECK(out.valueOf("Avg bets per session")    == std::string(F::Dash));
+    CHECK(out.valueOf("Avg balance per session") == std::string(F::Dash));
+    CHECK(out.valueOf("Result % all sessions")   == std::string(F::Dash));
+}
+
+TEST_CASE("Bank session view shows what was kept and the result percent")
+{
+    Ctrl::PlayerStatsSnapshot p;
+    p.bankSession.amtDeposited = 500;
+    p.bankSession.amtWithdrawn = 650;
+    auto po = StatsReports::playerBank(p, StatsView::Session);
+    CHECK(po.valueOf("Player kept") == F::signedMoney(150));
+    CHECK(po.valueOf("Result %")    == F::signedPercent(150, 500));
+
+    Ctrl::TableStatsSnapshot t;
+    t.bankSession.amtDeposited = 500;
+    t.bankSession.amtWithdrawn = 650;
+    auto to = StatsReports::tableBank(t, StatsView::Session);
+    CHECK(to.valueOf("Table kept") == F::signedMoney(-150));
+}
+
+TEST_CASE("Bank report never has more lines than the screen holds")
+{
+    Ctrl::TableStatsSnapshot t;
+    addSessions(t.alltime.sessionHistory, 50);
+    for (int scroll : {0, 10, 99})
+        CHECK(static_cast<int>(StatsReports::tableBank(t, StatsView::AllTime, scroll).size())
+              <= StatsLayout::MaxLines);
+    CHECK(static_cast<int>(StatsReports::tableBank(Ctrl::TableStatsSnapshot{}, StatsView::AllTime).size())
+          <= StatsLayout::MaxLines);
+}
+
 TEST_CASE("notBuilt and unavailable give notes")
 {
     auto a = StatsReports::notBuilt("Dice");

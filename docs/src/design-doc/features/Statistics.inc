@@ -36,6 +36,10 @@ Statistics Behavior
   statistics of the current session. The all-time view reads the saved
   all-time statistics, which do not include the current session until it
   ends.
+* ``Up``, ``Down``, ``PgUp`` and ``PgDn`` scroll a list that does not fit,
+  which is the session history on Bank And Sessions. They do nothing on a
+  screen that fits. Changing screen, subject or Session and All-Time starts
+  the list at the top.
 * ``n`` and ``p`` change the subject without leaving the screen. On a
   player's Bets screen, ``n`` shows the next player's Bets screen. The order
   is that of the picker. The order wraps at either end. The title always
@@ -129,11 +133,26 @@ Statistics Screens For A Table
        screen, so nothing scrolls. The table's ledger counts the bets of every
        player at it.
    * - Bank And Sessions
-     - The table's bank: deposits, withdrawals, refills, and the sessions
-       with the most deposited and withdrawn, with dates. Below it the
-       session history: date, duration, bets, intake, payout, balance and
-       players for the sessions kept, and the number of sessions, first
-       session date and longest session.
+     - The table's bank. The top shows the starting bank from when the
+       table was created, the bank at the start of this session, the bank
+       now and the change since install, or this session in the Session
+       view. Then deposits, withdrawals and refills with their amounts. The
+       Session view adds what the table kept this session and the result
+       percent, which is that as a percent of the intake, and points to the
+       All-Time view for the rest. The All-Time view adds the sessions with
+       the most deposited and withdrawn, with dates, then a Sessions block:
+       sessions played, longest session, first session, the result percent
+       over all sessions, the best and worst session with their dates, and
+       the averages per session of bets, amount wagered, bets won and lost,
+       intake, payout and balance. Below that is the session history,
+       newest first: date, duration, bets, intake, payout, balance, result
+       percent and players. The balance is what the table kept, intake less
+       payout. The best and worst sessions are kept for every session ever
+       played, not only the ones in the list. The list shows as many
+       sessions as the lines left allow, 9 or so. ``Up`` and ``Down``
+       scroll it one session, ``PgUp`` and ``PgDn`` ten, and the heading
+       says which sessions are showing. The starting bank is a dash for a
+       bank saved before it was kept.
 
    * - Roll History
      - The last 120 rolls of the table in play, newest first, in a grid that
@@ -188,8 +207,9 @@ screens. A player's own bets and money have the same shape as a table's.
        column for a bet that lost before it won. Each block has a row for
        each point number.
    * - Bank And Sessions
-     - The player's bank and session history, the same layout as the
-       table's, with the table's name in place of the player count.
+     - The player's bank and session history, laid out as the table's. The
+       balance is what the player kept, payout less intake. A session
+       summary records how many players were at the table, not its name.
 
 Statistics Presentation
 ^^^^^^^^^^^^^^^^^^^^^^^
