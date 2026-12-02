@@ -186,7 +186,7 @@ GameMain::initView()
     std::string diag = "Invalid value for config parameter:\"" +
         std::string(ConfigManager::KeyViewType) +
         "\". At this time only console (--con), the default, is available. "
-        "Future options for GUI and CmdLine are not implemented yet.";
+        "The GUI (--gui) is not implemented yet.";
         
     throw std::invalid_argument(diag);
 }

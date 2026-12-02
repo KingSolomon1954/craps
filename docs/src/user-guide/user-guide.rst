@@ -30,6 +30,8 @@ The guide is arranged by what you want to do:
   settings you may change.
 * **Statistics** explains the records the game keeps of how you, the table
   and the dice are doing.
+* **Getting Help** and **Running** |AppName| **from the Command Line** cover
+  the in-game Help Menu and the options you can give when you start the game.
 
 How the game is built is described in the design document.
 
@@ -65,6 +67,10 @@ User Interface Overview
 .. include:: Configuration.inc
 
 .. include:: Statistics.inc
+
+.. include:: Help.inc
+
+.. include:: CommandLine.inc
 
 Frequently Asked Questions
 ==========================

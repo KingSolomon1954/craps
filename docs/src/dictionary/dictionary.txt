@@ -20,7 +20,6 @@ IoT
 KingSolomon1954
 Kirilov
 LogManager
-Manpage
 maxdepth
 middleware
 modindex

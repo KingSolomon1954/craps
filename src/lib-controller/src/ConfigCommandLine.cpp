@@ -51,16 +51,8 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
         ConfigManager::KeyDirsUsrState).value();
     
     options.add_options()
-        ("cli", "run as command line program",
-         cxxopts::value<bool>()->default_value("true"))
-        ("con", "run as console program")
-        ("gui", "run as GUI program")
-        
-        ("f,foo", "Param foo",
-         cxxopts::value<int>()->default_value("10"))
-        
-        ("b,bar", "Param bar",
-         cxxopts::value<std::string>())
+        ("con", "run as console program (the default)")
+        ("gui", "run as GUI program (not available yet)")
 
         ("sys-config-dir", "System Config Directory instead of default",
          cxxopts::value<std::string>()->default_value(sysSharedDir))
@@ -88,9 +80,6 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
         ("no-trace", "Disable trace logging",
          cxxopts::value<bool>()->default_value("true"))
         
-        ("animation-speed", "Dice roll animation: off, fast, normal or slow",
-         cxxopts::value<std::string>())
-
         ("v,version", "Print version info then exit")
         
         ("h,help", "Print usage")
@@ -110,26 +99,9 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
         exit(0);
     }
 
-    if (result.count("animation-speed"))
-    {
-        const auto v = result["animation-speed"].as<std::string>();
-        if (!parseAnimationSpeed(v))
-        {
-            throw std::invalid_argument(
-                "--animation-speed must be off, fast, normal or slow, "
-                "not \"" + v + "\"");
-        }
-        cfg.set(ConfigManager::KeyAnimationSpeed, v);
-    }
-
     if (result.count("con"))
     {
         cfg.set(ConfigManager::KeyViewType, "console");
-    }
-
-    if (result.count("cli"))
-    {
-        cfg.set(ConfigManager::KeyViewType, "cmdline");
     }
 
     if (result.count("gui"))
@@ -181,13 +153,6 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
     {
         cfg.set(ConfigManager::KeyTraceLogging, "false"); // Disable trace logging
     }
-    
-    int foo = result["foo"].as<int>();    
-    (void)foo;  // suppress compiler warning
-    
-    std::string bar;
-    if (result.count("bar"))
-        bar = result["bar"].as<std::string>();
 }
 
 //----------------------------------------------------------------

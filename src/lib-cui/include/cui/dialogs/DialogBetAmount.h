@@ -48,12 +48,11 @@ private:
     static constexpr WindowSize winSize_ = {24, 59};  // rows, cols, fixed size
 
     static constexpr std::size_t AutoOddsPrompt = 2;   // Odds bets only
-    static constexpr std::array<std::string_view, 5> Prompts
+    static constexpr std::array<std::string_view, 4> Prompts
     {
         "[enter] Submit Bet",
         "[q] QuickBets - Set or Add",
         "[a] AutoOdds - Set or Unset",
-        "[?] Help",
         "[. or esc] Back"
     };
 
@@ -91,7 +90,6 @@ private:
     void doEnter();
     void doQuickBets();
     void doAutoOdds();
-    void doHelp();
     void processAmount();
 };
 

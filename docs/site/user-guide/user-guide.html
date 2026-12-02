@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Doxygen" href="../doxygen/html/index.html" />
-    <link rel="prev" title="Royal Craps Manpage(1)" href="../manpage/manpage.html" /> 
+    <link rel="prev" title="Royal Craps Documentation" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,7 +49,6 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../manpage/manpage.html">Manpage</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#system-requirements">System requirements</a></li>
@@ -152,6 +151,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#reading-the-numbers">Reading the numbers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#getting-help">Getting Help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-appname-from-the-command-line">Running Royal Craps from the Command Line</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#options">Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#environment-variables">Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exit-status">Exit Status</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
@@ -302,10 +308,18 @@ table. It offers these features:</p>
 <li><p><a class="reference internal" href="#reading-the-numbers" id="id55">Reading the numbers</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#frequently-asked-questions" id="id56">Frequently Asked Questions</a></p></li>
-<li><p><a class="reference internal" href="#troubleshooting" id="id57">Troubleshooting</a></p></li>
-<li><p><a class="reference internal" href="#glossary" id="id58">Glossary</a></p></li>
-<li><p><a class="reference internal" href="#support-contact-details" id="id59">Support Contact Details</a></p></li>
+<li><p><a class="reference internal" href="#getting-help" id="id56">Getting Help</a></p></li>
+<li><p><a class="reference internal" href="#running-appname-from-the-command-line" id="id57">Running Royal Craps from the Command Line</a></p>
+<ul>
+<li><p><a class="reference internal" href="#options" id="id58">Options</a></p></li>
+<li><p><a class="reference internal" href="#environment-variables" id="id59">Environment Variables</a></p></li>
+<li><p><a class="reference internal" href="#exit-status" id="id60">Exit Status</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#frequently-asked-questions" id="id61">Frequently Asked Questions</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id62">Troubleshooting</a></p></li>
+<li><p><a class="reference internal" href="#glossary" id="id63">Glossary</a></p></li>
+<li><p><a class="reference internal" href="#support-contact-details" id="id64">Support Contact Details</a></p></li>
 </ul>
 </nav>
 <section id="introduction">
@@ -325,6 +339,8 @@ place, change and take back bets with fewer keystrokes.</p></li>
 settings you may change.</p></li>
 <li><p><strong>Statistics</strong> explains the records the game keeps of how you, the table
 and the dice are doing.</p></li>
+<li><p><strong>Getting Help</strong> and <strong>Running</strong> Royal Craps <strong>from the Command Line</strong> cover
+the in-game Help Menu and the options you can give when you start the game.</p></li>
 </ul>
 <p>How the game is built is described in the design document.</p>
 </section>
@@ -1094,8 +1110,7 @@ matter what you chose last time, put it in <code class="docutils literal notrans
 </pre></div>
 </div>
 <p>A speed in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is used at the start of every game, and you can
-still change it during a game with the menu. The command line option
-<code class="docutils literal notranslate"><span class="pre">--animation-speed</span></code> (see below) overrides <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> for one run.</p>
+still change it during a game with the menu.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If the speed is not one of the four words above, the game writes a
@@ -1159,10 +1174,6 @@ than one, the later one in this list wins:</p>
 any file. These options are available:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">--debug</span></code> and <code class="docutils literal notranslate"><span class="pre">--trace</span></code></dt><dd><p>Turn on the detailed logging described above for this run only.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">--animation-speed</span></code></dt><dd><p>Set the dice roll animation speed for this run: <code class="docutils literal notranslate"><span class="pre">off</span></code>, <code class="docutils literal notranslate"><span class="pre">fast</span></code>,
-<code class="docutils literal notranslate"><span class="pre">normal</span></code> or <code class="docutils literal notranslate"><span class="pre">slow</span></code>. Anything else stops the game with a message
-listing the choices.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--usr-config-dir</span></code>, <code class="docutils literal notranslate"><span class="pre">--usr-data-dir</span></code> and <code class="docutils literal notranslate"><span class="pre">--usr-state-dir</span></code></dt><dd><p>Use another directory in place of the config, data or state locations
 above. Pointing all three at a new, empty directory gives you a brand new
@@ -1761,20 +1772,125 @@ win or loss counts.</p>
 </div>
 </section>
 </section>
+<section id="getting-help">
+<h2><a class="toc-backref" href="#id56" role="doc-backlink">Getting Help</a><a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
+<p>Press <code class="docutils literal notranslate"><span class="pre">H</span></code> on the table screen, or on a statistics screen, to open the
+<em>Help Menu</em>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p><strong>Quick Start</strong> is a short course in how a round of craps goes, and
+the steps to place your first bet here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><strong>Keys</strong> lists what each key does on the table, in the menus, in the
+amount dialog and on the statistics screens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td><p><strong>User Guide</strong> shows the address of this guide on the web, so you can
+open it in a browser. The game does not open a browser itself, so it
+works over a remote login and without a network connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+<td><p><strong>About</strong> shows the version and where to find the documentation.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">.</span></code> or Esc closes a help window, and again closes the menu.</p>
+<p>Each bet has its own help built in. When you choose a bet, the amount dialog
+shows what the bet pays, the house edge, how it wins and loses, and how
+you have done on it.</p>
+</section>
+<section id="running-appname-from-the-command-line">
+<span id="command-line"></span><h2><a class="toc-backref" href="#id57" role="doc-backlink">Running Royal Craps from the Command Line</a><a class="headerlink" href="#running-appname-from-the-command-line" title="Link to this heading"></a></h2>
+<p>Royal Craps runs in a terminal window. Start it with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>royalcraps [options]
+</pre></div>
+</div>
+<p>With no options the game starts, loads your last game and shows the table.
+Options change how a single run behaves. None of them is remembered. The
+next run starts again from your settings (see <a class="reference internal" href="#overriding-settings-temporarily"><span class="std std-ref">Overriding Settings Temporarily</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The terminal must be at least 41 rows by 100 columns. If it is smaller,
+the game asks to resize it, and if that fails it stops and tells you the
+size it needs.</p>
+</div>
+<section id="options">
+<h3><a class="toc-backref" href="#id58" role="doc-backlink">Options</a><a class="headerlink" href="#options" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-h</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code></dt><dd><p>Print the list of options and exit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code></dt><dd><p>Print the version, who built it and when, then exit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--con</span></code></dt><dd><p>Run in the console. This is the default, so the option is not needed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--gui</span></code></dt><dd><p>Reserved for a future graphical version. It is not available yet.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-config-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.config/royalcraps</span></code> for your
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-data-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.local/share/royalcraps</span></code> for your players,
+tables and records.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-state-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.local/state/royalcraps</span></code> for <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>
+and the log files.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--sys-config-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of the shared files that come with the game: the
+tables, the buddy players and the default settings.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--debug</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-debug</span></code></dt><dd><p>Turn the detailed log on or off for this run.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--trace</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-trace</span></code></dt><dd><p>Turn the very detailed log on or off for this run. It is large, so use
+it only when you are chasing a problem.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pointing all three <code class="docutils literal notranslate"><span class="pre">--usr-</span></code> directories at a new, empty directory gives
+you a brand new game, exactly as on a first run, without touching your
+real players. It is a safe way to try the game out.</p>
+</div>
+</section>
+<section id="environment-variables">
+<h3><a class="toc-backref" href="#id59" role="doc-backlink">Environment Variables</a><a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ROYALCRAPS_START_TABLE</span></code></dt><dd><p>The table to start at, in place of the one in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</dd>
+</dl>
+<p>A command line option beats an environment variable, and an environment
+variable beats <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</section>
+<section id="exit-status">
+<h3><a class="toc-backref" href="#id60" role="doc-backlink">Exit Status</a><a class="headerlink" href="#exit-status" title="Link to this heading"></a></h3>
+<p>Royal Craps exits with <code class="docutils literal notranslate"><span class="pre">0</span></code> after a normal quit, <code class="docutils literal notranslate"><span class="pre">--help</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--version</span></code>. It exits with <code class="docutils literal notranslate"><span class="pre">1</span></code> after printing a message about a problem
+it could not recover from, such as an unknown option or a bad value.</p>
+</section>
+</section>
 <section id="frequently-asked-questions">
-<h2><a class="toc-backref" href="#id56" role="doc-backlink">Frequently Asked Questions</a><a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id61" role="doc-backlink">Frequently Asked Questions</a><a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
 <p>&lt;cover some common questions a user might have&gt;</p>
 </section>
 <section id="troubleshooting">
-<h2><a class="toc-backref" href="#id57" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id62" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <p>&lt;share troubleshooting advice&gt;</p>
 </section>
 <section id="glossary">
-<h2><a class="toc-backref" href="#id58" role="doc-backlink">Glossary</a><a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id63" role="doc-backlink">Glossary</a><a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
 <p>&lt;terminology specific to your software&gt;</p>
 </section>
 <section id="support-contact-details">
-<h2><a class="toc-backref" href="#id59" role="doc-backlink">Support Contact Details</a><a class="headerlink" href="#support-contact-details" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id64" role="doc-backlink">Support Contact Details</a><a class="headerlink" href="#support-contact-details" title="Link to this heading"></a></h2>
 <p>&lt;how users can contact support&gt;</p>
 </section>
 </section>
@@ -1783,7 +1899,7 @@ win or loss counts.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../manpage/manpage.html" class="btn btn-neutral float-left" title="Royal Craps Manpage(1)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="Royal Craps Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../doxygen/html/index.html" class="btn btn-neutral float-right" title="Doxygen" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

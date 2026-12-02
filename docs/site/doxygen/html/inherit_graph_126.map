@@ -1,13 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classCui_1_1SurfaceBase.html" title="Common abstraction for anything occupying a visible/input surface." alt="" coords="5,869,137,895"/>
+<area shape="rect" id="Node000000" href="$classCui_1_1SurfaceBase.html" title="Common abstraction for anything occupying a visible/input surface." alt="" coords="5,919,137,944"/>
 <area shape="rect" id="Node000001" href="$classCui_1_1DialogBase.html" title="Specialized surface type for dialog boxes." alt="" coords="186,203,311,228"/>
-<area shape="poly" id="edge92_Node000000_Node000001" title=" " alt="" coords="77,856,241,228,247,229,82,857"/>
-<area shape="rect" id="Node000010" href="$classCui_1_1MenuBase.html" title="Specialized surface type for menus." alt="" coords="189,671,308,696"/>
-<area shape="poly" id="edge101_Node000000_Node000010" title=" " alt="" coords="91,857,234,694,238,698,95,861"/>
-<area shape="rect" id="Node000022" href="$classCui_1_1PanelBase.html" title="A Window physically contained within a full screen Surface." alt="" coords="189,1091,308,1116"/>
-<area shape="poly" id="edge113_Node000000_Node000022" title=" " alt="" coords="94,904,239,1089,235,1092,89,907"/>
-<area shape="rect" id="Node000031" href="$classCui_1_1ScreenBase.html" title="Specialized surface type for full screens." alt="" coords="185,1337,312,1363"/>
-<area shape="poly" id="edge122_Node000000_Node000031" title=" " alt="" coords="85,907,245,1336,240,1338,80,909"/>
+<area shape="poly" id="edge92_Node000000_Node000001" title=" " alt="" coords="76,905,242,227,247,229,82,906"/>
+<area shape="rect" id="Node000010" href="$classCui_1_1MenuBase.html" title="Specialized surface type for menus." alt="" coords="189,696,308,721"/>
+<area shape="poly" id="edge101_Node000000_Node000010" title=" " alt="" coords="89,906,235,720,239,723,94,909"/>
+<area shape="rect" id="Node000023" href="$classCui_1_1PanelBase.html" title="A Window physically contained within a full screen Surface." alt="" coords="189,1140,308,1165"/>
+<area shape="poly" id="edge114_Node000000_Node000023" title=" " alt="" coords="94,953,239,1138,235,1141,89,957"/>
+<area shape="rect" id="Node000032" href="$classCui_1_1ScreenBase.html" title="Specialized surface type for full screens." alt="" coords="185,1387,312,1412"/>
+<area shape="poly" id="edge123_Node000000_Node000032" title=" " alt="" coords="85,956,245,1386,240,1388,80,958"/>
 <area shape="rect" id="Node000002" href="$classCui_1_1DialogBetAmount.html" title="Obtains bet amount from user." alt="" coords="379,5,546,31"/>
 <area shape="poly" id="edge93_Node000001_Node000002" title=" " alt="" coords="257,188,271,154,293,114,322,74,358,40,380,28,382,33,362,44,326,77,298,117,276,157,262,191"/>
 <area shape="rect" id="Node000003" href="$classCui_1_1DialogConfirm.html" title="Confirmation dialog for yes/no/cancel operations." alt="" coords="391,55,535,80"/>
@@ -25,45 +25,47 @@
 <area shape="rect" id="Node000009" href="$classCui_1_1DialogTextInput.html" title="Asks the person to type one line of text, such as a name." alt="" coords="386,351,539,376"/>
 <area shape="poly" id="edge100_Node000001_Node000009" title=" " alt="" coords="267,238,306,288,332,314,361,336,389,348,387,353,359,340,329,318,302,292,263,241"/>
 <area shape="rect" id="Node000011" href="$classCui_1_1MenuBetFlags.html" title="Choose which bets to turn off or on." alt="" coords="391,400,535,425"/>
-<area shape="poly" id="edge102_Node000010_Node000011" title=" " alt="" coords="251,656,262,608,282,548,313,487,334,459,358,435,389,418,392,423,362,439,338,462,318,490,287,550,267,609,257,657"/>
+<area shape="poly" id="edge102_Node000010_Node000011" title=" " alt="" coords="250,682,259,629,278,562,292,527,310,493,332,462,358,435,389,418,392,423,362,439,336,465,314,496,297,530,283,564,264,630,255,682"/>
 <area shape="rect" id="Node000012" href="$classCui_1_1MenuBetting.html" title="Menu for full ScreenCrapsTable." alt="" coords="395,449,530,475"/>
-<area shape="poly" id="edge103_Node000010_Node000012" title=" " alt="" coords="255,656,268,617,289,571,319,524,358,484,394,467,396,472,362,488,323,527,294,573,273,619,260,658"/>
+<area shape="poly" id="edge103_Node000010_Node000012" title=" " alt="" coords="253,682,265,638,285,585,316,530,336,505,358,484,376,473,394,466,396,471,378,478,362,488,339,509,320,533,290,587,270,640,258,683"/>
 <area shape="rect" id="Node000013" href="$classCui_1_1MenuConfigure.html" title="Display choices for game control and configuration." alt="" coords="388,499,537,524"/>
-<area shape="poly" id="edge104_Node000010_Node000013" title=" " alt="" coords="260,657,297,594,325,561,359,533,387,520,389,525,361,538,329,565,302,597,264,659"/>
+<area shape="poly" id="edge104_Node000010_Node000013" title=" " alt="" coords="257,682,271,648,293,607,322,567,358,533,386,519,389,524,362,538,326,571,298,610,276,650,262,684"/>
 <area shape="rect" id="Node000014" href="$classCui_1_1MenuControl.html" title="Display choices for game control and configuration." alt="" coords="395,548,530,573"/>
-<area shape="poly" id="edge105_Node000010_Node000014" title=" " alt="" coords="267,659,307,619,332,599,359,582,394,569,396,574,361,587,335,604,310,623,271,662"/>
-<area shape="rect" id="Node000015" href="$classCui_1_1MenuNavBarViews.html" title="Display choices for switching Player Views." alt="" coords="375,597,550,623"/>
-<area shape="poly" id="edge106_Node000010_Node000015" title=" " alt="" coords="286,662,359,631,398,620,400,625,361,637,288,667"/>
-<area shape="rect" id="Node000016" href="$classCui_1_1MenuOddsBet.html" title="Display choices for making odds bets." alt="" coords="391,647,534,672"/>
-<area shape="poly" id="edge107_Node000010_Node000016" title=" " alt="" coords="322,673,391,665,391,670,322,678"/>
-<area shape="rect" id="Node000017" href="$classCui_1_1MenuPivot.html" title="Display choices for Place Bets." alt="" coords="403,696,523,721"/>
-<area shape="poly" id="edge108_Node000010_Node000017" title=" " alt="" coords="322,689,403,699,402,704,321,695"/>
-<area shape="rect" id="Node000018" href="$classCui_1_1MenuPlaceBet.html" title="Display choices for Place Bets." alt="" coords="391,745,535,771"/>
-<area shape="poly" id="edge109_Node000010_Node000018" title=" " alt="" coords="289,700,361,730,404,743,402,748,359,735,286,705"/>
-<area shape="rect" id="Node000019" href="$classCui_1_1MenuPlayers.html" title="Display choices for game control and configuration." alt="" coords="395,795,530,820"/>
-<area shape="poly" id="edge110_Node000010_Node000019" title=" " alt="" coords="271,704,310,743,335,763,361,780,396,793,394,798,359,784,332,767,307,747,267,708"/>
-<area shape="rect" id="Node000020" href="$classCui_1_1MenuStats.html" title="The first level of Statistics: Table or Player." alt="" coords="403,844,523,869"/>
-<area shape="poly" id="edge111_Node000010_Node000020" title=" " alt="" coords="264,707,302,769,329,802,361,829,381,839,403,847,401,852,379,844,359,834,325,806,298,772,260,710"/>
-<area shape="rect" id="Node000021" href="$classCui_1_1MenuTable.html" title="The table menu, from Control, Tables." alt="" coords="402,893,523,919"/>
-<area shape="poly" id="edge112_Node000010_Node000021" title=" " alt="" coords="260,709,273,747,294,793,323,840,362,879,381,890,403,897,401,902,379,895,358,883,319,843,289,796,268,749,255,710"/>
-<area shape="rect" id="Node000023" href="$classCui_1_1WindowAnimation.html" title=" " alt="" coords="377,943,548,968"/>
-<area shape="poly" id="edge114_Node000022_Node000023" title=" " alt="" coords="263,1078,302,1026,328,1000,359,977,384,966,386,971,361,982,332,1004,306,1030,267,1081"/>
-<area shape="rect" id="Node000024" href="$classCui_1_1WindowHouseBrief.html" title=" " alt="" coords="375,992,550,1017"/>
-<area shape="poly" id="edge115_Node000022_Node000024" title=" " alt="" coords="274,1080,313,1052,359,1026,392,1015,394,1020,361,1031,316,1056,277,1084"/>
-<area shape="rect" id="Node000025" href="$classCui_1_1WindowMessageArea.html" title="Panel listing recent game&#45;play messages, newest at the top." alt="" coords="367,1041,558,1067"/>
-<area shape="poly" id="edge116_Node000022_Node000025" title=" " alt="" coords="317,1085,406,1064,407,1069,318,1090"/>
-<area shape="rect" id="Node000026" href="$classCui_1_1WindowNavBar.html" title=" " alt="" coords="387,1091,538,1116"/>
-<area shape="poly" id="edge117_Node000022_Node000026" title=" " alt="" coords="322,1101,387,1101,387,1106,322,1106"/>
-<area shape="rect" id="Node000027" href="$classCui_1_1WindowPlayerArea.html" title=" " alt="" coords="375,1140,550,1165"/>
-<area shape="poly" id="edge118_Node000022_Node000027" title=" " alt="" coords="318,1117,407,1137,406,1143,317,1122"/>
-<area shape="rect" id="Node000028" href="$classCui_1_1WindowPlayerBrief.html" title=" " alt="" coords="375,1189,550,1215"/>
-<area shape="poly" id="edge119_Node000022_Node000028" title=" " alt="" coords="278,1122,316,1149,361,1174,397,1187,396,1192,359,1179,313,1154,275,1127"/>
-<area shape="rect" id="Node000029" href="$classCui_1_1WindowRollHistory.html" title=" " alt="" coords="375,1239,550,1264"/>
-<area shape="poly" id="edge120_Node000022_Node000029" title=" " alt="" coords="267,1126,306,1176,332,1202,361,1224,389,1236,387,1241,359,1228,329,1206,302,1180,263,1129"/>
-<area shape="rect" id="Node000030" href="$classCui_1_1WindowTitleBar.html" title=" " alt="" coords="385,1288,540,1313"/>
-<area shape="poly" id="edge121_Node000022_Node000030" title=" " alt="" coords="262,1128,276,1161,298,1201,326,1240,362,1273,386,1286,384,1291,358,1278,322,1244,293,1204,272,1164,257,1130"/>
-<area shape="rect" id="Node000032" href="$classCui_1_1ScreenCrapsTable.html" title="Craps Table Screen." alt="" coords="379,1337,546,1363"/>
-<area shape="poly" id="edge123_Node000031_Node000032" title=" " alt="" coords="326,1347,379,1347,379,1353,326,1353"/>
-<area shape="rect" id="Node000033" href="$classCui_1_1ScreenStats.html" title="The full screen on which statistics are shown." alt="" coords="399,1387,527,1412"/>
-<area shape="poly" id="edge124_Node000031_Node000033" title=" " alt="" coords="318,1363,407,1384,406,1389,317,1368"/>
+<area shape="poly" id="edge105_Node000010_Node000014" title=" " alt="" coords="263,683,302,632,328,605,359,582,394,568,396,573,361,587,332,609,306,635,267,686"/>
+<area shape="rect" id="Node000015" href="$classCui_1_1MenuHelp.html" title="Help for new craps players and for working the game." alt="" coords="404,597,521,623"/>
+<area shape="poly" id="edge106_Node000010_Node000015" title=" " alt="" coords="274,685,313,657,359,632,403,617,405,622,361,636,316,662,277,689"/>
+<area shape="rect" id="Node000016" href="$classCui_1_1MenuNavBarViews.html" title="Display choices for switching Player Views." alt="" coords="375,647,550,672"/>
+<area shape="poly" id="edge107_Node000010_Node000016" title=" " alt="" coords="317,690,406,669,407,675,318,695"/>
+<area shape="rect" id="Node000017" href="$classCui_1_1MenuOddsBet.html" title="Display choices for making odds bets." alt="" coords="391,696,534,721"/>
+<area shape="poly" id="edge108_Node000010_Node000017" title=" " alt="" coords="322,706,391,706,391,711,322,711"/>
+<area shape="rect" id="Node000018" href="$classCui_1_1MenuPivot.html" title="Display choices for Place Bets." alt="" coords="403,745,523,771"/>
+<area shape="poly" id="edge109_Node000010_Node000018" title=" " alt="" coords="318,722,407,743,406,748,317,727"/>
+<area shape="rect" id="Node000019" href="$classCui_1_1MenuPlaceBet.html" title="Display choices for Place Bets." alt="" coords="391,795,535,820"/>
+<area shape="poly" id="edge110_Node000010_Node000019" title=" " alt="" coords="278,728,316,755,361,780,397,792,396,797,359,784,313,759,275,732"/>
+<area shape="rect" id="Node000020" href="$classCui_1_1MenuPlayers.html" title="Display choices for game control and configuration." alt="" coords="395,844,530,869"/>
+<area shape="poly" id="edge111_Node000010_Node000020" title=" " alt="" coords="267,731,306,781,332,807,361,829,396,844,394,849,359,834,329,811,302,785,263,734"/>
+<area shape="rect" id="Node000021" href="$classCui_1_1MenuStats.html" title="The first level of Statistics: Table or Player." alt="" coords="403,893,523,919"/>
+<area shape="poly" id="edge112_Node000010_Node000021" title=" " alt="" coords="262,733,276,767,298,806,326,845,362,879,381,889,403,897,401,902,379,894,358,883,322,849,293,809,272,769,257,735"/>
+<area shape="rect" id="Node000022" href="$classCui_1_1MenuTable.html" title="The table menu, from Control, Tables." alt="" coords="402,943,523,968"/>
+<area shape="poly" id="edge113_Node000010_Node000022" title=" " alt="" coords="258,734,270,777,290,830,321,883,340,907,362,928,381,939,403,947,401,952,379,944,358,932,336,911,316,886,286,832,265,779,253,735"/>
+<area shape="rect" id="Node000024" href="$classCui_1_1WindowAnimation.html" title=" " alt="" coords="377,992,548,1017"/>
+<area shape="poly" id="edge115_Node000023_Node000024" title=" " alt="" coords="263,1127,302,1076,328,1049,359,1026,384,1015,386,1020,361,1031,332,1053,306,1079,267,1130"/>
+<area shape="rect" id="Node000025" href="$classCui_1_1WindowHouseBrief.html" title=" " alt="" coords="375,1041,550,1067"/>
+<area shape="poly" id="edge116_Node000023_Node000025" title=" " alt="" coords="274,1129,313,1101,359,1076,392,1064,394,1069,361,1080,316,1106,277,1133"/>
+<area shape="rect" id="Node000026" href="$classCui_1_1WindowMessageArea.html" title="Panel listing recent game&#45;play messages, newest at the top." alt="" coords="367,1091,558,1116"/>
+<area shape="poly" id="edge117_Node000023_Node000026" title=" " alt="" coords="317,1134,406,1113,407,1119,318,1139"/>
+<area shape="rect" id="Node000027" href="$classCui_1_1WindowNavBar.html" title=" " alt="" coords="387,1140,538,1165"/>
+<area shape="poly" id="edge118_Node000023_Node000027" title=" " alt="" coords="322,1150,387,1150,387,1155,322,1155"/>
+<area shape="rect" id="Node000028" href="$classCui_1_1WindowPlayerArea.html" title=" " alt="" coords="375,1189,550,1215"/>
+<area shape="poly" id="edge119_Node000023_Node000028" title=" " alt="" coords="318,1166,407,1187,406,1192,317,1171"/>
+<area shape="rect" id="Node000029" href="$classCui_1_1WindowPlayerBrief.html" title=" " alt="" coords="375,1239,550,1264"/>
+<area shape="poly" id="edge120_Node000023_Node000029" title=" " alt="" coords="278,1172,316,1199,361,1224,397,1236,396,1241,359,1228,313,1203,275,1176"/>
+<area shape="rect" id="Node000030" href="$classCui_1_1WindowRollHistory.html" title=" " alt="" coords="375,1288,550,1313"/>
+<area shape="poly" id="edge121_Node000023_Node000030" title=" " alt="" coords="267,1175,306,1225,332,1251,361,1273,389,1285,387,1290,359,1278,329,1255,302,1229,263,1178"/>
+<area shape="rect" id="Node000031" href="$classCui_1_1WindowTitleBar.html" title=" " alt="" coords="385,1337,540,1363"/>
+<area shape="poly" id="edge122_Node000023_Node000031" title=" " alt="" coords="262,1177,276,1211,298,1250,326,1289,362,1322,386,1335,384,1340,358,1327,322,1293,293,1253,272,1213,257,1179"/>
+<area shape="rect" id="Node000033" href="$classCui_1_1ScreenCrapsTable.html" title="Craps Table Screen." alt="" coords="379,1387,546,1412"/>
+<area shape="poly" id="edge124_Node000032_Node000033" title=" " alt="" coords="326,1397,379,1397,379,1402,326,1402"/>
+<area shape="rect" id="Node000034" href="$classCui_1_1ScreenStats.html" title="The full screen on which statistics are shown." alt="" coords="399,1436,527,1461"/>
+<area shape="poly" id="edge125_Node000032_Node000034" title=" " alt="" coords="318,1413,407,1433,406,1439,317,1418"/>
 </map>

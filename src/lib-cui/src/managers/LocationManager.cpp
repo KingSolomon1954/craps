@@ -188,7 +188,24 @@ LocationManager::findMenuPosition(const LocationRequest& request,
         }
     }
 
-    // TODO: additional placement strategies.
+    // No room beside the parent. This is the case when the parent is a
+    // full screen, such as a statistics screen with the Help menu opened
+    // over it. Overlay the menu inside the parent, against its right edge.
+    // Anything else already on the stack under the new menu is hidden
+    // while the menu is up, as with a dialog.
+    {
+        const WindowRect candidate{
+            parentRect.row + 1,
+            parentRect.right() - request.size.cols,
+            request.size.rows,
+            request.size.cols
+        };
+
+        if (fitsOnScreen(candidate))
+        {
+            return WindowPosition{candidate.row, candidate.col};
+        }
+    }
 
     return std::nullopt;
 }

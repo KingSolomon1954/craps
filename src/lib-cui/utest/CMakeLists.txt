@@ -10,6 +10,8 @@ add_executable(cui-ut
     RollLogTest.cpp
     MessageLogTest.cpp
     GameNarratorTest.cpp
+    HelpTextTest.cpp
+    LocationManagerTest.cpp
     StatsNavigatorTest.cpp
     StatsFormatTest.cpp
     StatsReportsTest.cpp

@@ -9,6 +9,7 @@
 #include <cui/dialogs/DialogConfirm.h>
 #include <cui/layouts/LayoutConsole.h>
 #include <cui/menus/MenuControl.h>
+#include <cui/menus/MenuHelp.h>
 #include <cui/menus/MenuStats.h>
 #include <cui/panels/WindowAnimation.h>
 #include <cui/panels/WindowMessageArea.h>
@@ -164,7 +165,11 @@ WindowNavBar::doStats()
 void
 WindowNavBar::doHelp()
 {
-    // TODO
+    if (SurfaceManager::instance().isActiveSurface(&MenuHelp::instance()))
+    {
+        return;     // Already visible
+    }
+    SurfaceManager::instance().pushSurface(&MenuHelp::instance());
 }
 
 //----------------------------------------------------------------

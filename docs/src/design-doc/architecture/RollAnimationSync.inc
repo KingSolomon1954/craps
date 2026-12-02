@@ -118,8 +118,8 @@ longest animation.
 
 The setting lives in the configuration as ``animation.speed``. The session
 layer, the highest priority, holds a choice made in the menu, which sends
-``ReqSetAnimationSpeed``. Below it are the command line
-(``--animation-speed``), config.yaml, and what ``state.yaml`` remembered.
+``ReqSetAnimationSpeed``. Below it are config.yaml, and what ``state.yaml``
+remembered.
 At quit the session choice, or else the remembered value, is written back to
 ``state.yaml`` under ``settings``. A config.yaml value is never written
 there, so removing it from config.yaml restores the remembered speed.
