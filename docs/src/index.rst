@@ -14,7 +14,6 @@ Documentation for |AppName| version |version|.
     :maxdepth: 1
     :hidden:
 
-    Manpage                  <manpage/manpage>
     User Guide               <user-guide/user-guide>
     Doxygen API              <doxygen/html/index>
     Code Coverage Results    <code-coverage/html/index>
@@ -24,9 +23,6 @@ Documentation for |AppName| version |version|.
 
 The following documents are available:
 ======================================
-
-:doc:`Manpage<manpage/manpage>`
-    The man page - command line arguments and such
 
 :doc:`User Guide<user-guide/user-guide>`
     Describes how to use |AppName|

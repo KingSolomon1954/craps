@@ -30,7 +30,7 @@ Structure
      - ``ScreenCrapsTable`` and its panels
    * - Menus
      - ``MenuBetting``, ``MenuControl``, ``MenuConfigure``,
-       ``MenuPlayers``, ``MenuTable``, ``MenuBetFlags``,
+       ``MenuPlayers``, ``MenuTable``, ``MenuBetFlags``, ``MenuHelp``,
        ``MenuNavBarViews``, ``MenuOddsBet``, ``MenuPlaceBet``,
        ``MenuPivot``
    * - Dialogs
@@ -152,6 +152,21 @@ Ownership of the picture is divided like this:
 A panel never draws on its own border. This is how the panels can be moved
 or resized without disturbing the frame, and how a junction is always drawn
 by the one class that knows what meets there.
+
+The Help Menu
+^^^^^^^^^^^^^
+
+``MenuHelp`` is opened by ``H`` on the navigation bar. It offers Quick
+Start, Keys, User Guide and About. Each one shows a ``DialogMessage``. The
+text comes from ``HelpText``, which has no ncurses in it so that it can be
+unit tested, and the tests check that every text fits in a dialog on a
+minimum size console.
+
+The game does not carry a manual. The User Guide entry shows the address of
+the published user guide, because a browser cannot be relied on to launch
+from a terminal session, particularly over a remote login. The address is a
+constant in ``HelpText``. The deeper explanations of the game live in the
+user guide, so there is only one text to keep current.
 
 How a Key Becomes an Action
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^

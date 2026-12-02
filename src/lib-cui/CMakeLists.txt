@@ -12,6 +12,7 @@ add_library(cui STATIC
     src/core/CuiThread.cpp
     src/core/CuiUtils.cpp
     src/core/GameNarrator.cpp
+    src/core/HelpText.cpp
     src/core/LineInput.cpp
     src/core/MessageLog.cpp
     src/core/StatsFormat.cpp
@@ -36,6 +37,7 @@ add_library(cui STATIC
     src/menus/MenuBetFlags.cpp
     src/menus/MenuBetting.cpp
     src/menus/MenuControl.cpp
+    src/menus/MenuHelp.cpp
     src/menus/MenuConfigure.cpp
     src/menus/MenuOddsBet.cpp
     src/menus/MenuPivot.cpp

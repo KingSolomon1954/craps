@@ -37,7 +37,6 @@ include_patterns = ['index.rst',
                     'design-doc**',
                     'doxygen**',
                     'licenses**',
-                    'manpage**',
                     'static-analysis**',
                     'user-guide**']
 

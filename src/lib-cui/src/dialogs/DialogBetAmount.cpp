@@ -548,7 +548,7 @@ DialogBetAmount::setLocation(WindowPosition pos)
 // 6  │                                                         │
 // 7  │ [enter] Submit Bet                                      │
 // 8  │ [q] QuickBets - Set or Add                              │
-// 9  │ [?] Help                                                │
+// 9  │ [a] AutoOdds - Set or Unset                             │
 // 10 │ [. or esc] Back                                         │
 // 11 │                                                         │
 // 12 ├─────────────────────────────────────────────────────────┤
@@ -829,7 +829,6 @@ DialogBetAmount::handleKey(int ch)
     case KEY_ENTER: doEnter(); return true;
     case 'q' : doQuickBets();  return true;
     case 'a' : doAutoOdds();   return true;
-    case '?' : doHelp();       return true;
     case '.' :
     case 27  : back();         return true;
     default:
@@ -968,14 +967,6 @@ DialogBetAmount::doAutoOdds()
 
     CarrierBet::instance().setAmount(inputAmount_);
     OperationManager::instance().autoOddsSetOrUnset();
-}
-
-//----------------------------------------------------------------
-
-void
-DialogBetAmount::doHelp()
-{
-    // TODO
 }
 
 //----------------------------------------------------------------

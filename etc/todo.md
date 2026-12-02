@@ -6,10 +6,6 @@
 - zero stats and other values 
 - for table and players
 
-### Write player.YAML files only if "dirty"
-
-### Need unit test for initial bank money
-
 ### Need unit test ConfigManagerTest
 
 ### LocationManager needs smarter options for window placement
@@ -20,10 +16,18 @@
 
 ### Want illegal bets to be unselectable in menus (grayed-out)
 
+### Unit Tests for the Operations Helpers.
+
+### The user-guide placeholders.
+
+### Packaging for Release
+
 ### Implement Buddy Automation
 
 ## Done
 
+(Done) Removed manpage. User-guide overtakes it\
+(Done) Implemented basic Help feature. Point to user-guide\
 (Done) Migrated cui.txt into design-doc. Delete cui.txt\
 (Done) At startup use MessageArea to remind to rename "unnamed" player\
 (Done) At startup show the players at the table\

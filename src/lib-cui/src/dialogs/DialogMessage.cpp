@@ -288,6 +288,9 @@ DialogMessage::drawPrompt()
 void
 DialogMessage::drawTitle()
 {
+    // With no label the brief must still start on the title row.
+    // The labels move the cursor themselves and the brief follows.
+    wmove(pWin_, 1, 2);
     drawCustomLabel();
     drawInfoLabel();
     drawWarnLabel();
