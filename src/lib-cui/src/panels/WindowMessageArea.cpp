@@ -85,6 +85,7 @@ WindowMessageArea::attrFor(MessageCategory cat,
     case MessageStyle::Lose:      return A_BOLD | color(Color::MessageLose);
     case MessageStyle::Info:      return color(Color::MessageInfo);
     case MessageStyle::Highlight: return A_BOLD | color(Color::MessageHighlight);
+    case MessageStyle::Brand:     return A_BOLD | color(Color::MessageBrand);
     case MessageStyle::Player:
         if (seg.playerId)
         {

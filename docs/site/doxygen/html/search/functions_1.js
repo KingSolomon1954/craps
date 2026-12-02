@@ -20,11 +20,12 @@ var searchData=
   ['bold_17',['bold',['../structCtrl_1_1GameMessage.html#a9713647412cadb15d2ad5871611693c9',1,'Ctrl::GameMessage']]],
   ['bottom_18',['bottom',['../structCui_1_1WindowRect.html#a10dcc7d1f4144ea0e166377fb78325b2',1,'Cui::WindowRect']]],
   ['branch_19',['branch',['../classGen_1_1BuildInfo.html#a410fdd2aecba31fdfcd36791f60327ae',1,'Gen::BuildInfo']]],
-  ['buckets_20',['buckets',['../classCraps_1_1Repeaters.html#ad5188e05a5c5566cd348596e0192665f',1,'Craps::Repeaters']]],
-  ['buddiesattable_21',['buddiesAtTable',['../classCui_1_1NarratorRoster.html#ad008e2f574ac5f826da55f6a4b1e8765',1,'Cui::NarratorRoster']]],
-  ['buddyfollow_22',['buddyFollow',['../classCtrl_1_1PlayerPrefs.html#aefbf6588bf9f66739bcf2c61fd8035c0',1,'Ctrl::PlayerPrefs']]],
-  ['buddyjoinstable_23',['buddyJoinsTable',['../classCtrl_1_1PlayerManager.html#ad88d6bebe970189ef063710ee4399bb2',1,'Ctrl::PlayerManager']]],
-  ['buddyleavestable_24',['buddyLeavesTable',['../classCtrl_1_1PlayerManager.html#a7719e22878f6b7fb79639f21c8e2501f',1,'Ctrl::PlayerManager']]],
-  ['buildinfo_25',['BuildInfo',['../classGen_1_1BuildInfo.html#a9c6ce85b22f9ae8b7c0f7acfc52bfdd6',1,'Gen::BuildInfo::BuildInfo(std::string_view appName)'],['../classGen_1_1BuildInfo.html#a68be8576b24d0f53dd7f4f513b07bfe5',1,'Gen::BuildInfo::BuildInfo(std::string_view appName, unsigned bldMajor, unsigned bldMinor, unsigned bldPatch, unsigned bldNumber, unsigned bldEpochSecs, std::string_view bldDateTime, std::string_view bldCreator, std::string_view bldBranch, std::string_view bldCommitHash)']]],
-  ['bump_26',['bump',['../structCraps_1_1Counter.html#aaf5c8b919b980e4448cae8cfe64cedb4',1,'Craps::Counter']]]
+  ['brand_20',['brand',['../structCtrl_1_1GameMessage.html#a457b00068c1133515b6980ed655f4411',1,'Ctrl::GameMessage']]],
+  ['buckets_21',['buckets',['../classCraps_1_1Repeaters.html#ad5188e05a5c5566cd348596e0192665f',1,'Craps::Repeaters']]],
+  ['buddiesattable_22',['buddiesAtTable',['../classCui_1_1NarratorRoster.html#ad008e2f574ac5f826da55f6a4b1e8765',1,'Cui::NarratorRoster']]],
+  ['buddyfollow_23',['buddyFollow',['../classCtrl_1_1PlayerPrefs.html#aefbf6588bf9f66739bcf2c61fd8035c0',1,'Ctrl::PlayerPrefs']]],
+  ['buddyjoinstable_24',['buddyJoinsTable',['../classCtrl_1_1PlayerManager.html#ad88d6bebe970189ef063710ee4399bb2',1,'Ctrl::PlayerManager']]],
+  ['buddyleavestable_25',['buddyLeavesTable',['../classCtrl_1_1PlayerManager.html#a7719e22878f6b7fb79639f21c8e2501f',1,'Ctrl::PlayerManager']]],
+  ['buildinfo_26',['BuildInfo',['../classGen_1_1BuildInfo.html#a9c6ce85b22f9ae8b7c0f7acfc52bfdd6',1,'Gen::BuildInfo::BuildInfo(std::string_view appName)'],['../classGen_1_1BuildInfo.html#a68be8576b24d0f53dd7f4f513b07bfe5',1,'Gen::BuildInfo::BuildInfo(std::string_view appName, unsigned bldMajor, unsigned bldMinor, unsigned bldPatch, unsigned bldNumber, unsigned bldEpochSecs, std::string_view bldDateTime, std::string_view bldCreator, std::string_view bldBranch, std::string_view bldCommitHash)']]],
+  ['bump_27',['bump',['../structCraps_1_1Counter.html#aaf5c8b919b980e4448cae8cfe64cedb4',1,'Craps::Counter']]]
 ];

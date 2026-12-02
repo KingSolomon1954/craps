@@ -15,9 +15,10 @@ var searchData=
   ['skipped_12',['Skipped',['../classCtrl_1_1BetExecutor.html#a0a93d63f8330503b9557d4024f35295cad9c8f187972e6320a34e9c40b4cba605',1,'Ctrl::BetExecutor']]],
   ['slow_13',['Slow',['../namespaceCtrl.html#a93fe16d4cffeb6d0f078fae61957ff1caefa5397985b8609a5dbeb430a4bcadd3',1,'Ctrl']]],
   ['spaced_14',['Spaced',['../namespaceCtrl.html#a044334600efb410fde6f7e11e6ebdcada8121dd7d0929083bf4371426df9688d0',1,'Ctrl']]],
-  ['stay_15',['Stay',['../namespaceCtrl.html#a2621e11860f8cd604acd20910cb5dc3da89302eb620f755ea605acbdcd41d2547',1,'Ctrl']]],
-  ['success_16',['Success',['../classCui_1_1SurfaceBase.html#a7f75a3772a01583c63e4a264d0ad3666a505a83f220c02df2f85c3810cd9ceb38',1,'Cui::SurfaceBase::Success'],['../namespaceGen.html#a07398fc4efb326972c1462a5903a5114a96a8dafec407ed55c9f343cb861a2fd0',1,'Gen::Success']]],
-  ['surface_17',['Surface',['../namespaceCui.html#a3a71759d42aa022ca9749a83b570f89caaa0d528ba11ea1485d466dfe1ea40819',1,'Cui']]],
-  ['switch_18',['Switch',['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8abbc155fb2b111bf61c4f5ff892915e6b',1,'Cui::OperationManager::Switch'],['../classCui_1_1OperationManager.html#abc785797d41af03f62013485d84935fcabbc155fb2b111bf61c4f5ff892915e6b',1,'Cui::OperationManager::Switch']]],
-  ['systemcallerror_19',['SystemCallError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda144aa9cc862e33323ec3b16592a851f0',1,'Gen::ErrorPass']]]
+  ['startup_15',['Startup',['../namespaceCui.html#adb03d7c06b3a5eceef297ac7693d61eca13e685964c2548aa748f7ea263bad4e5',1,'Cui']]],
+  ['stay_16',['Stay',['../namespaceCtrl.html#a2621e11860f8cd604acd20910cb5dc3da89302eb620f755ea605acbdcd41d2547',1,'Ctrl']]],
+  ['success_17',['Success',['../classCui_1_1SurfaceBase.html#a7f75a3772a01583c63e4a264d0ad3666a505a83f220c02df2f85c3810cd9ceb38',1,'Cui::SurfaceBase::Success'],['../namespaceGen.html#a07398fc4efb326972c1462a5903a5114a96a8dafec407ed55c9f343cb861a2fd0',1,'Gen::Success']]],
+  ['surface_18',['Surface',['../namespaceCui.html#a3a71759d42aa022ca9749a83b570f89caaa0d528ba11ea1485d466dfe1ea40819',1,'Cui']]],
+  ['switch_19',['Switch',['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8abbc155fb2b111bf61c4f5ff892915e6b',1,'Cui::OperationManager::Switch'],['../classCui_1_1OperationManager.html#abc785797d41af03f62013485d84935fcabbc155fb2b111bf61c4f5ff892915e6b',1,'Cui::OperationManager::Switch']]],
+  ['systemcallerror_20',['SystemCallError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda144aa9cc862e33323ec3b16592a851f0',1,'Gen::ErrorPass']]]
 ];

@@ -1,11 +1,12 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="16751131595721360885">
+<analyzerinfo hash="10148313217677043988">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="ACS_DARROW"/>
     <functioncall functionName="ACS_UARROW"/>
     <functioncall functionName="A_BOLD"/>
     <functioncall functionName="A_NORMAL"/>
     <functioncall functionName="COLOR_PAIR"/>
+    <functioncall functionName="MessageBrand"/>
     <functioncall functionName="MessageHighlight"/>
     <functioncall functionName="MessageInfo"/>
     <functioncall functionName="MessageLose"/>

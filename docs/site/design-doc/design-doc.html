@@ -164,7 +164,9 @@
 <li class="toctree-l3"><a class="reference internal" href="#console-user-interface">Console User Interface</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#structure">Structure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#surfaces">Surfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#menu-rules">Menu Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#the-table-screen">The Table Screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drawing-rules">Drawing Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-a-key-becomes-an-action">How a Key Becomes an Action</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-an-event-becomes-a-display">How an Event Becomes a Display</a></li>
 </ul>
@@ -2206,6 +2208,29 @@ surface on the screen, clear of the others where it can.</p>
 are not on the stack. The screen draws them and the dispatcher updates
 them.</p>
 </section>
+<section id="menu-rules">
+<h4>Menu Rules<a class="headerlink" href="#menu-rules" title="Link to this heading"></a></h4>
+<p>Menus and the dialogs they open follow these rules. They keep the
+event handlers simple, because a handler for a game event never needs to
+know how deep the menu hierarchy is.</p>
+<ol class="arabic simple">
+<li><p>The menus in the navigation bar open on top of the table screen. Stats
+are the exception: they are full screens.</p></li>
+<li><p>A menu owns the child menu or dialog it opens.</p></li>
+<li><p>Escape, or <code class="docutils literal notranslate"><span class="pre">.</span></code>, closes the current menu or dialog and returns to the
+one beneath it.</p></li>
+<li><p>When an action succeeds, the menu or dialog closes, and the surface
+below resumes according to the return policy of the action.</p></li>
+<li><p>A <strong>sticky</strong> parent stays open after its child finishes. The Betting
+Menu is an example: the player can make bet after bet. An
+<strong>ephemeral</strong> parent is discarded when its child finishes.</p></li>
+<li><p>A <strong>dynamic</strong> menu lists only the choices that are valid right now, such
+as the bets that can have odds or the bets that can be removed. A
+dynamic menu with only one choice may be skipped.</p></li>
+<li><p>The navigation bar is always available from the table screen, and
+Betting is the default context there.</p></li>
+</ol>
+</section>
 <section id="the-table-screen">
 <h4>The Table Screen<a class="headerlink" href="#the-table-screen" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">ScreenCrapsTable</span></code> is made of these panels:</p>
@@ -2246,6 +2271,58 @@ together or one player in detail (<code class="docutils literal notranslate"><sp
 </tr>
 </tbody>
 </table>
+</section>
+<section id="drawing-rules">
+<h4>Drawing Rules<a class="headerlink" href="#drawing-rules" title="Link to this heading"></a></h4>
+<p>The methods that draw follow one naming convention, so that it is clear
+what a call does:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">draw()</span></code></p></td>
+<td><p>The virtual entry point of a surface. It renders the whole surface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drawBorders()</span></code></p></td>
+<td><p>Structural rendering: borders, dividers and junctions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">populate()</span></code></p></td>
+<td><p>Fills a window with its complete current contents.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update()</span></code></p></td>
+<td><p>Changes only the dynamic data in a window that is already populated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transfer()</span></code></p></td>
+<td><p>Moves the contents of a window to the ncurses virtual screen. The
+terminal is not touched yet.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doupdate()</span></code></p></td>
+<td><p>ncurses’ final update of the terminal.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">refresh()</span></code> is not used as the name of any method of ours. It is
+reserved for ncurses.</p>
+<p>Ownership of the picture is divided like this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Screen
+├── Layout
+│     └── all borders, dividers, corners and junctions
+├── Panels
+│     └── the interior contents of their own windows only
+└── Navigation bar
+      └── its own contents. The layout still draws its boundary.
+</pre></div>
+</div>
+<p>A panel never draws on its own border. This is how the panels can be moved
+or resized without disturbing the frame, and how a junction is always drawn
+by the one class that knows what meets there.</p>
 </section>
 <section id="how-a-key-becomes-an-action">
 <h4>How a Key Becomes an Action<a class="headerlink" href="#how-a-key-becomes-an-action" title="Link to this heading"></a></h4>

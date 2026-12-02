@@ -24,6 +24,11 @@ public:
     }
     std::size_t buddiesAtTable() const override { return buddies; }
     std::string tableName() const override { return "Table One"; }
+    std::string user = "Alice";
+    std::vector<std::pair<Craps::PlayerId, std::string>> seated;
+    std::string userName() const override { return user; }
+    std::vector<std::pair<Craps::PlayerId, std::string>>
+        playersAtTable() const override { return seated; }
 };
 
 struct Fixture
@@ -276,3 +281,48 @@ TEST_CASE("Narrator: table state outside a roll is immediate")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("Startup: welcome comes first, app name and version in blue")
+{
+    Fixture f;
+    f.narrator.onStartup("Royal Craps v0.1.0-1794863555");
+
+    REQUIRE(f.out.size() == 1);   // named player, nobody listed
+    CHECK(f.line(0) == "Welcome to Royal Craps v0.1.0-1794863555");
+    CHECK(f.out[0].segments.back().style == Ctrl::MessageStyle::Brand);
+}
+
+TEST_CASE("Startup: unnamed player gets a rename reminder after the welcome")
+{
+    Fixture f;
+    f.roster.user = "unnamed";
+    f.narrator.onStartup("Royal Craps v1");
+
+    REQUIRE(f.out.size() == 2);
+    CHECK(f.line(0).rfind("Welcome to ", 0) == 0);
+    CHECK(f.line(1).find("\"unnamed\"") != std::string::npos);
+    CHECK(f.line(1).find("Rename Player") != std::string::npos);
+}
+
+TEST_CASE("Startup: a named player gets no reminder")
+{
+    Fixture f;
+    f.roster.user = "Zed";
+    f.narrator.onStartup("Royal Craps v1");
+    CHECK(f.out.size() == 1);
+}
+
+TEST_CASE("Startup: players at the table are listed last, in color")
+{
+    Fixture f;
+    f.roster.user = "unnamed";
+    f.roster.seated = {{"p1", "unnamed"}, {"b1", "Buddy"}};
+    f.narrator.onStartup("Royal Craps v1");
+
+    REQUIRE(f.out.size() == 3);
+    CHECK(f.line(2) == "At the table: unnamed, Buddy");
+    CHECK(f.out[2].segments[1].style == Ctrl::MessageStyle::Player);
+    CHECK(f.out[2].segments[1].playerId == "p1");
+}

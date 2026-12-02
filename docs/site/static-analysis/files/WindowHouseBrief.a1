@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="6567016142970618419">
+<analyzerinfo hash="4095145516404494659">
   <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="A_NORMAL"/>
+    <functioncall functionName="COLOR_PAIR"/>
+    <functioncall functionName="MessageLose"/>
+    <functioncall functionName="MessageWin"/>
     <functioncall functionName="PanelBase"/>
     <functioncall functionName="WindowHouseBrief"/>
     <functioncall functionName="amtOnTable_"/>
@@ -12,6 +16,7 @@
     <functioncall functionName="houseBriefLeftCol"/>
     <functioncall functionName="houseBriefTopRow"/>
     <functioncall functionName="houseBriefWidth"/>
+    <functioncall functionName="instance"/>
     <functioncall functionName="mvwaddstr"/>
     <functioncall functionName="netBalance_"/>
     <functioncall functionName="newWindow"/>
@@ -19,6 +24,7 @@
     <functioncall functionName="numBetsTableLoses_"/>
     <functioncall functionName="numBetsTableWins_"/>
     <functioncall functionName="pWin_"/>
+    <functioncall functionName="pair"/>
     <functioncall functionName="plusOrMinus"/>
     <functioncall functionName="populate"/>
     <functioncall functionName="populateLast"/>
@@ -34,6 +40,9 @@
     <functioncall functionName="toString"/>
     <functioncall functionName="to_string"/>
     <functioncall functionName="transfer"/>
+    <functioncall functionName="waddstr"/>
+    <functioncall functionName="wattroff"/>
+    <functioncall functionName="wattron"/>
     <functioncall functionName="werase"/>
   </FileInfo>
 </analyzerinfo>

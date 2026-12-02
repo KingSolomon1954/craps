@@ -36,7 +36,8 @@ enum class MessageStyle
     Win,            ///< Good news: winnings, a pass, a record
     Lose,           ///< Bad news: losses, seven-out
     Info,           ///< Neutral highlight, such as a bet name
-    Highlight       ///< Draws the eye, such as a point number
+    Highlight,      ///< Draws the eye, such as a point number
+    Brand           ///< The product name, in royal blue
 };
 
 /// One run of text with one style.
@@ -82,6 +83,7 @@ struct GameMessage
     GameMessage& lose     (std::string t) { return add(std::move(t), MessageStyle::Lose); }
     GameMessage& info     (std::string t) { return add(std::move(t), MessageStyle::Info); }
     GameMessage& highlight(std::string t) { return add(std::move(t), MessageStyle::Highlight); }
+    GameMessage& brand    (std::string t) { return add(std::move(t), MessageStyle::Brand); }
 
     GameMessage& player(const Craps::PlayerId& id, std::string name)
     {

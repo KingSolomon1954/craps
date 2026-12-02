@@ -8,6 +8,7 @@
 #include <cui/layouts/LayoutCrapsScreen.h>
 #include <cui/core/CuiUtils.h>
 #include <cui/core/CuiStructs.h>
+#include <cui/managers/ColorManager.h>
 #include <craps/CrapsTypes.h>
 #include <gen/ErrorPass.h>
 #include <gen/Logger.h>
@@ -43,7 +44,7 @@ WindowHouseBrief::instance()
 //  ┬─────────────────────────────┐
 //  │ House Bal: +$2,050          │
 //  │ NumBets: 128 (68W, 60L)     │
-//  │ Pct: 53.12% win 46.87% lose │
+//  │ Bets: 53.12% W, 46.87% L    │
 //  │ Last: -$100 300W,200L       │
 //  │ On table: 12 bets, $1,520   │
 //  ├─────────────────────────────┤
@@ -118,10 +119,22 @@ WindowHouseBrief::populateNetBalance()
         positiveNum = -netBalance_;
         plusOrMinus = "-";
     }
-    std::string s = "House Net: " + plusOrMinus + 
+    const std::string label = "House Net: ";
+    const std::string value = plusOrMinus +
         Gen::MoneyUtils::toString(static_cast<unsigned>(positiveNum));
 
-    mvwaddstr(pWin_, 0, 1, s.c_str());
+    mvwaddstr(pWin_, 0, 1, label.c_str());
+
+    // Win (green) / lose (red) / even (default).
+    int attr = A_NORMAL;
+    if (netBalance_ > 0)
+        attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageWin));
+    else if (netBalance_ < 0)
+        attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageLose));
+
+    wattron(pWin_, attr);
+    waddstr(pWin_, value.c_str());
+    wattroff(pWin_, attr);
 }
 
 //----------------------------------------------------------------
@@ -155,7 +168,7 @@ WindowHouseBrief::tableWinPercentages() const
 
     if (total == 0)
     {
-        return "Pct: 0.00% win 0.00% lose";
+        return "Bets: 0.00% W, 0.00% L";
     }
 
     const double winPercent =
@@ -165,10 +178,10 @@ WindowHouseBrief::tableWinPercentages() const
         100.0 * static_cast<double>(numBetsTableLoses_) / total;
 
     std::ostringstream out;
-    out << "Pct: "
+    out << "Bets: "
         << std::fixed << std::setprecision(2)
-        << winPercent << "% win "
-        << losePercent << "% lose";
+        << winPercent << "% W, "
+        << losePercent << "% L";
 
     return out.str();
 }

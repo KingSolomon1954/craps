@@ -12,6 +12,7 @@
 #include <functional>
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Cui {
@@ -26,6 +27,11 @@ public:
     virtual bool        isBuddy(const Craps::PlayerId& id) const = 0;
     virtual std::size_t buddiesAtTable() const = 0;
     virtual std::string tableName() const = 0;
+    /// The user's player name. Empty if unknown.
+    virtual std::string userName() const { return {}; }
+    /// Who is at the table now, in table order.
+    virtual std::vector<std::pair<Craps::PlayerId, std::string>>
+        playersAtTable() const { return {}; }
 };
 
 /*-----------------------------------------------------------*//**
@@ -85,6 +91,11 @@ public:
     void onTableSwitched ();
     void onUserPlayerSwitched(const Craps::PlayerId& toId);
     void onAutoOddsApplied(const Ctrl::UslAutoOddsApplied& ev);
+
+    /// Program startup, in order: welcome (@p appInfo is
+    /// BuildInfo::shortInfo()), a reminder to rename an "unnamed"
+    /// player, and who is at the table.
+    void onStartup(const std::string& appInfo);
     /// @}
 
 private:

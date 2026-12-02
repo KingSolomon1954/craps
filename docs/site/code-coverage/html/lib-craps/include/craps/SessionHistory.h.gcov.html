@@ -31,18 +31,18 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">7</td>
-            <td class="headerCovTableEntry">14</td>
-            <td class="headerCovTableEntryLo">50.0 %</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntryLo">65.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-25 16:20:51</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntry">1</td>
             <td class="headerCovTableEntry">2</td>
-            <td class="headerCovTableEntryLo">50.0 %</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntryLo">66.7 %</td>
           </tr>
           <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
         </table>
@@ -96,68 +96,85 @@
 <a name="34"><span class="lineNum">      34 </span>            :     // Oldest summary in first position. Most recent summary in last.</a>
 <a name="35"><span class="lineNum">      35 </span>            :     using Sessions = std::vector&lt;Summary&gt;;</a>
 <a name="36"><span class="lineNum">      36 </span>            : </a>
-<a name="37"><span class="lineNum">      37 </span>            :     // Getters</a>
-<a name="38"><span class="lineNum">      38 </span>            :     unsigned                 getNumSessionsAlltime()    const;</a>
-<a name="39"><span class="lineNum">      39 </span>            :     Gen::Timepoint           getFirstSessionDate()      const;</a>
-<a name="40"><span class="lineNum">      40 </span>            :     Gen::Timepoint::Duration getLongestSessionAlltime() const;</a>
-<a name="41"><span class="lineNum">      41 </span>            :     Gen::Timepoint           getCurSessionStartTime()   const;</a>
-<a name="42"><span class="lineNum">      42 </span>            :     const Sessions&amp;          getSessions()              const;</a>
-<a name="43"><span class="lineNum">      43 </span>            :     size_t                   getSessionCount()          const;</a>
-<a name="44"><span class="lineNum">      44 </span>            :     size_t                   getMaxSessions()           const;</a>
-<a name="45"><span class="lineNum">      45 </span>            : </a>
-<a name="46"><span class="lineNum">      46 </span>            :     void setMaxSessions(size_t maxSessions);</a>
-<a name="47"><span class="lineNum">      47 </span>            :     void beginNextSession();</a>
-<a name="48"><span class="lineNum">      48 </span>            :     void addSessionSummary(</a>
-<a name="49"><span class="lineNum">      49 </span>            :         unsigned numPlayers,</a>
-<a name="50"><span class="lineNum">      50 </span>            :         unsigned numBets,</a>
-<a name="51"><span class="lineNum">      51 </span>            :         Gen::Money amtDeposited,</a>
-<a name="52"><span class="lineNum">      52 </span>            :         Gen::Money amtWithdrawn);</a>
-<a name="53"><span class="lineNum">      53 </span>            :     </a>
-<a name="54"><span class="lineNum">      54 </span>            :     // YAML operations</a>
-<a name="55"><span class="lineNum">      55 </span>            :     YAML::Node toYAML() const;</a>
-<a name="56"><span class="lineNum">      56 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
-<a name="57"><span class="lineNum">      57 </span><span class="lineCov">          5 :     bool operator==(const SessionHistory&amp;) const = default;  // Only generates ==</span></a>
-<a name="58"><span class="lineNum">      58 </span>            :     </a>
-<a name="59"><span class="lineNum">      59 </span>            : private:</a>
-<a name="60"><span class="lineNum">      60 </span><span class="lineCov">          1 :     unsigned numSessionsAlltime_ = 0;</span></a>
-<a name="61"><span class="lineNum">      61 </span><span class="lineCov">          1 :     Gen::Timepoint curSessionStartTime_;</span></a>
-<a name="62"><span class="lineNum">      62 </span><span class="lineCov">          1 :     Gen::Timepoint firstSessionDate_;</span></a>
-<a name="63"><span class="lineNum">      63 </span><span class="lineCov">          1 :     Gen::Timepoint::Duration longestSessionAlltime_ = std::chrono::seconds::zero();</span></a>
-<a name="64"><span class="lineNum">      64 </span><span class="lineCov">          1 :     Sessions sessions_;</span></a>
-<a name="65"><span class="lineNum">      65 </span><span class="lineCov">          1 :     size_t maxSessions_ = 50;</span></a>
-<a name="66"><span class="lineNum">      66 </span>            :     </a>
-<a name="67"><span class="lineNum">      67 </span>            :     void trimToMaxSessions();</a>
-<a name="68"><span class="lineNum">      68 </span>            : };</a>
-<a name="69"><span class="lineNum">      69 </span>            : </a>
-<a name="70"><span class="lineNum">      70 </span>            : /*-----------------------------------------------------------*//**</a>
-<a name="71"><span class="lineNum">      71 </span>            : </a>
-<a name="72"><span class="lineNum">      72 </span>            : @class SessionHistory</a>
-<a name="73"><span class="lineNum">      73 </span>            : </a>
-<a name="74"><span class="lineNum">      74 </span>            : @brief Capture session summaries in a history file</a>
-<a name="75"><span class="lineNum">      75 </span>            : </a>
-<a name="76"><span class="lineNum">      76 </span>            : Goal is to make possible a user display similar to this:</a>
-<a name="77"><span class="lineNum">      77 </span>            : </a>
-<a name="78"><span class="lineNum">      78 </span>            : @code</a>
-<a name="79"><span class="lineNum">      79 </span>            : Las Vegas Table Session History   or Lefty the Gambler Session History</a>
-<a name="80"><span class="lineNum">      80 </span>            : -------------------------------      ---------------------------------</a>
-<a name="81"><span class="lineNum">      81 </span>            : </a>
-<a name="82"><span class="lineNum">      82 </span>            : Date                Duration    Bets   Intake   Payout  Balance Players</a>
-<a name="83"><span class="lineNum">      83 </span>            : -----------------   ----------- ------ -------- ------- ------- -------</a>
-<a name="84"><span class="lineNum">      84 </span>            : 2025-07-12T09:29:56 0d 01:33:08 112    246222   334577  +88355  6</a>
-<a name="85"><span class="lineNum">      85 </span>            : 2025-05-12T08:05:44 0d 00:22:11 24     1009     950     +59     6</a>
-<a name="86"><span class="lineNum">      86 </span>            : @endcode</a>
-<a name="87"><span class="lineNum">      87 </span>            : </a>
-<a name="88"><span class="lineNum">      88 </span>            : Responsibilities:</a>
-<a name="89"><span class="lineNum">      89 </span>            : </a>
-<a name="90"><span class="lineNum">      90 </span>            : @li Write current session summary YAML nodes</a>
-<a name="91"><span class="lineNum">      91 </span>            : @li Read SessionHistory from YAML nodes</a>
-<a name="92"><span class="lineNum">      92 </span>            : @li Make available a vector of session summaries</a>
-<a name="93"><span class="lineNum">      93 </span>            : </a>
-<a name="94"><span class="lineNum">      94 </span>            : */</a>
-<a name="95"><span class="lineNum">      95 </span>            : </a>
-<a name="96"><span class="lineNum">      96 </span>            : } // namespace Craps</a>
-<a name="97"><span class="lineNum">      97 </span>            : </a>
-<a name="98"><span class="lineNum">      98 </span>            : //----------------------------------------------------------------</a>
+<a name="37"><span class="lineNum">      37 </span>            :     /// The best or worst session so far by net: payout less intake. What</a>
+<a name="38"><span class="lineNum">      38 </span>            :     /// a player or a table kept is the reverse, intake less payout, so the</a>
+<a name="39"><span class="lineNum">      39 </span>            :     /// best session has the least of this. Kept for every session ever</a>
+<a name="40"><span class="lineNum">      40 </span>            :     /// played, not only the ones still in the list.</a>
+<a name="41"><span class="lineNum">      41 </span>            :     struct NetSession</a>
+<a name="42"><span class="lineNum">      42 </span>            :     {</a>
+<a name="43"><span class="lineNum">      43 </span><span class="lineCov">          2 :         bool           valid = false;   ///&lt; False until a session is recorded</span></a>
+<a name="44"><span class="lineNum">      44 </span><span class="lineCov">          2 :         long long      net   = 0;</span></a>
+<a name="45"><span class="lineNum">      45 </span><span class="lineCov">          2 :         Gen::Timepoint date;</span></a>
+<a name="46"><span class="lineNum">      46 </span><span class="lineCov">          2 :         bool operator==(const NetSession&amp;) const = default;</span></a>
+<a name="47"><span class="lineNum">      47 </span>            :     };</a>
+<a name="48"><span class="lineNum">      48 </span>            : </a>
+<a name="49"><span class="lineNum">      49 </span>            :     // Getters</a>
+<a name="50"><span class="lineNum">      50 </span>            :     unsigned                 getNumSessionsAlltime()    const;</a>
+<a name="51"><span class="lineNum">      51 </span>            :     Gen::Timepoint           getFirstSessionDate()      const;</a>
+<a name="52"><span class="lineNum">      52 </span>            :     Gen::Timepoint::Duration getLongestSessionAlltime() const;</a>
+<a name="53"><span class="lineNum">      53 </span>            :     Gen::Timepoint           getCurSessionStartTime()   const;</a>
+<a name="54"><span class="lineNum">      54 </span>            :     const Sessions&amp;          getSessions()              const;</a>
+<a name="55"><span class="lineNum">      55 </span>            :     const NetSession&amp;        getBestNetSession()        const;   ///&lt; Most payout over intake, the least kept</a>
+<a name="56"><span class="lineNum">      56 </span>            :     const NetSession&amp;        getWorstNetSession()       const;   ///&lt; Least payout over intake, the most kept</a>
+<a name="57"><span class="lineNum">      57 </span>            :     size_t                   getSessionCount()          const;</a>
+<a name="58"><span class="lineNum">      58 </span>            :     size_t                   getMaxSessions()           const;</a>
+<a name="59"><span class="lineNum">      59 </span>            : </a>
+<a name="60"><span class="lineNum">      60 </span>            :     void setMaxSessions(size_t maxSessions);</a>
+<a name="61"><span class="lineNum">      61 </span>            :     void beginNextSession();</a>
+<a name="62"><span class="lineNum">      62 </span>            :     void addSessionSummary(</a>
+<a name="63"><span class="lineNum">      63 </span>            :         unsigned numPlayers,</a>
+<a name="64"><span class="lineNum">      64 </span>            :         unsigned numBets,</a>
+<a name="65"><span class="lineNum">      65 </span>            :         Gen::Money amtDeposited,</a>
+<a name="66"><span class="lineNum">      66 </span>            :         Gen::Money amtWithdrawn);</a>
+<a name="67"><span class="lineNum">      67 </span>            :     </a>
+<a name="68"><span class="lineNum">      68 </span>            :     // YAML operations</a>
+<a name="69"><span class="lineNum">      69 </span>            :     YAML::Node toYAML() const;</a>
+<a name="70"><span class="lineNum">      70 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
+<a name="71"><span class="lineNum">      71 </span><span class="lineCov">          7 :     bool operator==(const SessionHistory&amp;) const = default;  // Only generates ==</span></a>
+<a name="72"><span class="lineNum">      72 </span>            :     </a>
+<a name="73"><span class="lineNum">      73 </span>            : private:</a>
+<a name="74"><span class="lineNum">      74 </span><span class="lineCov">          1 :     unsigned numSessionsAlltime_ = 0;</span></a>
+<a name="75"><span class="lineNum">      75 </span><span class="lineCov">          1 :     Gen::Timepoint curSessionStartTime_;</span></a>
+<a name="76"><span class="lineNum">      76 </span><span class="lineCov">          1 :     Gen::Timepoint firstSessionDate_;</span></a>
+<a name="77"><span class="lineNum">      77 </span><span class="lineCov">          1 :     Gen::Timepoint::Duration longestSessionAlltime_ = std::chrono::seconds::zero();</span></a>
+<a name="78"><span class="lineNum">      78 </span><span class="lineCov">          1 :     Sessions sessions_;</span></a>
+<a name="79"><span class="lineNum">      79 </span><span class="lineCov">          1 :     NetSession bestNet_;</span></a>
+<a name="80"><span class="lineNum">      80 </span><span class="lineCov">          1 :     NetSession worstNet_;</span></a>
+<a name="81"><span class="lineNum">      81 </span><span class="lineCov">          1 :     size_t maxSessions_ = 50;</span></a>
+<a name="82"><span class="lineNum">      82 </span>            :     </a>
+<a name="83"><span class="lineNum">      83 </span>            :     void trimToMaxSessions();</a>
+<a name="84"><span class="lineNum">      84 </span>            :     void noteNet(const Summary&amp; sum);</a>
+<a name="85"><span class="lineNum">      85 </span>            : };</a>
+<a name="86"><span class="lineNum">      86 </span>            : </a>
+<a name="87"><span class="lineNum">      87 </span>            : /*-----------------------------------------------------------*//**</a>
+<a name="88"><span class="lineNum">      88 </span>            : </a>
+<a name="89"><span class="lineNum">      89 </span>            : @class SessionHistory</a>
+<a name="90"><span class="lineNum">      90 </span>            : </a>
+<a name="91"><span class="lineNum">      91 </span>            : @brief Capture session summaries in a history file</a>
+<a name="92"><span class="lineNum">      92 </span>            : </a>
+<a name="93"><span class="lineNum">      93 </span>            : Goal is to make possible a user display similar to this:</a>
+<a name="94"><span class="lineNum">      94 </span>            : </a>
+<a name="95"><span class="lineNum">      95 </span>            : @code</a>
+<a name="96"><span class="lineNum">      96 </span>            : Las Vegas Table Session History   or Lefty the Gambler Session History</a>
+<a name="97"><span class="lineNum">      97 </span>            : -------------------------------      ---------------------------------</a>
+<a name="98"><span class="lineNum">      98 </span>            : </a>
+<a name="99"><span class="lineNum">      99 </span>            : Date                Duration    Bets   Intake   Payout  Balance Players</a>
+<a name="100"><span class="lineNum">     100 </span>            : -----------------   ----------- ------ -------- ------- ------- -------</a>
+<a name="101"><span class="lineNum">     101 </span>            : 2025-07-12T09:29:56 0d 01:33:08 112    246222   334577  +88355  6</a>
+<a name="102"><span class="lineNum">     102 </span>            : 2025-05-12T08:05:44 0d 00:22:11 24     1009     950     +59     6</a>
+<a name="103"><span class="lineNum">     103 </span>            : @endcode</a>
+<a name="104"><span class="lineNum">     104 </span>            : </a>
+<a name="105"><span class="lineNum">     105 </span>            : Responsibilities:</a>
+<a name="106"><span class="lineNum">     106 </span>            : </a>
+<a name="107"><span class="lineNum">     107 </span>            : @li Write current session summary YAML nodes</a>
+<a name="108"><span class="lineNum">     108 </span>            : @li Read SessionHistory from YAML nodes</a>
+<a name="109"><span class="lineNum">     109 </span>            : @li Make available a vector of session summaries</a>
+<a name="110"><span class="lineNum">     110 </span>            : </a>
+<a name="111"><span class="lineNum">     111 </span>            : */</a>
+<a name="112"><span class="lineNum">     112 </span>            : </a>
+<a name="113"><span class="lineNum">     113 </span>            : } // namespace Craps</a>
+<a name="114"><span class="lineNum">     114 </span>            : </a>
+<a name="115"><span class="lineNum">     115 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>
