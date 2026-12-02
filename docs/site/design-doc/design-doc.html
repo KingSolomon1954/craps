@@ -49,7 +49,6 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../manpage/manpage.html">Manpage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user-guide/user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../doxygen/html/index.html">Doxygen API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../code-coverage/html/index.html">Code Coverage Results</a></li>
@@ -167,6 +166,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#menu-rules">Menu Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#the-table-screen">The Table Screen</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#drawing-rules">Drawing Rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-help-menu">The Help Menu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-a-key-becomes-an-action">How a Key Becomes an Action</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-an-event-becomes-a-display">How an Event Becomes a Display</a></li>
 </ul>
@@ -1006,8 +1006,8 @@ become much slower than that, <code class="docutils literal notranslate"><span c
 longest animation.</p>
 <p>The setting lives in the configuration as <code class="docutils literal notranslate"><span class="pre">animation.speed</span></code>. The session
 layer, the highest priority, holds a choice made in the menu, which sends
-<code class="docutils literal notranslate"><span class="pre">ReqSetAnimationSpeed</span></code>. Below it are the command line
-(<code class="docutils literal notranslate"><span class="pre">--animation-speed</span></code>), config.yaml, and what <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> remembered.
+<code class="docutils literal notranslate"><span class="pre">ReqSetAnimationSpeed</span></code>. Below it are config.yaml, and what <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>
+remembered.
 At quit the session choice, or else the remembered value, is written back to
 <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> under <code class="docutils literal notranslate"><span class="pre">settings</span></code>. A config.yaml value is never written
 there, so removing it from config.yaml restores the remembered speed.</p>
@@ -2179,7 +2179,7 @@ inside a screen.</p></td>
 </tr>
 <tr class="row-even"><td><p>Menus</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MenuBetting</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuControl</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code>,
-<code class="docutils literal notranslate"><span class="pre">MenuPlayers</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuTable</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuBetFlags</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MenuPlayers</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuTable</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuBetFlags</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuHelp</span></code>,
 <code class="docutils literal notranslate"><span class="pre">MenuNavBarViews</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuOddsBet</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuPlaceBet</span></code>,
 <code class="docutils literal notranslate"><span class="pre">MenuPivot</span></code></p></td>
 </tr>
@@ -2323,6 +2323,19 @@ reserved for ncurses.</p>
 <p>A panel never draws on its own border. This is how the panels can be moved
 or resized without disturbing the frame, and how a junction is always drawn
 by the one class that knows what meets there.</p>
+</section>
+<section id="the-help-menu">
+<h4>The Help Menu<a class="headerlink" href="#the-help-menu" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">MenuHelp</span></code> is opened by <code class="docutils literal notranslate"><span class="pre">H</span></code> on the navigation bar. It offers Quick
+Start, Keys, User Guide and About. Each one shows a <code class="docutils literal notranslate"><span class="pre">DialogMessage</span></code>. The
+text comes from <code class="docutils literal notranslate"><span class="pre">HelpText</span></code>, which has no ncurses in it so that it can be
+unit tested, and the tests check that every text fits in a dialog on a
+minimum size console.</p>
+<p>The game does not carry a manual. The User Guide entry shows the address of
+the published user guide, because a browser cannot be relied on to launch
+from a terminal session, particularly over a remote login. The address is a
+constant in <code class="docutils literal notranslate"><span class="pre">HelpText</span></code>. The deeper explanations of the game live in the
+user guide, so there is only one text to keep current.</p>
 </section>
 <section id="how-a-key-becomes-an-action">
 <h4>How a Key Becomes an Action<a class="headerlink" href="#how-a-key-becomes-an-action" title="Link to this heading"></a></h4>
