@@ -37,7 +37,7 @@ var searchData=
   ['playeroverview_34',['playerOverview',['../namespaceCui_1_1StatsReports.html#ae900873c048da9fda75fc9d76003f75e',1,'Cui::StatsReports']]],
   ['playerpropshard_35',['playerPropsHard',['../namespaceCui_1_1StatsReports.html#a2bf602328ea8d2ec970591365ba942f5',1,'Cui::StatsReports']]],
   ['playerrepeaters_36',['playerRepeaters',['../namespaceCui_1_1StatsReports.html#afe415c63f5b1716970cedea30f1a1525',1,'Cui::StatsReports']]],
-  ['playersattable_37',['playersAtTable',['../classCui_1_1CuiUtils.html#a30bb1ae73791c4e2f7e4b34dca14d35b',1,'Cui::CuiUtils']]],
+  ['playersattable_37',['playersAtTable',['../classCui_1_1CuiUtils.html#a30bb1ae73791c4e2f7e4b34dca14d35b',1,'Cui::CuiUtils::playersAtTable()'],['../classCui_1_1NarratorRoster.html#a148ad8bfbf3f52dfb9e7388a48519ddb',1,'Cui::NarratorRoster::playersAtTable()']]],
   ['playerstats_38',['PlayerStats',['../classCraps_1_1PlayerStats.html#a06a9fb1172cf86383dc0ad7fc84cc647',1,'Craps::PlayerStats']]],
   ['points_39',['points',['../classCtrl_1_1AutoOdds.html#a3d97f404c0c9c4ff26397c86ec6ad9cf',1,'Ctrl::AutoOdds']]],
   ['popsurface_40',['popSurface',['../classCui_1_1SurfaceManager.html#a7856281d3c08ef2b129fd8386ea4c69c',1,'Cui::SurfaceManager']]],

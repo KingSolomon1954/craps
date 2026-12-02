@@ -124,7 +124,7 @@ var searchData=
   ['playerptr_121',['PlayerPtr',['../namespaceCraps.html#afad645f7b6b9e6d7b1d5d06c63a08043',1,'Craps']]],
   ['playerrepeaters_122',['playerRepeaters',['../namespaceCui_1_1StatsReports.html#afe415c63f5b1716970cedea30f1a1525',1,'Cui::StatsReports']]],
   ['players_123',['Players',['../classCtrl_1_1PlayerManager.html#a2015c56793bf61a8df91eeb091b58730',1,'Ctrl::PlayerManager']]],
-  ['playersattable_124',['playersAtTable',['../classCui_1_1CuiUtils.html#a30bb1ae73791c4e2f7e4b34dca14d35b',1,'Cui::CuiUtils']]],
+  ['playersattable_124',['playersAtTable',['../classCui_1_1CuiUtils.html#a30bb1ae73791c4e2f7e4b34dca14d35b',1,'Cui::CuiUtils::playersAtTable()'],['../classCui_1_1NarratorRoster.html#a148ad8bfbf3f52dfb9e7388a48519ddb',1,'Cui::NarratorRoster::playersAtTable()']]],
   ['playersdir_125',['playersDir',['../structCtrl_1_1StartChoices_1_1Request.html#ac997848e7140cd50881d5a58c81a3fe1',1,'Ctrl::StartChoices::Request']]],
   ['playersmanifest_126',['PlayersManifest',['../classCtrl_1_1ConfigSeed.html#a9cc54dcbb5e6a2ea48f8df34a22a4add',1,'Ctrl::ConfigSeed']]],
   ['playerstats_127',['PlayerStats',['../classCraps_1_1PlayerStats.html',1,'Craps::PlayerStats'],['../classCraps_1_1PlayerStats.html#a06a9fb1172cf86383dc0ad7fc84cc647',1,'Craps::PlayerStats::PlayerStats()']]],

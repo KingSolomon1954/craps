@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">71</td>
+            <td class="headerCovTableEntry">76</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-25 16:20:51</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -77,7 +77,7 @@
 <a name="15"><span class="lineNum">      15 </span>            : #include &lt;cui/panels/WindowTitleBar.h&gt;</a>
 <a name="16"><span class="lineNum">      16 </span>            : #include &lt;cui/panels/WindowRollHistory.h&gt;</a>
 <a name="17"><span class="lineNum">      17 </span>            : #include &lt;cui/panels/WindowPlayerArea.h&gt;</a>
-<a name="18"><span class="lineNum">      18 </span>            : // #include &lt;cui/panels/WindowMessages.h&gt;</a>
+<a name="18"><span class="lineNum">      18 </span>            : #include &lt;cui/panels/WindowMessageArea.h&gt;</a>
 <a name="19"><span class="lineNum">      19 </span>            : #include &lt;cui/panels/WindowAnimation.h&gt;</a>
 <a name="20"><span class="lineNum">      20 </span>            : #include &lt;cui/panels/WindowHouseBrief.h&gt;</a>
 <a name="21"><span class="lineNum">      21 </span>            : #include &lt;cui/panels/WindowPlayerBrief.h&gt;</a>
@@ -129,7 +129,7 @@
 <a name="67"><span class="lineNum">      67 </span><span class="lineNoCov">          0 :     WindowTitleBar::instance().draw();</span></a>
 <a name="68"><span class="lineNum">      68 </span><span class="lineNoCov">          0 :     WindowRollHistory::instance().draw();</span></a>
 <a name="69"><span class="lineNum">      69 </span><span class="lineNoCov">          0 :     WindowPlayerArea::instance().draw();</span></a>
-<a name="70"><span class="lineNum">      70 </span>            : //  WindowMessages::instance().draw();</a>
+<a name="70"><span class="lineNum">      70 </span><span class="lineNoCov">          0 :     WindowMessageArea::instance().draw();</span></a>
 <a name="71"><span class="lineNum">      71 </span><span class="lineNoCov">          0 :     WindowAnimation::instance().draw();</span></a>
 <a name="72"><span class="lineNum">      72 </span><span class="lineNoCov">          0 :     WindowHouseBrief::instance().draw();</span></a>
 <a name="73"><span class="lineNum">      73 </span><span class="lineNoCov">          0 :     WindowPlayerBrief::instance().draw();</span></a>
@@ -236,178 +236,190 @@
 <a name="174"><span class="lineNum">     174 </span><span class="lineNoCov">          0 :         showNavBarViewsMenu();</span></a>
 <a name="175"><span class="lineNum">     175 </span><span class="lineNoCov">          0 :         return true;</span></a>
 <a name="176"><span class="lineNum">     176 </span>            : </a>
-<a name="177"><span class="lineNum">     177 </span><span class="lineNoCov">          0 :     default:</span></a>
-<a name="178"><span class="lineNum">     178 </span><span class="lineNoCov">          0 :         if (MenuBetting::instance().handleKey(ch))</span></a>
-<a name="179"><span class="lineNum">     179 </span><span class="lineNoCov">          0 :             return true;</span></a>
-<a name="180"><span class="lineNum">     180 </span>            : </a>
-<a name="181"><span class="lineNum">     181 </span><span class="lineNoCov">          0 :         if (WindowNavBar::instance().handleKey(ch))</span></a>
-<a name="182"><span class="lineNum">     182 </span><span class="lineNoCov">          0 :             return true;</span></a>
-<a name="183"><span class="lineNum">     183 </span>            :     }</a>
-<a name="184"><span class="lineNum">     184 </span><span class="lineNoCov">          0 :     return false;</span></a>
-<a name="185"><span class="lineNum">     185 </span>            : }</a>
-<a name="186"><span class="lineNum">     186 </span>            : </a>
-<a name="187"><span class="lineNum">     187 </span>            : //----------------------------------------------------------------</a>
+<a name="177"><span class="lineNum">     177 </span>            :     // Scroll the Message Area. Only reaches here when no menu or</a>
+<a name="178"><span class="lineNum">     178 </span>            :     // dialog is on top of the table.</a>
+<a name="179"><span class="lineNum">     179 </span><span class="lineNoCov">          0 :     case KEY_UP:</span></a>
+<a name="180"><span class="lineNum">     180 </span>            :     case KEY_DOWN:</a>
+<a name="181"><span class="lineNum">     181 </span>            :     case KEY_PPAGE:</a>
+<a name="182"><span class="lineNum">     182 </span>            :     case KEY_NPAGE:</a>
+<a name="183"><span class="lineNum">     183 </span>            :     case KEY_HOME:</a>
+<a name="184"><span class="lineNum">     184 </span>            :     case KEY_END:</a>
+<a name="185"><span class="lineNum">     185 </span><span class="lineNoCov">          0 :         WindowMessageArea::instance().handleKey(ch);</span></a>
+<a name="186"><span class="lineNum">     186 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().draw();</span></a>
+<a name="187"><span class="lineNum">     187 </span><span class="lineNoCov">          0 :         return true;</span></a>
 <a name="188"><span class="lineNum">     188 </span>            : </a>
-<a name="189"><span class="lineNum">     189 </span>            : void</a>
-<a name="190"><span class="lineNum">     190 </span><span class="lineNoCov">          0 : ScreenCrapsTable::showBettingMenu()</span></a>
-<a name="191"><span class="lineNum">     191 </span>            : {</a>
-<a name="192"><span class="lineNum">     192 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(&amp;MenuBetting::instance()))</span></a>
-<a name="193"><span class="lineNum">     193 </span>            :     {</a>
-<a name="194"><span class="lineNum">     194 </span><span class="lineNoCov">          0 :         return; // Already visible</span></a>
+<a name="189"><span class="lineNum">     189 </span><span class="lineNoCov">          0 :     default:</span></a>
+<a name="190"><span class="lineNum">     190 </span><span class="lineNoCov">          0 :         if (MenuBetting::instance().handleKey(ch))</span></a>
+<a name="191"><span class="lineNum">     191 </span><span class="lineNoCov">          0 :             return true;</span></a>
+<a name="192"><span class="lineNum">     192 </span>            : </a>
+<a name="193"><span class="lineNum">     193 </span><span class="lineNoCov">          0 :         if (WindowNavBar::instance().handleKey(ch))</span></a>
+<a name="194"><span class="lineNum">     194 </span><span class="lineNoCov">          0 :             return true;</span></a>
 <a name="195"><span class="lineNum">     195 </span>            :     }</a>
-<a name="196"><span class="lineNum">     196 </span>            :     </a>
-<a name="197"><span class="lineNum">     197 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuBetting::instance());</span></a>
-<a name="198"><span class="lineNum">     198 </span>            : }</a>
-<a name="199"><span class="lineNum">     199 </span>            : </a>
-<a name="200"><span class="lineNum">     200 </span>            : //----------------------------------------------------------------</a>
-<a name="201"><span class="lineNum">     201 </span>            : </a>
-<a name="202"><span class="lineNum">     202 </span>            : void</a>
-<a name="203"><span class="lineNum">     203 </span><span class="lineNoCov">          0 : ScreenCrapsTable::showNavBarViewsMenu()</span></a>
-<a name="204"><span class="lineNum">     204 </span>            : {</a>
-<a name="205"><span class="lineNum">     205 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(&amp;MenuNavBarViews::instance()))</span></a>
-<a name="206"><span class="lineNum">     206 </span>            :     {</a>
-<a name="207"><span class="lineNum">     207 </span><span class="lineNoCov">          0 :         return; // Already visible</span></a>
-<a name="208"><span class="lineNum">     208 </span>            :     }</a>
-<a name="209"><span class="lineNum">     209 </span>            :     </a>
-<a name="210"><span class="lineNum">     210 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuNavBarViews::instance());</span></a>
-<a name="211"><span class="lineNum">     211 </span>            : }</a>
-<a name="212"><span class="lineNum">     212 </span>            : </a>
-<a name="213"><span class="lineNum">     213 </span>            : //----------------------------------------------------------------</a>
-<a name="214"><span class="lineNum">     214 </span>            : </a>
-<a name="215"><span class="lineNum">     215 </span>            : </a>
-<a name="216"><span class="lineNum">     216 </span>            : </a>
-<a name="217"><span class="lineNum">     217 </span>            : </a>
-<a name="218"><span class="lineNum">     218 </span>            : </a>
-<a name="219"><span class="lineNum">     219 </span>            : </a>
-<a name="220"><span class="lineNum">     220 </span>            : #if 0</a>
-<a name="221"><span class="lineNum">     221 </span>            : </a>
-<a name="222"><span class="lineNum">     222 </span>            : // Move this somewhere AmountDialog ? </a>
-<a name="223"><span class="lineNum">     223 </span>            : </a>
-<a name="224"><span class="lineNum">     224 </span>            : //----------------------------------------------------------------</a>
-<a name="225"><span class="lineNum">     225 </span>            : //</a>
-<a name="226"><span class="lineNum">     226 </span>            : // Interpret single-char menu actions</a>
-<a name="227"><span class="lineNum">     227 </span>            : //</a>
-<a name="228"><span class="lineNum">     228 </span>            : void</a>
-<a name="229"><span class="lineNum">     229 </span>            : ScreenCrapsTable::handleMenuInput(int ch)</a>
-<a name="230"><span class="lineNum">     230 </span>            : {</a>
-<a name="231"><span class="lineNum">     231 </span>            :     if (ch == ' ')</a>
-<a name="232"><span class="lineNum">     232 </span>            :     {</a>
-<a name="233"><span class="lineNum">     233 </span>            :         // TODO: push/toggle menu screen</a>
-<a name="234"><span class="lineNum">     234 </span>            :         return;</a>
-<a name="235"><span class="lineNum">     235 </span>            :     }</a>
-<a name="236"><span class="lineNum">     236 </span>            :     switch(activeMenu_)</a>
-<a name="237"><span class="lineNum">     237 </span>            :     {</a>
-<a name="238"><span class="lineNum">     238 </span>            :     case Menus::Betting:  menuInputBetting(ch); break;</a>
-<a name="239"><span class="lineNum">     239 </span>            :     case Menus::Stats:    menuInputStats(ch);   break;</a>
-<a name="240"><span class="lineNum">     240 </span>            :     }</a>
-<a name="241"><span class="lineNum">     241 </span>            : }</a>
-<a name="242"><span class="lineNum">     242 </span>            : </a>
-<a name="243"><span class="lineNum">     243 </span>            : //----------------------------------------------------------------</a>
-<a name="244"><span class="lineNum">     244 </span>            : //</a>
-<a name="245"><span class="lineNum">     245 </span>            : // Gather then interpret command line input</a>
-<a name="246"><span class="lineNum">     246 </span>            : //</a>
-<a name="247"><span class="lineNum">     247 </span>            : </a>
-<a name="248"><span class="lineNum">     248 </span>            : std::string lineBuffer_;</a>
-<a name="249"><span class="lineNum">     249 </span>            : </a>
-<a name="250"><span class="lineNum">     250 </span>            : void</a>
-<a name="251"><span class="lineNum">     251 </span>            : ScreenCrapsTable::handleLineInput(int ch)</a>
-<a name="252"><span class="lineNum">     252 </span>            : {</a>
-<a name="253"><span class="lineNum">     253 </span>            :     if (ch == '\n')</a>
-<a name="254"><span class="lineNum">     254 </span>            :     {</a>
-<a name="255"><span class="lineNum">     255 </span>            :         processLineBuffer();</a>
-<a name="256"><span class="lineNum">     256 </span>            :         lineBuffer_.clear();</a>
-<a name="257"><span class="lineNum">     257 </span>            :         drawInputPrompt();</a>
-<a name="258"><span class="lineNum">     258 </span>            :     } </a>
-<a name="259"><span class="lineNum">     259 </span>            :     else if (ch == KEY_BACKSPACE || ch == 127)</a>
-<a name="260"><span class="lineNum">     260 </span>            :     {</a>
-<a name="261"><span class="lineNum">     261 </span>            :         if (!lineBuffer_.empty())</a>
-<a name="262"><span class="lineNum">     262 </span>            :         {</a>
-<a name="263"><span class="lineNum">     263 </span>            :             lineBuffer_.pop_back();</a>
-<a name="264"><span class="lineNum">     264 </span>            :         }</a>
-<a name="265"><span class="lineNum">     265 </span>            :         drawInputPrompt();</a>
-<a name="266"><span class="lineNum">     266 </span>            :     }</a>
-<a name="267"><span class="lineNum">     267 </span>            :     else if (isprint(ch))</a>
-<a name="268"><span class="lineNum">     268 </span>            :     {</a>
-<a name="269"><span class="lineNum">     269 </span>            :         lineBuffer_.push_back(static_cast&lt;char&gt;(ch));</a>
-<a name="270"><span class="lineNum">     270 </span>            :         drawInputPrompt();</a>
-<a name="271"><span class="lineNum">     271 </span>            :     }</a>
-<a name="272"><span class="lineNum">     272 </span>            : }</a>
-<a name="273"><span class="lineNum">     273 </span>            : </a>
-<a name="274"><span class="lineNum">     274 </span>            : //----------------------------------------------------------------</a>
-<a name="275"><span class="lineNum">     275 </span>            : //</a>
-<a name="276"><span class="lineNum">     276 </span>            : // Gather then interpret command line input</a>
-<a name="277"><span class="lineNum">     277 </span>            : //</a>
-<a name="278"><span class="lineNum">     278 </span>            : void</a>
-<a name="279"><span class="lineNum">     279 </span>            : ScreenCrapsTable::handleAmountInput(int ch)</a>
-<a name="280"><span class="lineNum">     280 </span>            : {</a>
-<a name="281"><span class="lineNum">     281 </span>            :     // TODO add left/right arrow keys and deletion under cursor</a>
-<a name="282"><span class="lineNum">     282 </span>            :     if (ch == '\n')</a>
-<a name="283"><span class="lineNum">     283 </span>            :     {</a>
-<a name="284"><span class="lineNum">     284 </span>            :         processLineBuffer();</a>
-<a name="285"><span class="lineNum">     285 </span>            :         lineBuffer_.clear();</a>
-<a name="286"><span class="lineNum">     286 </span>            :         drawInputPrompt();</a>
-<a name="287"><span class="lineNum">     287 </span>            :     }</a>
-<a name="288"><span class="lineNum">     288 </span>            :     else if (ch == KEY_BACKSPACE || ch == 127)</a>
-<a name="289"><span class="lineNum">     289 </span>            :     {</a>
-<a name="290"><span class="lineNum">     290 </span>            :         if (!lineBuffer_.empty())</a>
-<a name="291"><span class="lineNum">     291 </span>            :         {</a>
-<a name="292"><span class="lineNum">     292 </span>            :             lineBuffer_.pop_back();</a>
-<a name="293"><span class="lineNum">     293 </span>            :         }</a>
-<a name="294"><span class="lineNum">     294 </span>            :         drawInputPrompt();</a>
-<a name="295"><span class="lineNum">     295 </span>            :     }</a>
-<a name="296"><span class="lineNum">     296 </span>            :     else if (isprint(ch))</a>
-<a name="297"><span class="lineNum">     297 </span>            :     {</a>
-<a name="298"><span class="lineNum">     298 </span>            :         lineBuffer_.push_back(static_cast&lt;char&gt;(ch));</a>
-<a name="299"><span class="lineNum">     299 </span>            :         drawInputPrompt();</a>
-<a name="300"><span class="lineNum">     300 </span>            :     }</a>
-<a name="301"><span class="lineNum">     301 </span>            : }</a>
-<a name="302"><span class="lineNum">     302 </span>            : </a>
-<a name="303"><span class="lineNum">     303 </span>            : //----------------------------------------------------------------</a>
-<a name="304"><span class="lineNum">     304 </span>            : </a>
-<a name="305"><span class="lineNum">     305 </span>            : void</a>
-<a name="306"><span class="lineNum">     306 </span>            : ScreenCrapsTable::drawInputPrompt()</a>
-<a name="307"><span class="lineNum">     307 </span>            : {</a>
-<a name="308"><span class="lineNum">     308 </span>            : //   werase(w_.command);</a>
-<a name="309"><span class="lineNum">     309 </span>            : //    mvwprintw(w_.command, 0, 0, &quot;&gt; %s&quot;, lineBuffer_.c_str());</a>
-<a name="310"><span class="lineNum">     310 </span>            : //    wrefresh(w_.command);</a>
-<a name="311"><span class="lineNum">     311 </span>            : }</a>
-<a name="312"><span class="lineNum">     312 </span>            : </a>
-<a name="313"><span class="lineNum">     313 </span>            : //----------------------------------------------------------------</a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineNoCov">          0 :     return false;</span></a>
+<a name="197"><span class="lineNum">     197 </span>            : }</a>
+<a name="198"><span class="lineNum">     198 </span>            : </a>
+<a name="199"><span class="lineNum">     199 </span>            : //----------------------------------------------------------------</a>
+<a name="200"><span class="lineNum">     200 </span>            : </a>
+<a name="201"><span class="lineNum">     201 </span>            : void</a>
+<a name="202"><span class="lineNum">     202 </span><span class="lineNoCov">          0 : ScreenCrapsTable::showBettingMenu()</span></a>
+<a name="203"><span class="lineNum">     203 </span>            : {</a>
+<a name="204"><span class="lineNum">     204 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(&amp;MenuBetting::instance()))</span></a>
+<a name="205"><span class="lineNum">     205 </span>            :     {</a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineNoCov">          0 :         return; // Already visible</span></a>
+<a name="207"><span class="lineNum">     207 </span>            :     }</a>
+<a name="208"><span class="lineNum">     208 </span>            :     </a>
+<a name="209"><span class="lineNum">     209 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuBetting::instance());</span></a>
+<a name="210"><span class="lineNum">     210 </span>            : }</a>
+<a name="211"><span class="lineNum">     211 </span>            : </a>
+<a name="212"><span class="lineNum">     212 </span>            : //----------------------------------------------------------------</a>
+<a name="213"><span class="lineNum">     213 </span>            : </a>
+<a name="214"><span class="lineNum">     214 </span>            : void</a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineNoCov">          0 : ScreenCrapsTable::showNavBarViewsMenu()</span></a>
+<a name="216"><span class="lineNum">     216 </span>            : {</a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(&amp;MenuNavBarViews::instance()))</span></a>
+<a name="218"><span class="lineNum">     218 </span>            :     {</a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineNoCov">          0 :         return; // Already visible</span></a>
+<a name="220"><span class="lineNum">     220 </span>            :     }</a>
+<a name="221"><span class="lineNum">     221 </span>            :     </a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuNavBarViews::instance());</span></a>
+<a name="223"><span class="lineNum">     223 </span>            : }</a>
+<a name="224"><span class="lineNum">     224 </span>            : </a>
+<a name="225"><span class="lineNum">     225 </span>            : //----------------------------------------------------------------</a>
+<a name="226"><span class="lineNum">     226 </span>            : </a>
+<a name="227"><span class="lineNum">     227 </span>            : </a>
+<a name="228"><span class="lineNum">     228 </span>            : </a>
+<a name="229"><span class="lineNum">     229 </span>            : </a>
+<a name="230"><span class="lineNum">     230 </span>            : </a>
+<a name="231"><span class="lineNum">     231 </span>            : </a>
+<a name="232"><span class="lineNum">     232 </span>            : #if 0</a>
+<a name="233"><span class="lineNum">     233 </span>            : </a>
+<a name="234"><span class="lineNum">     234 </span>            : // Move this somewhere AmountDialog ? </a>
+<a name="235"><span class="lineNum">     235 </span>            : </a>
+<a name="236"><span class="lineNum">     236 </span>            : //----------------------------------------------------------------</a>
+<a name="237"><span class="lineNum">     237 </span>            : //</a>
+<a name="238"><span class="lineNum">     238 </span>            : // Interpret single-char menu actions</a>
+<a name="239"><span class="lineNum">     239 </span>            : //</a>
+<a name="240"><span class="lineNum">     240 </span>            : void</a>
+<a name="241"><span class="lineNum">     241 </span>            : ScreenCrapsTable::handleMenuInput(int ch)</a>
+<a name="242"><span class="lineNum">     242 </span>            : {</a>
+<a name="243"><span class="lineNum">     243 </span>            :     if (ch == ' ')</a>
+<a name="244"><span class="lineNum">     244 </span>            :     {</a>
+<a name="245"><span class="lineNum">     245 </span>            :         // TODO: push/toggle menu screen</a>
+<a name="246"><span class="lineNum">     246 </span>            :         return;</a>
+<a name="247"><span class="lineNum">     247 </span>            :     }</a>
+<a name="248"><span class="lineNum">     248 </span>            :     switch(activeMenu_)</a>
+<a name="249"><span class="lineNum">     249 </span>            :     {</a>
+<a name="250"><span class="lineNum">     250 </span>            :     case Menus::Betting:  menuInputBetting(ch); break;</a>
+<a name="251"><span class="lineNum">     251 </span>            :     case Menus::Stats:    menuInputStats(ch);   break;</a>
+<a name="252"><span class="lineNum">     252 </span>            :     }</a>
+<a name="253"><span class="lineNum">     253 </span>            : }</a>
+<a name="254"><span class="lineNum">     254 </span>            : </a>
+<a name="255"><span class="lineNum">     255 </span>            : //----------------------------------------------------------------</a>
+<a name="256"><span class="lineNum">     256 </span>            : //</a>
+<a name="257"><span class="lineNum">     257 </span>            : // Gather then interpret command line input</a>
+<a name="258"><span class="lineNum">     258 </span>            : //</a>
+<a name="259"><span class="lineNum">     259 </span>            : </a>
+<a name="260"><span class="lineNum">     260 </span>            : std::string lineBuffer_;</a>
+<a name="261"><span class="lineNum">     261 </span>            : </a>
+<a name="262"><span class="lineNum">     262 </span>            : void</a>
+<a name="263"><span class="lineNum">     263 </span>            : ScreenCrapsTable::handleLineInput(int ch)</a>
+<a name="264"><span class="lineNum">     264 </span>            : {</a>
+<a name="265"><span class="lineNum">     265 </span>            :     if (ch == '\n')</a>
+<a name="266"><span class="lineNum">     266 </span>            :     {</a>
+<a name="267"><span class="lineNum">     267 </span>            :         processLineBuffer();</a>
+<a name="268"><span class="lineNum">     268 </span>            :         lineBuffer_.clear();</a>
+<a name="269"><span class="lineNum">     269 </span>            :         drawInputPrompt();</a>
+<a name="270"><span class="lineNum">     270 </span>            :     } </a>
+<a name="271"><span class="lineNum">     271 </span>            :     else if (ch == KEY_BACKSPACE || ch == 127)</a>
+<a name="272"><span class="lineNum">     272 </span>            :     {</a>
+<a name="273"><span class="lineNum">     273 </span>            :         if (!lineBuffer_.empty())</a>
+<a name="274"><span class="lineNum">     274 </span>            :         {</a>
+<a name="275"><span class="lineNum">     275 </span>            :             lineBuffer_.pop_back();</a>
+<a name="276"><span class="lineNum">     276 </span>            :         }</a>
+<a name="277"><span class="lineNum">     277 </span>            :         drawInputPrompt();</a>
+<a name="278"><span class="lineNum">     278 </span>            :     }</a>
+<a name="279"><span class="lineNum">     279 </span>            :     else if (isprint(ch))</a>
+<a name="280"><span class="lineNum">     280 </span>            :     {</a>
+<a name="281"><span class="lineNum">     281 </span>            :         lineBuffer_.push_back(static_cast&lt;char&gt;(ch));</a>
+<a name="282"><span class="lineNum">     282 </span>            :         drawInputPrompt();</a>
+<a name="283"><span class="lineNum">     283 </span>            :     }</a>
+<a name="284"><span class="lineNum">     284 </span>            : }</a>
+<a name="285"><span class="lineNum">     285 </span>            : </a>
+<a name="286"><span class="lineNum">     286 </span>            : //----------------------------------------------------------------</a>
+<a name="287"><span class="lineNum">     287 </span>            : //</a>
+<a name="288"><span class="lineNum">     288 </span>            : // Gather then interpret command line input</a>
+<a name="289"><span class="lineNum">     289 </span>            : //</a>
+<a name="290"><span class="lineNum">     290 </span>            : void</a>
+<a name="291"><span class="lineNum">     291 </span>            : ScreenCrapsTable::handleAmountInput(int ch)</a>
+<a name="292"><span class="lineNum">     292 </span>            : {</a>
+<a name="293"><span class="lineNum">     293 </span>            :     // TODO add left/right arrow keys and deletion under cursor</a>
+<a name="294"><span class="lineNum">     294 </span>            :     if (ch == '\n')</a>
+<a name="295"><span class="lineNum">     295 </span>            :     {</a>
+<a name="296"><span class="lineNum">     296 </span>            :         processLineBuffer();</a>
+<a name="297"><span class="lineNum">     297 </span>            :         lineBuffer_.clear();</a>
+<a name="298"><span class="lineNum">     298 </span>            :         drawInputPrompt();</a>
+<a name="299"><span class="lineNum">     299 </span>            :     }</a>
+<a name="300"><span class="lineNum">     300 </span>            :     else if (ch == KEY_BACKSPACE || ch == 127)</a>
+<a name="301"><span class="lineNum">     301 </span>            :     {</a>
+<a name="302"><span class="lineNum">     302 </span>            :         if (!lineBuffer_.empty())</a>
+<a name="303"><span class="lineNum">     303 </span>            :         {</a>
+<a name="304"><span class="lineNum">     304 </span>            :             lineBuffer_.pop_back();</a>
+<a name="305"><span class="lineNum">     305 </span>            :         }</a>
+<a name="306"><span class="lineNum">     306 </span>            :         drawInputPrompt();</a>
+<a name="307"><span class="lineNum">     307 </span>            :     }</a>
+<a name="308"><span class="lineNum">     308 </span>            :     else if (isprint(ch))</a>
+<a name="309"><span class="lineNum">     309 </span>            :     {</a>
+<a name="310"><span class="lineNum">     310 </span>            :         lineBuffer_.push_back(static_cast&lt;char&gt;(ch));</a>
+<a name="311"><span class="lineNum">     311 </span>            :         drawInputPrompt();</a>
+<a name="312"><span class="lineNum">     312 </span>            :     }</a>
+<a name="313"><span class="lineNum">     313 </span>            : }</a>
 <a name="314"><span class="lineNum">     314 </span>            : </a>
-<a name="315"><span class="lineNum">     315 </span>            : #include &lt;controller/CrapsGame.h&gt;</a>
+<a name="315"><span class="lineNum">     315 </span>            : //----------------------------------------------------------------</a>
 <a name="316"><span class="lineNum">     316 </span>            : </a>
 <a name="317"><span class="lineNum">     317 </span>            : void</a>
-<a name="318"><span class="lineNum">     318 </span>            : ScreenCrapsTable::menuInputBetting(int ch)</a>
+<a name="318"><span class="lineNum">     318 </span>            : ScreenCrapsTable::drawInputPrompt()</a>
 <a name="319"><span class="lineNum">     319 </span>            : {</a>
-<a name="320"><span class="lineNum">     320 </span>            : //    LOG_TRACE(&quot;ScreenCrapsTable::menuInputBetting()&quot;);</a>
-<a name="321"><span class="lineNum">     321 </span>            :     if (ch == 'b')</a>
-<a name="322"><span class="lineNum">     322 </span>            :     {</a>
-<a name="323"><span class="lineNum">     323 </span>            :         // back to previous menu</a>
-<a name="324"><span class="lineNum">     324 </span>            :         view_.popScreen();</a>
-<a name="325"><span class="lineNum">     325 </span>            :     }</a>
-<a name="326"><span class="lineNum">     326 </span>            :     if (ch == 'q')</a>
-<a name="327"><span class="lineNum">     327 </span>            :     {</a>
-<a name="328"><span class="lineNum">     328 </span>            :         Ctrl::CrapsGame::instance()-&gt;terminateApp();</a>
-<a name="329"><span class="lineNum">     329 </span>            :     }</a>
-<a name="330"><span class="lineNum">     330 </span>            : }</a>
-<a name="331"><span class="lineNum">     331 </span>            : </a>
-<a name="332"><span class="lineNum">     332 </span>            : //----------------------------------------------------------------</a>
-<a name="333"><span class="lineNum">     333 </span>            : </a>
-<a name="334"><span class="lineNum">     334 </span>            : void</a>
-<a name="335"><span class="lineNum">     335 </span>            : ScreenCrapsTable::menuInputStats(int ch)</a>
-<a name="336"><span class="lineNum">     336 </span>            : {</a>
-<a name="337"><span class="lineNum">     337 </span>            :     if (ch == 'b')</a>
-<a name="338"><span class="lineNum">     338 </span>            :     {</a>
-<a name="339"><span class="lineNum">     339 </span>            :         // back to previous menu </a>
-<a name="340"><span class="lineNum">     340 </span>            :         view_.popScreen();</a>
+<a name="320"><span class="lineNum">     320 </span>            : //   werase(w_.command);</a>
+<a name="321"><span class="lineNum">     321 </span>            : //    mvwprintw(w_.command, 0, 0, &quot;&gt; %s&quot;, lineBuffer_.c_str());</a>
+<a name="322"><span class="lineNum">     322 </span>            : //    wrefresh(w_.command);</a>
+<a name="323"><span class="lineNum">     323 </span>            : }</a>
+<a name="324"><span class="lineNum">     324 </span>            : </a>
+<a name="325"><span class="lineNum">     325 </span>            : //----------------------------------------------------------------</a>
+<a name="326"><span class="lineNum">     326 </span>            : </a>
+<a name="327"><span class="lineNum">     327 </span>            : #include &lt;controller/CrapsGame.h&gt;</a>
+<a name="328"><span class="lineNum">     328 </span>            : </a>
+<a name="329"><span class="lineNum">     329 </span>            : void</a>
+<a name="330"><span class="lineNum">     330 </span>            : ScreenCrapsTable::menuInputBetting(int ch)</a>
+<a name="331"><span class="lineNum">     331 </span>            : {</a>
+<a name="332"><span class="lineNum">     332 </span>            : //    LOG_TRACE(&quot;ScreenCrapsTable::menuInputBetting()&quot;);</a>
+<a name="333"><span class="lineNum">     333 </span>            :     if (ch == 'b')</a>
+<a name="334"><span class="lineNum">     334 </span>            :     {</a>
+<a name="335"><span class="lineNum">     335 </span>            :         // back to previous menu</a>
+<a name="336"><span class="lineNum">     336 </span>            :         view_.popScreen();</a>
+<a name="337"><span class="lineNum">     337 </span>            :     }</a>
+<a name="338"><span class="lineNum">     338 </span>            :     if (ch == 'q')</a>
+<a name="339"><span class="lineNum">     339 </span>            :     {</a>
+<a name="340"><span class="lineNum">     340 </span>            :         Ctrl::CrapsGame::instance()-&gt;terminateApp();</a>
 <a name="341"><span class="lineNum">     341 </span>            :     }</a>
-<a name="342"><span class="lineNum">     342 </span>            :     if (ch == 'q')</a>
-<a name="343"><span class="lineNum">     343 </span>            :     {</a>
-<a name="344"><span class="lineNum">     344 </span>            :         Ctrl::CrapsGame::instance()-&gt;terminateApp();</a>
-<a name="345"><span class="lineNum">     345 </span>            :     }</a>
-<a name="346"><span class="lineNum">     346 </span>            : }</a>
-<a name="347"><span class="lineNum">     347 </span>            : </a>
-<a name="348"><span class="lineNum">     348 </span>            : #endif</a>
+<a name="342"><span class="lineNum">     342 </span>            : }</a>
+<a name="343"><span class="lineNum">     343 </span>            : </a>
+<a name="344"><span class="lineNum">     344 </span>            : //----------------------------------------------------------------</a>
+<a name="345"><span class="lineNum">     345 </span>            : </a>
+<a name="346"><span class="lineNum">     346 </span>            : void</a>
+<a name="347"><span class="lineNum">     347 </span>            : ScreenCrapsTable::menuInputStats(int ch)</a>
+<a name="348"><span class="lineNum">     348 </span>            : {</a>
+<a name="349"><span class="lineNum">     349 </span>            :     if (ch == 'b')</a>
+<a name="350"><span class="lineNum">     350 </span>            :     {</a>
+<a name="351"><span class="lineNum">     351 </span>            :         // back to previous menu </a>
+<a name="352"><span class="lineNum">     352 </span>            :         view_.popScreen();</a>
+<a name="353"><span class="lineNum">     353 </span>            :     }</a>
+<a name="354"><span class="lineNum">     354 </span>            :     if (ch == 'q')</a>
+<a name="355"><span class="lineNum">     355 </span>            :     {</a>
+<a name="356"><span class="lineNum">     356 </span>            :         Ctrl::CrapsGame::instance()-&gt;terminateApp();</a>
+<a name="357"><span class="lineNum">     357 </span>            :     }</a>
+<a name="358"><span class="lineNum">     358 </span>            : }</a>
+<a name="359"><span class="lineNum">     359 </span>            : </a>
+<a name="360"><span class="lineNum">     360 </span>            : #endif</a>
 </pre>
       </td>
     </tr>

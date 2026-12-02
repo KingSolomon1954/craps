@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">165</td>
+            <td class="headerCovTableEntry">173</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-25 16:20:51</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -173,7 +173,7 @@
 <a name="111"><span class="lineNum">     111 </span>            : //  │ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ │</a>
 <a name="112"><span class="lineNum">     112 </span>            : //  │ Bal: $2,000 Net: +$1,044    │</a>
 <a name="113"><span class="lineNum">     113 </span>            : //  │ NumBets: 55 (21W, 34L)      │</a>
-<a name="114"><span class="lineNum">     114 </span>            : //  │ Pct: 38.18% win 61.81% lose │</a>
+<a name="114"><span class="lineNum">     114 </span>            : //  │ Bets: 38.18% W, 61.81% L    │</a>
 <a name="115"><span class="lineNum">     115 </span>            : //  │ Last: 180W,100L,+$80,       │</a>
 <a name="116"><span class="lineNum">     116 </span>            : //  │ On table: 3 bets, $320      │</a>
 <a name="117"><span class="lineNum">     117 </span>            : //  ├─────────────────────────────┤</a>
@@ -274,194 +274,205 @@
 <a name="212"><span class="lineNum">     212 </span><span class="lineNoCov">          0 :         plusOrMinus = &quot;-&quot;;</span></a>
 <a name="213"><span class="lineNum">     213 </span>            :     }</a>
 <a name="214"><span class="lineNum">     214 </span>            : </a>
-<a name="215"><span class="lineNum">     215 </span><span class="lineNoCov">          0 :     std::string s = &quot;Bal: &quot; + Gen::MoneyUtils::toString(balance_);</span></a>
-<a name="216"><span class="lineNum">     216 </span><span class="lineNoCov">          0 :     s += &quot; (&quot; + plusOrMinus + Gen::MoneyUtils::toString(</span></a>
-<a name="217"><span class="lineNum">     217 </span><span class="lineNoCov">          0 :                               static_cast&lt;unsigned&gt;(positiveNum));</span></a>
-<a name="218"><span class="lineNum">     218 </span><span class="lineNoCov">          0 :     s += &quot;)&quot;;</span></a>
-<a name="219"><span class="lineNum">     219 </span>            : </a>
-<a name="220"><span class="lineNum">     220 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 2, 1, s.c_str());</span></a>
-<a name="221"><span class="lineNum">     221 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="222"><span class="lineNum">     222 </span>            : </a>
-<a name="223"><span class="lineNum">     223 </span>            : //----------------------------------------------------------------</a>
-<a name="224"><span class="lineNum">     224 </span>            : </a>
-<a name="225"><span class="lineNum">     225 </span>            : void</a>
-<a name="226"><span class="lineNum">     226 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateNumBets()</span></a>
-<a name="227"><span class="lineNum">     227 </span>            : {</a>
-<a name="228"><span class="lineNum">     228 </span><span class="lineNoCov">          0 :     std::string s = &quot;NumBets: &quot;;</span></a>
-<a name="229"><span class="lineNum">     229 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerWins_ + numBetsPlayerLoses_) + &quot; &quot;;</span></a>
-<a name="230"><span class="lineNum">     230 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerWins_)  + &quot;W,&quot;;</span></a>
-<a name="231"><span class="lineNum">     231 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerLoses_) + &quot;L&quot;;</span></a>
-<a name="232"><span class="lineNum">     232 </span>            :     </a>
-<a name="233"><span class="lineNum">     233 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 3, 1, s.c_str());</span></a>
-<a name="234"><span class="lineNum">     234 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineNoCov">          0 :     const std::string label = &quot;Bal: &quot; + Gen::MoneyUtils::toString(balance_) + &quot; (&quot;;</span></a>
+<a name="216"><span class="lineNum">     216 </span><span class="lineNoCov">          0 :     const std::string value = plusOrMinus + Gen::MoneyUtils::toString(</span></a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineNoCov">          0 :                                             static_cast&lt;unsigned&gt;(positiveNum));</span></a>
+<a name="218"><span class="lineNum">     218 </span>            : </a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 2, 1, label.c_str());</span></a>
+<a name="220"><span class="lineNum">     220 </span>            : </a>
+<a name="221"><span class="lineNum">     221 </span>            :     // Win (green) / lose (red) / even (default).</a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :     int attr = A_NORMAL;</span></a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineNoCov">          0 :     if (netBalance_ &gt; 0)</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineNoCov">          0 :         attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageWin));</span></a>
+<a name="225"><span class="lineNum">     225 </span><span class="lineNoCov">          0 :     else if (netBalance_ &lt; 0)</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineNoCov">          0 :         attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageLose));</span></a>
+<a name="227"><span class="lineNum">     227 </span>            : </a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineNoCov">          0 :     wattron(pWin_, attr);</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineNoCov">          0 :     waddstr(pWin_, value.c_str());</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineNoCov">          0 :     wattroff(pWin_, attr);</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineNoCov">          0 :     waddstr(pWin_, &quot;)&quot;);</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="233"><span class="lineNum">     233 </span>            : </a>
+<a name="234"><span class="lineNum">     234 </span>            : //----------------------------------------------------------------</a>
 <a name="235"><span class="lineNum">     235 </span>            : </a>
-<a name="236"><span class="lineNum">     236 </span>            : //----------------------------------------------------------------</a>
-<a name="237"><span class="lineNum">     237 </span>            : </a>
-<a name="238"><span class="lineNum">     238 </span>            : void</a>
-<a name="239"><span class="lineNum">     239 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populatePct()</span></a>
-<a name="240"><span class="lineNum">     240 </span>            : {</a>
-<a name="241"><span class="lineNum">     241 </span><span class="lineNoCov">          0 :     std::string s = playerWinPercentages();</span></a>
-<a name="242"><span class="lineNum">     242 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 4, 1, s.c_str());</span></a>
-<a name="243"><span class="lineNum">     243 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="244"><span class="lineNum">     244 </span>            : </a>
-<a name="245"><span class="lineNum">     245 </span>            : //----------------------------------------------------------------</a>
+<a name="236"><span class="lineNum">     236 </span>            : void</a>
+<a name="237"><span class="lineNum">     237 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateNumBets()</span></a>
+<a name="238"><span class="lineNum">     238 </span>            : {</a>
+<a name="239"><span class="lineNum">     239 </span><span class="lineNoCov">          0 :     std::string s = &quot;NumBets: &quot;;</span></a>
+<a name="240"><span class="lineNum">     240 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerWins_ + numBetsPlayerLoses_) + &quot; &quot;;</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerWins_)  + &quot;W,&quot;;</span></a>
+<a name="242"><span class="lineNum">     242 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsPlayerLoses_) + &quot;L&quot;;</span></a>
+<a name="243"><span class="lineNum">     243 </span>            :     </a>
+<a name="244"><span class="lineNum">     244 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 3, 1, s.c_str());</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="246"><span class="lineNum">     246 </span>            : </a>
-<a name="247"><span class="lineNum">     247 </span>            : std::string</a>
-<a name="248"><span class="lineNum">     248 </span><span class="lineNoCov">          0 : WindowPlayerBrief::playerWinPercentages() const</span></a>
-<a name="249"><span class="lineNum">     249 </span>            : {</a>
-<a name="250"><span class="lineNum">     250 </span><span class="lineNoCov">          0 :     const unsigned total = numBetsPlayerWins_ + numBetsPlayerLoses_;</span></a>
-<a name="251"><span class="lineNum">     251 </span>            : </a>
-<a name="252"><span class="lineNum">     252 </span><span class="lineNoCov">          0 :     if (total == 0)</span></a>
-<a name="253"><span class="lineNum">     253 </span>            :     {</a>
-<a name="254"><span class="lineNum">     254 </span><span class="lineNoCov">          0 :         return &quot;Pct: 0.00% win 0.00% lose&quot;;</span></a>
-<a name="255"><span class="lineNum">     255 </span>            :     }</a>
-<a name="256"><span class="lineNum">     256 </span>            : </a>
-<a name="257"><span class="lineNum">     257 </span><span class="lineNoCov">          0 :     const double winPercent =</span></a>
-<a name="258"><span class="lineNum">     258 </span><span class="lineNoCov">          0 :         100.0 * static_cast&lt;double&gt;(numBetsPlayerWins_) / total;</span></a>
-<a name="259"><span class="lineNum">     259 </span>            : </a>
-<a name="260"><span class="lineNum">     260 </span><span class="lineNoCov">          0 :     const double losePercent =</span></a>
-<a name="261"><span class="lineNum">     261 </span><span class="lineNoCov">          0 :         100.0 * static_cast&lt;double&gt;(numBetsPlayerLoses_) / total;</span></a>
+<a name="247"><span class="lineNum">     247 </span>            : //----------------------------------------------------------------</a>
+<a name="248"><span class="lineNum">     248 </span>            : </a>
+<a name="249"><span class="lineNum">     249 </span>            : void</a>
+<a name="250"><span class="lineNum">     250 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populatePct()</span></a>
+<a name="251"><span class="lineNum">     251 </span>            : {</a>
+<a name="252"><span class="lineNum">     252 </span><span class="lineNoCov">          0 :     std::string s = playerWinPercentages();</span></a>
+<a name="253"><span class="lineNum">     253 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 4, 1, s.c_str());</span></a>
+<a name="254"><span class="lineNum">     254 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="255"><span class="lineNum">     255 </span>            : </a>
+<a name="256"><span class="lineNum">     256 </span>            : //----------------------------------------------------------------</a>
+<a name="257"><span class="lineNum">     257 </span>            : </a>
+<a name="258"><span class="lineNum">     258 </span>            : std::string</a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineNoCov">          0 : WindowPlayerBrief::playerWinPercentages() const</span></a>
+<a name="260"><span class="lineNum">     260 </span>            : {</a>
+<a name="261"><span class="lineNum">     261 </span><span class="lineNoCov">          0 :     const unsigned total = numBetsPlayerWins_ + numBetsPlayerLoses_;</span></a>
 <a name="262"><span class="lineNum">     262 </span>            : </a>
-<a name="263"><span class="lineNum">     263 </span><span class="lineNoCov">          0 :     std::ostringstream out;</span></a>
-<a name="264"><span class="lineNum">     264 </span><span class="lineNoCov">          0 :     out &lt;&lt; &quot;Pct: &quot;</span></a>
-<a name="265"><span class="lineNum">     265 </span><span class="lineNoCov">          0 :         &lt;&lt; std::fixed &lt;&lt; std::setprecision(2)</span></a>
-<a name="266"><span class="lineNum">     266 </span><span class="lineNoCov">          0 :         &lt;&lt; winPercent &lt;&lt; &quot;% win &quot;</span></a>
-<a name="267"><span class="lineNum">     267 </span><span class="lineNoCov">          0 :         &lt;&lt; losePercent &lt;&lt; &quot;% lose&quot;;</span></a>
-<a name="268"><span class="lineNum">     268 </span>            : </a>
-<a name="269"><span class="lineNum">     269 </span><span class="lineNoCov">          0 :     return out.str();</span></a>
-<a name="270"><span class="lineNum">     270 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="271"><span class="lineNum">     271 </span>            : </a>
-<a name="272"><span class="lineNum">     272 </span>            : //----------------------------------------------------------------</a>
+<a name="263"><span class="lineNum">     263 </span><span class="lineNoCov">          0 :     if (total == 0)</span></a>
+<a name="264"><span class="lineNum">     264 </span>            :     {</a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineNoCov">          0 :         return &quot;Bets: 0.00% W, 0.00% L&quot;;</span></a>
+<a name="266"><span class="lineNum">     266 </span>            :     }</a>
+<a name="267"><span class="lineNum">     267 </span>            : </a>
+<a name="268"><span class="lineNum">     268 </span><span class="lineNoCov">          0 :     const double winPercent =</span></a>
+<a name="269"><span class="lineNum">     269 </span><span class="lineNoCov">          0 :         100.0 * static_cast&lt;double&gt;(numBetsPlayerWins_) / total;</span></a>
+<a name="270"><span class="lineNum">     270 </span>            : </a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineNoCov">          0 :     const double losePercent =</span></a>
+<a name="272"><span class="lineNum">     272 </span><span class="lineNoCov">          0 :         100.0 * static_cast&lt;double&gt;(numBetsPlayerLoses_) / total;</span></a>
 <a name="273"><span class="lineNum">     273 </span>            : </a>
-<a name="274"><span class="lineNum">     274 </span>            : void</a>
-<a name="275"><span class="lineNum">     275 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateLast()</span></a>
-<a name="276"><span class="lineNum">     276 </span>            : {</a>
-<a name="277"><span class="lineNum">     277 </span><span class="lineNoCov">          0 :     std::string s = &quot;Last: &quot;;</span></a>
-<a name="278"><span class="lineNum">     278 </span><span class="lineNoCov">          0 :     std::string plusOrMinus(&quot;+&quot;);</span></a>
-<a name="279"><span class="lineNum">     279 </span>            :     </a>
-<a name="280"><span class="lineNum">     280 </span><span class="lineNoCov">          0 :     int total = playerIntakeLastRoll_ - playerOutputLastRoll_;</span></a>
-<a name="281"><span class="lineNum">     281 </span>            :     </a>
-<a name="282"><span class="lineNum">     282 </span><span class="lineNoCov">          0 :     if (total &lt; 0)</span></a>
-<a name="283"><span class="lineNum">     283 </span>            :     {</a>
-<a name="284"><span class="lineNum">     284 </span><span class="lineNoCov">          0 :         plusOrMinus = &quot;-&quot;;</span></a>
-<a name="285"><span class="lineNum">     285 </span><span class="lineNoCov">          0 :         total = -total;    // avoid to_string() adding its own &quot;-&quot;</span></a>
-<a name="286"><span class="lineNum">     286 </span>            :     }</a>
-<a name="287"><span class="lineNum">     287 </span>            : </a>
-<a name="288"><span class="lineNum">     288 </span><span class="lineNoCov">          0 :     s += plusOrMinus + &quot;$&quot; + std::to_string(total) + &quot; &quot;;</span></a>
-<a name="289"><span class="lineNum">     289 </span><span class="lineNoCov">          0 :     s += std::to_string(playerIntakeLastRoll_) + &quot;W,&quot;;</span></a>
-<a name="290"><span class="lineNum">     290 </span><span class="lineNoCov">          0 :     s += std::to_string(playerOutputLastRoll_) + &quot;L&quot;;</span></a>
-<a name="291"><span class="lineNum">     291 </span>            : </a>
-<a name="292"><span class="lineNum">     292 </span>            :     // Yellow for a net win, red for a net loss, normal for even.</a>
-<a name="293"><span class="lineNum">     293 </span>            :     // The same colors the roll history uses for winners and seven-outs.</a>
-<a name="294"><span class="lineNum">     294 </span><span class="lineNoCov">          0 :     short pair = 0;</span></a>
-<a name="295"><span class="lineNum">     295 </span><span class="lineNoCov">          0 :     if (playerIntakeLastRoll_ &gt; playerOutputLastRoll_)</span></a>
-<a name="296"><span class="lineNum">     296 </span>            :     {</a>
-<a name="297"><span class="lineNum">     297 </span><span class="lineNoCov">          0 :         pair = ColorManager::instance().pair(Color::PassLineWinner);</span></a>
-<a name="298"><span class="lineNum">     298 </span>            :     }</a>
-<a name="299"><span class="lineNum">     299 </span><span class="lineNoCov">          0 :     else if (playerIntakeLastRoll_ &lt; playerOutputLastRoll_)</span></a>
-<a name="300"><span class="lineNum">     300 </span>            :     {</a>
-<a name="301"><span class="lineNum">     301 </span><span class="lineNoCov">          0 :         pair = ColorManager::instance().pair(Color::SevenOut);</span></a>
-<a name="302"><span class="lineNum">     302 </span>            :     }</a>
-<a name="303"><span class="lineNum">     303 </span>            : </a>
-<a name="304"><span class="lineNum">     304 </span><span class="lineNoCov">          0 :     if (pair != 0) wattron(pWin_, COLOR_PAIR(pair));</span></a>
-<a name="305"><span class="lineNum">     305 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 5, 1, s.c_str());</span></a>
-<a name="306"><span class="lineNum">     306 </span><span class="lineNoCov">          0 :     if (pair != 0) wattroff(pWin_, COLOR_PAIR(pair));</span></a>
-<a name="307"><span class="lineNum">     307 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="308"><span class="lineNum">     308 </span>            : </a>
-<a name="309"><span class="lineNum">     309 </span>            : //----------------------------------------------------------------</a>
-<a name="310"><span class="lineNum">     310 </span>            : </a>
-<a name="311"><span class="lineNum">     311 </span>            : void</a>
-<a name="312"><span class="lineNum">     312 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateOnTable()</span></a>
-<a name="313"><span class="lineNum">     313 </span>            : {</a>
-<a name="314"><span class="lineNum">     314 </span><span class="lineNoCov">          0 :     std::string               b = &quot; bets, &quot;;</span></a>
-<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 :     if (numBetsOnTable_ == 1) b = &quot; bet, &quot;;</span></a>
-<a name="316"><span class="lineNum">     316 </span>            :     </a>
-<a name="317"><span class="lineNum">     317 </span><span class="lineNoCov">          0 :     std::string s = &quot;On table: &quot;;</span></a>
-<a name="318"><span class="lineNum">     318 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsOnTable_) + b;</span></a>
-<a name="319"><span class="lineNum">     319 </span><span class="lineNoCov">          0 :     s += Gen::MoneyUtils::toString(amtOnTable_);</span></a>
-<a name="320"><span class="lineNum">     320 </span>            : </a>
-<a name="321"><span class="lineNum">     321 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 6, 1, s.c_str());</span></a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="323"><span class="lineNum">     323 </span>            : </a>
-<a name="324"><span class="lineNum">     324 </span>            : //----------------------------------------------------------------</a>
-<a name="325"><span class="lineNum">     325 </span>            : </a>
-<a name="326"><span class="lineNum">     326 </span>            : void</a>
-<a name="327"><span class="lineNum">     327 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onResolveBetsEnd()</span></a>
-<a name="328"><span class="lineNum">     328 </span>            : {</a>
-<a name="329"><span class="lineNum">     329 </span>            :     // Empty</a>
-<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineNoCov">          0 :     std::ostringstream out;</span></a>
+<a name="275"><span class="lineNum">     275 </span><span class="lineNoCov">          0 :     out &lt;&lt; &quot;Bets: &quot;</span></a>
+<a name="276"><span class="lineNum">     276 </span><span class="lineNoCov">          0 :         &lt;&lt; std::fixed &lt;&lt; std::setprecision(2)</span></a>
+<a name="277"><span class="lineNum">     277 </span><span class="lineNoCov">          0 :         &lt;&lt; winPercent &lt;&lt; &quot;% W, &quot;</span></a>
+<a name="278"><span class="lineNum">     278 </span><span class="lineNoCov">          0 :         &lt;&lt; losePercent &lt;&lt; &quot;% L&quot;;</span></a>
+<a name="279"><span class="lineNum">     279 </span>            : </a>
+<a name="280"><span class="lineNum">     280 </span><span class="lineNoCov">          0 :     return out.str();</span></a>
+<a name="281"><span class="lineNum">     281 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="282"><span class="lineNum">     282 </span>            : </a>
+<a name="283"><span class="lineNum">     283 </span>            : //----------------------------------------------------------------</a>
+<a name="284"><span class="lineNum">     284 </span>            : </a>
+<a name="285"><span class="lineNum">     285 </span>            : void</a>
+<a name="286"><span class="lineNum">     286 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateLast()</span></a>
+<a name="287"><span class="lineNum">     287 </span>            : {</a>
+<a name="288"><span class="lineNum">     288 </span><span class="lineNoCov">          0 :     std::string s = &quot;Last: &quot;;</span></a>
+<a name="289"><span class="lineNum">     289 </span><span class="lineNoCov">          0 :     std::string plusOrMinus(&quot;+&quot;);</span></a>
+<a name="290"><span class="lineNum">     290 </span>            :     </a>
+<a name="291"><span class="lineNum">     291 </span><span class="lineNoCov">          0 :     int total = playerIntakeLastRoll_ - playerOutputLastRoll_;</span></a>
+<a name="292"><span class="lineNum">     292 </span>            :     </a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineNoCov">          0 :     if (total &lt; 0)</span></a>
+<a name="294"><span class="lineNum">     294 </span>            :     {</a>
+<a name="295"><span class="lineNum">     295 </span><span class="lineNoCov">          0 :         plusOrMinus = &quot;-&quot;;</span></a>
+<a name="296"><span class="lineNum">     296 </span><span class="lineNoCov">          0 :         total = -total;    // avoid to_string() adding its own &quot;-&quot;</span></a>
+<a name="297"><span class="lineNum">     297 </span>            :     }</a>
+<a name="298"><span class="lineNum">     298 </span>            : </a>
+<a name="299"><span class="lineNum">     299 </span><span class="lineNoCov">          0 :     s += plusOrMinus + &quot;$&quot; + std::to_string(total) + &quot; &quot;;</span></a>
+<a name="300"><span class="lineNum">     300 </span><span class="lineNoCov">          0 :     s += std::to_string(playerIntakeLastRoll_) + &quot;W,&quot;;</span></a>
+<a name="301"><span class="lineNum">     301 </span><span class="lineNoCov">          0 :     s += std::to_string(playerOutputLastRoll_) + &quot;L&quot;;</span></a>
+<a name="302"><span class="lineNum">     302 </span>            : </a>
+<a name="303"><span class="lineNum">     303 </span>            :     // Yellow for a net win, red for a net loss, normal for even.</a>
+<a name="304"><span class="lineNum">     304 </span>            :     // The same colors the roll history uses for winners and seven-outs.</a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineNoCov">          0 :     short pair = 0;</span></a>
+<a name="306"><span class="lineNum">     306 </span><span class="lineNoCov">          0 :     if (playerIntakeLastRoll_ &gt; playerOutputLastRoll_)</span></a>
+<a name="307"><span class="lineNum">     307 </span>            :     {</a>
+<a name="308"><span class="lineNum">     308 </span><span class="lineNoCov">          0 :         pair = ColorManager::instance().pair(Color::PassLineWinner);</span></a>
+<a name="309"><span class="lineNum">     309 </span>            :     }</a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineNoCov">          0 :     else if (playerIntakeLastRoll_ &lt; playerOutputLastRoll_)</span></a>
+<a name="311"><span class="lineNum">     311 </span>            :     {</a>
+<a name="312"><span class="lineNum">     312 </span><span class="lineNoCov">          0 :         pair = ColorManager::instance().pair(Color::SevenOut);</span></a>
+<a name="313"><span class="lineNum">     313 </span>            :     }</a>
+<a name="314"><span class="lineNum">     314 </span>            : </a>
+<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 :     if (pair != 0) wattron(pWin_, COLOR_PAIR(pair));</span></a>
+<a name="316"><span class="lineNum">     316 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 5, 1, s.c_str());</span></a>
+<a name="317"><span class="lineNum">     317 </span><span class="lineNoCov">          0 :     if (pair != 0) wattroff(pWin_, COLOR_PAIR(pair));</span></a>
+<a name="318"><span class="lineNum">     318 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="319"><span class="lineNum">     319 </span>            : </a>
+<a name="320"><span class="lineNum">     320 </span>            : //----------------------------------------------------------------</a>
+<a name="321"><span class="lineNum">     321 </span>            : </a>
+<a name="322"><span class="lineNum">     322 </span>            : void</a>
+<a name="323"><span class="lineNum">     323 </span><span class="lineNoCov">          0 : WindowPlayerBrief::populateOnTable()</span></a>
+<a name="324"><span class="lineNum">     324 </span>            : {</a>
+<a name="325"><span class="lineNum">     325 </span><span class="lineNoCov">          0 :     std::string               b = &quot; bets, &quot;;</span></a>
+<a name="326"><span class="lineNum">     326 </span><span class="lineNoCov">          0 :     if (numBetsOnTable_ == 1) b = &quot; bet, &quot;;</span></a>
+<a name="327"><span class="lineNum">     327 </span>            :     </a>
+<a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 :     std::string s = &quot;On table: &quot;;</span></a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :     s += std::to_string(numBetsOnTable_) + b;</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :     s += Gen::MoneyUtils::toString(amtOnTable_);</span></a>
 <a name="331"><span class="lineNum">     331 </span>            : </a>
-<a name="332"><span class="lineNum">     332 </span>            : //----------------------------------------------------------------</a>
-<a name="333"><span class="lineNum">     333 </span>            : </a>
-<a name="334"><span class="lineNum">     334 </span>            : void</a>
-<a name="335"><span class="lineNum">     335 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onNewShooter(const Craps::PlayerId&amp; playerId)</span></a>
-<a name="336"><span class="lineNum">     336 </span>            : {</a>
-<a name="337"><span class="lineNum">     337 </span><span class="lineNoCov">          0 :     if (playerId == playerId_)</span></a>
-<a name="338"><span class="lineNum">     338 </span>            :     {</a>
-<a name="339"><span class="lineNum">     339 </span><span class="lineNoCov">          0 :         shooter_ = &quot; (shooter)&quot;;</span></a>
-<a name="340"><span class="lineNum">     340 </span>            :     }</a>
-<a name="341"><span class="lineNum">     341 </span>            :     else</a>
-<a name="342"><span class="lineNum">     342 </span>            :     {</a>
-<a name="343"><span class="lineNum">     343 </span><span class="lineNoCov">          0 :         shooter_.clear();</span></a>
-<a name="344"><span class="lineNum">     344 </span>            :     }</a>
-<a name="345"><span class="lineNum">     345 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="346"><span class="lineNum">     346 </span>            : </a>
-<a name="347"><span class="lineNum">     347 </span>            : //----------------------------------------------------------------</a>
-<a name="348"><span class="lineNum">     348 </span>            : </a>
-<a name="349"><span class="lineNum">     349 </span>            : void</a>
-<a name="350"><span class="lineNum">     350 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerBetsChanged(</span></a>
-<a name="351"><span class="lineNum">     351 </span>            :     const Craps::PlayerId&amp; playerId,</a>
-<a name="352"><span class="lineNum">     352 </span>            :     unsigned numBetsOnTable,</a>
-<a name="353"><span class="lineNum">     353 </span>            :     Gen::Money amountOnTable)</a>
-<a name="354"><span class="lineNum">     354 </span>            : {</a>
-<a name="355"><span class="lineNum">     355 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
-<a name="356"><span class="lineNum">     356 </span>            : </a>
-<a name="357"><span class="lineNum">     357 </span><span class="lineNoCov">          0 :     numBetsOnTable_ = numBetsOnTable;</span></a>
-<a name="358"><span class="lineNum">     358 </span><span class="lineNoCov">          0 :     amtOnTable_     = amountOnTable;</span></a>
-<a name="359"><span class="lineNum">     359 </span>            : }</a>
-<a name="360"><span class="lineNum">     360 </span>            : </a>
-<a name="361"><span class="lineNum">     361 </span>            : //----------------------------------------------------------------</a>
-<a name="362"><span class="lineNum">     362 </span>            : </a>
-<a name="363"><span class="lineNum">     363 </span>            : void</a>
-<a name="364"><span class="lineNum">     364 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerSessionStatsChanged(</span></a>
-<a name="365"><span class="lineNum">     365 </span>            :     const Craps::PlayerId&amp; playerId,</a>
-<a name="366"><span class="lineNum">     366 </span>            :     unsigned numBetsWon,</a>
-<a name="367"><span class="lineNum">     367 </span>            :     unsigned numBetsLost)</a>
-<a name="368"><span class="lineNum">     368 </span>            : {</a>
-<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
-<a name="370"><span class="lineNum">     370 </span>            : </a>
-<a name="371"><span class="lineNum">     371 </span><span class="lineNoCov">          0 :     numBetsPlayerWins_  = numBetsWon;</span></a>
-<a name="372"><span class="lineNum">     372 </span><span class="lineNoCov">          0 :     numBetsPlayerLoses_ = numBetsLost;</span></a>
-<a name="373"><span class="lineNum">     373 </span>            : }</a>
-<a name="374"><span class="lineNum">     374 </span>            : </a>
-<a name="375"><span class="lineNum">     375 </span>            : //----------------------------------------------------------------</a>
-<a name="376"><span class="lineNum">     376 </span>            : </a>
-<a name="377"><span class="lineNum">     377 </span>            : void</a>
-<a name="378"><span class="lineNum">     378 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerLastRollStatsChanged(</span></a>
-<a name="379"><span class="lineNum">     379 </span>            :     const Craps::PlayerId&amp; playerId,</a>
-<a name="380"><span class="lineNum">     380 </span>            :     const Craps::LastRollStats&amp; lrs)</a>
-<a name="381"><span class="lineNum">     381 </span>            : {</a>
-<a name="382"><span class="lineNum">     382 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
-<a name="383"><span class="lineNum">     383 </span>            : </a>
-<a name="384"><span class="lineNum">     384 </span><span class="lineNoCov">          0 :     playerIntakeLastRoll_ = lrs.amountWin;</span></a>
-<a name="385"><span class="lineNum">     385 </span><span class="lineNoCov">          0 :     playerOutputLastRoll_ = lrs.amountLose;</span></a>
-<a name="386"><span class="lineNum">     386 </span>            : }</a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 6, 1, s.c_str());</span></a>
+<a name="333"><span class="lineNum">     333 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="334"><span class="lineNum">     334 </span>            : </a>
+<a name="335"><span class="lineNum">     335 </span>            : //----------------------------------------------------------------</a>
+<a name="336"><span class="lineNum">     336 </span>            : </a>
+<a name="337"><span class="lineNum">     337 </span>            : void</a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onResolveBetsEnd()</span></a>
+<a name="339"><span class="lineNum">     339 </span>            : {</a>
+<a name="340"><span class="lineNum">     340 </span>            :     // Empty</a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="342"><span class="lineNum">     342 </span>            : </a>
+<a name="343"><span class="lineNum">     343 </span>            : //----------------------------------------------------------------</a>
+<a name="344"><span class="lineNum">     344 </span>            : </a>
+<a name="345"><span class="lineNum">     345 </span>            : void</a>
+<a name="346"><span class="lineNum">     346 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onNewShooter(const Craps::PlayerId&amp; playerId)</span></a>
+<a name="347"><span class="lineNum">     347 </span>            : {</a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineNoCov">          0 :     if (playerId == playerId_)</span></a>
+<a name="349"><span class="lineNum">     349 </span>            :     {</a>
+<a name="350"><span class="lineNum">     350 </span><span class="lineNoCov">          0 :         shooter_ = &quot; (shooter)&quot;;</span></a>
+<a name="351"><span class="lineNum">     351 </span>            :     }</a>
+<a name="352"><span class="lineNum">     352 </span>            :     else</a>
+<a name="353"><span class="lineNum">     353 </span>            :     {</a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineNoCov">          0 :         shooter_.clear();</span></a>
+<a name="355"><span class="lineNum">     355 </span>            :     }</a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="357"><span class="lineNum">     357 </span>            : </a>
+<a name="358"><span class="lineNum">     358 </span>            : //----------------------------------------------------------------</a>
+<a name="359"><span class="lineNum">     359 </span>            : </a>
+<a name="360"><span class="lineNum">     360 </span>            : void</a>
+<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerBetsChanged(</span></a>
+<a name="362"><span class="lineNum">     362 </span>            :     const Craps::PlayerId&amp; playerId,</a>
+<a name="363"><span class="lineNum">     363 </span>            :     unsigned numBetsOnTable,</a>
+<a name="364"><span class="lineNum">     364 </span>            :     Gen::Money amountOnTable)</a>
+<a name="365"><span class="lineNum">     365 </span>            : {</a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
+<a name="367"><span class="lineNum">     367 </span>            : </a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineNoCov">          0 :     numBetsOnTable_ = numBetsOnTable;</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     amtOnTable_     = amountOnTable;</span></a>
+<a name="370"><span class="lineNum">     370 </span>            : }</a>
+<a name="371"><span class="lineNum">     371 </span>            : </a>
+<a name="372"><span class="lineNum">     372 </span>            : //----------------------------------------------------------------</a>
+<a name="373"><span class="lineNum">     373 </span>            : </a>
+<a name="374"><span class="lineNum">     374 </span>            : void</a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerSessionStatsChanged(</span></a>
+<a name="376"><span class="lineNum">     376 </span>            :     const Craps::PlayerId&amp; playerId,</a>
+<a name="377"><span class="lineNum">     377 </span>            :     unsigned numBetsWon,</a>
+<a name="378"><span class="lineNum">     378 </span>            :     unsigned numBetsLost)</a>
+<a name="379"><span class="lineNum">     379 </span>            : {</a>
+<a name="380"><span class="lineNum">     380 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
+<a name="381"><span class="lineNum">     381 </span>            : </a>
+<a name="382"><span class="lineNum">     382 </span><span class="lineNoCov">          0 :     numBetsPlayerWins_  = numBetsWon;</span></a>
+<a name="383"><span class="lineNum">     383 </span><span class="lineNoCov">          0 :     numBetsPlayerLoses_ = numBetsLost;</span></a>
+<a name="384"><span class="lineNum">     384 </span>            : }</a>
+<a name="385"><span class="lineNum">     385 </span>            : </a>
+<a name="386"><span class="lineNum">     386 </span>            : //----------------------------------------------------------------</a>
 <a name="387"><span class="lineNum">     387 </span>            : </a>
-<a name="388"><span class="lineNum">     388 </span>            : //----------------------------------------------------------------</a>
-<a name="389"><span class="lineNum">     389 </span>            : </a>
-<a name="390"><span class="lineNum">     390 </span>            : void</a>
-<a name="391"><span class="lineNum">     391 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerBalanceChanged(</span></a>
-<a name="392"><span class="lineNum">     392 </span>            :     const Craps::PlayerId&amp; playerId,</a>
-<a name="393"><span class="lineNum">     393 </span>            :     Gen::Money             balance,     // how much left in wallet</a>
-<a name="394"><span class="lineNum">     394 </span>            :     int                    netBalance)  // profit/loss this session</a>
-<a name="395"><span class="lineNum">     395 </span>            : {</a>
-<a name="396"><span class="lineNum">     396 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
-<a name="397"><span class="lineNum">     397 </span>            :     </a>
-<a name="398"><span class="lineNum">     398 </span><span class="lineNoCov">          0 :     balance_    = balance;    </span></a>
-<a name="399"><span class="lineNum">     399 </span><span class="lineNoCov">          0 :     netBalance_ = netBalance;</span></a>
-<a name="400"><span class="lineNum">     400 </span>            : }</a>
-<a name="401"><span class="lineNum">     401 </span>            : </a>
-<a name="402"><span class="lineNum">     402 </span>            : //----------------------------------------------------------------</a>
+<a name="388"><span class="lineNum">     388 </span>            : void</a>
+<a name="389"><span class="lineNum">     389 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerLastRollStatsChanged(</span></a>
+<a name="390"><span class="lineNum">     390 </span>            :     const Craps::PlayerId&amp; playerId,</a>
+<a name="391"><span class="lineNum">     391 </span>            :     const Craps::LastRollStats&amp; lrs)</a>
+<a name="392"><span class="lineNum">     392 </span>            : {</a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
+<a name="394"><span class="lineNum">     394 </span>            : </a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineNoCov">          0 :     playerIntakeLastRoll_ = lrs.amountWin;</span></a>
+<a name="396"><span class="lineNum">     396 </span><span class="lineNoCov">          0 :     playerOutputLastRoll_ = lrs.amountLose;</span></a>
+<a name="397"><span class="lineNum">     397 </span>            : }</a>
+<a name="398"><span class="lineNum">     398 </span>            : </a>
+<a name="399"><span class="lineNum">     399 </span>            : //----------------------------------------------------------------</a>
+<a name="400"><span class="lineNum">     400 </span>            : </a>
+<a name="401"><span class="lineNum">     401 </span>            : void</a>
+<a name="402"><span class="lineNum">     402 </span><span class="lineNoCov">          0 : WindowPlayerBrief::onPlayerBalanceChanged(</span></a>
+<a name="403"><span class="lineNum">     403 </span>            :     const Craps::PlayerId&amp; playerId,</a>
+<a name="404"><span class="lineNum">     404 </span>            :     Gen::Money             balance,     // how much left in wallet</a>
+<a name="405"><span class="lineNum">     405 </span>            :     int                    netBalance)  // profit/loss this session</a>
+<a name="406"><span class="lineNum">     406 </span>            : {</a>
+<a name="407"><span class="lineNum">     407 </span><span class="lineNoCov">          0 :     if (playerId != playerId_) return;</span></a>
+<a name="408"><span class="lineNum">     408 </span>            :     </a>
+<a name="409"><span class="lineNum">     409 </span><span class="lineNoCov">          0 :     balance_    = balance;    </span></a>
+<a name="410"><span class="lineNum">     410 </span><span class="lineNoCov">          0 :     netBalance_ = netBalance;</span></a>
+<a name="411"><span class="lineNum">     411 </span>            : }</a>
+<a name="412"><span class="lineNum">     412 </span>            : </a>
+<a name="413"><span class="lineNum">     413 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

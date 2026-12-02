@@ -1,0 +1,1507 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - coverage.info - lib-cui/utest/StatsReportsTest.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="title">LCOV - code coverage report</td></tr>
+    <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+    <tr>
+      <td width="100%">
+        <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="35%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">lib-cui/utest</a> - StatsReportsTest.cpp<span style="font-size: 80%;"> (source / <a href="StatsReportsTest.cpp.func-sort-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="15%"></td>
+            <td width="10%" class="headerCovTableHead">Hit</td>
+            <td width="10%" class="headerCovTableHead">Total</td>
+            <td width="15%" class="headerCovTableHead">Coverage</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">coverage.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntry">1011</td>
+            <td class="headerCovTableEntry">1015</td>
+            <td class="headerCovTableEntryHi">99.6 %</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Date:</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntry">85</td>
+            <td class="headerCovTableEntry">87</td>
+            <td class="headerCovTableEntryHi">97.7 %</td>
+          </tr>
+          <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+  </table>
+
+  <table cellpadding=0 cellspacing=0 border=0>
+    <tr>
+      <td><br></td>
+    </tr>
+    <tr>
+      <td>
+<pre class="sourceHeading">          Line data    Source code</pre>
+<pre class="source">
+<a name="1"><span class="lineNum">       1 </span>            : //----------------------------------------------------------------</a>
+<a name="2"><span class="lineNum">       2 </span>            : //</a>
+<a name="3"><span class="lineNum">       3 </span>            : // File: StatsReportsTest.cpp</a>
+<a name="4"><span class="lineNum">       4 </span>            : //</a>
+<a name="5"><span class="lineNum">       5 </span>            : //----------------------------------------------------------------</a>
+<a name="6"><span class="lineNum">       6 </span>            : </a>
+<a name="7"><span class="lineNum">       7 </span>            : #include &lt;doctest/doctest.h&gt;</a>
+<a name="8"><span class="lineNum">       8 </span>            : #include &lt;cui/core/StatsFormat.h&gt;</a>
+<a name="9"><span class="lineNum">       9 </span>            : #include &lt;cui/core/StatsReports.h&gt;</a>
+<a name="10"><span class="lineNum">      10 </span>            : </a>
+<a name="11"><span class="lineNum">      11 </span>            : using namespace Cui;</a>
+<a name="12"><span class="lineNum">      12 </span>            : namespace F = Cui::StatsFormat;</a>
+<a name="13"><span class="lineNum">      13 </span>            : </a>
+<a name="14"><span class="lineNum">      14 </span>            : namespace {</a>
+<a name="15"><span class="lineNum">      15 </span>            : </a>
+<a name="16"><span class="lineNum">      16 </span>            : Ctrl::TableStatsSnapshot</a>
+<a name="17"><span class="lineNum">      17 </span><span class="lineCov">          6 : tableSnapshot()</span></a>
+<a name="18"><span class="lineNum">      18 </span>            : {</a>
+<a name="19"><span class="lineNum">      19 </span><span class="lineCov">          6 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="20"><span class="lineNum">      20 </span><span class="lineCov">          6 :     auto&amp; rs = s.alltime.rollStats;</span></a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">          6 :     rs.numRolls = 200;</span></a>
+<a name="22"><span class="lineNum">      22 </span><span class="lineCov">          6 :     rs.numPointsEstablished = 40;</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">          6 :     rs.comeOutRolls.count_  = 80;</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">          6 :     rs.pointRolls.count_    = 120;</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">          6 :     rs.sevenOuts.count_     = 10;</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">          6 :     rs.sevensOnComeOutRoll.count_   = 12;</span></a>
+<a name="27"><span class="lineNum">      27 </span><span class="lineCov">          6 :     rs.elevensOnComeOutRoll.count_  = 8;</span></a>
+<a name="28"><span class="lineNum">      28 </span><span class="lineCov">          6 :     rs.twosOnComeOutRoll.count_     = 2;</span></a>
+<a name="29"><span class="lineNum">      29 </span><span class="lineCov">          6 :     rs.threesOnComeOutRoll.count_   = 4;</span></a>
+<a name="30"><span class="lineNum">      30 </span><span class="lineCov">          6 :     rs.twelvesOnComeOutRoll.count_  = 2;</span></a>
+<a name="31"><span class="lineNum">      31 </span><span class="lineCov">          6 :     rs.passPntCnts[6].wins.count_   = 5;</span></a>
+<a name="32"><span class="lineNum">      32 </span><span class="lineCov">          6 :     rs.passPntCnts[8].wins.count_   = 7;</span></a>
+<a name="33"><span class="lineNum">      33 </span>            : </a>
+<a name="34"><span class="lineNum">      34 </span><span class="lineCov">          6 :     auto&amp; bs = s.alltime.betStats;</span></a>
+<a name="35"><span class="lineNum">      35 </span><span class="lineCov">          6 :     bs.totNumBetsAllBets  = 50;</span></a>
+<a name="36"><span class="lineNum">      36 </span><span class="lineCov">          6 :     bs.totAmtAllBets      = 1000;</span></a>
+<a name="37"><span class="lineNum">      37 </span><span class="lineCov">          6 :     bs.totAmtWinsAllBets  = 300;</span></a>
+<a name="38"><span class="lineNum">      38 </span><span class="lineCov">          6 :     bs.totAmtLoseAllBets  = 450;</span></a>
+<a name="39"><span class="lineNum">      39 </span><span class="lineCov">          6 :     bs.maxAmtBetOneBet    = 100;</span></a>
+<a name="40"><span class="lineNum">      40 </span><span class="lineCov">          6 :     bs.maxAmtWinOneBet    = 70;</span></a>
+<a name="41"><span class="lineNum">      41 </span><span class="lineCov">          6 :     bs.maxAmtLoseOneBet   = 90;</span></a>
+<a name="42"><span class="lineNum">      42 </span><span class="lineCov">          6 :     return s;</span></a>
+<a name="43"><span class="lineNum">      43 </span>            : }</a>
+<a name="44"><span class="lineNum">      44 </span>            : </a>
+<a name="45"><span class="lineNum">      45 </span>            : } // namespace</a>
+<a name="46"><span class="lineNum">      46 </span>            : </a>
+<a name="47"><span class="lineNum">      47 </span>            : //----------------------------------------------------------------</a>
+<a name="48"><span class="lineNum">      48 </span>            : </a>
+<a name="49"><span class="lineNum">      49 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview all-time numbers&quot;)</span></a>
+<a name="50"><span class="lineNum">      50 </span>            : {</a>
+<a name="51"><span class="lineNum">      51 </span><span class="lineCov">          1 :     auto out = StatsReports::tableOverview(tableSnapshot(), StatsView::AllTime);</span></a>
+<a name="52"><span class="lineNum">      52 </span>            : </a>
+<a name="53"><span class="lineNum">      53 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Rolls&quot;)               == &quot;200&quot;);</span></a>
+<a name="54"><span class="lineNum">      54 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Hands (seven-outs)&quot;)  == &quot;10&quot;);</span></a>
+<a name="55"><span class="lineNum">      55 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Rolls per hand&quot;)      == &quot;20.0&quot;);</span></a>
+<a name="56"><span class="lineNum">      56 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Come out rolls&quot;)      == &quot;80&quot;);</span></a>
+<a name="57"><span class="lineNum">      57 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Point rolls&quot;)         == &quot;120&quot;);</span></a>
+<a name="58"><span class="lineNum">      58 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Points made&quot;)         == &quot;12&quot;);</span></a>
+<a name="59"><span class="lineNum">      59 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Share of points made&quot;) == &quot;30.0%&quot;);</span></a>
+<a name="60"><span class="lineNum">      60 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Naturals (7, 11)&quot;)    == &quot;20&quot;);</span></a>
+<a name="61"><span class="lineNum">      61 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Craps (2, 3, 12)&quot;)    == &quot;8&quot;);</span></a>
+<a name="62"><span class="lineNum">      62 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets decided&quot;)        == &quot;50&quot;);</span></a>
+<a name="63"><span class="lineNum">      63 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount wagered&quot;)      == &quot;$1,000&quot;);</span></a>
+<a name="64"><span class="lineNum">      64 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Won by players&quot;)      == &quot;$300&quot;);</span></a>
+<a name="65"><span class="lineNum">      65 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Lost by players&quot;)     == &quot;$450&quot;);</span></a>
+<a name="66"><span class="lineNum">      66 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Table result&quot;)        == &quot;+$150&quot;);</span></a>
+<a name="67"><span class="lineNum">      67 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Biggest bet&quot;)         == &quot;$100&quot;);</span></a>
+<a name="68"><span class="lineNum">      68 </span><span class="lineCov">          1 : }</span></a>
+<a name="69"><span class="lineNum">      69 </span>            : </a>
+<a name="70"><span class="lineNum">      70 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview averages&quot;)</span></a>
+<a name="71"><span class="lineNum">      71 </span>            : {</a>
+<a name="72"><span class="lineNum">      72 </span><span class="lineCov">          1 :     auto snap = tableSnapshot();</span></a>
+<a name="73"><span class="lineNum">      73 </span><span class="lineCov">          1 :     snap.alltime.betStats.totNumWinsAllBets = 20;</span></a>
+<a name="74"><span class="lineNum">      74 </span><span class="lineCov">          1 :     snap.alltime.betStats.totNumLoseAllBets = 30;</span></a>
+<a name="75"><span class="lineNum">      75 </span><span class="lineCov">          1 :     auto out = StatsReports::tableOverview(snap, StatsView::AllTime);</span></a>
+<a name="76"><span class="lineNum">      76 </span>            : </a>
+<a name="77"><span class="lineNum">      77 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Points made per hand&quot;)     == &quot;1.2&quot;);</span></a>
+<a name="78"><span class="lineNum">      78 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average bet&quot;)              == &quot;$20.00&quot;);</span></a>
+<a name="79"><span class="lineNum">      79 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average win&quot;)              == &quot;$15.00&quot;);</span></a>
+<a name="80"><span class="lineNum">      80 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average loss&quot;)             == &quot;$15.00&quot;);</span></a>
+<a name="81"><span class="lineNum">      81 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Table hold (of wagered)&quot;)  == &quot;+15.0%&quot;);</span></a>
+<a name="82"><span class="lineNum">      82 </span><span class="lineCov">          1 : }</span></a>
+<a name="83"><span class="lineNum">      83 </span>            : </a>
+<a name="84"><span class="lineNum">      84 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview shows a table loss as negative&quot;)</span></a>
+<a name="85"><span class="lineNum">      85 </span>            : {</a>
+<a name="86"><span class="lineNum">      86 </span><span class="lineCov">          1 :     auto snap = tableSnapshot();</span></a>
+<a name="87"><span class="lineNum">      87 </span><span class="lineCov">          1 :     snap.alltime.betStats.totAmtWinsAllBets = 700;</span></a>
+<a name="88"><span class="lineNum">      88 </span><span class="lineCov">          1 :     auto out = StatsReports::tableOverview(snap, StatsView::AllTime);</span></a>
+<a name="89"><span class="lineNum">      89 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Table result&quot;) == &quot;-$250&quot;);</span></a>
+<a name="90"><span class="lineNum">      90 </span><span class="lineCov">          1 : }</span></a>
+<a name="91"><span class="lineNum">      91 </span>            : </a>
+<a name="92"><span class="lineNum">      92 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview session view reads the session statistics&quot;)</span></a>
+<a name="93"><span class="lineNum">      93 </span>            : {</a>
+<a name="94"><span class="lineNum">      94 </span><span class="lineCov">          1 :     auto snap = tableSnapshot();</span></a>
+<a name="95"><span class="lineNum">      95 </span><span class="lineCov">          1 :     snap.session.rollStats.numRolls = 30;</span></a>
+<a name="96"><span class="lineNum">      96 </span><span class="lineCov">          1 :     auto out = StatsReports::tableOverview(snap, StatsView::Session);</span></a>
+<a name="97"><span class="lineNum">      97 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Rolls&quot;) == &quot;30&quot;);</span></a>
+<a name="98"><span class="lineNum">      98 </span><span class="lineCov">          1 : }</span></a>
+<a name="99"><span class="lineNum">      99 </span>            : </a>
+<a name="100"><span class="lineNum">     100 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview shows dashes when nothing is recorded&quot;)</span></a>
+<a name="101"><span class="lineNum">     101 </span>            : {</a>
+<a name="102"><span class="lineNum">     102 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot empty;</span></a>
+<a name="103"><span class="lineNum">     103 </span><span class="lineCov">          1 :     auto out = StatsReports::tableOverview(empty, StatsView::AllTime);</span></a>
+<a name="104"><span class="lineNum">     104 </span>            : </a>
+<a name="105"><span class="lineNum">     105 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Rolls&quot;)          == F::Dash);</span></a>
+<a name="106"><span class="lineNum">     106 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Rolls per hand&quot;) == F::Dash);</span></a>
+<a name="107"><span class="lineNum">     107 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Table result&quot;)   == F::Dash);</span></a>
+<a name="108"><span class="lineNum">     108 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount wagered&quot;) == F::Dash);</span></a>
+<a name="109"><span class="lineNum">     109 </span><span class="lineCov">          1 : }</span></a>
+<a name="110"><span class="lineNum">     110 </span>            : </a>
+<a name="111"><span class="lineNum">     111 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview from a file has a note in the session view only&quot;)</span></a>
+<a name="112"><span class="lineNum">     112 </span>            : {</a>
+<a name="113"><span class="lineNum">     113 </span><span class="lineCov">          1 :     auto snap = tableSnapshot();</span></a>
+<a name="114"><span class="lineNum">     114 </span><span class="lineCov">          1 :     snap.fromFile = true;</span></a>
+<a name="115"><span class="lineNum">     115 </span>            : </a>
+<a name="116"><span class="lineNum">     116 </span><span class="lineCov">          1 :     auto session = StatsReports::tableOverview(snap, StatsView::Session);</span></a>
+<a name="117"><span class="lineNum">     117 </span><span class="lineCov">          1 :     REQUIRE(session.size() &gt; 0);</span></a>
+<a name="118"><span class="lineNum">     118 </span><span class="lineCov">          1 :     CHECK(session.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="119"><span class="lineNum">     119 </span>            : </a>
+<a name="120"><span class="lineNum">     120 </span><span class="lineCov">          1 :     auto alltime = StatsReports::tableOverview(snap, StatsView::AllTime);</span></a>
+<a name="121"><span class="lineNum">     121 </span><span class="lineCov">          1 :     CHECK(alltime.lines()[0].kind != StatsLine::Kind::Note);</span></a>
+<a name="122"><span class="lineNum">     122 </span><span class="lineCov">          1 : }</span></a>
+<a name="123"><span class="lineNum">     123 </span>            : </a>
+<a name="124"><span class="lineNum">     124 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table overview all-time view lists sessions and session view does not&quot;)</span></a>
+<a name="125"><span class="lineNum">     125 </span>            : {</a>
+<a name="126"><span class="lineNum">     126 </span><span class="lineCov">          1 :     auto snap = tableSnapshot();</span></a>
+<a name="127"><span class="lineNum">     127 </span><span class="lineCov">          1 :     auto alltime = StatsReports::tableOverview(snap, StatsView::AllTime);</span></a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">          1 :     auto session = StatsReports::tableOverview(snap, StatsView::Session);</span></a>
+<a name="129"><span class="lineNum">     129 </span>            : </a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">          3 :     CHECK(alltime.valueOf(&quot;Sessions played&quot;) == F::Dash);   // None yet</span></a>
+<a name="131"><span class="lineNum">     131 </span><span class="lineCov">          3 :     CHECK(session.valueOf(&quot;Sessions played&quot;).empty());</span></a>
+<a name="132"><span class="lineNum">     132 </span><span class="lineCov">          1 : }</span></a>
+<a name="133"><span class="lineNum">     133 </span>            : </a>
+<a name="134"><span class="lineNum">     134 </span>            : //----------------------------------------------------------------</a>
+<a name="135"><span class="lineNum">     135 </span>            : </a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player overview numbers&quot;)</span></a>
+<a name="137"><span class="lineNum">     137 </span>            : {</a>
+<a name="138"><span class="lineNum">     138 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot snap;</span></a>
+<a name="139"><span class="lineNum">     139 </span><span class="lineCov">          1 :     auto&amp; bs = snap.alltime.betStats;</span></a>
+<a name="140"><span class="lineNum">     140 </span><span class="lineCov">          1 :     bs.totNumBetsAllBets = 20;</span></a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">          1 :     bs.totNumWinsAllBets = 8;</span></a>
+<a name="142"><span class="lineNum">     142 </span><span class="lineCov">          1 :     bs.totNumLoseAllBets = 12;</span></a>
+<a name="143"><span class="lineNum">     143 </span><span class="lineCov">          1 :     bs.totAmtAllBets     = 500;</span></a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineCov">          1 :     bs.totAmtWinsAllBets = 260;</span></a>
+<a name="145"><span class="lineNum">     145 </span><span class="lineCov">          1 :     bs.totAmtLoseAllBets = 200;</span></a>
+<a name="146"><span class="lineNum">     146 </span><span class="lineCov">          1 :     bs.maxAmtBetOneBet   = 50;</span></a>
+<a name="147"><span class="lineNum">     147 </span><span class="lineCov">          1 :     bs.maxAmtWinOneBet   = 60;</span></a>
+<a name="148"><span class="lineNum">     148 </span><span class="lineCov">          1 :     bs.maxAmtLoseOneBet  = 45;</span></a>
+<a name="149"><span class="lineNum">     149 </span>            : </a>
+<a name="150"><span class="lineNum">     150 </span><span class="lineCov">          1 :     auto out = StatsReports::playerOverview(snap, StatsView::AllTime);</span></a>
+<a name="151"><span class="lineNum">     151 </span>            : </a>
+<a name="152"><span class="lineNum">     152 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Net result&quot;)      == &quot;+$60&quot;);</span></a>
+<a name="153"><span class="lineNum">     153 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets decided&quot;)    == &quot;20&quot;);</span></a>
+<a name="154"><span class="lineNum">     154 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets won&quot;)        == &quot;8&quot;);</span></a>
+<a name="155"><span class="lineNum">     155 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets lost&quot;)       == &quot;12&quot;);</span></a>
+<a name="156"><span class="lineNum">     156 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Win rate&quot;)        == &quot;40.0%&quot;);</span></a>
+<a name="157"><span class="lineNum">     157 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount wagered&quot;)  == &quot;$500&quot;);</span></a>
+<a name="158"><span class="lineNum">     158 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Total won&quot;)       == &quot;$260&quot;);</span></a>
+<a name="159"><span class="lineNum">     159 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Total lost&quot;)      == &quot;$200&quot;);</span></a>
+<a name="160"><span class="lineNum">     160 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Biggest bet&quot;)     == &quot;$50&quot;);</span></a>
+<a name="161"><span class="lineNum">     161 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Biggest win&quot;)     == &quot;$60&quot;);</span></a>
+<a name="162"><span class="lineNum">     162 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Biggest loss&quot;)    == &quot;$45&quot;);</span></a>
+<a name="163"><span class="lineNum">     163 </span><span class="lineCov">          1 : }</span></a>
+<a name="164"><span class="lineNum">     164 </span>            : </a>
+<a name="165"><span class="lineNum">     165 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player overview averages&quot;)</span></a>
+<a name="166"><span class="lineNum">     166 </span>            : {</a>
+<a name="167"><span class="lineNum">     167 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot snap;</span></a>
+<a name="168"><span class="lineNum">     168 </span><span class="lineCov">          1 :     auto&amp; bs = snap.alltime.betStats;</span></a>
+<a name="169"><span class="lineNum">     169 </span><span class="lineCov">          1 :     bs.totNumBetsAllBets = 20;</span></a>
+<a name="170"><span class="lineNum">     170 </span><span class="lineCov">          1 :     bs.totNumWinsAllBets = 8;</span></a>
+<a name="171"><span class="lineNum">     171 </span><span class="lineCov">          1 :     bs.totNumLoseAllBets = 12;</span></a>
+<a name="172"><span class="lineNum">     172 </span><span class="lineCov">          1 :     bs.totAmtAllBets     = 500;</span></a>
+<a name="173"><span class="lineNum">     173 </span><span class="lineCov">          1 :     bs.totAmtWinsAllBets = 260;</span></a>
+<a name="174"><span class="lineNum">     174 </span><span class="lineCov">          1 :     bs.totAmtLoseAllBets = 200;</span></a>
+<a name="175"><span class="lineNum">     175 </span>            : </a>
+<a name="176"><span class="lineNum">     176 </span><span class="lineCov">          1 :     auto out = StatsReports::playerOverview(snap, StatsView::AllTime);</span></a>
+<a name="177"><span class="lineNum">     177 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average bet&quot;)        == &quot;$25.00&quot;);</span></a>
+<a name="178"><span class="lineNum">     178 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average win&quot;)        == &quot;$32.50&quot;);</span></a>
+<a name="179"><span class="lineNum">     179 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Average loss&quot;)       == &quot;$16.67&quot;);</span></a>
+<a name="180"><span class="lineNum">     180 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Return on wagered&quot;)  == &quot;+12.0%&quot;);</span></a>
+<a name="181"><span class="lineNum">     181 </span><span class="lineCov">          1 : }</span></a>
+<a name="182"><span class="lineNum">     182 </span>            : </a>
+<a name="183"><span class="lineNum">     183 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player overview net result is negative when losing&quot;)</span></a>
+<a name="184"><span class="lineNum">     184 </span>            : {</a>
+<a name="185"><span class="lineNum">     185 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot snap;</span></a>
+<a name="186"><span class="lineNum">     186 </span><span class="lineCov">          1 :     snap.alltime.betStats.totNumBetsAllBets = 3;</span></a>
+<a name="187"><span class="lineNum">     187 </span><span class="lineCov">          1 :     snap.alltime.betStats.totAmtWinsAllBets = 10;</span></a>
+<a name="188"><span class="lineNum">     188 </span><span class="lineCov">          1 :     snap.alltime.betStats.totAmtLoseAllBets = 85;</span></a>
+<a name="189"><span class="lineNum">     189 </span>            : </a>
+<a name="190"><span class="lineNum">     190 </span><span class="lineCov">          1 :     auto out = StatsReports::playerOverview(snap, StatsView::AllTime);</span></a>
+<a name="191"><span class="lineNum">     191 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Net result&quot;) == &quot;-$75&quot;);</span></a>
+<a name="192"><span class="lineNum">     192 </span><span class="lineCov">          1 : }</span></a>
+<a name="193"><span class="lineNum">     193 </span>            : </a>
+<a name="194"><span class="lineNum">     194 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player overview with nothing recorded shows dashes&quot;)</span></a>
+<a name="195"><span class="lineNum">     195 </span>            : {</a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot snap;</span></a>
+<a name="197"><span class="lineNum">     197 </span><span class="lineCov">          1 :     auto out = StatsReports::playerOverview(snap, StatsView::Session);</span></a>
+<a name="198"><span class="lineNum">     198 </span>            : </a>
+<a name="199"><span class="lineNum">     199 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Net result&quot;) == F::Dash);</span></a>
+<a name="200"><span class="lineNum">     200 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Win rate&quot;)   == F::Dash);</span></a>
+<a name="201"><span class="lineNum">     201 </span><span class="lineCov">          1 : }</span></a>
+<a name="202"><span class="lineNum">     202 </span>            : </a>
+<a name="203"><span class="lineNum">     203 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player overview of a player not in play says so in the session view&quot;)</span></a>
+<a name="204"><span class="lineNum">     204 </span>            : {</a>
+<a name="205"><span class="lineNum">     205 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot snap;</span></a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineCov">          1 :     snap.fromFile = true;</span></a>
+<a name="207"><span class="lineNum">     207 </span>            : </a>
+<a name="208"><span class="lineNum">     208 </span><span class="lineCov">          1 :     auto out = StatsReports::playerOverview(snap, StatsView::Session);</span></a>
+<a name="209"><span class="lineNum">     209 </span><span class="lineCov">          1 :     REQUIRE(out.size() &gt; 0);</span></a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">          1 :     CHECK(out.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="211"><span class="lineNum">     211 </span><span class="lineCov">          1 : }</span></a>
+<a name="212"><span class="lineNum">     212 </span>            : </a>
+<a name="213"><span class="lineNum">     213 </span>            : //----------------------------------------------------------------</a>
+<a name="214"><span class="lineNum">     214 </span>            : </a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table dice graph rows&quot;)</span></a>
+<a name="216"><span class="lineNum">     216 </span>            : {</a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="218"><span class="lineNum">     218 </span><span class="lineCov">          1 :     auto&amp; rs = snap.alltime.rollStats;</span></a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineCov">          1 :     rs.numberCounts[2].count_ = 10;</span></a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineCov">          1 :     rs.numberCounts[6].count_ = 40;</span></a>
+<a name="221"><span class="lineNum">     221 </span><span class="lineCov">          1 :     rs.numberCounts[7].count_ = 60;</span></a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineCov">          1 :     rs.pointNumberCounts[8].count_ = 5;</span></a>
+<a name="223"><span class="lineNum">     223 </span>            : </a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineCov">          1 :     auto out = StatsReports::tableDice(snap, StatsView::AllTime);</span></a>
+<a name="225"><span class="lineNum">     225 </span><span class="lineCov">          1 :     auto left  = out.leftBars();</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineCov">          1 :     auto right = out.rightBars();</span></a>
+<a name="227"><span class="lineNum">     227 </span>            : </a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineCov">          1 :     REQUIRE(left.size()  == 11);</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineCov">          1 :     REQUIRE(right.size() == 11);</span></a>
+<a name="230"><span class="lineNum">     230 </span>            : </a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineCov">          1 :     CHECK(left[0].label    == &quot;2&quot;);</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineCov">          1 :     CHECK(left[0].count    == &quot;10&quot;);</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineCov">          1 :     CHECK(left[0].expected == &quot;2.8%&quot;);</span></a>
+<a name="234"><span class="lineNum">     234 </span>            : </a>
+<a name="235"><span class="lineNum">     235 </span><span class="lineCov">          1 :     CHECK(left[5].label    == &quot;7&quot;);</span></a>
+<a name="236"><span class="lineNum">     236 </span><span class="lineCov">          1 :     CHECK(left[5].count    == &quot;60&quot;);</span></a>
+<a name="237"><span class="lineNum">     237 </span><span class="lineCov">          1 :     CHECK(left[5].share    == &quot;54.5%&quot;);        // 60 of 110</span></a>
+<a name="238"><span class="lineNum">     238 </span><span class="lineCov">          1 :     CHECK(left[5].expected == &quot;16.7%&quot;);</span></a>
+<a name="239"><span class="lineNum">     239 </span><span class="lineCov">          1 :     CHECK(left[5].fraction == doctest::Approx(1.0));</span></a>
+<a name="240"><span class="lineNum">     240 </span><span class="lineCov">          1 :     CHECK(left[4].fraction == doctest::Approx(40.0 / 60.0));</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineCov">          1 :     CHECK(left[1].count    == F::Dash);        // Nothing rolled</span></a>
+<a name="242"><span class="lineNum">     242 </span><span class="lineCov">          1 :     CHECK(left[1].fraction == doctest::Approx(0.0));</span></a>
+<a name="243"><span class="lineNum">     243 </span>            : </a>
+<a name="244"><span class="lineNum">     244 </span><span class="lineCov">          1 :     CHECK(right[6].label    == &quot;8&quot;);</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineCov">          1 :     CHECK(right[6].count    == &quot;5&quot;);</span></a>
+<a name="246"><span class="lineNum">     246 </span><span class="lineCov">          1 :     CHECK(right[6].fraction == doctest::Approx(1.0));</span></a>
+<a name="247"><span class="lineNum">     247 </span><span class="lineCov">          1 : }</span></a>
+<a name="248"><span class="lineNum">     248 </span>            : </a>
+<a name="249"><span class="lineNum">     249 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table dice shows the number of rolls and column heads&quot;)</span></a>
+<a name="250"><span class="lineNum">     250 </span>            : {</a>
+<a name="251"><span class="lineNum">     251 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="252"><span class="lineNum">     252 </span><span class="lineCov">          1 :     snap.alltime.rollStats.numberCounts[7].count_ = 60;</span></a>
+<a name="253"><span class="lineNum">     253 </span><span class="lineCov">          1 :     snap.alltime.rollStats.numberCounts[6].count_ = 50;</span></a>
+<a name="254"><span class="lineNum">     254 </span><span class="lineCov">          1 :     snap.alltime.rollStats.pointNumberCounts[8].count_ = 5;</span></a>
+<a name="255"><span class="lineNum">     255 </span>            : </a>
+<a name="256"><span class="lineNum">     256 </span><span class="lineCov">          1 :     auto out = StatsReports::tableDice(snap, StatsView::AllTime);</span></a>
+<a name="257"><span class="lineNum">     257 </span>            : </a>
+<a name="258"><span class="lineNum">     258 </span><span class="lineCov">          1 :     auto titles = out.row(&quot;All Rolls (110)&quot;);</span></a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineCov">          1 :     REQUIRE(titles.size() == 2);</span></a>
+<a name="260"><span class="lineNum">     260 </span><span class="lineCov">          1 :     CHECK(titles[1] == &quot;While a Point Is On (5)&quot;);</span></a>
+<a name="261"><span class="lineNum">     261 </span>            : </a>
+<a name="262"><span class="lineNum">     262 </span><span class="lineCov">          1 :     auto heads = out.row(&quot;No.&quot;);</span></a>
+<a name="263"><span class="lineNum">     263 </span><span class="lineCov">          1 :     REQUIRE(heads.size() == 8);</span></a>
+<a name="264"><span class="lineNum">     264 </span><span class="lineCov">          1 :     CHECK(heads[1] == &quot;Count&quot;);</span></a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineCov">          1 :     CHECK(heads[2] == &quot;Actual&quot;);</span></a>
+<a name="266"><span class="lineNum">     266 </span><span class="lineCov">          1 :     CHECK(heads[3] == &quot;Exp'd&quot;);</span></a>
+<a name="267"><span class="lineNum">     267 </span><span class="lineCov">          1 : }</span></a>
+<a name="268"><span class="lineNum">     268 </span>            : </a>
+<a name="269"><span class="lineNum">     269 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table dice hard ways&quot;)</span></a>
+<a name="270"><span class="lineNum">     270 </span>            : {</a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="272"><span class="lineNum">     272 </span><span class="lineCov">          1 :     auto&amp; rs = snap.alltime.rollStats;</span></a>
+<a name="273"><span class="lineNum">     273 </span><span class="lineCov">          1 :     rs.hardwayCounts[6].wins.count_ = 3;</span></a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineCov">          1 :     rs.hardwayEasy[6].count_        = 5;</span></a>
+<a name="275"><span class="lineNum">     275 </span><span class="lineCov">          1 :     rs.hardwaySeven[6].count_       = 22;</span></a>
+<a name="276"><span class="lineNum">     276 </span>            : </a>
+<a name="277"><span class="lineNum">     277 </span><span class="lineCov">          1 :     auto out = StatsReports::tableDice(snap, StatsView::AllTime);</span></a>
+<a name="278"><span class="lineNum">     278 </span>            : </a>
+<a name="279"><span class="lineNum">     279 </span><span class="lineCov">          1 :     auto six = out.row(&quot;6&quot;);</span></a>
+<a name="280"><span class="lineNum">     280 </span><span class="lineCov">          1 :     REQUIRE(six.size() &gt;= 6);</span></a>
+<a name="281"><span class="lineNum">     281 </span><span class="lineCov">          1 :     CHECK(six[1] == &quot;3&quot;);</span></a>
+<a name="282"><span class="lineNum">     282 </span><span class="lineCov">          1 :     CHECK(six[2] == &quot;5&quot;);</span></a>
+<a name="283"><span class="lineNum">     283 </span><span class="lineCov">          1 :     CHECK(six[3] == &quot;22&quot;);</span></a>
+<a name="284"><span class="lineNum">     284 </span><span class="lineCov">          1 :     CHECK(six[4] == &quot;10.0%&quot;);        // 3 of 30</span></a>
+<a name="285"><span class="lineNum">     285 </span><span class="lineCov">          1 :     CHECK(six[5] == &quot;9.1%&quot;);         // 1 of 11 ways</span></a>
+<a name="286"><span class="lineNum">     286 </span>            : </a>
+<a name="287"><span class="lineNum">     287 </span><span class="lineCov">          1 :     auto four = out.row(&quot;4&quot;);</span></a>
+<a name="288"><span class="lineNum">     288 </span><span class="lineCov">          1 :     REQUIRE(four.size() &gt;= 6);</span></a>
+<a name="289"><span class="lineNum">     289 </span><span class="lineCov">          1 :     CHECK(four[1] == F::Dash);</span></a>
+<a name="290"><span class="lineNum">     290 </span><span class="lineCov">          1 :     CHECK(four[4] == F::Dash);</span></a>
+<a name="291"><span class="lineNum">     291 </span><span class="lineCov">          1 :     CHECK(four[5] == &quot;11.1%&quot;);       // 1 of 9 ways</span></a>
+<a name="292"><span class="lineNum">     292 </span><span class="lineCov">          1 : }</span></a>
+<a name="293"><span class="lineNum">     293 </span>            : </a>
+<a name="294"><span class="lineNum">     294 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table dice probabilities&quot;)</span></a>
+<a name="295"><span class="lineNum">     295 </span>            : {</a>
+<a name="296"><span class="lineNum">     296 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="297"><span class="lineNum">     297 </span><span class="lineCov">          1 :     auto out = StatsReports::tableDice(snap, StatsView::AllTime);</span></a>
+<a name="298"><span class="lineNum">     298 </span>            : </a>
+<a name="299"><span class="lineNum">     299 </span>            :     // How many cells anywhere on the screen have this text</a>
+<a name="300"><span class="lineNum">     300 </span><span class="lineCov">          4 :     auto occurrences = [&amp;out](const std::string&amp; text)</span></a>
+<a name="301"><span class="lineNum">     301 </span>            :     {</a>
+<a name="302"><span class="lineNum">     302 </span><span class="lineCov">          4 :         int n = 0;</span></a>
+<a name="303"><span class="lineNum">     303 </span><span class="lineCov">        112 :         for (const auto&amp; line : out.lines())</span></a>
+<a name="304"><span class="lineNum">     304 </span><span class="lineCov">        432 :             for (const auto&amp; cell : line.cells)</span></a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineCov">        324 :                 if (cell.text == text) n++;</span></a>
+<a name="306"><span class="lineNum">     306 </span><span class="lineCov">          4 :         return n;</span></a>
+<a name="307"><span class="lineNum">     307 </span><span class="lineCov">          1 :     };</span></a>
+<a name="308"><span class="lineNum">     308 </span>            : </a>
+<a name="309"><span class="lineNum">     309 </span><span class="lineCov">          3 :     CHECK(occurrences(&quot;6/36&quot;) == 1);     // Seven</span></a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineCov">          3 :     CHECK(occurrences(&quot;5/36&quot;) == 2);     // Six and eight</span></a>
+<a name="311"><span class="lineNum">     311 </span><span class="lineCov">          3 :     CHECK(occurrences(&quot;1/36&quot;) == 2);     // Two and twelve</span></a>
+<a name="312"><span class="lineNum">     312 </span><span class="lineCov">          3 :     CHECK(occurrences(&quot;Sum&quot;)  == 1);</span></a>
+<a name="313"><span class="lineNum">     313 </span><span class="lineCov">          1 : }</span></a>
+<a name="314"><span class="lineNum">     314 </span>            : </a>
+<a name="315"><span class="lineNum">     315 </span>            : namespace {</a>
+<a name="316"><span class="lineNum">     316 </span>            : </a>
+<a name="317"><span class="lineNum">     317 </span>            : // The text of the cell after the one with this label, anywhere on the screen.</a>
+<a name="318"><span class="lineNum">     318 </span>            : std::string</a>
+<a name="319"><span class="lineNum">     319 </span><span class="lineCov">         10 : after(const StatsLines&amp; out, const std::string&amp; label)</span></a>
+<a name="320"><span class="lineNum">     320 </span>            : {</a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineCov">        165 :     for (const auto&amp; line : out.lines())</span></a>
+<a name="322"><span class="lineNum">     322 </span>            :     {</a>
+<a name="323"><span class="lineNum">     323 </span><span class="lineCov">        603 :         for (std::size_t i = 0; i + 1 &lt; line.cells.size(); i++)</span></a>
+<a name="324"><span class="lineNum">     324 </span>            :         {</a>
+<a name="325"><span class="lineNum">     325 </span><span class="lineCov">        448 :             if (line.cells[i].text == label) return line.cells[i + 1].text;</span></a>
+<a name="326"><span class="lineNum">     326 </span>            :         }</a>
+<a name="327"><span class="lineNum">     327 </span>            :     }</a>
+<a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 :     return {};</span></a>
+<a name="329"><span class="lineNum">     329 </span>            : }</a>
+<a name="330"><span class="lineNum">     330 </span>            : </a>
+<a name="331"><span class="lineNum">     331 </span>            : void</a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineCov">          2 : fillStreaks(Craps::RollStats&amp; rs)</span></a>
+<a name="333"><span class="lineNum">     333 </span>            : {</a>
+<a name="334"><span class="lineNum">     334 </span><span class="lineCov">         10 :     for (int i = 0; i &lt; 4; i++)  rs.numberCounts[6].bump();</span></a>
+<a name="335"><span class="lineNum">     335 </span><span class="lineCov">          2 :     rs.numberCounts[6].disarm();</span></a>
+<a name="336"><span class="lineNum">     336 </span><span class="lineCov">          6 :     for (int i = 0; i &lt; 2; i++)  rs.numberCounts[6].bump();    // Now 2</span></a>
+<a name="337"><span class="lineNum">     337 </span><span class="lineCov">         26 :     for (int i = 0; i &lt; 12; i++) rs.droughts[7].bump();</span></a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineCov">         52 :     for (int i = 0; i &lt; 25; i++) rs.shooterCounts.bump();</span></a>
+<a name="339"><span class="lineNum">     339 </span><span class="lineCov">          8 :     for (int i = 0; i &lt; 3; i++)  rs.hardwayCounts[8].wins.bump();</span></a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineCov">         12 :     for (int i = 0; i &lt; 5; i++)  rs.passLineWins.bump();</span></a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineCov">          2 : }</span></a>
+<a name="342"><span class="lineNum">     342 </span>            : </a>
+<a name="343"><span class="lineNum">     343 </span>            : } // namespace</a>
+<a name="344"><span class="lineNum">     344 </span>            : </a>
+<a name="345"><span class="lineNum">     345 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table streaks of the session show the streak in progress&quot;)</span></a>
+<a name="346"><span class="lineNum">     346 </span>            : {</a>
+<a name="347"><span class="lineNum">     347 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">          1 :     fillStreaks(snap.session.rollStats);</span></a>
+<a name="349"><span class="lineNum">     349 </span>            : </a>
+<a name="350"><span class="lineNum">     350 </span><span class="lineCov">          1 :     auto out = StatsReports::tableStreaks(snap, StatsView::Session);</span></a>
+<a name="351"><span class="lineNum">     351 </span>            : </a>
+<a name="352"><span class="lineNum">     352 </span><span class="lineCov">          1 :     auto six = out.row(&quot;6&quot;);</span></a>
+<a name="353"><span class="lineNum">     353 </span><span class="lineCov">          1 :     REQUIRE(six.size() &gt;= 5);</span></a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineCov">          1 :     CHECK(six[1] == &quot;4&quot;);            // Longest run</span></a>
+<a name="355"><span class="lineNum">     355 </span><span class="lineCov">          1 :     CHECK(six[2] == &quot;2&quot;);            // Now</span></a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineCov">          1 :     CHECK(six[3] == F::Dash);        // No drought of sixes counted</span></a>
+<a name="357"><span class="lineNum">     357 </span><span class="lineCov">          1 :     CHECK(six[4] == F::Dash);</span></a>
+<a name="358"><span class="lineNum">     358 </span>            : </a>
+<a name="359"><span class="lineNum">     359 </span><span class="lineCov">          1 :     auto seven = out.row(&quot;7&quot;);</span></a>
+<a name="360"><span class="lineNum">     360 </span><span class="lineCov">          1 :     REQUIRE(seven.size() &gt;= 5);</span></a>
+<a name="361"><span class="lineNum">     361 </span><span class="lineCov">          1 :     CHECK(seven[3] == &quot;12&quot;);</span></a>
+<a name="362"><span class="lineNum">     362 </span><span class="lineCov">          1 :     CHECK(seven[4] == &quot;12&quot;);</span></a>
+<a name="363"><span class="lineNum">     363 </span>            : </a>
+<a name="364"><span class="lineNum">     364 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Most rolls by one shooter&quot;) == &quot;25&quot;);</span></a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Hard 8 wins in a row&quot;)      == &quot;3&quot;);</span></a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Hard 4 wins in a row&quot;)      == F::Dash);</span></a>
+<a name="367"><span class="lineNum">     367 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Wins in a row&quot;)             == &quot;5&quot;);     // Pass Line</span></a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineCov">          1 : }</span></a>
+<a name="369"><span class="lineNum">     369 </span>            : </a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table streaks of all time have no streak in progress&quot;)</span></a>
+<a name="371"><span class="lineNum">     371 </span>            : {</a>
+<a name="372"><span class="lineNum">     372 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="373"><span class="lineNum">     373 </span><span class="lineCov">          1 :     fillStreaks(snap.alltime.rollStats);</span></a>
+<a name="374"><span class="lineNum">     374 </span>            : </a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineCov">          1 :     auto out = StatsReports::tableStreaks(snap, StatsView::AllTime);</span></a>
+<a name="376"><span class="lineNum">     376 </span>            : </a>
+<a name="377"><span class="lineNum">     377 </span><span class="lineCov">          1 :     auto six = out.row(&quot;6&quot;);</span></a>
+<a name="378"><span class="lineNum">     378 </span><span class="lineCov">          1 :     REQUIRE(six.size() &gt;= 3);</span></a>
+<a name="379"><span class="lineNum">     379 </span><span class="lineCov">          1 :     CHECK(six[1] == &quot;4&quot;);</span></a>
+<a name="380"><span class="lineNum">     380 </span><span class="lineCov">          1 :     CHECK(six[2] == F::Dash);        // The drought, not Now</span></a>
+<a name="381"><span class="lineNum">     381 </span>            : </a>
+<a name="382"><span class="lineNum">     382 </span><span class="lineCov">          1 :     auto seven = out.row(&quot;7&quot;);</span></a>
+<a name="383"><span class="lineNum">     383 </span><span class="lineCov">          1 :     REQUIRE(seven.size() &gt;= 3);</span></a>
+<a name="384"><span class="lineNum">     384 </span><span class="lineCov">          1 :     CHECK(seven[2] == &quot;12&quot;);</span></a>
+<a name="385"><span class="lineNum">     385 </span>            : </a>
+<a name="386"><span class="lineNum">     386 </span>            :     // Column heads: Number, Longest run, Longest drought, no Now</a>
+<a name="387"><span class="lineNum">     387 </span><span class="lineCov">          1 :     auto heads = out.row(&quot;Number&quot;);</span></a>
+<a name="388"><span class="lineNum">     388 </span><span class="lineCov">          1 :     REQUIRE(heads.size() &gt;= 3);</span></a>
+<a name="389"><span class="lineNum">     389 </span><span class="lineCov">          1 :     CHECK(heads[1] == &quot;Longest run&quot;);</span></a>
+<a name="390"><span class="lineNum">     390 </span><span class="lineCov">          1 :     CHECK(heads[2] == &quot;Longest drought&quot;);</span></a>
+<a name="391"><span class="lineNum">     391 </span><span class="lineCov">          1 : }</span></a>
+<a name="392"><span class="lineNum">     392 </span>            : </a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table streaks of a table not in play has a note in the session view&quot;)</span></a>
+<a name="394"><span class="lineNum">     394 </span>            : {</a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="396"><span class="lineNum">     396 </span><span class="lineCov">          1 :     snap.fromFile = true;</span></a>
+<a name="397"><span class="lineNum">     397 </span><span class="lineCov">          1 :     auto out = StatsReports::tableStreaks(snap, StatsView::Session);</span></a>
+<a name="398"><span class="lineNum">     398 </span><span class="lineCov">          1 :     REQUIRE(out.size() &gt; 0);</span></a>
+<a name="399"><span class="lineNum">     399 </span><span class="lineCov">          1 :     CHECK(out.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="400"><span class="lineNum">     400 </span>            : </a>
+<a name="401"><span class="lineNum">     401 </span><span class="lineCov">          1 :     auto heads = out.row(&quot;Number&quot;);</span></a>
+<a name="402"><span class="lineNum">     402 </span><span class="lineCov">          1 :     REQUIRE(heads.size() &gt;= 3);</span></a>
+<a name="403"><span class="lineNum">     403 </span><span class="lineCov">          1 :     CHECK(heads[2] == &quot;Longest drought&quot;);    // No Now column</span></a>
+<a name="404"><span class="lineNum">     404 </span><span class="lineCov">          1 : }</span></a>
+<a name="405"><span class="lineNum">     405 </span>            : </a>
+<a name="406"><span class="lineNum">     406 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table dice of a table not in play has a note in the session view&quot;)</span></a>
+<a name="407"><span class="lineNum">     407 </span>            : {</a>
+<a name="408"><span class="lineNum">     408 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot snap;</span></a>
+<a name="409"><span class="lineNum">     409 </span><span class="lineCov">          1 :     snap.fromFile = true;</span></a>
+<a name="410"><span class="lineNum">     410 </span><span class="lineCov">          1 :     auto out = StatsReports::tableDice(snap, StatsView::Session);</span></a>
+<a name="411"><span class="lineNum">     411 </span><span class="lineCov">          1 :     REQUIRE(out.size() &gt; 0);</span></a>
+<a name="412"><span class="lineNum">     412 </span><span class="lineCov">          1 :     CHECK(out.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="413"><span class="lineNum">     413 </span><span class="lineCov">          1 : }</span></a>
+<a name="414"><span class="lineNum">     414 </span>            : </a>
+<a name="415"><span class="lineNum">     415 </span>            : //----------------------------------------------------------------</a>
+<a name="416"><span class="lineNum">     416 </span>            : </a>
+<a name="417"><span class="lineNum">     417 </span>            : namespace {</a>
+<a name="418"><span class="lineNum">     418 </span>            : </a>
+<a name="419"><span class="lineNum">     419 </span>            : RollEntry</a>
+<a name="420"><span class="lineNum">     420 </span><span class="lineCov">        118 : roll(unsigned d1, unsigned d2, bool sevenOut = false, bool passWin = false,</span></a>
+<a name="421"><span class="lineNum">     421 </span>            :      bool point = false)</a>
+<a name="422"><span class="lineNum">     422 </span>            : {</a>
+<a name="423"><span class="lineNum">     423 </span><span class="lineCov">        118 :     RollEntry r;</span></a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineCov">        118 :     r.d1 = d1;</span></a>
+<a name="425"><span class="lineNum">     425 </span><span class="lineCov">        118 :     r.d2 = d2;</span></a>
+<a name="426"><span class="lineNum">     426 </span><span class="lineCov">        118 :     r.sevenOut = sevenOut;</span></a>
+<a name="427"><span class="lineNum">     427 </span><span class="lineCov">        118 :     r.passLineWinner = passWin;</span></a>
+<a name="428"><span class="lineNum">     428 </span><span class="lineCov">        118 :     r.point = point;</span></a>
+<a name="429"><span class="lineNum">     429 </span><span class="lineCov">        118 :     return r;</span></a>
+<a name="430"><span class="lineNum">     430 </span>            : }</a>
+<a name="431"><span class="lineNum">     431 </span>            : </a>
+<a name="432"><span class="lineNum">     432 </span>            : // The first cell with this text, anywhere on the screen</a>
+<a name="433"><span class="lineNum">     433 </span>            : const StatsCell*</a>
+<a name="434"><span class="lineNum">     434 </span><span class="lineCov">          5 : findCell(const StatsLines&amp; out, const std::string&amp; text)</span></a>
+<a name="435"><span class="lineNum">     435 </span>            : {</a>
+<a name="436"><span class="lineNum">     436 </span><span class="lineCov">         26 :     for (const auto&amp; line : out.lines())</span></a>
+<a name="437"><span class="lineNum">     437 </span><span class="lineCov">         63 :         for (const auto&amp; cell : line.cells)</span></a>
+<a name="438"><span class="lineNum">     438 </span><span class="lineCov">         42 :             if (cell.text == text) return &amp;cell;</span></a>
+<a name="439"><span class="lineNum">     439 </span><span class="lineNoCov">          0 :     return nullptr;</span></a>
+<a name="440"><span class="lineNum">     440 </span>            : }</a>
+<a name="441"><span class="lineNum">     441 </span>            : </a>
+<a name="442"><span class="lineNum">     442 </span>            : bool</a>
+<a name="443"><span class="lineNum">     443 </span><span class="lineCov">          4 : anyCellContains(const StatsLines&amp; out, const std::string&amp; part)</span></a>
+<a name="444"><span class="lineNum">     444 </span>            : {</a>
+<a name="445"><span class="lineNum">     445 </span><span class="lineCov">        110 :     for (const auto&amp; line : out.lines())</span></a>
+<a name="446"><span class="lineNum">     446 </span><span class="lineCov">        580 :         for (const auto&amp; cell : line.cells)</span></a>
+<a name="447"><span class="lineNum">     447 </span><span class="lineCov">        474 :             if (cell.text.find(part) != std::string::npos) return true;</span></a>
+<a name="448"><span class="lineNum">     448 </span><span class="lineNoCov">          0 :     return false;</span></a>
+<a name="449"><span class="lineNum">     449 </span>            : }</a>
+<a name="450"><span class="lineNum">     450 </span>            : </a>
+<a name="451"><span class="lineNum">     451 </span>            : // Newest first: 7 2 7 4 12 7 10 3 7 7</a>
+<a name="452"><span class="lineNum">     452 </span>            : std::deque&lt;RollEntry&gt;</a>
+<a name="453"><span class="lineNum">     453 </span><span class="lineCov">          6 : tenRolls()</span></a>
+<a name="454"><span class="lineNum">     454 </span>            : {</a>
+<a name="455"><span class="lineNum">     455 </span><span class="lineCov">          6 :     return {roll(3, 4, true), roll(1, 1), roll(3, 4), roll(2, 2),</span></a>
+<a name="456"><span class="lineNum">     456 </span><span class="lineCov">          6 :             roll(6, 6),       roll(3, 4), roll(5, 5, false, false, true),</span></a>
+<a name="457"><span class="lineNum">     457 </span><span class="lineCov">         18 :             roll(1, 2),       roll(3, 4), roll(4, 3, false, true)};</span></a>
+<a name="458"><span class="lineNum">     458 </span>            : }</a>
+<a name="459"><span class="lineNum">     459 </span>            : </a>
+<a name="460"><span class="lineNum">     460 </span>            : } // namespace</a>
+<a name="461"><span class="lineNum">     461 </span>            : </a>
+<a name="462"><span class="lineNum">     462 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history notes when there is nothing to show&quot;)</span></a>
+<a name="463"><span class="lineNum">     463 </span>            : {</a>
+<a name="464"><span class="lineNum">     464 </span><span class="lineCov">          1 :     std::deque&lt;RollEntry&gt; none;</span></a>
+<a name="465"><span class="lineNum">     465 </span>            : </a>
+<a name="466"><span class="lineNum">     466 </span><span class="lineCov">          1 :     auto allTime = StatsReports::rollHistory(tenRolls(), true, StatsView::AllTime);</span></a>
+<a name="467"><span class="lineNum">     467 </span><span class="lineCov">          1 :     REQUIRE(allTime.size() == 1);</span></a>
+<a name="468"><span class="lineNum">     468 </span><span class="lineCov">          1 :     CHECK(allTime.lines()[0].text.find(&quot;current session&quot;) != std::string::npos);</span></a>
+<a name="469"><span class="lineNum">     469 </span>            : </a>
+<a name="470"><span class="lineNum">     470 </span><span class="lineCov">          1 :     auto notInPlay = StatsReports::rollHistory(tenRolls(), false, StatsView::Session);</span></a>
+<a name="471"><span class="lineNum">     471 </span><span class="lineCov">          1 :     REQUIRE(notInPlay.size() == 1);</span></a>
+<a name="472"><span class="lineNum">     472 </span><span class="lineCov">          1 :     CHECK(notInPlay.lines()[0].text.find(&quot;table in play&quot;) != std::string::npos);</span></a>
+<a name="473"><span class="lineNum">     473 </span>            : </a>
+<a name="474"><span class="lineNum">     474 </span><span class="lineCov">          1 :     auto empty = StatsReports::rollHistory(none, true, StatsView::Session);</span></a>
+<a name="475"><span class="lineNum">     475 </span><span class="lineCov">          1 :     REQUIRE(empty.size() == 1);</span></a>
+<a name="476"><span class="lineNum">     476 </span><span class="lineCov">          1 :     CHECK(empty.lines()[0].text.find(&quot;No rolls&quot;) != std::string::npos);</span></a>
+<a name="477"><span class="lineNum">     477 </span><span class="lineCov">          1 : }</span></a>
+<a name="478"><span class="lineNum">     478 </span>            : </a>
+<a name="479"><span class="lineNum">     479 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history grid cells and their colors&quot;)</span></a>
+<a name="480"><span class="lineNum">     480 </span>            : {</a>
+<a name="481"><span class="lineNum">     481 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);</span></a>
+<a name="482"><span class="lineNum">     482 </span>            : </a>
+<a name="483"><span class="lineNum">     483 </span>            :     // The newest roll is the first cell, and it was a seven out</a>
+<a name="484"><span class="lineNum">     484 </span><span class="lineCov">          1 :     const StatsCell* newest = findCell(out, &quot;7(3,4)&quot;);</span></a>
+<a name="485"><span class="lineNum">     485 </span><span class="lineCov">          1 :     REQUIRE(newest != nullptr);</span></a>
+<a name="486"><span class="lineNum">     486 </span><span class="lineCov">          1 :     CHECK(newest-&gt;style == StatsStyle::RollSevenOut);</span></a>
+<a name="487"><span class="lineNum">     487 </span>            : </a>
+<a name="488"><span class="lineNum">     488 </span><span class="lineCov">          1 :     const StatsCell* point = findCell(out, &quot;10(5,5)&quot;);</span></a>
+<a name="489"><span class="lineNum">     489 </span><span class="lineCov">          1 :     REQUIRE(point != nullptr);</span></a>
+<a name="490"><span class="lineNum">     490 </span><span class="lineCov">          1 :     CHECK(point-&gt;style == StatsStyle::RollPoint);</span></a>
+<a name="491"><span class="lineNum">     491 </span>            : </a>
+<a name="492"><span class="lineNum">     492 </span><span class="lineCov">          1 :     const StatsCell* win = findCell(out, &quot;7(4,3)&quot;);</span></a>
+<a name="493"><span class="lineNum">     493 </span><span class="lineCov">          1 :     REQUIRE(win != nullptr);</span></a>
+<a name="494"><span class="lineNum">     494 </span><span class="lineCov">          1 :     CHECK(win-&gt;style == StatsStyle::RollPassWin);</span></a>
+<a name="495"><span class="lineNum">     495 </span>            : </a>
+<a name="496"><span class="lineNum">     496 </span><span class="lineCov">          1 :     const StatsCell* plain = findCell(out, &quot;2(1,1)&quot;);</span></a>
+<a name="497"><span class="lineNum">     497 </span><span class="lineCov">          1 :     REQUIRE(plain != nullptr);</span></a>
+<a name="498"><span class="lineNum">     498 </span><span class="lineCov">          1 :     CHECK(plain-&gt;style == StatsStyle::Plain);</span></a>
+<a name="499"><span class="lineNum">     499 </span><span class="lineCov">          1 : }</span></a>
+<a name="500"><span class="lineNum">     500 </span>            : </a>
+<a name="501"><span class="lineNum">     501 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history reads down a column then across&quot;)</span></a>
+<a name="502"><span class="lineNum">     502 </span>            : {</a>
+<a name="503"><span class="lineNum">     503 </span><span class="lineCov">          1 :     std::deque&lt;RollEntry&gt; rolls;</span></a>
+<a name="504"><span class="lineNum">     504 </span><span class="lineCov">         21 :     for (unsigned i = 0; i &lt; 20; i++) rolls.push_back(roll(1 + i % 6, 1));</span></a>
+<a name="505"><span class="lineNum">     505 </span>            : </a>
+<a name="506"><span class="lineNum">     506 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(rolls, true, StatsView::Session);</span></a>
+<a name="507"><span class="lineNum">     507 </span>            : </a>
+<a name="508"><span class="lineNum">     508 </span>            :     // Roll 0 is the top of column 0. Roll 15 is the top of column 1.</a>
+<a name="509"><span class="lineNum">     509 </span><span class="lineCov">          1 :     const StatsCell* first = findCell(out, &quot;2(1,1)&quot;);        // Roll 0</span></a>
+<a name="510"><span class="lineNum">     510 </span><span class="lineCov">          1 :     REQUIRE(first != nullptr);</span></a>
+<a name="511"><span class="lineNum">     511 </span><span class="lineCov">          1 :     CHECK(first-&gt;col == 8);</span></a>
+<a name="512"><span class="lineNum">     512 </span>            : </a>
+<a name="513"><span class="lineNum">     513 </span><span class="lineCov">          1 :     const StatsLine* gridTop = nullptr;</span></a>
+<a name="514"><span class="lineNum">     514 </span><span class="lineCov">          2 :     for (const auto&amp; line : out.lines())</span></a>
+<a name="515"><span class="lineNum">     515 </span><span class="lineCov">          4 :         if (line.kind == StatsLine::Kind::Cells &amp;&amp; line.cells.size() &gt;= 2 &amp;&amp;</span></a>
+<a name="516"><span class="lineNum">     516 </span><span class="lineCov">          3 :             line.cells[0].text == &quot;2(1,1)&quot;) { gridTop = &amp;line; break; }</span></a>
+<a name="517"><span class="lineNum">     517 </span><span class="lineCov">          1 :     REQUIRE(gridTop != nullptr);</span></a>
+<a name="518"><span class="lineNum">     518 </span><span class="lineCov">          1 :     CHECK(gridTop-&gt;cells[1].col == 18);                       // Next column</span></a>
+<a name="519"><span class="lineNum">     519 </span><span class="lineCov">          1 :     CHECK(gridTop-&gt;cells[1].text == &quot;5(4,1)&quot;);           // Roll 15</span></a>
+<a name="520"><span class="lineNum">     520 </span><span class="lineCov">          1 : }</span></a>
+<a name="521"><span class="lineNum">     521 </span>            : </a>
+<a name="522"><span class="lineNum">     522 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history distribution, deviation and last seen&quot;)</span></a>
+<a name="523"><span class="lineNum">     523 </span>            : {</a>
+<a name="524"><span class="lineNum">     524 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);</span></a>
+<a name="525"><span class="lineNum">     525 </span>            : </a>
+<a name="526"><span class="lineNum">     526 </span><span class="lineCov">          1 :     auto seven = out.row(&quot;7&quot;);</span></a>
+<a name="527"><span class="lineNum">     527 </span><span class="lineCov">          1 :     REQUIRE(seven.size() &gt;= 7);</span></a>
+<a name="528"><span class="lineNum">     528 </span><span class="lineCov">          1 :     CHECK(seven[2] == &quot;5&quot;);              // Count</span></a>
+<a name="529"><span class="lineNum">     529 </span><span class="lineCov">          1 :     CHECK(seven[3] == &quot;50.0%&quot;);          // Actual</span></a>
+<a name="530"><span class="lineNum">     530 </span><span class="lineCov">          1 :     CHECK(seven[4] == &quot;16.7%&quot;);          // Expected</span></a>
+<a name="531"><span class="lineNum">     531 </span><span class="lineCov">          1 :     CHECK(seven[5] == &quot;+33.3&quot;);          // Deviation</span></a>
+<a name="532"><span class="lineNum">     532 </span><span class="lineCov">          1 :     CHECK(seven[6] == &quot;now&quot;);</span></a>
+<a name="533"><span class="lineNum">     533 </span>            : </a>
+<a name="534"><span class="lineNum">     534 </span><span class="lineCov">          1 :     auto two = out.row(&quot;2&quot;);</span></a>
+<a name="535"><span class="lineNum">     535 </span><span class="lineCov">          1 :     REQUIRE(two.size() &gt;= 7);</span></a>
+<a name="536"><span class="lineNum">     536 </span><span class="lineCov">          1 :     CHECK(two[2] == &quot;1&quot;);</span></a>
+<a name="537"><span class="lineNum">     537 </span><span class="lineCov">          1 :     CHECK(two[5] == &quot;+7.2&quot;);</span></a>
+<a name="538"><span class="lineNum">     538 </span><span class="lineCov">          1 :     CHECK(two[6] == &quot;1 ago&quot;);</span></a>
+<a name="539"><span class="lineNum">     539 </span>            : </a>
+<a name="540"><span class="lineNum">     540 </span><span class="lineCov">          1 :     auto twelve = out.row(&quot;12&quot;);</span></a>
+<a name="541"><span class="lineNum">     541 </span><span class="lineCov">          1 :     REQUIRE(twelve.size() &gt;= 7);</span></a>
+<a name="542"><span class="lineNum">     542 </span><span class="lineCov">          1 :     CHECK(twelve[6] == &quot;4 ago&quot;);</span></a>
+<a name="543"><span class="lineNum">     543 </span>            : </a>
+<a name="544"><span class="lineNum">     544 </span><span class="lineCov">          1 :     auto nine = out.row(&quot;9&quot;);</span></a>
+<a name="545"><span class="lineNum">     545 </span><span class="lineCov">          1 :     REQUIRE(nine.size() &gt;= 7);</span></a>
+<a name="546"><span class="lineNum">     546 </span><span class="lineCov">          1 :     CHECK(nine[2] == F::Dash);           // Never rolled</span></a>
+<a name="547"><span class="lineNum">     547 </span><span class="lineCov">          1 :     CHECK(nine[6] == F::Dash);</span></a>
+<a name="548"><span class="lineNum">     548 </span><span class="lineCov">          1 :     CHECK(nine[5] == &quot;-11.1&quot;);           // 0.0 against 11.1</span></a>
+<a name="549"><span class="lineNum">     549 </span><span class="lineCov">          1 : }</span></a>
+<a name="550"><span class="lineNum">     550 </span>            : </a>
+<a name="551"><span class="lineNum">     551 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history summary counts&quot;)</span></a>
+<a name="552"><span class="lineNum">     552 </span>            : {</a>
+<a name="553"><span class="lineNum">     553 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);</span></a>
+<a name="554"><span class="lineNum">     554 </span>            : </a>
+<a name="555"><span class="lineNum">     555 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Rolls shown&quot;)    == &quot;10&quot;);</span></a>
+<a name="556"><span class="lineNum">     556 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Seven-outs&quot;)     == &quot;1&quot;);</span></a>
+<a name="557"><span class="lineNum">     557 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Pass line wins&quot;) == &quot;1&quot;);</span></a>
+<a name="558"><span class="lineNum">     558 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Points set&quot;)     == &quot;1&quot;);</span></a>
+<a name="559"><span class="lineNum">     559 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Most rolled&quot;)    == &quot;7 (5)&quot;);</span></a>
+<a name="560"><span class="lineNum">     560 </span><span class="lineCov">          1 : }</span></a>
+<a name="561"><span class="lineNum">     561 </span>            : </a>
+<a name="562"><span class="lineNum">     562 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history says there are too few rolls to judge fairness&quot;)</span></a>
+<a name="563"><span class="lineNum">     563 </span>            : {</a>
+<a name="564"><span class="lineNum">     564 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(tenRolls(), true, StatsView::Session);</span></a>
+<a name="565"><span class="lineNum">     565 </span><span class="lineCov">          3 :     CHECK(anyCellContains(out, &quot;Too few rolls to judge&quot;));</span></a>
+<a name="566"><span class="lineNum">     566 </span><span class="lineCov">          1 : }</span></a>
+<a name="567"><span class="lineNum">     567 </span>            : </a>
+<a name="568"><span class="lineNum">     568 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history fair dice and unfair dice&quot;)</span></a>
+<a name="569"><span class="lineNum">     569 </span>            : {</a>
+<a name="570"><span class="lineNum">     570 </span>            :     // Every way two dice can fall once: exactly as expected</a>
+<a name="571"><span class="lineNum">     571 </span><span class="lineCov">          1 :     std::deque&lt;RollEntry&gt; fair;</span></a>
+<a name="572"><span class="lineNum">     572 </span><span class="lineCov">          7 :     for (unsigned a = 1; a &lt;= 6; a++)</span></a>
+<a name="573"><span class="lineNum">     573 </span><span class="lineCov">         42 :         for (unsigned b = 1; b &lt;= 6; b++) fair.push_back(roll(a, b));</span></a>
+<a name="574"><span class="lineNum">     574 </span>            : </a>
+<a name="575"><span class="lineNum">     575 </span><span class="lineCov">          1 :     auto fairOut = StatsReports::rollHistory(fair, true, StatsView::Session);</span></a>
+<a name="576"><span class="lineNum">     576 </span><span class="lineCov">          3 :     CHECK(anyCellContains(fairOut, &quot;Chi-square 0.0&quot;));</span></a>
+<a name="577"><span class="lineNum">     577 </span><span class="lineCov">          3 :     CHECK(anyCellContains(fairOut, &quot;normal variation&quot;));</span></a>
+<a name="578"><span class="lineNum">     578 </span>            : </a>
+<a name="579"><span class="lineNum">     579 </span>            :     // Thirty-six sixes</a>
+<a name="580"><span class="lineNum">     580 </span><span class="lineCov">          1 :     std::deque&lt;RollEntry&gt; stuck(36, roll(6, 6));</span></a>
+<a name="581"><span class="lineNum">     581 </span><span class="lineCov">          1 :     auto stuckOut = StatsReports::rollHistory(stuck, true, StatsView::Session);</span></a>
+<a name="582"><span class="lineNum">     582 </span><span class="lineCov">          3 :     CHECK(anyCellContains(stuckOut, &quot;unusual&quot;));</span></a>
+<a name="583"><span class="lineNum">     583 </span><span class="lineCov">          1 : }</span></a>
+<a name="584"><span class="lineNum">     584 </span>            : </a>
+<a name="585"><span class="lineNum">     585 </span><span class="lineCov">          1 : TEST_CASE(&quot;Roll history fills at most the screen&quot;)</span></a>
+<a name="586"><span class="lineNum">     586 </span>            : {</a>
+<a name="587"><span class="lineNum">     587 </span><span class="lineCov">          1 :     std::deque&lt;RollEntry&gt; many(RollLog::Capacity, roll(3, 4));</span></a>
+<a name="588"><span class="lineNum">     588 </span><span class="lineCov">          1 :     auto out = StatsReports::rollHistory(many, true, StatsView::Session);</span></a>
+<a name="589"><span class="lineNum">     589 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="590"><span class="lineNum">     590 </span><span class="lineCov">          3 :     CHECK(after(out, &quot;Rolls shown&quot;) == &quot;120&quot;);</span></a>
+<a name="591"><span class="lineNum">     591 </span><span class="lineCov">          1 : }</span></a>
+<a name="592"><span class="lineNum">     592 </span>            : </a>
+<a name="593"><span class="lineNum">     593 </span>            : //----------------------------------------------------------------</a>
+<a name="594"><span class="lineNum">     594 </span>            : </a>
+<a name="595"><span class="lineNum">     595 </span>            : namespace {</a>
+<a name="596"><span class="lineNum">     596 </span>            : </a>
+<a name="597"><span class="lineNum">     597 </span>            : // Indexes of a repeaters row: number, zero, hits 1 to 9, 10+, runs, avg, best</a>
+<a name="598"><span class="lineNum">     598 </span>            : constexpr std::size_t IxZero = 1, IxOne = 2, IxTwo = 3, IxTen = 11,</a>
+<a name="599"><span class="lineNum">     599 </span>            :                       IxRuns = 12, IxAvg = 13, IxBest = 14;</a>
+<a name="600"><span class="lineNum">     600 </span>            : </a>
+<a name="601"><span class="lineNum">     601 </span>            : void</a>
+<a name="602"><span class="lineNum">     602 </span><span class="lineCov">         11 : hitRun(Craps::Repeaters&amp; r, unsigned number, unsigned hits)</span></a>
+<a name="603"><span class="lineNum">     603 </span>            : {</a>
+<a name="604"><span class="lineNum">     604 </span><span class="lineCov">         42 :     for (unsigned k = 0; k &lt; hits; k++) r.hit(number);</span></a>
+<a name="605"><span class="lineNum">     605 </span><span class="lineCov">         11 :     r.endRun();</span></a>
+<a name="606"><span class="lineNum">     606 </span><span class="lineCov">         11 : }</span></a>
+<a name="607"><span class="lineNum">     607 </span>            : </a>
+<a name="608"><span class="lineNum">     608 </span>            : } // namespace</a>
+<a name="609"><span class="lineNum">     609 </span>            : </a>
+<a name="610"><span class="lineNum">     610 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters rows count runs by hits&quot;)</span></a>
+<a name="611"><span class="lineNum">     611 </span>            : {</a>
+<a name="612"><span class="lineNum">     612 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="613"><span class="lineNum">     613 </span><span class="lineCov">          1 :     auto&amp; pr = s.alltime.rollStats.pointRepeaters;</span></a>
+<a name="614"><span class="lineNum">     614 </span><span class="lineCov">          1 :     hitRun(pr, 6, 1);</span></a>
+<a name="615"><span class="lineNum">     615 </span><span class="lineCov">          1 :     hitRun(pr, 6, 1);</span></a>
+<a name="616"><span class="lineNum">     616 </span><span class="lineCov">          1 :     hitRun(pr, 6, 3);</span></a>
+<a name="617"><span class="lineNum">     617 </span><span class="lineCov">          1 :     hitRun(pr, 6, 12);</span></a>
+<a name="618"><span class="lineNum">     618 </span>            : </a>
+<a name="619"><span class="lineNum">     619 </span><span class="lineCov">          1 :     auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);</span></a>
+<a name="620"><span class="lineNum">     620 </span><span class="lineCov">          1 :     const auto rows = out.rows(&quot;6&quot;);</span></a>
+<a name="621"><span class="lineNum">     621 </span><span class="lineCov">          1 :     REQUIRE(rows.size() == 2);           // Point block, then place block</span></a>
+<a name="622"><span class="lineNum">     622 </span><span class="lineCov">          1 :     const auto&amp; r = rows[0];</span></a>
+<a name="623"><span class="lineNum">     623 </span><span class="lineCov">          1 :     REQUIRE(r.size() == 15);</span></a>
+<a name="624"><span class="lineNum">     624 </span><span class="lineCov">          1 :     CHECK(r[IxOne]  == &quot;2&quot;);</span></a>
+<a name="625"><span class="lineNum">     625 </span><span class="lineCov">          1 :     CHECK(r[IxTwo]  == F::countOrDash(0));</span></a>
+<a name="626"><span class="lineNum">     626 </span><span class="lineCov">          1 :     CHECK(r[4]      == &quot;1&quot;);             // 3 hits</span></a>
+<a name="627"><span class="lineNum">     627 </span><span class="lineCov">          1 :     CHECK(r[IxTen]  == &quot;1&quot;);             // 12 hits is 10+</span></a>
+<a name="628"><span class="lineNum">     628 </span><span class="lineCov">          1 :     CHECK(r[IxRuns] == &quot;4&quot;);</span></a>
+<a name="629"><span class="lineNum">     629 </span><span class="lineCov">          1 :     CHECK(r[IxAvg]  == F::ratio(17, 4));</span></a>
+<a name="630"><span class="lineNum">     630 </span><span class="lineCov">          1 :     CHECK(r[IxBest] == &quot;12&quot;);</span></a>
+<a name="631"><span class="lineNum">     631 </span><span class="lineCov">          1 :     CHECK(r[IxZero] == &quot;&quot;);              // Point repeaters have no zeros</span></a>
+<a name="632"><span class="lineNum">     632 </span><span class="lineCov">          1 : }</span></a>
+<a name="633"><span class="lineNum">     633 </span>            : </a>
+<a name="634"><span class="lineNum">     634 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters list every number but seven in the point block&quot;)</span></a>
+<a name="635"><span class="lineNum">     635 </span>            : {</a>
+<a name="636"><span class="lineNum">     636 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="637"><span class="lineNum">     637 </span><span class="lineCov">          1 :     auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);</span></a>
+<a name="638"><span class="lineNum">     638 </span><span class="lineCov">          3 :     CHECK(out.rows(&quot;7&quot;).empty());</span></a>
+<a name="639"><span class="lineNum">     639 </span><span class="lineCov">          3 :     CHECK(out.rows(&quot;2&quot;).size()  == 1);   // Not a place number</span></a>
+<a name="640"><span class="lineNum">     640 </span><span class="lineCov">          3 :     CHECK(out.rows(&quot;12&quot;).size() == 1);</span></a>
+<a name="641"><span class="lineNum">     641 </span><span class="lineCov">          3 :     CHECK(out.rows(&quot;4&quot;).size()  == 2);</span></a>
+<a name="642"><span class="lineNum">     642 </span><span class="lineCov">          1 : }</span></a>
+<a name="643"><span class="lineNum">     643 </span>            : </a>
+<a name="644"><span class="lineNum">     644 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters place block shows zero hit runs&quot;)</span></a>
+<a name="645"><span class="lineNum">     645 </span>            : {</a>
+<a name="646"><span class="lineNum">     646 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="647"><span class="lineNum">     647 </span><span class="lineCov">          1 :     auto&amp; pl = s.alltime.rollStats.placeRepeaters;</span></a>
+<a name="648"><span class="lineNum">     648 </span><span class="lineCov">          1 :     pl.endRun(true);                     // Every number lost with no hits</span></a>
+<a name="649"><span class="lineNum">     649 </span><span class="lineCov">          1 :     hitRun(pl, 8, 2);</span></a>
+<a name="650"><span class="lineNum">     650 </span>            : </a>
+<a name="651"><span class="lineNum">     651 </span><span class="lineCov">          1 :     auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);</span></a>
+<a name="652"><span class="lineNum">     652 </span><span class="lineCov">          1 :     const auto rows = out.rows(&quot;8&quot;);</span></a>
+<a name="653"><span class="lineNum">     653 </span><span class="lineCov">          1 :     REQUIRE(rows.size() == 2);</span></a>
+<a name="654"><span class="lineNum">     654 </span><span class="lineCov">          1 :     const auto&amp; r = rows[1];</span></a>
+<a name="655"><span class="lineNum">     655 </span><span class="lineCov">          1 :     CHECK(r[IxZero] == &quot;1&quot;);</span></a>
+<a name="656"><span class="lineNum">     656 </span><span class="lineCov">          1 :     CHECK(r[IxTwo]  == &quot;1&quot;);</span></a>
+<a name="657"><span class="lineNum">     657 </span><span class="lineCov">          1 :     CHECK(r[IxRuns] == &quot;2&quot;);</span></a>
+<a name="658"><span class="lineNum">     658 </span><span class="lineCov">          1 :     CHECK(r[IxAvg]  == F::ratio(2, 2));</span></a>
+<a name="659"><span class="lineNum">     659 </span><span class="lineCov">          1 :     CHECK(r[IxBest] == &quot;2&quot;);</span></a>
+<a name="660"><span class="lineNum">     660 </span><span class="lineCov">          1 : }</span></a>
+<a name="661"><span class="lineNum">     661 </span>            : </a>
+<a name="662"><span class="lineNum">     662 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters with nothing recorded show dashes&quot;)</span></a>
+<a name="663"><span class="lineNum">     663 </span>            : {</a>
+<a name="664"><span class="lineNum">     664 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="665"><span class="lineNum">     665 </span><span class="lineCov">          1 :     auto out = StatsReports::tableRepeaters(s, StatsView::AllTime);</span></a>
+<a name="666"><span class="lineNum">     666 </span><span class="lineCov">          1 :     const auto r = out.rows(&quot;6&quot;)[0];</span></a>
+<a name="667"><span class="lineNum">     667 </span><span class="lineCov">          3 :     CHECK(r[IxRuns] == std::string(F::Dash));</span></a>
+<a name="668"><span class="lineNum">     668 </span><span class="lineCov">          3 :     CHECK(r[IxAvg]  == std::string(F::Dash));</span></a>
+<a name="669"><span class="lineNum">     669 </span><span class="lineCov">          3 :     CHECK(r[IxBest] == std::string(F::Dash));</span></a>
+<a name="670"><span class="lineNum">     670 </span><span class="lineCov">          1 : }</span></a>
+<a name="671"><span class="lineNum">     671 </span>            : </a>
+<a name="672"><span class="lineNum">     672 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters session and all-time use their own numbers&quot;)</span></a>
+<a name="673"><span class="lineNum">     673 </span>            : {</a>
+<a name="674"><span class="lineNum">     674 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="675"><span class="lineNum">     675 </span><span class="lineCov">          1 :     hitRun(s.session.rollStats.pointRepeaters, 5, 1);</span></a>
+<a name="676"><span class="lineNum">     676 </span><span class="lineCov">          1 :     hitRun(s.alltime.rollStats.pointRepeaters, 5, 2);</span></a>
+<a name="677"><span class="lineNum">     677 </span><span class="lineCov">          1 :     hitRun(s.alltime.rollStats.pointRepeaters, 5, 2);</span></a>
+<a name="678"><span class="lineNum">     678 </span>            : </a>
+<a name="679"><span class="lineNum">     679 </span><span class="lineCov">          3 :     CHECK(StatsReports::tableRepeaters(s, StatsView::Session).rows(&quot;5&quot;)[0][IxRuns] == &quot;1&quot;);</span></a>
+<a name="680"><span class="lineNum">     680 </span><span class="lineCov">          3 :     CHECK(StatsReports::tableRepeaters(s, StatsView::AllTime).rows(&quot;5&quot;)[0][IxRuns] == &quot;2&quot;);</span></a>
+<a name="681"><span class="lineNum">     681 </span><span class="lineCov">          1 : }</span></a>
+<a name="682"><span class="lineNum">     682 </span>            : </a>
+<a name="683"><span class="lineNum">     683 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters of a table not in play has a note in the session view&quot;)</span></a>
+<a name="684"><span class="lineNum">     684 </span>            : {</a>
+<a name="685"><span class="lineNum">     685 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="686"><span class="lineNum">     686 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="687"><span class="lineNum">     687 </span><span class="lineCov">          1 :     auto a = StatsReports::tableRepeaters(s, StatsView::Session);</span></a>
+<a name="688"><span class="lineNum">     688 </span><span class="lineCov">          1 :     CHECK(a.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="689"><span class="lineNum">     689 </span><span class="lineCov">          1 :     auto b = StatsReports::tableRepeaters(s, StatsView::AllTime);</span></a>
+<a name="690"><span class="lineNum">     690 </span><span class="lineCov">          1 :     CHECK(b.lines()[0].kind != StatsLine::Kind::Note);</span></a>
+<a name="691"><span class="lineNum">     691 </span><span class="lineCov">          1 : }</span></a>
+<a name="692"><span class="lineNum">     692 </span>            : </a>
+<a name="693"><span class="lineNum">     693 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player repeaters have pass line, place and buy blocks&quot;)</span></a>
+<a name="694"><span class="lineNum">     694 </span>            : {</a>
+<a name="695"><span class="lineNum">     695 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="696"><span class="lineNum">     696 </span><span class="lineCov">          1 :     hitRun(s.alltime.pointRepeaters, 6, 2);</span></a>
+<a name="697"><span class="lineNum">     697 </span><span class="lineCov">          1 :     hitRun(s.alltime.placeRepeaters, 6, 1);</span></a>
+<a name="698"><span class="lineNum">     698 </span><span class="lineCov">          1 :     hitRun(s.alltime.buyRepeaters,   6, 4);</span></a>
+<a name="699"><span class="lineNum">     699 </span>            : </a>
+<a name="700"><span class="lineNum">     700 </span><span class="lineCov">          1 :     auto out = StatsReports::playerRepeaters(s, StatsView::AllTime);</span></a>
+<a name="701"><span class="lineNum">     701 </span><span class="lineCov">          1 :     const auto rows = out.rows(&quot;6&quot;);</span></a>
+<a name="702"><span class="lineNum">     702 </span><span class="lineCov">          1 :     REQUIRE(rows.size() == 3);</span></a>
+<a name="703"><span class="lineNum">     703 </span><span class="lineCov">          1 :     CHECK(rows[0][IxTwo]  == &quot;1&quot;);</span></a>
+<a name="704"><span class="lineNum">     704 </span><span class="lineCov">          1 :     CHECK(rows[1][IxOne]  == &quot;1&quot;);</span></a>
+<a name="705"><span class="lineNum">     705 </span><span class="lineCov">          1 :     CHECK(rows[2][5]      == &quot;1&quot;);       // 4 hits</span></a>
+<a name="706"><span class="lineNum">     706 </span><span class="lineCov">          1 :     CHECK(rows[2][IxBest] == &quot;4&quot;);</span></a>
+<a name="707"><span class="lineNum">     707 </span><span class="lineCov">          3 :     CHECK(out.rows(&quot;2&quot;).empty());        // Only point numbers</span></a>
+<a name="708"><span class="lineNum">     708 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="709"><span class="lineNum">     709 </span><span class="lineCov">          1 : }</span></a>
+<a name="710"><span class="lineNum">     710 </span>            : </a>
+<a name="711"><span class="lineNum">     711 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player repeaters of a player not in play has a note in the session view&quot;)</span></a>
+<a name="712"><span class="lineNum">     712 </span>            : {</a>
+<a name="713"><span class="lineNum">     713 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="714"><span class="lineNum">     714 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="715"><span class="lineNum">     715 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerRepeaters(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="716"><span class="lineNum">     716 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="717"><span class="lineNum">     717 </span><span class="lineCov">          1 : }</span></a>
+<a name="718"><span class="lineNum">     718 </span>            : </a>
+<a name="719"><span class="lineNum">     719 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table repeaters fit the screen&quot;)</span></a>
+<a name="720"><span class="lineNum">     720 </span>            : {</a>
+<a name="721"><span class="lineNum">     721 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="722"><span class="lineNum">     722 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableRepeaters(s, StatsView::AllTime).size() &lt;= 30);</span></a>
+<a name="723"><span class="lineNum">     723 </span><span class="lineCov">          1 : }</span></a>
+<a name="724"><span class="lineNum">     724 </span>            : </a>
+<a name="725"><span class="lineNum">     725 </span>            : //----------------------------------------------------------------</a>
+<a name="726"><span class="lineNum">     726 </span>            : </a>
+<a name="727"><span class="lineNum">     727 </span>            : namespace {</a>
+<a name="728"><span class="lineNum">     728 </span>            : </a>
+<a name="729"><span class="lineNum">     729 </span>            : // Indexes of a line bets row: label, wins, losses, win %, col 4, col 5</a>
+<a name="730"><span class="lineNum">     730 </span>            : constexpr std::size_t LbRight = 6;   // A right block follows 6 cells</a>
+<a name="731"><span class="lineNum">     731 </span>            : constexpr std::size_t LbWins = 1, LbLoss = 2, LbPct = 3, LbC4 = 4, LbC5 = 5;</a>
+<a name="732"><span class="lineNum">     732 </span>            : </a>
+<a name="733"><span class="lineNum">     733 </span>            : void</a>
+<a name="734"><span class="lineNum">     734 </span><span class="lineCov">          6 : addOutcome(Craps::BetStats&amp; bs, BetName name, const std::string&amp; suffix,</span></a>
+<a name="735"><span class="lineNum">     735 </span>            :            unsigned wins, Gen::Money winAmt, unsigned losses, Gen::Money loseAmt,</a>
+<a name="736"><span class="lineNum">     736 </span>            :            Gen::Money winOdds = 0)</a>
+<a name="737"><span class="lineNum">     737 </span>            : {</a>
+<a name="738"><span class="lineNum">     738 </span><span class="lineCov">          6 :     auto&amp; o = bs.byBet[EnumBetName::toString(name) + suffix];</span></a>
+<a name="739"><span class="lineNum">     739 </span><span class="lineCov">          6 :     o.wins.count        = wins;</span></a>
+<a name="740"><span class="lineNum">     740 </span><span class="lineCov">          6 :     o.wins.amount       = winAmt;</span></a>
+<a name="741"><span class="lineNum">     741 </span><span class="lineCov">          6 :     o.wins.oddsAmount   = winOdds;</span></a>
+<a name="742"><span class="lineNum">     742 </span><span class="lineCov">          6 :     o.losses.count      = losses;</span></a>
+<a name="743"><span class="lineNum">     743 </span><span class="lineCov">          6 :     o.losses.amount     = loseAmt;</span></a>
+<a name="744"><span class="lineNum">     744 </span><span class="lineCov">          6 : }</span></a>
+<a name="745"><span class="lineNum">     745 </span>            : </a>
+<a name="746"><span class="lineNum">     746 </span>            : } // namespace</a>
+<a name="747"><span class="lineNum">     747 </span>            : </a>
+<a name="748"><span class="lineNum">     748 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table line bets rows count wins, losses and runs by point&quot;)</span></a>
+<a name="749"><span class="lineNum">     749 </span>            : {</a>
+<a name="750"><span class="lineNum">     750 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="751"><span class="lineNum">     751 </span><span class="lineCov">          1 :     auto&amp; rs = s.alltime.rollStats;</span></a>
+<a name="752"><span class="lineNum">     752 </span><span class="lineCov">          1 :     rs.passPntCnts[6].wins.count_      = 6;</span></a>
+<a name="753"><span class="lineNum">     753 </span><span class="lineCov">          1 :     rs.passPntCnts[6].wins.maxRepeats  = 2;     // Longest run is 3</span></a>
+<a name="754"><span class="lineNum">     754 </span><span class="lineCov">          1 :     rs.passPntCnts[6].lose.count_      = 2;</span></a>
+<a name="755"><span class="lineNum">     755 </span><span class="lineCov">          1 :     rs.passWinsComeOut.count_          = 10;</span></a>
+<a name="756"><span class="lineNum">     756 </span><span class="lineCov">          1 :     rs.passLoseComeOut.count_          = 5;</span></a>
+<a name="757"><span class="lineNum">     757 </span>            : </a>
+<a name="758"><span class="lineNum">     758 </span><span class="lineCov">          1 :     auto out = StatsReports::tableLineBets(s, StatsView::AllTime);</span></a>
+<a name="759"><span class="lineNum">     759 </span><span class="lineCov">          1 :     const auto six = out.rows(&quot;6&quot;);</span></a>
+<a name="760"><span class="lineNum">     760 </span><span class="lineCov">          1 :     REQUIRE(six.size() == 2);                   // Pass block, then Come block</span></a>
+<a name="761"><span class="lineNum">     761 </span><span class="lineCov">          1 :     CHECK(six[0][LbWins] == &quot;6&quot;);</span></a>
+<a name="762"><span class="lineNum">     762 </span><span class="lineCov">          1 :     CHECK(six[0][LbLoss] == &quot;2&quot;);</span></a>
+<a name="763"><span class="lineNum">     763 </span><span class="lineCov">          1 :     CHECK(six[0][LbPct]  == F::percent(6, 8));</span></a>
+<a name="764"><span class="lineNum">     764 </span><span class="lineCov">          1 :     CHECK(six[0][LbC4]   == &quot;3&quot;);</span></a>
+<a name="765"><span class="lineNum">     765 </span><span class="lineCov">          1 :     CHECK(six[0][LbC5]   == &quot;1&quot;);</span></a>
+<a name="766"><span class="lineNum">     766 </span>            : </a>
+<a name="767"><span class="lineNum">     767 </span><span class="lineCov">          1 :     const auto outRows = out.rows(&quot;Come out&quot;);</span></a>
+<a name="768"><span class="lineNum">     768 </span><span class="lineCov">          1 :     REQUIRE(outRows.size() == 2);               // Pass and Come</span></a>
+<a name="769"><span class="lineNum">     769 </span><span class="lineCov">          1 :     CHECK(outRows[0][LbWins] == &quot;10&quot;);</span></a>
+<a name="770"><span class="lineNum">     770 </span><span class="lineCov">          1 :     CHECK(outRows[0][LbLoss] == &quot;5&quot;);</span></a>
+<a name="771"><span class="lineNum">     771 </span>            : </a>
+<a name="772"><span class="lineNum">     772 </span><span class="lineCov">          1 :     const auto total = out.rows(&quot;Total&quot;);</span></a>
+<a name="773"><span class="lineNum">     773 </span><span class="lineCov">          1 :     REQUIRE(total.size() == 2);</span></a>
+<a name="774"><span class="lineNum">     774 </span><span class="lineCov">          1 :     CHECK(total[0][LbWins] == &quot;16&quot;);            // 6 + 10</span></a>
+<a name="775"><span class="lineNum">     775 </span><span class="lineCov">          1 :     CHECK(total[0][LbLoss] == &quot;7&quot;);             // 2 + 5</span></a>
+<a name="776"><span class="lineNum">     776 </span><span class="lineCov">          1 : }</span></a>
+<a name="777"><span class="lineNum">     777 </span>            : </a>
+<a name="778"><span class="lineNum">     778 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table line bets has a block for each of the four bets&quot;)</span></a>
+<a name="779"><span class="lineNum">     779 </span>            : {</a>
+<a name="780"><span class="lineNum">     780 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="781"><span class="lineNum">     781 </span><span class="lineCov">          1 :     s.alltime.rollStats.dontPassPntCnts[8].wins.count_ = 4;</span></a>
+<a name="782"><span class="lineNum">     782 </span><span class="lineCov">          1 :     s.alltime.rollStats.dontComePntCnts[8].lose.count_ = 3;</span></a>
+<a name="783"><span class="lineNum">     783 </span><span class="lineCov">          1 :     s.alltime.rollStats.comePntCnts[8].wins.count_     = 7;</span></a>
+<a name="784"><span class="lineNum">     784 </span>            : </a>
+<a name="785"><span class="lineNum">     785 </span><span class="lineCov">          1 :     auto out = StatsReports::tableLineBets(s, StatsView::AllTime);</span></a>
+<a name="786"><span class="lineNum">     786 </span><span class="lineCov">          1 :     const auto eight = out.rows(&quot;8&quot;);</span></a>
+<a name="787"><span class="lineNum">     787 </span><span class="lineCov">          1 :     REQUIRE(eight.size() == 2);                 // Top and bottom line</span></a>
+<a name="788"><span class="lineNum">     788 </span><span class="lineCov">          1 :     CHECK(eight[0][LbWins] == F::Dash);         // Pass line, left</span></a>
+<a name="789"><span class="lineNum">     789 </span><span class="lineCov">          1 :     CHECK(eight[0][LbRight + LbWins] == &quot;4&quot;);   // Don't Pass, right</span></a>
+<a name="790"><span class="lineNum">     790 </span><span class="lineCov">          1 :     CHECK(eight[1][LbWins] == &quot;7&quot;);             // Come, left</span></a>
+<a name="791"><span class="lineNum">     791 </span><span class="lineCov">          1 :     CHECK(eight[1][LbRight + LbLoss] == &quot;3&quot;);   // Don't Come, right</span></a>
+<a name="792"><span class="lineNum">     792 </span><span class="lineCov">          1 : }</span></a>
+<a name="793"><span class="lineNum">     793 </span>            : </a>
+<a name="794"><span class="lineNum">     794 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table line bets with nothing recorded show dashes&quot;)</span></a>
+<a name="795"><span class="lineNum">     795 </span>            : {</a>
+<a name="796"><span class="lineNum">     796 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="797"><span class="lineNum">     797 </span><span class="lineCov">          1 :     auto out = StatsReports::tableLineBets(s, StatsView::AllTime);</span></a>
+<a name="798"><span class="lineNum">     798 </span><span class="lineCov">          1 :     const auto r = out.rows(&quot;4&quot;)[0];</span></a>
+<a name="799"><span class="lineNum">     799 </span><span class="lineCov">          3 :     CHECK(r[LbWins] == std::string(F::Dash));</span></a>
+<a name="800"><span class="lineNum">     800 </span><span class="lineCov">          3 :     CHECK(r[LbPct]  == std::string(F::Dash));</span></a>
+<a name="801"><span class="lineNum">     801 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="802"><span class="lineNum">     802 </span><span class="lineCov">          1 : }</span></a>
+<a name="803"><span class="lineNum">     803 </span>            : </a>
+<a name="804"><span class="lineNum">     804 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table line bets session and all-time use their own numbers&quot;)</span></a>
+<a name="805"><span class="lineNum">     805 </span>            : {</a>
+<a name="806"><span class="lineNum">     806 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="807"><span class="lineNum">     807 </span><span class="lineCov">          1 :     s.session.rollStats.passPntCnts[5].wins.count_ = 1;</span></a>
+<a name="808"><span class="lineNum">     808 </span><span class="lineCov">          1 :     s.alltime.rollStats.passPntCnts[5].wins.count_ = 9;</span></a>
+<a name="809"><span class="lineNum">     809 </span><span class="lineCov">          3 :     CHECK(StatsReports::tableLineBets(s, StatsView::Session).rows(&quot;5&quot;)[0][LbWins] == &quot;1&quot;);</span></a>
+<a name="810"><span class="lineNum">     810 </span><span class="lineCov">          3 :     CHECK(StatsReports::tableLineBets(s, StatsView::AllTime).rows(&quot;5&quot;)[0][LbWins] == &quot;9&quot;);</span></a>
+<a name="811"><span class="lineNum">     811 </span><span class="lineCov">          1 : }</span></a>
+<a name="812"><span class="lineNum">     812 </span>            : </a>
+<a name="813"><span class="lineNum">     813 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table line bets of a table not in play has a note in the session view&quot;)</span></a>
+<a name="814"><span class="lineNum">     814 </span>            : {</a>
+<a name="815"><span class="lineNum">     815 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="816"><span class="lineNum">     816 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="817"><span class="lineNum">     817 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableLineBets(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="818"><span class="lineNum">     818 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="819"><span class="lineNum">     819 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableLineBets(s, StatsView::AllTime).lines()[0].kind</span></a>
+<a name="820"><span class="lineNum">     820 </span>            :           != StatsLine::Kind::Note);</a>
+<a name="821"><span class="lineNum">     821 </span><span class="lineCov">          1 : }</span></a>
+<a name="822"><span class="lineNum">     822 </span>            : </a>
+<a name="823"><span class="lineNum">     823 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player line bets show counts, net and odds by point&quot;)</span></a>
+<a name="824"><span class="lineNum">     824 </span>            : {</a>
+<a name="825"><span class="lineNum">     825 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="826"><span class="lineNum">     826 </span><span class="lineCov">          1 :     auto&amp; bs = s.alltime.betStats;</span></a>
+<a name="827"><span class="lineNum">     827 </span><span class="lineCov">          2 :     addOutcome(bs, BetName::PassLine, &quot;6&quot;, 4, 500, 1, 100, 200);</span></a>
+<a name="828"><span class="lineNum">     828 </span><span class="lineCov">          1 :     addOutcome(bs, BetName::PassLine, &quot;&quot;,  2, 20,  3, 30);   // Come out</span></a>
+<a name="829"><span class="lineNum">     829 </span>            : </a>
+<a name="830"><span class="lineNum">     830 </span><span class="lineCov">          1 :     auto out = StatsReports::playerLineBets(s, StatsView::AllTime);</span></a>
+<a name="831"><span class="lineNum">     831 </span><span class="lineCov">          1 :     const auto six = out.rows(&quot;6&quot;);</span></a>
+<a name="832"><span class="lineNum">     832 </span><span class="lineCov">          1 :     REQUIRE(six.size() == 2);</span></a>
+<a name="833"><span class="lineNum">     833 </span><span class="lineCov">          1 :     CHECK(six[0][LbWins] == &quot;4&quot;);</span></a>
+<a name="834"><span class="lineNum">     834 </span><span class="lineCov">          1 :     CHECK(six[0][LbLoss] == &quot;1&quot;);</span></a>
+<a name="835"><span class="lineNum">     835 </span><span class="lineCov">          1 :     CHECK(six[0][LbPct]  == F::percent(4, 5));</span></a>
+<a name="836"><span class="lineNum">     836 </span><span class="lineCov">          1 :     CHECK(six[0][LbC4]   == F::signedMoney(400));</span></a>
+<a name="837"><span class="lineNum">     837 </span><span class="lineCov">          1 :     CHECK(six[0][LbC5]   == F::signedMoney(200));</span></a>
+<a name="838"><span class="lineNum">     838 </span>            : </a>
+<a name="839"><span class="lineNum">     839 </span><span class="lineCov">          1 :     const auto co = out.rows(&quot;Come out&quot;);</span></a>
+<a name="840"><span class="lineNum">     840 </span><span class="lineCov">          1 :     CHECK(co[0][LbWins] == &quot;2&quot;);</span></a>
+<a name="841"><span class="lineNum">     841 </span><span class="lineCov">          1 :     CHECK(co[0][LbC4]   == F::signedMoney(-10));</span></a>
+<a name="842"><span class="lineNum">     842 </span>            : </a>
+<a name="843"><span class="lineNum">     843 </span><span class="lineCov">          1 :     const auto total = out.rows(&quot;Total&quot;);</span></a>
+<a name="844"><span class="lineNum">     844 </span><span class="lineCov">          1 :     REQUIRE(total.size() == 2);                 // Only the left blocks are read</span></a>
+<a name="845"><span class="lineNum">     845 </span><span class="lineCov">          1 :     CHECK(total[0][LbWins] == &quot;6&quot;);</span></a>
+<a name="846"><span class="lineNum">     846 </span><span class="lineCov">          1 :     CHECK(total[0][LbLoss] == &quot;4&quot;);</span></a>
+<a name="847"><span class="lineNum">     847 </span><span class="lineCov">          1 :     CHECK(total[0][LbC4]   == F::signedMoney(390));</span></a>
+<a name="848"><span class="lineNum">     848 </span><span class="lineCov">          1 : }</span></a>
+<a name="849"><span class="lineNum">     849 </span>            : </a>
+<a name="850"><span class="lineNum">     850 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player line bets with nothing recorded show dashes&quot;)</span></a>
+<a name="851"><span class="lineNum">     851 </span>            : {</a>
+<a name="852"><span class="lineNum">     852 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="853"><span class="lineNum">     853 </span><span class="lineCov">          1 :     auto out = StatsReports::playerLineBets(s, StatsView::AllTime);</span></a>
+<a name="854"><span class="lineNum">     854 </span><span class="lineCov">          1 :     const auto r = out.rows(&quot;9&quot;)[0];</span></a>
+<a name="855"><span class="lineNum">     855 </span><span class="lineCov">          3 :     CHECK(r[LbWins] == std::string(F::Dash));</span></a>
+<a name="856"><span class="lineNum">     856 </span><span class="lineCov">          3 :     CHECK(r[LbC4]   == std::string(F::Dash));</span></a>
+<a name="857"><span class="lineNum">     857 </span><span class="lineCov">          3 :     CHECK(r[LbC5]   == std::string(F::Dash));</span></a>
+<a name="858"><span class="lineNum">     858 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="859"><span class="lineNum">     859 </span><span class="lineCov">          1 : }</span></a>
+<a name="860"><span class="lineNum">     860 </span>            : </a>
+<a name="861"><span class="lineNum">     861 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player line bets of a player not in play has a note in the session view&quot;)</span></a>
+<a name="862"><span class="lineNum">     862 </span>            : {</a>
+<a name="863"><span class="lineNum">     863 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="864"><span class="lineNum">     864 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="865"><span class="lineNum">     865 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerLineBets(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="866"><span class="lineNum">     866 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="867"><span class="lineNum">     867 </span><span class="lineCov">          1 : }</span></a>
+<a name="868"><span class="lineNum">     868 </span>            : </a>
+<a name="869"><span class="lineNum">     869 </span>            : //----------------------------------------------------------------</a>
+<a name="870"><span class="lineNum">     870 </span>            : </a>
+<a name="871"><span class="lineNum">     871 </span>            : namespace {</a>
+<a name="872"><span class="lineNum">     872 </span>            : </a>
+<a name="873"><span class="lineNum">     873 </span>            : // Props and hardways rows: label, wins, losses, win %, c4, c5, c6, c7</a>
+<a name="874"><span class="lineNum">     874 </span>            : constexpr std::size_t PhWins = 1, PhLoss = 2, PhPct = 3, PhC4 = 4, PhC5 = 5,</a>
+<a name="875"><span class="lineNum">     875 </span>            :                       PhC6 = 6, PhC7 = 7;</a>
+<a name="876"><span class="lineNum">     876 </span>            : </a>
+<a name="877"><span class="lineNum">     877 </span>            : void</a>
+<a name="878"><span class="lineNum">     878 </span><span class="lineCov">          2 : addLoss(Craps::BetStats&amp; bs, const std::string&amp; key, unsigned count)</span></a>
+<a name="879"><span class="lineNum">     879 </span>            : {</a>
+<a name="880"><span class="lineNum">     880 </span><span class="lineCov">          2 :     bs.byBet[key].losses.count = count;</span></a>
+<a name="881"><span class="lineNum">     881 </span><span class="lineCov">          2 : }</span></a>
+<a name="882"><span class="lineNum">     882 </span>            : </a>
+<a name="883"><span class="lineNum">     883 </span>            : } // namespace</a>
+<a name="884"><span class="lineNum">     884 </span>            : </a>
+<a name="885"><span class="lineNum">     885 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table hardways show wins, losses and the way each was lost&quot;)</span></a>
+<a name="886"><span class="lineNum">     886 </span>            : {</a>
+<a name="887"><span class="lineNum">     887 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="888"><span class="lineNum">     888 </span><span class="lineCov">          1 :     auto&amp; rs = s.alltime.rollStats;</span></a>
+<a name="889"><span class="lineNum">     889 </span><span class="lineCov">          1 :     rs.hardwayCounts[6].wins.count_     = 5;</span></a>
+<a name="890"><span class="lineNum">     890 </span><span class="lineCov">          1 :     rs.hardwayCounts[6].wins.maxRepeats = 1;    // Longest run is 2</span></a>
+<a name="891"><span class="lineNum">     891 </span><span class="lineCov">          1 :     rs.hardwayCounts[6].lose.count_     = 7;</span></a>
+<a name="892"><span class="lineNum">     892 </span><span class="lineCov">          1 :     rs.hardwayEasy[6].count_            = 4;</span></a>
+<a name="893"><span class="lineNum">     893 </span><span class="lineCov">          1 :     rs.hardwaySeven[6].count_           = 3;</span></a>
+<a name="894"><span class="lineNum">     894 </span><span class="lineCov">          1 :     rs.hardwayCounts[8].wins.count_     = 1;</span></a>
+<a name="895"><span class="lineNum">     895 </span>            : </a>
+<a name="896"><span class="lineNum">     896 </span><span class="lineCov">          1 :     auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);</span></a>
+<a name="897"><span class="lineNum">     897 </span><span class="lineCov">          1 :     const auto six = out.row(&quot;6&quot;);</span></a>
+<a name="898"><span class="lineNum">     898 </span><span class="lineCov">          1 :     REQUIRE(six.size() &gt;= 7);</span></a>
+<a name="899"><span class="lineNum">     899 </span><span class="lineCov">          1 :     CHECK(six[PhWins] == &quot;5&quot;);</span></a>
+<a name="900"><span class="lineNum">     900 </span><span class="lineCov">          1 :     CHECK(six[PhLoss] == &quot;7&quot;);</span></a>
+<a name="901"><span class="lineNum">     901 </span><span class="lineCov">          1 :     CHECK(six[PhPct]  == F::percent(5, 12));</span></a>
+<a name="902"><span class="lineNum">     902 </span><span class="lineCov">          1 :     CHECK(six[PhC4]   == &quot;2&quot;);</span></a>
+<a name="903"><span class="lineNum">     903 </span><span class="lineCov">          1 :     CHECK(six[PhC5]   == &quot;4&quot;);</span></a>
+<a name="904"><span class="lineNum">     904 </span><span class="lineCov">          1 :     CHECK(six[PhC6]   == &quot;3&quot;);</span></a>
+<a name="905"><span class="lineNum">     905 </span>            : </a>
+<a name="906"><span class="lineNum">     906 </span><span class="lineCov">          1 :     const auto total = out.row(&quot;Total&quot;);</span></a>
+<a name="907"><span class="lineNum">     907 </span><span class="lineCov">          1 :     REQUIRE(total.size() &gt;= 7);</span></a>
+<a name="908"><span class="lineNum">     908 </span><span class="lineCov">          1 :     CHECK(total[PhWins] == &quot;6&quot;);</span></a>
+<a name="909"><span class="lineNum">     909 </span><span class="lineCov">          1 :     CHECK(total[PhLoss] == &quot;7&quot;);</span></a>
+<a name="910"><span class="lineNum">     910 </span><span class="lineCov">          1 : }</span></a>
+<a name="911"><span class="lineNum">     911 </span>            : </a>
+<a name="912"><span class="lineNum">     912 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table one roll bets are counted from the numbers rolled&quot;)</span></a>
+<a name="913"><span class="lineNum">     913 </span>            : {</a>
+<a name="914"><span class="lineNum">     914 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="915"><span class="lineNum">     915 </span><span class="lineCov">          1 :     auto&amp; rs = s.alltime.rollStats;</span></a>
+<a name="916"><span class="lineNum">     916 </span><span class="lineCov">          1 :     rs.numberCounts[7].count_  = 10;</span></a>
+<a name="917"><span class="lineNum">     917 </span><span class="lineCov">          1 :     rs.numberCounts[6].count_  = 30;</span></a>
+<a name="918"><span class="lineNum">     918 </span><span class="lineCov">          1 :     rs.numberCounts[2].count_  = 1;</span></a>
+<a name="919"><span class="lineNum">     919 </span><span class="lineCov">          1 :     rs.numberCounts[12].count_ = 2;</span></a>
+<a name="920"><span class="lineNum">     920 </span><span class="lineCov">          1 :     rs.fieldBetWins.count_     = 9;</span></a>
+<a name="921"><span class="lineNum">     921 </span><span class="lineCov">          1 :     rs.fieldBetLose.count_     = 11;</span></a>
+<a name="922"><span class="lineNum">     922 </span><span class="lineCov">          1 :     rs.fieldBetWins.maxRepeats = 3;             // Longest run is 4</span></a>
+<a name="923"><span class="lineNum">     923 </span>            : </a>
+<a name="924"><span class="lineNum">     924 </span><span class="lineCov">          1 :     auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);</span></a>
+<a name="925"><span class="lineNum">     925 </span>            : </a>
+<a name="926"><span class="lineNum">     926 </span><span class="lineCov">          1 :     const auto seven = out.row(&quot;Any Seven&quot;);</span></a>
+<a name="927"><span class="lineNum">     927 </span><span class="lineCov">          1 :     CHECK(seven[PhWins] == &quot;10&quot;);</span></a>
+<a name="928"><span class="lineNum">     928 </span><span class="lineCov">          1 :     CHECK(seven[PhLoss] == &quot;33&quot;);</span></a>
+<a name="929"><span class="lineNum">     929 </span><span class="lineCov">          1 :     CHECK(seven.back()  == &quot;7&quot;);</span></a>
+<a name="930"><span class="lineNum">     930 </span>            : </a>
+<a name="931"><span class="lineNum">     931 </span><span class="lineCov">          1 :     const auto craps = out.row(&quot;Any Craps&quot;);</span></a>
+<a name="932"><span class="lineNum">     932 </span><span class="lineCov">          1 :     CHECK(craps[PhWins] == &quot;3&quot;);</span></a>
+<a name="933"><span class="lineNum">     933 </span><span class="lineCov">          1 :     CHECK(craps.back()  == &quot;2, 3, 12&quot;);</span></a>
+<a name="934"><span class="lineNum">     934 </span>            : </a>
+<a name="935"><span class="lineNum">     935 </span><span class="lineCov">          1 :     const auto horn = out.row(&quot;Horn&quot;);</span></a>
+<a name="936"><span class="lineNum">     936 </span><span class="lineCov">          1 :     CHECK(horn[PhWins] == &quot;3&quot;);</span></a>
+<a name="937"><span class="lineNum">     937 </span><span class="lineCov">          1 :     CHECK(horn.back()  == &quot;2, 3, 11, 12&quot;);</span></a>
+<a name="938"><span class="lineNum">     938 </span>            : </a>
+<a name="939"><span class="lineNum">     939 </span><span class="lineCov">          1 :     const auto field = out.row(&quot;Field&quot;);</span></a>
+<a name="940"><span class="lineNum">     940 </span><span class="lineCov">          1 :     CHECK(field[PhWins] == &quot;9&quot;);</span></a>
+<a name="941"><span class="lineNum">     941 </span><span class="lineCov">          1 :     CHECK(field[PhLoss] == &quot;11&quot;);</span></a>
+<a name="942"><span class="lineNum">     942 </span><span class="lineCov">          1 :     CHECK(field[PhC4]   == &quot;4&quot;);</span></a>
+<a name="943"><span class="lineNum">     943 </span><span class="lineCov">          1 :     CHECK(field[PhC5]   == &quot;1&quot;);              // Losses, but never twice in a row</span></a>
+<a name="944"><span class="lineNum">     944 </span><span class="lineCov">          1 :     CHECK(field.back()  == &quot;2, 3, 4, 9, 10, 11, 12&quot;);</span></a>
+<a name="945"><span class="lineNum">     945 </span><span class="lineCov">          1 : }</span></a>
+<a name="946"><span class="lineNum">     946 </span>            : </a>
+<a name="947"><span class="lineNum">     947 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table props and hardways with nothing recorded show dashes&quot;)</span></a>
+<a name="948"><span class="lineNum">     948 </span>            : {</a>
+<a name="949"><span class="lineNum">     949 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="950"><span class="lineNum">     950 </span><span class="lineCov">          1 :     auto out = StatsReports::tablePropsHard(s, StatsView::AllTime);</span></a>
+<a name="951"><span class="lineNum">     951 </span><span class="lineCov">          5 :     CHECK(out.row(&quot;4&quot;)[PhWins] == std::string(F::Dash));</span></a>
+<a name="952"><span class="lineNum">     952 </span><span class="lineCov">          5 :     CHECK(out.row(&quot;4&quot;)[PhPct]  == std::string(F::Dash));</span></a>
+<a name="953"><span class="lineNum">     953 </span><span class="lineCov">          5 :     CHECK(out.row(&quot;World&quot;)[PhWins] == std::string(F::Dash));</span></a>
+<a name="954"><span class="lineNum">     954 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="955"><span class="lineNum">     955 </span><span class="lineCov">          1 : }</span></a>
+<a name="956"><span class="lineNum">     956 </span>            : </a>
+<a name="957"><span class="lineNum">     957 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table props and hardways sessions and notes&quot;)</span></a>
+<a name="958"><span class="lineNum">     958 </span>            : {</a>
+<a name="959"><span class="lineNum">     959 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="960"><span class="lineNum">     960 </span><span class="lineCov">          1 :     s.session.rollStats.hardwayCounts[4].wins.count_ = 1;</span></a>
+<a name="961"><span class="lineNum">     961 </span><span class="lineCov">          1 :     s.alltime.rollStats.hardwayCounts[4].wins.count_ = 8;</span></a>
+<a name="962"><span class="lineNum">     962 </span><span class="lineCov">          3 :     CHECK(StatsReports::tablePropsHard(s, StatsView::Session).row(&quot;4&quot;)[PhWins] == &quot;1&quot;);</span></a>
+<a name="963"><span class="lineNum">     963 </span><span class="lineCov">          3 :     CHECK(StatsReports::tablePropsHard(s, StatsView::AllTime).row(&quot;4&quot;)[PhWins] == &quot;8&quot;);</span></a>
+<a name="964"><span class="lineNum">     964 </span>            : </a>
+<a name="965"><span class="lineNum">     965 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="966"><span class="lineNum">     966 </span><span class="lineCov">          1 :     CHECK(StatsReports::tablePropsHard(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="967"><span class="lineNum">     967 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="968"><span class="lineNum">     968 </span><span class="lineCov">          1 : }</span></a>
+<a name="969"><span class="lineNum">     969 </span>            : </a>
+<a name="970"><span class="lineNum">     970 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player hardways show money and the way each was lost&quot;)</span></a>
+<a name="971"><span class="lineNum">     971 </span>            : {</a>
+<a name="972"><span class="lineNum">     972 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="973"><span class="lineNum">     973 </span><span class="lineCov">          1 :     auto&amp; bs = s.alltime.betStats;</span></a>
+<a name="974"><span class="lineNum">     974 </span><span class="lineCov">          1 :     addOutcome(bs, BetName::Hardway, &quot;8&quot;, 2, 70, 3, 15);</span></a>
+<a name="975"><span class="lineNum">     975 </span><span class="lineCov">          2 :     bs.byBet[&quot;Hardway8&quot;].wins.amountBet   = 10;</span></a>
+<a name="976"><span class="lineNum">     976 </span><span class="lineCov">          3 :     bs.byBet[&quot;Hardway8&quot;].losses.amountBet = 15;</span></a>
+<a name="977"><span class="lineNum">     977 </span><span class="lineCov">          2 :     addLoss(bs, &quot;Hardway8@8&quot;, 1);</span></a>
+<a name="978"><span class="lineNum">     978 </span><span class="lineCov">          1 :     addLoss(bs, &quot;Hardway8@7&quot;, 2);</span></a>
+<a name="979"><span class="lineNum">     979 </span>            : </a>
+<a name="980"><span class="lineNum">     980 </span><span class="lineCov">          1 :     auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);</span></a>
+<a name="981"><span class="lineNum">     981 </span><span class="lineCov">          1 :     const auto eight = out.row(&quot;8&quot;);</span></a>
+<a name="982"><span class="lineNum">     982 </span><span class="lineCov">          1 :     REQUIRE(eight.size() &gt;= 8);</span></a>
+<a name="983"><span class="lineNum">     983 </span><span class="lineCov">          1 :     CHECK(eight[PhWins] == &quot;2&quot;);</span></a>
+<a name="984"><span class="lineNum">     984 </span><span class="lineCov">          1 :     CHECK(eight[PhLoss] == &quot;3&quot;);</span></a>
+<a name="985"><span class="lineNum">     985 </span><span class="lineCov">          1 :     CHECK(eight[PhC4]   == F::moneyOrDash(25));</span></a>
+<a name="986"><span class="lineNum">     986 </span><span class="lineCov">          1 :     CHECK(eight[PhC5]   == F::signedMoney(55));</span></a>
+<a name="987"><span class="lineNum">     987 </span><span class="lineCov">          1 :     CHECK(eight[PhC6]   == &quot;1&quot;);</span></a>
+<a name="988"><span class="lineNum">     988 </span><span class="lineCov">          1 :     CHECK(eight[PhC7]   == &quot;2&quot;);</span></a>
+<a name="989"><span class="lineNum">     989 </span><span class="lineCov">          3 :     CHECK(out.row(&quot;Total&quot;)[PhWins] == &quot;2&quot;);</span></a>
+<a name="990"><span class="lineNum">     990 </span><span class="lineCov">          1 : }</span></a>
+<a name="991"><span class="lineNum">     991 </span>            : </a>
+<a name="992"><span class="lineNum">     992 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player one roll bets show wins, losses and net&quot;)</span></a>
+<a name="993"><span class="lineNum">     993 </span>            : {</a>
+<a name="994"><span class="lineNum">     994 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="995"><span class="lineNum">     995 </span><span class="lineCov">          1 :     auto&amp; bs = s.alltime.betStats;</span></a>
+<a name="996"><span class="lineNum">     996 </span><span class="lineCov">          2 :     addOutcome(bs, BetName::AnySeven, &quot;&quot;, 1, 40, 4, 20);</span></a>
+<a name="997"><span class="lineNum">     997 </span><span class="lineCov">          2 :     addOutcome(bs, BetName::Field, &quot;5&quot;, 0, 0, 2, 10);     // Field is per number</span></a>
+<a name="998"><span class="lineNum">     998 </span><span class="lineCov">          1 :     addOutcome(bs, BetName::Field, &quot;12&quot;, 1, 20, 0, 0);</span></a>
+<a name="999"><span class="lineNum">     999 </span>            : </a>
+<a name="1000"><span class="lineNum">    1000 </span><span class="lineCov">          1 :     auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);</span></a>
+<a name="1001"><span class="lineNum">    1001 </span><span class="lineCov">          1 :     const auto seven = out.row(&quot;Any Seven&quot;);</span></a>
+<a name="1002"><span class="lineNum">    1002 </span><span class="lineCov">          1 :     CHECK(seven[PhWins] == &quot;1&quot;);</span></a>
+<a name="1003"><span class="lineNum">    1003 </span><span class="lineCov">          1 :     CHECK(seven[PhLoss] == &quot;4&quot;);</span></a>
+<a name="1004"><span class="lineNum">    1004 </span><span class="lineCov">          1 :     CHECK(seven[PhC5]   == F::signedMoney(20));</span></a>
+<a name="1005"><span class="lineNum">    1005 </span><span class="lineCov">          1 :     CHECK(seven.back()  == &quot;7&quot;);</span></a>
+<a name="1006"><span class="lineNum">    1006 </span>            : </a>
+<a name="1007"><span class="lineNum">    1007 </span><span class="lineCov">          1 :     const auto field = out.row(&quot;Field&quot;);</span></a>
+<a name="1008"><span class="lineNum">    1008 </span><span class="lineCov">          1 :     CHECK(field[PhWins] == &quot;1&quot;);</span></a>
+<a name="1009"><span class="lineNum">    1009 </span><span class="lineCov">          1 :     CHECK(field[PhLoss] == &quot;2&quot;);</span></a>
+<a name="1010"><span class="lineNum">    1010 </span><span class="lineCov">          1 :     CHECK(field[PhC5]   == F::signedMoney(10));</span></a>
+<a name="1011"><span class="lineNum">    1011 </span><span class="lineCov">          1 : }</span></a>
+<a name="1012"><span class="lineNum">    1012 </span>            : </a>
+<a name="1013"><span class="lineNum">    1013 </span><span class="lineCov">          1 : TEST_CASE(&quot;Player props and hardways with nothing recorded show dashes&quot;)</span></a>
+<a name="1014"><span class="lineNum">    1014 </span>            : {</a>
+<a name="1015"><span class="lineNum">    1015 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1016"><span class="lineNum">    1016 </span><span class="lineCov">          1 :     auto out = StatsReports::playerPropsHard(s, StatsView::AllTime);</span></a>
+<a name="1017"><span class="lineNum">    1017 </span><span class="lineCov">          5 :     CHECK(out.row(&quot;6&quot;)[PhWins] == std::string(F::Dash));</span></a>
+<a name="1018"><span class="lineNum">    1018 </span><span class="lineCov">          5 :     CHECK(out.row(&quot;Horn&quot;)[PhC5] == std::string(F::Dash));</span></a>
+<a name="1019"><span class="lineNum">    1019 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="1020"><span class="lineNum">    1020 </span>            : </a>
+<a name="1021"><span class="lineNum">    1021 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="1022"><span class="lineNum">    1022 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerPropsHard(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="1023"><span class="lineNum">    1023 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="1024"><span class="lineNum">    1024 </span><span class="lineCov">          1 : }</span></a>
+<a name="1025"><span class="lineNum">    1025 </span>            : </a>
+<a name="1026"><span class="lineNum">    1026 </span>            : //----------------------------------------------------------------</a>
+<a name="1027"><span class="lineNum">    1027 </span>            : </a>
+<a name="1028"><span class="lineNum">    1028 </span>            : namespace {</a>
+<a name="1029"><span class="lineNum">    1029 </span>            : </a>
+<a name="1030"><span class="lineNum">    1030 </span>            : // Bets ledger rows: label, bets, won, lost, win %, wagered, net, odds net,</a>
+<a name="1031"><span class="lineNum">    1031 </span>            : // avg rolls</a>
+<a name="1032"><span class="lineNum">    1032 </span>            : constexpr std::size_t BlBets = 1, BlWon = 2, BlLost = 3, BlPct = 4,</a>
+<a name="1033"><span class="lineNum">    1033 </span>            :                       BlWager = 5, BlNet = 6, BlOdds = 7, BlRolls = 8;</a>
+<a name="1034"><span class="lineNum">    1034 </span>            : </a>
+<a name="1035"><span class="lineNum">    1035 </span>            : void</a>
+<a name="1036"><span class="lineNum">    1036 </span><span class="lineCov">          3 : fillBets(Craps::BetStats&amp; bs)</span></a>
+<a name="1037"><span class="lineNum">    1037 </span>            : {</a>
+<a name="1038"><span class="lineNum">    1038 </span><span class="lineCov">          6 :     auto&amp; pass = bs.byBet[&quot;PassLine6&quot;];</span></a>
+<a name="1039"><span class="lineNum">    1039 </span><span class="lineCov">          3 :     pass.wins.count = 3;   pass.wins.amount = 30;   pass.wins.amountBet = 30;</span></a>
+<a name="1040"><span class="lineNum">    1040 </span><span class="lineCov">          3 :     pass.wins.oddsAmount = 12;  pass.wins.totDistance = 9;</span></a>
+<a name="1041"><span class="lineNum">    1041 </span><span class="lineCov">          3 :     pass.losses.count = 1; pass.losses.amount = 10; pass.losses.amountBet = 10;</span></a>
+<a name="1042"><span class="lineNum">    1042 </span><span class="lineCov">          3 :     pass.losses.totDistance = 3;</span></a>
+<a name="1043"><span class="lineNum">    1043 </span>            : </a>
+<a name="1044"><span class="lineNum">    1044 </span><span class="lineCov">          6 :     auto&amp; horn = bs.byBet[&quot;Horn&quot;];</span></a>
+<a name="1045"><span class="lineNum">    1045 </span><span class="lineCov">          3 :     horn.losses.count = 2; horn.losses.amount = 10; horn.losses.amountBet = 10;</span></a>
+<a name="1046"><span class="lineNum">    1046 </span><span class="lineCov">          3 :     horn.losses.totDistance = 2;</span></a>
+<a name="1047"><span class="lineNum">    1047 </span>            : </a>
+<a name="1048"><span class="lineNum">    1048 </span><span class="lineCov">          3 :     bs.totNumBetsAllBets = 6;  bs.totNumWinsAllBets = 3;  bs.totNumLoseAllBets = 3;</span></a>
+<a name="1049"><span class="lineNum">    1049 </span><span class="lineCov">          3 :     bs.totAmtAllBets     = 50; bs.totAmtWinsAllBets = 30; bs.totAmtLoseAllBets = 20;</span></a>
+<a name="1050"><span class="lineNum">    1050 </span><span class="lineCov">          3 :     bs.maxAmtBetOneBet = 25;   bs.maxAmtWinOneBet = 18;   bs.maxAmtLoseOneBet = 10;</span></a>
+<a name="1051"><span class="lineNum">    1051 </span><span class="lineCov">          3 :     bs.maxAmtKeepOneBet = 40;</span></a>
+<a name="1052"><span class="lineNum">    1052 </span><span class="lineCov">          3 :     bs.numBetsOneRoll.max = 7;     bs.amtBetsOneRoll.max = 120;</span></a>
+<a name="1053"><span class="lineNum">    1053 </span><span class="lineCov">          3 :     bs.numBetsWinOneRoll.max = 2;  bs.amtBetsWinOneRoll.max = 50;</span></a>
+<a name="1054"><span class="lineNum">    1054 </span><span class="lineCov">          3 :     bs.numBetsLoseOneRoll.max = 3; bs.amtBetsLoseOneRoll.max = 60;</span></a>
+<a name="1055"><span class="lineNum">    1055 </span><span class="lineCov">          3 :     bs.numBetsKeepOneRoll.max = 5; bs.amtBetsKeepOneRoll.max = 90;</span></a>
+<a name="1056"><span class="lineNum">    1056 </span><span class="lineCov">          3 : }</span></a>
+<a name="1057"><span class="lineNum">    1057 </span>            : </a>
+<a name="1058"><span class="lineNum">    1058 </span>            : } // namespace</a>
+<a name="1059"><span class="lineNum">    1059 </span>            : </a>
+<a name="1060"><span class="lineNum">    1060 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table bets ledger has a row for every kind of bet&quot;)</span></a>
+<a name="1061"><span class="lineNum">    1061 </span>            : {</a>
+<a name="1062"><span class="lineNum">    1062 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1063"><span class="lineNum">    1063 </span><span class="lineCov">          1 :     fillBets(s.alltime.betStats);</span></a>
+<a name="1064"><span class="lineNum">    1064 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBets(s, StatsView::AllTime);</span></a>
+<a name="1065"><span class="lineNum">    1065 </span>            : </a>
+<a name="1066"><span class="lineNum">    1066 </span><span class="lineCov">         17 :     for (const char* label : {&quot;Pass Line&quot;, &quot;Come&quot;, &quot;Don't Pass&quot;, &quot;Don't Come&quot;,</span></a>
+<a name="1067"><span class="lineNum">    1067 </span>            :                               &quot;Place&quot;, &quot;Buy&quot;, &quot;Lay&quot;, &quot;Hardway&quot;, &quot;Field&quot;,</a>
+<a name="1068"><span class="lineNum">    1068 </span>            :                               &quot;Any Craps&quot;, &quot;Any Seven&quot;, &quot;Any 7 or 11&quot;,</a>
+<a name="1069"><span class="lineNum">    1069 </span><span class="lineCov">         18 :                               &quot;C &amp; E&quot;, &quot;Horn&quot;, &quot;World&quot;, &quot;All Bets&quot;})</span></a>
+<a name="1070"><span class="lineNum">    1070 </span><span class="lineCov">         48 :         CHECK_MESSAGE(out.row(label).size() == 9, label);</span></a>
+<a name="1071"><span class="lineNum">    1071 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="1072"><span class="lineNum">    1072 </span><span class="lineCov">          1 : }</span></a>
+<a name="1073"><span class="lineNum">    1073 </span>            : </a>
+<a name="1074"><span class="lineNum">    1074 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table bets ledger numbers&quot;)</span></a>
+<a name="1075"><span class="lineNum">    1075 </span>            : {</a>
+<a name="1076"><span class="lineNum">    1076 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1077"><span class="lineNum">    1077 </span><span class="lineCov">          1 :     fillBets(s.alltime.betStats);</span></a>
+<a name="1078"><span class="lineNum">    1078 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBets(s, StatsView::AllTime);</span></a>
+<a name="1079"><span class="lineNum">    1079 </span>            : </a>
+<a name="1080"><span class="lineNum">    1080 </span><span class="lineCov">          1 :     const auto pass = out.row(&quot;Pass Line&quot;);</span></a>
+<a name="1081"><span class="lineNum">    1081 </span><span class="lineCov">          1 :     CHECK(pass[BlBets]  == &quot;4&quot;);</span></a>
+<a name="1082"><span class="lineNum">    1082 </span><span class="lineCov">          1 :     CHECK(pass[BlWon]   == &quot;3&quot;);</span></a>
+<a name="1083"><span class="lineNum">    1083 </span><span class="lineCov">          1 :     CHECK(pass[BlLost]  == &quot;1&quot;);</span></a>
+<a name="1084"><span class="lineNum">    1084 </span><span class="lineCov">          1 :     CHECK(pass[BlPct]   == F::percent(3, 4));</span></a>
+<a name="1085"><span class="lineNum">    1085 </span><span class="lineCov">          1 :     CHECK(pass[BlWager] == F::moneyOrDash(40));</span></a>
+<a name="1086"><span class="lineNum">    1086 </span><span class="lineCov">          1 :     CHECK(pass[BlNet]   == F::signedMoney(20));</span></a>
+<a name="1087"><span class="lineNum">    1087 </span><span class="lineCov">          1 :     CHECK(pass[BlOdds]  == F::signedMoney(12));</span></a>
+<a name="1088"><span class="lineNum">    1088 </span><span class="lineCov">          1 :     CHECK(pass[BlRolls] == F::ratio(12, 4));</span></a>
+<a name="1089"><span class="lineNum">    1089 </span>            : </a>
+<a name="1090"><span class="lineNum">    1090 </span><span class="lineCov">          1 :     const auto horn = out.row(&quot;Horn&quot;);</span></a>
+<a name="1091"><span class="lineNum">    1091 </span><span class="lineCov">          1 :     CHECK(horn[BlNet]   == F::signedMoney(-10));</span></a>
+<a name="1092"><span class="lineNum">    1092 </span><span class="lineCov">          1 :     CHECK(horn[BlRolls] == F::ratio(2, 2));</span></a>
+<a name="1093"><span class="lineNum">    1093 </span>            : </a>
+<a name="1094"><span class="lineNum">    1094 </span><span class="lineCov">          1 :     const auto all = out.row(&quot;All Bets&quot;);</span></a>
+<a name="1095"><span class="lineNum">    1095 </span><span class="lineCov">          1 :     CHECK(all[BlBets]  == &quot;6&quot;);</span></a>
+<a name="1096"><span class="lineNum">    1096 </span><span class="lineCov">          1 :     CHECK(all[BlWon]   == &quot;3&quot;);</span></a>
+<a name="1097"><span class="lineNum">    1097 </span><span class="lineCov">          1 :     CHECK(all[BlLost]  == &quot;3&quot;);</span></a>
+<a name="1098"><span class="lineNum">    1098 </span><span class="lineCov">          1 :     CHECK(all[BlWager] == F::moneyOrDash(50));</span></a>
+<a name="1099"><span class="lineNum">    1099 </span><span class="lineCov">          1 :     CHECK(all[BlNet]   == F::signedMoney(10));</span></a>
+<a name="1100"><span class="lineNum">    1100 </span><span class="lineCov">          1 :     CHECK(all[BlOdds]  == F::signedMoney(12));</span></a>
+<a name="1101"><span class="lineNum">    1101 </span><span class="lineCov">          1 : }</span></a>
+<a name="1102"><span class="lineNum">    1102 </span>            : </a>
+<a name="1103"><span class="lineNum">    1103 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bets ledger shows dashes for a bet never decided&quot;)</span></a>
+<a name="1104"><span class="lineNum">    1104 </span>            : {</a>
+<a name="1105"><span class="lineNum">    1105 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1106"><span class="lineNum">    1106 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBets(s, StatsView::AllTime);</span></a>
+<a name="1107"><span class="lineNum">    1107 </span><span class="lineCov">          1 :     const auto lay = out.row(&quot;Lay&quot;);</span></a>
+<a name="1108"><span class="lineNum">    1108 </span><span class="lineCov">          9 :     for (std::size_t i = 1; i &lt; lay.size(); i++)</span></a>
+<a name="1109"><span class="lineNum">    1109 </span><span class="lineCov">         24 :         CHECK_MESSAGE(lay[i] == std::string(F::Dash), i);</span></a>
+<a name="1110"><span class="lineNum">    1110 </span><span class="lineCov">          1 : }</span></a>
+<a name="1111"><span class="lineNum">    1111 </span>            : </a>
+<a name="1112"><span class="lineNum">    1112 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bets ledger biggest and most in one roll&quot;)</span></a>
+<a name="1113"><span class="lineNum">    1113 </span>            : {</a>
+<a name="1114"><span class="lineNum">    1114 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1115"><span class="lineNum">    1115 </span><span class="lineCov">          1 :     fillBets(s.alltime.betStats);</span></a>
+<a name="1116"><span class="lineNum">    1116 </span><span class="lineCov">          1 :     auto out = StatsReports::playerBets(s, StatsView::AllTime);</span></a>
+<a name="1117"><span class="lineNum">    1117 </span>            : </a>
+<a name="1118"><span class="lineNum">    1118 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bet&quot;)  == F::moneyOrDash(25));</span></a>
+<a name="1119"><span class="lineNum">    1119 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Win&quot;)  == F::moneyOrDash(18));</span></a>
+<a name="1120"><span class="lineNum">    1120 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Loss&quot;) == F::moneyOrDash(10));</span></a>
+<a name="1121"><span class="lineNum">    1121 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bet that stayed up&quot;)   == F::moneyOrDash(40));</span></a>
+<a name="1122"><span class="lineNum">    1122 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets on the table&quot;)    == &quot;7&quot;);</span></a>
+<a name="1123"><span class="lineNum">    1123 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Money on the table&quot;)   == F::moneyOrDash(120));</span></a>
+<a name="1124"><span class="lineNum">    1124 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets won&quot;)             == &quot;2&quot;);</span></a>
+<a name="1125"><span class="lineNum">    1125 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Money won&quot;)            == F::moneyOrDash(50));</span></a>
+<a name="1126"><span class="lineNum">    1126 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets lost&quot;)            == &quot;3&quot;);</span></a>
+<a name="1127"><span class="lineNum">    1127 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Money lost&quot;)           == F::moneyOrDash(60));</span></a>
+<a name="1128"><span class="lineNum">    1128 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Bets that stayed up&quot;)  == &quot;5&quot;);</span></a>
+<a name="1129"><span class="lineNum">    1129 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Money that stayed up&quot;) == F::moneyOrDash(90));</span></a>
+<a name="1130"><span class="lineNum">    1130 </span><span class="lineCov">          1 : }</span></a>
+<a name="1131"><span class="lineNum">    1131 </span>            : </a>
+<a name="1132"><span class="lineNum">    1132 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bets ledger session and all-time use their own numbers and notes&quot;)</span></a>
+<a name="1133"><span class="lineNum">    1133 </span>            : {</a>
+<a name="1134"><span class="lineNum">    1134 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1135"><span class="lineNum">    1135 </span><span class="lineCov">          1 :     s.alltime.betStats.maxAmtBetOneBet = 25;</span></a>
+<a name="1136"><span class="lineNum">    1136 </span><span class="lineCov">          1 :     s.session.betStats.maxAmtBetOneBet = 5;</span></a>
+<a name="1137"><span class="lineNum">    1137 </span><span class="lineCov">          3 :     CHECK(StatsReports::playerBets(s, StatsView::Session).valueOf(&quot;Bet&quot;) == F::moneyOrDash(5));</span></a>
+<a name="1138"><span class="lineNum">    1138 </span><span class="lineCov">          3 :     CHECK(StatsReports::playerBets(s, StatsView::AllTime).valueOf(&quot;Bet&quot;) == F::moneyOrDash(25));</span></a>
+<a name="1139"><span class="lineNum">    1139 </span>            : </a>
+<a name="1140"><span class="lineNum">    1140 </span><span class="lineCov">          1 :     s.fromFile = true;</span></a>
+<a name="1141"><span class="lineNum">    1141 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerBets(s, StatsView::Session).lines()[0].kind</span></a>
+<a name="1142"><span class="lineNum">    1142 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="1143"><span class="lineNum">    1143 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerBets(s, StatsView::AllTime).lines()[0].kind</span></a>
+<a name="1144"><span class="lineNum">    1144 </span>            :           != StatsLine::Kind::Note);</a>
+<a name="1145"><span class="lineNum">    1145 </span>            : </a>
+<a name="1146"><span class="lineNum">    1146 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1147"><span class="lineNum">    1147 </span><span class="lineCov">          1 :     t.fromFile = true;</span></a>
+<a name="1148"><span class="lineNum">    1148 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableBets(t, StatsView::Session).lines()[0].kind</span></a>
+<a name="1149"><span class="lineNum">    1149 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="1150"><span class="lineNum">    1150 </span><span class="lineCov">          1 : }</span></a>
+<a name="1151"><span class="lineNum">    1151 </span>            : </a>
+<a name="1152"><span class="lineNum">    1152 </span>            : //----------------------------------------------------------------</a>
+<a name="1153"><span class="lineNum">    1153 </span>            : </a>
+<a name="1154"><span class="lineNum">    1154 </span>            : namespace {</a>
+<a name="1155"><span class="lineNum">    1155 </span>            : </a>
+<a name="1156"><span class="lineNum">    1156 </span>            : // Session rows: date, duration, bets, intake, payout, balance, result %,</a>
+<a name="1157"><span class="lineNum">    1157 </span>            : // players</a>
+<a name="1158"><span class="lineNum">    1158 </span>            : constexpr std::size_t SsBets = 2, SsIntake = 3, SsPayout = 4, SsBalance = 5,</a>
+<a name="1159"><span class="lineNum">    1159 </span>            :                       SsResult = 6, SsPlayers = 7;</a>
+<a name="1160"><span class="lineNum">    1160 </span>            : </a>
+<a name="1161"><span class="lineNum">    1161 </span>            : void</a>
+<a name="1162"><span class="lineNum">    1162 </span><span class="lineCov">          6 : addSessions(Craps::SessionHistory&amp; h, unsigned count)</span></a>
+<a name="1163"><span class="lineNum">    1163 </span>            : {</a>
+<a name="1164"><span class="lineNum">    1164 </span><span class="lineCov">         89 :     for (unsigned k = 1; k &lt;= count; k++)</span></a>
+<a name="1165"><span class="lineNum">    1165 </span><span class="lineCov">         83 :         h.addSessionSummary(k, 10 * k, 100 * k, 150 * k);   // Bets 10k, in 100k</span></a>
+<a name="1166"><span class="lineNum">    1166 </span><span class="lineCov">          6 : }</span></a>
+<a name="1167"><span class="lineNum">    1167 </span>            : </a>
+<a name="1168"><span class="lineNum">    1168 </span>            : // The rows of the session list: the Cells rows of eight cells that are not</a>
+<a name="1169"><span class="lineNum">    1169 </span>            : // the column heads.</a>
+<a name="1170"><span class="lineNum">    1170 </span>            : std::vector&lt;std::vector&lt;std::string&gt;&gt;</a>
+<a name="1171"><span class="lineNum">    1171 </span><span class="lineCov">          8 : sessionRows(const StatsLines&amp; out)</span></a>
+<a name="1172"><span class="lineNum">    1172 </span>            : {</a>
+<a name="1173"><span class="lineNum">    1173 </span><span class="lineCov">          8 :     std::vector&lt;std::vector&lt;std::string&gt;&gt; rows;</span></a>
+<a name="1174"><span class="lineNum">    1174 </span><span class="lineCov">        203 :     for (const auto&amp; l : out.lines())</span></a>
+<a name="1175"><span class="lineNum">    1175 </span>            :     {</a>
+<a name="1176"><span class="lineNum">    1176 </span><span class="lineCov">        195 :         if (l.kind != StatsLine::Kind::Cells || l.cells.size() != 8)</span></a>
+<a name="1177"><span class="lineNum">    1177 </span><span class="lineCov">        161 :             continue;</span></a>
+<a name="1178"><span class="lineNum">    1178 </span><span class="lineCov">         41 :         if (l.cells[0].text == &quot;Date&quot;)</span></a>
+<a name="1179"><span class="lineNum">    1179 </span><span class="lineCov">          7 :             continue;</span></a>
+<a name="1180"><span class="lineNum">    1180 </span><span class="lineCov">         34 :         std::vector&lt;std::string&gt; r;</span></a>
+<a name="1181"><span class="lineNum">    1181 </span><span class="lineCov">        306 :         for (const auto&amp; c : l.cells) r.push_back(c.text);</span></a>
+<a name="1182"><span class="lineNum">    1182 </span><span class="lineCov">         34 :         rows.push_back(std::move(r));</span></a>
+<a name="1183"><span class="lineNum">    1183 </span><span class="lineCov">         34 :     }</span></a>
+<a name="1184"><span class="lineNum">    1184 </span><span class="lineCov">          8 :     return rows;</span></a>
+<a name="1185"><span class="lineNum">    1185 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="1186"><span class="lineNum">    1186 </span>            : </a>
+<a name="1187"><span class="lineNum">    1187 </span>            : } // namespace</a>
+<a name="1188"><span class="lineNum">    1188 </span>            : </a>
+<a name="1189"><span class="lineNum">    1189 </span><span class="lineCov">          1 : TEST_CASE(&quot;Table bank all-time numbers&quot;)</span></a>
+<a name="1190"><span class="lineNum">    1190 </span>            : {</a>
+<a name="1191"><span class="lineNum">    1191 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1192"><span class="lineNum">    1192 </span><span class="lineCov">          1 :     auto&amp; b = s.bankAlltime;</span></a>
+<a name="1193"><span class="lineNum">    1193 </span><span class="lineCov">          1 :     b.numDeposits = 4;  b.amtDeposited = 4000;</span></a>
+<a name="1194"><span class="lineNum">    1194 </span><span class="lineCov">          1 :     b.numWithdrawals = 3; b.amtWithdrawn = 5200;</span></a>
+<a name="1195"><span class="lineNum">    1195 </span><span class="lineCov">          1 :     b.numRefills = 1;   b.amtRefilled = 500;</span></a>
+<a name="1196"><span class="lineNum">    1196 </span><span class="lineCov">          1 :     b.maxAmtDepositedSession = 2500;</span></a>
+<a name="1197"><span class="lineNum">    1197 </span><span class="lineCov">          1 :     b.maxAmtWithdrawnSession = 0;</span></a>
+<a name="1198"><span class="lineNum">    1198 </span>            : </a>
+<a name="1199"><span class="lineNum">    1199 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBank(s, StatsView::AllTime);</span></a>
+<a name="1200"><span class="lineNum">    1200 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Deposits&quot;)          == &quot;4&quot;);</span></a>
+<a name="1201"><span class="lineNum">    1201 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount deposited&quot;)  == F::moneyOrDash(4000));</span></a>
+<a name="1202"><span class="lineNum">    1202 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Withdrawals&quot;)       == &quot;3&quot;);</span></a>
+<a name="1203"><span class="lineNum">    1203 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount withdrawn&quot;)  == F::moneyOrDash(5200));</span></a>
+<a name="1204"><span class="lineNum">    1204 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Refills&quot;)           == &quot;1&quot;);</span></a>
+<a name="1205"><span class="lineNum">    1205 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Amount refilled&quot;)   == F::moneyOrDash(500));</span></a>
+<a name="1206"><span class="lineNum">    1206 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Most deposited in a session&quot;) == F::moneyOrDash(2500));</span></a>
+<a name="1207"><span class="lineNum">    1207 </span><span class="lineCov">          5 :     CHECK(out.valueOf(&quot;Most withdrawn in a session&quot;) == std::string(F::Dash));</span></a>
+<a name="1208"><span class="lineNum">    1208 </span><span class="lineCov">          1 :     CHECK(out.size() &lt;= 30);</span></a>
+<a name="1209"><span class="lineNum">    1209 </span><span class="lineCov">          1 : }</span></a>
+<a name="1210"><span class="lineNum">    1210 </span>            : </a>
+<a name="1211"><span class="lineNum">    1211 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank session view shows only the session's bank and no list&quot;)</span></a>
+<a name="1212"><span class="lineNum">    1212 </span>            : {</a>
+<a name="1213"><span class="lineNum">    1213 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1214"><span class="lineNum">    1214 </span><span class="lineCov">          1 :     s.bankSession.numDeposits  = 2;</span></a>
+<a name="1215"><span class="lineNum">    1215 </span><span class="lineCov">          1 :     s.bankSession.amtDeposited = 300;</span></a>
+<a name="1216"><span class="lineNum">    1216 </span><span class="lineCov">          1 :     s.bankAlltime.numDeposits  = 9;</span></a>
+<a name="1217"><span class="lineNum">    1217 </span><span class="lineCov">          1 :     addSessions(s.alltime.sessionHistory, 3);</span></a>
+<a name="1218"><span class="lineNum">    1218 </span>            : </a>
+<a name="1219"><span class="lineNum">    1219 </span><span class="lineCov">          1 :     auto out = StatsReports::playerBank(s, StatsView::Session);</span></a>
+<a name="1220"><span class="lineNum">    1220 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Deposits&quot;) == &quot;2&quot;);</span></a>
+<a name="1221"><span class="lineNum">    1221 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Most deposited in a session&quot;).empty());</span></a>
+<a name="1222"><span class="lineNum">    1222 </span><span class="lineCov">          1 :     CHECK(sessionRows(out).empty());</span></a>
+<a name="1223"><span class="lineNum">    1223 </span>            : </a>
+<a name="1224"><span class="lineNum">    1224 </span><span class="lineCov">          3 :     CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf(&quot;Deposits&quot;) == &quot;9&quot;);</span></a>
+<a name="1225"><span class="lineNum">    1225 </span><span class="lineCov">          1 : }</span></a>
+<a name="1226"><span class="lineNum">    1226 </span>            : </a>
+<a name="1227"><span class="lineNum">    1227 </span><span class="lineCov">          1 : TEST_CASE(&quot;Session list is newest first with the balance the subject kept&quot;)</span></a>
+<a name="1228"><span class="lineNum">    1228 </span>            : {</a>
+<a name="1229"><span class="lineNum">    1229 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot p;</span></a>
+<a name="1230"><span class="lineNum">    1230 </span><span class="lineCov">          1 :     addSessions(p.alltime.sessionHistory, 3);</span></a>
+<a name="1231"><span class="lineNum">    1231 </span><span class="lineCov">          1 :     auto rows = sessionRows(StatsReports::playerBank(p, StatsView::AllTime));</span></a>
+<a name="1232"><span class="lineNum">    1232 </span><span class="lineCov">          1 :     REQUIRE(rows.size() == 3);</span></a>
+<a name="1233"><span class="lineNum">    1233 </span><span class="lineCov">          1 :     CHECK(rows[0][SsBets]    == &quot;30&quot;);              // The third is newest</span></a>
+<a name="1234"><span class="lineNum">    1234 </span><span class="lineCov">          1 :     CHECK(rows[0][SsIntake]  == F::moneyOrDash(300));</span></a>
+<a name="1235"><span class="lineNum">    1235 </span><span class="lineCov">          1 :     CHECK(rows[0][SsPayout]  == F::moneyOrDash(450));</span></a>
+<a name="1236"><span class="lineNum">    1236 </span><span class="lineCov">          1 :     CHECK(rows[0][SsBalance] == F::signedMoney(-150));   // Intake less payout</span></a>
+<a name="1237"><span class="lineNum">    1237 </span><span class="lineCov">          1 :     CHECK(rows[0][SsResult]  == F::signedPercent(-150, 450));  // Of the payout</span></a>
+<a name="1238"><span class="lineNum">    1238 </span><span class="lineCov">          1 :     CHECK(rows[0][SsPlayers] == &quot;3&quot;);</span></a>
+<a name="1239"><span class="lineNum">    1239 </span><span class="lineCov">          1 :     CHECK(rows[2][SsBets]    == &quot;10&quot;);</span></a>
+<a name="1240"><span class="lineNum">    1240 </span>            : </a>
+<a name="1241"><span class="lineNum">    1241 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1242"><span class="lineNum">    1242 </span><span class="lineCov">          1 :     addSessions(t.alltime.sessionHistory, 2);</span></a>
+<a name="1243"><span class="lineNum">    1243 </span><span class="lineCov">          1 :     auto trows = sessionRows(StatsReports::tableBank(t, StatsView::AllTime));</span></a>
+<a name="1244"><span class="lineNum">    1244 </span><span class="lineCov">          1 :     REQUIRE(trows.size() == 2);</span></a>
+<a name="1245"><span class="lineNum">    1245 </span><span class="lineCov">          1 :     CHECK(trows[0][SsBalance] == F::signedMoney(-100));  // Intake less payout</span></a>
+<a name="1246"><span class="lineNum">    1246 </span><span class="lineCov">          1 :     CHECK(trows[0][SsResult]  == F::signedPercent(-100, 200));   // Of the intake</span></a>
+<a name="1247"><span class="lineNum">    1247 </span><span class="lineCov">          1 : }</span></a>
+<a name="1248"><span class="lineNum">    1248 </span>            : </a>
+<a name="1249"><span class="lineNum">    1249 </span><span class="lineCov">          1 : TEST_CASE(&quot;Session list scrolls and clamps&quot;)</span></a>
+<a name="1250"><span class="lineNum">    1250 </span>            : {</a>
+<a name="1251"><span class="lineNum">    1251 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1252"><span class="lineNum">    1252 </span><span class="lineCov">          1 :     addSessions(s.alltime.sessionHistory, 20);</span></a>
+<a name="1253"><span class="lineNum">    1253 </span>            : </a>
+<a name="1254"><span class="lineNum">    1254 </span><span class="lineCov">          1 :     auto top = StatsReports::playerBank(s, StatsView::AllTime, 0);</span></a>
+<a name="1255"><span class="lineNum">    1255 </span><span class="lineCov">          1 :     auto rows = sessionRows(top);</span></a>
+<a name="1256"><span class="lineNum">    1256 </span><span class="lineCov">          1 :     const int shown = static_cast&lt;int&gt;(rows.size());</span></a>
+<a name="1257"><span class="lineNum">    1257 </span><span class="lineCov">          1 :     REQUIRE(shown &gt;= 3);</span></a>
+<a name="1258"><span class="lineNum">    1258 </span><span class="lineCov">          1 :     REQUIRE(shown &lt; 20);</span></a>
+<a name="1259"><span class="lineNum">    1259 </span><span class="lineCov">          1 :     CHECK(rows[0][SsBets] == &quot;200&quot;);</span></a>
+<a name="1260"><span class="lineNum">    1260 </span><span class="lineCov">          1 :     CHECK(top.scrollPos() == 0);</span></a>
+<a name="1261"><span class="lineNum">    1261 </span><span class="lineCov">          1 :     CHECK(top.scrollMax() == 20 - shown);</span></a>
+<a name="1262"><span class="lineNum">    1262 </span><span class="lineCov">          1 :     CHECK(static_cast&lt;int&gt;(top.size()) &lt;= StatsLayout::MaxLines);</span></a>
+<a name="1263"><span class="lineNum">    1263 </span>            : </a>
+<a name="1264"><span class="lineNum">    1264 </span><span class="lineCov">          1 :     auto mid = StatsReports::playerBank(s, StatsView::AllTime, 3);</span></a>
+<a name="1265"><span class="lineNum">    1265 </span><span class="lineCov">          1 :     CHECK(sessionRows(mid)[0][SsBets] == &quot;170&quot;);</span></a>
+<a name="1266"><span class="lineNum">    1266 </span><span class="lineCov">          1 :     CHECK(mid.scrollPos() == 3);</span></a>
+<a name="1267"><span class="lineNum">    1267 </span><span class="lineCov">          1 :     CHECK(static_cast&lt;int&gt;(mid.size()) &lt;= StatsLayout::MaxLines);</span></a>
+<a name="1268"><span class="lineNum">    1268 </span>            : </a>
+<a name="1269"><span class="lineNum">    1269 </span><span class="lineCov">          1 :     auto past = StatsReports::playerBank(s, StatsView::AllTime, 99);</span></a>
+<a name="1270"><span class="lineNum">    1270 </span><span class="lineCov">          1 :     CHECK(past.scrollPos() == 20 - shown);</span></a>
+<a name="1271"><span class="lineNum">    1271 </span><span class="lineCov">          1 :     auto prows = sessionRows(past);</span></a>
+<a name="1272"><span class="lineNum">    1272 </span><span class="lineCov">          1 :     CHECK(static_cast&lt;int&gt;(prows.size()) == shown);</span></a>
+<a name="1273"><span class="lineNum">    1273 </span><span class="lineCov">          1 :     CHECK(prows.back()[SsBets] == &quot;10&quot;);           // The oldest</span></a>
+<a name="1274"><span class="lineNum">    1274 </span>            : </a>
+<a name="1275"><span class="lineNum">    1275 </span><span class="lineCov">          1 :     auto before = StatsReports::playerBank(s, StatsView::AllTime, -5);</span></a>
+<a name="1276"><span class="lineNum">    1276 </span><span class="lineCov">          1 :     CHECK(before.scrollPos() == 0);</span></a>
+<a name="1277"><span class="lineNum">    1277 </span><span class="lineCov">          1 : }</span></a>
+<a name="1278"><span class="lineNum">    1278 </span>            : </a>
+<a name="1279"><span class="lineNum">    1279 </span><span class="lineCov">          1 : TEST_CASE(&quot;Session list that fits has nothing to scroll&quot;)</span></a>
+<a name="1280"><span class="lineNum">    1280 </span>            : {</a>
+<a name="1281"><span class="lineNum">    1281 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1282"><span class="lineNum">    1282 </span><span class="lineCov">          1 :     addSessions(s.alltime.sessionHistory, 5);</span></a>
+<a name="1283"><span class="lineNum">    1283 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBank(s, StatsView::AllTime, 4);</span></a>
+<a name="1284"><span class="lineNum">    1284 </span><span class="lineCov">          1 :     CHECK(out.scrollMax() == 0);</span></a>
+<a name="1285"><span class="lineNum">    1285 </span><span class="lineCov">          1 :     CHECK(out.scrollPos() == 0);</span></a>
+<a name="1286"><span class="lineNum">    1286 </span><span class="lineCov">          1 :     CHECK(sessionRows(out).size() == 5);</span></a>
+<a name="1287"><span class="lineNum">    1287 </span><span class="lineCov">          1 : }</span></a>
+<a name="1288"><span class="lineNum">    1288 </span>            : </a>
+<a name="1289"><span class="lineNum">    1289 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank with no sessions says so&quot;)</span></a>
+<a name="1290"><span class="lineNum">    1290 </span>            : {</a>
+<a name="1291"><span class="lineNum">    1291 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1292"><span class="lineNum">    1292 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBank(s, StatsView::AllTime);</span></a>
+<a name="1293"><span class="lineNum">    1293 </span><span class="lineCov">          1 :     CHECK(sessionRows(out).empty());</span></a>
+<a name="1294"><span class="lineNum">    1294 </span><span class="lineCov">          3 :     CHECK(out.row(&quot;No sessions have been saved yet.&quot;).size() == 1);</span></a>
+<a name="1295"><span class="lineNum">    1295 </span><span class="lineCov">          1 : }</span></a>
+<a name="1296"><span class="lineNum">    1296 </span>            : </a>
+<a name="1297"><span class="lineNum">    1297 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank of a subject not in play has a note in the session view&quot;)</span></a>
+<a name="1298"><span class="lineNum">    1298 </span>            : {</a>
+<a name="1299"><span class="lineNum">    1299 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1300"><span class="lineNum">    1300 </span><span class="lineCov">          1 :     t.fromFile = true;</span></a>
+<a name="1301"><span class="lineNum">    1301 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableBank(t, StatsView::Session).lines()[0].kind</span></a>
+<a name="1302"><span class="lineNum">    1302 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="1303"><span class="lineNum">    1303 </span><span class="lineCov">          1 :     CHECK(StatsReports::tableBank(t, StatsView::AllTime).lines()[0].kind</span></a>
+<a name="1304"><span class="lineNum">    1304 </span>            :           != StatsLine::Kind::Note);</a>
+<a name="1305"><span class="lineNum">    1305 </span>            : </a>
+<a name="1306"><span class="lineNum">    1306 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot p;</span></a>
+<a name="1307"><span class="lineNum">    1307 </span><span class="lineCov">          1 :     p.fromFile = true;</span></a>
+<a name="1308"><span class="lineNum">    1308 </span><span class="lineCov">          1 :     CHECK(StatsReports::playerBank(p, StatsView::Session).lines()[0].kind</span></a>
+<a name="1309"><span class="lineNum">    1309 </span>            :           == StatsLine::Kind::Note);</a>
+<a name="1310"><span class="lineNum">    1310 </span><span class="lineCov">          1 : }</span></a>
+<a name="1311"><span class="lineNum">    1311 </span>            : </a>
+<a name="1312"><span class="lineNum">    1312 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank shows the starting bank, the bank at session start and now&quot;)</span></a>
+<a name="1313"><span class="lineNum">    1313 </span>            : {</a>
+<a name="1314"><span class="lineNum">    1314 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1315"><span class="lineNum">    1315 </span><span class="lineCov">          1 :     s.originalStartBalance = 30000;</span></a>
+<a name="1316"><span class="lineNum">    1316 </span><span class="lineCov">          1 :     s.sessionStartBalance  = 32000;</span></a>
+<a name="1317"><span class="lineNum">    1317 </span><span class="lineCov">          1 :     s.balance              = 31000;</span></a>
+<a name="1318"><span class="lineNum">    1318 </span>            : </a>
+<a name="1319"><span class="lineNum">    1319 </span><span class="lineCov">          1 :     auto all = StatsReports::playerBank(s, StatsView::AllTime);</span></a>
+<a name="1320"><span class="lineNum">    1320 </span><span class="lineCov">          3 :     CHECK(all.valueOf(&quot;Starting bank&quot;)          == F::money(30000));</span></a>
+<a name="1321"><span class="lineNum">    1321 </span><span class="lineCov">          3 :     CHECK(all.valueOf(&quot;Bank at session start&quot;)  == F::money(32000));</span></a>
+<a name="1322"><span class="lineNum">    1322 </span><span class="lineCov">          3 :     CHECK(all.valueOf(&quot;Bank now&quot;)               == F::money(31000));</span></a>
+<a name="1323"><span class="lineNum">    1323 </span><span class="lineCov">          3 :     CHECK(all.valueOf(&quot;Change since install&quot;)   == F::signedMoney(1000));</span></a>
+<a name="1324"><span class="lineNum">    1324 </span>            : </a>
+<a name="1325"><span class="lineNum">    1325 </span><span class="lineCov">          1 :     auto ses = StatsReports::playerBank(s, StatsView::Session);</span></a>
+<a name="1326"><span class="lineNum">    1326 </span><span class="lineCov">          3 :     CHECK(ses.valueOf(&quot;Change this session&quot;)    == F::signedMoney(-1000));</span></a>
+<a name="1327"><span class="lineNum">    1327 </span>            : </a>
+<a name="1328"><span class="lineNum">    1328 </span><span class="lineCov">          1 :     s.originalStartBalance = 0;                 // Saved before it was kept</span></a>
+<a name="1329"><span class="lineNum">    1329 </span><span class="lineCov">          5 :     CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf(&quot;Starting bank&quot;)</span></a>
+<a name="1330"><span class="lineNum">    1330 </span>            :           == std::string(F::Dash));</a>
+<a name="1331"><span class="lineNum">    1331 </span><span class="lineCov">          5 :     CHECK(StatsReports::playerBank(s, StatsView::AllTime).valueOf(&quot;Change since install&quot;)</span></a>
+<a name="1332"><span class="lineNum">    1332 </span>            :           == std::string(F::Dash));</a>
+<a name="1333"><span class="lineNum">    1333 </span><span class="lineCov">          1 : }</span></a>
+<a name="1334"><span class="lineNum">    1334 </span>            : </a>
+<a name="1335"><span class="lineNum">    1335 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank best and worst session are the ones that kept the most and least&quot;)</span></a>
+<a name="1336"><span class="lineNum">    1336 </span>            : {</a>
+<a name="1337"><span class="lineNum">    1337 </span>            :     // Intake less payout: -300, +50, -30</a>
+<a name="1338"><span class="lineNum">    1338 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot p;</span></a>
+<a name="1339"><span class="lineNum">    1339 </span><span class="lineCov">          1 :     p.alltime.sessionHistory.addSessionSummary(1, 10, 100, 400);</span></a>
+<a name="1340"><span class="lineNum">    1340 </span><span class="lineCov">          1 :     p.alltime.sessionHistory.addSessionSummary(1, 10, 200, 150);</span></a>
+<a name="1341"><span class="lineNum">    1341 </span><span class="lineCov">          1 :     p.alltime.sessionHistory.addSessionSummary(1, 10, 100, 130);</span></a>
+<a name="1342"><span class="lineNum">    1342 </span><span class="lineCov">          1 :     auto po = StatsReports::playerBank(p, StatsView::AllTime);</span></a>
+<a name="1343"><span class="lineNum">    1343 </span><span class="lineCov">          3 :     CHECK(po.valueOf(&quot;Best session&quot;).find(F::signedMoney(50))     == 0);</span></a>
+<a name="1344"><span class="lineNum">    1344 </span><span class="lineCov">          3 :     CHECK(po.valueOf(&quot;Worst session&quot;).find(F::signedMoney(-300))  == 0);</span></a>
+<a name="1345"><span class="lineNum">    1345 </span>            : </a>
+<a name="1346"><span class="lineNum">    1346 </span>            :     // A table's bank works the same way.</a>
+<a name="1347"><span class="lineNum">    1347 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1348"><span class="lineNum">    1348 </span><span class="lineCov">          1 :     t.alltime.sessionHistory.addSessionSummary(1, 10, 100, 400);</span></a>
+<a name="1349"><span class="lineNum">    1349 </span><span class="lineCov">          1 :     t.alltime.sessionHistory.addSessionSummary(1, 10, 200, 150);</span></a>
+<a name="1350"><span class="lineNum">    1350 </span><span class="lineCov">          1 :     auto to = StatsReports::tableBank(t, StatsView::AllTime);</span></a>
+<a name="1351"><span class="lineNum">    1351 </span><span class="lineCov">          3 :     CHECK(to.valueOf(&quot;Best session&quot;).find(F::signedMoney(50))     == 0);</span></a>
+<a name="1352"><span class="lineNum">    1352 </span><span class="lineCov">          3 :     CHECK(to.valueOf(&quot;Worst session&quot;).find(F::signedMoney(-300))  == 0);</span></a>
+<a name="1353"><span class="lineNum">    1353 </span>            : </a>
+<a name="1354"><span class="lineNum">    1354 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot none;</span></a>
+<a name="1355"><span class="lineNum">    1355 </span><span class="lineCov">          5 :     CHECK(StatsReports::playerBank(none, StatsView::AllTime).valueOf(&quot;Best session&quot;)</span></a>
+<a name="1356"><span class="lineNum">    1356 </span>            :           == std::string(F::Dash));</a>
+<a name="1357"><span class="lineNum">    1357 </span><span class="lineCov">          1 : }</span></a>
+<a name="1358"><span class="lineNum">    1358 </span>            : </a>
+<a name="1359"><span class="lineNum">    1359 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank averages per session&quot;)</span></a>
+<a name="1360"><span class="lineNum">    1360 </span>            : {</a>
+<a name="1361"><span class="lineNum">    1361 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot s;</span></a>
+<a name="1362"><span class="lineNum">    1362 </span>            :     // Four sessions have ended.</a>
+<a name="1363"><span class="lineNum">    1363 </span><span class="lineCov">          5 :     for (unsigned k = 0; k &lt; 4; k++)</span></a>
+<a name="1364"><span class="lineNum">    1364 </span><span class="lineCov">          4 :         s.alltime.sessionHistory.beginNextSession();</span></a>
+<a name="1365"><span class="lineNum">    1365 </span><span class="lineCov">          1 :     auto&amp; bs = s.alltime.betStats;</span></a>
+<a name="1366"><span class="lineNum">    1366 </span><span class="lineCov">          1 :     bs.totNumBetsAllBets = 100;  bs.totNumWinsAllBets = 45;  bs.totNumLoseAllBets = 55;</span></a>
+<a name="1367"><span class="lineNum">    1367 </span><span class="lineCov">          1 :     bs.totAmtAllBets     = 2000;</span></a>
+<a name="1368"><span class="lineNum">    1368 </span><span class="lineCov">          1 :     s.bankAlltime.amtDeposited = 1000;</span></a>
+<a name="1369"><span class="lineNum">    1369 </span><span class="lineCov">          1 :     s.bankAlltime.amtWithdrawn = 1400;</span></a>
+<a name="1370"><span class="lineNum">    1370 </span>            : </a>
+<a name="1371"><span class="lineNum">    1371 </span><span class="lineCov">          1 :     auto out = StatsReports::playerBank(s, StatsView::AllTime);</span></a>
+<a name="1372"><span class="lineNum">    1372 </span><span class="lineCov">          1 :     REQUIRE(s.alltime.sessionHistory.getNumSessionsAlltime() == 4);</span></a>
+<a name="1373"><span class="lineNum">    1373 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg bets per session&quot;)       == F::ratio(100, 4));</span></a>
+<a name="1374"><span class="lineNum">    1374 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg wagered per session&quot;)    == F::average(2000, 4));</span></a>
+<a name="1375"><span class="lineNum">    1375 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg bets won per session&quot;)   == F::ratio(45, 4));</span></a>
+<a name="1376"><span class="lineNum">    1376 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg bets lost per session&quot;)  == F::ratio(55, 4));</span></a>
+<a name="1377"><span class="lineNum">    1377 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg intake per session&quot;)     == F::average(1000, 4));</span></a>
+<a name="1378"><span class="lineNum">    1378 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg payout per session&quot;)     == F::average(1400, 4));</span></a>
+<a name="1379"><span class="lineNum">    1379 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Avg balance per session&quot;)    == F::signedMoney(-100));</span></a>
+<a name="1380"><span class="lineNum">    1380 </span><span class="lineCov">          3 :     CHECK(out.valueOf(&quot;Result % all sessions&quot;)      == F::signedPercent(-400, 1400));</span></a>
+<a name="1381"><span class="lineNum">    1381 </span><span class="lineCov">          1 : }</span></a>
+<a name="1382"><span class="lineNum">    1382 </span>            : </a>
+<a name="1383"><span class="lineNum">    1383 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank averages are dashes before any session has ended&quot;)</span></a>
+<a name="1384"><span class="lineNum">    1384 </span>            : {</a>
+<a name="1385"><span class="lineNum">    1385 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot s;</span></a>
+<a name="1386"><span class="lineNum">    1386 </span><span class="lineCov">          1 :     auto out = StatsReports::tableBank(s, StatsView::AllTime);</span></a>
+<a name="1387"><span class="lineNum">    1387 </span><span class="lineCov">          5 :     CHECK(out.valueOf(&quot;Avg bets per session&quot;)    == std::string(F::Dash));</span></a>
+<a name="1388"><span class="lineNum">    1388 </span><span class="lineCov">          5 :     CHECK(out.valueOf(&quot;Avg balance per session&quot;) == std::string(F::Dash));</span></a>
+<a name="1389"><span class="lineNum">    1389 </span><span class="lineCov">          5 :     CHECK(out.valueOf(&quot;Result % all sessions&quot;)   == std::string(F::Dash));</span></a>
+<a name="1390"><span class="lineNum">    1390 </span><span class="lineCov">          1 : }</span></a>
+<a name="1391"><span class="lineNum">    1391 </span>            : </a>
+<a name="1392"><span class="lineNum">    1392 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank session view shows what was kept and the result percent&quot;)</span></a>
+<a name="1393"><span class="lineNum">    1393 </span>            : {</a>
+<a name="1394"><span class="lineNum">    1394 </span><span class="lineCov">          1 :     Ctrl::PlayerStatsSnapshot p;</span></a>
+<a name="1395"><span class="lineNum">    1395 </span><span class="lineCov">          1 :     p.bankSession.amtDeposited = 500;</span></a>
+<a name="1396"><span class="lineNum">    1396 </span><span class="lineCov">          1 :     p.bankSession.amtWithdrawn = 650;</span></a>
+<a name="1397"><span class="lineNum">    1397 </span><span class="lineCov">          1 :     auto po = StatsReports::playerBank(p, StatsView::Session);</span></a>
+<a name="1398"><span class="lineNum">    1398 </span><span class="lineCov">          3 :     CHECK(po.valueOf(&quot;Player kept&quot;) == F::signedMoney(-150));    // Intake less payout</span></a>
+<a name="1399"><span class="lineNum">    1399 </span><span class="lineCov">          3 :     CHECK(po.valueOf(&quot;Result %&quot;)    == F::signedPercent(-150, 650));   // Of the payout</span></a>
+<a name="1400"><span class="lineNum">    1400 </span>            : </a>
+<a name="1401"><span class="lineNum">    1401 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1402"><span class="lineNum">    1402 </span><span class="lineCov">          1 :     t.bankSession.amtDeposited = 500;</span></a>
+<a name="1403"><span class="lineNum">    1403 </span><span class="lineCov">          1 :     t.bankSession.amtWithdrawn = 650;</span></a>
+<a name="1404"><span class="lineNum">    1404 </span><span class="lineCov">          1 :     auto to = StatsReports::tableBank(t, StatsView::Session);</span></a>
+<a name="1405"><span class="lineNum">    1405 </span><span class="lineCov">          3 :     CHECK(to.valueOf(&quot;Table kept&quot;) == F::signedMoney(-150));</span></a>
+<a name="1406"><span class="lineNum">    1406 </span><span class="lineCov">          3 :     CHECK(to.valueOf(&quot;Result %&quot;)   == F::signedPercent(-150, 500));    // Of the intake</span></a>
+<a name="1407"><span class="lineNum">    1407 </span><span class="lineCov">          1 : }</span></a>
+<a name="1408"><span class="lineNum">    1408 </span>            : </a>
+<a name="1409"><span class="lineNum">    1409 </span><span class="lineCov">          1 : TEST_CASE(&quot;Bank report never has more lines than the screen holds&quot;)</span></a>
+<a name="1410"><span class="lineNum">    1410 </span>            : {</a>
+<a name="1411"><span class="lineNum">    1411 </span><span class="lineCov">          1 :     Ctrl::TableStatsSnapshot t;</span></a>
+<a name="1412"><span class="lineNum">    1412 </span><span class="lineCov">          1 :     addSessions(t.alltime.sessionHistory, 50);</span></a>
+<a name="1413"><span class="lineNum">    1413 </span><span class="lineCov">          4 :     for (int scroll : {0, 10, 99})</span></a>
+<a name="1414"><span class="lineNum">    1414 </span><span class="lineCov">          3 :         CHECK(static_cast&lt;int&gt;(StatsReports::tableBank(t, StatsView::AllTime, scroll).size())</span></a>
+<a name="1415"><span class="lineNum">    1415 </span>            :               &lt;= StatsLayout::MaxLines);</a>
+<a name="1416"><span class="lineNum">    1416 </span><span class="lineCov">          1 :     CHECK(static_cast&lt;int&gt;(StatsReports::tableBank(Ctrl::TableStatsSnapshot{}, StatsView::AllTime).size())</span></a>
+<a name="1417"><span class="lineNum">    1417 </span>            :           &lt;= StatsLayout::MaxLines);</a>
+<a name="1418"><span class="lineNum">    1418 </span><span class="lineCov">          1 : }</span></a>
+<a name="1419"><span class="lineNum">    1419 </span>            : </a>
+<a name="1420"><span class="lineNum">    1420 </span><span class="lineCov">          1 : TEST_CASE(&quot;notBuilt and unavailable give notes&quot;)</span></a>
+<a name="1421"><span class="lineNum">    1421 </span>            : {</a>
+<a name="1422"><span class="lineNum">    1422 </span><span class="lineCov">          1 :     auto a = StatsReports::notBuilt(&quot;Dice&quot;);</span></a>
+<a name="1423"><span class="lineNum">    1423 </span><span class="lineCov">          1 :     REQUIRE(a.size() == 1);</span></a>
+<a name="1424"><span class="lineNum">    1424 </span><span class="lineCov">          1 :     CHECK(a.lines()[0].kind == StatsLine::Kind::Note);</span></a>
+<a name="1425"><span class="lineNum">    1425 </span><span class="lineCov">          1 :     CHECK(a.lines()[0].text.find(&quot;Dice&quot;) != std::string::npos);</span></a>
+<a name="1426"><span class="lineNum">    1426 </span>            : </a>
+<a name="1427"><span class="lineNum">    1427 </span><span class="lineCov">          1 :     auto b = StatsReports::unavailable(&quot;no such file&quot;);</span></a>
+<a name="1428"><span class="lineNum">    1428 </span><span class="lineCov">          1 :     CHECK(b.size() == 3);</span></a>
+<a name="1429"><span class="lineNum">    1429 </span><span class="lineCov">          1 : }</span></a>
+<a name="1430"><span class="lineNum">    1430 </span>            : </a>
+<a name="1431"><span class="lineNum">    1431 </span>            : //----------------------------------------------------------------</a>
+</pre>
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+    <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 1.16</a></td></tr>
+  </table>
+  <br>
+
+</body>
+</html>

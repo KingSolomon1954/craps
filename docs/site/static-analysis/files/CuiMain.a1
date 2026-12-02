@@ -1,17 +1,15 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="11692774342092872670">
+<analyzerinfo hash="11595746748009319911">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="CuiMain"/>
-    <functioncall functionName="Info"/>
     <functioncall functionName="LC_ALL"/>
     <functioncall functionName="LC_CTYPE"/>
-    <functioncall functionName="PushSurface"/>
     <functioncall functionName="SetSurface"/>
+    <functioncall functionName="Startup"/>
     <functioncall functionName="TRUE"/>
     <functioncall functionName="c_str"/>
     <functioncall functionName="cbreak"/>
     <functioncall functionName="clear"/>
-    <functioncall functionName="configure"/>
     <functioncall functionName="curs_set"/>
     <functioncall functionName="endwin"/>
     <functioncall functionName="enqueueWork"/>
@@ -20,7 +18,6 @@
     <functioncall functionName="fflush"/>
     <functioncall functionName="find"/>
     <functioncall functionName="fprintf"/>
-    <functioncall functionName="getUserPlayerName"/>
     <functioncall functionName="getch"/>
     <functioncall functionName="getmaxyx"/>
     <functioncall functionName="initCui"/>
@@ -39,7 +36,6 @@
     <functioncall functionName="printf"/>
     <functioncall functionName="promptUserToResize"/>
     <functioncall functionName="refresh"/>
-    <functioncall functionName="remindToNamePlayer"/>
     <functioncall functionName="requestTerminalResize"/>
     <functioncall functionName="resize_term"/>
     <functioncall functionName="run"/>

@@ -1,7 +1,10 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="5123068693461251308">
+<analyzerinfo hash="5313773207246712870">
   <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="A_NORMAL"/>
     <functioncall functionName="COLOR_PAIR"/>
+    <functioncall functionName="MessageLose"/>
+    <functioncall functionName="MessageWin"/>
     <functioncall functionName="One"/>
     <functioncall functionName="PanelBase"/>
     <functioncall functionName="PassLineWinner"/>
@@ -60,6 +63,7 @@
     <functioncall functionName="toString"/>
     <functioncall functionName="to_string"/>
     <functioncall functionName="transfer"/>
+    <functioncall functionName="waddstr"/>
     <functioncall functionName="wattroff"/>
     <functioncall functionName="wattron"/>
     <functioncall functionName="werase"/>

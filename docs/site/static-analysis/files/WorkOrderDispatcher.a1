@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="7546453919840511494">
+<analyzerinfo hash="6939416856549322556">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_DEBUG"/>
     <functioncall functionName="LOG_TRACE"/>
@@ -66,6 +66,7 @@
     <functioncall functionName="onRspSwitchTable"/>
     <functioncall functionName="onRspUndoBet"/>
     <functioncall functionName="onSevenOut"/>
+    <functioncall functionName="onStartup"/>
     <functioncall functionName="onTableBalanceChanged"/>
     <functioncall functionName="onTableBetsChanged"/>
     <functioncall functionName="onTableLastRollStatsChanged"/>
@@ -83,6 +84,7 @@
     <functioncall functionName="reload"/>
     <functioncall functionName="run"/>
     <functioncall functionName="setSurface"/>
+    <functioncall functionName="shortInfo"/>
     <functioncall functionName="size"/>
     <functioncall functionName="syncPlayerColors"/>
     <functioncall functionName="to_string"/>

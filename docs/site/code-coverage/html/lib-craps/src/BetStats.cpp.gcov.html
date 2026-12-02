@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-25 16:20:51</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">44</td>
@@ -73,19 +73,19 @@
 <a name="11"><span class="lineNum">      11 </span>            : namespace</a>
 <a name="12"><span class="lineNum">      12 </span>            : {</a>
 <a name="13"><span class="lineNum">      13 </span>            : std::string</a>
-<a name="14"><span class="lineNum">      14 </span><span class="lineCov">     400279 : statsName(BetName name)</span></a>
+<a name="14"><span class="lineNum">      14 </span><span class="lineCov">     400590 : statsName(BetName name)</span></a>
 <a name="15"><span class="lineNum">      15 </span>            : {</a>
-<a name="16"><span class="lineNum">      16 </span><span class="lineCov">     400279 :     std::string s = EnumBetName::toString(name);</span></a>
-<a name="17"><span class="lineNum">      17 </span><span class="lineCov">     800558 :     return s == &quot;CandE&quot; ? &quot;C&amp;E&quot; : s;</span></a>
-<a name="18"><span class="lineNum">      18 </span><span class="lineCov">     400279 : }</span></a>
+<a name="16"><span class="lineNum">      16 </span><span class="lineCov">     400590 :     std::string s = EnumBetName::toString(name);</span></a>
+<a name="17"><span class="lineNum">      17 </span><span class="lineCov">     801180 :     return s == &quot;CandE&quot; ? &quot;C&amp;E&quot; : s;</span></a>
+<a name="18"><span class="lineNum">      18 </span><span class="lineCov">     400590 : }</span></a>
 <a name="19"><span class="lineNum">      19 </span>            : </a>
 <a name="20"><span class="lineNum">      20 </span>            : bool</a>
-<a name="21"><span class="lineNum">      21 </span><span class="lineCov">     400208 : isRollBet(BetName name)</span></a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">     400386 : isRollBet(BetName name)</span></a>
 <a name="22"><span class="lineNum">      22 </span>            : {</a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">     400195 :     return name == BetName::Field    || name == BetName::AnyCraps ||</span></a>
-<a name="24"><span class="lineNum">      24 </span><span class="lineCov">     400183 :            name == BetName::AnySeven || name == BetName::Any711   ||</span></a>
-<a name="25"><span class="lineNum">      25 </span><span class="lineCov">     800403 :            name == BetName::CandE    || name == BetName::Horn      ||</span></a>
-<a name="26"><span class="lineNum">      26 </span><span class="lineCov">     400208 :            name == BetName::World;</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">     400373 :     return name == BetName::Field    || name == BetName::AnyCraps ||</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">     400335 :            name == BetName::AnySeven || name == BetName::Any711   ||</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">     800759 :            name == BetName::CandE    || name == BetName::Horn      ||</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">     400386 :            name == BetName::World;</span></a>
 <a name="27"><span class="lineNum">      27 </span>            : }</a>
 <a name="28"><span class="lineNum">      28 </span>            : </a>
 <a name="29"><span class="lineNum">      29 </span>            : </a>
@@ -283,223 +283,223 @@
 <a name="221"><span class="lineNum">     221 </span>            : // Called by TableStats when recording the current dice throw.</a>
 <a name="222"><span class="lineNum">     222 </span>            : //</a>
 <a name="223"><span class="lineNum">     223 </span>            : void</a>
-<a name="224"><span class="lineNum">     224 </span><span class="lineCov">     800297 : BetStats::resetRollCounts()</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineCov">     800498 : BetStats::resetRollCounts()</span></a>
 <a name="225"><span class="lineNum">     225 </span>            : {</a>
-<a name="226"><span class="lineNum">     226 </span><span class="lineCov">     800297 :     numBetsOneRoll.current     = 0;</span></a>
-<a name="227"><span class="lineNum">     227 </span><span class="lineCov">     800297 :     numBetsWinOneRoll.current  = 0;</span></a>
-<a name="228"><span class="lineNum">     228 </span><span class="lineCov">     800297 :     numBetsLoseOneRoll.current = 0;</span></a>
-<a name="229"><span class="lineNum">     229 </span><span class="lineCov">     800297 :     numBetsKeepOneRoll.current = 0;</span></a>
-<a name="230"><span class="lineNum">     230 </span><span class="lineCov">     800297 :     amtBetsOneRoll.current     = 0;</span></a>
-<a name="231"><span class="lineNum">     231 </span><span class="lineCov">     800297 :     amtBetsWinOneRoll.current  = 0;</span></a>
-<a name="232"><span class="lineNum">     232 </span><span class="lineCov">     800297 :     amtBetsLoseOneRoll.current = 0;</span></a>
-<a name="233"><span class="lineNum">     233 </span><span class="lineCov">     800297 :     amtBetsKeepOneRoll.current = 0;</span></a>
-<a name="234"><span class="lineNum">     234 </span><span class="lineCov">     800297 : }</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineCov">     800498 :     numBetsOneRoll.current     = 0;</span></a>
+<a name="227"><span class="lineNum">     227 </span><span class="lineCov">     800498 :     numBetsWinOneRoll.current  = 0;</span></a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineCov">     800498 :     numBetsLoseOneRoll.current = 0;</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineCov">     800498 :     numBetsKeepOneRoll.current = 0;</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineCov">     800498 :     amtBetsOneRoll.current     = 0;</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineCov">     800498 :     amtBetsWinOneRoll.current  = 0;</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineCov">     800498 :     amtBetsLoseOneRoll.current = 0;</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineCov">     800498 :     amtBetsKeepOneRoll.current = 0;</span></a>
+<a name="234"><span class="lineNum">     234 </span><span class="lineCov">     800498 : }</span></a>
 <a name="235"><span class="lineNum">     235 </span>            : </a>
 <a name="236"><span class="lineNum">     236 </span>            : //-----------------------------------------------------------------</a>
 <a name="237"><span class="lineNum">     237 </span>            : </a>
 <a name="238"><span class="lineNum">     238 </span>            : void</a>
-<a name="239"><span class="lineNum">     239 </span><span class="lineCov">        426 : BetStat::reset()</span></a>
+<a name="239"><span class="lineNum">     239 </span><span class="lineCov">        568 : BetStat::reset()</span></a>
 <a name="240"><span class="lineNum">     240 </span>            : {</a>
-<a name="241"><span class="lineNum">     241 </span><span class="lineCov">        426 :     count       = 0;</span></a>
-<a name="242"><span class="lineNum">     242 </span><span class="lineCov">        426 :     totDistance = 0;</span></a>
-<a name="243"><span class="lineNum">     243 </span><span class="lineCov">        426 :     amount      = 0;</span></a>
-<a name="244"><span class="lineNum">     244 </span><span class="lineCov">        426 :     amountBet   = 0;</span></a>
-<a name="245"><span class="lineNum">     245 </span><span class="lineCov">        426 :     oddsBet     = 0;</span></a>
-<a name="246"><span class="lineNum">     246 </span><span class="lineCov">        426 :     oddsAmount  = 0;</span></a>
-<a name="247"><span class="lineNum">     247 </span><span class="lineCov">        426 : }</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineCov">        568 :     count       = 0;</span></a>
+<a name="242"><span class="lineNum">     242 </span><span class="lineCov">        568 :     totDistance = 0;</span></a>
+<a name="243"><span class="lineNum">     243 </span><span class="lineCov">        568 :     amount      = 0;</span></a>
+<a name="244"><span class="lineNum">     244 </span><span class="lineCov">        568 :     amountBet   = 0;</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineCov">        568 :     oddsBet     = 0;</span></a>
+<a name="246"><span class="lineNum">     246 </span><span class="lineCov">        568 :     oddsAmount  = 0;</span></a>
+<a name="247"><span class="lineNum">     247 </span><span class="lineCov">        568 : }</span></a>
 <a name="248"><span class="lineNum">     248 </span>            : </a>
 <a name="249"><span class="lineNum">     249 </span>            : //-----------------------------------------------------------------</a>
 <a name="250"><span class="lineNum">     250 </span>            : </a>
 <a name="251"><span class="lineNum">     251 </span>            : void</a>
-<a name="252"><span class="lineNum">     252 </span><span class="lineCov">       2718 : BetStat::merge(const BetStat&amp; session)</span></a>
+<a name="252"><span class="lineNum">     252 </span><span class="lineCov">       5216 : BetStat::merge(const BetStat&amp; session)</span></a>
 <a name="253"><span class="lineNum">     253 </span>            : {</a>
-<a name="254"><span class="lineNum">     254 </span><span class="lineCov">       2718 :     count       += session.count;</span></a>
-<a name="255"><span class="lineNum">     255 </span><span class="lineCov">       2718 :     totDistance += session.totDistance;</span></a>
-<a name="256"><span class="lineNum">     256 </span><span class="lineCov">       2718 :     amount      += session.amount;</span></a>
-<a name="257"><span class="lineNum">     257 </span><span class="lineCov">       2718 :     amountBet   += session.amountBet;</span></a>
-<a name="258"><span class="lineNum">     258 </span><span class="lineCov">       2718 :     oddsBet     += session.oddsBet;</span></a>
-<a name="259"><span class="lineNum">     259 </span><span class="lineCov">       2718 :     oddsAmount  += session.oddsAmount;</span></a>
-<a name="260"><span class="lineNum">     260 </span><span class="lineCov">       2718 : }</span></a>
+<a name="254"><span class="lineNum">     254 </span><span class="lineCov">       5216 :     count       += session.count;</span></a>
+<a name="255"><span class="lineNum">     255 </span><span class="lineCov">       5216 :     totDistance += session.totDistance;</span></a>
+<a name="256"><span class="lineNum">     256 </span><span class="lineCov">       5216 :     amount      += session.amount;</span></a>
+<a name="257"><span class="lineNum">     257 </span><span class="lineCov">       5216 :     amountBet   += session.amountBet;</span></a>
+<a name="258"><span class="lineNum">     258 </span><span class="lineCov">       5216 :     oddsBet     += session.oddsBet;</span></a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineCov">       5216 :     oddsAmount  += session.oddsAmount;</span></a>
+<a name="260"><span class="lineNum">     260 </span><span class="lineCov">       5216 : }</span></a>
 <a name="261"><span class="lineNum">     261 </span>            : </a>
 <a name="262"><span class="lineNum">     262 </span>            : //-----------------------------------------------------------------</a>
 <a name="263"><span class="lineNum">     263 </span>            : </a>
 <a name="264"><span class="lineNum">     264 </span>            : YAML::Node</a>
-<a name="265"><span class="lineNum">     265 </span><span class="lineCov">       1421 : BetStat::toYAML() const</span></a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineCov">       1705 : BetStat::toYAML() const</span></a>
 <a name="266"><span class="lineNum">     266 </span>            : {</a>
-<a name="267"><span class="lineNum">     267 </span><span class="lineCov">       1421 :     YAML::Node node;</span></a>
-<a name="268"><span class="lineNum">     268 </span><span class="lineCov">       1421 :     node[&quot;count&quot;]       = count;</span></a>
-<a name="269"><span class="lineNum">     269 </span><span class="lineCov">       1421 :     node[&quot;totDistance&quot;] = totDistance;</span></a>
-<a name="270"><span class="lineNum">     270 </span><span class="lineCov">       1421 :     node[&quot;amount&quot;]      = amount;</span></a>
-<a name="271"><span class="lineNum">     271 </span><span class="lineCov">       1421 :     node[&quot;amountBet&quot;]   = amountBet;</span></a>
-<a name="272"><span class="lineNum">     272 </span><span class="lineCov">       1421 :     node[&quot;oddsBet&quot;]     = oddsBet;</span></a>
-<a name="273"><span class="lineNum">     273 </span><span class="lineCov">       1421 :     node[&quot;oddsAmount&quot;]  = oddsAmount;</span></a>
-<a name="274"><span class="lineNum">     274 </span><span class="lineCov">       1421 :     return node;</span></a>
+<a name="267"><span class="lineNum">     267 </span><span class="lineCov">       1705 :     YAML::Node node;</span></a>
+<a name="268"><span class="lineNum">     268 </span><span class="lineCov">       1705 :     node[&quot;count&quot;]       = count;</span></a>
+<a name="269"><span class="lineNum">     269 </span><span class="lineCov">       1705 :     node[&quot;totDistance&quot;] = totDistance;</span></a>
+<a name="270"><span class="lineNum">     270 </span><span class="lineCov">       1705 :     node[&quot;amount&quot;]      = amount;</span></a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineCov">       1705 :     node[&quot;amountBet&quot;]   = amountBet;</span></a>
+<a name="272"><span class="lineNum">     272 </span><span class="lineCov">       1705 :     node[&quot;oddsBet&quot;]     = oddsBet;</span></a>
+<a name="273"><span class="lineNum">     273 </span><span class="lineCov">       1705 :     node[&quot;oddsAmount&quot;]  = oddsAmount;</span></a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineCov">       1705 :     return node;</span></a>
 <a name="275"><span class="lineNum">     275 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="276"><span class="lineNum">     276 </span>            : </a>
 <a name="277"><span class="lineNum">     277 </span>            : //-----------------------------------------------------------------</a>
 <a name="278"><span class="lineNum">     278 </span>            : </a>
 <a name="279"><span class="lineNum">     279 </span>            : void</a>
-<a name="280"><span class="lineNum">     280 </span><span class="lineCov">       1551 : BetStat::fromYAML(const YAML::Node&amp; node)</span></a>
+<a name="280"><span class="lineNum">     280 </span><span class="lineCov">       1835 : BetStat::fromYAML(const YAML::Node&amp; node)</span></a>
 <a name="281"><span class="lineNum">     281 </span>            : {</a>
-<a name="282"><span class="lineNum">     282 </span><span class="lineCov">       1551 :     count       = node[&quot;count&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="283"><span class="lineNum">     283 </span><span class="lineCov">       1551 :     totDistance = node[&quot;totDistance&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="284"><span class="lineNum">     284 </span><span class="lineCov">       1551 :     amount      = node[&quot;amount&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="285"><span class="lineNum">     285 </span><span class="lineCov">       1551 :     amountBet   = node[&quot;amountBet&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="286"><span class="lineNum">     286 </span><span class="lineCov">       1551 :     oddsBet     = node[&quot;oddsBet&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="287"><span class="lineNum">     287 </span><span class="lineCov">       1551 :     oddsAmount  = node[&quot;oddsAmount&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="288"><span class="lineNum">     288 </span><span class="lineCov">       1551 : }</span></a>
+<a name="282"><span class="lineNum">     282 </span><span class="lineCov">       1835 :     count       = node[&quot;count&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="283"><span class="lineNum">     283 </span><span class="lineCov">       1835 :     totDistance = node[&quot;totDistance&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="284"><span class="lineNum">     284 </span><span class="lineCov">       1835 :     amount      = node[&quot;amount&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="285"><span class="lineNum">     285 </span><span class="lineCov">       1835 :     amountBet   = node[&quot;amountBet&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="286"><span class="lineNum">     286 </span><span class="lineCov">       1835 :     oddsBet     = node[&quot;oddsBet&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="287"><span class="lineNum">     287 </span><span class="lineCov">       1835 :     oddsAmount  = node[&quot;oddsAmount&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="288"><span class="lineNum">     288 </span><span class="lineCov">       1835 : }</span></a>
 <a name="289"><span class="lineNum">     289 </span>            : </a>
 <a name="290"><span class="lineNum">     290 </span>            : //-----------------------------------------------------------------</a>
 <a name="291"><span class="lineNum">     291 </span>            : </a>
 <a name="292"><span class="lineNum">     292 </span>            : namespace</a>
 <a name="293"><span class="lineNum">     293 </span>            : {</a>
 <a name="294"><span class="lineNum">     294 </span>            : void</a>
-<a name="295"><span class="lineNum">     295 </span><span class="lineCov">       1377 : initializeBetMap(std::map&lt;std::string, BetOutcomeStats&gt;&amp; byBet)</span></a>
+<a name="295"><span class="lineNum">     295 </span><span class="lineCov">       1564 : initializeBetMap(std::map&lt;std::string, BetOutcomeStats&gt;&amp; byBet)</span></a>
 <a name="296"><span class="lineNum">     296 </span>            : {</a>
-<a name="297"><span class="lineNum">     297 </span><span class="lineCov">      26163 :     for (const auto&amp; name : {</span></a>
+<a name="297"><span class="lineNum">     297 </span><span class="lineCov">      29716 :     for (const auto&amp; name : {</span></a>
 <a name="298"><span class="lineNum">     298 </span>            :         &quot;PassLine&quot;, &quot;Come&quot;, &quot;DontPass&quot;, &quot;DontCome&quot;,</a>
 <a name="299"><span class="lineNum">     299 </span>            :         &quot;Place&quot;, &quot;Lay&quot;, &quot;Buy&quot;,</a>
 <a name="300"><span class="lineNum">     300 </span>            :         &quot;Hardway4&quot;, &quot;Hardway6&quot;, &quot;Hardway8&quot;, &quot;Hardway10&quot;,</a>
 <a name="301"><span class="lineNum">     301 </span>            :         &quot;Field&quot;, &quot;AnyCraps&quot;, &quot;AnySeven&quot;, &quot;Any711&quot;, &quot;C&amp;E&quot;, &quot;Horn&quot;, &quot;World&quot;</a>
-<a name="302"><span class="lineNum">     302 </span><span class="lineCov">      27540 :     })</span></a>
-<a name="303"><span class="lineNum">     303 </span><span class="lineCov">      49572 :         byBet.try_emplace(name);</span></a>
+<a name="302"><span class="lineNum">     302 </span><span class="lineCov">      31280 :     })</span></a>
+<a name="303"><span class="lineNum">     303 </span><span class="lineCov">      56304 :         byBet.try_emplace(name);</span></a>
 <a name="304"><span class="lineNum">     304 </span>            : </a>
-<a name="305"><span class="lineNum">     305 </span><span class="lineCov">      11016 :     for (const auto&amp; base : {</span></a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineCov">      12512 :     for (const auto&amp; base : {</span></a>
 <a name="306"><span class="lineNum">     306 </span>            :         &quot;PassLine&quot;, &quot;Come&quot;, &quot;DontPass&quot;, &quot;DontCome&quot;,</a>
 <a name="307"><span class="lineNum">     307 </span>            :         &quot;Place&quot;, &quot;Lay&quot;, &quot;Buy&quot;</a>
-<a name="308"><span class="lineNum">     308 </span><span class="lineCov">      12393 :     })</span></a>
-<a name="309"><span class="lineNum">     309 </span><span class="lineCov">      67473 :         for (const unsigned point : {4, 5, 6, 8, 9, 10})</span></a>
-<a name="310"><span class="lineNum">     310 </span><span class="lineCov">     173502 :             byBet.try_emplace(std::string(base) + std::to_string(point));</span></a>
+<a name="308"><span class="lineNum">     308 </span><span class="lineCov">      14076 :     })</span></a>
+<a name="309"><span class="lineNum">     309 </span><span class="lineCov">      76636 :         for (const unsigned point : {4, 5, 6, 8, 9, 10})</span></a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineCov">     197064 :             byBet.try_emplace(std::string(base) + std::to_string(point));</span></a>
 <a name="311"><span class="lineNum">     311 </span>            : </a>
-<a name="312"><span class="lineNum">     312 </span><span class="lineCov">      16524 :     for (unsigned number = 2; number &lt;= 12; ++number)</span></a>
-<a name="313"><span class="lineNum">     313 </span><span class="lineCov">      15147 :         byBet.try_emplace(&quot;Field&quot; + std::to_string(number));</span></a>
-<a name="314"><span class="lineNum">     314 </span><span class="lineCov">       1377 : }</span></a>
+<a name="312"><span class="lineNum">     312 </span><span class="lineCov">      18768 :     for (unsigned number = 2; number &lt;= 12; ++number)</span></a>
+<a name="313"><span class="lineNum">     313 </span><span class="lineCov">      17204 :         byBet.try_emplace(&quot;Field&quot; + std::to_string(number));</span></a>
+<a name="314"><span class="lineNum">     314 </span><span class="lineCov">       1564 : }</span></a>
 <a name="315"><span class="lineNum">     315 </span>            : } // namespace</a>
 <a name="316"><span class="lineNum">     316 </span>            : </a>
 <a name="317"><span class="lineNum">     317 </span>            : //-----------------------------------------------------------------</a>
 <a name="318"><span class="lineNum">     318 </span>            : </a>
-<a name="319"><span class="lineNum">     319 </span><span class="lineCov">       1364 : BetStats::BetStats()</span></a>
+<a name="319"><span class="lineNum">     319 </span><span class="lineCov">       1549 : BetStats::BetStats()</span></a>
 <a name="320"><span class="lineNum">     320 </span>            : {</a>
-<a name="321"><span class="lineNum">     321 </span><span class="lineCov">       1364 :     initializeBetMap(byBet);</span></a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineCov">       1364 : }</span></a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineCov">       1549 :     initializeBetMap(byBet);</span></a>
+<a name="322"><span class="lineNum">     322 </span><span class="lineCov">       1549 : }</span></a>
 <a name="323"><span class="lineNum">     323 </span>            : </a>
 <a name="324"><span class="lineNum">     324 </span>            : //-----------------------------------------------------------------</a>
 <a name="325"><span class="lineNum">     325 </span>            : </a>
 <a name="326"><span class="lineNum">     326 </span>            : void</a>
-<a name="327"><span class="lineNum">     327 </span><span class="lineCov">        213 : BetOutcomeStats::reset()</span></a>
+<a name="327"><span class="lineNum">     327 </span><span class="lineCov">        284 : BetOutcomeStats::reset()</span></a>
 <a name="328"><span class="lineNum">     328 </span>            : {</a>
-<a name="329"><span class="lineNum">     329 </span><span class="lineCov">        213 :     wins.reset();</span></a>
-<a name="330"><span class="lineNum">     330 </span><span class="lineCov">        213 :     losses.reset();</span></a>
-<a name="331"><span class="lineNum">     331 </span><span class="lineCov">        213 : }</span></a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineCov">        284 :     wins.reset();</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineCov">        284 :     losses.reset();</span></a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineCov">        284 : }</span></a>
 <a name="332"><span class="lineNum">     332 </span>            : </a>
 <a name="333"><span class="lineNum">     333 </span>            : //-----------------------------------------------------------------</a>
 <a name="334"><span class="lineNum">     334 </span>            : </a>
 <a name="335"><span class="lineNum">     335 </span>            : void</a>
-<a name="336"><span class="lineNum">     336 </span><span class="lineCov">       1359 : BetOutcomeStats::merge(const BetOutcomeStats&amp; other)</span></a>
+<a name="336"><span class="lineNum">     336 </span><span class="lineCov">       2608 : BetOutcomeStats::merge(const BetOutcomeStats&amp; other)</span></a>
 <a name="337"><span class="lineNum">     337 </span>            : {</a>
-<a name="338"><span class="lineNum">     338 </span><span class="lineCov">       1359 :     wins.merge(other.wins);</span></a>
-<a name="339"><span class="lineNum">     339 </span><span class="lineCov">       1359 :     losses.merge(other.losses);</span></a>
-<a name="340"><span class="lineNum">     340 </span><span class="lineCov">       1359 : }</span></a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineCov">       2608 :     wins.merge(other.wins);</span></a>
+<a name="339"><span class="lineNum">     339 </span><span class="lineCov">       2608 :     losses.merge(other.losses);</span></a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineCov">       2608 : }</span></a>
 <a name="341"><span class="lineNum">     341 </span>            : </a>
 <a name="342"><span class="lineNum">     342 </span>            : //-----------------------------------------------------------------</a>
 <a name="343"><span class="lineNum">     343 </span>            : </a>
 <a name="344"><span class="lineNum">     344 </span>            : YAML::Node</a>
-<a name="345"><span class="lineNum">     345 </span><span class="lineCov">        710 : BetOutcomeStats::toYAML() const</span></a>
+<a name="345"><span class="lineNum">     345 </span><span class="lineCov">        852 : BetOutcomeStats::toYAML() const</span></a>
 <a name="346"><span class="lineNum">     346 </span>            : {</a>
-<a name="347"><span class="lineNum">     347 </span><span class="lineCov">        710 :     YAML::Node node;</span></a>
-<a name="348"><span class="lineNum">     348 </span><span class="lineCov">        710 :     node[&quot;wins&quot;] = wins.toYAML();</span></a>
-<a name="349"><span class="lineNum">     349 </span><span class="lineCov">        710 :     node[&quot;losses&quot;] = losses.toYAML();</span></a>
-<a name="350"><span class="lineNum">     350 </span><span class="lineCov">        710 :     return node;</span></a>
+<a name="347"><span class="lineNum">     347 </span><span class="lineCov">        852 :     YAML::Node node;</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">        852 :     node[&quot;wins&quot;] = wins.toYAML();</span></a>
+<a name="349"><span class="lineNum">     349 </span><span class="lineCov">        852 :     node[&quot;losses&quot;] = losses.toYAML();</span></a>
+<a name="350"><span class="lineNum">     350 </span><span class="lineCov">        852 :     return node;</span></a>
 <a name="351"><span class="lineNum">     351 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="352"><span class="lineNum">     352 </span>            : </a>
 <a name="353"><span class="lineNum">     353 </span>            : //-----------------------------------------------------------------</a>
 <a name="354"><span class="lineNum">     354 </span>            : </a>
 <a name="355"><span class="lineNum">     355 </span>            : void</a>
-<a name="356"><span class="lineNum">     356 </span><span class="lineCov">        775 : BetOutcomeStats::fromYAML(const YAML::Node&amp; node)</span></a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineCov">        917 : BetOutcomeStats::fromYAML(const YAML::Node&amp; node)</span></a>
 <a name="357"><span class="lineNum">     357 </span>            : {</a>
-<a name="358"><span class="lineNum">     358 </span><span class="lineCov">        775 :     wins.fromYAML(node[&quot;wins&quot;]);</span></a>
-<a name="359"><span class="lineNum">     359 </span><span class="lineCov">        775 :     losses.fromYAML(node[&quot;losses&quot;]);</span></a>
-<a name="360"><span class="lineNum">     360 </span><span class="lineCov">        775 : }</span></a>
+<a name="358"><span class="lineNum">     358 </span><span class="lineCov">        917 :     wins.fromYAML(node[&quot;wins&quot;]);</span></a>
+<a name="359"><span class="lineNum">     359 </span><span class="lineCov">        917 :     losses.fromYAML(node[&quot;losses&quot;]);</span></a>
+<a name="360"><span class="lineNum">     360 </span><span class="lineCov">        917 : }</span></a>
 <a name="361"><span class="lineNum">     361 </span>            : </a>
 <a name="362"><span class="lineNum">     362 </span>            : //-----------------------------------------------------------------</a>
 <a name="363"><span class="lineNum">     363 </span>            : </a>
 <a name="364"><span class="lineNum">     364 </span>            : void</a>
-<a name="365"><span class="lineNum">     365 </span><span class="lineCov">         12 : NumBets::reset()</span></a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineCov">         16 : NumBets::reset()</span></a>
 <a name="366"><span class="lineNum">     366 </span>            : {</a>
-<a name="367"><span class="lineNum">     367 </span><span class="lineCov">         12 :     current = 0;</span></a>
-<a name="368"><span class="lineNum">     368 </span><span class="lineCov">         12 :     max     = 0;</span></a>
-<a name="369"><span class="lineNum">     369 </span><span class="lineCov">         12 :     total   = 0;</span></a>
-<a name="370"><span class="lineNum">     370 </span><span class="lineCov">         12 : }</span></a>
+<a name="367"><span class="lineNum">     367 </span><span class="lineCov">         16 :     current = 0;</span></a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineCov">         16 :     max     = 0;</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineCov">         16 :     total   = 0;</span></a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineCov">         16 : }</span></a>
 <a name="371"><span class="lineNum">     371 </span>            : </a>
 <a name="372"><span class="lineNum">     372 </span>            : //-----------------------------------------------------------------</a>
 <a name="373"><span class="lineNum">     373 </span>            : </a>
 <a name="374"><span class="lineNum">     374 </span>            : void</a>
-<a name="375"><span class="lineNum">     375 </span><span class="lineCov">         68 : NumBets::merge(const NumBets&amp; session)</span></a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineCov">         92 : NumBets::merge(const NumBets&amp; session)</span></a>
 <a name="376"><span class="lineNum">     376 </span>            : {</a>
-<a name="377"><span class="lineNum">     377 </span><span class="lineCov">         68 :     max   = std::max(max, session.max);</span></a>
-<a name="378"><span class="lineNum">     378 </span><span class="lineCov">         68 :     total += session.total;</span></a>
-<a name="379"><span class="lineNum">     379 </span><span class="lineCov">         68 : }</span></a>
+<a name="377"><span class="lineNum">     377 </span><span class="lineCov">         92 :     max   = std::max(max, session.max);</span></a>
+<a name="378"><span class="lineNum">     378 </span><span class="lineCov">         92 :     total += session.total;</span></a>
+<a name="379"><span class="lineNum">     379 </span><span class="lineCov">         92 : }</span></a>
 <a name="380"><span class="lineNum">     380 </span>            : </a>
 <a name="381"><span class="lineNum">     381 </span>            : //-----------------------------------------------------------------</a>
 <a name="382"><span class="lineNum">     382 </span>            : </a>
 <a name="383"><span class="lineNum">     383 </span>            : YAML::Node</a>
-<a name="384"><span class="lineNum">     384 </span><span class="lineCov">         40 : NumBets::toYAML() const</span></a>
+<a name="384"><span class="lineNum">     384 </span><span class="lineCov">         48 : NumBets::toYAML() const</span></a>
 <a name="385"><span class="lineNum">     385 </span>            : {</a>
-<a name="386"><span class="lineNum">     386 </span><span class="lineCov">         40 :     YAML::Node node;</span></a>
-<a name="387"><span class="lineNum">     387 </span><span class="lineCov">         40 :     node[&quot;allRolls&quot;] = total;</span></a>
-<a name="388"><span class="lineNum">     388 </span><span class="lineCov">         40 :     node[&quot;busiestRoll&quot;] = max;</span></a>
-<a name="389"><span class="lineNum">     389 </span><span class="lineCov">         40 :     return node;</span></a>
+<a name="386"><span class="lineNum">     386 </span><span class="lineCov">         48 :     YAML::Node node;</span></a>
+<a name="387"><span class="lineNum">     387 </span><span class="lineCov">         48 :     node[&quot;allRolls&quot;] = total;</span></a>
+<a name="388"><span class="lineNum">     388 </span><span class="lineCov">         48 :     node[&quot;busiestRoll&quot;] = max;</span></a>
+<a name="389"><span class="lineNum">     389 </span><span class="lineCov">         48 :     return node;</span></a>
 <a name="390"><span class="lineNum">     390 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="391"><span class="lineNum">     391 </span>            : </a>
 <a name="392"><span class="lineNum">     392 </span>            : //-----------------------------------------------------------------</a>
 <a name="393"><span class="lineNum">     393 </span>            : </a>
 <a name="394"><span class="lineNum">     394 </span>            : void</a>
-<a name="395"><span class="lineNum">     395 </span><span class="lineCov">         52 : NumBets::fromYAML(const YAML::Node&amp; node)</span></a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineCov">         60 : NumBets::fromYAML(const YAML::Node&amp; node)</span></a>
 <a name="396"><span class="lineNum">     396 </span>            : {</a>
-<a name="397"><span class="lineNum">     397 </span><span class="lineCov">         52 :     max   = node[&quot;busiestRoll&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="398"><span class="lineNum">     398 </span><span class="lineCov">         52 :     total = node[&quot;allRolls&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="399"><span class="lineNum">     399 </span><span class="lineCov">         52 :     current = 0;</span></a>
-<a name="400"><span class="lineNum">     400 </span><span class="lineCov">         52 : }</span></a>
+<a name="397"><span class="lineNum">     397 </span><span class="lineCov">         60 :     max   = node[&quot;busiestRoll&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="398"><span class="lineNum">     398 </span><span class="lineCov">         60 :     total = node[&quot;allRolls&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="399"><span class="lineNum">     399 </span><span class="lineCov">         60 :     current = 0;</span></a>
+<a name="400"><span class="lineNum">     400 </span><span class="lineCov">         60 : }</span></a>
 <a name="401"><span class="lineNum">     401 </span>            : </a>
 <a name="402"><span class="lineNum">     402 </span>            : //-----------------------------------------------------------------</a>
 <a name="403"><span class="lineNum">     403 </span>            : </a>
 <a name="404"><span class="lineNum">     404 </span>            : void</a>
-<a name="405"><span class="lineNum">     405 </span><span class="lineCov">         12 : AmtBets::reset()</span></a>
+<a name="405"><span class="lineNum">     405 </span><span class="lineCov">         16 : AmtBets::reset()</span></a>
 <a name="406"><span class="lineNum">     406 </span>            : {</a>
-<a name="407"><span class="lineNum">     407 </span><span class="lineCov">         12 :     current = 0;</span></a>
-<a name="408"><span class="lineNum">     408 </span><span class="lineCov">         12 :     max     = 0;</span></a>
-<a name="409"><span class="lineNum">     409 </span><span class="lineCov">         12 :     total   = 0;</span></a>
-<a name="410"><span class="lineNum">     410 </span><span class="lineCov">         12 : }</span></a>
+<a name="407"><span class="lineNum">     407 </span><span class="lineCov">         16 :     current = 0;</span></a>
+<a name="408"><span class="lineNum">     408 </span><span class="lineCov">         16 :     max     = 0;</span></a>
+<a name="409"><span class="lineNum">     409 </span><span class="lineCov">         16 :     total   = 0;</span></a>
+<a name="410"><span class="lineNum">     410 </span><span class="lineCov">         16 : }</span></a>
 <a name="411"><span class="lineNum">     411 </span>            : </a>
 <a name="412"><span class="lineNum">     412 </span>            : //-----------------------------------------------------------------</a>
 <a name="413"><span class="lineNum">     413 </span>            : </a>
 <a name="414"><span class="lineNum">     414 </span>            : void</a>
-<a name="415"><span class="lineNum">     415 </span><span class="lineCov">         68 : AmtBets::merge(const AmtBets&amp; session)</span></a>
+<a name="415"><span class="lineNum">     415 </span><span class="lineCov">         92 : AmtBets::merge(const AmtBets&amp; session)</span></a>
 <a name="416"><span class="lineNum">     416 </span>            : {</a>
-<a name="417"><span class="lineNum">     417 </span><span class="lineCov">         68 :     max   = std::max(max, session.max);</span></a>
-<a name="418"><span class="lineNum">     418 </span><span class="lineCov">         68 :     total += session.total;</span></a>
-<a name="419"><span class="lineNum">     419 </span><span class="lineCov">         68 : }</span></a>
+<a name="417"><span class="lineNum">     417 </span><span class="lineCov">         92 :     max   = std::max(max, session.max);</span></a>
+<a name="418"><span class="lineNum">     418 </span><span class="lineCov">         92 :     total += session.total;</span></a>
+<a name="419"><span class="lineNum">     419 </span><span class="lineCov">         92 : }</span></a>
 <a name="420"><span class="lineNum">     420 </span>            : </a>
 <a name="421"><span class="lineNum">     421 </span>            : //-----------------------------------------------------------------</a>
 <a name="422"><span class="lineNum">     422 </span>            : </a>
 <a name="423"><span class="lineNum">     423 </span>            : YAML::Node</a>
-<a name="424"><span class="lineNum">     424 </span><span class="lineCov">         40 : AmtBets::toYAML() const</span></a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineCov">         48 : AmtBets::toYAML() const</span></a>
 <a name="425"><span class="lineNum">     425 </span>            : {</a>
-<a name="426"><span class="lineNum">     426 </span><span class="lineCov">         40 :     YAML::Node node;</span></a>
-<a name="427"><span class="lineNum">     427 </span><span class="lineCov">         40 :     node[&quot;allRolls&quot;] = total;</span></a>
-<a name="428"><span class="lineNum">     428 </span><span class="lineCov">         40 :     node[&quot;busiestRoll&quot;] = max;</span></a>
-<a name="429"><span class="lineNum">     429 </span><span class="lineCov">         40 :     return node;</span></a>
+<a name="426"><span class="lineNum">     426 </span><span class="lineCov">         48 :     YAML::Node node;</span></a>
+<a name="427"><span class="lineNum">     427 </span><span class="lineCov">         48 :     node[&quot;allRolls&quot;] = total;</span></a>
+<a name="428"><span class="lineNum">     428 </span><span class="lineCov">         48 :     node[&quot;busiestRoll&quot;] = max;</span></a>
+<a name="429"><span class="lineNum">     429 </span><span class="lineCov">         48 :     return node;</span></a>
 <a name="430"><span class="lineNum">     430 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="431"><span class="lineNum">     431 </span>            : </a>
 <a name="432"><span class="lineNum">     432 </span>            : //-----------------------------------------------------------------</a>
 <a name="433"><span class="lineNum">     433 </span>            : </a>
 <a name="434"><span class="lineNum">     434 </span>            : void</a>
-<a name="435"><span class="lineNum">     435 </span><span class="lineCov">         52 : AmtBets::fromYAML(const YAML::Node&amp; node)</span></a>
+<a name="435"><span class="lineNum">     435 </span><span class="lineCov">         60 : AmtBets::fromYAML(const YAML::Node&amp; node)</span></a>
 <a name="436"><span class="lineNum">     436 </span>            : {</a>
-<a name="437"><span class="lineNum">     437 </span><span class="lineCov">         52 :     max     = node[&quot;busiestRoll&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="438"><span class="lineNum">     438 </span><span class="lineCov">         52 :     total   = node[&quot;allRolls&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="439"><span class="lineNum">     439 </span><span class="lineCov">         52 :     current = 0;</span></a>
-<a name="440"><span class="lineNum">     440 </span><span class="lineCov">         52 : }</span></a>
+<a name="437"><span class="lineNum">     437 </span><span class="lineCov">         60 :     max     = node[&quot;busiestRoll&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="438"><span class="lineNum">     438 </span><span class="lineCov">         60 :     total   = node[&quot;allRolls&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="439"><span class="lineNum">     439 </span><span class="lineCov">         60 :     current = 0;</span></a>
+<a name="440"><span class="lineNum">     440 </span><span class="lineCov">         60 : }</span></a>
 <a name="441"><span class="lineNum">     441 </span>            : </a>
 <a name="442"><span class="lineNum">     442 </span>            : //----------------------------------------------------------------</a>
 <a name="443"><span class="lineNum">     443 </span>            : //</a>
@@ -534,54 +534,54 @@
 <a name="472"><span class="lineNum">     472 </span>            : // which is their overall total; use tallyRoll() for a single number.</a>
 <a name="473"><span class="lineNum">     473 </span>            : //</a>
 <a name="474"><span class="lineNum">     474 </span>            : BetOutcomeStats</a>
-<a name="475"><span class="lineNum">     475 </span><span class="lineCov">         33 : BetStats::tally(BetName name, BetScope scope) const</span></a>
+<a name="475"><span class="lineNum">     475 </span><span class="lineCov">        224 : BetStats::tally(BetName name, BetScope scope) const</span></a>
 <a name="476"><span class="lineNum">     476 </span>            : {</a>
-<a name="477"><span class="lineNum">     477 </span><span class="lineCov">         33 :     BetOutcomeStats result;</span></a>
-<a name="478"><span class="lineNum">     478 </span><span class="lineCov">         33 :     const std::string base = statsName(name);</span></a>
+<a name="477"><span class="lineNum">     477 </span><span class="lineCov">        224 :     BetOutcomeStats result;</span></a>
+<a name="478"><span class="lineNum">     478 </span><span class="lineCov">        224 :     const std::string base = statsName(name);</span></a>
 <a name="479"><span class="lineNum">     479 </span>            : </a>
-<a name="480"><span class="lineNum">     480 </span><span class="lineCov">         33 :     if (name == BetName::Field)</span></a>
+<a name="480"><span class="lineNum">     480 </span><span class="lineCov">        224 :     if (name == BetName::Field)</span></a>
 <a name="481"><span class="lineNum">     481 </span>            :     {</a>
 <a name="482"><span class="lineNum">     482 </span>            :         // Field is recorded per number rolled (Field2 .. Field12). Scope</a>
 <a name="483"><span class="lineNum">     483 </span>            :         // has no meaning for it, always return the total.</a>
-<a name="484"><span class="lineNum">     484 </span><span class="lineCov">          2 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
-<a name="485"><span class="lineNum">     485 </span><span class="lineCov">          2 :             result.merge(it-&gt;second);</span></a>
-<a name="486"><span class="lineNum">     486 </span><span class="lineCov">         24 :         for (unsigned roll = 2; roll &lt;= 12; ++roll)</span></a>
-<a name="487"><span class="lineNum">     487 </span><span class="lineCov">         22 :             if (const auto it = byBet.find(base + std::to_string(roll));</span></a>
-<a name="488"><span class="lineNum">     488 </span><span class="lineCov">         22 :                 it != byBet.end())</span></a>
-<a name="489"><span class="lineNum">     489 </span><span class="lineCov">         22 :                 result.merge(it-&gt;second);</span></a>
-<a name="490"><span class="lineNum">     490 </span><span class="lineCov">          2 :         return result;</span></a>
+<a name="484"><span class="lineNum">     484 </span><span class="lineCov">         15 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
+<a name="485"><span class="lineNum">     485 </span><span class="lineCov">         15 :             result.merge(it-&gt;second);</span></a>
+<a name="486"><span class="lineNum">     486 </span><span class="lineCov">        180 :         for (unsigned roll = 2; roll &lt;= 12; ++roll)</span></a>
+<a name="487"><span class="lineNum">     487 </span><span class="lineCov">        165 :             if (const auto it = byBet.find(base + std::to_string(roll));</span></a>
+<a name="488"><span class="lineNum">     488 </span><span class="lineCov">        165 :                 it != byBet.end())</span></a>
+<a name="489"><span class="lineNum">     489 </span><span class="lineCov">        165 :                 result.merge(it-&gt;second);</span></a>
+<a name="490"><span class="lineNum">     490 </span><span class="lineCov">         15 :         return result;</span></a>
 <a name="491"><span class="lineNum">     491 </span>            :     }</a>
 <a name="492"><span class="lineNum">     492 </span>            : </a>
-<a name="493"><span class="lineNum">     493 </span><span class="lineCov">         31 :     if (isRollBet(name))</span></a>
+<a name="493"><span class="lineNum">     493 </span><span class="lineCov">        209 :     if (isRollBet(name))</span></a>
 <a name="494"><span class="lineNum">     494 </span>            :     {</a>
 <a name="495"><span class="lineNum">     495 </span>            :         // Other one roll bets only have the overall entry.</a>
-<a name="496"><span class="lineNum">     496 </span><span class="lineCov">          9 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
-<a name="497"><span class="lineNum">     497 </span><span class="lineCov">          9 :             result.merge(it-&gt;second);</span></a>
-<a name="498"><span class="lineNum">     498 </span><span class="lineCov">          9 :         return result;</span></a>
+<a name="496"><span class="lineNum">     496 </span><span class="lineCov">         87 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
+<a name="497"><span class="lineNum">     497 </span><span class="lineCov">         87 :             result.merge(it-&gt;second);</span></a>
+<a name="498"><span class="lineNum">     498 </span><span class="lineCov">         87 :         return result;</span></a>
 <a name="499"><span class="lineNum">     499 </span>            :     }</a>
 <a name="500"><span class="lineNum">     500 </span>            : </a>
-<a name="501"><span class="lineNum">     501 </span><span class="lineCov">         22 :     if (scope != BetScope::Points)</span></a>
-<a name="502"><span class="lineNum">     502 </span><span class="lineCov">         18 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
-<a name="503"><span class="lineNum">     503 </span><span class="lineCov">         18 :             result.merge(it-&gt;second);</span></a>
+<a name="501"><span class="lineNum">     501 </span><span class="lineCov">        122 :     if (scope != BetScope::Points)</span></a>
+<a name="502"><span class="lineNum">     502 </span><span class="lineCov">        118 :         if (const auto it = byBet.find(base); it != byBet.end())</span></a>
+<a name="503"><span class="lineNum">     503 </span><span class="lineCov">        105 :             result.merge(it-&gt;second);</span></a>
 <a name="504"><span class="lineNum">     504 </span>            : </a>
-<a name="505"><span class="lineNum">     505 </span><span class="lineCov">         22 :     if (scope != BetScope::ComeOut)</span></a>
-<a name="506"><span class="lineNum">     506 </span><span class="lineCov">         84 :         for (const unsigned point : PointNums)</span></a>
-<a name="507"><span class="lineNum">     507 </span><span class="lineCov">         72 :             if (const auto it = byBet.find(base + std::to_string(point));</span></a>
-<a name="508"><span class="lineNum">     508 </span><span class="lineCov">         72 :                 it != byBet.end())</span></a>
-<a name="509"><span class="lineNum">     509 </span><span class="lineCov">         72 :                 result.merge(it-&gt;second);</span></a>
-<a name="510"><span class="lineNum">     510 </span><span class="lineCov">         22 :     return result;</span></a>
-<a name="511"><span class="lineNum">     511 </span><span class="lineCov">         33 : }</span></a>
+<a name="505"><span class="lineNum">     505 </span><span class="lineCov">        122 :     if (scope != BetScope::ComeOut)</span></a>
+<a name="506"><span class="lineNum">     506 </span><span class="lineCov">        700 :         for (const unsigned point : PointNums)</span></a>
+<a name="507"><span class="lineNum">     507 </span><span class="lineCov">        600 :             if (const auto it = byBet.find(base + std::to_string(point));</span></a>
+<a name="508"><span class="lineNum">     508 </span><span class="lineCov">        600 :                 it != byBet.end())</span></a>
+<a name="509"><span class="lineNum">     509 </span><span class="lineCov">        574 :                 result.merge(it-&gt;second);</span></a>
+<a name="510"><span class="lineNum">     510 </span><span class="lineCov">        122 :     return result;</span></a>
+<a name="511"><span class="lineNum">     511 </span><span class="lineCov">        224 : }</span></a>
 <a name="512"><span class="lineNum">     512 </span>            : </a>
 <a name="513"><span class="lineNum">     513 </span>            : //-----------------------------------------------------------------</a>
 <a name="514"><span class="lineNum">     514 </span>            : //</a>
 <a name="515"><span class="lineNum">     515 </span>            : // Outcomes for a bet with the given point/pivot, e.g. PassLine6.</a>
 <a name="516"><span class="lineNum">     516 </span>            : //</a>
 <a name="517"><span class="lineNum">     517 </span>            : BetOutcomeStats</a>
-<a name="518"><span class="lineNum">     518 </span><span class="lineCov">          7 : BetStats::tallyPoint(BetName name, unsigned point) const</span></a>
+<a name="518"><span class="lineNum">     518 </span><span class="lineCov">         95 : BetStats::tallyPoint(BetName name, unsigned point) const</span></a>
 <a name="519"><span class="lineNum">     519 </span>            : {</a>
-<a name="520"><span class="lineNum">     520 </span><span class="lineCov">          7 :     if (const auto it = byBet.find(statsName(name) + std::to_string(point));</span></a>
-<a name="521"><span class="lineNum">     521 </span><span class="lineCov">          7 :         it != byBet.end())</span></a>
-<a name="522"><span class="lineNum">     522 </span><span class="lineCov">          7 :         return it-&gt;second;</span></a>
+<a name="520"><span class="lineNum">     520 </span><span class="lineCov">         95 :     if (const auto it = byBet.find(statsName(name) + std::to_string(point));</span></a>
+<a name="521"><span class="lineNum">     521 </span><span class="lineCov">         95 :         it != byBet.end())</span></a>
+<a name="522"><span class="lineNum">     522 </span><span class="lineCov">         95 :         return it-&gt;second;</span></a>
 <a name="523"><span class="lineNum">     523 </span><span class="lineNoCov">          0 :     return {};</span></a>
 <a name="524"><span class="lineNum">     524 </span>            : }</a>
 <a name="525"><span class="lineNum">     525 </span>            : </a>
@@ -607,18 +607,18 @@
 <a name="545"><span class="lineNum">     545 </span>            : // number versus a seven.</a>
 <a name="546"><span class="lineNum">     546 </span>            : //</a>
 <a name="547"><span class="lineNum">     547 </span>            : HardwayLosses</a>
-<a name="548"><span class="lineNum">     548 </span><span class="lineCov">          5 : BetStats::tallyHardwayLosses(unsigned point) const</span></a>
+<a name="548"><span class="lineNum">     548 </span><span class="lineCov">         37 : BetStats::tallyHardwayLosses(unsigned point) const</span></a>
 <a name="549"><span class="lineNum">     549 </span>            : {</a>
-<a name="550"><span class="lineNum">     550 </span><span class="lineCov">          5 :     HardwayLosses result;</span></a>
+<a name="550"><span class="lineNum">     550 </span><span class="lineCov">         37 :     HardwayLosses result;</span></a>
 <a name="551"><span class="lineNum">     551 </span>            :     const std::string base =</a>
-<a name="552"><span class="lineNum">     552 </span><span class="lineCov">          5 :         statsName(BetName::Hardway) + std::to_string(point) + &quot;@&quot;;</span></a>
-<a name="553"><span class="lineNum">     553 </span><span class="lineCov">          5 :     if (const auto it = byBet.find(base + std::to_string(point));</span></a>
-<a name="554"><span class="lineNum">     554 </span><span class="lineCov">          5 :         it != byBet.end())</span></a>
-<a name="555"><span class="lineNum">     555 </span><span class="lineCov">          3 :         result.easy = it-&gt;second.losses;</span></a>
-<a name="556"><span class="lineNum">     556 </span><span class="lineCov">          5 :     if (const auto it = byBet.find(base + &quot;7&quot;); it != byBet.end())</span></a>
-<a name="557"><span class="lineNum">     557 </span><span class="lineCov">          5 :         result.seven = it-&gt;second.losses;</span></a>
-<a name="558"><span class="lineNum">     558 </span><span class="lineCov">         10 :     return result;</span></a>
-<a name="559"><span class="lineNum">     559 </span><span class="lineCov">          5 : }</span></a>
+<a name="552"><span class="lineNum">     552 </span><span class="lineCov">         37 :         statsName(BetName::Hardway) + std::to_string(point) + &quot;@&quot;;</span></a>
+<a name="553"><span class="lineNum">     553 </span><span class="lineCov">         37 :     if (const auto it = byBet.find(base + std::to_string(point));</span></a>
+<a name="554"><span class="lineNum">     554 </span><span class="lineCov">         37 :         it != byBet.end())</span></a>
+<a name="555"><span class="lineNum">     555 </span><span class="lineCov">          5 :         result.easy = it-&gt;second.losses;</span></a>
+<a name="556"><span class="lineNum">     556 </span><span class="lineCov">         37 :     if (const auto it = byBet.find(base + &quot;7&quot;); it != byBet.end())</span></a>
+<a name="557"><span class="lineNum">     557 </span><span class="lineCov">          7 :         result.seven = it-&gt;second.losses;</span></a>
+<a name="558"><span class="lineNum">     558 </span><span class="lineCov">         74 :     return result;</span></a>
+<a name="559"><span class="lineNum">     559 </span><span class="lineCov">         37 : }</span></a>
 <a name="560"><span class="lineNum">     560 </span>            : </a>
 <a name="561"><span class="lineNum">     561 </span>            : //-----------------------------------------------------------------</a>
 <a name="562"><span class="lineNum">     562 </span>            : //</a>
@@ -700,160 +700,160 @@
 <a name="638"><span class="lineNum">     638 </span>            : //-----------------------------------------------------------------</a>
 <a name="639"><span class="lineNum">     639 </span>            : </a>
 <a name="640"><span class="lineNum">     640 </span>            : void</a>
-<a name="641"><span class="lineNum">     641 </span><span class="lineCov">          3 : BetStats::reset()</span></a>
+<a name="641"><span class="lineNum">     641 </span><span class="lineCov">          4 : BetStats::reset()</span></a>
 <a name="642"><span class="lineNum">     642 </span>            : {</a>
-<a name="643"><span class="lineNum">     643 </span><span class="lineCov">          3 :     totNumBetsAllBets = 0;</span></a>
-<a name="644"><span class="lineNum">     644 </span><span class="lineCov">          3 :     totNumWinsAllBets = 0;</span></a>
-<a name="645"><span class="lineNum">     645 </span><span class="lineCov">          3 :     totNumLoseAllBets = 0;</span></a>
-<a name="646"><span class="lineNum">     646 </span><span class="lineCov">          3 :     totNumKeepAllBets = 0;</span></a>
-<a name="647"><span class="lineNum">     647 </span><span class="lineCov">          3 :     totAmtAllBets     = 0;</span></a>
-<a name="648"><span class="lineNum">     648 </span><span class="lineCov">          3 :     totAmtWinsAllBets = 0;</span></a>
-<a name="649"><span class="lineNum">     649 </span><span class="lineCov">          3 :     totAmtLoseAllBets = 0;</span></a>
-<a name="650"><span class="lineNum">     650 </span><span class="lineCov">          3 :     totAmtKeepAllBets = 0;</span></a>
-<a name="651"><span class="lineNum">     651 </span><span class="lineCov">          3 :     maxAmtBetOneBet   = 0;</span></a>
-<a name="652"><span class="lineNum">     652 </span><span class="lineCov">          3 :     maxAmtWinOneBet   = 0;</span></a>
-<a name="653"><span class="lineNum">     653 </span><span class="lineCov">          3 :     maxAmtLoseOneBet  = 0;</span></a>
-<a name="654"><span class="lineNum">     654 </span><span class="lineCov">          3 :     maxAmtKeepOneBet  = 0;</span></a>
-<a name="655"><span class="lineNum">     655 </span><span class="lineCov">        216 :     for (auto&amp; [name, stats] : byBet)</span></a>
+<a name="643"><span class="lineNum">     643 </span><span class="lineCov">          4 :     totNumBetsAllBets = 0;</span></a>
+<a name="644"><span class="lineNum">     644 </span><span class="lineCov">          4 :     totNumWinsAllBets = 0;</span></a>
+<a name="645"><span class="lineNum">     645 </span><span class="lineCov">          4 :     totNumLoseAllBets = 0;</span></a>
+<a name="646"><span class="lineNum">     646 </span><span class="lineCov">          4 :     totNumKeepAllBets = 0;</span></a>
+<a name="647"><span class="lineNum">     647 </span><span class="lineCov">          4 :     totAmtAllBets     = 0;</span></a>
+<a name="648"><span class="lineNum">     648 </span><span class="lineCov">          4 :     totAmtWinsAllBets = 0;</span></a>
+<a name="649"><span class="lineNum">     649 </span><span class="lineCov">          4 :     totAmtLoseAllBets = 0;</span></a>
+<a name="650"><span class="lineNum">     650 </span><span class="lineCov">          4 :     totAmtKeepAllBets = 0;</span></a>
+<a name="651"><span class="lineNum">     651 </span><span class="lineCov">          4 :     maxAmtBetOneBet   = 0;</span></a>
+<a name="652"><span class="lineNum">     652 </span><span class="lineCov">          4 :     maxAmtWinOneBet   = 0;</span></a>
+<a name="653"><span class="lineNum">     653 </span><span class="lineCov">          4 :     maxAmtLoseOneBet  = 0;</span></a>
+<a name="654"><span class="lineNum">     654 </span><span class="lineCov">          4 :     maxAmtKeepOneBet  = 0;</span></a>
+<a name="655"><span class="lineNum">     655 </span><span class="lineCov">        288 :     for (auto&amp; [name, stats] : byBet)</span></a>
 <a name="656"><span class="lineNum">     656 </span>            :     {</a>
 <a name="657"><span class="lineNum">     657 </span>            :         (void) name;</a>
-<a name="658"><span class="lineNum">     658 </span><span class="lineCov">        213 :         stats.reset();</span></a>
+<a name="658"><span class="lineNum">     658 </span><span class="lineCov">        284 :         stats.reset();</span></a>
 <a name="659"><span class="lineNum">     659 </span>            :     }</a>
-<a name="660"><span class="lineNum">     660 </span><span class="lineCov">          3 :     numBetsOneRoll.reset();</span></a>
-<a name="661"><span class="lineNum">     661 </span><span class="lineCov">          3 :     numBetsWinOneRoll.reset();</span></a>
-<a name="662"><span class="lineNum">     662 </span><span class="lineCov">          3 :     numBetsLoseOneRoll.reset();</span></a>
-<a name="663"><span class="lineNum">     663 </span><span class="lineCov">          3 :     numBetsKeepOneRoll.reset();</span></a>
-<a name="664"><span class="lineNum">     664 </span><span class="lineCov">          3 :     amtBetsOneRoll.reset();</span></a>
-<a name="665"><span class="lineNum">     665 </span><span class="lineCov">          3 :     amtBetsWinOneRoll.reset();</span></a>
-<a name="666"><span class="lineNum">     666 </span><span class="lineCov">          3 :     amtBetsLoseOneRoll.reset();</span></a>
-<a name="667"><span class="lineNum">     667 </span><span class="lineCov">          3 :     amtBetsKeepOneRoll.reset();</span></a>
-<a name="668"><span class="lineNum">     668 </span><span class="lineCov">          3 : }</span></a>
+<a name="660"><span class="lineNum">     660 </span><span class="lineCov">          4 :     numBetsOneRoll.reset();</span></a>
+<a name="661"><span class="lineNum">     661 </span><span class="lineCov">          4 :     numBetsWinOneRoll.reset();</span></a>
+<a name="662"><span class="lineNum">     662 </span><span class="lineCov">          4 :     numBetsLoseOneRoll.reset();</span></a>
+<a name="663"><span class="lineNum">     663 </span><span class="lineCov">          4 :     numBetsKeepOneRoll.reset();</span></a>
+<a name="664"><span class="lineNum">     664 </span><span class="lineCov">          4 :     amtBetsOneRoll.reset();</span></a>
+<a name="665"><span class="lineNum">     665 </span><span class="lineCov">          4 :     amtBetsWinOneRoll.reset();</span></a>
+<a name="666"><span class="lineNum">     666 </span><span class="lineCov">          4 :     amtBetsLoseOneRoll.reset();</span></a>
+<a name="667"><span class="lineNum">     667 </span><span class="lineCov">          4 :     amtBetsKeepOneRoll.reset();</span></a>
+<a name="668"><span class="lineNum">     668 </span><span class="lineCov">          4 : }</span></a>
 <a name="669"><span class="lineNum">     669 </span>            : </a>
 <a name="670"><span class="lineNum">     670 </span>            : //-----------------------------------------------------------------</a>
 <a name="671"><span class="lineNum">     671 </span>            : </a>
 <a name="672"><span class="lineNum">     672 </span>            : void</a>
-<a name="673"><span class="lineNum">     673 </span><span class="lineCov">         17 : BetStats::merge(const BetStats&amp; session)</span></a>
+<a name="673"><span class="lineNum">     673 </span><span class="lineCov">         23 : BetStats::merge(const BetStats&amp; session)</span></a>
 <a name="674"><span class="lineNum">     674 </span>            : {</a>
-<a name="675"><span class="lineNum">     675 </span><span class="lineCov">         17 :     totNumBetsAllBets += session.totNumBetsAllBets;</span></a>
-<a name="676"><span class="lineNum">     676 </span><span class="lineCov">         17 :     totNumWinsAllBets += session.totNumWinsAllBets;</span></a>
-<a name="677"><span class="lineNum">     677 </span><span class="lineCov">         17 :     totNumLoseAllBets += session.totNumLoseAllBets;</span></a>
-<a name="678"><span class="lineNum">     678 </span><span class="lineCov">         17 :     totNumKeepAllBets += session.totNumKeepAllBets;</span></a>
-<a name="679"><span class="lineNum">     679 </span><span class="lineCov">         17 :     totAmtAllBets     += session.totAmtAllBets;</span></a>
-<a name="680"><span class="lineNum">     680 </span><span class="lineCov">         17 :     totAmtWinsAllBets += session.totAmtWinsAllBets;</span></a>
-<a name="681"><span class="lineNum">     681 </span><span class="lineCov">         17 :     totAmtLoseAllBets += session.totAmtLoseAllBets;</span></a>
-<a name="682"><span class="lineNum">     682 </span><span class="lineCov">         17 :     totAmtKeepAllBets += session.totAmtKeepAllBets;</span></a>
-<a name="683"><span class="lineNum">     683 </span><span class="lineCov">         17 :     maxAmtBetOneBet   = std::max(maxAmtBetOneBet,  session.maxAmtBetOneBet);</span></a>
-<a name="684"><span class="lineNum">     684 </span><span class="lineCov">         17 :     maxAmtWinOneBet   = std::max(maxAmtWinOneBet,  session.maxAmtWinOneBet);</span></a>
-<a name="685"><span class="lineNum">     685 </span><span class="lineCov">         17 :     maxAmtLoseOneBet  = std::max(maxAmtLoseOneBet, session.maxAmtLoseOneBet);</span></a>
-<a name="686"><span class="lineNum">     686 </span><span class="lineCov">         17 :     maxAmtKeepOneBet  = std::max(maxAmtKeepOneBet, session.maxAmtKeepOneBet);</span></a>
+<a name="675"><span class="lineNum">     675 </span><span class="lineCov">         23 :     totNumBetsAllBets += session.totNumBetsAllBets;</span></a>
+<a name="676"><span class="lineNum">     676 </span><span class="lineCov">         23 :     totNumWinsAllBets += session.totNumWinsAllBets;</span></a>
+<a name="677"><span class="lineNum">     677 </span><span class="lineCov">         23 :     totNumLoseAllBets += session.totNumLoseAllBets;</span></a>
+<a name="678"><span class="lineNum">     678 </span><span class="lineCov">         23 :     totNumKeepAllBets += session.totNumKeepAllBets;</span></a>
+<a name="679"><span class="lineNum">     679 </span><span class="lineCov">         23 :     totAmtAllBets     += session.totAmtAllBets;</span></a>
+<a name="680"><span class="lineNum">     680 </span><span class="lineCov">         23 :     totAmtWinsAllBets += session.totAmtWinsAllBets;</span></a>
+<a name="681"><span class="lineNum">     681 </span><span class="lineCov">         23 :     totAmtLoseAllBets += session.totAmtLoseAllBets;</span></a>
+<a name="682"><span class="lineNum">     682 </span><span class="lineCov">         23 :     totAmtKeepAllBets += session.totAmtKeepAllBets;</span></a>
+<a name="683"><span class="lineNum">     683 </span><span class="lineCov">         23 :     maxAmtBetOneBet   = std::max(maxAmtBetOneBet,  session.maxAmtBetOneBet);</span></a>
+<a name="684"><span class="lineNum">     684 </span><span class="lineCov">         23 :     maxAmtWinOneBet   = std::max(maxAmtWinOneBet,  session.maxAmtWinOneBet);</span></a>
+<a name="685"><span class="lineNum">     685 </span><span class="lineCov">         23 :     maxAmtLoseOneBet  = std::max(maxAmtLoseOneBet, session.maxAmtLoseOneBet);</span></a>
+<a name="686"><span class="lineNum">     686 </span><span class="lineCov">         23 :     maxAmtKeepOneBet  = std::max(maxAmtKeepOneBet, session.maxAmtKeepOneBet);</span></a>
 <a name="687"><span class="lineNum">     687 </span>            : </a>
-<a name="688"><span class="lineNum">     688 </span><span class="lineCov">       1225 :     for (const auto&amp; [name, stats] : session.byBet)</span></a>
-<a name="689"><span class="lineNum">     689 </span><span class="lineCov">       1208 :         byBet[name].merge(stats);</span></a>
+<a name="688"><span class="lineNum">     688 </span><span class="lineCov">       1657 :     for (const auto&amp; [name, stats] : session.byBet)</span></a>
+<a name="689"><span class="lineNum">     689 </span><span class="lineCov">       1634 :         byBet[name].merge(stats);</span></a>
 <a name="690"><span class="lineNum">     690 </span>            : </a>
-<a name="691"><span class="lineNum">     691 </span><span class="lineCov">         17 :     numBetsOneRoll.merge    (session.numBetsOneRoll);</span></a>
-<a name="692"><span class="lineNum">     692 </span><span class="lineCov">         17 :     numBetsWinOneRoll.merge (session.numBetsWinOneRoll);</span></a>
-<a name="693"><span class="lineNum">     693 </span><span class="lineCov">         17 :     numBetsLoseOneRoll.merge(session.numBetsLoseOneRoll);</span></a>
-<a name="694"><span class="lineNum">     694 </span><span class="lineCov">         17 :     numBetsKeepOneRoll.merge(session.numBetsKeepOneRoll);</span></a>
-<a name="695"><span class="lineNum">     695 </span><span class="lineCov">         17 :     amtBetsOneRoll.merge    (session.amtBetsOneRoll);</span></a>
-<a name="696"><span class="lineNum">     696 </span><span class="lineCov">         17 :     amtBetsWinOneRoll.merge (session.amtBetsWinOneRoll);</span></a>
-<a name="697"><span class="lineNum">     697 </span><span class="lineCov">         17 :     amtBetsLoseOneRoll.merge(session.amtBetsLoseOneRoll);</span></a>
-<a name="698"><span class="lineNum">     698 </span><span class="lineCov">         17 :     amtBetsKeepOneRoll.merge(session.amtBetsKeepOneRoll);</span></a>
-<a name="699"><span class="lineNum">     699 </span><span class="lineCov">         17 : }</span></a>
+<a name="691"><span class="lineNum">     691 </span><span class="lineCov">         23 :     numBetsOneRoll.merge    (session.numBetsOneRoll);</span></a>
+<a name="692"><span class="lineNum">     692 </span><span class="lineCov">         23 :     numBetsWinOneRoll.merge (session.numBetsWinOneRoll);</span></a>
+<a name="693"><span class="lineNum">     693 </span><span class="lineCov">         23 :     numBetsLoseOneRoll.merge(session.numBetsLoseOneRoll);</span></a>
+<a name="694"><span class="lineNum">     694 </span><span class="lineCov">         23 :     numBetsKeepOneRoll.merge(session.numBetsKeepOneRoll);</span></a>
+<a name="695"><span class="lineNum">     695 </span><span class="lineCov">         23 :     amtBetsOneRoll.merge    (session.amtBetsOneRoll);</span></a>
+<a name="696"><span class="lineNum">     696 </span><span class="lineCov">         23 :     amtBetsWinOneRoll.merge (session.amtBetsWinOneRoll);</span></a>
+<a name="697"><span class="lineNum">     697 </span><span class="lineCov">         23 :     amtBetsLoseOneRoll.merge(session.amtBetsLoseOneRoll);</span></a>
+<a name="698"><span class="lineNum">     698 </span><span class="lineCov">         23 :     amtBetsKeepOneRoll.merge(session.amtBetsKeepOneRoll);</span></a>
+<a name="699"><span class="lineNum">     699 </span><span class="lineCov">         23 : }</span></a>
 <a name="700"><span class="lineNum">     700 </span>            : </a>
 <a name="701"><span class="lineNum">     701 </span>            : //-----------------------------------------------------------------</a>
 <a name="702"><span class="lineNum">     702 </span>            : </a>
 <a name="703"><span class="lineNum">     703 </span>            : YAML::Node</a>
-<a name="704"><span class="lineNum">     704 </span><span class="lineCov">         10 : BetStats::toYAML() const</span></a>
+<a name="704"><span class="lineNum">     704 </span><span class="lineCov">         12 : BetStats::toYAML() const</span></a>
 <a name="705"><span class="lineNum">     705 </span>            : {</a>
-<a name="706"><span class="lineNum">     706 </span><span class="lineCov">         10 :     YAML::Node node;</span></a>
-<a name="707"><span class="lineNum">     707 </span><span class="lineCov">         10 :     YAML::Node overall;</span></a>
-<a name="708"><span class="lineNum">     708 </span><span class="lineCov">         10 :     YAML::Node bets;</span></a>
-<a name="709"><span class="lineNum">     709 </span><span class="lineCov">         10 :     bets[&quot;count&quot;]   = totNumBetsAllBets;</span></a>
-<a name="710"><span class="lineNum">     710 </span><span class="lineCov">         10 :     bets[&quot;wins&quot;]    = totNumWinsAllBets;</span></a>
-<a name="711"><span class="lineNum">     711 </span><span class="lineCov">         10 :     bets[&quot;losses&quot;]  = totNumLoseAllBets;</span></a>
-<a name="712"><span class="lineNum">     712 </span><span class="lineCov">         10 :     bets[&quot;kept&quot;]    = totNumKeepAllBets;</span></a>
-<a name="713"><span class="lineNum">     713 </span><span class="lineCov">         10 :     overall[&quot;bets&quot;] = bets;</span></a>
+<a name="706"><span class="lineNum">     706 </span><span class="lineCov">         12 :     YAML::Node node;</span></a>
+<a name="707"><span class="lineNum">     707 </span><span class="lineCov">         12 :     YAML::Node overall;</span></a>
+<a name="708"><span class="lineNum">     708 </span><span class="lineCov">         12 :     YAML::Node bets;</span></a>
+<a name="709"><span class="lineNum">     709 </span><span class="lineCov">         12 :     bets[&quot;count&quot;]   = totNumBetsAllBets;</span></a>
+<a name="710"><span class="lineNum">     710 </span><span class="lineCov">         12 :     bets[&quot;wins&quot;]    = totNumWinsAllBets;</span></a>
+<a name="711"><span class="lineNum">     711 </span><span class="lineCov">         12 :     bets[&quot;losses&quot;]  = totNumLoseAllBets;</span></a>
+<a name="712"><span class="lineNum">     712 </span><span class="lineCov">         12 :     bets[&quot;kept&quot;]    = totNumKeepAllBets;</span></a>
+<a name="713"><span class="lineNum">     713 </span><span class="lineCov">         12 :     overall[&quot;bets&quot;] = bets;</span></a>
 <a name="714"><span class="lineNum">     714 </span>            : </a>
-<a name="715"><span class="lineNum">     715 </span><span class="lineCov">         10 :     YAML::Node amounts;</span></a>
-<a name="716"><span class="lineNum">     716 </span><span class="lineCov">         10 :     amounts[&quot;bet&quot;]     = totAmtAllBets;</span></a>
-<a name="717"><span class="lineNum">     717 </span><span class="lineCov">         10 :     amounts[&quot;won&quot;]     = totAmtWinsAllBets;</span></a>
-<a name="718"><span class="lineNum">     718 </span><span class="lineCov">         10 :     amounts[&quot;lost&quot;]    = totAmtLoseAllBets;</span></a>
-<a name="719"><span class="lineNum">     719 </span><span class="lineCov">         10 :     amounts[&quot;kept&quot;]    = totAmtKeepAllBets;</span></a>
-<a name="720"><span class="lineNum">     720 </span><span class="lineCov">         10 :     overall[&quot;amounts&quot;] = amounts;</span></a>
+<a name="715"><span class="lineNum">     715 </span><span class="lineCov">         12 :     YAML::Node amounts;</span></a>
+<a name="716"><span class="lineNum">     716 </span><span class="lineCov">         12 :     amounts[&quot;bet&quot;]     = totAmtAllBets;</span></a>
+<a name="717"><span class="lineNum">     717 </span><span class="lineCov">         12 :     amounts[&quot;won&quot;]     = totAmtWinsAllBets;</span></a>
+<a name="718"><span class="lineNum">     718 </span><span class="lineCov">         12 :     amounts[&quot;lost&quot;]    = totAmtLoseAllBets;</span></a>
+<a name="719"><span class="lineNum">     719 </span><span class="lineCov">         12 :     amounts[&quot;kept&quot;]    = totAmtKeepAllBets;</span></a>
+<a name="720"><span class="lineNum">     720 </span><span class="lineCov">         12 :     overall[&quot;amounts&quot;] = amounts;</span></a>
 <a name="721"><span class="lineNum">     721 </span>            : </a>
-<a name="722"><span class="lineNum">     722 </span><span class="lineCov">         10 :     YAML::Node maximums;</span></a>
-<a name="723"><span class="lineNum">     723 </span><span class="lineCov">         10 :     maximums[&quot;bet&quot;]     = maxAmtBetOneBet;</span></a>
-<a name="724"><span class="lineNum">     724 </span><span class="lineCov">         10 :     maximums[&quot;win&quot;]     = maxAmtWinOneBet;</span></a>
-<a name="725"><span class="lineNum">     725 </span><span class="lineCov">         10 :     maximums[&quot;loss&quot;]    = maxAmtLoseOneBet;</span></a>
-<a name="726"><span class="lineNum">     726 </span><span class="lineCov">         10 :     maximums[&quot;kept&quot;]    = maxAmtKeepOneBet;</span></a>
-<a name="727"><span class="lineNum">     727 </span><span class="lineCov">         10 :     overall[&quot;maximums&quot;] = maximums;</span></a>
-<a name="728"><span class="lineNum">     728 </span><span class="lineCov">         10 :     node[&quot;overall&quot;] = overall;</span></a>
+<a name="722"><span class="lineNum">     722 </span><span class="lineCov">         12 :     YAML::Node maximums;</span></a>
+<a name="723"><span class="lineNum">     723 </span><span class="lineCov">         12 :     maximums[&quot;bet&quot;]     = maxAmtBetOneBet;</span></a>
+<a name="724"><span class="lineNum">     724 </span><span class="lineCov">         12 :     maximums[&quot;win&quot;]     = maxAmtWinOneBet;</span></a>
+<a name="725"><span class="lineNum">     725 </span><span class="lineCov">         12 :     maximums[&quot;loss&quot;]    = maxAmtLoseOneBet;</span></a>
+<a name="726"><span class="lineNum">     726 </span><span class="lineCov">         12 :     maximums[&quot;kept&quot;]    = maxAmtKeepOneBet;</span></a>
+<a name="727"><span class="lineNum">     727 </span><span class="lineCov">         12 :     overall[&quot;maximums&quot;] = maximums;</span></a>
+<a name="728"><span class="lineNum">     728 </span><span class="lineCov">         12 :     node[&quot;overall&quot;] = overall;</span></a>
 <a name="729"><span class="lineNum">     729 </span>            : </a>
-<a name="730"><span class="lineNum">     730 </span><span class="lineCov">         10 :     YAML::Node byBetNode;</span></a>
-<a name="731"><span class="lineNum">     731 </span><span class="lineCov">        720 :     for (const auto&amp; [name, stats] : byBet)</span></a>
-<a name="732"><span class="lineNum">     732 </span><span class="lineCov">        710 :         byBetNode[name] = stats.toYAML();</span></a>
-<a name="733"><span class="lineNum">     733 </span><span class="lineCov">         10 :     node[&quot;byBet&quot;] = byBetNode;</span></a>
+<a name="730"><span class="lineNum">     730 </span><span class="lineCov">         12 :     YAML::Node byBetNode;</span></a>
+<a name="731"><span class="lineNum">     731 </span><span class="lineCov">        864 :     for (const auto&amp; [name, stats] : byBet)</span></a>
+<a name="732"><span class="lineNum">     732 </span><span class="lineCov">        852 :         byBetNode[name] = stats.toYAML();</span></a>
+<a name="733"><span class="lineNum">     733 </span><span class="lineCov">         12 :     node[&quot;byBet&quot;] = byBetNode;</span></a>
 <a name="734"><span class="lineNum">     734 </span>            : </a>
-<a name="735"><span class="lineNum">     735 </span><span class="lineCov">         10 :     YAML::Node perRoll;</span></a>
-<a name="736"><span class="lineNum">     736 </span><span class="lineCov">         10 :     perRoll[&quot;betsEvaluated&quot;] = numBetsOneRoll.toYAML();</span></a>
-<a name="737"><span class="lineNum">     737 </span><span class="lineCov">         10 :     perRoll[&quot;betsWon&quot;]       = numBetsWinOneRoll.toYAML();</span></a>
-<a name="738"><span class="lineNum">     738 </span><span class="lineCov">         10 :     perRoll[&quot;betsLost&quot;]      = numBetsLoseOneRoll.toYAML();</span></a>
-<a name="739"><span class="lineNum">     739 </span><span class="lineCov">         10 :     perRoll[&quot;betsKept&quot;]      = numBetsKeepOneRoll.toYAML();</span></a>
+<a name="735"><span class="lineNum">     735 </span><span class="lineCov">         12 :     YAML::Node perRoll;</span></a>
+<a name="736"><span class="lineNum">     736 </span><span class="lineCov">         12 :     perRoll[&quot;betsEvaluated&quot;] = numBetsOneRoll.toYAML();</span></a>
+<a name="737"><span class="lineNum">     737 </span><span class="lineCov">         12 :     perRoll[&quot;betsWon&quot;]       = numBetsWinOneRoll.toYAML();</span></a>
+<a name="738"><span class="lineNum">     738 </span><span class="lineCov">         12 :     perRoll[&quot;betsLost&quot;]      = numBetsLoseOneRoll.toYAML();</span></a>
+<a name="739"><span class="lineNum">     739 </span><span class="lineCov">         12 :     perRoll[&quot;betsKept&quot;]      = numBetsKeepOneRoll.toYAML();</span></a>
 <a name="740"><span class="lineNum">     740 </span>            : </a>
-<a name="741"><span class="lineNum">     741 </span><span class="lineCov">         10 :     YAML::Node rollAmounts;</span></a>
-<a name="742"><span class="lineNum">     742 </span><span class="lineCov">         10 :     rollAmounts[&quot;evaluated&quot;] = amtBetsOneRoll.toYAML();</span></a>
-<a name="743"><span class="lineNum">     743 </span><span class="lineCov">         10 :     rollAmounts[&quot;won&quot;]       = amtBetsWinOneRoll.toYAML();</span></a>
-<a name="744"><span class="lineNum">     744 </span><span class="lineCov">         10 :     rollAmounts[&quot;lost&quot;]      = amtBetsLoseOneRoll.toYAML();</span></a>
-<a name="745"><span class="lineNum">     745 </span><span class="lineCov">         10 :     rollAmounts[&quot;kept&quot;]      = amtBetsKeepOneRoll.toYAML();</span></a>
-<a name="746"><span class="lineNum">     746 </span><span class="lineCov">         10 :     perRoll[&quot;amounts&quot;]       = rollAmounts;</span></a>
-<a name="747"><span class="lineNum">     747 </span><span class="lineCov">         10 :     node[&quot;rollActivity&quot;]     = perRoll;</span></a>
-<a name="748"><span class="lineNum">     748 </span><span class="lineCov">         10 :     return node;</span></a>
-<a name="749"><span class="lineNum">     749 </span><span class="lineCov">         10 : }</span></a>
+<a name="741"><span class="lineNum">     741 </span><span class="lineCov">         12 :     YAML::Node rollAmounts;</span></a>
+<a name="742"><span class="lineNum">     742 </span><span class="lineCov">         12 :     rollAmounts[&quot;evaluated&quot;] = amtBetsOneRoll.toYAML();</span></a>
+<a name="743"><span class="lineNum">     743 </span><span class="lineCov">         12 :     rollAmounts[&quot;won&quot;]       = amtBetsWinOneRoll.toYAML();</span></a>
+<a name="744"><span class="lineNum">     744 </span><span class="lineCov">         12 :     rollAmounts[&quot;lost&quot;]      = amtBetsLoseOneRoll.toYAML();</span></a>
+<a name="745"><span class="lineNum">     745 </span><span class="lineCov">         12 :     rollAmounts[&quot;kept&quot;]      = amtBetsKeepOneRoll.toYAML();</span></a>
+<a name="746"><span class="lineNum">     746 </span><span class="lineCov">         12 :     perRoll[&quot;amounts&quot;]       = rollAmounts;</span></a>
+<a name="747"><span class="lineNum">     747 </span><span class="lineCov">         12 :     node[&quot;rollActivity&quot;]     = perRoll;</span></a>
+<a name="748"><span class="lineNum">     748 </span><span class="lineCov">         12 :     return node;</span></a>
+<a name="749"><span class="lineNum">     749 </span><span class="lineCov">         12 : }</span></a>
 <a name="750"><span class="lineNum">     750 </span>            : </a>
 <a name="751"><span class="lineNum">     751 </span>            : //-----------------------------------------------------------------</a>
 <a name="752"><span class="lineNum">     752 </span>            : </a>
 <a name="753"><span class="lineNum">     753 </span>            : void</a>
-<a name="754"><span class="lineNum">     754 </span><span class="lineCov">         13 : BetStats::fromYAML(const YAML::Node&amp; node)</span></a>
+<a name="754"><span class="lineNum">     754 </span><span class="lineCov">         15 : BetStats::fromYAML(const YAML::Node&amp; node)</span></a>
 <a name="755"><span class="lineNum">     755 </span>            : {</a>
-<a name="756"><span class="lineNum">     756 </span><span class="lineCov">         13 :     const YAML::Node overall = node[&quot;overall&quot;];</span></a>
-<a name="757"><span class="lineNum">     757 </span><span class="lineCov">         13 :     const YAML::Node bets = overall[&quot;bets&quot;];</span></a>
-<a name="758"><span class="lineNum">     758 </span><span class="lineCov">         13 :     totNumBetsAllBets = bets[&quot;count&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="759"><span class="lineNum">     759 </span><span class="lineCov">         13 :     totNumWinsAllBets = bets[&quot;wins&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="760"><span class="lineNum">     760 </span><span class="lineCov">         13 :     totNumLoseAllBets = bets[&quot;losses&quot;].as&lt;unsigned&gt;();</span></a>
-<a name="761"><span class="lineNum">     761 </span><span class="lineCov">         13 :     totNumKeepAllBets = bets[&quot;kept&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="756"><span class="lineNum">     756 </span><span class="lineCov">         15 :     const YAML::Node overall = node[&quot;overall&quot;];</span></a>
+<a name="757"><span class="lineNum">     757 </span><span class="lineCov">         15 :     const YAML::Node bets = overall[&quot;bets&quot;];</span></a>
+<a name="758"><span class="lineNum">     758 </span><span class="lineCov">         15 :     totNumBetsAllBets = bets[&quot;count&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="759"><span class="lineNum">     759 </span><span class="lineCov">         15 :     totNumWinsAllBets = bets[&quot;wins&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="760"><span class="lineNum">     760 </span><span class="lineCov">         15 :     totNumLoseAllBets = bets[&quot;losses&quot;].as&lt;unsigned&gt;();</span></a>
+<a name="761"><span class="lineNum">     761 </span><span class="lineCov">         15 :     totNumKeepAllBets = bets[&quot;kept&quot;].as&lt;unsigned&gt;();</span></a>
 <a name="762"><span class="lineNum">     762 </span>            : </a>
-<a name="763"><span class="lineNum">     763 </span><span class="lineCov">         13 :     const YAML::Node amounts = overall[&quot;amounts&quot;];</span></a>
-<a name="764"><span class="lineNum">     764 </span><span class="lineCov">         13 :     totAmtAllBets     = amounts[&quot;bet&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="765"><span class="lineNum">     765 </span><span class="lineCov">         13 :     totAmtWinsAllBets = amounts[&quot;won&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="766"><span class="lineNum">     766 </span><span class="lineCov">         13 :     totAmtLoseAllBets = amounts[&quot;lost&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="767"><span class="lineNum">     767 </span><span class="lineCov">         13 :     totAmtKeepAllBets = amounts[&quot;kept&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="763"><span class="lineNum">     763 </span><span class="lineCov">         15 :     const YAML::Node amounts = overall[&quot;amounts&quot;];</span></a>
+<a name="764"><span class="lineNum">     764 </span><span class="lineCov">         15 :     totAmtAllBets     = amounts[&quot;bet&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="765"><span class="lineNum">     765 </span><span class="lineCov">         15 :     totAmtWinsAllBets = amounts[&quot;won&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="766"><span class="lineNum">     766 </span><span class="lineCov">         15 :     totAmtLoseAllBets = amounts[&quot;lost&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="767"><span class="lineNum">     767 </span><span class="lineCov">         15 :     totAmtKeepAllBets = amounts[&quot;kept&quot;].as&lt;Gen::Money&gt;();</span></a>
 <a name="768"><span class="lineNum">     768 </span>            : </a>
-<a name="769"><span class="lineNum">     769 </span><span class="lineCov">         13 :     const YAML::Node maximums = overall[&quot;maximums&quot;];</span></a>
-<a name="770"><span class="lineNum">     770 </span><span class="lineCov">         13 :     maxAmtBetOneBet  = maximums[&quot;bet&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="771"><span class="lineNum">     771 </span><span class="lineCov">         13 :     maxAmtWinOneBet  = maximums[&quot;win&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="772"><span class="lineNum">     772 </span><span class="lineCov">         13 :     maxAmtLoseOneBet = maximums[&quot;loss&quot;].as&lt;Gen::Money&gt;();</span></a>
-<a name="773"><span class="lineNum">     773 </span><span class="lineCov">         13 :     maxAmtKeepOneBet = maximums[&quot;kept&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="769"><span class="lineNum">     769 </span><span class="lineCov">         15 :     const YAML::Node maximums = overall[&quot;maximums&quot;];</span></a>
+<a name="770"><span class="lineNum">     770 </span><span class="lineCov">         15 :     maxAmtBetOneBet  = maximums[&quot;bet&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="771"><span class="lineNum">     771 </span><span class="lineCov">         15 :     maxAmtWinOneBet  = maximums[&quot;win&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="772"><span class="lineNum">     772 </span><span class="lineCov">         15 :     maxAmtLoseOneBet = maximums[&quot;loss&quot;].as&lt;Gen::Money&gt;();</span></a>
+<a name="773"><span class="lineNum">     773 </span><span class="lineCov">         15 :     maxAmtKeepOneBet = maximums[&quot;kept&quot;].as&lt;Gen::Money&gt;();</span></a>
 <a name="774"><span class="lineNum">     774 </span>            : </a>
-<a name="775"><span class="lineNum">     775 </span><span class="lineCov">         13 :     initializeBetMap(byBet);</span></a>
-<a name="776"><span class="lineNum">     776 </span><span class="lineCov">         13 :     const YAML::Node byBetNode = node[&quot;byBet&quot;];</span></a>
-<a name="777"><span class="lineNum">     777 </span><span class="lineCov">        788 :     for (auto it = byBetNode.begin(); it != byBetNode.end(); ++it)</span></a>
+<a name="775"><span class="lineNum">     775 </span><span class="lineCov">         15 :     initializeBetMap(byBet);</span></a>
+<a name="776"><span class="lineNum">     776 </span><span class="lineCov">         15 :     const YAML::Node byBetNode = node[&quot;byBet&quot;];</span></a>
+<a name="777"><span class="lineNum">     777 </span><span class="lineCov">        932 :     for (auto it = byBetNode.begin(); it != byBetNode.end(); ++it)</span></a>
 <a name="778"><span class="lineNum">     778 </span>            :     {</a>
-<a name="779"><span class="lineNum">     779 </span><span class="lineCov">        775 :         const std::string name = it-&gt;first.as&lt;std::string&gt;();</span></a>
-<a name="780"><span class="lineNum">     780 </span><span class="lineCov">        775 :         byBet[name].fromYAML(it-&gt;second);</span></a>
-<a name="781"><span class="lineNum">     781 </span><span class="lineCov">        788 :     }</span></a>
+<a name="779"><span class="lineNum">     779 </span><span class="lineCov">        917 :         const std::string name = it-&gt;first.as&lt;std::string&gt;();</span></a>
+<a name="780"><span class="lineNum">     780 </span><span class="lineCov">        917 :         byBet[name].fromYAML(it-&gt;second);</span></a>
+<a name="781"><span class="lineNum">     781 </span><span class="lineCov">        932 :     }</span></a>
 <a name="782"><span class="lineNum">     782 </span>            : </a>
-<a name="783"><span class="lineNum">     783 </span><span class="lineCov">         13 :     const YAML::Node perRoll = node[&quot;rollActivity&quot;];</span></a>
-<a name="784"><span class="lineNum">     784 </span><span class="lineCov">         13 :     numBetsOneRoll.fromYAML(perRoll[&quot;betsEvaluated&quot;]);</span></a>
-<a name="785"><span class="lineNum">     785 </span><span class="lineCov">         13 :     numBetsWinOneRoll.fromYAML(perRoll[&quot;betsWon&quot;]);</span></a>
-<a name="786"><span class="lineNum">     786 </span><span class="lineCov">         13 :     numBetsLoseOneRoll.fromYAML(perRoll[&quot;betsLost&quot;]);</span></a>
-<a name="787"><span class="lineNum">     787 </span><span class="lineCov">         13 :     numBetsKeepOneRoll.fromYAML(perRoll[&quot;betsKept&quot;]);</span></a>
+<a name="783"><span class="lineNum">     783 </span><span class="lineCov">         15 :     const YAML::Node perRoll = node[&quot;rollActivity&quot;];</span></a>
+<a name="784"><span class="lineNum">     784 </span><span class="lineCov">         15 :     numBetsOneRoll.fromYAML(perRoll[&quot;betsEvaluated&quot;]);</span></a>
+<a name="785"><span class="lineNum">     785 </span><span class="lineCov">         15 :     numBetsWinOneRoll.fromYAML(perRoll[&quot;betsWon&quot;]);</span></a>
+<a name="786"><span class="lineNum">     786 </span><span class="lineCov">         15 :     numBetsLoseOneRoll.fromYAML(perRoll[&quot;betsLost&quot;]);</span></a>
+<a name="787"><span class="lineNum">     787 </span><span class="lineCov">         15 :     numBetsKeepOneRoll.fromYAML(perRoll[&quot;betsKept&quot;]);</span></a>
 <a name="788"><span class="lineNum">     788 </span>            : </a>
-<a name="789"><span class="lineNum">     789 </span><span class="lineCov">         13 :     const YAML::Node rollAmounts = perRoll[&quot;amounts&quot;];</span></a>
-<a name="790"><span class="lineNum">     790 </span><span class="lineCov">         13 :     amtBetsOneRoll.fromYAML(rollAmounts[&quot;evaluated&quot;]);</span></a>
-<a name="791"><span class="lineNum">     791 </span><span class="lineCov">         13 :     amtBetsWinOneRoll.fromYAML(rollAmounts[&quot;won&quot;]);</span></a>
-<a name="792"><span class="lineNum">     792 </span><span class="lineCov">         13 :     amtBetsLoseOneRoll.fromYAML(rollAmounts[&quot;lost&quot;]);</span></a>
-<a name="793"><span class="lineNum">     793 </span><span class="lineCov">         13 :     amtBetsKeepOneRoll.fromYAML(rollAmounts[&quot;kept&quot;]);</span></a>
-<a name="794"><span class="lineNum">     794 </span><span class="lineCov">         13 : }</span></a>
+<a name="789"><span class="lineNum">     789 </span><span class="lineCov">         15 :     const YAML::Node rollAmounts = perRoll[&quot;amounts&quot;];</span></a>
+<a name="790"><span class="lineNum">     790 </span><span class="lineCov">         15 :     amtBetsOneRoll.fromYAML(rollAmounts[&quot;evaluated&quot;]);</span></a>
+<a name="791"><span class="lineNum">     791 </span><span class="lineCov">         15 :     amtBetsWinOneRoll.fromYAML(rollAmounts[&quot;won&quot;]);</span></a>
+<a name="792"><span class="lineNum">     792 </span><span class="lineCov">         15 :     amtBetsLoseOneRoll.fromYAML(rollAmounts[&quot;lost&quot;]);</span></a>
+<a name="793"><span class="lineNum">     793 </span><span class="lineCov">         15 :     amtBetsKeepOneRoll.fromYAML(rollAmounts[&quot;kept&quot;]);</span></a>
+<a name="794"><span class="lineNum">     794 </span><span class="lineCov">         15 : }</span></a>
 <a name="795"><span class="lineNum">     795 </span>            : </a>
 <a name="796"><span class="lineNum">     796 </span>            : //-----------------------------------------------------------------</a>
 </pre>

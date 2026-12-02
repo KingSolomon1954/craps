@@ -31,17 +31,17 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">80</td>
-            <td class="headerCovTableEntry">81</td>
-            <td class="headerCovTableEntryHi">98.8 %</td>
+            <td class="headerCovTableEntry">118</td>
+            <td class="headerCovTableEntry">120</td>
+            <td class="headerCovTableEntryHi">98.3 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-25 16:20:51</td>
+            <td class="headerValue">2026-12-02 07:45:23</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntry">15</td>
-            <td class="headerCovTableEntry">15</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntry">20</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -61,31 +61,35 @@
     </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#19">Craps::SessionHistory::setMaxSessions(unsigned long)</a></td>
-              <td class="coverFnHi">107</td>
+              <td class="coverFnHi">108</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#88">Craps::SessionHistory::beginNextSession()</a></td>
-              <td class="coverFnHi">2</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#104">Craps::SessionHistory::beginNextSession()</a></td>
+              <td class="coverFnHi">6</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#101">Craps::SessionHistory::addSessionSummary(unsigned int, unsigned int, unsigned int, unsigned int)</a></td>
-              <td class="coverFnHi">17</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#117">Craps::SessionHistory::addSessionSummary(unsigned int, unsigned int, unsigned int, unsigned int)</a></td>
+              <td class="coverFnHi">113</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#196">Craps::SessionHistory::trimToMaxSessions()</a></td>
-              <td class="coverFnHi">30</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#263">Craps::SessionHistory::trimToMaxSessions()</a></td>
+              <td class="coverFnHi">131</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#138">Craps::SessionHistory::Summary::fromYAML(YAML::Node const&amp;)</a></td>
-              <td class="coverFnHi">112</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#171">Craps::SessionHistory::Summary::fromYAML(YAML::Node const&amp;)</a></td>
+              <td class="coverFnHi">117</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#151">Craps::SessionHistory::fromYAML(YAML::Node const&amp;)</a></td>
-              <td class="coverFnHi">13</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#143">Craps::SessionHistory::noteNet(Craps::SessionHistory::Summary const&amp;)</a></td>
+              <td class="coverFnHi">216</td>
+            </tr>
+    <tr>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#184">Craps::SessionHistory::fromYAML(YAML::Node const&amp;)</a></td>
+              <td class="coverFnHi">18</td>
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#75">Craps::SessionHistory::getSessions() const</a></td>
-              <td class="coverFnHi">10</td>
+              <td class="coverFnHi">33</td>
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#27">Craps::SessionHistory::getMaxSessions() const</a></td>
@@ -93,15 +97,23 @@
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#35">Craps::SessionHistory::getSessionCount() const</a></td>
-              <td class="coverFnHi">8</td>
+              <td class="coverFnHi">9</td>
+            </tr>
+    <tr>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#83">Craps::SessionHistory::getBestNetSession() const</a></td>
+              <td class="coverFnHi">33</td>
+            </tr>
+    <tr>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#91">Craps::SessionHistory::getWorstNetSession() const</a></td>
+              <td class="coverFnHi">28</td>
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#59">Craps::SessionHistory::getFirstSessionDate() const</a></td>
-              <td class="coverFnHi">1</td>
+              <td class="coverFnHi">2</td>
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#43">Craps::SessionHistory::getNumSessionsAlltime() const</a></td>
-              <td class="coverFnHi">1</td>
+              <td class="coverFnHi">52</td>
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#51">Craps::SessionHistory::getCurSessionStartTime() const</a></td>
@@ -109,15 +121,23 @@
             </tr>
     <tr>
               <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#67">Craps::SessionHistory::getLongestSessionAlltime() const</a></td>
-              <td class="coverFnHi">1</td>
+              <td class="coverFnHi">2</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#175">Craps::SessionHistory::toYAML() const</a></td>
-              <td class="coverFnHi">9</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#232">Craps::SessionHistory::toYAML() const</a></td>
+              <td class="coverFnHi">12</td>
             </tr>
     <tr>
-              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#123">Craps::SessionHistory::Summary::toYAML() const</a></td>
-              <td class="coverFnHi">14</td>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#156">Craps::SessionHistory::Summary::toYAML() const</a></td>
+              <td class="coverFnHi">16</td>
+            </tr>
+    <tr>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#208">Craps::SessionHistory::fromYAML(YAML::Node const&amp;)::{lambda(YAML::Node const&amp;, Craps::SessionHistory::NetSession&amp;)#1}::operator()(YAML::Node const&amp;, Craps::SessionHistory::NetSession&amp;) const</a></td>
+              <td class="coverFnHi">36</td>
+            </tr>
+    <tr>
+              <td class="coverFn"><a href="SessionHistory.cpp.gcov.html#248">Craps::SessionHistory::toYAML() const::{lambda(Craps::SessionHistory::NetSession const&amp;)#1}::operator()(Craps::SessionHistory::NetSession const&amp;) const</a></td>
+              <td class="coverFnHi">16</td>
             </tr>
   </table>
   <br>
