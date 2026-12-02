@@ -4,7 +4,7 @@ var searchData=
   ['acknowledged_1',['Acknowledged',['../classCui_1_1SurfaceBase.html#a7f75a3772a01583c63e4a264d0ad3666a9abcc61041095d164c3f3419e5a29f4a',1,'Cui::SurfaceBase']]],
   ['addbet_2',['AddBet',['../structCtrl_1_1ReqEditQuickBets.html#a11d7e117f63ce3ce4670a0f33f48734dabad689d33c31a44bb0b48ab03ef5775e',1,'Ctrl::ReqEditQuickBets']]],
   ['all_3',['All',['../namespaceCtrl_1_1BetFlags.html#ab7b2fa4040714e6d801a4f078d986cb6ab1c94ca2fbc3e78fc30069c8d0f01680',1,'Ctrl::BetFlags::All'],['../namespaceCraps.html#aa74ed49d9a578c14749b1b2dd65286e5ab1c94ca2fbc3e78fc30069c8d0f01680',1,'Craps::All']]],
-  ['alltime_4',['AllTime',['../namespaceCraps.html#ac3aba8648227c7e2ef706f8b6ee58dc2a01101872440576cfea86e9a3f92527bb',1,'Craps']]],
+  ['alltime_4',['AllTime',['../namespaceCraps.html#ac3aba8648227c7e2ef706f8b6ee58dc2a01101872440576cfea86e9a3f92527bb',1,'Craps::AllTime'],['../namespaceCui.html#a963e8d084af3191f62f6b58805000b35a01101872440576cfea86e9a3f92527bb',1,'Cui::AllTime']]],
   ['alreadyinplace_5',['AlreadyInPlace',['../classCtrl_1_1BetExecutor.html#a0a93d63f8330503b9557d4024f35295ca7df3f147722cde9b8360661729b0058f',1,'Ctrl::BetExecutor']]],
   ['amountwagered_6',['AmountWagered',['../structCraps_1_1TableRules.html#ad1604993420495ab6af00961bfa53c8caddb5e37aaa500cb157e5d3e48eabb0e5',1,'Craps::TableRules']]],
   ['any7_7',['Any7',['../classCui_1_1CuiUtils.html#ac3570d034fd1d230278d915fbd5ebc3ea0e0784c9d3cd39c5223753d069e05a6a',1,'Cui::CuiUtils']]],

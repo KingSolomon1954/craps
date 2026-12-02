@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="10495259547175006156">
+<analyzerinfo hash="2864344055091265530">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="CuiReceiver"/>
     <functioncall functionName="LOG_TRACE"/>
@@ -23,6 +23,7 @@
     <functioncall functionName="UslBettingOpened"/>
     <functioncall functionName="UslDiceNewValue"/>
     <functioncall functionName="UslDiceThrowStart"/>
+    <functioncall functionName="UslGameMessage"/>
     <functioncall functionName="UslNewShooter"/>
     <functioncall functionName="UslPassLineWinner"/>
     <functioncall functionName="UslPlayerBalanceChanged"/>
@@ -33,6 +34,7 @@
     <functioncall functionName="UslPlayerRenamed"/>
     <functioncall functionName="UslPlayerSessionStatsChanged"/>
     <functioncall functionName="UslPointEstablished"/>
+    <functioncall functionName="UslRecordBroken"/>
     <functioncall functionName="UslResolveBetsEnd"/>
     <functioncall functionName="UslRollHistoryFormatChanged"/>
     <functioncall functionName="UslSevenOut"/>
@@ -54,6 +56,7 @@
     <functioncall functionName="onBettingOpened"/>
     <functioncall functionName="onDiceNewValue"/>
     <functioncall functionName="onDiceThrowStart"/>
+    <functioncall functionName="onGameMessage"/>
     <functioncall functionName="onNewShooter"/>
     <functioncall functionName="onPassLineWinner"/>
     <functioncall functionName="onPlayerBalanceChanged"/>
@@ -64,6 +67,7 @@
     <functioncall functionName="onPlayerRenamed"/>
     <functioncall functionName="onPlayerSessionStatsChanged"/>
     <functioncall functionName="onPointEstablished"/>
+    <functioncall functionName="onRecordBroken"/>
     <functioncall functionName="onResolveBetsEnd"/>
     <functioncall functionName="onRollHistoryFormatChanged"/>
     <functioncall functionName="onRspApplyQuickBets"/>

@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="16811317694041465110">
+<analyzerinfo hash="14027214799365584496">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="bump"/>
     <functioncall functionName="bumpHardwayLose"/>
     <functioncall functionName="bumpHardwayWins"/>
+    <functioncall functionName="bumpPassLose"/>
+    <functioncall functionName="bumpPassWin"/>
     <functioncall functionName="contains"/>
     <functioncall functionName="countAllPoints"/>
     <functioncall functionName="countComeOutRolls"/>
@@ -14,6 +16,7 @@
     <functioncall functionName="countDontComePntWins"/>
     <functioncall functionName="countDontPassPntLose"/>
     <functioncall functionName="countDontPassPntWins"/>
+    <functioncall functionName="countDroughts"/>
     <functioncall functionName="countFieldBetLose"/>
     <functioncall functionName="countFieldBetWins"/>
     <functioncall functionName="countHardwayLose"/>

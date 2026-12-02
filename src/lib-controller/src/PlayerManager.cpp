@@ -768,6 +768,69 @@ PlayerManager::listPlayers() const
 
 //----------------------------------------------------------------
 //
+// Copies a player's statistics. A player the manager holds is copied from
+// memory. Any other is read from the player's file into a Player that is
+// thrown away, so the manager is left as it was.
+//
+Gen::ReturnCode
+PlayerManager::readStatsSnapshot(const Craps::PlayerId& playerId,
+                                 PlayerStatsSnapshot& snapshot,
+                                 Gen::ErrorPass& ep) const
+{
+    auto copyFrom = [&snapshot](const Craps::Player& p, bool fromFile)
+    {
+        snapshot.fromFile    = fromFile;
+        snapshot.session     = fromFile ? Craps::PlayerStats{}
+                                        : p.getCurrentStats();
+        snapshot.alltime     = p.getAlltimeStats();
+        snapshot.bankSession = fromFile ? Craps::BankStats{}
+                                        : p.getBankCurrentStats();
+        snapshot.bankAlltime = p.getBankAlltimeStats();
+        snapshot.originalStartBalance = p.getBank().getOriginalStartBalance();
+        snapshot.sessionStartBalance  = p.getBank().getSessionStartBalance();
+        snapshot.balance              = p.getBank().getBalance();
+    };
+
+    std::lock_guard<std::mutex> lock(mutex_);
+
+    for (const auto* p : players_)
+    {
+        if (p->getPlayerId() == playerId)
+        {
+            copyFrom(*p, false);
+            return Gen::ReturnCode::Success;
+        }
+    }
+
+    const std::string fileName = manifest_.getFileName(playerId);
+    if (fileName.empty())
+    {
+        EP_SET(ep, Gen::ErrorPass::ErrorName::NotFoundError,
+               Gen::ErrorPass::ErrorType::ProcessingError,
+               Gen::ErrorPass::Severity::Indeterminate,
+               "PlayerManager::readStatsSnapshot(): no such playerId; \"" +
+               playerId + "\"");
+        return Gen::ReturnCode::Fail;
+    }
+
+    try
+    {
+        Loaded loaded = readPlayer(fileName);              // throws
+        copyFrom(*loaded.player, true);
+    }
+    catch (const std::exception& e)
+    {
+        EP_SET(ep, Gen::ErrorPass::ErrorName::NotFoundError,
+               Gen::ErrorPass::ErrorType::ProcessingError,
+               Gen::ErrorPass::Severity::Indeterminate,
+               std::string("PlayerManager::readStatsSnapshot(): ") + e.what());
+        return Gen::ReturnCode::Fail;
+    }
+    return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
+//
 // Returns the entry for playerId, reading the player's file first if
 // the player is not loaded yet. Caller holds the mutex. Throws.
 //

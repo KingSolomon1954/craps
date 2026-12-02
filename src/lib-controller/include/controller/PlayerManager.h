@@ -13,6 +13,7 @@
 #include <vector>
 #include <controller/PlayerManifest.h>
 #include <controller/PlayerPrefs.h>
+#include <controller/StatsSnapshot.h>
 #include <controller/YamlFile.h>
 #include <craps/CrapsTypes.h>
 #include <gen/ErrorPass.h>
@@ -78,6 +79,11 @@ public:
     const PlayerPrefs& userPrefs()                    const;
     const PlayerManifest::PlayerList& getPlayerList() const;
     std::vector<PlayerInfo> listPlayers()             const;
+    /// Copy a player's statistics. A player not loaded is read from the
+    /// player's file and not added to the manager.
+    Gen::ReturnCode readStatsSnapshot(const Craps::PlayerId& playerId,
+                                      PlayerStatsSnapshot& snapshot,
+                                      Gen::ErrorPass& ep)     const;
     static bool checkName(const std::string& name, std::string& whyNot);
     static bool checkDescription(const std::string& description,
                                  std::string& whyNot);

@@ -93,7 +93,8 @@ protected:
     /// list is only to look at; it still ends in onPick().
     void pickFrom(const std::string& title,
                   std::vector<DialogPicker::Item> items,
-                  DialogPicker::Mode mode = DialogPicker::Mode::Pick);
+                  DialogPicker::Mode mode = DialogPicker::Mode::Pick,
+                  std::size_t initial = 0);
 
     /// A request has been sent: wait for the answer with this correlation
     /// id in one of the onRsp hooks.

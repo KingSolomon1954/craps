@@ -1322,6 +1322,14 @@ Player::getAlltimeStats() const
 
 //----------------------------------------------------------------
 
+const Bank&
+Player::getBank() const
+{
+    return wallet_;
+}
+
+//----------------------------------------------------------------
+
 const BankStats&
 Player::getBankCurrentStats() const
 {

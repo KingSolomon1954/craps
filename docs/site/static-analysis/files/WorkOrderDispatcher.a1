@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="7658433283858939061">
+<analyzerinfo hash="7546453919840511494">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_DEBUG"/>
     <functioncall functionName="LOG_TRACE"/>
@@ -39,15 +39,19 @@
     <functioncall functionName="onBetMade"/>
     <functioncall functionName="onBetRemoved"/>
     <functioncall functionName="onBetResolved"/>
+    <functioncall functionName="onBettingClosed"/>
+    <functioncall functionName="onBettingOpened"/>
     <functioncall functionName="onDiceNewValue"/>
     <functioncall functionName="onDiceThrowStart"/>
     <functioncall functionName="onNewShooter"/>
     <functioncall functionName="onPassLineWinner"/>
     <functioncall functionName="onPlayerBalanceChanged"/>
     <functioncall functionName="onPlayerBetsChanged"/>
+    <functioncall functionName="onPlayerLastRollStats"/>
     <functioncall functionName="onPlayerLastRollStatsChanged"/>
     <functioncall functionName="onPlayerSessionStatsChanged"/>
     <functioncall functionName="onPointEstablished"/>
+    <functioncall functionName="onRecordBroken"/>
     <functioncall functionName="onResolveBetsEnd"/>
     <functioncall functionName="onRosterChanged"/>
     <functioncall functionName="onRspApplyQuickBets"/>
@@ -67,8 +71,10 @@
     <functioncall functionName="onTableLastRollStatsChanged"/>
     <functioncall functionName="onTableSessionStatsChanged"/>
     <functioncall functionName="onTableSwitched"/>
+    <functioncall functionName="onUserPlayerSwitched"/>
     <functioncall functionName="passesThrough"/>
     <functioncall functionName="popSurface"/>
+    <functioncall functionName="post"/>
     <functioncall functionName="process"/>
     <functioncall functionName="pushSurface"/>
     <functioncall functionName="push_back"/>

@@ -1,0 +1,5 @@
+describe
+label
+describe
+label call:[toString,toupper]
+sample

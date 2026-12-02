@@ -15,6 +15,7 @@ var searchData=
   ['playeroperation_12',['PlayerOperation',['../classCui_1_1PlayerOperation.html',1,'Cui']]],
   ['playerprefs_13',['PlayerPrefs',['../classCtrl_1_1PlayerPrefs.html',1,'Ctrl']]],
   ['playerstats_14',['PlayerStats',['../classCraps_1_1PlayerStats.html',1,'Craps']]],
-  ['pointcounts_15',['PointCounts',['../structCraps_1_1PointCounts.html',1,'Craps']]],
-  ['properties_16',['Properties',['../classCtrl_1_1Properties.html',1,'Ctrl']]]
+  ['playerstatssnapshot_15',['PlayerStatsSnapshot',['../structCtrl_1_1PlayerStatsSnapshot.html',1,'Ctrl']]],
+  ['pointcounts_16',['PointCounts',['../structCraps_1_1PointCounts.html',1,'Craps']]],
+  ['properties_17',['Properties',['../classCtrl_1_1Properties.html',1,'Ctrl']]]
 ];

@@ -1,18 +1,9 @@
 var searchData=
 [
-  ['wagerlimit_0',['wagerLimit',['../structCraps_1_1TableRules.html#a8d800c64497a9d616e5b32ef454aa59a',1,'Craps::TableRules::wagerLimit(BetName name) const'],['../structCraps_1_1TableRules.html#ab35b2919966a388b2d41040dc7121ab3',1,'Craps::TableRules::wagerLimit(BetName name)']]],
-  ['wait_1',['wait',['../classGen_1_1EdgeEvent.html#a1861374e201a9640a7ca48a9772c362d',1,'Gen::EdgeEvent::wait()'],['../classGen_1_1EdgeEvent.html#a3b1b57912770437c48706820ba7426d2',1,'Gen::EdgeEvent::wait(std::int64_t waitNanos)']]],
-  ['waitforterminate_2',['waitForTerminate',['../classGen_1_1SignalHandler.html#a83cb16e0be8132e56e1ede626df138d8',1,'Gen::SignalHandler']]],
-  ['wants_3',['wants',['../classCui_1_1PickPlayerOperation.html#a8473d0d42d23be6beb11a022069068d7',1,'Cui::PickPlayerOperation']]],
-  ['whencreated_4',['whenCreated',['../classCraps_1_1CrapsBet.html#a63138ad54560ac3bcd01ffebe1d2703c',1,'Craps::CrapsBet']]],
-  ['whendecided_5',['whenDecided',['../classCraps_1_1CrapsBet.html#a1f93a34a0606818da1994997626244e4',1,'Craps::CrapsBet']]],
-  ['win_6',['win',['../structCtrl_1_1GameMessage.html#a10b72d2aaebfe0383b3383889f02fc7d',1,'Ctrl::GameMessage']]],
-  ['withdraw_7',['withdraw',['../classCraps_1_1Bank.html#a464811b3b98bb0f0a9fe379ad00183cb',1,'Craps::Bank']]],
-  ['workorderdispatcher_8',['WorkOrderDispatcher',['../classCui_1_1WorkOrderDispatcher.html#a25aa6a457a9c5cb7741c3cb90e9e944d',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher()=default'],['../classCui_1_1WorkOrderDispatcher.html#afbc4826020c7e5debe02eae9f3ab023c',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(const WorkOrderDispatcher &amp;)=delete'],['../classCui_1_1WorkOrderDispatcher.html#a57ca0aa927fbd8dea588758ce88af1fb',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(WorkOrderDispatcher &amp;&amp;)=delete']]],
-  ['wrap_9',['wrap',['../classCui_1_1MessageLog.html#a547d8fe33a0afe2e670bad06fa7cd04e',1,'Cui::MessageLog']]],
-  ['wrapformattedstring_10',['wrapFormattedString',['../classGen_1_1StringUtils.html#a9433c709c165ffa3e9c22130f9f8137b',1,'Gen::StringUtils']]],
-  ['wrapformattedstrings_11',['wrapFormattedStrings',['../classGen_1_1StringUtils.html#a4dc1e4e468fccf20e4f404596a2e642e',1,'Gen::StringUtils']]],
-  ['wrapline_12',['wrapLine',['../classGen_1_1StringUtils.html#a6ee7c85f05a10da9056f35eaf5cb240f',1,'Gen::StringUtils']]],
-  ['wraptext_13',['wrapText',['../classGen_1_1StringUtils.html#aa9642d99ea16daf12fb5745823a1653f',1,'Gen::StringUtils']]],
-  ['wstringwidth_14',['wstringWidth',['../classCui_1_1CuiUtils.html#acc6feba47c18959d17ed6a82a74741f6',1,'Cui::CuiUtils']]]
+  ['validate_0',['validate',['../structCraps_1_1TableRules.html#a0aa753c11ce19939980884f356b0848a',1,'Craps::TableRules']]],
+  ['value_1',['value',['../classCraps_1_1Dice.html#ac68e5c04813dbf91a55084725edf59de',1,'Craps::Dice::value()'],['../classCui_1_1LineInput.html#a030d0b7de578869ef57de9f5416edc89',1,'Cui::LineInput::value()']]],
+  ['valueof_2',['valueOf',['../classCui_1_1StatsLines.html#af18ce06eaae5564db6eb9c77a255fe91',1,'Cui::StatsLines']]],
+  ['view_3',['view',['../classCui_1_1StatsNavigator.html#adc634bec9fed0c4b2090ad44076ae7b0',1,'Cui::StatsNavigator']]],
+  ['viewname_4',['viewName',['../classCui_1_1StatsNavigator.html#ab6eb11b79f5abe82c4a9f0a495f24dcc',1,'Cui::StatsNavigator']]],
+  ['visiblerows_5',['visibleRows',['../classCui_1_1MessageLog.html#a9951181fbeb3cd334c34c5061d96762d',1,'Cui::MessageLog']]]
 ];

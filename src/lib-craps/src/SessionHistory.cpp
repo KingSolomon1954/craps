@@ -79,6 +79,22 @@ SessionHistory::getSessions() const
     return sessions_;
 }
 
+//----------------------------------------------------------------
+
+const SessionHistory::NetSession&
+SessionHistory::getBestNetSession() const
+{
+    return bestNet_;
+}
+
+//----------------------------------------------------------------
+
+const SessionHistory::NetSession&
+SessionHistory::getWorstNetSession() const
+{
+    return worstNet_;
+}
+
 //-----------------------------------------------------------------
 //
 // Starts the next session within the same run, e.g. a player who
@@ -113,10 +129,27 @@ SessionHistory::addSessionSummary(
     sum.amtPayout  = amtWithdrawn;
     sum.date       = curSessionStartTime_;
     sum.duration   = curSessionStartTime_.sinceNow();
-    sessions_.push_back(std::move(sum));
-    
+
     longestSessionAlltime_ = std::max(sum.duration, longestSessionAlltime_);
+    noteNet(sum);
+    sessions_.push_back(std::move(sum));
     trimToMaxSessions();
+}
+
+//-----------------------------------------------------------------
+//
+// Remember the session if it is the best or worst so far. Ties keep the
+// earlier session.
+//
+void
+SessionHistory::noteNet(const Summary& sum)
+{
+    const long long net = static_cast<long long>(sum.amtPayout) -
+                          static_cast<long long>(sum.amtIntake);
+    if (!bestNet_.valid || net > bestNet_.net)
+        bestNet_ = {true, net, sum.date};
+    if (!worstNet_.valid || net < worstNet_.net)
+        worstNet_ = {true, net, sum.date};
 }
 
 //-----------------------------------------------------------------
@@ -169,6 +202,30 @@ SessionHistory::fromYAML(const YAML::Node& node)
         }
     }
     trimToMaxSessions();
+
+    // Files saved before the best and worst session were kept do not have
+    // them. The sessions still listed are the best that can be done.
+    bestNet_  = {};
+    worstNet_ = {};
+    const auto readNet = [](const YAML::Node& n, NetSession& out)
+    {
+        if (!n || !n.IsMap())
+            return false;
+        out.valid = true;
+        out.net   = n["net"].as<long long>();
+        out.date  = Gen::Timepoint(n["date"].as<std::string>());
+        return true;
+    };
+    const bool haveBest  = readNet(node["bestNetSession"],  bestNet_);
+    const bool haveWorst = readNet(node["worstNetSession"], worstNet_);
+    if (!haveBest || !haveWorst)
+    {
+        SessionHistory derived;
+        for (const auto& s : sessions_)
+            derived.noteNet(s);
+        if (!haveBest)  bestNet_  = derived.bestNet_;
+        if (!haveWorst) worstNet_ = derived.worstNet_;
+    }
 }
 
 //-----------------------------------------------------------------
@@ -189,6 +246,16 @@ SessionHistory::toYAML() const
     }
 
     node["history"] = hist;
+
+    const auto writeNet = [](const NetSession& n)
+    {
+        YAML::Node out;
+        out["net"]  = n.net;
+        out["date"] = n.date.toString();
+        return out;
+    };
+    if (bestNet_.valid)  node["bestNetSession"]  = writeNet(bestNet_);
+    if (worstNet_.valid) node["worstNetSession"] = writeNet(worstNet_);
     return node;
 }
 

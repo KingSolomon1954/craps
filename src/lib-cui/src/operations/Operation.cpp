@@ -148,10 +148,12 @@ Operation::finishAtRoot()
 void
 Operation::pickFrom(const std::string& title,
                     std::vector<DialogPicker::Item> items,
-                    DialogPicker::Mode mode)
+                    DialogPicker::Mode mode,
+                    std::size_t initial)
 {
     OperationManager::instance().stage_ = OperationManager::Stage::AwaitingPick;
-    DialogPicker::instance().configure(title, std::move(items), mode);
+    DialogPicker::instance().configure(title, std::move(items), mode,
+                                       initial);
     SurfaceManager::instance().pushSurface(&DialogPicker::instance());
 }
 

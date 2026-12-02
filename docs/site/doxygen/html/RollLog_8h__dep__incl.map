@@ -1,16 +1,22 @@
 <map id="src/lib&#45;cui/include/cui/core/RollLog.h" name="src/lib&#45;cui/include/cui/core/RollLog.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="253,5,394,45"/>
-<area shape="rect" id="Node000002" href="$DialogDeepRollHistory_8h.html" title=" " alt="" coords="44,93,245,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="276,54,196,96,194,91,274,49"/>
-<area shape="rect" id="Node000004" href="$WindowRollHistory_8h.html" title=" " alt="" coords="388,101,619,141"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="373,49,468,98,466,103,370,54"/>
-<area shape="rect" id="Node000005" href="$WorkOrderDispatcher_8cpp.html" title=" " alt="" coords="228,196,419,236"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="326,59,326,195,321,195,321,59"/>
-<area shape="rect" id="Node000003" href="$DialogDeepRollHistory_8cpp.html" title=" " alt="" coords="5,196,204,236"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,162,115,197,110,195,126,160"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="456,149,361,198,358,194,454,145"/>
-<area shape="rect" id="Node000006" href="$WindowRollHistory_8cpp.html" title=" " alt="" coords="443,196,617,236"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="515,153,527,195,522,197,510,155"/>
-<area shape="rect" id="Node000007" href="$ScreenCrapsTable_8cpp.html" title=" " alt="" coords="642,196,810,236"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="562,144,682,193,680,198,560,149"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="499,5,641,45"/>
+<area shape="rect" id="Node000002" href="$StatsReports_8h.html" title=" " alt="" coords="163,101,339,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,52,316,103,315,98,492,47"/>
+<area shape="rect" id="Node000005" href="$DialogDeepRollHistory_8h.html" title=" " alt="" coords="400,93,601,148"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="550,58,522,95,518,92,546,55"/>
+<area shape="rect" id="Node000007" href="$WindowRollHistory_8h.html" title=" " alt="" coords="731,101,961,141"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="639,47,791,98,789,103,638,52"/>
+<area shape="rect" id="Node000008" href="$WorkOrderDispatcher_8cpp.html" title=" " alt="" coords="580,196,771,236"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="593,56,615,92,669,195,664,197,610,95,588,58"/>
+<area shape="rect" id="Node000003" href="$StatsReports_8cpp.html" title=" " alt="" coords="5,196,145,236"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,149,112,198,110,194,202,145"/>
+<area shape="rect" id="Node000004" href="$ScreenStats_8cpp.html" title=" " alt="" coords="170,196,333,236"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="254,154,254,196,249,196,249,154"/>
+<area shape="rect" id="Node000006" href="$DialogDeepRollHistory_8cpp.html" title=" " alt="" coords="357,196,556,236"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="485,162,468,197,463,195,480,159"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="801,150,711,198,709,194,798,145"/>
+<area shape="rect" id="Node000009" href="$WindowRollHistory_8cpp.html" title=" " alt="" coords="795,196,969,236"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="861,152,877,195,872,197,856,154"/>
+<area shape="rect" id="Node000010" href="$ScreenCrapsTable_8cpp.html" title=" " alt="" coords="994,196,1162,236"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="907,143,1032,193,1030,198,905,148"/>
 </map>

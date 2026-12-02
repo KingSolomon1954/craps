@@ -1517,6 +1517,14 @@ CrapsTable::getAlltimeStats() const
 
 //----------------------------------------------------------------
 
+const Bank&
+CrapsTable::getBank() const
+{
+    return houseBank_;
+}
+
+//----------------------------------------------------------------
+
 const BankStats&
 CrapsTable::getBankCurrentStats() const
 {

@@ -14,6 +14,10 @@ add_library(cui STATIC
     src/core/GameNarrator.cpp
     src/core/LineInput.cpp
     src/core/MessageLog.cpp
+    src/core/StatsFormat.cpp
+    src/core/StatsLines.cpp
+    src/core/StatsNavigator.cpp
+    src/core/StatsReports.cpp
     src/core/WorkOrderDispatcher.cpp
     src/dialogs/DialogBetAmount.cpp
     src/dialogs/DialogConfirm.cpp
@@ -36,6 +40,7 @@ add_library(cui STATIC
     src/menus/MenuOddsBet.cpp
     src/menus/MenuPivot.cpp
     src/menus/MenuPlayers.cpp
+    src/menus/MenuStats.cpp
     src/menus/MenuTable.cpp
     src/menus/MenuNavBarViews.cpp
     src/operations/AutoOddsOperations.cpp
@@ -46,6 +51,7 @@ add_library(cui STATIC
     src/operations/QuickBetsOperations.cpp
     src/operations/QuitOperation.cpp
     src/operations/SettingsOperations.cpp
+    src/operations/StatsOperations.cpp
     src/operations/TableOperations.cpp
     src/panels/PlayerAreaAllPlayers.cpp
     src/panels/PlayerAreaOnePlayer.cpp
@@ -58,6 +64,7 @@ add_library(cui STATIC
     src/panels/WindowRollHistory.cpp
     src/panels/WindowTitleBar.cpp
     src/screens/ScreenCrapsTable.cpp
+    src/screens/ScreenStats.cpp
 #   src/menus/MenuPlaceBet.cpp
 )
 

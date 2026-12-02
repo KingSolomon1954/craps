@@ -144,6 +144,13 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#bank-statistics">Bank statistics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#session-history">Session history</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-statistics-screens">The statistics screens</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#opening-a-statistics-screen">Opening a statistics screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keys">Keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#table-screens">Table screens</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#player-screens">Player screens</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#reading-the-numbers">Reading the numbers</a></li>
 </ul>
 </li>
@@ -291,13 +298,14 @@ table. It offers these features:</p>
 <li><p><a class="reference internal" href="#repeaters" id="id51">Repeaters</a></p></li>
 <li><p><a class="reference internal" href="#bank-statistics" id="id52">Bank statistics</a></p></li>
 <li><p><a class="reference internal" href="#session-history" id="id53">Session history</a></p></li>
-<li><p><a class="reference internal" href="#reading-the-numbers" id="id54">Reading the numbers</a></p></li>
+<li><p><a class="reference internal" href="#the-statistics-screens" id="id54">The statistics screens</a></p></li>
+<li><p><a class="reference internal" href="#reading-the-numbers" id="id55">Reading the numbers</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#frequently-asked-questions" id="id55">Frequently Asked Questions</a></p></li>
-<li><p><a class="reference internal" href="#troubleshooting" id="id56">Troubleshooting</a></p></li>
-<li><p><a class="reference internal" href="#glossary" id="id57">Glossary</a></p></li>
-<li><p><a class="reference internal" href="#support-contact-details" id="id58">Support Contact Details</a></p></li>
+<li><p><a class="reference internal" href="#frequently-asked-questions" id="id56">Frequently Asked Questions</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id57">Troubleshooting</a></p></li>
+<li><p><a class="reference internal" href="#glossary" id="id58">Glossary</a></p></li>
+<li><p><a class="reference internal" href="#support-contact-details" id="id59">Support Contact Details</a></p></li>
 </ul>
 </nav>
 <section id="introduction">
@@ -1179,6 +1187,10 @@ Several of the statistics in Royal Craps deliberately differ from what a
 casual reader would assume, for example a Hardway bet’s loss is split into
 <em>easy way</em> and <em>seven</em>, and a Place bet is not counted on the come out roll.
 Those choices are called out below.</p>
+<p>The statistics are shown on full-screen displays you open from the table
+screen. “The statistics screens” below explains how to open and move
+around them and what each one shows. The sections before it describe what
+is counted and why.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Craps dice are independent. Every statistic here describes the past and
@@ -1202,6 +1214,13 @@ ends, the current session statistics are merged into the all-time statistics
 and saved to the table and player YAML files. Because all-time values are
 kept in those files, they survive restarts. Current session values start
 over at zero each time you launch the game.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The all-time statistics do not include the current session until it
+ends. While you play, the all-time figures stay as they were when you
+started, and the current session figures grow. Add the two to see the
+total so far.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The all-time maximum values (largest single win, longest streak and so
@@ -1410,6 +1429,8 @@ bets are off on the come out roll.</p></li>
 <li><p>Hardway bets are counted on every roll, as if they work on the come out.</p></li>
 <li><p>One roll bets are counted on every roll.</p></li>
 </ul>
+<p>The table’s Line Bets, Proposition And Hardways and Dice screens show these
+simulated counts. A player’s screens show only what that player bet.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Simulated counts describe the dice and are not a measurement of your own
@@ -1423,7 +1444,9 @@ luck at the table.</p>
 <p>The game also tracks activity per roll: how many bets were up, won and lost
 on a single roll, and the busiest roll seen so far. The <strong>last roll statistics</strong>
 describe only the most recent roll: the dollars and bets on the table
-before the roll, and the dollars and bets won and lost on it.</p>
+before the roll, and the dollars and bets won and lost on it. They are
+shown on the table screen and in the Message Area, not on the statistics
+screens.</p>
 </section>
 </section>
 <section id="repeaters">
@@ -1509,7 +1532,7 @@ being added to the histogram.</p>
 </section>
 <section id="bank-statistics">
 <h3><a class="toc-backref" href="#id52" role="doc-backlink">Bank statistics</a><a class="headerlink" href="#bank-statistics" title="Link to this heading"></a></h3>
-<p>Each player keeps a record of bank activity:</p>
+<p>Each player and each table keeps a record of bank activity:</p>
 <ul class="simple">
 <li><p>the number and total amount of <strong>deposits</strong>,</p></li>
 <li><p>the number and total amount of <strong>withdrawals</strong>,</p></li>
@@ -1517,9 +1540,25 @@ being added to the histogram.</p>
 <li><p>the largest total deposited and the largest total withdrawn in a
 single session, each with the date it happened.</p></li>
 </ul>
+<p>A bank also remembers the <strong>starting bank</strong>, which is the balance it was
+created with, and the <strong>bank at session start</strong>, which is the balance it had
+when the current session began. The balance now is the bank at session start
+plus deposits and refills less withdrawals. A bank saved before the starting
+bank was recorded shows a dash for it.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A refill is money the bank adds automatically when a player’s balance
+<p>A deposit is money coming into the bank and a withdrawal is money going
+out of it, and that has a different meaning for a player and for the
+table. A player’s bank pays out the money put on bets, so those are
+withdrawals, and takes in what comes back from the table, so a win with
+its stake returned and a bet taken down are deposits. The table’s bank
+is the reverse: it takes in the bets it wins, which are the players’
+losses, and pays out the winnings. For both, deposits less withdrawals is
+what the bank gained.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A refill is money the bank adds automatically when a bank’s balance
 falls below the configured refill threshold. It is tracked apart from
 deposits so that your deposits show money you chose to put in, and your
 refills show how often the bank ran low.</p>
@@ -1529,15 +1568,177 @@ refills show how often the bank ran low.</p>
 <h3><a class="toc-backref" href="#id53" role="doc-backlink">Session history</a><a class="headerlink" href="#session-history" title="Link to this heading"></a></h3>
 <p>The game keeps a summary for each past session: its date and duration, how
 many players took part, how many bets were made, and the total intake and
-payout. From these it reports the number of sessions, the date of the first
-session, the longest session, and the results of each session in order, oldest
-first.</p>
-<p><strong>Intake</strong> is the money bet and <strong>payout</strong> is the money returned to players,
-so <code class="docutils literal notranslate"><span class="pre">intake</span> <span class="pre">-</span> <span class="pre">payout</span></code> is the amount the table kept. A table that runs
-long enough shows the house edge in these figures.</p>
+payout. Only the most recent summaries are kept, 50 by default. From the
+summaries and the all-time totals it reports the number of sessions, the date
+of the first session, the longest session, and the results of each session
+in order, newest first.</p>
+<p><strong>Intake</strong> is the bank’s deposits for the session and <strong>payout</strong> is its
+withdrawals, as described under bank statistics. The <strong>balance</strong> of a session
+is <code class="docutils literal notranslate"><span class="pre">intake</span> <span class="pre">-</span> <span class="pre">payout</span></code>, which is what the bank kept. For the table this is
+how much the house kept. A table that runs long enough shows the house edge
+in these figures. For a player a negative balance means the player put more
+on bets than came back.</p>
+<p>The <strong>result percent</strong> puts the balance in proportion. For a table it is the
+balance as a percent of the intake. For a player it is the balance as a
+percent of the payout, which is the money the player put on bets, so it
+reads as the return on the money bet. It is shown for each session and over
+all sessions.</p>
+<p>The <strong>best session</strong> is the one that kept the most and the <strong>worst session</strong>
+is the one that kept the least, with the date of each. They are remembered for
+every session ever played, even after the summary has dropped off the end of
+the list. A file saved before they were remembered takes them from the
+summaries that are still listed.</p>
+<p>The <strong>averages per session</strong> are the all-time totals divided by the number
+of sessions played: bets, amount wagered, bets won and lost, intake, payout
+and balance. They need at least one finished session, and the session in
+progress is not part of them.</p>
+</section>
+<section id="the-statistics-screens">
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">The statistics screens</a><a class="headerlink" href="#the-statistics-screens" title="Link to this heading"></a></h3>
+<section id="opening-a-statistics-screen">
+<h4>Opening a statistics screen<a class="headerlink" href="#opening-a-statistics-screen" title="Link to this heading"></a></h4>
+<p>Press <code class="docutils literal notranslate"><span class="pre">S</span></code> on the table screen to open the Statistics menu. It offers
+<code class="docutils literal notranslate"><span class="pre">t</span></code> for a table and <code class="docutils literal notranslate"><span class="pre">p</span></code> for a player, and <code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to go back.
+Choosing one lists everyone known of that kind, not only those seated at the
+table now. Players at the table now are highlighted, and the table or player
+in play starts selected. Pick one to open its first screen.</p>
+<p>Statistics cannot be opened while the dice are in the air. Wait for them to
+land and press <code class="docutils literal notranslate"><span class="pre">S</span></code> again.</p>
+<p>Each statistics screen fills the terminal down to the line above the key bar
+at the bottom. The title names the subject, shows its place in the list (such
+as 2 of 5), and shows whether you are looking at the <strong>Session</strong> or
+<strong>All-Time</strong> figures. A row of tabs names every screen, with the current one
+highlighted. The key bar shows the keys that work here.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game is paused while a statistics screen is showing. Nothing can be
+bet or rolled, and anything the game does on its own, such as buddy
+betting, automatic rolls and roll timers, waits until you leave.</p>
+</div>
+</section>
+<section id="keys">
+<h4>Keys<a class="headerlink" href="#keys" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Left</span></code> and <code class="docutils literal notranslate"><span class="pre">Right</span></code></dt><dd><p>Move to the previous or next screen of the same table or player.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Tab</span></code></dt><dd><p>Switch between <strong>Session</strong> and <strong>All-Time</strong>. The choice stays as you move
+between screens and subjects.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code></dt><dd><p>Show the next or previous table or player on the same screen, in the
+order of the list you picked from. The order wraps at either end.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Up</span></code>, <code class="docutils literal notranslate"><span class="pre">Down</span></code>, <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> and <code class="docutils literal notranslate"><span class="pre">PgDn</span></code></dt><dd><p>Scroll a list that does not fit. Only the session history on Bank And
+Sessions needs this. Changing screen, subject or view starts it at the
+top.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">H</span></code> and <code class="docutils literal notranslate"><span class="pre">Q</span></code></dt><dd><p>Help and Quit, as on the table screen.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">Esc</span></code></dt><dd><p>Go back to the table screen.</p>
+</dd>
+</dl>
+<p>A statistic that has nothing recorded shows a dash, not a zero, so that
+“never happened” is not mistaken for “happened zero times”.</p>
+<p>If you choose a table or player that is not part of the current session,
+the Session view says so, because nothing was recorded for them this
+session. Press <code class="docutils literal notranslate"><span class="pre">Tab</span></code> for their All-Time figures, which are read from their
+files without changing the game.</p>
+</section>
+<section id="table-screens">
+<h4>Table screens<a class="headerlink" href="#table-screens" title="Link to this heading"></a></h4>
+<p>A table has nine screens.</p>
+<dl class="simple">
+<dt><strong>Overview</strong></dt><dd><p>The headline numbers in three parts. Dice: rolls, hands (seven-outs),
+point rolls, rolls per hand, points established and made, the share of
+points made, and the bets decided per roll. Come Out Rolls: the share of
+come out rolls that were sevens, elevens, twos, threes and twelves, and
+the points established. Money: the bets decided, the amount wagered, what
+the players won and lost, the table’s result and hold, and the average and
+biggest bet, win and loss. The All-Time view also shows the sessions
+played, the longest session and the first session.</p>
+</dd>
+<dt><strong>Dice</strong></dt><dd><p>How often each total from 2 to 12 came up, as a bar graph beside the
+count, the actual percent and the percent expected from fair dice, with
+the number of rolls. Also the Hard Ways, with the win rate and the losses
+to the easy way and to a seven, and the Dice Probabilities, which are the
+ways and probability of each total.</p>
+</dd>
+<dt><strong>Streaks</strong></dt><dd><p>The longest run of each number and the longest drought without it, the
+longest hands, the longest runs of Pass Line and Field wins and losses,
+hard way wins in a row, and the longest runs of come out results. For the
+session of a table in play, the streak in progress is shown beside each
+record as Now.</p>
+</dd>
+<dt><strong>Repeaters</strong></dt><dd><p>How many runs ended with each number of hits, for each number. See
+“Repeaters” above. One block is for point repeaters, where any 7 ends
+the run, and one for place repeaters, where only a seven-out does.
+The place block has a column for runs that ended with no hits. Each row
+also shows the total runs, the average hits per run and the best run.</p>
+</dd>
+<dt><strong>Line Bets</strong></dt><dd><p>Pass Line beside Don’t Pass, and Come beside Don’t Come. Each has a row
+for the come out and for each point number with wins, losses, win percent
+and the most wins and losses in a row. These are the simulated counts,
+what the bet would have done had it been made every time.</p>
+</dd>
+<dt><strong>Props/Hard</strong> (Proposition And Hardways)</dt><dd><p>The Hard Ways with losses split into the easy way and a seven, and the
+one roll bets: Field, Any Craps, Any Seven, Any 7 or 11, C &amp; E, Horn and
+World, each with the rolls that win it. Again these are the simulated
+counts.</p>
+</dd>
+<dt><strong>Bets</strong></dt><dd><p>A ledger with a row for each kind of bet and a total, showing bets
+decided, won and lost, the win percent, the amount wagered, the net
+result, the part of the net that came from odds, and the average number
+of rolls a bet stayed up. Below it are the biggest bet, win, loss and kept
+bet, and the most bets and money on the table, won, lost and kept in a
+single roll. This counts the bets of every player at the table.</p>
+</dd>
+<dt><strong>Bank/Sessions</strong> (Bank And Sessions)</dt><dd><p>The table’s bank and its sessions. See “Bank statistics” and “Session
+history” above. The Session view shows the bank and what the table kept
+this session. The All-Time view adds the sessions block with the best and
+worst session, the averages per session and the session history list.</p>
+</dd>
+<dt><strong>History</strong> (Roll History)</dt><dd><p>The last 120 rolls of the table in play, newest first. Read down a column
+and then across to the next. Seven-outs, pass line wins and points set
+are colored as in the table screen’s roll log, and a legend names the
+colors. Beside the grid is a summary of those rolls. Below it is the
+distribution of those rolls against fair dice, with the count, actual
+and expected percent, the difference in percentage points, and how many
+rolls ago each number was last seen. A last line says whether the
+difference is normal variation or unusual for fair dice. It uses a
+chi-square test at the 95 percent level and needs at least 30 rolls to
+say anything. The roll history is kept for the current session only, so
+the All-Time view and any table not in play show a note instead.</p>
+</dd>
+</dl>
+</section>
+<section id="player-screens">
+<h4>Player screens<a class="headerlink" href="#player-screens" title="Link to this heading"></a></h4>
+<p>A player has six screens, using the same layouts where they match.</p>
+<dl class="simple">
+<dt><strong>Overview</strong></dt><dd><p>The player’s net result and win rate, the amount wagered, won and lost,
+the biggest bet, win and loss, and the average bet, win and loss. The
+All-Time view adds the sessions.</p>
+</dd>
+<dt><strong>Line Bets</strong></dt><dd><p>The player’s own Pass Line, Don’t Pass, Come and Don’t Come results by
+point, with wins, losses, win percent, the net money and the part of it
+from odds.</p>
+</dd>
+<dt><strong>Props/Hard</strong></dt><dd><p>The player’s hardway and one roll bets, with the money wagered and the
+net result, and the hardway losses to the easy way and to a seven.</p>
+</dd>
+<dt><strong>Bets</strong></dt><dd><p>The same ledger as the table’s, for this player’s bets only.</p>
+</dd>
+<dt><strong>Repeaters</strong></dt><dd><p>The player’s own repeaters. See “Player repeaters” above. There is a block
+for Pass Line and Come, for Place bets and for Buy bets, each with a row
+for each point number.</p>
+</dd>
+<dt><strong>Bank/Sessions</strong></dt><dd><p>The player’s bank and sessions, laid out as the table’s. See the notes
+above on what deposits, withdrawals and the balance mean for a player.</p>
+</dd>
+</dl>
+</section>
 </section>
 <section id="reading-the-numbers">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink">Reading the numbers</a><a class="headerlink" href="#reading-the-numbers" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Reading the numbers</a><a class="headerlink" href="#reading-the-numbers" title="Link to this heading"></a></h3>
 <p>A few cautions that apply to every statistic above.</p>
 <p><strong>Sample size.</strong> Craps results swing widely over short samples. A few hundred
 rolls is too few to say anything about a bet’s performance. Expect numbers
@@ -1556,25 +1757,24 @@ not wins and losses. Bets that are kept or taken down do not contribute to
 win or loss counts.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Screenshots of the statistics screens will be added to this section
-as the full-screen statistics windows are completed.</p>
+<p>Screenshots of the statistics screens will be added to this section.</p>
 </div>
 </section>
 </section>
 <section id="frequently-asked-questions">
-<h2><a class="toc-backref" href="#id55" role="doc-backlink">Frequently Asked Questions</a><a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id56" role="doc-backlink">Frequently Asked Questions</a><a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
 <p>&lt;cover some common questions a user might have&gt;</p>
 </section>
 <section id="troubleshooting">
-<h2><a class="toc-backref" href="#id56" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id57" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <p>&lt;share troubleshooting advice&gt;</p>
 </section>
 <section id="glossary">
-<h2><a class="toc-backref" href="#id57" role="doc-backlink">Glossary</a><a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id58" role="doc-backlink">Glossary</a><a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
 <p>&lt;terminology specific to your software&gt;</p>
 </section>
 <section id="support-contact-details">
-<h2><a class="toc-backref" href="#id58" role="doc-backlink">Support Contact Details</a><a class="headerlink" href="#support-contact-details" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id59" role="doc-backlink">Support Contact Details</a><a class="headerlink" href="#support-contact-details" title="Link to this heading"></a></h2>
 <p>&lt;how users can contact support&gt;</p>
 </section>
 </section>

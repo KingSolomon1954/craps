@@ -27,6 +27,7 @@ var searchData=
   ['autoodds_24',['autoOdds',['../classCtrl_1_1PlayerPrefs.html#a55822de3db6e26da3de98620b775a994',1,'Ctrl::PlayerPrefs::autoOdds()'],['../classCtrl_1_1PlayerPrefs.html#a54944407365b8d0d2af4c9d9f7b2f9a6',1,'Ctrl::PlayerPrefs::autoOdds() const']]],
   ['autooddssetorunset_25',['autoOddsSetOrUnset',['../classCui_1_1OperationManager.html#af51d98c92ee9a70703d9763d2430ac03',1,'Cui::OperationManager']]],
   ['autooddsstatus_26',['autoOddsStatus',['../classCui_1_1OperationManager.html#a6460f2e7ad2e48351826396c96c46a93',1,'Cui::OperationManager']]],
-  ['awaitpick_27',['awaitPick',['../classCui_1_1Operation.html#ad03d4590c10de8da165e5560e014baff',1,'Cui::Operation']]],
-  ['awaitresponse_28',['awaitResponse',['../classCui_1_1Operation.html#a7945dbff3d7c2ac7bb647c8ebd92ef7f',1,'Cui::Operation']]]
+  ['average_27',['average',['../namespaceCui_1_1StatsFormat.html#acd3113e2ad593e0dcb1b3a3d88bb04a5',1,'Cui::StatsFormat']]],
+  ['awaitpick_28',['awaitPick',['../classCui_1_1Operation.html#ad03d4590c10de8da165e5560e014baff',1,'Cui::Operation']]],
+  ['awaitresponse_29',['awaitResponse',['../classCui_1_1Operation.html#a7945dbff3d7c2ac7bb647c8ebd92ef7f',1,'Cui::Operation']]]
 ];

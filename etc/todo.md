@@ -6,11 +6,6 @@
 - zero stats and other values 
 - for table and players
 
-### Inform Player in message area of changed bets
-- RspMakeBet now has changed and previousAmount. Tell the player when a
-- bet made again changed the amount of the one already on the table
-- (e.g. Pass Line $10 -> $20)
-
 ### Write player.YAML files only if "dirty"
 
 ### Need unit test for initial bank money
@@ -27,10 +22,15 @@
 
 ### Implement Buddy Automation
 
-### Implement WindowMessageArea
+### Use MessageArea
+- to remind player to swtich away from "unnamed" player.
+- undo info dialog at startup.
 
 ## Done
 
+(Done) Statistics screens Tables and Players\
+(Done) Integrated app to use WindowMessageArea\
+(Done) Implemented WindowMessageArea\
 (Done) Refactored OperationManager\
 (Done) Updated docs with shared intros and content\
 (Done) Updated Readme.md for GitHub consumption\

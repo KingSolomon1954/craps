@@ -18,6 +18,7 @@
 #include <controller/PlayerManager.h>
 #include <controller/PlayerManifest.h>
 #include <controller/TableManifest.h>
+#include <controller/StatsSnapshot.h>
 #include <controller/BetSpec.h>
 #include <controller/LastFill.h>
 #include <craps/EnumBetName.h>
@@ -100,6 +101,10 @@ public:
     static Gen::ReturnCode readPlayerSessionHistory(
         const Craps::PlayerId& playerId,
         Craps::SessionHistory::Sessions& playerSessionHistory,
+        Gen::ErrorPass& ep);
+    static Gen::ReturnCode readPlayerStatsSnapshot(
+        const Craps::PlayerId& playerId,
+        PlayerStatsSnapshot& snapshot,
         Gen::ErrorPass& ep);
     static const PlayerManifest::PlayerList& readPlayerList();
     static std::vector<PlayerManager::PlayerInfo> readPlayerRoster();
@@ -231,6 +236,10 @@ public:
     static Gen::ReturnCode readTableLastRollStats(
         const Craps::TableId& tableId,
         Craps::LastRollStats& lastRollStats,
+        Gen::ErrorPass& ep);
+    static Gen::ReturnCode readTableStatsSnapshot(
+        const Craps::TableId& tableId,
+        TableStatsSnapshot& snapshot,
         Gen::ErrorPass& ep);
     static Gen::ReturnCode  readTableSessionHistory(
         const Craps::TableId& tableId,

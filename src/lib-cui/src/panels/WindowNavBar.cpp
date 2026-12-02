@@ -9,6 +9,9 @@
 #include <cui/dialogs/DialogConfirm.h>
 #include <cui/layouts/LayoutConsole.h>
 #include <cui/menus/MenuControl.h>
+#include <cui/menus/MenuStats.h>
+#include <cui/panels/WindowAnimation.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/managers/OperationManager.h>
 #include <controller/GameEvents.h>
@@ -138,7 +141,22 @@ WindowNavBar::doView()
 void
 WindowNavBar::doStats()
 {
-    // TODO
+    if (SurfaceManager::instance().isActiveSurface(&MenuStats::instance()))
+    {
+        return;     // Already visible
+    }
+
+    // The statistics must not change while they are being read, so wait
+    // for the dice to land.
+    if (WindowAnimation::instance().isAnimating())
+    {
+        WindowMessageArea::instance().post(
+            Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+                .plain("Statistics are available when the dice have landed."));
+        SurfaceManager::instance().draw();
+        return;
+    }
+    SurfaceManager::instance().pushSurface(&MenuStats::instance());
 }
 
 //----------------------------------------------------------------

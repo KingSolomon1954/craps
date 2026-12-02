@@ -62,7 +62,7 @@ BankStats::toYAML() const
     node["amtRefilled"]                = amtRefilled;
     node["maxAmtDepositedSession"]     = maxAmtDepositedSession;
     node["maxAmtWithdrawnSession"]     = maxAmtWithdrawnSession;
-    node["maxAmtDepositedSessionDate"] = maxAmtWithdrawnSessionDate.toString();
+    node["maxAmtDepositedSessionDate"] = maxAmtDepositedSessionDate.toString();
     node["maxAmtWithdrawnSessionDate"] = maxAmtWithdrawnSessionDate.toString();
     return node;
 }

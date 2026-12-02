@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="15694834731745419109">
+  <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="name" lineNumber="25"/>
+    <functiondecl functionName="isBuddy" lineNumber="32"/>
+    <functiondecl functionName="buddiesAtTable" lineNumber="39"/>
+    <functiondecl functionName="tableName" lineNumber="47"/>
+    <functioncall functionName="Bet"/>
+    <functioncall functionName="Buddy"/>
+    <functioncall functionName="Feedback"/>
+    <functioncall functionName="Milestone"/>
+    <functioncall functionName="Table"/>
+    <functioncall functionName="back"/>
+    <functioncall functionName="betLabel"/>
+    <functioncall functionName="buddiesAtTable"/>
+    <functioncall functionName="clear"/>
+    <functioncall functionName="contains"/>
+    <functioncall functionName="empty"/>
+    <functioncall functionName="erase"/>
+    <functioncall functionName="false"/>
+    <functioncall functionName="flushRoll"/>
+    <functioncall functionName="gone_"/>
+    <functioncall functionName="highlight"/>
+    <functioncall functionName="inRoll_"/>
+    <functioncall functionName="info"/>
+    <functioncall functionName="instance"/>
+    <functioncall functionName="isBuddy"/>
+    <functioncall functionName="lose"/>
+    <functioncall functionName="m"/>
+    <functioncall functionName="name"/>
+    <functioncall functionName="narrator"/>
+    <functioncall functionName="plain"/>
+    <functioncall functionName="player"/>
+    <functioncall functionName="post"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="readPlayerRoster"/>
+    <functioncall functionName="readTableName"/>
+    <functioncall functionName="recordLines_"/>
+    <functioncall functionName="resultFor"/>
+    <functioncall functionName="results_"/>
+    <functioncall functionName="sep"/>
+    <functioncall functionName="sevenOut_"/>
+    <functioncall functionName="shooter"/>
+    <functioncall functionName="shooterLines_"/>
+    <functioncall functionName="tableLines_"/>
+    <functioncall functionName="tableName"/>
+    <functioncall functionName="tallyThisBuddy"/>
+    <functioncall functionName="tally_"/>
+    <functioncall functionName="toString"/>
+    <functioncall functionName="to_string"/>
+    <functioncall functionName="true"/>
+    <functioncall functionName="win"/>
+  </FileInfo>
+</analyzerinfo>

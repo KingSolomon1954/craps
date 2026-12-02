@@ -133,6 +133,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a8898609414314b29e5b66e4ef243b12e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a803483681670f496e12c82d2591bae01" id="r_a803483681670f496e12c82d2591bae01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCraps_1_1CrapsTable.html">Craps::CrapsTable</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803483681670f496e12c82d2591bae01">getTable</a> (const <a class="el" href="namespaceCraps.html#a2d6cc59e8ed3ada470393b645849a7e5">Craps::TableId</a> &amp;tableId, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep) const</td></tr>
 <tr class="separator:a803483681670f496e12c82d2591bae01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8313884ecb80b5a539e914a513f7e8f" id="r_ab8313884ecb80b5a539e914a513f7e8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8313884ecb80b5a539e914a513f7e8f">readStatsSnapshot</a> (const <a class="el" href="namespaceCraps.html#a2d6cc59e8ed3ada470393b645849a7e5">Craps::TableId</a> &amp;tableId, <a class="el" href="structCtrl_1_1TableStatsSnapshot.html">TableStatsSnapshot</a> &amp;snapshot, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep)</td></tr>
+<tr class="separator:ab8313884ecb80b5a539e914a513f7e8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Management across multiple <a class="el" href="namespaceCraps.html" title="Craps Library (lib-craps)">Craps</a> Tables. </p>
@@ -260,6 +262,33 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ab8313884ecb80b5a539e914a513f7e8f" name="ab8313884ecb80b5a539e914a513f7e8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8313884ecb80b5a539e914a513f7e8f">&#9670;&#160;</a></span>readStatsSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a> TableManager::readStatsSnapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a2d6cc59e8ed3ada470393b645849a7e5">Craps::TableId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>tableId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structCtrl_1_1TableStatsSnapshot.html">TableStatsSnapshot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>snapshot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ep</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Copy a table's statistics. A table not in play is read from its file and kept nowhere, so nothing in the game changes. </p>
+
+</div>
+</div>
 <a id="ab41ed8619d701d58e2b4ba9013d01f32" name="ab41ed8619d701d58e2b4ba9013d01f32"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab41ed8619d701d58e2b4ba9013d01f32">&#9670;&#160;</a></span>shutdown()</h2>
 
@@ -315,7 +344,7 @@ Public Member Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 30 2026 21:44:12 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Wed Dec 2 2026 00:37:16 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

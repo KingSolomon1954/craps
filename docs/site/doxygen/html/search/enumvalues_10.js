@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['session_0',['Session',['../namespaceCraps.html#ac3aba8648227c7e2ef706f8b6ee58dc2a71c7ae294b7abd866b3fb295b3b9e4a4',1,'Craps']]],
+  ['session_0',['Session',['../namespaceCraps.html#ac3aba8648227c7e2ef706f8b6ee58dc2a71c7ae294b7abd866b3fb295b3b9e4a4',1,'Craps::Session'],['../namespaceCui.html#a963e8d084af3191f62f6b58805000b35a71c7ae294b7abd866b3fb295b3b9e4a4',1,'Cui::Session']]],
   ['set_1',['Set',['../structCtrl_1_1ReqEditAutoOdds.html#abb42f619d79ee0bd2a7c1c4349fd694ea5d5b78699e57104f2fa03bbdf7b9197b',1,'Ctrl::ReqEditAutoOdds']]],
   ['setamount_2',['SetAmount',['../structCtrl_1_1ReqEditQuickBets.html#a11d7e117f63ce3ce4670a0f33f48734da88ef75b5348a897ed0b83ade232d51e6',1,'Ctrl::ReqEditQuickBets']]],
   ['setenabled_3',['SetEnabled',['../structCtrl_1_1ReqEditAutoOdds.html#abb42f619d79ee0bd2a7c1c4349fd694eaacb87c879d9fd152a028c65191cf2eed',1,'Ctrl::ReqEditAutoOdds']]],

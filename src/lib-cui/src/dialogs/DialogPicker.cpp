@@ -67,13 +67,14 @@ DialogPicker::hint() const
 void
 DialogPicker::configure(std::string_view title,
                             std::vector<Item> items,
-                            Mode mode)
+                            Mode mode,
+                            std::size_t initial)
 {
     title_      = title;
     items_      = std::move(items);
     mode_       = mode;
-    selected_   = 0;
-    top_        = 0;
+    selected_   = (initial < items_.size()) ? initial : 0;
+    top_        = (selected_ >= maxVisible_) ? selected_ + 1 - maxVisible_ : 0;
     configured_ = true;
 }
 

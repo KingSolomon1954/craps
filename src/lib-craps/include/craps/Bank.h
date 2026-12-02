@@ -38,6 +38,8 @@ public:
     /// @name Observers
     /// @{
     Gen::Money getBalance()            const;
+    Gen::Money getOriginalStartBalance() const;  ///< At install, 0 if unknown
+    Gen::Money getSessionStartBalance()  const;
     Gen::Money getAmtDeposited()       const;
     Gen::Money getAmtWithdrawn()       const;
     int        getSessionNet()         const;

@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="8135883391638043995">
+<analyzerinfo hash="6011547160313663732">
   <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="IsDefined"/>
+    <functioncall functionName="IsMap"/>
+    <functioncall functionName="Node"/>
     <functioncall functionName="PointCounts"/>
     <functioncall functionName="addAllPointCounts"/>
     <functioncall functionName="addPointCounts"/>
@@ -27,9 +30,13 @@
     <functioncall functionName="numRolls"/>
     <functioncall functionName="numberCountsFromYAML"/>
     <functioncall functionName="numberCountsToYAML"/>
+    <functioncall functionName="optional"/>
+    <functioncall functionName="passLineLose"/>
+    <functioncall functionName="passLineWins"/>
     <functioncall functionName="passPntCnts"/>
     <functioncall functionName="pointCountsFromYAML"/>
     <functioncall functionName="pointCountsToYAML"/>
+    <functioncall functionName="pointsMadeInHand"/>
     <functioncall functionName="reset"/>
     <functioncall functionName="singleCountsFromYAML"/>
     <functioncall functionName="singleCountsToYAML"/>

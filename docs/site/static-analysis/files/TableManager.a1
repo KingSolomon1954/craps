@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="2361075353736390609">
+<analyzerinfo hash="5784834755024987508">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="CaughtException"/>
     <functioncall functionName="CrapsTable"/>
@@ -23,6 +23,7 @@
     <functioncall functionName="autoOdds"/>
     <functioncall functionName="clear"/>
     <functioncall functionName="close"/>
+    <functioncall functionName="copyFrom"/>
     <functioncall functionName="description"/>
     <functioncall functionName="emplace_back"/>
     <functioncall functionName="empty"/>
@@ -35,12 +36,20 @@
     <functioncall functionName="formTablePath"/>
     <functioncall functionName="fromYAML"/>
     <functioncall functionName="fullDesc"/>
+    <functioncall functionName="getAlltimeStats"/>
+    <functioncall functionName="getBalance"/>
+    <functioncall functionName="getBank"/>
+    <functioncall functionName="getBankAlltimeStats"/>
+    <functioncall functionName="getBankCurrentStats"/>
+    <functioncall functionName="getCurrentStats"/>
     <functioncall functionName="getFileName"/>
     <functioncall functionName="getInt"/>
     <functioncall functionName="getNumBetsOnTable"/>
+    <functioncall functionName="getOriginalStartBalance"/>
     <functioncall functionName="getPath"/>
     <functioncall functionName="getPlayers"/>
     <functioncall functionName="getSection"/>
+    <functioncall functionName="getSessionStartBalance"/>
     <functioncall functionName="getString"/>
     <functioncall functionName="getTableId"/>
     <functioncall functionName="getTableList"/>

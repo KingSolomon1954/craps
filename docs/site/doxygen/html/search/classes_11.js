@@ -8,6 +8,7 @@ var searchData=
   ['tableminmaxrules_5',['TableMinMaxRules',['../structCtrl_1_1CrapsReaders_1_1TableMinMaxRules.html',1,'Ctrl::CrapsReaders']]],
   ['tablerules_6',['TableRules',['../structCraps_1_1TableRules.html',1,'Craps']]],
   ['tablestats_7',['TableStats',['../classCraps_1_1TableStats.html',1,'Craps']]],
-  ['timepoint_8',['Timepoint',['../classGen_1_1Timepoint.html',1,'Gen']]],
-  ['timermanager_9',['TimerManager',['../classGen_1_1TimerManager.html',1,'Gen']]]
+  ['tablestatssnapshot_8',['TableStatsSnapshot',['../structCtrl_1_1TableStatsSnapshot.html',1,'Ctrl']]],
+  ['timepoint_9',['Timepoint',['../classGen_1_1Timepoint.html',1,'Gen']]],
+  ['timermanager_10',['TimerManager',['../classGen_1_1TimerManager.html',1,'Gen']]]
 ];

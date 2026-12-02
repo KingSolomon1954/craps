@@ -36,7 +36,6 @@ LocationManager::findPosition(const LocationRequest& request,
                               const std::string& surfaceName)
 {
     assert(request.kind != LocationKind::Panel);      // Panels do not get moved
-    assert(request.kind != LocationKind::FullScreen); // Same for full screens
     assert(request.size.rows > 0 && request.size.cols > 0);
     
     std::optional<WindowPosition> position;
@@ -62,6 +61,12 @@ LocationManager::findPosition(const LocationRequest& request,
     else if (request.kind == LocationKind::Independent)
     {
         position = findIndependentPosition(request);
+    }
+    else if (request.kind == LocationKind::FullScreen)
+    {
+        // Covers the whole terminal, and whatever else is on the stack
+        // under it, so there is no overlap to avoid.
+        position = WindowPosition{0, 0};
     }
 
     if (!position)

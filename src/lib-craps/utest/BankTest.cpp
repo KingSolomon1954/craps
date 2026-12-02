@@ -79,3 +79,53 @@ TEST_CASE("Bank:basicFunctionality")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("Bank:start balances")
+{
+    Bank bank(1500, 750, 1000);
+    CHECK(bank.getOriginalStartBalance() == 1500);
+    CHECK(bank.getSessionStartBalance()  == 1500);
+
+    bank.deposit(300);
+    bank.withdraw(100);
+    CHECK(bank.getBalance() == 1700);
+
+    // The next session starts with what is in the bank. The original does not move.
+    bank.beginNewSession();
+    CHECK(bank.getOriginalStartBalance() == 1500);
+    CHECK(bank.getSessionStartBalance()  == 1700);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Bank:original start balance survives yaml")
+{
+    Bank bank(1500, 750, 1000);
+    bank.deposit(200);
+
+    Bank loaded;
+    loaded.fromYAML(bank.toYAML());
+    CHECK(loaded.getOriginalStartBalance() == 1500);
+    CHECK(loaded.getSessionStartBalance()  == 1700);   // Saved balance
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Bank:stats dates are saved each in their own place")
+{
+    BankStats stats;
+    stats.maxAmtDepositedSession      = 100;
+    stats.maxAmtWithdrawnSession      = 200;
+    stats.maxAmtDepositedSessionDate  = Gen::Timepoint("2025-01-02T03:04:05.000000000");
+    stats.maxAmtWithdrawnSessionDate  = Gen::Timepoint("2026-06-07T08:09:10.000000000");
+
+    BankStats loaded;
+    loaded.fromYAML(stats.toYAML());
+    CHECK(loaded.maxAmtDepositedSessionDate == stats.maxAmtDepositedSessionDate);
+    CHECK(loaded.maxAmtWithdrawnSessionDate == stats.maxAmtWithdrawnSessionDate);
+    CHECK(loaded.maxAmtDepositedSessionDate != loaded.maxAmtWithdrawnSessionDate);
+}
+
+//----------------------------------------------------------------

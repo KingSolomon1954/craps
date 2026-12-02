@@ -110,6 +110,7 @@ public:
     const RecentRolls&      getRecentRolls()            const;
     const TableStats&       getCurrentStats()           const;
     const TableStats&       getAlltimeStats()           const;
+    const Bank&             getBank()                   const;
     const BankStats&        getBankCurrentStats()       const;
     const BankStats&        getBankAlltimeStats()       const;
     const LastRollStats&    getLastRollStats()          const;

@@ -94,6 +94,67 @@ TableManager::getTable(const Craps::TableId& tableId,
 }
 
 //----------------------------------------------------------------
+//
+// Copies a table's statistics. A table the manager holds is copied from
+// memory. Any other is read from its file into a table that is thrown
+// away.
+//
+Gen::ReturnCode
+TableManager::readStatsSnapshot(const Craps::TableId& tableId,
+                                TableStatsSnapshot& snapshot,
+                                Gen::ErrorPass& ep)
+{
+    auto copyFrom = [&snapshot](const Craps::CrapsTable& t, bool fromFile)
+    {
+        snapshot.fromFile    = fromFile;
+        snapshot.session     = fromFile ? Craps::TableStats{}
+                                        : t.getCurrentStats();
+        snapshot.alltime     = t.getAlltimeStats();
+        snapshot.bankSession = fromFile ? Craps::BankStats{}
+                                        : t.getBankCurrentStats();
+        snapshot.bankAlltime = t.getBankAlltimeStats();
+        snapshot.originalStartBalance = t.getBank().getOriginalStartBalance();
+        snapshot.sessionStartBalance  = t.getBank().getSessionStartBalance();
+        snapshot.balance              = t.getBank().getBalance();
+    };
+
+    for (const auto* t : tables_)
+    {
+        if (t->getTableId() == tableId)
+        {
+            copyFrom(*t, false);
+            return Gen::ReturnCode::Success;
+        }
+    }
+
+    const std::string fileName = manifest_.getFileName(tableId);
+    if (fileName.empty())
+    {
+        EP_SET(ep, En::NotFoundError, Et::ProcessingError,
+               Es::Indeterminate,
+               "TableManager::readStatsSnapshot(): no such tableId; \"" +
+               tableId + "\"");
+        return Gen::ReturnCode::Fail;
+    }
+
+    try
+    {
+        std::unique_ptr<YamlFile> file;       // Not kept
+        std::unique_ptr<Craps::CrapsTable> table(
+            loadCrapsTable(fileName, file));  // throws
+        copyFrom(*table, true);
+    }
+    catch (const std::exception& e)
+    {
+        EP_SET(ep, En::NotFoundError, Et::ProcessingError,
+               Es::Indeterminate,
+               std::string("TableManager::readStatsSnapshot(): ") + e.what());
+        return Gen::ReturnCode::Fail;
+    }
+    return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
 
 Craps::CrapsTable*
 TableManager::loadCrapsTable(const std::string& fileName,

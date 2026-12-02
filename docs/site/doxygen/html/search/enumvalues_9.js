@@ -12,5 +12,5 @@ var searchData=
   ['list_9',['List',['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8a4ee29ca12c7d126654bd0e5275de6135',1,'Cui::OperationManager::List'],['../classCui_1_1OperationManager.html#abc785797d41af03f62013485d84935fca4ee29ca12c7d126654bd0e5275de6135',1,'Cui::OperationManager::List']]],
   ['listbuddies_10',['ListBuddies',['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8ab7e6f4708f177cb16ca7fa4c1c57b850',1,'Cui::OperationManager']]],
   ['logicerror_11',['LogicError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdaa50b3452a2f7b026eb9325c5df52c157',1,'Gen::ErrorPass']]],
-  ['lose_12',['Lose',['../namespaceCtrl.html#a2463a5b82e9c7302ea8d59d365908ca8a02cf70d59ed69d7c9dd21d30e490e050',1,'Ctrl']]]
+  ['lose_12',['Lose',['../namespaceCtrl.html#a2463a5b82e9c7302ea8d59d365908ca8a02cf70d59ed69d7c9dd21d30e490e050',1,'Ctrl::Lose'],['../namespaceCui.html#ad769ae077cf7ce80911b88a1ae6423baa02cf70d59ed69d7c9dd21d30e490e050',1,'Cui::Lose']]]
 ];

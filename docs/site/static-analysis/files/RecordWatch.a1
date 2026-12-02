@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="16775847186933169433">
+  <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="AllTime"/>
+    <functioncall functionName="Drought"/>
+    <functioncall functionName="Hand"/>
+    <functioncall functionName="HardwayRun"/>
+    <functioncall functionName="NumberRun"/>
+    <functioncall functionName="PassLose"/>
+    <functioncall functionName="PassWins"/>
+    <functioncall functionName="PointsInHand"/>
+    <functioncall functionName="RecordBroken"/>
+    <functioncall functionName="RecordWatch"/>
+    <functioncall functionName="Session"/>
+    <functioncall functionName="ceil"/>
+    <functioncall functionName="clear"/>
+    <functioncall functionName="counterOf"/>
+    <functioncall functionName="false"/>
+    <functioncall functionName="longest"/>
+    <functioncall functionName="max"/>
+    <functioncall functionName="minLength"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="report"/>
+    <functioncall functionName="reset"/>
+    <functioncall functionName="run"/>
+    <functioncall functionName="states_"/>
+    <functioncall functionName="true"/>
+    <functioncall functionName="wins"/>
+  </FileInfo>
+</analyzerinfo>

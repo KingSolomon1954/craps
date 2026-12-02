@@ -1,0 +1,5 @@
+<map id="Cui::StatsBar" name="Cui::StatsBar">
+<area shape="rect" id="Node000001" title="One row of a bar graph." alt="" coords="5,137,112,163"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="29,5,88,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,44,61,137,56,137,56,44"/>
+</map>
