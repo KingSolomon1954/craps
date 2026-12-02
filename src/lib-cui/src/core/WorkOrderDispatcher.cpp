@@ -17,6 +17,8 @@
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/panels/WindowRollHistory.h>
 #include <cui/panels/WindowTitleBar.h>
+#include <controller/Globals.h>
+#include <gen/BuildInfo.h>
 #include <gen/Logger.h>
 #include <cassert>
 #include <string>
@@ -69,6 +71,11 @@ WorkOrderDispatcher::process(const WorkOrderSurface& wo)
 
     case SurfaceType::ReleaseHeldEvents:
         releaseHeldEvents();
+        break;
+
+    case SurfaceType::Startup:
+        GameNarrator::instance().onStartup(Gbl::pBuildInfo->shortInfo());
+        SurfaceManager::instance().draw();
         break;
 
     case SurfaceType::PopSurface:

@@ -22,12 +22,12 @@
 
 ### Implement Buddy Automation
 
-### Use MessageArea
-- to remind player to swtich away from "unnamed" player.
-- undo info dialog at startup.
-
 ## Done
 
+(Done) Migrated cui.txt into design-doc. Delete cui.txt\
+(Done) At startup use MessageArea to remind to rename "unnamed" player\
+(Done) At startup show the players at the table\
+(Done) Welcome msg in MessageArea\
 (Done) Statistics screens Tables and Players\
 (Done) Integrated app to use WindowMessageArea\
 (Done) Implemented WindowMessageArea\

@@ -111,7 +111,7 @@ WindowPlayerBrief::reload()
 //  │ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ │
 //  │ Bal: $2,000 Net: +$1,044    │
 //  │ NumBets: 55 (21W, 34L)      │
-//  │ Pct: 38.18% win 61.81% lose │
+//  │ Bets: 38.18% W, 61.81% L    │
 //  │ Last: 180W,100L,+$80,       │
 //  │ On table: 3 bets, $320      │
 //  ├─────────────────────────────┤
@@ -212,12 +212,23 @@ WindowPlayerBrief::populateBalance()
         plusOrMinus = "-";
     }
 
-    std::string s = "Bal: " + Gen::MoneyUtils::toString(balance_);
-    s += " (" + plusOrMinus + Gen::MoneyUtils::toString(
-                              static_cast<unsigned>(positiveNum));
-    s += ")";
+    const std::string label = "Bal: " + Gen::MoneyUtils::toString(balance_) + " (";
+    const std::string value = plusOrMinus + Gen::MoneyUtils::toString(
+                                            static_cast<unsigned>(positiveNum));
 
-    mvwaddstr(pWin_, 2, 1, s.c_str());
+    mvwaddstr(pWin_, 2, 1, label.c_str());
+
+    // Win (green) / lose (red) / even (default).
+    int attr = A_NORMAL;
+    if (netBalance_ > 0)
+        attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageWin));
+    else if (netBalance_ < 0)
+        attr = COLOR_PAIR(ColorManager::instance().pair(Color::MessageLose));
+
+    wattron(pWin_, attr);
+    waddstr(pWin_, value.c_str());
+    wattroff(pWin_, attr);
+    waddstr(pWin_, ")");
 }
 
 //----------------------------------------------------------------
@@ -251,7 +262,7 @@ WindowPlayerBrief::playerWinPercentages() const
 
     if (total == 0)
     {
-        return "Pct: 0.00% win 0.00% lose";
+        return "Bets: 0.00% W, 0.00% L";
     }
 
     const double winPercent =
@@ -261,10 +272,10 @@ WindowPlayerBrief::playerWinPercentages() const
         100.0 * static_cast<double>(numBetsPlayerLoses_) / total;
 
     std::ostringstream out;
-    out << "Pct: "
+    out << "Bets: "
         << std::fixed << std::setprecision(2)
-        << winPercent << "% win "
-        << losePercent << "% lose";
+        << winPercent << "% W, "
+        << losePercent << "% L";
 
     return out.str();
 }

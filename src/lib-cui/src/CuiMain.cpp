@@ -8,7 +8,6 @@
 #include <cui/core/CuiReceiver.h>
 #include <cui/core/CuiStructs.h>
 #include <cui/core/CuiThread.h>
-#include <cui/dialogs/DialogMessage.h>
 #include <cui/managers/ColorManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/screens/ScreenCrapsTable.h>
@@ -211,35 +210,10 @@ CuiMain::run()
         };
     CuiThread::instance().enqueueWork(work);
 
-    remindToNamePlayer();
-}
-
-//----------------------------------------------------------------
-//
-// A new installation starts with a player named "unnamed". Until
-// there is a message area on the main screen, remind the user once at
-// startup with a dialog.
-//
-void
-CuiMain::remindToNamePlayer()
-{
-    if (Ctrl::CrapsReaders::getUserPlayerName() != "unnamed")
-    {
-        return;
-    }
-
-    DialogMessage::MessageText m;
-    m.label  = DialogMessage::MessageLabel::Info;
-    m.brief  = "Welcome! You are playing as \"unnamed\"";
-    m.detail = "Control -> Players -> Rename Player lets you choose a name "
-               "for your player.";
-    DialogMessage::instance().configure(m);
-
-    WorkOrderSurface work =
-        {.type = SurfaceType::PushSurface,
-         .pSurface = &DialogMessage::instance()
-        };
-    CuiThread::instance().enqueueWork(work);
+    // First entries in the Message Area: welcome, rename reminder,
+    // players at the table.
+    WorkOrderSurface startup = {.type = SurfaceType::Startup};
+    CuiThread::instance().enqueueWork(startup);
 }
 
 //----------------------------------------------------------------

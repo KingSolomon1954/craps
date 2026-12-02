@@ -48,6 +48,20 @@ public:
     {
         return Ctrl::CrapsReaders::readTableName();
     }
+
+    std::string userName() const override
+    {
+        return Ctrl::CrapsReaders::getUserPlayerName();
+    }
+
+    std::vector<std::pair<Craps::PlayerId, std::string>>
+    playersAtTable() const override
+    {
+        std::vector<std::pair<Craps::PlayerId, std::string>> v;
+        for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+            if (p.atTable) v.emplace_back(p.playerId, p.name);
+        return v;
+    }
 };
 
 } // namespace
@@ -424,6 +438,45 @@ GameNarrator::onTableSwitched()
     GameMessage m(MessageCategory::Table);
     m.plain("Now at table ").info(roster_.tableName());
     post(m);
+}
+
+//----------------------------------------------------------------
+
+void
+GameNarrator::onStartup(const std::string& appInfo)
+{
+    // 1. Welcome. appInfo is "Royal Craps v0.1.0-123"; the whole
+    //    thing is blue, the app name and version alike.
+    {
+        GameMessage m(MessageCategory::Feedback);
+        m.plain("Welcome to ").brand(appInfo);
+        post(m);
+    }
+
+    // 2. Reminder while the player still has the packaged name.
+    if (roster_.userName() == "unnamed")
+    {
+        GameMessage m(MessageCategory::Feedback);
+        m.plain("You are playing as ").highlight("\"unnamed\"")
+         .plain(". Use Control -> Players -> Rename Player to pick a name.");
+        post(m);
+    }
+
+    // 3. Who is at the table.
+    const auto players = roster_.playersAtTable();
+    if (!players.empty())
+    {
+        GameMessage m(MessageCategory::Table);
+        m.plain("At the table: ");
+        bool first = true;
+        for (const auto& [id, name] : players)
+        {
+            if (!first) m.plain(", ");
+            m.player(id, name);
+            first = false;
+        }
+        post(m);
+    }
 }
 
 //----------------------------------------------------------------

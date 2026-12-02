@@ -73,6 +73,7 @@ ColorManager::initColorPairs()
     init_pair(MessageLose,          COLOR_RED,     -1);
     init_pair(MessageInfo,          COLOR_CYAN,    -1);
     init_pair(MessageHighlight,     COLOR_YELLOW,  -1);
+    init_pair(MessageBrand,         COLOR_BLUE,    -1);
 
     bkgd(' ' | COLOR_PAIR(DefaultScreen));
 }
@@ -139,6 +140,7 @@ ColorManager::pair(Color color) const
         case Color::MessageLose:         return MessageLose;
         case Color::MessageInfo:         return MessageInfo;
         case Color::MessageHighlight:    return MessageHighlight;
+        case Color::MessageBrand:        return MessageBrand;
             
         default: assert(false && "Unhandled color");
     }

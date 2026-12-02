@@ -9,6 +9,7 @@
 #include <cui/menus/MenuPivot.h>
 #include <cui/menus/MenuOddsBet.h>
 #include <cui/dialogs/DialogBetAmount.h>
+#include <cui/dialogs/DialogDeepRollHistory.h>
 #include <cui/dialogs/DialogMessage.h>
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/OperationManager.h>
@@ -73,8 +74,9 @@ MenuBetting::instance()
 // 21 │ [x] Remove Bets       │
 // 22 │ [u] Undo Last         │
 // 23 │ [r] Roll Dice         │
-// 24 │ [. or esc] Back       │
-// 25 └───────────────────────┘
+// 24 │ [R] Roll History      │
+// 25 │ [. or esc] Back       │
+// 26 └───────────────────────┘
 //
 void
 MenuBetting::fillWindow()
@@ -109,7 +111,8 @@ MenuBetting::fillWindow()
     mvwaddstr(pWin_, 21, 2, "[x] Remove Bets");
     mvwaddstr(pWin_, 22, 2, "[u] Undo Last");
     mvwaddstr(pWin_, 23, 2, "[r] Roll Dice");
-    mvwaddstr(pWin_, 24, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 24, 2, "[R] Roll History");
+    mvwaddstr(pWin_, 25, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -190,6 +193,7 @@ MenuBetting::handleKey(int ch)
     case 'u': doUndoLastBet();           break;
     case 'q': doQuickBet();              break;
     case 'r': doRollDice();              break;
+    case 'R': DialogDeepRollHistory::instance().show(); break;
     case '.':
     case  27: back();                    break;
     default : handled = false;           break;

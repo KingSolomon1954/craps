@@ -33,7 +33,8 @@ enum class Color
     MessageWin,
     MessageLose,
     MessageInfo,
-    MessageHighlight
+    MessageHighlight,
+    MessageBrand
 };
 
 enum class PlayerColor : std::size_t
@@ -108,6 +109,7 @@ private:
     static constexpr short MessageLose         = 22;
     static constexpr short MessageInfo         = 23;
     static constexpr short MessageHighlight    = 24;
+    static constexpr short MessageBrand        = 25;
 
     static constexpr std::array<short, MaxPlayerColors>
         PlayerColorPairs{

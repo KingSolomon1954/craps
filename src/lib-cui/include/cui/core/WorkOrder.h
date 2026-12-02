@@ -30,7 +30,8 @@ enum class SurfaceType
     PopSurface,
     PushSurface,
     SetSurface,
-    ReleaseHeldEvents   // Dice have landed; show the roll results
+    ReleaseHeldEvents,  // Dice have landed; show the roll results
+    Startup             // Post the startup messages to the Message Area
 };
 
 //----------------------------------------------------------------
