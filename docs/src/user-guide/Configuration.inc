@@ -197,8 +197,7 @@ matter what you chose last time, put it in ``config.yaml``::
      speed: fast
 
 A speed in ``config.yaml`` is used at the start of every game, and you can
-still change it during a game with the menu. The command line option
-``--animation-speed`` (see below) overrides ``config.yaml`` for one run.
+still change it during a game with the menu.
 
 .. note::
 
@@ -261,11 +260,6 @@ any file. These options are available:
 
 ``--debug`` and ``--trace``
    Turn on the detailed logging described above for this run only.
-
-``--animation-speed``
-   Set the dice roll animation speed for this run: ``off``, ``fast``,
-   ``normal`` or ``slow``. Anything else stops the game with a message
-   listing the choices.
 
 ``--usr-config-dir``, ``--usr-data-dir`` and ``--usr-state-dir``
    Use another directory in place of the config, data or state locations

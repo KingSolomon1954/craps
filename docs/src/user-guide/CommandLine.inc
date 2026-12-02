@@ -33,10 +33,11 @@ Options
 ``-v``, ``--version``
    Print the version, who built it and when, then exit.
 
-``--animation-speed`` *speed*
-   Set the dice roll animation for this run: ``off``, ``fast``, ``normal``
-   or ``slow``. Anything else stops the game with a message listing the
-   choices.
+``--con``
+   Run in the console. This is the default, so the option is not needed.
+
+``--gui``
+   Reserved for a future graphical version. It is not available yet.
 
 ``--usr-config-dir`` *directory*
    Use *directory* instead of ``~/.config/royalcraps`` for your
