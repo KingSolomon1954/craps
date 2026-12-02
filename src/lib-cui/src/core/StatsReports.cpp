@@ -1475,12 +1475,22 @@ bankDate(Gen::Money amount, const Gen::Timepoint& when)
     return amount == 0 ? std::string(F::Dash) : shortDate(when);
 }
 
-// What the subject kept. A player keeps payout less intake and the table
-// keeps the reverse.
+// What the subject kept: intake less payout. Both banks work the same way.
+// A table's bank takes in the bets it wins and pays out the bets it loses. A
+// player's bank takes in what comes back from the table and pays out the
+// bets placed.
 long long
-kept(Gen::Money intake, Gen::Money payout, bool ofTable)
+kept(Gen::Money intake, Gen::Money payout)
 {
-    return ofTable ? diff(intake, payout) : diff(payout, intake);
+    return diff(intake, payout);
+}
+
+// What the result percent is a percent of: the table's intake, and the money
+// a player put on bets, which is the player's payout.
+Gen::Money
+resultBase(Gen::Money intake, Gen::Money payout, bool ofTable)
+{
+    return ofTable ? intake : payout;
 }
 
 // "+$1,234  2026-11-30", or the dash when there is no such session.
@@ -1534,12 +1544,13 @@ void
 bankSessionView(StatsLines& out, const BankReportData& d)
 {
     const Craps::BankStats& b = d.bank;
-    const long long bal = kept(b.amtDeposited, b.amtWithdrawn, d.ofTable);
+    const long long bal = kept(b.amtDeposited, b.amtWithdrawn);
+    const Gen::Money base = resultBase(b.amtDeposited, b.amtWithdrawn, d.ofTable);
     const bool any = (b.amtDeposited != 0 || b.amtWithdrawn != 0);
 
     out.pairs(d.ofTable ? "Table kept" : "Player kept",
               any ? F::signedMoney(bal) : std::string(F::Dash),
-              "Result %", F::signedPercent(bal, b.amtDeposited),
+              "Result %", F::signedPercent(bal, base),
               any ? resultStyle(bal) : StatsStyle::Plain,
               any ? resultStyle(bal) : StatsStyle::Plain);
     out.blank();
@@ -1562,7 +1573,8 @@ bankAlltimeTop(StatsLines& out, const BankReportData& d)
 
     const Craps::SessionHistory& h = d.hist;
     const unsigned played = h.getNumSessionsAlltime();
-    const long long bal = kept(b.amtDeposited, b.amtWithdrawn, d.ofTable);
+    const long long bal = kept(b.amtDeposited, b.amtWithdrawn);
+    const Gen::Money base = resultBase(b.amtDeposited, b.amtWithdrawn, d.ofTable);
 
     out.blank().heading("Sessions");
     out.pairs("Sessions played", F::countOrDash(played),
@@ -1572,18 +1584,15 @@ bankAlltimeTop(StatsLines& out, const BankReportData& d)
     out.pairs("First session",
               played == 0 ? std::string(F::Dash)
                           : shortDate(h.getFirstSessionDate()),
-              "Result % all sessions", F::signedPercent(bal, b.amtDeposited),
+              "Result % all sessions", F::signedPercent(bal, base),
               StatsStyle::Plain,
-              b.amtDeposited == 0 ? StatsStyle::Plain : resultStyle(bal));
+              base == 0 ? StatsStyle::Plain : resultStyle(bal));
 
-    // A player's best session has the most payout over intake. The table's
-    // has the least.
-    const auto& hi = h.getBestNetSession();
-    const auto& lo = h.getWorstNetSession();
-    const auto& best  = d.ofTable ? lo : hi;
-    const auto& worst = d.ofTable ? hi : lo;
-    const long long bestNet  = d.ofTable ? -best.net  : best.net;
-    const long long worstNet = d.ofTable ? -worst.net : worst.net;
+    // The best session kept the most, which is the least payout over intake.
+    const auto& best  = h.getWorstNetSession();
+    const auto& worst = h.getBestNetSession();
+    const long long bestNet  = -best.net;
+    const long long worstNet = -worst.net;
     out.pairs("Best session",  netSessionText(best.valid,  bestNet,  best.date),
               "Worst session", netSessionText(worst.valid, worstNet, worst.date),
               best.valid  ? resultStyle(bestNet)  : StatsStyle::Plain,
@@ -1610,10 +1619,11 @@ bankHistory(StatsLines& out, const BankReportData& d, int scroll)
 {
     const Craps::SessionHistory& h = d.hist;
 
-    std::string note = d.ofTable
-        ? "Balance is what the table kept: intake less payout. "
-        : "Balance is what the player kept: payout less intake. ";
-    note += "Result % is balance over intake.";
+    const std::string note = d.ofTable
+        ? "Balance is what the table kept: intake less payout. Result % is "
+          "balance over intake."
+        : "Balance is what the player kept: intake, which is what came back, "
+          "less payout, which is what was bet. Result % is balance over payout.";
     const auto noteLines = F::wrap(note, 94);
 
     // Newest first. As many sessions as the lines left will hold: the
@@ -1648,14 +1658,15 @@ bankHistory(StatsLines& out, const BankReportData& d, int scroll)
     for (int k = scroll; k < last; k++)
     {
         const auto& s = all[static_cast<std::size_t>(total - 1 - k)];
-        const long long bal = kept(s.amtIntake, s.amtPayout, d.ofTable);
+        const long long bal = kept(s.amtIntake, s.amtPayout);
         out.cells({{shortDate(s.date),                 2,            false, StatsStyle::Plain},
                    {F::duration(s.duration),       SsDurEnd,     true,  StatsStyle::Plain},
                    {F::countOrDash(s.numBets),     SsBetsEnd,    true,  StatsStyle::Plain},
                    {F::moneyOrDash(s.amtIntake),   SsIntakeEnd,  true,  StatsStyle::Plain},
                    {F::moneyOrDash(s.amtPayout),   SsPayoutEnd,  true,  StatsStyle::Plain},
                    {F::signedMoney(bal),           SsBalanceEnd, true,  resultStyle(bal)},
-                   {F::signedPercent(bal, s.amtIntake), SsResultEnd, true, resultStyle(bal)},
+                   {F::signedPercent(bal, resultBase(s.amtIntake, s.amtPayout, d.ofTable)),
+                    SsResultEnd, true, resultStyle(bal)},
                    {F::countOrDash(s.numPlayers),  SsPlayersEnd, true,  StatsStyle::Plain}});
     }
     if (total == 0)

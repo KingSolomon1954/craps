@@ -29,8 +29,8 @@ Statistics Behavior
   highlighted. The labels are short: Overview, Dice, Streaks, Repeaters,
   Line Bets, Props/Hard, Bets, Bank/Sessions and History.
 * ``Left`` and ``Right`` move to the previous and next screen of the subject.
-  The screen's name and position, such as ``Dice 2 of 8``, are shown in the
-  title.
+  The screen's name and position, such as ``Dice (screen 2 of 9)``, are
+  shown at the top of the screen.
 * ``Tab`` switches between **Session** and **All-Time**. The choice stays
   while moving between screens and subjects. The session view reads the
   statistics of the current session. The all-time view reads the saved
@@ -44,8 +44,6 @@ Statistics Behavior
   player's Bets screen, ``n`` shows the next player's Bets screen. The order
   is that of the picker. The order wraps at either end. The title always
   names the current subject.
-* A list taller than the screen scrolls with ``Up``, ``Down``, ``PgUp``
-  and ``PgDn``, as the Message Area does.
 * A statistic with nothing recorded shows a dash, not zero, so that "never
   happened" is not confused with "happened zero times".
 * Statistics are read from the Controller when a screen opens and when the
@@ -147,7 +145,8 @@ Statistics Screens For A Table
        intake, payout and balance. Below that is the session history,
        newest first: date, duration, bets, intake, payout, balance, result
        percent and players. The balance is what the table kept, intake less
-       payout. The best and worst sessions are kept for every session ever
+       payout, and the result percent is the balance as a percent of the
+       intake. The best and worst sessions are kept for every session ever
        played, not only the ones in the list. The list shows as many
        sessions as the lines left allow, 9 or so. ``Up`` and ``Down``
        scroll it one session, ``PgUp`` and ``PgDn`` ten, and the heading
@@ -207,8 +206,11 @@ screens. A player's own bets and money have the same shape as a table's.
        column for a bet that lost before it won. Each block has a row for
        each point number.
    * - Bank And Sessions
-     - The player's bank and session history, laid out as the table's. The
-       balance is what the player kept, payout less intake. A session
+     - The player's bank and session history, laid out as the table's. A
+       player's bank takes in what comes back from the table and pays out the
+       bets placed, so the balance is what the player kept, intake less
+       payout, the same sum as the table's. The result percent is the balance
+       as a percent of the payout, which is the money bet. A session
        summary records how many players were at the table, not its name.
 
 Statistics Presentation

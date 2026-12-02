@@ -28,6 +28,7 @@
 
 ## Done
 
+(Done) Statistics screens Tables and Players\
 (Done) Integrated app to use WindowMessageArea\
 (Done) Implemented WindowMessageArea\
 (Done) Refactored OperationManager\

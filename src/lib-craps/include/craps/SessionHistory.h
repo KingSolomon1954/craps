@@ -34,8 +34,9 @@ public:
     // Oldest summary in first position. Most recent summary in last.
     using Sessions = std::vector<Summary>;
 
-    /// The best or worst session so far by net: payout less intake. A
-    /// table's view of it is the reverse. Kept for every session ever
+    /// The best or worst session so far by net: payout less intake. What
+    /// a player or a table kept is the reverse, intake less payout, so the
+    /// best session has the least of this. Kept for every session ever
     /// played, not only the ones still in the list.
     struct NetSession
     {
@@ -51,8 +52,8 @@ public:
     Gen::Timepoint::Duration getLongestSessionAlltime() const;
     Gen::Timepoint           getCurSessionStartTime()   const;
     const Sessions&          getSessions()              const;
-    const NetSession&        getBestNetSession()        const;   ///< Most payout over intake
-    const NetSession&        getWorstNetSession()       const;   ///< Least payout over intake
+    const NetSession&        getBestNetSession()        const;   ///< Most payout over intake, the least kept
+    const NetSession&        getWorstNetSession()       const;   ///< Least payout over intake, the most kept
     size_t                   getSessionCount()          const;
     size_t                   getMaxSessions()           const;
 

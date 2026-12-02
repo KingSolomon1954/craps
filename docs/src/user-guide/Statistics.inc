@@ -19,6 +19,11 @@ casual reader would assume, for example a Hardway bet's loss is split into
 *easy way* and *seven*, and a Place bet is not counted on the come out roll.
 Those choices are called out below.
 
+The statistics are shown on full-screen displays you open from the table
+screen. "The statistics screens" below explains how to open and move
+around them and what each one shows. The sections before it describe what
+is counted and why.
+
 .. note::
 
    Craps dice are independent. Every statistic here describes the past and
@@ -46,6 +51,13 @@ ends, the current session statistics are merged into the all-time statistics
 and saved to the table and player YAML files. Because all-time values are
 kept in those files, they survive restarts. Current session values start
 over at zero each time you launch the game.
+
+.. note::
+
+   The all-time statistics do not include the current session until it
+   ends. While you play, the all-time figures stay as they were when you
+   started, and the current session figures grow. Add the two to see the
+   total so far.
 
 .. note::
 
@@ -274,6 +286,9 @@ the following assumptions, which you should keep in mind:
 * Hardway bets are counted on every roll, as if they work on the come out.
 * One roll bets are counted on every roll.
 
+The table's Line Bets, Proposition And Hardways and Dice screens show these
+simulated counts. A player's screens show only what that player bet.
+
 .. note::
 
    Simulated counts describe the dice and are not a measurement of your own
@@ -287,7 +302,9 @@ Roll activity
 The game also tracks activity per roll: how many bets were up, won and lost
 on a single roll, and the busiest roll seen so far. The **last roll statistics**
 describe only the most recent roll: the dollars and bets on the table
-before the roll, and the dollars and bets won and lost on it.
+before the roll, and the dollars and bets won and lost on it. They are
+shown on the table screen and in the Message Area, not on the statistics
+screens.
 
 Repeaters
 ---------
@@ -381,7 +398,7 @@ time, the run closes with the hits it did get.
 Bank statistics
 ---------------
 
-Each player keeps a record of bank activity:
+Each player and each table keeps a record of bank activity:
 
 * the number and total amount of **deposits**,
 * the number and total amount of **withdrawals**,
@@ -389,9 +406,26 @@ Each player keeps a record of bank activity:
 * the largest total deposited and the largest total withdrawn in a
   single session, each with the date it happened.
 
+A bank also remembers the **starting bank**, which is the balance it was
+created with, and the **bank at session start**, which is the balance it had
+when the current session began. The balance now is the bank at session start
+plus deposits and refills less withdrawals. A bank saved before the starting
+bank was recorded shows a dash for it.
+
 .. note::
 
-   A refill is money the bank adds automatically when a player's balance
+   A deposit is money coming into the bank and a withdrawal is money going
+   out of it, and that has a different meaning for a player and for the
+   table. A player's bank pays out the money put on bets, so those are
+   withdrawals, and takes in what comes back from the table, so a win with
+   its stake returned and a bet taken down are deposits. The table's bank
+   is the reverse: it takes in the bets it wins, which are the players'
+   losses, and pays out the winnings. For both, deposits less withdrawals is
+   what the bank gained.
+
+.. note::
+
+   A refill is money the bank adds automatically when a bank's balance
    falls below the configured refill threshold. It is tracked apart from
    deposits so that your deposits show money you chose to put in, and your
    refills show how often the bank ran low.
@@ -401,13 +435,200 @@ Session history
 
 The game keeps a summary for each past session: its date and duration, how
 many players took part, how many bets were made, and the total intake and
-payout. From these it reports the number of sessions, the date of the first
-session, the longest session, and the results of each session in order, oldest
-first.
+payout. Only the most recent summaries are kept, 50 by default. From the
+summaries and the all-time totals it reports the number of sessions, the date
+of the first session, the longest session, and the results of each session
+in order, newest first.
 
-**Intake** is the money bet and **payout** is the money returned to players,
-so ``intake - payout`` is the amount the table kept. A table that runs
-long enough shows the house edge in these figures.
+**Intake** is the bank's deposits for the session and **payout** is its
+withdrawals, as described under bank statistics. The **balance** of a session
+is ``intake - payout``, which is what the bank kept. For the table this is
+how much the house kept. A table that runs long enough shows the house edge
+in these figures. For a player a negative balance means the player put more
+on bets than came back.
+
+The **result percent** puts the balance in proportion. For a table it is the
+balance as a percent of the intake. For a player it is the balance as a
+percent of the payout, which is the money the player put on bets, so it
+reads as the return on the money bet. It is shown for each session and over
+all sessions.
+
+The **best session** is the one that kept the most and the **worst session**
+is the one that kept the least, with the date of each. They are remembered for
+every session ever played, even after the summary has dropped off the end of
+the list. A file saved before they were remembered takes them from the
+summaries that are still listed.
+
+The **averages per session** are the all-time totals divided by the number
+of sessions played: bets, amount wagered, bets won and lost, intake, payout
+and balance. They need at least one finished session, and the session in
+progress is not part of them.
+
+The statistics screens
+----------------------
+
+Opening a statistics screen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Press ``S`` on the table screen to open the Statistics menu. It offers
+``t`` for a table and ``p`` for a player, and ``.`` or ``Esc`` to go back.
+Choosing one lists everyone known of that kind, not only those seated at the
+table now. Players at the table now are highlighted, and the table or player
+in play starts selected. Pick one to open its first screen.
+
+Statistics cannot be opened while the dice are in the air. Wait for them to
+land and press ``S`` again.
+
+Each statistics screen fills the terminal down to the line above the key bar
+at the bottom. The title names the subject, shows its place in the list (such
+as 2 of 5), and shows whether you are looking at the **Session** or
+**All-Time** figures. A row of tabs names every screen, with the current one
+highlighted. The key bar shows the keys that work here.
+
+.. note::
+
+   The game is paused while a statistics screen is showing. Nothing can be
+   bet or rolled, and anything the game does on its own, such as buddy
+   betting, automatic rolls and roll timers, waits until you leave.
+
+Keys
+~~~~
+
+``Left`` and ``Right``
+   Move to the previous or next screen of the same table or player.
+
+``Tab``
+   Switch between **Session** and **All-Time**. The choice stays as you move
+   between screens and subjects.
+
+``n`` and ``p``
+   Show the next or previous table or player on the same screen, in the
+   order of the list you picked from. The order wraps at either end.
+
+``Up``, ``Down``, ``PgUp`` and ``PgDn``
+   Scroll a list that does not fit. Only the session history on Bank And
+   Sessions needs this. Changing screen, subject or view starts it at the
+   top.
+
+``H`` and ``Q``
+   Help and Quit, as on the table screen.
+
+``.`` or ``Esc``
+   Go back to the table screen.
+
+A statistic that has nothing recorded shows a dash, not a zero, so that
+"never happened" is not mistaken for "happened zero times".
+
+If you choose a table or player that is not part of the current session,
+the Session view says so, because nothing was recorded for them this
+session. Press ``Tab`` for their All-Time figures, which are read from their
+files without changing the game.
+
+Table screens
+~~~~~~~~~~~~~
+
+A table has nine screens.
+
+**Overview**
+   The headline numbers in three parts. Dice: rolls, hands (seven-outs),
+   point rolls, rolls per hand, points established and made, the share of
+   points made, and the bets decided per roll. Come Out Rolls: the share of
+   come out rolls that were sevens, elevens, twos, threes and twelves, and
+   the points established. Money: the bets decided, the amount wagered, what
+   the players won and lost, the table's result and hold, and the average and
+   biggest bet, win and loss. The All-Time view also shows the sessions
+   played, the longest session and the first session.
+
+**Dice**
+   How often each total from 2 to 12 came up, as a bar graph beside the
+   count, the actual percent and the percent expected from fair dice, with
+   the number of rolls. Also the Hard Ways, with the win rate and the losses
+   to the easy way and to a seven, and the Dice Probabilities, which are the
+   ways and probability of each total.
+
+**Streaks**
+   The longest run of each number and the longest drought without it, the
+   longest hands, the longest runs of Pass Line and Field wins and losses,
+   hard way wins in a row, and the longest runs of come out results. For the
+   session of a table in play, the streak in progress is shown beside each
+   record as Now.
+
+**Repeaters**
+   How many runs ended with each number of hits, for each number. See
+   "Repeaters" above. One block is for point repeaters, where any 7 ends
+   the run, and one for place repeaters, where only a seven-out does.
+   The place block has a column for runs that ended with no hits. Each row
+   also shows the total runs, the average hits per run and the best run.
+
+**Line Bets**
+   Pass Line beside Don't Pass, and Come beside Don't Come. Each has a row
+   for the come out and for each point number with wins, losses, win percent
+   and the most wins and losses in a row. These are the simulated counts,
+   what the bet would have done had it been made every time.
+
+**Props/Hard** (Proposition And Hardways)
+   The Hard Ways with losses split into the easy way and a seven, and the
+   one roll bets: Field, Any Craps, Any Seven, Any 7 or 11, C & E, Horn and
+   World, each with the rolls that win it. Again these are the simulated
+   counts.
+
+**Bets**
+   A ledger with a row for each kind of bet and a total, showing bets
+   decided, won and lost, the win percent, the amount wagered, the net
+   result, the part of the net that came from odds, and the average number
+   of rolls a bet stayed up. Below it are the biggest bet, win, loss and kept
+   bet, and the most bets and money on the table, won, lost and kept in a
+   single roll. This counts the bets of every player at the table.
+
+**Bank/Sessions** (Bank And Sessions)
+   The table's bank and its sessions. See "Bank statistics" and "Session
+   history" above. The Session view shows the bank and what the table kept
+   this session. The All-Time view adds the sessions block with the best and
+   worst session, the averages per session and the session history list.
+
+**History** (Roll History)
+   The last 120 rolls of the table in play, newest first. Read down a column
+   and then across to the next. Seven-outs, pass line wins and points set
+   are colored as in the table screen's roll log, and a legend names the
+   colors. Beside the grid is a summary of those rolls. Below it is the
+   distribution of those rolls against fair dice, with the count, actual
+   and expected percent, the difference in percentage points, and how many
+   rolls ago each number was last seen. A last line says whether the
+   difference is normal variation or unusual for fair dice. It uses a
+   chi-square test at the 95 percent level and needs at least 30 rolls to
+   say anything. The roll history is kept for the current session only, so
+   the All-Time view and any table not in play show a note instead.
+
+Player screens
+~~~~~~~~~~~~~~
+
+A player has six screens, using the same layouts where they match.
+
+**Overview**
+   The player's net result and win rate, the amount wagered, won and lost,
+   the biggest bet, win and loss, and the average bet, win and loss. The
+   All-Time view adds the sessions.
+
+**Line Bets**
+   The player's own Pass Line, Don't Pass, Come and Don't Come results by
+   point, with wins, losses, win percent, the net money and the part of it
+   from odds.
+
+**Props/Hard**
+   The player's hardway and one roll bets, with the money wagered and the
+   net result, and the hardway losses to the easy way and to a seven.
+
+**Bets**
+   The same ledger as the table's, for this player's bets only.
+
+**Repeaters**
+   The player's own repeaters. See "Player repeaters" above. There is a block
+   for Pass Line and Come, for Place bets and for Buy bets, each with a row
+   for each point number.
+
+**Bank/Sessions**
+   The player's bank and sessions, laid out as the table's. See the notes
+   above on what deposits, withdrawals and the balance mean for a player.
 
 Reading the numbers
 -------------------
@@ -435,5 +656,4 @@ win or loss counts.
 
 .. note::
 
-   Screenshots of the statistics screens will be added to this section
-   as the full-screen statistics windows are completed.
+   Screenshots of the statistics screens will be added to this section.
