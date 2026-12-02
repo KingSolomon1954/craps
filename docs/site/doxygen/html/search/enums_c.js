@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['tableop_0',['TableOp',['../classCui_1_1OperationManager.html#abc785797d41af03f62013485d84935fc',1,'Cui::OperationManager']]]
+  ['scope_0',['Scope',['../namespaceCtrl_1_1BetFlags.html#ab7b2fa4040714e6d801a4f078d986cb6',1,'Ctrl::BetFlags']]],
+  ['severity_1',['Severity',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7a',1,'Gen::ErrorPass']]],
+  ['statskind_2',['StatsKind',['../namespaceCui.html#a03acf39efdcf1049752312dbcb7f88ba',1,'Cui']]],
+  ['statsstyle_3',['StatsStyle',['../namespaceCui.html#ad769ae077cf7ce80911b88a1ae6423ba',1,'Cui']]],
+  ['statsview_4',['StatsView',['../namespaceCui.html#a963e8d084af3191f62f6b58805000b35',1,'Cui']]],
+  ['status_5',['Status',['../classCtrl_1_1BetExecutor.html#a0a93d63f8330503b9557d4024f35295c',1,'Ctrl::BetExecutor']]],
+  ['surfacetype_6',['SurfaceType',['../namespaceCui.html#adb03d7c06b3a5eceef297ac7693d61ec',1,'Cui']]]
 ];

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="11973340133639252625">
+<analyzerinfo hash="8552465150285513686">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="Bank"/>
     <functioncall functionName="Money"/>

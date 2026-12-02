@@ -291,7 +291,17 @@
 <li class="toctree-l4"><a class="reference internal" href="#message-area-future-work">Message Area Future Work</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#statistics">Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#statistics">Statistics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-purpose">Statistics Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-behavior">Statistics Behavior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-screens-for-a-table">Statistics Screens For A Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-screens-for-a-player">Statistics Screens For A Player</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-presentation">Statistics Presentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-coverage">Statistics Coverage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-participants">Statistics Participants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-future-work">Statistics Future Work</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-general">Library General</a><ul>
@@ -4086,7 +4096,365 @@ whenever the statistics code finds a record.</p></li>
 </section>
 <section id="statistics">
 <h3><a class="toc-backref" href="#id41" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"></a></h3>
-<p>TBS</p>
+<section id="statistics-purpose">
+<h4>Statistics Purpose<a class="headerlink" href="#statistics-purpose" title="Link to this heading"></a></h4>
+<p>The game collects a great deal about dice, bets, money and sessions, for each
+table and for each player. The Statistics screens are where the player reads
+all of it. Every statistic that is collected has a place on one of these
+screens, so nothing is kept that cannot be seen.</p>
+<p>The screens are read only. They never change the game. LastRollStats, the
+short summary of the previous roll, is not a statistic to browse. It feeds
+the Message Area and is not shown here.</p>
+</section>
+<section id="statistics-behavior">
+<h4>Statistics Behavior<a class="headerlink" href="#statistics-behavior" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Pressing <code class="docutils literal notranslate"><span class="pre">S</span></code> on the table screen opens Statistics. <code class="docutils literal notranslate"><span class="pre">Esc</span></code> backs out one
+level, and from the first level returns to the table.</p></li>
+<li><p>The first level offers two branches: <strong>Table</strong> and <strong>Player</strong>.</p></li>
+<li><p>Each branch opens a <strong>subject picker</strong>. The Table picker lists every known
+table. The Player picker lists every known player and buddy, whether or not
+they are seated. Those at the table now are highlighted. The table or
+player in play when <code class="docutils literal notranslate"><span class="pre">S</span></code> was pressed starts selected.</p></li>
+<li><p>Choosing a subject opens its first screen. Each screen is a full screen
+display. It covers the terminal down to the rule above the WindowNavBar,
+which stays in view. The WindowNavBar shows the keys of the statistics
+screen to the left of its divider, and Help and Quit to the right, as on
+the table screen. Help and Quit work from any statistics screen.</p></li>
+<li><p>A line of tabs under the title names the screens, with the current one
+highlighted. The labels are short: Overview, Dice, Streaks, Repeaters,
+Line Bets, Props/Hard, Bets, Bank/Sessions and History.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Left</span></code> and <code class="docutils literal notranslate"><span class="pre">Right</span></code> move to the previous and next screen of the subject.
+The screen’s name and position, such as <code class="docutils literal notranslate"><span class="pre">Dice</span> <span class="pre">(screen</span> <span class="pre">2</span> <span class="pre">of</span> <span class="pre">9)</span></code>, are
+shown at the top of the screen.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Tab</span></code> switches between <strong>Session</strong> and <strong>All-Time</strong>. The choice stays
+while moving between screens and subjects. The session view reads the
+statistics of the current session. The all-time view reads the saved
+all-time statistics, which do not include the current session until it
+ends.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Up</span></code>, <code class="docutils literal notranslate"><span class="pre">Down</span></code>, <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> and <code class="docutils literal notranslate"><span class="pre">PgDn</span></code> scroll a list that does not fit,
+which is the session history on Bank And Sessions. They do nothing on a
+screen that fits. Changing screen, subject or Session and All-Time starts
+the list at the top.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code> change the subject without leaving the screen. On a
+player’s Bets screen, <code class="docutils literal notranslate"><span class="pre">n</span></code> shows the next player’s Bets screen. The order
+is that of the picker. The order wraps at either end. The title always
+names the current subject.</p></li>
+<li><p>A statistic with nothing recorded shows a dash, not zero, so that “never
+happened” is not confused with “happened zero times”.</p></li>
+<li><p>Statistics are read from the Controller when a screen opens and when the
+screen, view or subject changes. They do not change under the player’s
+eyes, because the game is paused while Statistics are showing.</p></li>
+<li><p><strong>The game is paused.</strong> While a statistics screen is showing, keys go only
+to that screen, so nothing can be bet or rolled. Anything the game does on
+its own, such as buddy betting, automatic rolls or a roll timer, waits
+until the screen is closed. Statistics cannot be opened while the dice
+are in the air. A message in the Message Area says to wait until they
+have landed.</p></li>
+</ul>
+</section>
+<section id="statistics-screens-for-a-table">
+<h4>Statistics Screens For A Table<a class="headerlink" href="#statistics-screens-for-a-table" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 82.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Screen</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overview</p></td>
+<td><p>Rolls, shooters, seven-outs, average rolls per hand, points
+established and points made, and points made per hand and bets
+decided per roll. Come out outcomes: naturals (7, 11), craps (2, 3,
+12) and points. Money taken in and paid out by the table and what the
+table kept, the table’s hold as a share of what was wagered, and the
+average bet, win and loss. Biggest single bet, win and loss.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dice</p></td>
+<td><p>Count of each number 2 through 12 as a horizontal bar graph, with
+the actual share of rolls and the share expected from fair dice, and
+the total number of rolls in the graph’s title. A second graph beside
+it for rolls made while a point was on. Under the graphs, on the
+left, the hard ways: for 4, 6, 8 and 10 how often the number came
+hard, how often the easy way ended it, how often a seven ended it,
+the win rate of a hardway bet and the rate to be expected. On the
+right, the dice probabilities: the number of ways to roll each total
+and the chance as a fraction of 36.</p></td>
+</tr>
+<tr class="row-even"><td><p>Streaks</p></td>
+<td><p>On the left, a row for each number 2 through 12: the most times it
+came in a row, and the longest drought, which is the most rolls in a
+row without it. For 7 the drought is the longest stretch with no
+seven. The session view also shows the streak in progress next to
+each record. On the right: the most rolls by one shooter, most
+points made by one shooter, most point rolls in a row, longest runs
+of pass line wins and losses, field wins and losses, hardway wins
+for each number, and come out rolls: naturals, craps and each of 2,
+3, 7, 11 and 12 in a row. The streaks of the Come, Don’t Pass and
+Don’t Come bets belong to the Line Bets screen.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repeaters</p></td>
+<td><p>Two blocks. Point repeaters cover every number but seven, and any 7
+ends the run. Place repeaters cover the point numbers, count only
+the rolls made while a point is on, and a seven out ends the run.
+A row is one number. Its columns are how many runs ended with 1 to
+9 hits and with 10 or more, then the total runs, the average hits
+per run and the most in one run. The place block adds a column for
+runs that ended with no hits, and the point block has none. A note
+under the blocks says what the counts mean.</p></td>
+</tr>
+<tr class="row-even"><td><p>Line Bets</p></td>
+<td><p>Four blocks in two rows: Pass Line beside Don’t Pass, then Come beside
+Don’t Come. Each block has a row for the come out and for each point
+number, and a total. The columns are wins, losses, win percent, and
+the most wins and the most losses in a row. These are what each bet
+would have done had it been made every time, whether or not anyone
+bet. A 12 on the come out is a push for the don’t side and is not
+counted. A note under the blocks says so.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Proposition And Hardways</p></td>
+<td><p>Two blocks. Hard Ways has a row for 4, 6, 8 and 10 and a total: wins,
+losses, win percent, the most wins in a row, and the losses to the
+easy way and to a seven. One Roll Bets has a row each for Field, Any
+Craps, Any Seven, Any 7 or 11, C &amp; E, Horn and World: wins, losses
+and win percent, with the most wins and losses in a row for the
+Field, and a list of the rolls that win the bet. These are what each
+bet would have done had it been made every time, whether or not
+anyone bet. A note under the blocks says so.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bets</p></td>
+<td><p>A ledger with a row for every kind of bet: Pass Line, Come, Don’t
+Pass, Don’t Come, Place, Buy, Lay, Hardway, Field, Any Craps, Any
+Seven, Any 7 or 11, C &amp; E, Horn and World. The columns are bets
+decided, won, lost, win percent, money wagered, net result, the part
+of the net that came from odds, and the average rolls a bet stayed
+up. A last row totals all bets. Below the ledger, the biggest bet,
+win, loss and bet that stayed up, and the most bets and money on the
+table, won, lost and kept in one roll. The kinds of bet fit on one
+screen, so nothing scrolls. The table’s ledger counts the bets of every
+player at it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bank And Sessions</p></td>
+<td><p>The table’s bank. The top shows the starting bank from when the
+table was created, the bank at the start of this session, the bank
+now and the change since install, or this session in the Session
+view. Then deposits, withdrawals and refills with their amounts. The
+Session view adds what the table kept this session and the result
+percent, which is that as a percent of the intake, and points to the
+All-Time view for the rest. The All-Time view adds the sessions with
+the most deposited and withdrawn, with dates, then a Sessions block:
+sessions played, longest session, first session, the result percent
+over all sessions, the best and worst session with their dates, and
+the averages per session of bets, amount wagered, bets won and lost,
+intake, payout and balance. Below that is the session history,
+newest first: date, duration, bets, intake, payout, balance, result
+percent and players. The balance is what the table kept, intake less
+payout, and the result percent is the balance as a percent of the
+intake. The best and worst sessions are kept for every session ever
+played, not only the ones in the list. The list shows as many
+sessions as the lines left allow, 9 or so. <code class="docutils literal notranslate"><span class="pre">Up</span></code> and <code class="docutils literal notranslate"><span class="pre">Down</span></code>
+scroll it one session, <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> and <code class="docutils literal notranslate"><span class="pre">PgDn</span></code> ten, and the heading
+says which sessions are showing. The starting bank is a dash for a
+bank saved before it was kept.</p></td>
+</tr>
+<tr class="row-even"><td><p>Roll History</p></td>
+<td><p>The last 120 rolls of the table in play, newest first, in a grid that
+reads down a column and then across to the next. Each roll shows
+its total and dice, such as <code class="docutils literal notranslate"><span class="pre">7(3,4)</span></code>, in the colors the table
+screen’s roll history uses: seven out, pass line win and point set.
+A legend names the colors and a line says which way to read the
+grid. Beside it, a summary of the rolls shown: seven-outs, pass line
+wins, points set, and the most and least rolled numbers. Below the
+grid, the distribution of just these rolls against fair dice: count,
+actual share, expected share, the deviation in percentage points, a
+bar, and how many rolls ago each number last came. A last line says
+whether the deviation is normal variation or unusual for fair dice,
+by a chi-square test against the 95% limit, and says there are too
+few rolls to judge when there are fewer than 30. The roll log is
+kept in memory for the current session only. The All-Time view and
+a table not in play show a note saying so.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="statistics-screens-for-a-player">
+<h4>Statistics Screens For A Player<a class="headerlink" href="#statistics-screens-for-a-player" title="Link to this heading"></a></h4>
+<p>A player’s dice are the table’s dice, so a player has no Dice or Streaks
+screens. A player’s own bets and money have the same shape as a table’s.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 82.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Screen</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overview</p></td>
+<td><p>Net winnings, bets made, win rate, amount wagered, biggest single win,
+loss and bet, the average bet, win and loss, the return on what was
+wagered, and sessions played.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Line Bets</p></td>
+<td><p>The player’s Pass, Come, Don’t Pass and Don’t Come results by point,
+in the table’s layout. The columns are wins, losses, win percent, the
+net money won or lost, and the part of the net that came from odds.
+A dash stands for no bets decided.</p></td>
+</tr>
+<tr class="row-even"><td><p>Proposition And Hardways</p></td>
+<td><p>The player’s hardway and one roll bets in the table’s layout. The
+columns are wins, losses, win percent, the money wagered and the net
+won or lost. A hardway row also has the losses to the easy way and to
+a seven.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bets</p></td>
+<td><p>The ledger, the same layout and totals as the table’s, for this
+player’s bets only.</p></td>
+</tr>
+<tr class="row-even"><td><p>Repeaters</p></td>
+<td><p>Three blocks laid out as the table’s: Pass Line And Come (any 7
+ends the run), Place Bets and Buy Bets (a seven out ends the run),
+counting only what this player took part in. Place and Buy have a
+column for a bet that lost before it won. Each block has a row for
+each point number.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bank And Sessions</p></td>
+<td><p>The player’s bank and session history, laid out as the table’s. A
+player’s bank takes in what comes back from the table and pays out the
+bets placed, so the balance is what the player kept, intake less
+payout, the same sum as the table’s. The result percent is the balance
+as a percent of the payout, which is the money bet. A session
+summary records how many players were at the table, not its name.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="statistics-presentation">
+<h4>Statistics Presentation<a class="headerlink" href="#statistics-presentation" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Bar graphs are horizontal and use block characters. One row per number,
+the number at left, the bar, then count and percent at right. The longest
+bar is scaled to the room available, so a graph looks the same on any
+terminal at least 100 columns wide.</p></li>
+<li><p>Everything else is a table of aligned columns with a title line, a rule
+under the column heads, and money right aligned. Money won is green, money
+lost is red and a record is highlighted, using the same colors as the
+Message Area.</p></li>
+<li><p>A line that is wider than the screen is never wrapped. The screen is
+designed so this cannot happen at 100 columns.</p></li>
+</ul>
+</section>
+<section id="statistics-coverage">
+<h4>Statistics Coverage<a class="headerlink" href="#statistics-coverage" title="Link to this heading"></a></h4>
+<p>Every collected statistic belongs to a screen, according to this table.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Statistic</p></th>
+<th class="head"><p>Collected for</p></th>
+<th class="head"><p>Screen</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number counts, point-phase counts</p></td>
+<td><p>Table</p></td>
+<td><p>Dice</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rolls, shooters, seven-outs, come out outcomes, points</p></td>
+<td><p>Table</p></td>
+<td><p>Overview</p></td>
+</tr>
+<tr class="row-even"><td><p>Longest streaks, droughts, points per hand, pass line runs</p></td>
+<td><p>Table</p></td>
+<td><p>Streaks</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repeaters, point and place</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Repeaters</p></td>
+</tr>
+<tr class="row-even"><td><p>Pass, Come, Don’t Pass, Don’t Come by point</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Line Bets</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardway wins and losses, field wins and losses</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Proposition And Hardways</p></td>
+</tr>
+<tr class="row-even"><td><p>Per bet type outcomes, totals, maximums, per-roll maximums,
+odds amounts, average distance</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Bets</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repeaters, buy</p></td>
+<td><p>Player</p></td>
+<td><p>Repeaters</p></td>
+</tr>
+<tr class="row-even"><td><p>Bank statistics</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Bank And Sessions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Session history</p></td>
+<td><p>Table, Player</p></td>
+<td><p>Bank And Sessions</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="statistics-participants">
+<h4>Statistics Participants<a class="headerlink" href="#statistics-participants" title="Link to this heading"></a></h4>
+<p>The statistics already exist in the Model. What is new is a way to read them
+for any table or player, and the screens that show them.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl::TableStatsSnapshot</span></code> and <code class="docutils literal notranslate"><span class="pre">Ctrl::PlayerStatsSnapshot</span></code> are copies of
+a subject’s statistics: the session and the all-time statistics and the bank
+statistics of each. A snapshot also says whether it was read from a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CrapsReaders::readTableStatsSnapshot()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">readPlayerStatsSnapshot()</span></code> make a snapshot. A table or player that is in
+play is copied from memory. Any other is read from its file into an object
+that is thrown away, so nothing is loaded into the game and nothing is
+changed. Such a subject has no session statistics, because it took no part
+in this session. Its session view says so, and the all-time view shows
+what the file holds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StatsMenu</span></code> (<code class="docutils literal notranslate"><span class="pre">MenuStats</span></code>), the first level and the subject pickers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ScreenStats</span></code>, a full screen with the title, the tabs and the key
+handling. It reads a snapshot when it opens and when the subject changes,
+not on each draw, because the game is paused and the statistics cannot
+change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RollLog</span></code>, the View’s memory of recent rolls with the flags that give
+them their colors, is the source of the Roll History screen. It is not
+part of a snapshot because the model keeps only the dice.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StatsNavigator</span></code>, which keeps the subject, the screen and Session or
+All-Time. It has no ncurses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StatsReports</span></code> builds the lines of each screen from a snapshot, as
+<code class="docutils literal notranslate"><span class="pre">StatsLines</span></code>: headings, notes, and pairs of a label and a value, one or
+two to a line. <code class="docutils literal notranslate"><span class="pre">StatsFormat</span></code> makes the text of the numbers: counts with
+commas, money, percents, and the dash for nothing recorded. Neither uses
+ncurses, so the numbers on the screens are unit tested.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ScreenStats</span></code> draws the lines, with a row of dots between a label and its
+value and the value right aligned. A screen that has not been built yet
+says so.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BarGraph</span></code>, a small helper that draws a horizontal bar graph, arrives with
+the Dice screen.</p></li>
+</ul>
+</section>
+<section id="statistics-future-work">
+<h4>Statistics Future Work<a class="headerlink" href="#statistics-future-work" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>A compare screen, to set two players, or two tables, side by side.</p></li>
+<li><p>Showing statistics for the roll history in progress.</p></li>
+<li><p>Saving a screen to a text file.</p></li>
+</ul>
+</section>
 </section>
 </section>
 <section id="library-general">

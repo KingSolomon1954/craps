@@ -12,11 +12,12 @@ var searchData=
   ['menupivot_9',['MenuPivot',['../classCui_1_1MenuPivot.html',1,'Cui']]],
   ['menuplacebet_10',['MenuPlaceBet',['../classCui_1_1MenuPlaceBet.html',1,'Cui']]],
   ['menuplayers_11',['MenuPlayers',['../classCui_1_1MenuPlayers.html',1,'Cui']]],
-  ['menutable_12',['MenuTable',['../classCui_1_1MenuTable.html',1,'Cui']]],
-  ['messagelog_13',['MessageLog',['../classCui_1_1MessageLog.html',1,'Cui']]],
-  ['messagerow_14',['MessageRow',['../structCui_1_1MessageRow.html',1,'Cui']]],
-  ['messagesegment_15',['MessageSegment',['../structCtrl_1_1MessageSegment.html',1,'Ctrl']]],
-  ['messagetext_16',['MessageText',['../structCui_1_1DialogMessage_1_1MessageText.html',1,'Cui::DialogMessage']]],
-  ['money_17',['Money',['../classGen_1_1Money.html',1,'Gen']]],
-  ['multilayerconfig_18',['MultiLayerConfig',['../classGen_1_1MultiLayerConfig.html',1,'Gen']]]
+  ['menustats_12',['MenuStats',['../classCui_1_1MenuStats.html',1,'Cui']]],
+  ['menutable_13',['MenuTable',['../classCui_1_1MenuTable.html',1,'Cui']]],
+  ['messagelog_14',['MessageLog',['../classCui_1_1MessageLog.html',1,'Cui']]],
+  ['messagerow_15',['MessageRow',['../structCui_1_1MessageRow.html',1,'Cui']]],
+  ['messagesegment_16',['MessageSegment',['../structCtrl_1_1MessageSegment.html',1,'Ctrl']]],
+  ['messagetext_17',['MessageText',['../structCui_1_1DialogMessage_1_1MessageText.html',1,'Cui::DialogMessage']]],
+  ['money_18',['Money',['../classGen_1_1Money.html',1,'Gen']]],
+  ['multilayerconfig_19',['MultiLayerConfig',['../classGen_1_1MultiLayerConfig.html',1,'Gen']]]
 ];

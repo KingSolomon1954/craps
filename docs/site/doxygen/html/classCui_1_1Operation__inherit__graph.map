@@ -1,35 +1,37 @@
 <map id="Cui::Operation" name="Cui::Operation">
-<area shape="rect" id="Node000001" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="5,351,120,376"/>
+<area shape="rect" id="Node000001" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="5,376,120,401"/>
 <area shape="rect" id="Node000002" href="$classCui_1_1AnimationSpeedOperation.html" title=" " alt="" coords="173,5,396,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,337,66,276,81,195,94,153,113,112,136,73,166,40,183,29,186,33,170,44,140,76,117,114,99,155,86,197,71,276,67,337"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,362,64,297,78,210,91,164,109,118,134,76,166,40,183,29,186,33,170,44,139,80,114,121,96,165,83,211,69,297,66,363"/>
 <area shape="rect" id="Node000003" href="$classCui_1_1ApplyQuickBetsOperation.html" title=" " alt="" coords="175,55,394,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="63,336,71,284,88,217,102,182,119,148,140,116,166,89,184,78,187,82,170,93,144,120,123,150,106,184,93,218,76,285,69,337"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="62,362,68,305,85,231,98,192,116,154,138,120,166,89,183,78,186,82,170,93,142,123,120,157,103,194,90,232,74,305,68,362"/>
 <area shape="rect" id="Node000004" href="$classCui_1_1AutoOddsOperation.html" title=" " alt="" coords="195,104,374,129"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="66,336,76,293,95,239,125,184,144,160,166,139,194,124,196,128,170,143,148,163,129,187,100,241,82,294,71,338"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="64,362,74,313,92,253,122,191,142,163,166,139,194,123,196,128,170,143,146,166,126,194,97,255,79,315,70,363"/>
 <area shape="rect" id="Node000007" href="$classCui_1_1BetFlagsOperation.html" title=" " alt="" coords="199,153,371,179"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="70,336,83,302,103,262,131,221,166,188,197,173,200,178,170,192,135,225,108,264,88,304,75,338"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="67,362,79,323,99,275,128,228,146,206,166,188,197,172,199,177,170,192,149,210,132,231,104,278,84,325,72,363"/>
 <area shape="rect" id="Node000008" href="$classCui_1_1BuddyFollowOperation.html" title="Pick what the buddy players do when the user player changes tables." alt="" coords="185,203,384,228"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="76,337,112,286,137,259,167,237,191,226,193,231,169,242,141,263,116,289,80,340"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="72,362,107,299,134,265,167,237,189,226,191,231,169,242,138,269,112,302,77,365"/>
 <area shape="rect" id="Node000009" href="$classCui_1_1EditQuickBetsOperation.html" title=" " alt="" coords="181,252,388,277"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="87,339,123,311,167,286,200,275,202,280,169,291,126,316,90,344"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="80,363,117,323,141,303,167,286,195,275,197,280,169,291,144,307,121,327,84,367"/>
 <area shape="rect" id="Node000012" href="$classCui_1_1ListTablesOperation.html" title="Show the tables, the one you are at marked &quot;(current)&quot;. Nothing is sent." alt="" coords="195,301,374,327"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="127,345,167,335,220,324,221,329,169,341,128,350"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="97,367,167,335,208,324,209,329,169,341,99,372"/>
 <area shape="rect" id="Node000013" href="$classCui_1_1MakeBetOperation.html" title=" " alt="" coords="199,351,371,376"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="134,361,198,361,198,366,134,366"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="134,378,198,370,199,376,135,383"/>
 <area shape="rect" id="Node000014" href="$classCui_1_1PlayerOperation.html" title=" " alt="" coords="207,400,363,425"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="132,377,169,385,225,397,224,403,167,390,131,382"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="134,394,207,402,206,407,133,399"/>
 <area shape="rect" id="Node000022" href="$classCui_1_1QuitOperation.html" title="Ask the person to confirm, then tell the Controller to terminate." alt="" coords="213,449,356,475"/>
-<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="91,383,126,410,169,434,214,449,212,454,167,439,124,415,87,387"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="101,405,169,434,214,447,213,452,167,439,99,410"/>
 <area shape="rect" id="Node000023" href="$classCui_1_1RemoveBetOperation.html" title=" " alt="" coords="189,499,380,524"/>
-<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="80,386,116,437,141,462,169,484,197,496,195,501,167,488,138,466,112,440,76,389"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="84,410,121,449,144,468,169,484,201,496,199,501,167,488,141,472,117,453,80,414"/>
 <area shape="rect" id="Node000024" href="$classCui_1_1RollHistoryFormatOperation.html" title="Pick how the roll history lists the rolls." alt="" coords="168,548,401,573"/>
-<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="75,388,88,422,108,461,135,501,170,533,193,546,190,550,166,537,131,504,104,464,83,424,70,390"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="77,413,112,474,138,506,169,533,194,545,192,550,167,538,134,510,108,477,72,415"/>
 <area shape="rect" id="Node000025" href="$classCui_1_1ShowPlayersOperation.html" title="Show the user&#39;s players, or the buddy players. Nothing is sent." alt="" coords="185,597,384,623"/>
-<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="71,389,82,432,101,485,129,538,148,562,170,583,191,595,188,600,166,587,144,566,125,541,96,487,77,433,66,390"/>
-<area shape="rect" id="Node000026" href="$classCui_1_1SwitchTableOperation.html" title=" " alt="" coords="189,647,381,672"/>
-<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="69,390,77,441,94,507,107,542,124,575,144,606,170,632,190,645,187,649,166,636,140,609,119,578,102,544,89,509,71,443,63,390"/>
-<area shape="rect" id="Node000027" href="$classCui_1_1UndoBetOperation.html" title=" " alt="" coords="199,696,370,721"/>
-<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="67,390,71,450,86,530,99,572,117,613,140,650,170,683,200,700,198,704,166,687,136,653,113,615,94,574,81,531,66,451,62,390"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="73,414,85,452,104,498,132,544,150,565,170,583,191,595,189,599,166,587,146,569,128,547,100,501,80,454,68,416"/>
+<area shape="rect" id="Node000026" href="$classCui_1_1ShowStatsOperation.html" title=" " alt="" coords="193,647,376,672"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="70,415,79,462,97,521,127,582,146,609,170,632,194,646,192,651,166,636,142,612,122,584,92,523,74,464,65,416"/>
+<area shape="rect" id="Node000027" href="$classCui_1_1SwitchTableOperation.html" title=" " alt="" coords="189,696,381,721"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="68,415,74,471,90,543,103,581,121,618,143,652,170,681,190,694,187,699,166,685,138,655,116,621,98,583,85,545,69,472,62,415"/>
+<area shape="rect" id="Node000028" href="$classCui_1_1UndoBetOperation.html" title=" " alt="" coords="199,745,370,771"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="66,415,69,480,83,566,96,611,114,656,139,697,170,732,200,749,197,754,166,736,134,700,110,658,91,613,78,567,64,480,61,415"/>
 <area shape="rect" id="Node000005" href="$classCui_1_1ConfigureAutoOddsOperation.html" title=" " alt="" coords="449,92,689,117"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="388,110,449,107,449,112,388,115"/>
 <area shape="rect" id="Node000006" href="$classCui_1_1SetAutoOddsOperation.html" title=" " alt="" coords="470,141,669,167"/>

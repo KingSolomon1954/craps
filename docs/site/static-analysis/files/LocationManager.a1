@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="12955994740373164244">
+<analyzerinfo hash="4738627372387923957">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_TRACE"/>
     <functioncall functionName="LocationManager"/>

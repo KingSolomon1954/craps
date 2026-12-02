@@ -67,6 +67,7 @@ var searchData=
   ['exact_64',['Exact',['../structCraps_1_1TableRules.html#aad6d4556e8922496865bf06aa77fb994a1649aed298f99d587e2eb30c1db5946b',1,'Craps::TableRules']]],
   ['existserror_65',['ExistsError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdac1d980244742aee6961417851cb74935',1,'Gen::ErrorPass']]],
   ['expandbetname_66',['expandBetName',['../classCraps_1_1BetStats.html#a96843712fa84868fab7249fbc542a32b',1,'Craps::BetStats']]],
-  ['exportresolved_67',['exportResolved',['../classGen_1_1MultiLayerConfig.html#ab0ef0f46e9cceeaa1a51c697f938bf2f',1,'Gen::MultiLayerConfig::exportResolved() const'],['../classGen_1_1MultiLayerConfig.html#ad633c85b7c68f86a531f894a23d605e2',1,'Gen::MultiLayerConfig::exportResolved() const']]],
-  ['extensible_20with_20application_20domain_20error_20names_20and_20types_68',['Extensible with application domain error names and types.',['../classGen_1_1ErrorPass.html#autotoc_md2',1,'']]]
+  ['expected_67',['expected',['../structCui_1_1StatsBar.html#a4a935a8fc10a35f9b0161925a2280363',1,'Cui::StatsBar']]],
+  ['exportresolved_68',['exportResolved',['../classGen_1_1MultiLayerConfig.html#ab0ef0f46e9cceeaa1a51c697f938bf2f',1,'Gen::MultiLayerConfig::exportResolved() const'],['../classGen_1_1MultiLayerConfig.html#ad633c85b7c68f86a531f894a23d605e2',1,'Gen::MultiLayerConfig::exportResolved() const']]],
+  ['extensible_20with_20application_20domain_20error_20names_20and_20types_69',['Extensible with application domain error names and types.',['../classGen_1_1ErrorPass.html#autotoc_md2',1,'']]]
 ];

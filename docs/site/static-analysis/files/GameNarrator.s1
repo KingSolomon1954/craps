@@ -1,0 +1,4 @@
+name call:[readPlayerRoster]
+isBuddy call:[readPlayerRoster]
+buddiesAtTable call:[readPlayerRoster]
+tableName call:[readTableName] noreturn:[readTableName]

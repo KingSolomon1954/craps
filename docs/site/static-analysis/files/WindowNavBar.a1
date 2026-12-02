@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="15585362656191966653">
+<analyzerinfo hash="3291340902410432809">
   <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="Feedback"/>
+    <functioncall functionName="GameMessage"/>
     <functioncall functionName="LOG_TRACE"/>
     <functioncall functionName="PanelBase"/>
     <functioncall functionName="WindowNavBar"/>
@@ -12,9 +14,12 @@
     <functioncall functionName="doQuit"/>
     <functioncall functionName="doStats"/>
     <functioncall functionName="doView"/>
+    <functioncall functionName="draw"/>
     <functioncall functionName="drawStaticContent"/>
     <functioncall functionName="false"/>
     <functioncall functionName="instance"/>
+    <functioncall functionName="isActiveSurface"/>
+    <functioncall functionName="isAnimating"/>
     <functioncall functionName="mvwprintw"/>
     <functioncall functionName="navHeight"/>
     <functioncall functionName="navLeftCol"/>
@@ -22,7 +27,9 @@
     <functioncall functionName="navWidth"/>
     <functioncall functionName="newWindow"/>
     <functioncall functionName="pWin_"/>
+    <functioncall functionName="plain"/>
     <functioncall functionName="populate"/>
+    <functioncall functionName="post"/>
     <functioncall functionName="pushSurface"/>
     <functioncall functionName="transfer"/>
     <functioncall functionName="true"/>

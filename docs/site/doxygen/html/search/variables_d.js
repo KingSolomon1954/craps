@@ -13,5 +13,6 @@ var searchData=
   ['oddsworld_10',['oddsWorld',['../classCraps_1_1OddsTables.html#ac26773038f1c652b5711a2b55032f9d3',1,'Craps::OddsTables']]],
   ['ok_11',['ok',['../structCtrl_1_1RspManagePlayer.html#a5e3e8fc30354fd441e271a7e1cef1c36',1,'Ctrl::RspManagePlayer']]],
   ['operationresult_5f_12',['operationResult_',['../classCui_1_1SurfaceBase.html#a22d107ae7ed1f35a1c958ffe57a8d19f',1,'Cui::SurfaceBase']]],
-  ['outcomes_13',['outcomes',['../structCtrl_1_1BetExecutor_1_1Result.html#a08acdcf448ebbe7d9f8411c4cfffd4d0',1,'Ctrl::BetExecutor::Result']]]
+  ['originalstartbalance_13',['originalStartBalance',['../structCtrl_1_1PlayerStatsSnapshot.html#ab9fe3649cbd48236364595fafae93bd8',1,'Ctrl::PlayerStatsSnapshot::originalStartBalance'],['../structCtrl_1_1TableStatsSnapshot.html#a2cb1c4a9181f301f333a07a3543ecccb',1,'Ctrl::TableStatsSnapshot::originalStartBalance']]],
+  ['outcomes_14',['outcomes',['../structCtrl_1_1BetExecutor_1_1Result.html#a08acdcf448ebbe7d9f8411c4cfffd4d0',1,'Ctrl::BetExecutor::Result']]]
 ];

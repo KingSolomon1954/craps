@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="16912119066219905339">
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:20:6" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="20" col="42" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:21:6" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="21" col="42" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:23:13" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="23" col="47" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:24:13" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="24" col="47" value="0"/>
+  </FileInfo>
+  <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="isUserKind" lineNumber="20"/>
+    <functiondecl functionName="isBuddyKind" lineNumber="21"/>
+    <functiondecl functionName="userNote" lineNumber="23"/>
+    <functiondecl functionName="buddyNote" lineNumber="24"/>
+    <functiondecl functionName="otherUserPlayer" lineNumber="27"/>
+    <functioncall functionName="BetId"/>
+    <functioncall functionName="BuddyJoins"/>
+    <functioncall functionName="BuddyLeaves"/>
+    <functioncall functionName="Create"/>
+    <functioncall functionName="Delete"/>
+    <functioncall functionName="Feedback"/>
+    <functioncall functionName="GameMessage"/>
+    <functioncall functionName="Item"/>
+    <functioncall functionName="MaxDescriptionLength"/>
+    <functioncall functionName="MaxNameLength"/>
+    <functioncall functionName="PlayerId"/>
+    <functioncall functionName="Rename"/>
+    <functioncall functionName="Show"/>
+    <functioncall functionName="askConfirmation"/>
+    <functioncall functionName="askDescription"/>
+    <functioncall functionName="askName"/>
+    <functioncall functionName="askText"/>
+    <functioncall functionName="askingDescription_"/>
+    <functioncall functionName="awaitResponse"/>
+    <functioncall functionName="buddyNote"/>
+    <functioncall functionName="checkDescription"/>
+    <functioncall functionName="checkName"/>
+    <functioncall functionName="clear"/>
+    <functioncall functionName="draw"/>
+    <functioncall functionName="empty"/>
+    <functioncall functionName="failureName"/>
+    <functioncall functionName="finish"/>
+    <functioncall functionName="finishAtRoot"/>
+    <functioncall functionName="getUserPlayerId"/>
+    <functioncall functionName="instance"/>
+    <functioncall functionName="isBuddyKind"/>
+    <functioncall functionName="isUserKind"/>
+    <functioncall functionName="move"/>
+    <functioncall functionName="name_"/>
+    <functioncall functionName="noteFor"/>
+    <functioncall functionName="onManaged"/>
+    <functioncall functionName="onPicked"/>
+    <functioncall functionName="onPlayerJoined"/>
+    <functioncall functionName="onPlayerLeft"/>
+    <functioncall functionName="otherUserPlayer"/>
+    <functioncall functionName="pickFrom"/>
+    <functioncall functionName="plain"/>
+    <functioncall functionName="player"/>
+    <functioncall functionName="playerId_"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="readPlayerNumBetsOnTable"/>
+    <functioncall functionName="readPlayerRoster"/>
+    <functioncall functionName="reqManagePlayer"/>
+    <functioncall functionName="reqSwitchPlayer"/>
+    <functioncall functionName="sameIgnoringCase"/>
+    <functioncall functionName="say"/>
+    <functioncall functionName="sayManaged"/>
+    <functioncall functionName="sendManage"/>
+    <functioncall functionName="sendSwitch"/>
+    <functioncall functionName="showError"/>
+    <functioncall functionName="showNothingToPick"/>
+    <functioncall functionName="showNotice"/>
+    <functioncall functionName="string"/>
+    <functioncall functionName="subjectName_"/>
+    <functioncall functionName="targetId_"/>
+    <functioncall functionName="targetName_"/>
+    <functioncall functionName="title"/>
+    <functioncall functionName="to_string"/>
+    <functioncall functionName="trimmed"/>
+    <functioncall functionName="true"/>
+    <functioncall functionName="userNote"/>
+    <functioncall functionName="wants"/>
+  </FileInfo>
+</analyzerinfo>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="11025942661628825241">
+  <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="describe" lineNumber="20"/>
+    <functiondecl functionName="label" lineNumber="32"/>
+    <functiondecl functionName="describe" lineNumber="44"/>
+    <functiondecl functionName="label" lineNumber="57"/>
+    <functiondecl functionName="sample" lineNumber="65"/>
+    <functioncall functionName="AllAnimationSpeeds"/>
+    <functioncall functionName="AllBuddyFollows"/>
+    <functioncall functionName="AllRollHistoryFormats"/>
+    <functioncall functionName="BetId"/>
+    <functioncall functionName="Feedback"/>
+    <functioncall functionName="GameMessage"/>
+    <functioncall functionName="Item"/>
+    <functioncall functionName="describe"/>
+    <functioncall functionName="finish"/>
+    <functioncall functionName="info"/>
+    <functioncall functionName="instance"/>
+    <functioncall functionName="label"/>
+    <functioncall functionName="move"/>
+    <functioncall functionName="pickFrom"/>
+    <functioncall functionName="plain"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="readAnimationSpeed"/>
+    <functioncall functionName="readBuddyFollow"/>
+    <functioncall functionName="readRollHistoryFormat"/>
+    <functioncall functionName="reqSetAnimationSpeed"/>
+    <functioncall functionName="reqSetBuddyFollow"/>
+    <functioncall functionName="reqSetRollHistoryFormat"/>
+    <functioncall functionName="sample"/>
+    <functioncall functionName="say"/>
+    <functioncall functionName="size"/>
+    <functioncall functionName="toString"/>
+    <functioncall functionName="toupper"/>
+  </FileInfo>
+</analyzerinfo>
