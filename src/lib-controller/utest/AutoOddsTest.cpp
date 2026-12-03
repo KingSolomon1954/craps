@@ -125,7 +125,7 @@ TEST_CASE("AutoOdds: an exact amount is placed as is")
 TEST_CASE("AutoOdds: setting and clearing multiples")
 {
     AutoOdds a;
-    CHECK_FALSE(a.enabled());
+    CHECK(a.enabled());       // On by default
     CHECK_FALSE(a.anySet());
 
     CHECK(a.setMultiple(BetName::PassLine, 6, 5).empty());
@@ -291,7 +291,7 @@ TEST_CASE("AutoOdds: fromYAML is forgiving")
     a.setMultiple(BetName::Come, 6, 2);
 
     a.fromYAML(YAML::Node());
-    CHECK_FALSE(a.enabled());
+    CHECK(a.enabled());       // Back to the default, on
     CHECK_FALSE(a.anySet());
 
     a.fromYAML(YAML::Load("[1, 2]"));

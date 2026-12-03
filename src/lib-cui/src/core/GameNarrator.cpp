@@ -112,6 +112,7 @@ void
 GameNarrator::onBetMade(const Ctrl::UslBetMade& ev)
 {
     odds_[ev.betId] = ev.oddsAmount;
+    pivots_[ev.betId] = ev.pivot;
     if (tallyThisBuddy(ev.playerId)) return;
 
     GameMessage m(roster_.isBuddy(ev.playerId) ? MessageCategory::Buddy
@@ -131,6 +132,16 @@ GameNarrator::onBetChanged(const Ctrl::UslBetChanged& ev)
 {
     const Gen::Money before = odds_.contains(ev.betId) ? odds_[ev.betId] : 0;
     odds_[ev.betId] = ev.oddsAmount;
+
+    // A Come bet that goes to its number while the dice are in play
+    const unsigned pivotBefore = pivots_.contains(ev.betId) ? pivots_[ev.betId] : 0;
+    pivots_[ev.betId] = ev.pivot;
+    if (inRoll_ && pivotBefore == 0 && ev.pivot != 0 &&
+        (ev.betName == BetName::Come || ev.betName == BetName::DontCome))
+    {
+        moved_.push_back({ev.playerId, ev.betName, ev.pivot});
+        return;
+    }
     if (tallyThisBuddy(ev.playerId)) return;
 
     GameMessage m(roster_.isBuddy(ev.playerId) ? MessageCategory::Buddy
@@ -161,10 +172,12 @@ void
 GameNarrator::onBetRemoved(const Ctrl::UslBetRemoved& ev)
 {
     odds_.erase(ev.betId);
+    const unsigned pivot = pivots_.contains(ev.betId) ? pivots_[ev.betId] : 0;
+    pivots_.erase(ev.betId);
 
     if (inRoll_)
     {
-        gone_.push_back({ev.playerId, ev.betName, 0});
+        gone_.push_back({ev.playerId, ev.betId, ev.betName, pivot});
         return;
     }
     if (roster_.isBuddy(ev.playerId) &&
@@ -194,6 +207,9 @@ GameNarrator::resultFor(const Craps::PlayerId& id)
 void
 GameNarrator::onBetResolved(const Ctrl::UslBetResolved& ev)
 {
+    if (ev.amountWin > 0 && ev.amountLose == 0)       outcomes_[ev.betId] = Outcome::Won;
+    else if (ev.amountLose > 0 && ev.amountWin == 0)  outcomes_[ev.betId] = Outcome::Lost;
+
     auto& r = resultFor(ev.playerId);
     r.won        += ev.amountWin;
     r.lost       += ev.amountLose;
@@ -258,16 +274,41 @@ GameNarrator::flushRoll()
 
     if (!sevenOut_)
     {
+        // A Come bet that went to its number leaves the Come box vacant
+        for (const auto& mv : moved_)
+        {
+            if (roster_.isBuddy(mv.id) &&
+                roster_.buddiesAtTable() > MaxBuddiesListed)
+                continue;
+            const std::string box = betLabel(mv.betName, 0);
+            GameMessage m(roster_.isBuddy(mv.id) ? MessageCategory::Buddy
+                                                 : MessageCategory::Bet);
+            m.player(mv.id, roster_.name(mv.id))
+             .plain("'s ").info(box)
+             .plain(" bet moved to the " + std::to_string(mv.pivot) +
+                    ", " + box + " is vacant");
+            post(m);
+        }
+
         for (const auto& g : gone_)
         {
             if (roster_.isBuddy(g.id) &&
                 roster_.buddiesAtTable() > MaxBuddiesListed)
                 continue;
+            const auto it = outcomes_.find(g.betId);
+            const std::string verb =
+                (it == outcomes_.end())          ? "is gone"
+                : (it->second == Outcome::Won)   ? "won" : "lost";
+            const bool isCome = g.betName == BetName::Come ||
+                                g.betName == BetName::DontCome;
             GameMessage m(roster_.isBuddy(g.id) ? MessageCategory::Buddy
                                                 : MessageCategory::Bet);
             m.player(g.id, roster_.name(g.id))
              .plain("'s ").info(betLabel(g.betName, g.pivot))
-             .plain(" bet is gone");
+             .plain(" bet " + verb);
+            // Won or lost on its first roll: the Come box is empty again
+            if (isCome && g.pivot == 0)
+                m.plain(", " + betLabel(g.betName, 0) + " is vacant");
             post(m);
         }
     }
@@ -304,6 +345,8 @@ GameNarrator::flushRoll()
 
     tableLines_.clear();
     gone_.clear();
+    moved_.clear();
+    outcomes_.clear();
     results_.clear();
     shooterLines_.clear();
     recordLines_.clear();

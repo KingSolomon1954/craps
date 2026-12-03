@@ -21,6 +21,7 @@ add_library(controller STATIC
     src/BetExecutor.cpp
     src/BetSpec.cpp
     src/BuddyBrain.cpp
+    src/BuddyRunner.cpp
     src/Strategy.cpp
     src/CrapsReaders.cpp
     src/EventHandler.cpp

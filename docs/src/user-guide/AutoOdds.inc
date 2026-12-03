@@ -5,7 +5,9 @@ AutoOdds
 
 AutoOdds puts odds behind your contract bets for you. You say what odds you
 want for each kind of bet and each point, and after each roll AutoOdds places
-them. The odds are your money, so AutoOdds is off until you turn it on.
+them. AutoOdds is on for a new player, but it only acts on the bets you have
+settings for, so nothing happens until you set some. You can turn it off
+with the switch in the Configure menu.
 
 What you can set
 ----------------
@@ -43,7 +45,7 @@ typed, in dollars. If you have typed nothing or 0, it is unset. Pressing
 ``a`` does not place the bet. You can press Enter afterwards to place the
 odds you typed.
 
-If AutoOdds is off, the notice reminds you to turn it on.
+If you have turned AutoOdds off, the notice reminds you to turn it on.
 
 When it acts
 ------------

@@ -130,7 +130,7 @@ public:
 private:
     using Key = std::pair<BetName, unsigned>;
 
-    bool                    enabled_ = false;
+    bool                    enabled_ = true;
     std::map<Key, Setting>  settings_;
     std::set<unsigned>      handled_;
 };

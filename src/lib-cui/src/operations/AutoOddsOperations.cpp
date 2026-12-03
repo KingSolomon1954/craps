@@ -4,6 +4,7 @@
 //
 //----------------------------------------------------------------
 
+#include <sstream>
 #include <cui/operations/AutoOddsOperations.h>
 #include <cui/core/CuiSender.h>
 #include <cui/managers/CarrierBet.h>
@@ -54,8 +55,13 @@ AutoOddsOperation::onRspEditAutoOdds(const Ctrl::RspEditAutoOdds& rsp)
     }
 
     finish();
-    say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
-            .plain(rsp.message));           // Also redraws the status line
+    // One line per message line: a newline inside a line garbles the
+    // Message area. The last say() also redraws the status line.
+    std::istringstream lines(rsp.message);
+    for (std::string line; std::getline(lines, line); )
+    {
+        say(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback).plain(line));
+    }
     showNotice("AutoOdds", rsp.message);
 }
 

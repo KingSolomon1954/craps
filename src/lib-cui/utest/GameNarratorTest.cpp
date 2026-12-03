@@ -44,7 +44,7 @@ Ctrl::UslBetMade made(const std::string& who, Gen::Money amt, BetName b,
                       unsigned pivot = 0, Gen::Money odds = 0)
 {
     Ctrl::UslBetMade ev;
-    ev.playerId = who; ev.betName = b; ev.contractAmount = amt;
+    ev.playerId = who; ev.betId = 0; ev.betName = b; ev.contractAmount = amt;
     ev.pivot = pivot; ev.oddsAmount = odds;
     return ev;
 }
@@ -58,10 +58,28 @@ Ctrl::UslBetResolved resolved(const std::string& who, Gen::Money win,
     return ev;
 }
 
-Ctrl::UslBetRemoved removed(const std::string& who, BetName b)
+Ctrl::UslBetRemoved removed(const std::string& who, BetName b,
+                            Craps::BetId id = 0)
 {
     Ctrl::UslBetRemoved ev;
-    ev.playerId = who; ev.betName = b;
+    ev.playerId = who; ev.betName = b; ev.betId = id;
+    return ev;
+}
+
+Ctrl::UslBetChanged changed(const std::string& who, BetName b,
+                            Craps::BetId id, unsigned pivot, Gen::Money amt = 5)
+{
+    Ctrl::UslBetChanged ev;
+    ev.playerId = who; ev.betName = b; ev.betId = id;
+    ev.pivot = pivot; ev.contractAmount = amt;
+    return ev;
+}
+
+Ctrl::UslBetResolved resolvedBet(const std::string& who, Craps::BetId id,
+                                 Gen::Money win, Gen::Money lose)
+{
+    Ctrl::UslBetResolved ev;
+    ev.playerId = who; ev.betId = id; ev.amountWin = win; ev.amountLose = lose;
     return ev;
 }
 
@@ -168,8 +186,66 @@ TEST_CASE("Narrator: bets taken by the table are gone, not taken down")
 
     REQUIRE(f.out.size() == 3);
     CHECK(f.line(0) == "Point is 6");
-    CHECK(f.line(1) == "Alice's Any711 bet is gone");
+    CHECK(f.line(1) == "Alice's Any711 bet lost");
     CHECK(f.line(2) == "Alice lost $5");
+}
+
+TEST_CASE("Narrator: a bet with no decision on record is simply gone")
+{
+    Fixture f;
+    f.narrator.onBettingClosed();
+    f.narrator.onBetRemoved(removed("Alice", BetName::Field, 9));
+    f.narrator.onBettingOpened();
+    REQUIRE(f.out.size() == 1);
+    CHECK(f.line(0) == "Alice's Field bet is gone");
+}
+
+TEST_CASE("Narrator: a Come bet that goes to its number")
+{
+    Fixture f;
+    f.narrator.onBetMade(made("Alice", 5, BetName::Come));      // betId 0
+    f.out.clear();
+    f.narrator.onBettingClosed();
+    f.narrator.onBetChanged(changed("Alice", BetName::Come, 0, 5));
+    f.narrator.onBettingOpened();
+    REQUIRE(f.out.size() == 1);
+    CHECK(f.line(0) == "Alice's Come bet moved to the 5, Come is vacant");
+}
+
+TEST_CASE("Narrator: a Come bet that wins or loses on its first roll")
+{
+    Fixture f;
+    f.narrator.onBetMade(made("Alice", 5, BetName::Come));
+    f.out.clear();
+    f.narrator.onBettingClosed();
+    f.narrator.onBetResolved(resolvedBet("Alice", 0, 5, 0));
+    f.narrator.onBetRemoved(removed("Alice", BetName::Come, 0));
+    f.narrator.onBettingOpened();
+    REQUIRE(f.out.size() >= 1);
+    CHECK(f.line(0) == "Alice's Come bet won, Come is vacant");
+
+    Fixture g;
+    g.narrator.onBetMade(made("Alice", 5, BetName::DontCome));
+    g.out.clear();
+    g.narrator.onBettingClosed();
+    g.narrator.onBetResolved(resolvedBet("Alice", 0, 0, 5));
+    g.narrator.onBetRemoved(removed("Alice", BetName::DontCome, 0));
+    g.narrator.onBettingOpened();
+    REQUIRE(g.out.size() >= 1);
+    CHECK(g.line(0) == "Alice's DontCome bet lost, DontCome is vacant");
+}
+
+TEST_CASE("Narrator: a Come bet on its number that wins or loses")
+{
+    Fixture f;
+    f.narrator.onBetMade(made("Alice", 5, BetName::Come, 9));
+    f.out.clear();
+    f.narrator.onBettingClosed();
+    f.narrator.onBetResolved(resolvedBet("Alice", 0, 5, 0));
+    f.narrator.onBetRemoved(removed("Alice", BetName::Come, 0));
+    f.narrator.onBettingOpened();
+    REQUIRE(f.out.size() >= 1);
+    CHECK(f.line(0) == "Alice's Come 9 bet won");
 }
 
 TEST_CASE("Narrator: a bet the player removes is taken down")

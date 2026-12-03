@@ -4,6 +4,7 @@
 //
 //----------------------------------------------------------------
 
+#include <controller/BuddyBrain.h>
 #include <controller/PlayerPrefs.h>
 #include <controller/Strategy.h>
 #include <doctest/doctest.h>
@@ -154,3 +155,70 @@ TEST_CASE("PlayerPrefs: Automation is saved only when used, and round trips")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("PlayerPrefs: YourMajesty's habits play out")
+{
+    PlayerPrefs p;
+    p.fromYAML(YAML::Load(R"(
+LastFills: []
+AutoOdds:
+  enabled: true
+  multiples:
+    DontPass: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+    DontCome: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+Automation:
+  playing: true
+  plans:
+    - name: DontLine
+      bets:
+        - { betName: DontPass, amount: 5u }
+        - { betName: Any711, amount: 1u }
+    - name: DontComeBet
+      bets:
+        - { betName: DontCome, amount: 5u }
+  rules:
+    - { trigger: ComeOut, action: { plan: DontLine } }
+    - { trigger: PointOn, action: { plan: DontComeBet } }
+    - { trigger: EveryRoll, action: { autoOdds: true } }
+)"));
+    REQUIRE(p.automation().rules.size() == 3);
+    CHECK(p.autoOdds().setting(BetName::DontCome, 8).maxOdds);
+
+    auto lim = [](BetName b, unsigned, bool isOdds)
+    {
+        Craps::BetAmountLimits l;
+        l.minimum   = (b == BetName::Any711 || isOdds) ? 1 : 5;
+        l.maximum   = isOdds ? 100 : 500;
+        l.increment = 1;
+        return l;
+    };
+    BuddyRng rng(1);
+
+    BuddyContext c;
+    c.event     = Trigger::ComeOut;
+    c.balance   = 1000;
+    c.limitsFor = lim;
+    auto d = decide(p.automation(), p.autoOdds(), c, rng);
+    REQUIRE(d.specs.size() == 2);
+    CHECK(d.specs[0].betName == BetName::DontPass);
+    CHECK(d.specs[0].amount == 25);
+    CHECK(d.specs[1].betName == BetName::Any711);
+    CHECK(d.specs[1].amount == 1);
+
+    c.event = Trigger::PointOn;
+    AutoOdds::Candidate cand;
+    cand.betId    = 7;
+    cand.betName  = BetName::DontPass;
+    cand.pivot    = 6;
+    cand.contract = 25;
+    cand.limits   = lim(BetName::DontPass, 6, true);
+    c.candidates.push_back(cand);
+    d = decide(p.automation(), p.autoOdds(), c, rng);
+    REQUIRE(d.specs.size() == 2);
+    CHECK(d.specs[0].betName == BetName::DontCome);
+    CHECK(d.specs[0].amount == 25);
+    CHECK(d.specs[1].isOdds);
+    CHECK(d.specs[1].amount == 100);
+}

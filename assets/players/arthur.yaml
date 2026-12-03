@@ -1272,3 +1272,26 @@ Player:
 Prefs:
   LastFills:
     []
+  AutoOdds:
+    enabled: true
+    multiples:
+      PassLine: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+      Come: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+  Automation:
+    playing: true
+    plans:
+      - name: Line
+        bets:
+          - { betName: PassLine, amount: 5u }
+      - name: ComeBet
+        bets:
+          - { betName: Come, amount: 5u }
+      - name: PlaceInside
+        bets:
+          - { betName: Place, pivot: 6, amount: 2u }
+          - { betName: Place, pivot: 8, amount: 2u }
+    rules:
+      - { trigger: ComeOut, action: { plan: Line } }
+      - { trigger: PointOn, maxBets: 8, action: { plan: ComeBet } }
+      - { trigger: PointOn, action: { plan: PlaceInside } }
+      - { trigger: EveryRoll, action: { autoOdds: true } }

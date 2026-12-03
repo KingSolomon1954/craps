@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/BuddyRunner.h>
 #include <controller/GameEvents.h>
 #include <craps/CrapsTypes.h>
 
@@ -38,6 +39,7 @@ private:
     void onReqEditQuickBets(const Ctrl::ReqEditQuickBets& ev) const;
     void onReqEditAutoOdds(const Ctrl::ReqEditAutoOdds& ev) const;
     void onUslBettingOpened(const Ctrl::UslBettingOpened& ev) const;
+    void runUserAutoOdds() const;
     void onReqRollDice (const Ctrl::ReqRollDice& ev)      const;
     void onReqSetAnimationSpeed(const Ctrl::ReqSetAnimationSpeed& ev) const;
     void onReqSetRollHistoryFormat(const Ctrl::ReqSetRollHistoryFormat& ev) const;
@@ -48,6 +50,8 @@ private:
     void onReqTerminate(const Ctrl::ReqTerminate& ev)     const;
     void setLastFill(const Craps::PlayerId& playerId,
                      const Craps::CrapsBet& bet, bool isOddsBet) const;
+
+    mutable BuddyRunner buddyRunner_;
 };
 
 /*-----------------------------------------------------------*//**
@@ -65,6 +69,8 @@ Has these responsibilities:
 @li Also listens for certain events from the Model/Craps that
     lib-controller needs to handle itself, e.g. UslHouseLowOnFunds.
 @li Takes various actions depending on the Craps event.
+@li When betting opens, runs the user's AutoOdds and then lets the buddies
+    bet by their strategies (BuddyRunner).
 */
 
 } // namespace Ctrl

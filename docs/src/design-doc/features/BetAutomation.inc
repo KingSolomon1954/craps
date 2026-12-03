@@ -194,7 +194,8 @@ on the kind of bet and the point it is on.
   Configuration menu offers that as a preset and can also set one multiple
   for every point of a bet type.
 * **Master switch.** There is one on and off switch for each player, so
-  AutoOdds can be paused without losing the table of multiples. When it is on,
+  AutoOdds can be paused without losing the table of multiples. It is on by
+  default, since it acts only on bets that have a setting. When it is on,
   the View shows a visible indicator, and each automatic placement is
   reported in the Message area, since the feature spends the player's money
   unprompted.
@@ -248,8 +249,9 @@ As built:
 Buddy Automation
 ^^^^^^^^^^^^^^^^
 
-The full specification is ``etc/BuddyAutomationSpec.md``. What is built is
-the pure core; buddies do not bet yet.
+The full specification is ``etc/BuddyAutomationSpec.md``. Built so far:
+the pure core and buddies that bet. Pause rules, the settings menus and
+automatic rolling are still to come.
 
 * A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
   is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
@@ -279,12 +281,25 @@ the pure core; buddies do not bet yet.
   bet on the same spot replaces an earlier one.
 * The random numbers for buddies are separate from the dice, so buddy
   behavior never changes the rolls.
-* Still to build: ``EventHandler`` runs ``decide()`` for every buddy at the
-  same ``UslBettingOpened`` and applies the specs through ``BetExecutor``
-  after the user's AutoOdds, in seat order; later come the pause rules,
-  automatic rolling and progressions.
-* A buddy's undo stack is never used. It is cleared at each roll as every
-  stack is, so it cannot grow.
+* ``BuddyRunner`` is the thin part that touches the game. When betting
+  opens, ``EventHandler`` runs the user's AutoOdds and then
+  ``BuddyRunner::onBettingOpened()``. For each buddy at the table, in seat
+  order, whose strategy is playing, it builds the ``BuddyContext`` (who is
+  shooting, balance, session net, bets up, the AutoOdds candidates when the
+  buddy's AutoOdds is on, and the table's limits for a bet), calls
+  ``decide()``, takes bets down if asked, and applies the specs through
+  ``BetExecutor``. The bet events then reach the Message area through the
+  narrator like any other bets, so the runner adds only what the events do
+  not say: that a buddy has reached a stop-win or stop-loss, said once.
+  Anything refused, e.g. for lack of funds, goes to the log.
+* Betting opens with no event at the start of a game and when a buddy joins,
+  so ``beforeRoll()``, called from the roll request, lets any buddy that has
+  not had its turn in this betting round bet then.
+* The ``Joined`` trigger is read from the file but is not used yet.
+* Buddy bets are not LastFill entries and a buddy's undo stack is never
+  used.
+* Still to build: the pause rules, the Configure and Control menus for
+  buddies, automatic rolling with its countdown, and progressions.
 
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^

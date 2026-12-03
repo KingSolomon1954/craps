@@ -382,7 +382,7 @@ AutoOdds::toYAML() const
 void
 AutoOdds::fromYAML(const YAML::Node& node)
 {
-    enabled_ = false;
+    enabled_ = true;                // On unless the file says otherwise
     settings_.clear();
     handled_.clear();
 
@@ -405,7 +405,7 @@ AutoOdds::fromYAML(const YAML::Node& node)
     }
     catch (const std::exception&)
     {
-        LOG_WARN("AutoOdds: bad 'enabled'; leaving it off");
+        LOG_WARN("AutoOdds: bad 'enabled'; leaving it on");
     }
 
     const YAML::Node mult = node["multiples"];

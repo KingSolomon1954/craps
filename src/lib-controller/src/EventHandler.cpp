@@ -6,6 +6,7 @@
 
 #include <controller/AutoOdds.h>
 #include <controller/BetExecutor.h>
+#include <controller/BuddyRunner.h>
 #include <controller/ConfigManager.h>
 #include <controller/EventHandler.h>
 #include <controller/GameEvents.h>
@@ -425,15 +426,28 @@ EventHandler::onReqEditAutoOdds(const Ctrl::ReqEditAutoOdds& ev) const
 
 //----------------------------------------------------------------
 //
-// Betting has reopened, so the point and Come bets are settled. If the
-// user player has AutoOdds on, put odds on the bets that have a point and
-// no odds yet. Bets are tried once; see AutoOdds::plan(). One undo group.
+// Betting has reopened, so the point and Come bets are settled. First the
+// user's AutoOdds, then each buddy bets by its strategy.
 //
 void
 EventHandler::onUslBettingOpened(const Ctrl::UslBettingOpened& ev) const
 {
     (void)ev;
-    const std::string fname("EventHandler::onUslBettingOpened(): ");
+    runUserAutoOdds();
+    buddyRunner_.onBettingOpened();     // after the user's, in seat order
+}
+
+//----------------------------------------------------------------
+
+//
+// If the user player has AutoOdds on, put odds on the bets that have a
+// point and no odds yet. Bets are tried once; see AutoOdds::plan().
+// One undo group.
+//
+void
+EventHandler::runUserAutoOdds() const
+{
+    const std::string fname("EventHandler::runUserAutoOdds(): ");
     LOG_TRACE("Entered " + fname);
 
     if (Gbl::pTable == nullptr || !Gbl::pTable->isBettingOpen())
@@ -454,23 +468,7 @@ EventHandler::onUslBettingOpened(const Ctrl::UslBettingOpened& ev) const
         return;
     }
 
-    std::vector<AutoOdds::Candidate> candidates;
-    for (const auto& bet : pPlayer->getBets())
-    {
-        if (!AutoOdds::isOddsBetName(bet->betName()))
-        {
-            continue;
-        }
-        AutoOdds::Candidate c;
-        c.betId    = bet->betId();
-        c.betName  = bet->betName();
-        c.pivot    = bet->pivot();
-        c.contract = bet->contractAmount();
-        c.odds     = bet->oddsAmount();
-        c.limits   = Gbl::pTable->getBetAmountLimits(
-                         c.betName, c.pivot, true, c.contract);
-        candidates.push_back(c);
-    }
+    const auto candidates = oddsCandidates(*pPlayer);
 
     const auto plan = prefs->autoOdds().plan(candidates);
     if (plan.specs.empty() && plan.skipped.empty())
@@ -873,6 +871,7 @@ void
 EventHandler::onReqRollDice(const Ctrl::ReqRollDice& ev) const
 {
     LOG_TRACE("Entered Controller::EventHandler::onReqRollDice()");
+    buddyRunner_.beforeRoll();              // Buddies that have not bet yet
     UndoManager::instance().clear();        // Bets are about to be decided
     Gbl::pTable->rollDice();
     

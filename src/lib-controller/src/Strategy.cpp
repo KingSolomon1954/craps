@@ -74,7 +74,7 @@ UnitBet::parseAmount(const std::string& raw, unsigned& units, Gen::Money& dollar
 //----------------------------------------------------------------
 
 std::string
-Ctrl::toString(Trigger t)
+Ctrl::triggerToString(Trigger t)
 {
     switch (t)
     {
@@ -89,7 +89,7 @@ Ctrl::toString(Trigger t)
 //----------------------------------------------------------------
 
 std::string
-Ctrl::toString(ShooterIs s)
+Ctrl::shooterToString(ShooterIs s)
 {
     switch (s)
     {
@@ -108,7 +108,7 @@ Ctrl::parseTrigger(const std::string& text)
     const std::string t = lower(text);
     for (Trigger v : {Trigger::ComeOut, Trigger::PointOn, Trigger::EveryRoll, Trigger::Joined})
     {
-        if (lower(toString(v)) == t) return v;
+        if (lower(triggerToString(v)) == t) return v;
     }
     return std::nullopt;
 }
@@ -121,7 +121,7 @@ Ctrl::parseShooterIs(const std::string& text)
     const std::string t = lower(text);
     for (ShooterIs v : {ShooterIs::Any, ShooterIs::Self, ShooterIs::Other})
     {
-        if (toString(v) == t) return v;
+        if (shooterToString(v) == t) return v;
     }
     return std::nullopt;
 }
@@ -171,9 +171,9 @@ Strategy::toYAML() const
     for (const auto& r : rules)
     {
         YAML::Node rn(YAML::NodeType::Map);
-        rn["trigger"] = toString(r.trigger);
+        rn["trigger"] = triggerToString(r.trigger);
         if (r.chance != 100.0)            rn["chance"] = r.chance;
-        if (r.shooter != ShooterIs::Any)  rn["shooter"] = toString(r.shooter);
+        if (r.shooter != ShooterIs::Any)  rn["shooter"] = shooterToString(r.shooter);
         if (r.minBalance) rn["minBalance"] = *r.minBalance;
         if (r.maxBalance) rn["maxBalance"] = *r.maxBalance;
         if (r.maxBets)    rn["maxBets"] = *r.maxBets;

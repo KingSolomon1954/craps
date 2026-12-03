@@ -1176,3 +1176,20 @@ Player:
 Prefs:
   LastFills:
     []
+  AutoOdds:
+    enabled: true
+    multiples:
+      PassLine: {4: 1x, 5: 1x, 6: 1x, 8: 1x, 9: 1x, 10: 1x}
+  Automation:
+    playing: true
+    plans:
+      - name: Line
+        bets:
+          - { betName: PassLine, amount: 1u }
+      - name: Seven
+        bets:
+          - { betName: AnySeven, amount: 1u }
+    rules:
+      - { trigger: ComeOut, action: { plan: Line } }
+      - { trigger: EveryRoll, chance: 10, action: { plan: Seven } }
+      - { trigger: EveryRoll, action: { autoOdds: true } }

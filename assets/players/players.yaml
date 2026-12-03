@@ -37,6 +37,13 @@ players:
     fullDescription: Interested in learning.
     fileName: winnifred.yaml
 
+  - playerId: 48bdfa1a-2298-43ab-a837-f0f598d4563d
+    kind: buddy
+    playerName: YourMajesty
+    shortDescription: Don't side wizard
+    fullDescription: Bets against the shooter, with full odds, every roll.
+    fileName: yourmajesty.yaml
+
   - playerId: 32a92d72-42f7-401e-bc52-b02f8f061b22
     kind: user
     playerName: unnamed

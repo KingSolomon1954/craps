@@ -11,6 +11,7 @@
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
 #include <optional>
+#include <ostream>
 #include <string>
 #include <vector>
 
@@ -52,8 +53,12 @@ enum class ShooterIs { Any, Self, Other };
 /// What a rule does
 enum class ActionKind { Nothing, Plan, AutoOdds, TakeDown };
 
-std::string toString(Trigger t);
-std::string toString(ShooterIs s);
+std::string triggerToString(Trigger t);
+std::string shooterToString(ShooterIs s);
+/// Lets doctest show them when a check fails
+inline std::ostream& operator<<(std::ostream& os, Trigger t)   { return os << triggerToString(t); }
+inline std::ostream& operator<<(std::ostream& os, ShooterIs s) { return os << shooterToString(s); }
+
 std::optional<Trigger>   parseTrigger(const std::string& text);
 std::optional<ShooterIs> parseShooterIs(const std::string& text);
 

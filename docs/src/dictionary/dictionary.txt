@@ -53,3 +53,8 @@ XDG
 tarball
 unnamed
 Howie
+Arthur
+Paige
+Lenny
+Winnifred
+YourMajesty
