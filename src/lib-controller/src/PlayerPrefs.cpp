@@ -58,6 +58,22 @@ PlayerPrefs::autoOdds() const
 
 //----------------------------------------------------------------
 
+Strategy&
+PlayerPrefs::automation()
+{
+    return automation_;
+}
+
+//----------------------------------------------------------------
+
+const Strategy&
+PlayerPrefs::automation() const
+{
+    return automation_;
+}
+
+//----------------------------------------------------------------
+
 void
 PlayerPrefs::setBuddyFollow(BuddyFollow value)
 {
@@ -81,6 +97,10 @@ PlayerPrefs::toYAML() const
     node["LastFills"] = lastFill_.toYAML();
     node["QuickBets"] = quickBets_.toYAML();
     node["AutoOdds"]  = autoOdds_.toYAML();
+    if (!automation_.empty() || automation_.playing || !automation_.plans.empty())
+    {
+        node["Automation"] = automation_.toYAML();
+    }
     node["BuddiesFollow"] = toString(buddyFollow_);
     return node;
 }
@@ -98,6 +118,7 @@ PlayerPrefs::fromYAML(const YAML::Node& node)
         lastFill_.fromYAML(node["LastFills"]);
         quickBets_.fromYAML(node["QuickBets"]);
         autoOdds_.fromYAML(node["AutoOdds"]);
+        automation_.fromYAML(node["Automation"]);
 
         buddyFollow_ = BuddyFollow::Follow;
         const YAML::Node follow = node["BuddiesFollow"];
@@ -114,6 +135,7 @@ PlayerPrefs::fromYAML(const YAML::Node& node)
         lastFill_.clear();
         quickBets_.clear();
         autoOdds_.fromYAML(YAML::Node());
+        automation_.fromYAML(YAML::Node());
         buddyFollow_ = BuddyFollow::Follow;
     }
 }

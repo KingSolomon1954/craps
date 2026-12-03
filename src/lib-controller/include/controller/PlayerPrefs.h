@@ -10,6 +10,7 @@
 #include <controller/BuddyFollow.h>
 #include <controller/LastFill.h>
 #include <controller/QuickBets.h>
+#include <controller/Strategy.h>
 #include <yaml-cpp/yaml.h>
 
 namespace Ctrl {
@@ -22,6 +23,7 @@ public:
     LastFill& lastFill();
     QuickBets& quickBets();
     AutoOdds& autoOdds();
+    Strategy& automation();
     void setBuddyFollow(BuddyFollow value);
     void fromYAML(const YAML::Node& node);
     /// @}
@@ -31,6 +33,7 @@ public:
     const LastFill& lastFill() const;
     const QuickBets& quickBets() const;
     const AutoOdds& autoOdds() const;
+    const Strategy& automation() const;
     BuddyFollow buddyFollow() const;
     YAML::Node toYAML() const;
     /// @}
@@ -39,6 +42,7 @@ private:
     LastFill lastFill_;
     QuickBets quickBets_;
     AutoOdds autoOdds_;
+    Strategy automation_;
     BuddyFollow buddyFollow_ = BuddyFollow::Follow;
 };
 
@@ -70,6 +74,7 @@ Prefs:
       amount: 50
   QuickBets: [...]    # see QuickBets.h
   AutoOdds: {...}     # see AutoOdds.h
+  Automation: {...}   # buddy rules, see Strategy.h; written only if used
   BuddiesFollow: follow   # follow, stay or ask; see BuddyFollow.h
 @endcode
 

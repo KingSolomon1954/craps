@@ -42,12 +42,13 @@ public:
     {
         unsigned   multiple = 0;
         Gen::Money amount   = 0;
+        bool       maxOdds  = false;   ///< Full odds: the most the table allows
 
-        bool isSet() const    { return multiple != 0 || amount != 0; }
+        bool isSet() const    { return multiple != 0 || amount != 0 || maxOdds; }
         bool isAmount() const { return amount != 0; }
         bool operator==(const Setting&) const = default;
 
-        /// "3x" or "$50"; "none" if not set
+        /// "3x", "$50" or "max"; "none" if not set
         std::string toString() const;
     };
 
@@ -122,7 +123,7 @@ public:
                                  const Craps::BetAmountLimits& limits);
 
     /// Reads what a person typed: "3x" for a multiple, "50" or "$50" for
-    /// an amount, "0" for none. Returns "" on success, otherwise why not.
+    /// an amount, "max" for the table maximum, "0" for none. Returns "" on success, otherwise why not.
     static std::string parseSetting(const std::string& text, Setting& setting);
     /// @}
 
@@ -163,7 +164,8 @@ AutoOdds:
     Come: {6: $50}
 @endcode
 
-A number with an x is a multiple and one with a $ is an amount. A plain
+A number with an x is a multiple and one with a $ is an amount. The word
+max means full odds: the most the table allows for that bet. A plain
 number is read as a multiple. fromYAML() is forgiving: anything unusable
 is skipped, never thrown.
 

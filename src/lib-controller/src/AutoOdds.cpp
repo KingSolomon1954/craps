@@ -53,6 +53,7 @@ AutoOdds::points()
 std::string
 AutoOdds::Setting::toString() const
 {
+    if (maxOdds)       return "max";
     if (amount != 0)   return "$" + std::to_string(amount);
     if (multiple != 0) return std::to_string(multiple) + "x";
     return "none";
@@ -65,7 +66,11 @@ AutoOdds::oddsAmount(const Setting& setting, Gen::Money contract,
                      const Craps::BetAmountLimits& limits)
 {
     Gen::Money amount = 0;
-    if (setting.isAmount())
+    if (setting.maxOdds)
+    {
+        amount = limits.maximum;        // no maximum known: nothing to place
+    }
+    else if (setting.isAmount())
     {
         amount = setting.amount;
     }
@@ -97,6 +102,14 @@ AutoOdds::parseSetting(const std::string& raw, Setting& setting)
     }
     setting = Setting{};
 
+    if (text.size() == 3 && std::tolower(static_cast<unsigned char>(text[0])) == 'm' &&
+        std::tolower(static_cast<unsigned char>(text[1])) == 'a' &&
+        std::tolower(static_cast<unsigned char>(text[2])) == 'x')
+    {
+        setting.maxOdds = true;
+        return "";
+    }
+
     const bool isMultiple = !text.empty() && (text.back() == 'x' || text.back() == 'X');
     if (isMultiple) text.pop_back();
     else if (!text.empty() && text.front() == '$') text.erase(0, 1);
@@ -105,7 +118,7 @@ AutoOdds::parseSetting(const std::string& raw, Setting& setting)
         !std::all_of(text.begin(), text.end(),
                      [](unsigned char c) { return std::isdigit(c); }))
     {
-        return "Enter an amount like 50 or $50, a multiple like 3x, or 0.";
+        return "Enter an amount like 50 or $50, a multiple like 3x, max, or 0.";
     }
 
     const unsigned long value = std::stoul(text);
@@ -157,9 +170,9 @@ AutoOdds::set(BetName betName, unsigned point, const Setting& setting)
     {
         return "The multiple can be at most " + std::to_string(MaxMultiple) + "x.";
     }
-    if (setting.multiple != 0 && setting.amount != 0)
+    if ((setting.multiple != 0) + (setting.amount != 0) + setting.maxOdds > 1)
     {
-        return "A setting is a multiple or an amount, not both.";
+        return "A setting is a multiple, an amount or max, not a mix.";
     }
 
     for (unsigned pt : points())

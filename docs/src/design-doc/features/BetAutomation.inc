@@ -214,6 +214,9 @@ on the kind of bet and the point it is on.
 * **Failures.** Insufficient funds or a refusal from the table skips the
   bet. AutoOdds does not retry within the same pass. It has already marked
   the bet as handled.
+* **Full odds.** An entry may also be ``max``: the most the table allows for
+  that bet at that point, held to the same increment. It is for players who
+  always bet the limit, and buddies use it.
 * **From DialogBetAmount.** ``a`` sets the entry for the bet type and point
   of the odds bet being entered to the exact amount entered, and reports it.
   A zero amount removes the entry. The
@@ -245,18 +248,41 @@ As built:
 Buddy Automation
 ^^^^^^^^^^^^^^^^
 
-Not built yet. This is what the other parts are shaped for.
+The full specification is ``etc/BuddyAutomationSpec.md``. What is built is
+the pure core; buddies do not bet yet.
 
-* A buddy is an ordinary player with its own ``PlayerPrefs``. Its plans,
-  AutoOdds and rules are kept in that file, as the user's are.
-* A rule is a trigger and an action. The first triggers are betting opened
-  with no point (come-out), betting opened with a point, and betting opened
-  after any roll. The actions are to apply a named plan, or to apply AutoOdds.
-  Conditions such as the player's balance and progressions that change
-  amounts after wins and losses come later and fit between the trigger and
-  the action.
-* ``EventHandler`` runs the rules for every player that has them at the
-  same ``UslBettingOpened``, through the same executor.
+* A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
+  is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
+  with YAML, like ``QuickBets``). Its AutoOdds are the ordinary ``AutoOdds``
+  key and may use ``max``.
+* A strategy has plans, rules and limits. A plan is a named list of bets,
+  like a QuickBets entry, but an amount may be in units (``5u``): a unit is
+  the table minimum for that bet, and the dollar amount is rounded down to
+  the bet's increment and held to its maximum. An amount below the minimum
+  is skipped, never raised. There is no percent of balance form. The user's
+  QuickBets stay in dollars.
+* A rule is a trigger, optional conditions and an action. Triggers are
+  ``ComeOut``, ``PointOn``, ``EveryRoll`` and ``Joined``. Conditions are a
+  chance in percent, who is shooting (``self``, ``other`` or ``any``), a
+  balance range and a limit on the number of bets up. Actions are to apply
+  a named plan, apply AutoOdds, take the buddy's bets down, or nothing.
+  Rules with a chance of 0 or 100 use no random numbers.
+* The strategy's limits, stop-win and stop-loss, are measured by the buddy's
+  session net. When one is reached the buddy bets no more.
+* ``decide()`` in ``BuddyBrain`` is the pure decision. Given the strategy,
+  the buddy's AutoOdds, a ``BuddyContext`` (a snapshot of what the game
+  looks like, including a function that looks up the table's limits for a
+  bet) and a seedable ``BuddyRng``, it returns a ``BuddyDecision``: the
+  bets to place, whether to take down, whether the buddy stops, and
+  sentences for the narrator. It reads and writes nothing in the game, so
+  it is tested without a table. All rules that apply contribute, and a later
+  bet on the same spot replaces an earlier one.
+* The random numbers for buddies are separate from the dice, so buddy
+  behavior never changes the rolls.
+* Still to build: ``EventHandler`` runs ``decide()`` for every buddy at the
+  same ``UslBettingOpened`` and applies the specs through ``BetExecutor``
+  after the user's AutoOdds, in seat order; later come the pause rules,
+  automatic rolling and progressions.
 * A buddy's undo stack is never used. It is cleared at each roll as every
   stack is, so it cannot grow.
 

@@ -315,3 +315,50 @@ TEST_CASE("AutoOdds: fromYAML is forgiving")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("AutoOdds: max setting")
+{
+    AutoOdds::Setting s;
+    REQUIRE(AutoOdds::parseSetting("max", s).empty());
+    CHECK(s.maxOdds);
+    CHECK(s.isSet());
+    CHECK_FALSE(s.isAmount());
+    CHECK(s.toString() == "max");
+    REQUIRE(AutoOdds::parseSetting(" MAX ", s).empty());
+    CHECK(s.maxOdds);
+    REQUIRE(AutoOdds::parseSetting("3x", s).empty());
+    CHECK_FALSE(s.maxOdds);
+
+    // Full odds are the table maximum, rounded to the increment
+    AutoOdds::Setting m;
+    m.maxOdds = true;
+    CHECK(AutoOdds::oddsAmount(m, 10, limits(100)) == 100);
+    CHECK(AutoOdds::oddsAmount(m, 10, limits(100, 6)) == 96);
+    CHECK(AutoOdds::oddsAmount(m, 10, limits(0)) == 0);     // no maximum known
+
+    AutoOdds a;
+    CHECK(a.set(BetName::PassLine, 6, m).empty());
+    CHECK(a.setting(BetName::PassLine, 6).maxOdds);
+    CHECK(a.summary(BetName::PassLine) == "6:max");
+
+    AutoOdds::Setting mix;
+    mix.maxOdds = true;
+    mix.multiple = 2;
+    CHECK_FALSE(a.set(BetName::PassLine, 8, mix).empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("AutoOdds: max survives YAML")
+{
+    AutoOdds a;
+    AutoOdds::Setting m;
+    m.maxOdds = true;
+    a.set(BetName::DontCome, 0, m);
+    AutoOdds b;
+    b.fromYAML(a.toYAML());
+    CHECK(b.setting(BetName::DontCome, 5).maxOdds);
+    CHECK(b.setting(BetName::DontCome, 10).maxOdds);
+}
