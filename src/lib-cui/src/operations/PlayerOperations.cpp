@@ -137,6 +137,15 @@ PlayerOperation::sayManaged(const Ctrl::RspManagePlayer& rsp)
         GameNarrator::instance().onPlayerLeft(rsp.playerId);
         SurfaceManager::instance().draw();
         break;
+    case Ctrl::PlayerAction::BuddyPlays:
+        say(GameMessage(MessageCategory::Buddy)
+                .player(rsp.playerId, rsp.name).plain(" is now playing"));
+        break;
+    case Ctrl::PlayerAction::BuddyWatches:
+        say(GameMessage(MessageCategory::Buddy)
+                .player(rsp.playerId, rsp.name)
+                .plain(" is now watching, not betting"));
+        break;
     }
 }
 
@@ -431,6 +440,40 @@ void
 BuddyLeavesOperation::onPicked()
 {
     sendManage(Ctrl::PlayerAction::BuddyLeaves, targetId_, std::string());
+}
+
+//----------------------------------------------------------------
+
+bool
+BuddyPlaysOperation::wants(const Info& p) const
+{
+    return isBuddyKind(p) && p.atTable;
+}
+
+std::string
+BuddyPlaysOperation::noteFor(const Info& p) const
+{
+    return p.playing ? "(playing)" : "(watching)";
+}
+
+void
+BuddyPlaysOperation::showNothingToPick()
+{
+    showNotice("No buddy at the table",
+               "None of the buddy players are at the table.");
+}
+
+void
+BuddyPlaysOperation::onPicked()
+{
+    bool playing = false;
+    for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+    {
+        if (p.playerId == targetId_) playing = p.playing;
+    }
+    sendManage(playing ? Ctrl::PlayerAction::BuddyWatches
+                       : Ctrl::PlayerAction::BuddyPlays,
+               targetId_, std::string());
 }
 
 //----------------------------------------------------------------

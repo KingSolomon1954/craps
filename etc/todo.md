@@ -19,6 +19,22 @@
 ### The user-guide placeholders.
 
 ### Packaging for Release
+- undo conditional YAML reading
+- reset YAML to baseline
+
+### Home for etc/BuddyAutomationSpec.md
+
+### Dir split for lib-controlller
+- core
+- configuration
+- automation
+
+### Refactor
+- PlayerManager.cpp has its own trim function, use lib-gen
+- lib-cui std::tolower, lib-controller lower(), lib-gen lower()
+- lib-controller fail() - any opportunities to make that re-usable across
+  other files
+- lib-cui/include/cui/operations/PlayerOperations.h needs separators
 
 ### Implement Buddy Automation
 

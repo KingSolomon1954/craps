@@ -609,7 +609,9 @@ enum class PlayerAction
     Create,        ///< a new user player with the name
     Delete,        ///< playerId, a user player, is deleted
     BuddyJoins,    ///< buddy playerId sits at the table
-    BuddyLeaves    ///< buddy playerId leaves the table
+    BuddyLeaves,   ///< buddy playerId leaves the table
+    BuddyPlays,    ///< buddy playerId bets by its habits
+    BuddyWatches   ///< buddy playerId stops betting, stays at the table
 };
 
 /// The person wants to change the roster of players or who is at the

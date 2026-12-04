@@ -69,7 +69,8 @@ public:
         Delete,        ///< Delete a user player
         ListBuddies,   ///< Show the buddy players
         BuddyJoins,    ///< A buddy sits at the table
-        BuddyLeaves    ///< A buddy leaves the table
+        BuddyLeaves,   ///< A buddy leaves the table
+        BuddyPlays     ///< A buddy starts or stops betting
     };
 
     /// The table operations on MenuTable

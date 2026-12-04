@@ -157,6 +157,19 @@ private:
     void onPicked() override;
 };
 
+/// A buddy at the table starts or stops betting by its habits. Picking a
+/// buddy switches it between playing and watching.
+class BuddyPlaysOperation : public PickPlayerOperation
+{
+private:
+    const char* title() const override { return "Buddies Playing or Watching"; }
+    bool wants(const Info& p) const override;
+    std::string noteFor(const Info& p) const override;
+    const char* failureName() const override { return "Unable to Change Buddy"; }
+    void showNothingToPick() override;
+    void onPicked() override;
+};
+
 /// Rename the user player.
 class RenamePlayerOperation : public PlayerOperation
 {

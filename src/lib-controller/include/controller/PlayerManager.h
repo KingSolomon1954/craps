@@ -40,6 +40,7 @@ public:
         PlayerKind      kind    = PlayerKind::User;
         bool            isUser  = false;   ///< The current user player
         bool            atTable = false;
+        bool            playing = false;   ///< A buddy that bets by its habits
     };
 
     static constexpr std::size_t MaxNameLength        = 16;
@@ -72,6 +73,9 @@ public:
                                     Gen::ErrorPass& ep);
     Gen::ReturnCode buddyLeavesTable(const Craps::PlayerId& playerId,
                                      Gen::ErrorPass& ep);
+    /// A buddy at the table starts or stops betting by its habits.
+    Gen::ReturnCode setBuddyPlaying(const Craps::PlayerId& playerId,
+                                    bool playing, Gen::ErrorPass& ep);
     /// @}
 
     /// @name Observers

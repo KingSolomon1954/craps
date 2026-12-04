@@ -156,6 +156,12 @@ Amounts are in *units*, a unit being the table minimum for that bet, so a
 buddy bets in proportion to the table. A buddy who cannot afford a bet, or
 is refused by the table, skips it.
 
+To stop a buddy from betting without sending it away, press ``C`` for the
+Control menu, then ``b`` for *Buddies*. The list shows each buddy at the
+table as *playing* or *watching*. Pick one to switch it. A watching buddy
+stays at the table and keeps any bets that are already up until they are
+decided. The choice is saved with the buddy.
+
 A buddy's habits are saved in the buddy's player file under ``Prefs``, in
 ``Automation`` and ``AutoOdds``. Those files are ordinary text, but this
 is not a feature meant for editing by hand yet.

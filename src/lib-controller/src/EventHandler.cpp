@@ -1023,6 +1023,12 @@ EventHandler::onReqManagePlayer(const Ctrl::ReqManagePlayer& ev) const
     case Ctrl::PlayerAction::BuddyLeaves:
         rc = Gbl::pPlayerMgr->buddyLeavesTable(ev.playerId, ep);
         break;
+    case Ctrl::PlayerAction::BuddyPlays:
+        rc = Gbl::pPlayerMgr->setBuddyPlaying(ev.playerId, true, ep);
+        break;
+    case Ctrl::PlayerAction::BuddyWatches:
+        rc = Gbl::pPlayerMgr->setBuddyPlaying(ev.playerId, false, ep);
+        break;
     }
 
     if (rc == Gen::ReturnCode::Success)

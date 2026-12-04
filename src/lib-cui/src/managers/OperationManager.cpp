@@ -153,6 +153,8 @@ OperationManager::playerOperation(PlayerOp op)
         return begin(std::make_unique<BuddyJoinsOperation>());
     case PlayerOp::BuddyLeaves:
         return begin(std::make_unique<BuddyLeavesOperation>());
+    case PlayerOp::BuddyPlays:
+        return begin(std::make_unique<BuddyPlaysOperation>());
     }
     return false;
 }

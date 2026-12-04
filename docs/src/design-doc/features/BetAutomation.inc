@@ -250,8 +250,8 @@ Buddy Automation
 ^^^^^^^^^^^^^^^^
 
 The full specification is ``etc/BuddyAutomationSpec.md``. Built so far:
-the pure core and buddies that bet. Pause rules, the settings menus and
-automatic rolling are still to come.
+the pure core and buddies that bet. Pause rules, the
+settings for buddy rolls and automatic rolling are still to come.
 
 * A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
   is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
@@ -298,8 +298,11 @@ automatic rolling are still to come.
 * The ``Joined`` trigger is read from the file but is not used yet.
 * Buddy bets are not LastFill entries and a buddy's undo stack is never
   used.
-* Still to build: the pause rules, the Configure and Control menus for
-  buddies, automatic rolling with its countdown, and progressions.
+* The Control menu's *Buddies* switches a buddy between playing and
+  watching (``PlayerAction::BuddyPlays`` and ``BuddyWatches``). The
+  ``playing`` flag is saved with the buddy.
+* Still to build: the settings for buddy rolls, the pause rules, automatic
+  rolling with its countdown, and progressions.
 
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^

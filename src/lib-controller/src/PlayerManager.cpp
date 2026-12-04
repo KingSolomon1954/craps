@@ -761,6 +761,7 @@ PlayerManager::listPlayers() const
         const Entry* e = findEntryById(d.playerId);
         info.atTable  = (e != nullptr && Gbl::pTable != nullptr &&
                          Gbl::pTable->havePlayer(e->player));
+        info.playing  = (e != nullptr && e->prefs.automation().playing);
         list.push_back(std::move(info));
     }
     return list;
@@ -1186,6 +1187,60 @@ PlayerManager::buddyJoinsTable(const Craps::PlayerId& playerId,
             return Gen::ReturnCode::Fail;
         }
         LOG_INFO(fname + e->player->getName() + " joined the table");
+        return Gen::ReturnCode::Success;
+    });
+}
+
+/*-----------------------------------------------------------*//**
+
+A buddy at the table starts or stops betting by its habits. A watching
+buddy stays at the table, and the bets it already has up stay until they
+are decided. The choice is kept with the buddy's file.
+
+@param[in] playerId
+    the buddy player
+@param[in] playing
+    true to bet by its habits, false to only watch
+@param[out] ep
+    error details on failure
+
+@return
+    Success or Fail
+*/
+Gen::ReturnCode
+PlayerManager::setBuddyPlaying(const Craps::PlayerId& playerId, bool playing,
+                               Gen::ErrorPass& ep)
+{
+    const std::string fname("PlayerManager::setBuddyPlaying(): ");
+    std::lock_guard<std::mutex> lock(mutex_);
+    return guarded(fname, ep, [&]() -> Gen::ReturnCode
+    {
+        const auto* desc = manifest_.find(playerId);
+        if (desc == nullptr)
+        {
+            return fail(ep, En::NotFoundError,
+                        fname + "no such player: \"" + playerId + "\".");
+        }
+        if (desc->kind != PlayerKind::Buddy)
+        {
+            return fail(ep, En::InvalidArgumentError,
+                        desc->playerName + " is not a buddy player.");
+        }
+        Entry* e = findEntryById(playerId);
+        if (e == nullptr || Gbl::pTable == nullptr ||
+            !Gbl::pTable->havePlayer(e->player))
+        {
+            return fail(ep, En::NotFoundError,
+                        desc->playerName + " is not at the table.");
+        }
+        if (playing && e->prefs.automation().empty())
+        {
+            return fail(ep, En::InvalidArgumentError,
+                        desc->playerName + " has no habits to play by.");
+        }
+        e->prefs.automation().playing = playing;
+        LOG_INFO(fname + e->player->getName() +
+                 (playing ? " is playing" : " is watching"));
         return Gen::ReturnCode::Success;
     });
 }
