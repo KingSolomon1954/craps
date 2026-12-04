@@ -140,6 +140,12 @@ CuiReceiver::CuiReceiver()
             this->onBettingOpened(ev);
         });
 
+    Gen::EventManager::instance().subscribe<Ctrl::UslAutoRollTimer>(
+        [this](const Ctrl::UslAutoRollTimer& ev)
+        {
+            this->onAutoRollTimer(ev);
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::UslBetMade>(
         [this](const Ctrl::UslBetMade& ev)
         {
@@ -395,6 +401,17 @@ CuiReceiver::onBettingOpened(const Ctrl::UslBettingOpened& ev) const
 {
     LOG_TRACE("CuiReceiver()::onBettingOpened()");
     
+    WorkOrderEvent wo{.event = ev};
+    CuiThread::instance().enqueueWork(wo);
+}
+
+//----------------------------------------------------------------
+
+void
+CuiReceiver::onAutoRollTimer(const Ctrl::UslAutoRollTimer& ev) const
+{
+    LOG_TRACE("CuiReceiver()::onAutoRollTimer()");
+
     WorkOrderEvent wo{.event = ev};
     CuiThread::instance().enqueueWork(wo);
 }

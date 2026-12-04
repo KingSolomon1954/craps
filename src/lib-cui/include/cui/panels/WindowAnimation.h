@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/GameEvents.h>
 #include <chrono>
 #include <cui/bases/PanelBase.h>
 #include <cui/managers/ColorManager.h>
@@ -35,6 +36,9 @@ public:
     void onNewShooter(const Craps::PlayerId& id);
     void onTableSwitched();   // Back to the no-roll-yet display
     void onRosterChanged();   // Shooter may have a new name or have left
+
+    /// The countdown to a buddy shooter's roll. See UslAutoRollTimer.
+    void onAutoRollTimer(Ctrl::UslAutoRollTimer::What what, int remainingMs);
     /// @}
 
     /// @name Observers
@@ -80,6 +84,13 @@ private:
 
 
     Gen::TimerManager::TimerId timerId_;
+
+    // The countdown shown while a buddy is about to roll
+    enum class CountState { None, Counting, Paused };
+    Gen::TimerManager::TimerId countTimerId_;       // Redraws once a second
+    CountState  countState_ = CountState::None;
+    std::chrono::steady_clock::time_point countDeadline_{};
+    int         countHeldMs_ = 0;                   // Shown while paused
     DiceRoll lastRoll_;
     AnimationState state_ = AnimationState::ZeroRoll;
     AnimationPhase animationPhase_ = AnimationPhase::Falling;
@@ -113,6 +124,7 @@ private:
 private:    
     WindowAnimation();
     void drawBanner();
+    void drawCountdown();
     void drawShowingShooter();
     void drawAnimationShooter();
     void drawShooter(std::string_view name, PlayerColor pc);

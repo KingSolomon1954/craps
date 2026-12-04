@@ -16,6 +16,7 @@ add_executable(controller-ut
     PlayerPrefsTest.cpp
     AutoOddsTest.cpp
     BetFlagsTest.cpp
+    AutoRollClockTest.cpp
     BuddyBrainTest.cpp
     StrategyTest.cpp
     QuickBetsTest.cpp

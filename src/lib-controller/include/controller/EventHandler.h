@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/AutoRoller.h>
 #include <controller/BuddyRunner.h>
 #include <controller/GameEvents.h>
 #include <craps/CrapsTypes.h>
@@ -48,10 +49,15 @@ private:
     void onReqSetBuddyFollow(const Ctrl::ReqSetBuddyFollow& ev) const;
     void onReqManagePlayer(const Ctrl::ReqManagePlayer& ev) const;
     void onReqTerminate(const Ctrl::ReqTerminate& ev)     const;
+    void onReqReadyForRoll(const Ctrl::ReqReadyForRoll& ev) const;
+    void onReqSetPaused(const Ctrl::ReqSetPaused& ev)     const;
+    void onReqUserActive(const Ctrl::ReqUserActive& ev)   const;
+    void onReqAutoRollDue(const Ctrl::ReqAutoRollDue& ev) const;
     void setLastFill(const Craps::PlayerId& playerId,
                      const Craps::CrapsBet& bet, bool isOddsBet) const;
 
     mutable BuddyRunner buddyRunner_;
+    mutable AutoRoller  autoRoller_;
 };
 
 /*-----------------------------------------------------------*//**

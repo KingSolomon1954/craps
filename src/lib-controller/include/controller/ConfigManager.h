@@ -7,6 +7,7 @@
 #pragma once
 
 #include <controller/AnimationSpeed.h>
+#include <controller/AutoRollClock.h>
 #include <controller/RollHistoryFormat.h>
 #include <gen/MultiLayerConfig.h>
 #include <optional>
@@ -45,6 +46,11 @@ public:
     /// animation speed. Default is 1, the most compact.
     RollHistoryFormat rollHistoryFormat() const;
     std::optional<RollHistoryFormat> rollHistoryFormatToRemember() const;
+
+    /// How buddies roll for themselves, from the "buddies" section of
+    /// config.yaml. Missing values are the defaults; values out of range
+    /// are logged and replaced by the default.
+    BuddyRollSettings buddyRollSettings() const;
 
     /// What state.yaml should remember: this game's choice if there
     /// was one, otherwise what the last game remembered.
@@ -96,6 +102,13 @@ public:
     // Roll history format: 1 to 4. Same key config.yaml has always listed.
     static constexpr auto KeyRollHistoryFormat           = "rollHistory.format";
     static constexpr auto KeyRollHistoryFormatRemembered = "rollHistory.remembered";
+
+    // Buddies rolling the dice for themselves
+    static constexpr auto KeyBuddiesAutomation  = "buddies.automation";
+    static constexpr auto KeyBuddiesRollDelay   = "buddies.rollDelay";
+    static constexpr auto KeyBuddiesRollJitter  = "buddies.rollJitter";
+    static constexpr auto KeyBuddiesIdleStop    = "buddies.idleStop";
+    static constexpr auto KeyBuddiesIdleMinutes = "buddies.idleMinutes";
 
     // Startup. Set in the files layer when no user config.yaml existed,
     // see ConfigSeed.

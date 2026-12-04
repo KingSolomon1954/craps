@@ -20,6 +20,8 @@ add_library(controller STATIC
     src/BetFlags.cpp
     src/BetExecutor.cpp
     src/BetSpec.cpp
+    src/AutoRoller.cpp
+    src/AutoRollClock.cpp
     src/BuddyBrain.cpp
     src/BuddyRunner.cpp
     src/Strategy.cpp

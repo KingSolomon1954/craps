@@ -10,7 +10,9 @@
 #include <cui/menus/MenuTable.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
+#include <cui/core/CuiSender.h>
 #include <cui/core/CuiUtils.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <gen/Logger.h>
 
 using namespace Cui;
@@ -179,6 +181,10 @@ MenuControl::doBuddies()
 void
 MenuControl::doPause()
 {
+    CuiSender::instance().reqSetPaused(Ctrl::PauseKind::User, true);
+    WindowMessageArea::instance().post(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+        .plain("Buddy rolls paused. Use Control, Resume to go on"));
+    back();
 }
 
 //----------------------------------------------------------------
@@ -186,6 +192,10 @@ MenuControl::doPause()
 void
 MenuControl::doResume()
 {
+    CuiSender::instance().reqSetPaused(Ctrl::PauseKind::User, false);
+    WindowMessageArea::instance().post(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+        .plain("Buddy rolls resumed"));
+    back();
 }
 
 //----------------------------------------------------------------

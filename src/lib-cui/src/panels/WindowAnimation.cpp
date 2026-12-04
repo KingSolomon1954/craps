@@ -34,6 +34,14 @@ WindowAnimation::WindowAnimation()
             }
         ); // Not armed yet
     
+    // Redraws once a second while a countdown is showing
+    countTimerId_ = Gen::TimerManager::instance().createTimer(
+            [&]
+            {
+                enqueueDraw();
+            }
+        ); // Not armed yet
+
     std::srand((unsigned)std::time(nullptr));
 
 
@@ -357,6 +365,74 @@ WindowAnimation::drawZeroRoll()
     // Initial state. There's no dice to show.
     drawShowingShooter();
     drawBanner();
+    drawCountdown();
+}
+
+//----------------------------------------------------------------
+//
+// The seconds until a buddy shooter rolls, in the middle of the space
+// above the dice. Whole seconds, rounded up, so the last one is 1.
+//
+void
+WindowAnimation::drawCountdown()
+{
+    if (countState_ == CountState::None)
+    {
+        return;
+    }
+
+    int ms = countHeldMs_;
+    if (countState_ == CountState::Counting)
+    {
+        ms = static_cast<int>(
+            std::chrono::duration_cast<std::chrono::milliseconds>(
+                countDeadline_ - std::chrono::steady_clock::now()).count());
+    }
+    const int seconds = std::max(1, (std::max(ms, 0) + 999) / 1000);
+
+    std::string text = "Next roll in " + std::to_string(seconds);
+    if (countState_ == CountState::Paused)
+    {
+        text += " (paused)";
+    }
+    const int row = LandingY / 2;
+    const int col = std::max(0, (Layout::animationWidth -
+                                 static_cast<int>(text.size())) / 2);
+    wattron(pWin_, A_BOLD);
+    mvwaddstr(pWin_, row, col, text.c_str());
+    wattroff(pWin_, A_BOLD);
+}
+
+//----------------------------------------------------------------
+
+void
+WindowAnimation::onAutoRollTimer(Ctrl::UslAutoRollTimer::What what,
+                                 int remainingMs)
+{
+    using What = Ctrl::UslAutoRollTimer::What;
+    auto& timers = Gen::TimerManager::instance();
+
+    switch (what)
+    {
+    case What::Started:
+    case What::Resumed:
+        countState_    = CountState::Counting;
+        countDeadline_ = std::chrono::steady_clock::now() +
+                         std::chrono::milliseconds(remainingMs);
+        timers.armTimer(countTimerId_, std::chrono::milliseconds(1000), true);
+        break;
+
+    case What::Paused:
+        countState_  = CountState::Paused;
+        countHeldMs_ = remainingMs;
+        timers.cancelTimer(countTimerId_);
+        break;
+
+    case What::Cancelled:
+        countState_ = CountState::None;
+        timers.cancelTimer(countTimerId_);
+        break;
+    }
 }
 
 //----------------------------------------------------------------
@@ -366,6 +442,7 @@ WindowAnimation::drawShowingRoll()
 {
     drawShowingShooter();
     drawBanner();
+    drawCountdown();
     drawDie(LandingY, Die1X, lastRoll_.d1);
     drawDie(LandingY, Die2X, lastRoll_.d2);
 }

@@ -131,6 +131,30 @@ EventHandler::EventHandler()
         {
             this->onReqTerminate(ev);
         });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqReadyForRoll>(
+        [this](const Ctrl::ReqReadyForRoll& ev)
+        {
+            this->onReqReadyForRoll(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqSetPaused>(
+        [this](const Ctrl::ReqSetPaused& ev)
+        {
+            this->onReqSetPaused(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqUserActive>(
+        [this](const Ctrl::ReqUserActive& ev)
+        {
+            this->onReqUserActive(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqAutoRollDue>(
+        [this](const Ctrl::ReqAutoRollDue& ev)
+        {
+            this->onReqAutoRollDue(ev);
+        });
 }
 
 //----------------------------------------------------------------
@@ -871,6 +895,7 @@ void
 EventHandler::onReqRollDice(const Ctrl::ReqRollDice& ev) const
 {
     LOG_TRACE("Entered Controller::EventHandler::onReqRollDice()");
+    autoRoller_.onRollStarting();           // A person rolling ends any count
     buddyRunner_.beforeRoll();              // Buddies that have not bet yet
     UndoManager::instance().clear();        // Bets are about to be decided
     Gbl::pTable->rollDice();
@@ -970,6 +995,10 @@ EventHandler::onReqSwitchTable(const Ctrl::ReqSwitchTable& ev) const
         usl.toTableId   = rsp.toTableId;
         Gen::EventManager::instance().publish(usl);
         Gbl::pTable->publishSnapshot();
+
+        // A new table, at rest. Its shooter may be a buddy.
+        autoRoller_.onRollStarting();
+        autoRoller_.onReadyForRoll();
     }
 }
 
@@ -1057,6 +1086,47 @@ EventHandler::onReqManagePlayer(const Ctrl::ReqManagePlayer& ev) const
         usl.playerId = rsp.playerId;
         usl.newName  = rsp.name;
         Gen::EventManager::instance().publish(usl);
+    }
+}
+
+//----------------------------------------------------------------
+//
+// The dice have landed and the View shows the table at rest, or the game
+// has just started. A buddy shooter's countdown begins.
+//
+void
+EventHandler::onReqReadyForRoll(const Ctrl::ReqReadyForRoll&) const
+{
+    autoRoller_.onReadyForRoll();
+}
+
+//----------------------------------------------------------------
+
+void
+EventHandler::onReqSetPaused(const Ctrl::ReqSetPaused& ev) const
+{
+    autoRoller_.onPaused(ev.kind, ev.paused);
+}
+
+//----------------------------------------------------------------
+
+void
+EventHandler::onReqUserActive(const Ctrl::ReqUserActive&) const
+{
+    autoRoller_.onUserActive();
+}
+
+//----------------------------------------------------------------
+//
+// The countdown ran out. Roll for the buddy unless it was cancelled or
+// paused in the meantime.
+//
+void
+EventHandler::onReqAutoRollDue(const Ctrl::ReqAutoRollDue&) const
+{
+    if (autoRoller_.isDue())
+    {
+        onReqRollDice(Ctrl::ReqRollDice{});
     }
 }
 

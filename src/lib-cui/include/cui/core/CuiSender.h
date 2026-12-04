@@ -26,6 +26,9 @@ public:
     /// @name Modifiers
     /// @{
     void reqTerminate();
+    void reqReadyForRoll();                      ///< Dice landed, table at rest
+    void reqSetPaused(Ctrl::PauseKind kind, bool paused);
+    void reqUserActive();                        ///< A key was pressed
     Ctrl::CorrelationId reqSwitchPlayer(const Craps::PlayerId& playerId);
     Ctrl::CorrelationId reqSwitchTable(const Craps::TableId& tableId,
                                        bool buddiesFollow);

@@ -50,6 +50,10 @@ enum class EventType
     ReqSetBuddyFollow,
     ReqManagePlayer,
     ReqTerminate,
+    ReqReadyForRoll,
+    ReqSetPaused,
+    ReqUserActive,
+    ReqAutoRollDue,
 
     // Responses
     RspMakeBet,
@@ -77,7 +81,7 @@ enum class EventType
     UslNewShooter,
     UslBettingOpened,
     UslAutoOddsApplied,
-    UslCountdownRollDice,      // not yet implemented
+    UslAutoRollTimer,
 
     UslBetMade,
     UslBetResolved,
@@ -168,6 +172,28 @@ struct UslBettingOpened : public GameEvent
 {
     UslBettingOpened()
         : GameEvent{EventSource::Model, EventType::UslBettingOpened}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// The countdown for a buddy shooter's roll. The View counts down on its
+/// own from remainingMs, so only changes are announced.
+struct UslAutoRollTimer : public GameEvent
+{
+    enum class What
+    {
+        Started,    ///< Counting, remainingMs to go
+        Paused,     ///< Held, remainingMs shown still
+        Resumed,    ///< Counting again, remainingMs to go
+        Cancelled   ///< No countdown: rolled, or no longer needed
+    };
+
+    What  what        = What::Cancelled;
+    int   remainingMs = 0;
+
+    UslAutoRollTimer()
+        : GameEvent{EventSource::Controller, EventType::UslAutoRollTimer}
     {}
 };
 
@@ -1018,6 +1044,59 @@ struct ReqRollDice : public GameEvent
 {
     ReqRollDice()
         : GameEvent{EventSource::View, EventType::ReqRollDice}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// The View shows the table at rest: the dice have landed and the results
+/// are on the screen, or the game has just started. A buddy shooter's
+/// countdown starts here.
+struct ReqReadyForRoll : public GameEvent
+{
+    ReqReadyForRoll()
+        : GameEvent{EventSource::View, EventType::ReqReadyForRoll}
+    {}
+};
+
+//----------------------------------------------------------------
+
+enum class PauseKind
+{
+    Surface,    ///< A menu, dialog or screen other than betting is open
+    User        ///< The person chose Pause on the Control menu
+};
+
+/// Holds or releases a buddy shooter's countdown. The two kinds are
+/// independent: automatic rolling goes on only when neither is set.
+struct ReqSetPaused : public GameEvent
+{
+    PauseKind kind   = PauseKind::Surface;
+    bool      paused = false;
+
+    ReqSetPaused()
+        : GameEvent{EventSource::View, EventType::ReqSetPaused}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// The person did something: pressed a key. Resets the idle clock.
+struct ReqUserActive : public GameEvent
+{
+    ReqUserActive()
+        : GameEvent{EventSource::View, EventType::ReqUserActive}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// The countdown for a buddy's roll has run out. Sent by the timer so that
+/// the roll itself is done on the event thread.
+struct ReqAutoRollDue : public GameEvent
+{
+    ReqAutoRollDue()
+        : GameEvent{EventSource::Controller, EventType::ReqAutoRollDue}
     {}
 };
 

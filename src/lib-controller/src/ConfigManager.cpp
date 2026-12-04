@@ -76,6 +76,51 @@ ConfigManager::animationSpeed() const
 
 //----------------------------------------------------------------
 
+namespace {
+
+// A number such as 2.5 from the config. Not there or not a number: nothing.
+std::optional<double>
+readNumber(const Ctrl::ConfigManager& cfg, const char* key)
+{
+    const auto text = cfg.getString(key);
+    if (!text) return std::nullopt;
+    try
+    {
+        size_t used = 0;
+        const double v = std::stod(*text, &used);
+        if (used == text->size()) return v;
+    }
+    catch (const std::exception&)
+    {
+    }
+    LOG_WARN("Ignoring " + std::string(key) + ": \"" + *text +
+             "\" is not a number");
+    return std::nullopt;
+}
+
+} // namespace
+
+BuddyRollSettings
+ConfigManager::buddyRollSettings() const
+{
+    BuddyRollSettings s;
+    if (const auto v = getBool(KeyBuddiesAutomation))  s.automation = *v;
+    if (const auto v = getBool(KeyBuddiesIdleStop))    s.idleStop   = *v;
+    if (const auto v = readNumber(*this, KeyBuddiesRollDelay))   s.rollDelay   = *v;
+    if (const auto v = readNumber(*this, KeyBuddiesRollJitter))  s.rollJitter  = *v;
+    if (const auto v = readNumber(*this, KeyBuddiesIdleMinutes)) s.idleMinutes = *v;
+
+    const std::string why = s.problems();
+    if (!why.empty())
+    {
+        LOG_WARN("Using the default for out of range values: " + why);
+        s.fixRanges();
+    }
+    return s;
+}
+
+//----------------------------------------------------------------
+
 void
 ConfigManager::setAnimationSpeed(AnimationSpeed speed)
 {

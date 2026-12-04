@@ -43,6 +43,7 @@ private:
     void onPassLineWinner            (const Ctrl::UslPassLineWinner& ev)            const;
     void onNewShooter                (const Ctrl::UslNewShooter& ev)                const;
     void onBettingOpened             (const Ctrl::UslBettingOpened& ev)             const;
+    void onAutoRollTimer             (const Ctrl::UslAutoRollTimer& ev)             const;
     void onBetMade                   (const Ctrl::UslBetMade& ev)                   const;
     void onRspRemoveBet              (const Ctrl::RspRemoveBet& ev)                 const;
     void onRspUndoBet                (const Ctrl::RspUndoBet& ev)                   const;

@@ -250,8 +250,8 @@ Buddy Automation
 ^^^^^^^^^^^^^^^^
 
 The full specification is ``etc/BuddyAutomationSpec.md``. Built so far:
-the pure core and buddies that bet. Pause rules, the
-settings for buddy rolls and automatic rolling are still to come.
+the pure core, buddies that bet, and buddies that roll the dice.
+A Configure entry for the roll settings and progressions are still to come.
 
 * A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
   is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
@@ -301,8 +301,35 @@ settings for buddy rolls and automatic rolling are still to come.
 * The Control menu's *Buddies* switches a buddy between playing and
   watching (``PlayerAction::BuddyPlays`` and ``BuddyWatches``). The
   ``playing`` flag is saved with the buddy.
-* Still to build: the settings for buddy rolls, the pause rules, automatic
-  rolling with its countdown, and progressions.
+* **Automatic rolls.** ``AutoRoller`` in the Controller rolls for a buddy
+  shooter. The View sends ``ReqReadyForRoll`` when the dice have landed and
+  their results are on the screen (when ``UslBettingOpened`` is released from
+  its hold, or at once if nothing is animated) and when the game starts, so
+  the Controller needs to know nothing of the animation time. If the shooter
+  is not the user and ``buddies.automation`` is on, ``AutoRollClock`` counts
+  the delay plus a fresh random jitter and ``UslAutoRollTimer`` tells the View
+  (*Started*, *Paused*, *Resumed*, *Cancelled*, each with the time left).
+  The View counts down by itself, in whole seconds, in
+  ``WindowAnimation``. When the timer runs out it sends ``ReqAutoRollDue`` to
+  the event thread, which rolls the same way as ``ReqRollDice`` unless the
+  count was cancelled or paused meanwhile. A roll by hand, or a new table,
+  cancels the count.
+* ``AutoRollClock`` is a small state machine that is given the time, so it is
+  unit tested. A paused count keeps what was left, and resuming gives back at
+  least three seconds.
+* **Pause.** ``ReqSetPaused`` has two kinds that are independent: *Surface*,
+  sent by ``SurfaceManager`` whenever the screen is anything but the
+  betting menu alone (another menu, any dialog, a statistics screen), and
+  *User*, from the Control menu's Pause and Resume. The count runs only when
+  neither is set.
+* **Idle stop.** ``SurfaceManager`` sends ``ReqUserActive`` for key presses, at
+  most once a second. If the last one is older than ``buddies.idleMinutes``
+  no count is started and a message says so; the next key press starts it.
+* **Settings** are read from the ``buddies`` section of ``config.yaml`` by
+  ``ConfigManager::buddyRollSettings()`` at the start of each count. A value
+  out of range is logged and replaced by its default.
+* Still to build: a Configure menu entry for the buddy roll settings, and
+  progressions.
 
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^

@@ -218,6 +218,37 @@ CuiSender::reqTerminate()
 
 //----------------------------------------------------------------
 
+void
+CuiSender::reqReadyForRoll()
+{
+    LOG_TRACE("CuiSender::reqReadyForRoll()");
+
+    Gen::EventManager::instance().publish(Ctrl::ReqReadyForRoll{});
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqSetPaused(Ctrl::PauseKind kind, bool paused)
+{
+    LOG_TRACE("CuiSender::reqSetPaused()");
+
+    Ctrl::ReqSetPaused ev;
+    ev.kind   = kind;
+    ev.paused = paused;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqUserActive()
+{
+    Gen::EventManager::instance().publish(Ctrl::ReqUserActive{});
+}
+
+//----------------------------------------------------------------
+
 Ctrl::CorrelationId
 CuiSender::reqSwitchPlayer(const Craps::PlayerId& playerId)
 {
