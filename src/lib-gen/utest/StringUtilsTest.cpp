@@ -19,21 +19,8 @@ TEST_CASE("StringUtilsTest:all")
 {
     const std::string src("aragorn is the king");
     
-    string f = "aragorn";
-    CHECK(StringUtils::startsWith(src, f));
-    CHECK(StringUtils::startsWith(src, "aragorn"));
-    CHECK(StringUtils::startsWith(src, 'a'));
-
-    f = "king";
-    CHECK(StringUtils::endsWith(src, f));
-    CHECK(StringUtils::endsWith(src, "king"));
-    CHECK(StringUtils::endsWith(src, 'g'));
-
     string a;
     string empty;
-    CHECK(!StringUtils::startsWith(empty, a));
-    CHECK(!StringUtils::startsWith(empty, "duke"));
-    CHECK(!StringUtils::startsWith(empty, ""));
 
     a = src;
     string b("gn");

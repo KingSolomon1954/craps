@@ -56,16 +56,8 @@ public:
     /// @{
     static std::string toString(const char* pFmt, ...);
 
-    static bool startsWith(const std::string& s1, const std::string& s2);
-    static bool startsWith(const std::string& s1, const char* pChars);
-    static bool startsWith(const std::string& s1, char c);
-
     static bool startsWithAnyOf(const std::string& s1, const std::string& s2);
     static bool startsWithAnyOf(const std::string& s1, const char* pChars);
-
-    static bool endsWith(const std::string& s1, const std::string& s2);
-    static bool endsWith(const std::string& s1, const char* pChars);
-    static bool endsWith(const std::string& s1, char c);
 
     static bool endsWithAnyOf(const std::string& s1, const std::string& s2);
     static bool endsWithAnyOf(const std::string& s1, const char* pChars);

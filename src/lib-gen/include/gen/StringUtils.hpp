@@ -11,44 +11,6 @@ namespace Gen
 
 /*-----------------------------------------------------------*//**
 
-Determine if a string starts with the given C-style string.
-
-@param[in] s1
-    The string to search.
-
-@param[in] pChars
-    The C-style string to look for.
-
-@return
-    True if s1 starts with the given string, otherwise false.
-*/
-inline bool
-StringUtils::startsWith(const std::string& s1, const char* pChars)
-{
-    return startsWith(s1, std::string(pChars));
-}
-
-/*-----------------------------------------------------------*//**
-
-Determine if a string starts with the given character.
-
-@param[in] s1
-    The string to search.
-
-@param[in] c
-    The character to look for.
-
-@return
-    True if s1 starts with the given character, otherwise false.
-*/
-inline bool
-StringUtils::startsWith(const std::string& s1, char c)
-{
-    return startsWith(s1, std::string(1, c));
-}
-
-/*-----------------------------------------------------------*//**
-
 Determine if a string starts with any of the characters in a 
 given C-style string.
 
@@ -65,44 +27,6 @@ inline bool
 StringUtils::startsWithAnyOf(const std::string& s1, const char* pChars)
 {
     return startsWithAnyOf(s1, std::string(pChars));
-}
-
-/*-----------------------------------------------------------*//**
-
-Determine if the string ends with the given C-style string.
-
-@param[in] s1
-    The string to operate on.
-
-@param[in] pChars
-    The C-style string to look for.
-
-@return
-    True if s1 ends with pChar, otherwise false.
-*/
-inline bool
-StringUtils::endsWith(const std::string& s1, const char* pChars)
-{
-    return endsWith(s1, std::string(pChars));
-}
-
-/*-----------------------------------------------------------*//**
-
-Determine if the string ends with the given character.
-
-@param[in] s1
-    The string to operate on.
-
-@param[in] c
-    The character to look for.
-
-@return
-    True if s1 ends with c, otherwise false.
-*/
-inline bool
-StringUtils::endsWith(const std::string& s1, char c)
-{
-    return endsWith(s1, std::string(1, c));
 }
 
 /*-----------------------------------------------------------*//**

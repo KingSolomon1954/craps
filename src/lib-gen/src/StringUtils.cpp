@@ -55,29 +55,6 @@ StringUtils::toString(const char* pFmt, ...)
 
 /*-----------------------------------------------------------*//**
 
-Determine if a string starts with the given string.
-
-@param[in] s1
-    The string to operate on.
-
-@param[in] s2
-    The string to look for.
-
-@return
-    True if s1 starts with s2, otherwise false.
-*/
-bool
-StringUtils::startsWith(const std::string& s1, const std::string& s2)
-{
-    if (s2.empty())
-    {
-        return false;
-    }
-    return s1.find(s2) == 0;
-}
-
-/*-----------------------------------------------------------*//**
-
 Determine if a string starts with any of the characters in a 
 given string.
 
@@ -94,26 +71,6 @@ bool
 StringUtils::startsWithAnyOf(const std::string& s1, const std::string& any)
 {
     return s1.find_first_not_of(any) != 0;
-}
-
-/*-----------------------------------------------------------*//**
-
-Determine if the string ends with the given string.
-
-@param[in] s1
-    The string to operate on.
-
-@param[in] s2
-    The string to look for.
-
-@return
-    True if s1 ends with s2, otherwise false.
-*/
-bool
-StringUtils::endsWith(const std::string& s1, const std::string& s2)
-{
-    string::size_type pos = s1.rfind(s2);
-    return (pos + s2.length()) == s1.length();
 }
 
 /*-----------------------------------------------------------*//**
