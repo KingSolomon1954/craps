@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="2233947817432631077">
+<analyzerinfo hash="5305876870501253642">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="BetName"/>
     <functioncall functionName="Candidate"/>
@@ -26,17 +26,17 @@
     <functioncall functionName="enabled_"/>
     <functioncall functionName="end"/>
     <functioncall functionName="erase"/>
-    <functioncall functionName="false"/>
     <functioncall functionName="find"/>
     <functioncall functionName="fromString"/>
     <functioncall functionName="front"/>
+    <functioncall functionName="insensitiveEquals"/>
     <functioncall functionName="insert"/>
     <functioncall functionName="isAmount"/>
     <functioncall functionName="isOddsBetName"/>
     <functioncall functionName="isPoint"/>
     <functioncall functionName="isSet"/>
     <functioncall functionName="isdigit"/>
-    <functioncall functionName="isspace"/>
+    <functioncall functionName="maxOdds"/>
     <functioncall functionName="mult"/>
     <functioncall functionName="multiple"/>
     <functioncall functionName="next"/>
@@ -56,5 +56,6 @@
     <functioncall functionName="toString"/>
     <functioncall functionName="to_string"/>
     <functioncall functionName="true"/>
+    <functioncall functionName="withoutWhitespace"/>
   </FileInfo>
 </analyzerinfo>

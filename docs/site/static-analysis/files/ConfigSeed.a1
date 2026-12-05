@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="551891999716850050">
+<analyzerinfo hash="11042594658936494731">
   <FileInfo check="Uninitialized variables">
-    <unsafe-usage my-id="/work/src/lib-controller/src/ConfigSeed.cpp:21:1" my-argnr="1" my-argname="cfg" file="/work/src/lib-controller/src/ConfigSeed.cpp" line="23" col="21" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/ConfigSeed.cpp:21:1" my-argnr="1" my-argname="cfg" file="/work/src/lib-controller/src/configuration/ConfigSeed.cpp" line="23" col="21" value="0"/>
   </FileInfo>
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="dirKey" lineNumber="21"/>

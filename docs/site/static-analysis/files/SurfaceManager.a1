@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="1210691650491090436">
+<analyzerinfo hash="11389691398347309445">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_TRACE"/>
+    <functioncall functionName="Surface"/>
     <functioncall functionName="activeSurface"/>
     <functioncall functionName="assert"/>
     <functioncall functionName="assignLocation"/>
@@ -12,8 +13,11 @@
     <functioncall functionName="empty"/>
     <functioncall functionName="false"/>
     <functioncall functionName="findPosition"/>
+    <functioncall functionName="front"/>
     <functioncall functionName="getLocationRequest"/>
     <functioncall functionName="handleKey"/>
+    <functioncall functionName="instance"/>
+    <functioncall functionName="now"/>
     <functioncall functionName="onAttach"/>
     <functioncall functionName="onDetach"/>
     <functioncall functionName="onPause"/>
@@ -22,6 +26,9 @@
     <functioncall functionName="push_back"/>
     <functioncall functionName="release"/>
     <functioncall functionName="releaseNcursesResources"/>
+    <functioncall functionName="reqSetPaused"/>
+    <functioncall functionName="reqUserActive"/>
+    <functioncall functionName="seconds"/>
     <functioncall functionName="setLocation"/>
     <functioncall functionName="shouldSkip"/>
     <functioncall functionName="shutdownNcursesResources"/>
@@ -29,6 +36,8 @@
     <functioncall functionName="stack_"/>
     <functioncall functionName="surfaceName"/>
     <functioncall functionName="surfaces_"/>
+    <functioncall functionName="syncPause"/>
     <functioncall functionName="to_string"/>
+    <functioncall functionName="true"/>
   </FileInfo>
 </analyzerinfo>

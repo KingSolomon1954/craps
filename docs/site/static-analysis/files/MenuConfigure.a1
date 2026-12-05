@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="9955077264028577906">
+<analyzerinfo hash="8992590268185579172">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="ACS_HLINE"/>
     <functioncall functionName="ACS_LTEE"/>
@@ -17,12 +17,13 @@
     <functioncall functionName="chooseRollHistoryFormat"/>
     <functioncall functionName="col"/>
     <functioncall functionName="cols"/>
+    <functioncall functionName="configureBuddyRolls"/>
     <functioncall functionName="doAnimationSpeed"/>
     <functioncall functionName="doAutoBets"/>
     <functioncall functionName="doBuddiesFollow"/>
+    <functioncall functionName="doBuddyRolls"/>
     <functioncall functionName="doFormatRollHistory"/>
     <functioncall functionName="doQuickBets"/>
-    <functioncall functionName="doTimedRolls"/>
     <functioncall functionName="false"/>
     <functioncall functionName="fillWindow"/>
     <functioncall functionName="instance"/>

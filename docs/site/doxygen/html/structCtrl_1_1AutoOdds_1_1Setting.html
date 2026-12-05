@@ -109,7 +109,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af0ec72815f4f3f4a8ff6123e6f2ced63" id="r_af0ec72815f4f3f4a8ff6123e6f2ced63"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0ec72815f4f3f4a8ff6123e6f2ced63">operator==</a> (const <a class="el" href="structCtrl_1_1AutoOdds_1_1Setting.html">Setting</a> &amp;) const =default</td></tr>
 <tr class="separator:af0ec72815f4f3f4a8ff6123e6f2ced63"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac39a88d5834e9ae03350684c76ec45c1" id="r_ac39a88d5834e9ae03350684c76ec45c1"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac39a88d5834e9ae03350684c76ec45c1">toString</a> () const</td></tr>
-<tr class="memdesc:ac39a88d5834e9ae03350684c76ec45c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">"3x" or "$50"; "none" if not set  <br /></td></tr>
+<tr class="memdesc:ac39a88d5834e9ae03350684c76ec45c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">"3x", "$50" or "max"; "none" if not set  <br /></td></tr>
 <tr class="separator:ac39a88d5834e9ae03350684c76ec45c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -118,6 +118,9 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a53d62987b54cf84dfa52db5e64f703bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a279e4c2ccc78cd033878c27ad35b9b0d" id="r_a279e4c2ccc78cd033878c27ad35b9b0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classGen_1_1Money.html">Gen::Money</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a279e4c2ccc78cd033878c27ad35b9b0d">amount</a> = 0</td></tr>
 <tr class="separator:a279e4c2ccc78cd033878c27ad35b9b0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a521876427b63bfae88f9173fd4d5cf25" id="r_a521876427b63bfae88f9173fd4d5cf25"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a521876427b63bfae88f9173fd4d5cf25">maxOdds</a> = false</td></tr>
+<tr class="memdesc:a521876427b63bfae88f9173fd4d5cf25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full odds: the most the table allows.  <br /></td></tr>
+<tr class="separator:a521876427b63bfae88f9173fd4d5cf25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What to put on one bet type at one point: a number of times the contract amount, or an exact dollar amount. Both zero means none. </p>
@@ -212,7 +215,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>"3x" or "$50"; "none" if not set </p>
+<p>"3x", "$50" or "max"; "none" if not set </p>
 
 </div>
 </div>
@@ -231,6 +234,22 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a521876427b63bfae88f9173fd4d5cf25" name="a521876427b63bfae88f9173fd4d5cf25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a521876427b63bfae88f9173fd4d5cf25">&#9670;&#160;</a></span>maxOdds</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Ctrl::AutoOdds::Setting::maxOdds = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Full odds: the most the table allows. </p>
+
+</div>
+</div>
 <a id="a53d62987b54cf84dfa52db5e64f703bd" name="a53d62987b54cf84dfa52db5e64f703bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a53d62987b54cf84dfa52db5e64f703bd">&#9670;&#160;</a></span>multiple</h2>
 
@@ -246,13 +265,13 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
-<li>src/lib-controller/include/controller/<a class="el" href="AutoOdds_8h_source.html">AutoOdds.h</a></li>
-<li>src/lib-controller/src/<a class="el" href="AutoOdds_8cpp.html">AutoOdds.cpp</a></li>
+<li>src/lib-controller/include/controller/automation/<a class="el" href="AutoOdds_8h_source.html">AutoOdds.h</a></li>
+<li>src/lib-controller/src/automation/<a class="el" href="AutoOdds_8cpp.html">AutoOdds.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

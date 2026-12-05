@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/include/controller/UndoManager.h Source File</title>
+<title>RoyalCraps: src/lib-controller/include/controller/core/UndoManager.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li><li class="navelem"><a class="el" href="dir_1913c9a52260c344302a80e795a8b7f7.html">core</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -101,7 +101,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="UndoBet_8h.html">controller/UndoBet.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="UndoBet_8h.html">controller/core/UndoBet.h</a>&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="CrapsTypes_8h.html">craps/CrapsTypes.h</a>&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="ErrorPass_8h.html">gen/ErrorPass.h</a>&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;map&gt;</span></div>
@@ -159,14 +159,14 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassCtrl_1_1UndoManager_html_a9aef088f97303a42e65e02b6c4e1fdad"><div class="ttname"><a href="classCtrl_1_1UndoManager.html#a9aef088f97303a42e65e02b6c4e1fdad">Ctrl::UndoManager::push</a></div><div class="ttdeci">void push(const Craps::PlayerId &amp;playerId, std::unique_ptr&lt; UndoBet &gt; change, bool joinPrevious=false)</div><div class="ttdef"><b>Definition</b> UndoManager.cpp:23</div></div>
 <div class="ttc" id="aclassCtrl_1_1UndoManager_html_aa6b223568832091620f576be6777d48d"><div class="ttname"><a href="classCtrl_1_1UndoManager.html#aa6b223568832091620f576be6777d48d">Ctrl::UndoManager::~UndoManager</a></div><div class="ttdeci">~UndoManager()=default</div></div>
 <div class="ttc" id="aclassCtrl_1_1UndoManager_html_ae2775827dd1e35a5b24ca09acc84983b"><div class="ttname"><a href="classCtrl_1_1UndoManager.html#ae2775827dd1e35a5b24ca09acc84983b">Ctrl::UndoManager::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Everybody.</div><div class="ttdef"><b>Definition</b> UndoManager.cpp:108</div></div>
-<div class="ttc" id="aclassGen_1_1ErrorPass_html"><div class="ttname"><a href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a></div><div class="ttdoc">A generic error payload for value-based error handling.</div><div class="ttdef"><b>Definition</b> ErrorPass.h:20</div></div>
+<div class="ttc" id="aclassGen_1_1ErrorPass_html"><div class="ttname"><a href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a></div><div class="ttdoc">A generic error payload for value-based error handling.</div><div class="ttdef"><b>Definition</b> ErrorPass.h:21</div></div>
 <div class="ttc" id="anamespaceCraps_html_a9efd0f28587bc0010ce60ab037e08a8d"><div class="ttname"><a href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a></div><div class="ttdeci">Gen::Uuid PlayerId</div><div class="ttdef"><b>Definition</b> CrapsTypes.h:24</div></div>
-<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AnimationSpeed.h:17</div></div>
+<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AutoOdds.h:19</div></div>
 <div class="ttc" id="anamespaceGen_html_a07398fc4efb326972c1462a5903a5114"><div class="ttname"><a href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a></div><div class="ttdeci">ReturnCode</div><div class="ttdef"><b>Definition</b> ReturnCode.h:12</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

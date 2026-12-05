@@ -1,5 +1,5 @@
-<map id="src/lib&#45;controller/include/controller/BetEntryYaml.h" name="src/lib&#45;controller/include/controller/BetEntryYaml.h">
-<area shape="rect" id="Node000001" title="Shared YAML form of a list of bet entries (LastFill today)" alt="" coords="5,5,144,60"/>
-<area shape="rect" id="Node000002" href="$LastFill_8cpp.html" title=" " alt="" coords="11,108,139,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,74,77,108,72,108,72,74"/>
+<map id="src/lib&#45;controller/include/controller/automation/BetEntryYaml.h" name="src/lib&#45;controller/include/controller/automation/BetEntryYaml.h">
+<area shape="rect" id="Node000001" title="Shared YAML form of a list of bet entries (LastFill today)" alt="" coords="5,5,209,60"/>
+<area shape="rect" id="Node000002" href="$LastFill_8cpp.html" title=" " alt="" coords="7,108,208,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,74,110,108,105,108,105,74"/>
 </map>

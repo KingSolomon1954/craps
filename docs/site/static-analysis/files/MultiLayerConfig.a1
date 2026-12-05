@@ -1,9 +1,8 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="6361565611471108126">
+<analyzerinfo hash="14962223893425005215">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="ConfigLayer"/>
     <functioncall functionName="at"/>
-    <functioncall functionName="begin"/>
     <functioncall functionName="emplace_back"/>
     <functioncall functionName="end"/>
     <functioncall functionName="false"/>
@@ -21,14 +20,12 @@
     <functioncall functionName="nullopt"/>
     <functioncall functionName="rbegin"/>
     <functioncall functionName="rend"/>
-    <functioncall functionName="resize"/>
     <functioncall functionName="runtime_error"/>
     <functioncall functionName="set"/>
     <functioncall functionName="size"/>
     <functioncall functionName="stoi"/>
     <functioncall functionName="string"/>
-    <functioncall functionName="tolower"/>
-    <functioncall functionName="transform"/>
+    <functioncall functionName="toLower"/>
     <functioncall functionName="true"/>
     <functioncall functionName="try_emplace"/>
     <functioncall functionName="values_"/>

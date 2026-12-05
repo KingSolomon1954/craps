@@ -9,12 +9,6 @@ var searchData=
   ['valueof_6',['valueOf',['../classCui_1_1StatsLines.html#af18ce06eaae5564db6eb9c77a255fe91',1,'Cui::StatsLines']]],
   ['view_7',['View',['../namespaceCtrl.html#aba82d930285c670ac7c9f2feaa2759d8a4351cfebe4b61d8aa5efa1d020710005',1,'Ctrl']]],
   ['view_8',['view',['../classCui_1_1StatsNavigator.html#adc634bec9fed0c4b2090ad44076ae7b0',1,'Cui::StatsNavigator']]],
-  ['viewcommands_9',['ViewCommands',['../classCtrl_1_1ViewCommands.html',1,'Ctrl']]],
-  ['viewcommands_2eh_10',['ViewCommands.h',['../ViewCommands_8h.html',1,'']]],
-  ['vieweventhandlers_11',['ViewEventHandlers',['../classCtrl_1_1ViewEventHandlers.html',1,'Ctrl']]],
-  ['vieweventhandlers_2eh_12',['ViewEventHandlers.h',['../ViewEventHandlers_8h.html',1,'']]],
-  ['viewinterface_13',['ViewInterface',['../classCtrl_1_1ViewInterface.html',1,'Ctrl']]],
-  ['viewinterface_2eh_14',['ViewInterface.h',['../ViewInterface_8h.html',1,'']]],
-  ['viewname_15',['viewName',['../classCui_1_1StatsNavigator.html#ab6eb11b79f5abe82c4a9f0a495f24dcc',1,'Cui::StatsNavigator']]],
-  ['visiblerows_16',['visibleRows',['../classCui_1_1MessageLog.html#a9951181fbeb3cd334c34c5061d96762d',1,'Cui::MessageLog']]]
+  ['viewname_9',['viewName',['../classCui_1_1StatsNavigator.html#ab6eb11b79f5abe82c4a9f0a495f24dcc',1,'Cui::StatsNavigator']]],
+  ['visiblerows_10',['visibleRows',['../classCui_1_1MessageLog.html#a9951181fbeb3cd334c34c5061d96762d',1,'Cui::MessageLog']]]
 ];

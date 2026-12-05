@@ -11,8 +11,15 @@ var searchData=
   ['betspec_8',['BetSpec',['../structCtrl_1_1BetSpec.html',1,'Ctrl']]],
   ['betstat_9',['BetStat',['../structCraps_1_1BetStat.html',1,'Craps']]],
   ['betstats_10',['BetStats',['../classCraps_1_1BetStats.html',1,'Craps']]],
-  ['buddyfollowoperation_11',['BuddyFollowOperation',['../classCui_1_1BuddyFollowOperation.html',1,'Cui']]],
-  ['buddyjoinsoperation_12',['BuddyJoinsOperation',['../classCui_1_1BuddyJoinsOperation.html',1,'Cui']]],
-  ['buddyleavesoperation_13',['BuddyLeavesOperation',['../classCui_1_1BuddyLeavesOperation.html',1,'Cui']]],
-  ['buildinfo_14',['BuildInfo',['../classGen_1_1BuildInfo.html',1,'Gen']]]
+  ['buddycontext_11',['BuddyContext',['../structCtrl_1_1BuddyContext.html',1,'Ctrl']]],
+  ['buddydecision_12',['BuddyDecision',['../structCtrl_1_1BuddyDecision.html',1,'Ctrl']]],
+  ['buddyfollowoperation_13',['BuddyFollowOperation',['../classCui_1_1BuddyFollowOperation.html',1,'Cui']]],
+  ['buddyjoinsoperation_14',['BuddyJoinsOperation',['../classCui_1_1BuddyJoinsOperation.html',1,'Cui']]],
+  ['buddyleavesoperation_15',['BuddyLeavesOperation',['../classCui_1_1BuddyLeavesOperation.html',1,'Cui']]],
+  ['buddyplaysoperation_16',['BuddyPlaysOperation',['../classCui_1_1BuddyPlaysOperation.html',1,'Cui']]],
+  ['buddyrng_17',['BuddyRng',['../classCtrl_1_1BuddyRng.html',1,'Ctrl']]],
+  ['buddyrollsettings_18',['BuddyRollSettings',['../structCtrl_1_1BuddyRollSettings.html',1,'Ctrl']]],
+  ['buddyrollsoperation_19',['BuddyRollsOperation',['../classCui_1_1BuddyRollsOperation.html',1,'Cui']]],
+  ['buddyrunner_20',['BuddyRunner',['../classCtrl_1_1BuddyRunner.html',1,'Ctrl']]],
+  ['buildinfo_21',['BuildInfo',['../classGen_1_1BuildInfo.html',1,'Gen']]]
 ];

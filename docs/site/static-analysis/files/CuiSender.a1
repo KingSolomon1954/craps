@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="13390646481475162894">
+<analyzerinfo hash="608153704280643170">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_DEBUG"/>
     <functioncall functionName="LOG_TRACE"/>

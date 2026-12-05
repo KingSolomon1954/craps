@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="905683382240695443">
+  <FileInfo check="CheckUnusedFunctions">
+    <functioncall functionName="UserGuideUrl"/>
+    <functioncall functionName="WebsiteUrl"/>
+    <functioncall functionName="string"/>
+  </FileInfo>
+</analyzerinfo>

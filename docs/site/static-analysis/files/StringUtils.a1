@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="8274375297709913862">
+<analyzerinfo hash="16405479974694869743">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="begin"/>
     <functioncall functionName="clear"/>
@@ -8,7 +8,6 @@
     <functioncall functionName="end"/>
     <functioncall functionName="equal"/>
     <functioncall functionName="erase"/>
-    <functioncall functionName="false"/>
     <functioncall functionName="find"/>
     <functioncall functionName="find_first_not_of"/>
     <functioncall functionName="find_first_of"/>
@@ -16,11 +15,12 @@
     <functioncall functionName="insensitivePredicate"/>
     <functioncall functionName="insert"/>
     <functioncall functionName="iss"/>
+    <functioncall functionName="isspace"/>
     <functioncall functionName="length"/>
     <functioncall functionName="max"/>
     <functioncall functionName="push_back"/>
+    <functioncall functionName="reserve"/>
     <functioncall functionName="result"/>
-    <functioncall functionName="rfind"/>
     <functioncall functionName="s"/>
     <functioncall functionName="s2"/>
     <functioncall functionName="size"/>
@@ -28,6 +28,7 @@
     <functioncall functionName="substr"/>
     <functioncall functionName="tolower"/>
     <functioncall functionName="toupper"/>
+    <functioncall functionName="trim"/>
     <functioncall functionName="trimEnd"/>
     <functioncall functionName="trimFront"/>
     <functioncall functionName="va_end"/>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/include/controller/TableManager.h Source File</title>
+<title>RoyalCraps: src/lib-controller/include/controller/core/TableManager.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li><li class="navelem"><a class="el" href="dir_1913c9a52260c344302a80e795a8b7f7.html">core</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -104,10 +104,10 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;filesystem&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="TableManifest_8h.html">controller/TableManifest.h</a>&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="TableDescription_8h.html">controller/TableDescription.h</a>&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="StatsSnapshot_8h.html">controller/StatsSnapshot.h</a>&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;<a class="code" href="YamlFile_8h.html">controller/YamlFile.h</a>&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="TableManifest_8h.html">controller/core/TableManifest.h</a>&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="TableDescription_8h.html">controller/core/TableDescription.h</a>&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="StatsSnapshot_8h.html">controller/core/StatsSnapshot.h</a>&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;<a class="code" href="YamlFile_8h.html">controller/configuration/YamlFile.h</a>&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;<a class="code" href="CrapsTypes_8h.html">craps/CrapsTypes.h</a>&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;<a class="code" href="ErrorPass_8h.html">gen/ErrorPass.h</a>&gt;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;<a class="code" href="ReturnCode_8h.html">gen/ReturnCode.h</a>&gt;</span></div>
@@ -183,21 +183,21 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aYamlFile_8h_html"><div class="ttname"><a href="YamlFile_8h.html">YamlFile.h</a></div></div>
 <div class="ttc" id="aclassCraps_1_1CrapsTable_html"><div class="ttname"><a href="classCraps_1_1CrapsTable.html">Craps::CrapsTable</a></div><div class="ttdoc">Craps Table.</div><div class="ttdef"><b>Definition</b> CrapsTable.h:35</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html"><div class="ttname"><a href="classCtrl_1_1TableManager.html">Ctrl::TableManager</a></div><div class="ttdoc">Management across multiple Craps Tables.</div><div class="ttdef"><b>Definition</b> TableManager.h:27</div></div>
-<div class="ttc" id="aclassCtrl_1_1TableManager_html_a189a09178c76f12fa634230188793c19"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a189a09178c76f12fa634230188793c19">Ctrl::TableManager::switchCrapsTable</a></div><div class="ttdeci">Gen::ReturnCode switchCrapsTable(const Craps::TableId &amp;toTableId, bool buddiesFollow, SwitchResult &amp;result, Gen::ErrorPass &amp;ep)</div><div class="ttdef"><b>Definition</b> TableManager.cpp:240</div></div>
+<div class="ttc" id="aclassCtrl_1_1TableManager_html_a189a09178c76f12fa634230188793c19"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a189a09178c76f12fa634230188793c19">Ctrl::TableManager::switchCrapsTable</a></div><div class="ttdeci">Gen::ReturnCode switchCrapsTable(const Craps::TableId &amp;toTableId, bool buddiesFollow, SwitchResult &amp;result, Gen::ErrorPass &amp;ep)</div><div class="ttdef"><b>Definition</b> TableManager.cpp:236</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_a1f5af5d2fe13a75c82ec0ea234632d50"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a1f5af5d2fe13a75c82ec0ea234632d50">Ctrl::TableManager::getTableList</a></div><div class="ttdeci">const TableManifest::TableList &amp; getTableList() const</div><div class="ttdef"><b>Definition</b> TableManager.cpp:61</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_a803483681670f496e12c82d2591bae01"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a803483681670f496e12c82d2591bae01">Ctrl::TableManager::getTable</a></div><div class="ttdeci">Craps::CrapsTable * getTable(const Craps::TableId &amp;tableId, Gen::ErrorPass &amp;ep) const</div><div class="ttdef"><b>Definition</b> TableManager.cpp:81</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_a8898609414314b29e5b66e4ef243b12e"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a8898609414314b29e5b66e4ef243b12e">Ctrl::TableManager::getCurrentFileName</a></div><div class="ttdeci">std::string getCurrentFileName() const</div><div class="ttdef"><b>Definition</b> TableManager.cpp:72</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_a94e29d86bc4a46f603d259e25720f82f"><div class="ttname"><a href="classCtrl_1_1TableManager.html#a94e29d86bc4a46f603d259e25720f82f">Ctrl::TableManager::Tables</a></div><div class="ttdeci">std::vector&lt; Craps::CrapsTable * &gt; Tables</div><div class="ttdef"><b>Definition</b> TableManager.h:29</div></div>
-<div class="ttc" id="aclassCtrl_1_1TableManager_html_ab41ed8619d701d58e2b4ba9013d01f32"><div class="ttname"><a href="classCtrl_1_1TableManager.html#ab41ed8619d701d58e2b4ba9013d01f32">Ctrl::TableManager::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdef"><b>Definition</b> TableManager.cpp:212</div></div>
+<div class="ttc" id="aclassCtrl_1_1TableManager_html_ab41ed8619d701d58e2b4ba9013d01f32"><div class="ttname"><a href="classCtrl_1_1TableManager.html#ab41ed8619d701d58e2b4ba9013d01f32">Ctrl::TableManager::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdef"><b>Definition</b> TableManager.cpp:208</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_ab8313884ecb80b5a539e914a513f7e8f"><div class="ttname"><a href="classCtrl_1_1TableManager.html#ab8313884ecb80b5a539e914a513f7e8f">Ctrl::TableManager::readStatsSnapshot</a></div><div class="ttdeci">Gen::ReturnCode readStatsSnapshot(const Craps::TableId &amp;tableId, TableStatsSnapshot &amp;snapshot, Gen::ErrorPass &amp;ep)</div><div class="ttdef"><b>Definition</b> TableManager.cpp:103</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_abddb7609da669f54c0d5bdc4da0c2ba5"><div class="ttname"><a href="classCtrl_1_1TableManager.html#abddb7609da669f54c0d5bdc4da0c2ba5">Ctrl::TableManager::~TableManager</a></div><div class="ttdeci">~TableManager()</div><div class="ttdef"><b>Definition</b> TableManager.cpp:53</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManager_html_ae33f3f994f019755552584bec352af9b"><div class="ttname"><a href="classCtrl_1_1TableManager.html#ae33f3f994f019755552584bec352af9b">Ctrl::TableManager::TableManager</a></div><div class="ttdeci">TableManager()</div><div class="ttdef"><b>Definition</b> TableManager.cpp:43</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManifest_html"><div class="ttname"><a href="classCtrl_1_1TableManifest.html">Ctrl::TableManifest</a></div><div class="ttdoc">Reads in table.yaml, populates tables_ vector.</div><div class="ttdef"><b>Definition</b> TableManifest.h:16</div></div>
 <div class="ttc" id="aclassCtrl_1_1TableManifest_html_a4e5f1e35c174ecb7fc0f035d6af40deb"><div class="ttname"><a href="classCtrl_1_1TableManifest.html#a4e5f1e35c174ecb7fc0f035d6af40deb">Ctrl::TableManifest::TableList</a></div><div class="ttdeci">std::vector&lt; TableManifest::TableDescription &gt; TableList</div><div class="ttdef"><b>Definition</b> TableManifest.h:30</div></div>
-<div class="ttc" id="aclassGen_1_1ErrorPass_html"><div class="ttname"><a href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a></div><div class="ttdoc">A generic error payload for value-based error handling.</div><div class="ttdef"><b>Definition</b> ErrorPass.h:20</div></div>
+<div class="ttc" id="aclassGen_1_1ErrorPass_html"><div class="ttname"><a href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a></div><div class="ttdoc">A generic error payload for value-based error handling.</div><div class="ttdef"><b>Definition</b> ErrorPass.h:21</div></div>
 <div class="ttc" id="anamespaceCraps_html"><div class="ttname"><a href="namespaceCraps.html">Craps</a></div><div class="ttdoc">Craps Library (lib-craps)</div><div class="ttdef"><b>Definition</b> BetExecutor.h:14</div></div>
 <div class="ttc" id="anamespaceCraps_html_a2d6cc59e8ed3ada470393b645849a7e5"><div class="ttname"><a href="namespaceCraps.html#a2d6cc59e8ed3ada470393b645849a7e5">Craps::TableId</a></div><div class="ttdeci">std::string TableId</div><div class="ttdef"><b>Definition</b> CrapsTypes.h:22</div></div>
-<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AnimationSpeed.h:17</div></div>
+<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AutoOdds.h:19</div></div>
 <div class="ttc" id="anamespaceGen_html_a07398fc4efb326972c1462a5903a5114"><div class="ttname"><a href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a></div><div class="ttdeci">ReturnCode</div><div class="ttdef"><b>Definition</b> ReturnCode.h:12</div></div>
 <div class="ttc" id="astructCtrl_1_1TableManager_1_1SwitchResult_html"><div class="ttname"><a href="structCtrl_1_1TableManager_1_1SwitchResult.html">Ctrl::TableManager::SwitchResult</a></div><div class="ttdoc">What a switch did, for the answer to the View.</div><div class="ttdef"><b>Definition</b> TableManager.h:43</div></div>
 <div class="ttc" id="astructCtrl_1_1TableManager_1_1SwitchResult_html_a0b0065edd15d2d41e847d7ddaf49d1a4"><div class="ttname"><a href="structCtrl_1_1TableManager_1_1SwitchResult.html#a0b0065edd15d2d41e847d7ddaf49d1a4">Ctrl::TableManager::SwitchResult::betsReturned</a></div><div class="ttdeci">unsigned betsReturned</div><div class="ttdoc">Came down, money returned.</div><div class="ttdef"><b>Definition</b> TableManager.h:49</div></div>
@@ -210,7 +210,7 @@ $(function(){ initResizable(false); });
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

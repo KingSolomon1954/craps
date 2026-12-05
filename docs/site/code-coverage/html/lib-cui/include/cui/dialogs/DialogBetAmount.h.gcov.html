@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td class="headerValue">2026-12-05 02:30:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -110,82 +110,80 @@
 <a name="48"><span class="lineNum">      48 </span>            :     static constexpr WindowSize winSize_ = {24, 59};  // rows, cols, fixed size</a>
 <a name="49"><span class="lineNum">      49 </span>            : </a>
 <a name="50"><span class="lineNum">      50 </span>            :     static constexpr std::size_t AutoOddsPrompt = 2;   // Odds bets only</a>
-<a name="51"><span class="lineNum">      51 </span>            :     static constexpr std::array&lt;std::string_view, 5&gt; Prompts</a>
+<a name="51"><span class="lineNum">      51 </span>            :     static constexpr std::array&lt;std::string_view, 4&gt; Prompts</a>
 <a name="52"><span class="lineNum">      52 </span>            :     {</a>
 <a name="53"><span class="lineNum">      53 </span>            :         &quot;[enter] Submit Bet&quot;,</a>
 <a name="54"><span class="lineNum">      54 </span>            :         &quot;[q] QuickBets - Set or Add&quot;,</a>
 <a name="55"><span class="lineNum">      55 </span>            :         &quot;[a] AutoOdds - Set or Unset&quot;,</a>
-<a name="56"><span class="lineNum">      56 </span>            :         &quot;[?] Help&quot;,</a>
-<a name="57"><span class="lineNum">      57 </span>            :         &quot;[. or esc] Back&quot;</a>
-<a name="58"><span class="lineNum">      58 </span>            :     };</a>
+<a name="56"><span class="lineNum">      56 </span>            :         &quot;[. or esc] Back&quot;</a>
+<a name="57"><span class="lineNum">      57 </span>            :     };</a>
+<a name="58"><span class="lineNum">      58 </span>            : </a>
 <a name="59"><span class="lineNum">      59 </span>            : </a>
-<a name="60"><span class="lineNum">      60 </span>            : </a>
-<a name="61"><span class="lineNum">      61 </span>            :     // Input field layout and editing</a>
-<a name="62"><span class="lineNum">      62 </span>            :     static constexpr int inputRow_ = 5;</a>
-<a name="63"><span class="lineNum">      63 </span>            :     static constexpr int inputCol_ = 2 + std::string_view(&quot;Enter amount:&quot;).size() + 1;</a>
-<a name="64"><span class="lineNum">      64 </span>            :     static constexpr int numInputBlanks_ = winSize_.cols - inputCol_ - 1;</a>
-<a name="65"><span class="lineNum">      65 </span>            :     static constexpr int inputCharsMax_ = 8;</a>
-<a name="66"><span class="lineNum">      66 </span>            :     Gen::Money inputAmount_ = 0;</a>
-<a name="67"><span class="lineNum">      67 </span>            :     LineInput lineInput_{inputCharsMax_};</a>
-<a name="68"><span class="lineNum">      68 </span>            :     const std::string eraseInput_ = std::string(numInputBlanks_, ' ');</a>
-<a name="69"><span class="lineNum">      69 </span>            : </a>
-<a name="70"><span class="lineNum">      70 </span>            : private:</a>
-<a name="71"><span class="lineNum">      71 </span>            :     DialogBetAmount();  // Private ctor</a>
-<a name="72"><span class="lineNum">      72 </span>            : </a>
-<a name="73"><span class="lineNum">      73 </span>            :     // Drawing</a>
-<a name="74"><span class="lineNum">      74 </span>            :     void drawStaticContent();</a>
-<a name="75"><span class="lineNum">      75 </span>            :     void drawBorders();</a>
-<a name="76"><span class="lineNum">      76 </span>            :     void drawAmountLimits();</a>
-<a name="77"><span class="lineNum">      77 </span>            :     void drawReference();</a>
-<a name="78"><span class="lineNum">      78 </span>            :     void drawStatistics();</a>
-<a name="79"><span class="lineNum">      79 </span>            :     void drawPrompts();</a>
-<a name="80"><span class="lineNum">      80 </span>            :     void drawAutoOddsPrompt();</a>
-<a name="81"><span class="lineNum">      81 </span>            :     void drawTitle();</a>
-<a name="82"><span class="lineNum">      82 </span>            :     void drawInput();</a>
-<a name="83"><span class="lineNum">      83 </span>            :     std::string prepTitle(const std::string&amp; title);</a>
-<a name="84"><span class="lineNum">      84 </span>            :     Gen::Money getPrefillAmount() const;</a>
-<a name="85"><span class="lineNum">      85 </span>            :     Gen::Money getLastFill() const;</a>
-<a name="86"><span class="lineNum">      86 </span>            : </a>
-<a name="87"><span class="lineNum">      87 </span>            :     // Input processing</a>
-<a name="88"><span class="lineNum">      88 </span>            :     void prepLineInput();</a>
-<a name="89"><span class="lineNum">      89 </span>            :     bool readInputAmount();</a>
-<a name="90"><span class="lineNum">      90 </span>            :     void back();</a>
-<a name="91"><span class="lineNum">      91 </span>            :     void doEnter();</a>
-<a name="92"><span class="lineNum">      92 </span>            :     void doQuickBets();</a>
-<a name="93"><span class="lineNum">      93 </span>            :     void doAutoOdds();</a>
-<a name="94"><span class="lineNum">      94 </span>            :     void doHelp();</a>
-<a name="95"><span class="lineNum">      95 </span>            :     void processAmount();</a>
-<a name="96"><span class="lineNum">      96 </span>            : };</a>
+<a name="60"><span class="lineNum">      60 </span>            :     // Input field layout and editing</a>
+<a name="61"><span class="lineNum">      61 </span>            :     static constexpr int inputRow_ = 5;</a>
+<a name="62"><span class="lineNum">      62 </span>            :     static constexpr int inputCol_ = 2 + std::string_view(&quot;Enter amount:&quot;).size() + 1;</a>
+<a name="63"><span class="lineNum">      63 </span>            :     static constexpr int numInputBlanks_ = winSize_.cols - inputCol_ - 1;</a>
+<a name="64"><span class="lineNum">      64 </span>            :     static constexpr int inputCharsMax_ = 8;</a>
+<a name="65"><span class="lineNum">      65 </span>            :     Gen::Money inputAmount_ = 0;</a>
+<a name="66"><span class="lineNum">      66 </span>            :     LineInput lineInput_{inputCharsMax_};</a>
+<a name="67"><span class="lineNum">      67 </span>            :     const std::string eraseInput_ = std::string(numInputBlanks_, ' ');</a>
+<a name="68"><span class="lineNum">      68 </span>            : </a>
+<a name="69"><span class="lineNum">      69 </span>            : private:</a>
+<a name="70"><span class="lineNum">      70 </span>            :     DialogBetAmount();  // Private ctor</a>
+<a name="71"><span class="lineNum">      71 </span>            : </a>
+<a name="72"><span class="lineNum">      72 </span>            :     // Drawing</a>
+<a name="73"><span class="lineNum">      73 </span>            :     void drawStaticContent();</a>
+<a name="74"><span class="lineNum">      74 </span>            :     void drawBorders();</a>
+<a name="75"><span class="lineNum">      75 </span>            :     void drawAmountLimits();</a>
+<a name="76"><span class="lineNum">      76 </span>            :     void drawReference();</a>
+<a name="77"><span class="lineNum">      77 </span>            :     void drawStatistics();</a>
+<a name="78"><span class="lineNum">      78 </span>            :     void drawPrompts();</a>
+<a name="79"><span class="lineNum">      79 </span>            :     void drawAutoOddsPrompt();</a>
+<a name="80"><span class="lineNum">      80 </span>            :     void drawTitle();</a>
+<a name="81"><span class="lineNum">      81 </span>            :     void drawInput();</a>
+<a name="82"><span class="lineNum">      82 </span>            :     std::string prepTitle(const std::string&amp; title);</a>
+<a name="83"><span class="lineNum">      83 </span>            :     Gen::Money getPrefillAmount() const;</a>
+<a name="84"><span class="lineNum">      84 </span>            :     Gen::Money getLastFill() const;</a>
+<a name="85"><span class="lineNum">      85 </span>            : </a>
+<a name="86"><span class="lineNum">      86 </span>            :     // Input processing</a>
+<a name="87"><span class="lineNum">      87 </span>            :     void prepLineInput();</a>
+<a name="88"><span class="lineNum">      88 </span>            :     bool readInputAmount();</a>
+<a name="89"><span class="lineNum">      89 </span>            :     void back();</a>
+<a name="90"><span class="lineNum">      90 </span>            :     void doEnter();</a>
+<a name="91"><span class="lineNum">      91 </span>            :     void doQuickBets();</a>
+<a name="92"><span class="lineNum">      92 </span>            :     void doAutoOdds();</a>
+<a name="93"><span class="lineNum">      93 </span>            :     void processAmount();</a>
+<a name="94"><span class="lineNum">      94 </span>            : };</a>
+<a name="95"><span class="lineNum">      95 </span>            : </a>
+<a name="96"><span class="lineNum">      96 </span>            : /*-----------------------------------------------------------*//**</a>
 <a name="97"><span class="lineNum">      97 </span>            : </a>
-<a name="98"><span class="lineNum">      98 </span>            : /*-----------------------------------------------------------*//**</a>
+<a name="98"><span class="lineNum">      98 </span>            : @class DialogBetAmount</a>
 <a name="99"><span class="lineNum">      99 </span>            : </a>
-<a name="100"><span class="lineNum">     100 </span>            : @class DialogBetAmount</a>
+<a name="100"><span class="lineNum">     100 </span>            : @brief Obtains bet amount from user</a>
 <a name="101"><span class="lineNum">     101 </span>            : </a>
-<a name="102"><span class="lineNum">     102 </span>            : @brief Obtains bet amount from user</a>
-<a name="103"><span class="lineNum">     103 </span>            : </a>
-<a name="104"><span class="lineNum">     104 </span>            : DialogBetAmount prompts the player to enter an amount for</a>
-<a name="105"><span class="lineNum">     105 </span>            : a given bet. The dialog is first &quot;configured&quot; before pushing</a>
-<a name="106"><span class="lineNum">     106 </span>            : to SurfaceManager, similar to other menus and dialogs.</a>
-<a name="107"><span class="lineNum">     107 </span>            : </a>
-<a name="108"><span class="lineNum">     108 </span>            : The amount field starts with the amount last used for this bet (see</a>
-<a name="109"><span class="lineNum">     109 </span>            : LastFill). Since the dialog is already focused on a particular bet and</a>
-<a name="110"><span class="lineNum">     110 </span>            : amount, it is the natural place to offer QuickBets and AutoOdds; see</a>
-<a name="111"><span class="lineNum">     111 </span>            : the Bet Automation section of the design document. The q key saves the</a>
-<a name="112"><span class="lineNum">     112 </span>            : bet and amount into a QuickBets entry. The AutoOdds entry is not here yet.</a>
-<a name="113"><span class="lineNum">     113 </span>            : </a>
+<a name="102"><span class="lineNum">     102 </span>            : DialogBetAmount prompts the player to enter an amount for</a>
+<a name="103"><span class="lineNum">     103 </span>            : a given bet. The dialog is first &quot;configured&quot; before pushing</a>
+<a name="104"><span class="lineNum">     104 </span>            : to SurfaceManager, similar to other menus and dialogs.</a>
+<a name="105"><span class="lineNum">     105 </span>            : </a>
+<a name="106"><span class="lineNum">     106 </span>            : The amount field starts with the amount last used for this bet (see</a>
+<a name="107"><span class="lineNum">     107 </span>            : LastFill). Since the dialog is already focused on a particular bet and</a>
+<a name="108"><span class="lineNum">     108 </span>            : amount, it is the natural place to offer QuickBets and AutoOdds; see</a>
+<a name="109"><span class="lineNum">     109 </span>            : the Bet Automation section of the design document. The q key saves the</a>
+<a name="110"><span class="lineNum">     110 </span>            : bet and amount into a QuickBets entry. The AutoOdds entry is not here yet.</a>
+<a name="111"><span class="lineNum">     111 </span>            : </a>
+<a name="112"><span class="lineNum">     112 </span>            : </a>
+<a name="113"><span class="lineNum">     113 </span>            : Responsibilities:</a>
 <a name="114"><span class="lineNum">     114 </span>            : </a>
-<a name="115"><span class="lineNum">     115 </span>            : Responsibilities:</a>
-<a name="116"><span class="lineNum">     116 </span>            : </a>
-<a name="117"><span class="lineNum">     117 </span>            : @li Key bindings for the menu</a>
-<a name="118"><span class="lineNum">     118 </span>            : @li Process input keys </a>
-<a name="119"><span class="lineNum">     119 </span>            : @li Takes action on input keys </a>
-<a name="120"><span class="lineNum">     120 </span>            : @li Renders the dialog on screen</a>
-<a name="121"><span class="lineNum">     121 </span>            : @li Functions to establish defaults and fill values</a>
-<a name="122"><span class="lineNum">     122 </span>            : */</a>
+<a name="115"><span class="lineNum">     115 </span>            : @li Key bindings for the menu</a>
+<a name="116"><span class="lineNum">     116 </span>            : @li Process input keys </a>
+<a name="117"><span class="lineNum">     117 </span>            : @li Takes action on input keys </a>
+<a name="118"><span class="lineNum">     118 </span>            : @li Renders the dialog on screen</a>
+<a name="119"><span class="lineNum">     119 </span>            : @li Functions to establish defaults and fill values</a>
+<a name="120"><span class="lineNum">     120 </span>            : */</a>
+<a name="121"><span class="lineNum">     121 </span>            : </a>
+<a name="122"><span class="lineNum">     122 </span>            : } // namespace Cui</a>
 <a name="123"><span class="lineNum">     123 </span>            : </a>
-<a name="124"><span class="lineNum">     124 </span>            : } // namespace Cui</a>
-<a name="125"><span class="lineNum">     125 </span>            : </a>
-<a name="126"><span class="lineNum">     126 </span>            : //----------------------------------------------------------------</a>
+<a name="124"><span class="lineNum">     124 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

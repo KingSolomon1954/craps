@@ -1,15 +1,15 @@
-<map id="src/lib&#45;controller/include/controller/TableDescription.h" name="src/lib&#45;controller/include/controller/TableDescription.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="383,5,530,60"/>
-<area shape="rect" id="Node000002" href="$TableManager_8h.html" title=" " alt="" coords="387,108,526,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="459,74,459,108,454,108,454,74"/>
-<area shape="rect" id="Node000003" href="$CrapsReaders_8cpp.html" title=" " alt="" coords="5,211,172,251"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="375,160,164,213,162,208,373,155"/>
-<area shape="rect" id="Node000004" href="$EventHandler_8cpp.html" title=" " alt="" coords="197,211,359,251"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="396,171,316,213,313,208,393,167"/>
-<area shape="rect" id="Node000005" href="$GameMain_8cpp.html" title=" " alt="" coords="383,211,530,251"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="459,176,459,211,454,211,454,176"/>
-<area shape="rect" id="Node000006" href="$Globals_8cpp.html" title=" " alt="" coords="554,211,682,251"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="516,167,587,208,584,213,513,172"/>
-<area shape="rect" id="Node000007" href="$TableManager_8cpp.html" title=" " alt="" coords="707,211,873,251"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="540,157,723,208,722,213,538,162"/>
+<map id="src/lib&#45;controller/include/controller/core/TableDescription.h" name="src/lib&#45;controller/include/controller/core/TableDescription.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="447,5,626,60"/>
+<area shape="rect" id="Node000002" href="$TableManager_8h.html" title=" " alt="" coords="457,108,617,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,74,539,108,534,108,534,74"/>
+<area shape="rect" id="Node000003" href="$CrapsReaders_8cpp.html" title=" " alt="" coords="5,211,204,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="444,159,192,213,191,208,443,154"/>
+<area shape="rect" id="Node000004" href="$EventHandler_8cpp.html" title=" " alt="" coords="229,211,423,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="466,171,370,213,368,208,464,166"/>
+<area shape="rect" id="Node000005" href="$GameMain_8cpp.html" title=" " alt="" coords="447,211,626,251"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="539,176,539,211,534,211,534,176"/>
+<area shape="rect" id="Node000006" href="$Globals_8cpp.html" title=" " alt="" coords="650,211,807,251"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="604,166,691,208,689,213,602,171"/>
+<area shape="rect" id="Node000007" href="$TableManager_8cpp.html" title=" " alt="" coords="832,211,1031,251"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="631,156,852,208,851,213,630,161"/>
 </map>

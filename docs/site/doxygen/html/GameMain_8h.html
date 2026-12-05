@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/include/controller/GameMain.h File Reference</title>
+<title>RoyalCraps: src/lib-controller/include/controller/core/GameMain.h File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li><li class="navelem"><a class="el" href="dir_1913c9a52260c344302a80e795a8b7f7.html">core</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -96,58 +96,66 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">GameMain.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="UserState_8h_source.html">controller/UserState.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="UserState_8h_source.html">controller/configuration/UserState.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="SignalHandler_8h_source.html">gen/SignalHandler.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for GameMain.h:</div>
 <div class="dyncontent">
-<div class="center"><img src="GameMain_8h__incl.png" border="0" usemap="#asrc_2lib-controller_2include_2controller_2GameMain_8h" alt=""/></div>
-<map name="asrc_2lib-controller_2include_2controller_2GameMain_8h" id="asrc_2lib-controller_2include_2controller_2GameMain_8h">
-<area shape="rect" title=" " alt="" coords="436,5,574,60"/>
-<area shape="rect" href="UserState_8h.html" title=" " alt="" coords="332,108,496,133"/>
-<area shape="poly" title=" " alt="" coords="479,62,438,100,435,96,475,58"/>
-<area shape="rect" href="SignalHandler_8h.html" title=" " alt="" coords="620,108,772,133"/>
-<area shape="poly" title=" " alt="" coords="564,58,659,100,656,105,562,63"/>
-<area shape="rect" href="AnimationSpeed_8h.html" title=" " alt="" coords="470,181,676,207"/>
-<area shape="poly" title=" " alt="" coords="441,131,536,173,534,178,439,136"/>
-<area shape="rect" title=" " alt="" coords="488,255,562,280"/>
-<area shape="poly" title=" " alt="" coords="497,126,554,133,611,144,660,159,678,169,691,180,697,194,691,208,673,223,644,236,577,257,575,252,643,231,670,218,687,205,691,194,687,183,675,173,658,164,610,149,553,138,496,131"/>
-<area shape="rect" title=" " alt="" coords="105,255,164,280"/>
-<area shape="poly" title=" " alt="" coords="332,125,244,128,149,138,66,155,35,168,15,183,9,194,9,204,15,214,26,223,57,239,93,252,91,257,55,244,23,227,11,217,4,205,4,193,11,180,33,163,64,150,148,132,243,123,332,119"/>
-<area shape="rect" href="RollHistoryFormat_8h.html" title=" " alt="" coords="25,181,244,207"/>
-<area shape="poly" title=" " alt="" coords="370,136,193,180,192,175,369,131"/>
-<area shape="rect" title=" " alt="" coords="268,181,358,207"/>
-<area shape="poly" title=" " alt="" coords="399,136,342,175,339,171,396,131"/>
-<area shape="rect" title=" " alt="" coords="383,181,446,207"/>
-<area shape="poly" title=" " alt="" coords="417,134,417,168,412,168,412,134"/>
-<area shape="rect" title=" " alt="" coords="248,255,304,280"/>
-<area shape="poly" title=" " alt="" coords="526,209,318,259,317,254,524,204"/>
-<area shape="rect" title=" " alt="" coords="587,255,652,280"/>
-<area shape="poly" title=" " alt="" coords="583,206,607,242,602,245,578,208"/>
-<area shape="poly" title=" " alt="" coords="567,209,542,245,538,242,563,206"/>
-<area shape="poly" title=" " alt="" coords="503,209,178,262,177,256,502,204"/>
-<area shape="rect" title=" " alt="" coords="354,255,451,280"/>
-<area shape="poly" title=" " alt="" coords="546,209,444,252,441,247,544,204"/>
-<area shape="poly" title=" " alt="" coords="158,204,242,246,239,251,156,209"/>
-<area shape="poly" title=" " alt="" coords="197,204,474,254,473,259,197,209"/>
-<area shape="poly" title=" " alt="" coords="137,207,137,241,132,241,132,207"/>
-<area shape="poly" title=" " alt="" coords="178,204,347,249,345,254,177,209"/>
-<area shape="rect" title=" " alt="" coords="752,181,836,207"/>
-<area shape="poly" title=" " alt="" coords="713,131,769,171,766,175,710,136"/>
+<div class="center"><img src="GameMain_8h__incl.png" border="0" usemap="#asrc_2lib-controller_2include_2controller_2core_2GameMain_8h" alt=""/></div>
+<map name="asrc_2lib-controller_2include_2controller_2core_2GameMain_8h" id="asrc_2lib-controller_2include_2controller_2core_2GameMain_8h">
+<area shape="rect" title=" " alt="" coords="591,5,733,60"/>
+<area shape="rect" href="UserState_8h.html" title=" " alt="" coords="482,108,655,148"/>
+<area shape="poly" title=" " alt="" coords="637,62,599,100,595,96,634,58"/>
+<area shape="rect" href="SignalHandler_8h.html" title=" " alt="" coords="713,115,865,141"/>
+<area shape="poly" title=" " alt="" coords="699,58,764,105,760,109,696,62"/>
+<area shape="rect" href="AnimationSpeed_8h.html" title=" " alt="" coords="170,196,343,236"/>
+<area shape="poly" title=" " alt="" coords="501,151,339,195,337,190,499,145"/>
+<area shape="rect" title=" " alt="" coords="490,357,549,383"/>
+<area shape="poly" title=" " alt="" coords="631,146,664,165,679,179,691,195,695,206,695,215,691,236,691,276,687,293,676,311,651,333,622,349,563,366,561,361,620,344,648,329,672,308,682,291,685,275,686,236,690,215,690,207,686,197,675,182,661,170,628,150"/>
+<area shape="rect" title=" " alt="" coords="5,357,68,383"/>
+<area shape="poly" title=" " alt="" coords="482,132,410,137,327,149,241,168,159,198,125,216,100,232,80,254,59,285,47,314,41,344,36,343,42,313,54,283,76,251,97,228,122,211,157,194,240,163,326,143,409,132,481,127"/>
+<area shape="rect" title=" " alt="" coords="567,284,642,309"/>
+<area shape="poly" title=" " alt="" coords="616,146,646,166,670,195,676,216,670,237,655,260,636,278,632,274,651,256,665,235,670,216,665,197,642,170,613,150"/>
+<area shape="rect" href="RollHistoryFormat_8h.html" title=" " alt="" coords="482,196,655,236"/>
+<area shape="poly" title=" " alt="" coords="571,148,571,182,566,182,566,148"/>
+<area shape="rect" title=" " alt="" coords="367,203,458,229"/>
+<area shape="poly" title=" " alt="" coords="536,150,447,199,444,194,533,146"/>
+<area shape="rect" href="StringUtils_8h.html" title=" " alt="" coords="69,284,199,309"/>
+<area shape="poly" title=" " alt="" coords="228,238,165,279,162,274,226,234"/>
+<area shape="poly" title=" " alt="" coords="274,235,309,271,354,307,417,337,478,356,476,361,415,342,351,312,305,275,270,238"/>
+<area shape="rect" title=" " alt="" coords="365,284,421,309"/>
+<area shape="poly" title=" " alt="" coords="291,234,362,275,359,279,288,238"/>
+<area shape="rect" title=" " alt="" coords="224,284,289,309"/>
+<area shape="poly" title=" " alt="" coords="259,236,259,270,254,270,254,236"/>
+<area shape="poly" title=" " alt="" coords="341,233,555,281,554,287,339,239"/>
+<area shape="rect" title=" " alt="" coords="445,284,543,309"/>
+<area shape="poly" title=" " alt="" coords="314,233,447,277,446,282,313,239"/>
+<area shape="poly" title=" " alt="" coords="196,307,477,358,476,363,195,312"/>
+<area shape="rect" title=" " alt="" coords="95,357,165,383"/>
+<area shape="poly" title=" " alt="" coords="136,310,134,344,129,344,131,310"/>
+<area shape="poly" title=" " alt="" coords="120,312,65,351,62,347,117,307"/>
+<area shape="rect" href="StringUtils_8hpp.html" title=" " alt="" coords="189,357,308,383"/>
+<area shape="poly" title=" " alt="" coords="154,307,220,348,217,352,151,312"/>
+<area shape="poly" title=" " alt="" coords="609,234,632,249,651,267,661,288,661,299,656,311,637,332,613,347,563,365,561,360,611,342,634,328,652,308,656,298,656,289,647,270,628,253,606,238"/>
+<area shape="poly" title=" " alt="" coords="528,238,432,281,430,276,525,234"/>
+<area shape="poly" title=" " alt="" coords="580,235,596,270,591,272,575,237"/>
+<area shape="poly" title=" " alt="" coords="553,238,517,276,513,272,549,234"/>
+<area shape="rect" title=" " alt="" coords="781,203,865,229"/>
+<area shape="poly" title=" " alt="" coords="796,140,816,189,811,191,791,142"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><img src="GameMain_8h__dep__incl.png" border="0" usemap="#asrc_2lib-controller_2include_2controller_2GameMain_8hdep" alt=""/></div>
-<map name="asrc_2lib-controller_2include_2controller_2GameMain_8hdep" id="asrc_2lib-controller_2include_2controller_2GameMain_8hdep">
-<area shape="rect" title=" " alt="" coords="196,5,335,60"/>
-<area shape="rect" href="EventHandler_8cpp.html" title=" " alt="" coords="5,108,168,148"/>
-<area shape="poly" title=" " alt="" coords="204,69,124,110,122,105,202,64"/>
-<area shape="rect" href="GameMain_8cpp.html" title=" " alt="" coords="192,108,339,148"/>
-<area shape="poly" title=" " alt="" coords="268,74,268,108,263,108,263,74"/>
-<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="363,115,528,141"/>
-<area shape="poly" title=" " alt="" coords="329,64,425,113,422,118,327,69"/>
+<div class="center"><img src="GameMain_8h__dep__incl.png" border="0" usemap="#asrc_2lib-controller_2include_2controller_2core_2GameMain_8hdep" alt=""/></div>
+<map name="asrc_2lib-controller_2include_2controller_2core_2GameMain_8hdep" id="asrc_2lib-controller_2include_2controller_2core_2GameMain_8hdep">
+<area shape="rect" title=" " alt="" coords="243,5,384,60"/>
+<area shape="rect" href="EventHandler_8cpp.html" title=" " alt="" coords="5,108,200,148"/>
+<area shape="poly" title=" " alt="" coords="243,68,147,110,144,105,241,63"/>
+<area shape="rect" href="GameMain_8cpp.html" title=" " alt="" coords="224,108,403,148"/>
+<area shape="poly" title=" " alt="" coords="316,74,316,108,311,108,311,74"/>
+<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="427,115,592,141"/>
+<area shape="poly" title=" " alt="" coords="382,64,486,113,484,118,380,68"/>
 </map>
 </div>
 </div>
@@ -174,7 +182,7 @@ Namespaces</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

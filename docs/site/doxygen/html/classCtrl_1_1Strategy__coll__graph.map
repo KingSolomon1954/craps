@@ -1,0 +1,5 @@
+<map id="Ctrl::Strategy" name="Ctrl::Strategy">
+<area shape="rect" id="Node000001" title="A buddy&#39;s automatic betting rules, plain data." alt="" coords="25,93,133,119"/>
+<area shape="rect" id="Node000002" href="$structCtrl_1_1StrategyLimits.html" title="When a buddy quits betting, measured by the session net." alt="" coords="5,5,153,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,45,82,93,77,93,77,45"/>
+</map>

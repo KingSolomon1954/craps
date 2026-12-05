@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="17058967548064021474">
+  <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="check" lineNumber="17"/>
+    <functioncall functionName="MaxDelay"/>
+    <functioncall functionName="MaxIdle"/>
+    <functioncall functionName="MaxJitter"/>
+    <functioncall functionName="MinDelay"/>
+    <functioncall functionName="MinIdle"/>
+    <functioncall functionName="MinJitter"/>
+    <functioncall functionName="check"/>
+    <functioncall functionName="idleMinutes"/>
+    <functioncall functionName="rollDelay"/>
+    <functioncall functionName="rollJitter"/>
+    <functioncall functionName="str"/>
+  </FileInfo>
+</analyzerinfo>

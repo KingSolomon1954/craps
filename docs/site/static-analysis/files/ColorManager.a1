@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="16879174433607768752">
+<analyzerinfo hash="1174405567709946360">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="COLOR_BLACK"/>
     <functioncall functionName="COLOR_BLUE"/>

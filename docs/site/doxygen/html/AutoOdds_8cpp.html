@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/src/AutoOdds.cpp File Reference</title>
+<title>RoyalCraps: src/lib-controller/src/automation/AutoOdds.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_6ecbfec3aa901a588fcef00f2e22d8ce.html">src</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_6ecbfec3aa901a588fcef00f2e22d8ce.html">src</a></li><li class="navelem"><a class="el" href="dir_152f45fb9bf6764bd377d60e29678ca1.html">automation</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -93,78 +93,87 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">AutoOdds.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="AutoOdds_8h_source.html">controller/AutoOdds.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="AutoOdds_8h_source.html">controller/automation/AutoOdds.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="StringUtils_8h_source.html">gen/StringUtils.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="Logger_8h_source.html">gen/Logger.h</a>&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cctype&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for AutoOdds.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="AutoOdds_8cpp__incl.png" border="0" usemap="#asrc_2lib-controller_2src_2AutoOdds_8cpp" alt=""/></div>
-<map name="asrc_2lib-controller_2src_2AutoOdds_8cpp" id="asrc_2lib-controller_2src_2AutoOdds_8cpp">
-<area shape="rect" title=" " alt="" coords="719,5,858,45"/>
-<area shape="rect" href="AutoOdds_8h.html" title=" " alt="" coords="378,93,541,119"/>
-<area shape="poly" title=" " alt="" coords="720,46,521,93,520,88,719,41"/>
-<area shape="rect" href="Logger_8h.html" title=" " alt="" coords="849,167,955,192"/>
-<area shape="poly" title=" " alt="" coords="781,46,770,82,770,100,776,117,788,132,803,144,837,161,834,166,800,148,784,135,772,120,765,101,765,81,776,45"/>
-<area shape="rect" title=" " alt="" coords="786,93,871,119"/>
-<area shape="poly" title=" " alt="" coords="801,44,819,80,814,82,796,47"/>
-<area shape="rect" title=" " alt="" coords="896,93,961,119"/>
-<area shape="poly" title=" " alt="" coords="823,43,897,84,895,89,821,48"/>
-<area shape="rect" href="BetSpec_8h.html" title="BetSpec and BetPlan, the common currency of bet automation." alt="" coords="552,167,705,192"/>
-<area shape="poly" title=" " alt="" coords="488,116,589,159,587,164,486,121"/>
-<area shape="rect" href="EnumBetName_8h.html" title=" " alt="" coords="447,240,618,265"/>
-<area shape="poly" title=" " alt="" coords="468,118,523,226,518,229,463,120"/>
-<area shape="rect" title=" " alt="" coords="653,313,711,339"/>
-<area shape="poly" title=" " alt="" coords="541,113,658,132,709,147,744,165,766,187,779,211,781,237,771,267,751,291,725,309,722,305,747,287,766,264,776,237,774,213,761,191,740,169,707,152,657,137,540,118"/>
-<area shape="rect" title=" " alt="" coords="5,313,137,339"/>
-<area shape="poly" title=" " alt="" coords="378,112,299,118,216,128,143,145,116,156,97,169,78,198,69,234,67,269,70,300,64,300,62,269,64,233,73,196,93,165,113,151,142,139,215,123,299,112,378,107"/>
-<area shape="rect" title=" " alt="" coords="693,240,756,265"/>
-<area shape="poly" title=" " alt="" coords="541,113,647,132,691,146,720,165,729,179,733,195,733,227,727,227,727,196,724,181,716,169,689,151,645,137,540,118"/>
-<area shape="rect" href="TableRules_8h.html" title=" " alt="" coords="333,167,476,192"/>
-<area shape="poly" title=" " alt="" coords="452,121,424,157,420,154,448,117"/>
-<area shape="rect" title=" " alt="" coords="107,167,158,192"/>
-<area shape="poly" title=" " alt="" coords="396,121,294,141,172,169,171,164,293,136,395,116"/>
-<area shape="rect" title=" " alt="" coords="182,167,225,192"/>
-<area shape="poly" title=" " alt="" coords="414,121,239,169,237,164,412,116"/>
-<area shape="rect" title=" " alt="" coords="249,167,309,192"/>
-<area shape="poly" title=" " alt="" coords="431,121,322,164,320,159,429,116"/>
-<area shape="poly" title=" " alt="" coords="615,194,561,234,558,229,612,190"/>
-<area shape="poly" title=" " alt="" coords="636,192,676,300,671,301,631,193"/>
-<area shape="rect" href="MoneyUtils_8h.html" title=" " alt="" coords="237,240,373,265"/>
-<area shape="poly" title=" " alt="" coords="577,195,371,240,370,234,576,189"/>
-<area shape="poly" title=" " alt="" coords="646,190,699,229,696,234,643,194"/>
-<area shape="poly" title=" " alt="" coords="558,263,646,305,644,310,556,268"/>
-<area shape="rect" title=" " alt="" coords="552,313,628,339"/>
-<area shape="poly" title=" " alt="" coords="544,264,574,301,570,304,540,267"/>
-<area shape="rect" title=" " alt="" coords="471,313,527,339"/>
-<area shape="poly" title=" " alt="" coords="530,267,513,302,508,300,525,265"/>
-<area shape="poly" title=" " alt="" coords="374,262,494,282,639,311,638,316,493,287,373,267"/>
-<area shape="rect" title=" " alt="" coords="373,313,447,339"/>
-<area shape="poly" title=" " alt="" coords="323,263,383,303,380,308,320,268"/>
-<area shape="rect" title=" " alt="" coords="162,313,237,339"/>
-<area shape="poly" title=" " alt="" coords="289,268,229,308,226,303,286,263"/>
-<area shape="rect" title=" " alt="" coords="261,313,348,339"/>
-<area shape="poly" title=" " alt="" coords="307,266,307,300,302,300,302,266"/>
-<area shape="poly" title=" " alt="" coords="268,268,123,312,121,307,266,263"/>
-<area shape="poly" title=" " alt="" coords="427,190,501,231,498,235,424,194"/>
-<area shape="poly" title=" " alt="" coords="410,192,419,226,438,264,455,285,474,303,471,307,451,289,433,267,414,227,404,193"/>
-<area shape="poly" title=" " alt="" coords="390,194,334,234,331,230,387,190"/>
-<area shape="poly" title=" " alt="" coords="364,195,298,215,226,242,159,276,102,308,100,304,156,271,224,238,296,210,362,190"/>
-<area shape="poly" title=" " alt="" coords="894,194,860,229,814,268,769,293,725,312,723,307,767,288,811,263,857,225,890,191"/>
-<area shape="poly" title=" " alt="" coords="874,194,767,237,765,232,873,190"/>
-<area shape="rect" title=" " alt="" coords="883,240,956,265"/>
-<area shape="poly" title=" " alt="" coords="907,192,916,226,911,228,902,193"/>
-<area shape="rect" title=" " alt="" coords="981,240,1045,265"/>
-<area shape="poly" title=" " alt="" coords="921,190,984,230,981,235,918,194"/>
-<area shape="rect" title=" " alt="" coords="1069,240,1148,265"/>
-<area shape="poly" title=" " alt="" coords="936,189,1063,233,1061,238,934,195"/>
+<div class="center"><img src="AutoOdds_8cpp__incl.png" border="0" usemap="#asrc_2lib-controller_2src_2automation_2AutoOdds_8cpp" alt=""/></div>
+<map name="asrc_2lib-controller_2src_2automation_2AutoOdds_8cpp" id="asrc_2lib-controller_2src_2automation_2AutoOdds_8cpp">
+<area shape="rect" title=" " alt="" coords="952,5,1171,45"/>
+<area shape="rect" href="AutoOdds_8h.html" title=" " alt="" coords="379,93,541,133"/>
+<area shape="poly" title=" " alt="" coords="952,45,555,101,554,96,951,40"/>
+<area shape="rect" href="StringUtils_8h.html" title=" " alt="" coords="945,189,1076,214"/>
+<area shape="poly" title=" " alt="" coords="1058,46,1020,176,1015,174,1053,45"/>
+<area shape="rect" href="Logger_8h.html" title=" " alt="" coords="1189,189,1294,214"/>
+<area shape="poly" title=" " alt="" coords="1064,45,1069,88,1076,111,1089,132,1107,149,1129,164,1176,184,1174,189,1127,168,1104,154,1085,135,1071,113,1063,89,1058,46"/>
+<area shape="rect" title=" " alt="" coords="1099,101,1184,126"/>
+<area shape="poly" title=" " alt="" coords="1081,44,1123,88,1119,92,1077,47"/>
+<area shape="rect" title=" " alt="" coords="1209,101,1274,126"/>
+<area shape="poly" title=" " alt="" coords="1102,43,1206,93,1204,97,1100,48"/>
+<area shape="rect" href="BetSpec_8h.html" title="BetSpec and BetPlan, the common currency of bet automation." alt="" coords="552,181,715,221"/>
+<area shape="poly" title=" " alt="" coords="499,131,585,173,582,178,497,136"/>
+<area shape="rect" href="EnumBetName_8h.html" title=" " alt="" coords="519,269,689,295"/>
+<area shape="poly" title=" " alt="" coords="475,132,504,173,542,220,582,258,578,262,538,223,500,176,470,135"/>
+<area shape="rect" title=" " alt="" coords="748,343,807,368"/>
+<area shape="poly" title=" " alt="" coords="542,123,651,146,697,161,728,179,754,214,769,255,777,295,780,329,775,329,772,296,764,257,749,217,725,183,695,166,649,151,541,129"/>
+<area shape="rect" title=" " alt="" coords="101,343,233,368"/>
+<area shape="poly" title=" " alt="" coords="411,136,367,157,324,183,281,221,242,262,185,333,180,330,238,258,277,217,321,179,365,152,409,131"/>
+<area shape="rect" title=" " alt="" coords="815,269,878,295"/>
+<area shape="poly" title=" " alt="" coords="542,120,687,142,753,159,798,179,814,196,827,216,843,255,838,257,822,218,810,199,794,184,751,164,686,147,541,125"/>
+<area shape="rect" href="TableRules_8h.html" title=" " alt="" coords="334,189,477,214"/>
+<area shape="poly" title=" " alt="" coords="450,135,422,178,418,175,446,132"/>
+<area shape="rect" title=" " alt="" coords="5,189,56,214"/>
+<area shape="poly" title=" " alt="" coords="379,124,233,144,150,161,69,184,64,186,62,181,67,179,148,156,232,139,378,119"/>
+<area shape="rect" title=" " alt="" coords="80,189,123,214"/>
+<area shape="poly" title=" " alt="" coords="379,127,262,148,198,164,136,184,133,185,131,180,134,179,196,159,261,143,378,122"/>
+<area shape="rect" title=" " alt="" coords="147,189,207,214"/>
+<area shape="poly" title=" " alt="" coords="389,136,227,184,220,186,218,181,226,179,388,131"/>
+<area shape="poly" title=" " alt="" coords="629,222,616,257,611,255,624,221"/>
+<area shape="poly" title=" " alt="" coords="655,220,703,267,760,330,756,334,699,271,651,223"/>
+<area shape="rect" href="MoneyUtils_8h.html" title=" " alt="" coords="308,269,444,295"/>
+<area shape="poly" title=" " alt="" coords="572,224,427,268,426,263,571,219"/>
+<area shape="poly" title=" " alt="" coords="685,219,803,262,801,267,684,224"/>
+<area shape="poly" title=" " alt="" coords="633,292,737,335,735,340,631,297"/>
+<area shape="rect" title=" " alt="" coords="647,343,723,368"/>
+<area shape="poly" title=" " alt="" coords="619,293,664,332,660,336,615,297"/>
+<area shape="rect" title=" " alt="" coords="567,343,623,368"/>
+<area shape="poly" title=" " alt="" coords="605,295,601,330,595,329,600,295"/>
+<area shape="poly" title=" " alt="" coords="444,290,575,310,735,340,734,345,574,315,444,295"/>
+<area shape="rect" title=" " alt="" coords="468,343,543,368"/>
+<area shape="poly" title=" " alt="" coords="398,292,473,333,471,338,396,297"/>
+<area shape="rect" title=" " alt="" coords="257,343,332,368"/>
+<area shape="poly" title=" " alt="" coords="365,297,320,336,316,332,361,293"/>
+<area shape="rect" title=" " alt="" coords="357,343,443,368"/>
+<area shape="poly" title=" " alt="" coords="382,294,394,329,389,330,377,296"/>
+<area shape="poly" title=" " alt="" coords="343,297,215,341,213,336,342,292"/>
+<area shape="poly" title=" " alt="" coords="435,212,563,262,561,267,433,216"/>
+<area shape="poly" title=" " alt="" coords="419,212,457,249,508,293,566,333,563,337,505,297,454,253,415,216"/>
+<area shape="poly" title=" " alt="" coords="404,215,388,257,383,255,399,213"/>
+<area shape="poly" title=" " alt="" coords="388,216,297,272,196,337,194,333,295,267,385,212"/>
+<area shape="poly" title=" " alt="" coords="1048,212,1084,226,1117,245,1129,256,1137,269,1137,282,1130,296,1108,313,1076,325,992,343,899,352,821,356,821,351,899,347,991,338,1075,320,1106,308,1126,293,1132,281,1131,270,1125,260,1114,249,1082,231,1046,217"/>
+<area shape="poly" title=" " alt="" coords="988,216,884,266,882,261,986,212"/>
+<area shape="rect" title=" " alt="" coords="1045,269,1115,295"/>
+<area shape="poly" title=" " alt="" coords="1023,212,1063,257,1059,261,1019,216"/>
+<area shape="rect" href="StringUtils_8hpp.html" title=" " alt="" coords="902,269,1021,295"/>
+<area shape="poly" title=" " alt="" coords="1006,216,978,259,974,256,1001,213"/>
+<area shape="poly" title=" " alt="" coords="1235,216,1202,257,1178,279,1150,297,1087,317,996,333,821,353,820,348,995,328,1085,312,1148,292,1175,275,1198,253,1231,213"/>
+<area shape="poly" title=" " alt="" coords="1189,214,1058,238,892,272,891,267,1057,233,1188,209"/>
+<area shape="rect" title=" " alt="" coords="1242,269,1315,295"/>
+<area shape="poly" title=" " alt="" coords="1249,213,1270,256,1265,258,1244,215"/>
+<area shape="rect" title=" " alt="" coords="1340,269,1404,295"/>
+<area shape="poly" title=" " alt="" coords="1262,212,1342,260,1340,264,1259,216"/>
+<area shape="rect" title=" " alt="" coords="1429,269,1507,295"/>
+<area shape="poly" title=" " alt="" coords="1275,211,1423,262,1421,267,1273,217"/>
 </map>
 </div>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

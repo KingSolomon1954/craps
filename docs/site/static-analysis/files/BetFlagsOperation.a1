@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="17055306778210819960">
+<analyzerinfo hash="1907522815032273101">
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="capitalizeWords" lineNumber="19"/>
     <functioncall functionName="Change"/>

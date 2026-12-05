@@ -1,5 +1,5 @@
-<map id="src/lib&#45;controller/include/controller/StatsSnapshot.h" name="src/lib&#45;controller/include/controller/StatsSnapshot.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1679,5,1818,60"/>
+<map id="src/lib&#45;controller/include/controller/core/StatsSnapshot.h" name="src/lib&#45;controller/include/controller/core/StatsSnapshot.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1667,5,1830,60"/>
 <area shape="rect" id="Node000002" href="$BankStats_8h.html" title=" " alt="" coords="1755,328,1894,353"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1710,62,1687,83,1670,109,1666,125,1665,150,1668,178,1675,206,1694,246,1725,278,1755,301,1787,319,1785,324,1753,306,1722,282,1690,249,1670,208,1663,179,1660,150,1661,125,1665,107,1683,80,1706,58"/>
 <area shape="rect" id="Node000012" href="$PlayerStats_8h.html" title=" " alt="" coords="1843,108,1990,133"/>

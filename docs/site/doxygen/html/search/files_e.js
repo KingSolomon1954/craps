@@ -27,11 +27,13 @@ var searchData=
   ['statsreports_2ecpp_24',['StatsReports.cpp',['../StatsReports_8cpp.html',1,'']]],
   ['statsreports_2eh_25',['StatsReports.h',['../StatsReports_8h.html',1,'']]],
   ['statssnapshot_2eh_26',['StatsSnapshot.h',['../StatsSnapshot_8h.html',1,'']]],
-  ['stringutils_2ecpp_27',['StringUtils.cpp',['../StringUtils_8cpp.html',1,'']]],
-  ['stringutils_2eh_28',['StringUtils.h',['../StringUtils_8h.html',1,'']]],
-  ['stringutils_2ehpp_29',['StringUtils.hpp',['../StringUtils_8hpp.html',1,'']]],
-  ['surfacebase_2ecpp_30',['SurfaceBase.cpp',['../SurfaceBase_8cpp.html',1,'']]],
-  ['surfacebase_2eh_31',['SurfaceBase.h',['../SurfaceBase_8h.html',1,'']]],
-  ['surfacemanager_2ecpp_32',['SurfaceManager.cpp',['../SurfaceManager_8cpp.html',1,'']]],
-  ['surfacemanager_2eh_33',['SurfaceManager.h',['../SurfaceManager_8h.html',1,'']]]
+  ['strategy_2ecpp_27',['Strategy.cpp',['../Strategy_8cpp.html',1,'']]],
+  ['strategy_2eh_28',['Strategy.h',['../Strategy_8h.html',1,'']]],
+  ['stringutils_2ecpp_29',['StringUtils.cpp',['../StringUtils_8cpp.html',1,'']]],
+  ['stringutils_2eh_30',['StringUtils.h',['../StringUtils_8h.html',1,'']]],
+  ['stringutils_2ehpp_31',['StringUtils.hpp',['../StringUtils_8hpp.html',1,'']]],
+  ['surfacebase_2ecpp_32',['SurfaceBase.cpp',['../SurfaceBase_8cpp.html',1,'']]],
+  ['surfacebase_2eh_33',['SurfaceBase.h',['../SurfaceBase_8h.html',1,'']]],
+  ['surfacemanager_2ecpp_34',['SurfaceManager.cpp',['../SurfaceManager_8cpp.html',1,'']]],
+  ['surfacemanager_2eh_35',['SurfaceManager.h',['../SurfaceManager_8h.html',1,'']]]
 ];

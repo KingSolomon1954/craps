@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="14473627363156330068">
+<analyzerinfo hash="1422251502372000018">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="Buy"/>
     <functioncall functionName="Default"/>

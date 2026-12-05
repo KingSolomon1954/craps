@@ -31,18 +31,18 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">223</td>
-            <td class="headerCovTableEntry">227</td>
-            <td class="headerCovTableEntryHi">98.2 %</td>
+            <td class="headerCovTableEntry">281</td>
+            <td class="headerCovTableEntry">287</td>
+            <td class="headerCovTableEntryHi">97.9 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td class="headerValue">2026-12-05 02:30:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntry">30</td>
-            <td class="headerCovTableEntry">31</td>
-            <td class="headerCovTableEntryHi">96.8 %</td>
+            <td class="headerCovTableEntry">36</td>
+            <td class="headerCovTableEntry">37</td>
+            <td class="headerCovTableEntryHi">97.3 %</td>
           </tr>
           <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
         </table>
@@ -79,10 +79,10 @@
 <a name="17"><span class="lineNum">      17 </span>            : {</a>
 <a name="18"><span class="lineNum">      18 </span>            : public:</a>
 <a name="19"><span class="lineNum">      19 </span>            :     std::size_t buddies = 0;</a>
-<a name="20"><span class="lineNum">      20 </span><span class="lineCov">         23 :     std::string name(const Craps::PlayerId&amp; id) const override { return id; }</span></a>
-<a name="21"><span class="lineNum">      21 </span><span class="lineCov">         31 :     bool isBuddy(const Craps::PlayerId&amp; id) const override</span></a>
+<a name="20"><span class="lineNum">      20 </span><span class="lineCov">         35 :     std::string name(const Craps::PlayerId&amp; id) const override { return id; }</span></a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">         52 :     bool isBuddy(const Craps::PlayerId&amp; id) const override</span></a>
 <a name="22"><span class="lineNum">      22 </span>            :     {</a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">         31 :         return id.rfind(&quot;b&quot;, 0) == 0;       // ids starting with b are buddies</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">         52 :         return id.rfind(&quot;b&quot;, 0) == 0;       // ids starting with b are buddies</span></a>
 <a name="24"><span class="lineNum">      24 </span>            :     }</a>
 <a name="25"><span class="lineNum">      25 </span><span class="lineCov">          5 :     std::size_t buddiesAtTable() const override { return buddies; }</span></a>
 <a name="26"><span class="lineNum">      26 </span><span class="lineNoCov">          0 :     std::string tableName() const override { return &quot;Table One&quot;; }</span></a>
@@ -97,18 +97,18 @@
 <a name="35"><span class="lineNum">      35 </span>            : {</a>
 <a name="36"><span class="lineNum">      36 </span>            :     FakeRoster roster;</a>
 <a name="37"><span class="lineNum">      37 </span>            :     std::vector&lt;GameMessage&gt; out;</a>
-<a name="38"><span class="lineNum">      38 </span><span class="lineCov">         36 :     GameNarrator narrator{roster, [this](const GameMessage&amp; m) { out.push_back(m); }};</span></a>
+<a name="38"><span class="lineNum">      38 </span><span class="lineCov">         48 :     GameNarrator narrator{roster, [this](const GameMessage&amp; m) { out.push_back(m); }};</span></a>
 <a name="39"><span class="lineNum">      39 </span>            : </a>
-<a name="40"><span class="lineNum">      40 </span><span class="lineCov">         30 :     std::string line(std::size_t i) const { return out.at(i).text(); }</span></a>
+<a name="40"><span class="lineNum">      40 </span><span class="lineCov">         35 :     std::string line(std::size_t i) const { return out.at(i).text(); }</span></a>
 <a name="41"><span class="lineNum">      41 </span>            : };</a>
 <a name="42"><span class="lineNum">      42 </span>            : </a>
-<a name="43"><span class="lineNum">      43 </span><span class="lineCov">          9 : Ctrl::UslBetMade made(const std::string&amp; who, Gen::Money amt, BetName b,</span></a>
+<a name="43"><span class="lineNum">      43 </span><span class="lineCov">         13 : Ctrl::UslBetMade made(const std::string&amp; who, Gen::Money amt, BetName b,</span></a>
 <a name="44"><span class="lineNum">      44 </span>            :                       unsigned pivot = 0, Gen::Money odds = 0)</a>
 <a name="45"><span class="lineNum">      45 </span>            : {</a>
-<a name="46"><span class="lineNum">      46 </span><span class="lineCov">          9 :     Ctrl::UslBetMade ev;</span></a>
-<a name="47"><span class="lineNum">      47 </span><span class="lineCov">          9 :     ev.playerId = who; ev.betName = b; ev.contractAmount = amt;</span></a>
-<a name="48"><span class="lineNum">      48 </span><span class="lineCov">          9 :     ev.pivot = pivot; ev.oddsAmount = odds;</span></a>
-<a name="49"><span class="lineNum">      49 </span><span class="lineCov">          9 :     return ev;</span></a>
+<a name="46"><span class="lineNum">      46 </span><span class="lineCov">         13 :     Ctrl::UslBetMade ev;</span></a>
+<a name="47"><span class="lineNum">      47 </span><span class="lineCov">         13 :     ev.playerId = who; ev.betId = 0; ev.betName = b; ev.contractAmount = amt;</span></a>
+<a name="48"><span class="lineNum">      48 </span><span class="lineCov">         13 :     ev.pivot = pivot; ev.oddsAmount = odds;</span></a>
+<a name="49"><span class="lineNum">      49 </span><span class="lineCov">         13 :     return ev;</span></a>
 <a name="50"><span class="lineNum">      50 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="51"><span class="lineNum">      51 </span>            : </a>
 <a name="52"><span class="lineNum">      52 </span><span class="lineCov">          9 : Ctrl::UslBetResolved resolved(const std::string&amp; who, Gen::Money win,</span></a>
@@ -120,274 +120,350 @@
 <a name="58"><span class="lineNum">      58 </span><span class="lineCov">          9 :     return ev;</span></a>
 <a name="59"><span class="lineNum">      59 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="60"><span class="lineNum">      60 </span>            : </a>
-<a name="61"><span class="lineNum">      61 </span><span class="lineCov">          4 : Ctrl::UslBetRemoved removed(const std::string&amp; who, BetName b)</span></a>
-<a name="62"><span class="lineNum">      62 </span>            : {</a>
-<a name="63"><span class="lineNum">      63 </span><span class="lineCov">          4 :     Ctrl::UslBetRemoved ev;</span></a>
-<a name="64"><span class="lineNum">      64 </span><span class="lineCov">          4 :     ev.playerId = who; ev.betName = b;</span></a>
-<a name="65"><span class="lineNum">      65 </span><span class="lineCov">          4 :     return ev;</span></a>
-<a name="66"><span class="lineNum">      66 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="67"><span class="lineNum">      67 </span>            : </a>
-<a name="68"><span class="lineNum">      68 </span><span class="lineCov">          1 : Craps::LastRollStats stats(unsigned won, unsigned lost)</span></a>
-<a name="69"><span class="lineNum">      69 </span>            : {</a>
-<a name="70"><span class="lineNum">      70 </span><span class="lineCov">          1 :     Craps::LastRollStats s;</span></a>
-<a name="71"><span class="lineNum">      71 </span><span class="lineCov">          1 :     s.numBetsWin = won; s.numBetsLose = lost;</span></a>
-<a name="72"><span class="lineNum">      72 </span><span class="lineCov">          1 :     return s;</span></a>
-<a name="73"><span class="lineNum">      73 </span>            : }</a>
-<a name="74"><span class="lineNum">      74 </span>            : </a>
-<a name="75"><span class="lineNum">      75 </span>            : } // namespace</a>
-<a name="76"><span class="lineNum">      76 </span>            : </a>
-<a name="77"><span class="lineNum">      77 </span>            : //----------------------------------------------------------------</a>
-<a name="78"><span class="lineNum">      78 </span>            : </a>
-<a name="79"><span class="lineNum">      79 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a bet made&quot;)</span></a>
+<a name="61"><span class="lineNum">      61 </span><span class="lineCov">          8 : Ctrl::UslBetRemoved removed(const std::string&amp; who, BetName b,</span></a>
+<a name="62"><span class="lineNum">      62 </span>            :                             Craps::BetId id = 0)</a>
+<a name="63"><span class="lineNum">      63 </span>            : {</a>
+<a name="64"><span class="lineNum">      64 </span><span class="lineCov">          8 :     Ctrl::UslBetRemoved ev;</span></a>
+<a name="65"><span class="lineNum">      65 </span><span class="lineCov">          8 :     ev.playerId = who; ev.betName = b; ev.betId = id;</span></a>
+<a name="66"><span class="lineNum">      66 </span><span class="lineCov">          8 :     return ev;</span></a>
+<a name="67"><span class="lineNum">      67 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="68"><span class="lineNum">      68 </span>            : </a>
+<a name="69"><span class="lineNum">      69 </span><span class="lineCov">          1 : Ctrl::UslBetChanged changed(const std::string&amp; who, BetName b,</span></a>
+<a name="70"><span class="lineNum">      70 </span>            :                             Craps::BetId id, unsigned pivot, Gen::Money amt = 5)</a>
+<a name="71"><span class="lineNum">      71 </span>            : {</a>
+<a name="72"><span class="lineNum">      72 </span><span class="lineCov">          1 :     Ctrl::UslBetChanged ev;</span></a>
+<a name="73"><span class="lineNum">      73 </span><span class="lineCov">          1 :     ev.playerId = who; ev.betName = b; ev.betId = id;</span></a>
+<a name="74"><span class="lineNum">      74 </span><span class="lineCov">          1 :     ev.pivot = pivot; ev.contractAmount = amt;</span></a>
+<a name="75"><span class="lineNum">      75 </span><span class="lineCov">          1 :     return ev;</span></a>
+<a name="76"><span class="lineNum">      76 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="77"><span class="lineNum">      77 </span>            : </a>
+<a name="78"><span class="lineNum">      78 </span><span class="lineCov">          3 : Ctrl::UslBetResolved resolvedBet(const std::string&amp; who, Craps::BetId id,</span></a>
+<a name="79"><span class="lineNum">      79 </span>            :                                  Gen::Money win, Gen::Money lose)</a>
 <a name="80"><span class="lineNum">      80 </span>            : {</a>
-<a name="81"><span class="lineNum">      81 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="82"><span class="lineNum">      82 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 25, BetName::PassLine));</span></a>
-<a name="83"><span class="lineNum">      83 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
-<a name="84"><span class="lineNum">      84 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice bets $25 on PassLine&quot;);</span></a>
-<a name="85"><span class="lineNum">      85 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Bet);</span></a>
-<a name="86"><span class="lineNum">      86 </span><span class="lineCov">          1 : }</span></a>
-<a name="87"><span class="lineNum">      87 </span>            : </a>
-<a name="88"><span class="lineNum">      88 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: pivot is part of the bet name&quot;)</span></a>
-<a name="89"><span class="lineNum">      89 </span>            : {</a>
-<a name="90"><span class="lineNum">      90 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="91"><span class="lineNum">      91 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 12, BetName::Place, 6));</span></a>
-<a name="92"><span class="lineNum">      92 </span><span class="lineCov">          1 :     CHECK(f.line(0).find(&quot; 6&quot;) != std::string::npos);</span></a>
-<a name="93"><span class="lineNum">      93 </span><span class="lineCov">          1 : }</span></a>
+<a name="81"><span class="lineNum">      81 </span><span class="lineCov">          3 :     Ctrl::UslBetResolved ev;</span></a>
+<a name="82"><span class="lineNum">      82 </span><span class="lineCov">          3 :     ev.playerId = who; ev.betId = id; ev.amountWin = win; ev.amountLose = lose;</span></a>
+<a name="83"><span class="lineNum">      83 </span><span class="lineCov">          3 :     return ev;</span></a>
+<a name="84"><span class="lineNum">      84 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="85"><span class="lineNum">      85 </span>            : </a>
+<a name="86"><span class="lineNum">      86 </span><span class="lineCov">          1 : Craps::LastRollStats stats(unsigned won, unsigned lost)</span></a>
+<a name="87"><span class="lineNum">      87 </span>            : {</a>
+<a name="88"><span class="lineNum">      88 </span><span class="lineCov">          1 :     Craps::LastRollStats s;</span></a>
+<a name="89"><span class="lineNum">      89 </span><span class="lineCov">          1 :     s.numBetsWin = won; s.numBetsLose = lost;</span></a>
+<a name="90"><span class="lineNum">      90 </span><span class="lineCov">          1 :     return s;</span></a>
+<a name="91"><span class="lineNum">      91 </span>            : }</a>
+<a name="92"><span class="lineNum">      92 </span>            : </a>
+<a name="93"><span class="lineNum">      93 </span>            : } // namespace</a>
 <a name="94"><span class="lineNum">      94 </span>            : </a>
-<a name="95"><span class="lineNum">      95 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: one line per player per roll&quot;)</span></a>
-<a name="96"><span class="lineNum">      96 </span>            : {</a>
-<a name="97"><span class="lineNum">      97 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="98"><span class="lineNum">      98 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="99"><span class="lineNum">      99 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 30, 0));</span></a>
-<a name="100"><span class="lineNum">     100 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Bob&quot;, 0, 10));</span></a>
-<a name="101"><span class="lineNum">     101 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 10));</span></a>
-<a name="102"><span class="lineNum">     102 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Bob&quot;, 0, 5));</span></a>
-<a name="103"><span class="lineNum">     103 </span><span class="lineCov">          1 :     CHECK(f.out.empty());                     // nothing until the roll ends</span></a>
-<a name="104"><span class="lineNum">     104 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="105"><span class="lineNum">     105 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
-<a name="106"><span class="lineNum">     106 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice won $30, lost $10&quot;);</span></a>
-<a name="107"><span class="lineNum">     107 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Bob lost $15&quot;);</span></a>
-<a name="108"><span class="lineNum">     108 </span><span class="lineCov">          1 : }</span></a>
-<a name="109"><span class="lineNum">     109 </span>            : </a>
-<a name="110"><span class="lineNum">     110 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: money returned from bets that were off&quot;)</span></a>
-<a name="111"><span class="lineNum">     111 </span>            : {</a>
-<a name="112"><span class="lineNum">     112 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="113"><span class="lineNum">     113 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="114"><span class="lineNum">     114 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 0, 25));</span></a>
-<a name="115"><span class="lineNum">     115 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="116"><span class="lineNum">     116 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
-<a name="117"><span class="lineNum">     117 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice $25 returned, bets off&quot;);</span></a>
-<a name="118"><span class="lineNum">     118 </span><span class="lineCov">          1 : }</span></a>
-<a name="119"><span class="lineNum">     119 </span>            : </a>
-<a name="120"><span class="lineNum">     120 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a roll that changes nothing says nothing&quot;)</span></a>
-<a name="121"><span class="lineNum">     121 </span>            : {</a>
-<a name="122"><span class="lineNum">     122 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="123"><span class="lineNum">     123 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="124"><span class="lineNum">     124 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 0));</span></a>
-<a name="125"><span class="lineNum">     125 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="126"><span class="lineNum">     126 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
-<a name="127"><span class="lineNum">     127 </span><span class="lineCov">          1 : }</span></a>
-<a name="128"><span class="lineNum">     128 </span>            : </a>
-<a name="129"><span class="lineNum">     129 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: results do not carry over to the next roll&quot;)</span></a>
-<a name="130"><span class="lineNum">     130 </span>            : {</a>
-<a name="131"><span class="lineNum">     131 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="132"><span class="lineNum">     132 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="133"><span class="lineNum">     133 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 10, 0));</span></a>
-<a name="134"><span class="lineNum">     134 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="135"><span class="lineNum">     135 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="136"><span class="lineNum">     136 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="137"><span class="lineNum">     137 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 1);</span></a>
-<a name="138"><span class="lineNum">     138 </span><span class="lineCov">          1 : }</span></a>
-<a name="139"><span class="lineNum">     139 </span>            : </a>
-<a name="140"><span class="lineNum">     140 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: seven-out is reported first, bets taken are summarized&quot;)</span></a>
-<a name="141"><span class="lineNum">     141 </span>            : {</a>
-<a name="142"><span class="lineNum">     142 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="143"><span class="lineNum">     143 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="144"><span class="lineNum">     144 </span>            :     // The Model's order: removals, results, then the table state</a>
-<a name="145"><span class="lineNum">     145 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::DontPass));</span></a>
-<a name="146"><span class="lineNum">     146 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::DontCome));</span></a>
-<a name="147"><span class="lineNum">     147 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 25, 25));</span></a>
-<a name="148"><span class="lineNum">     148 </span><span class="lineCov">          2 :     f.narrator.onPlayerLastRollStats(&quot;Alice&quot;, stats(1, 1));</span></a>
-<a name="149"><span class="lineNum">     149 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
-<a name="150"><span class="lineNum">     150 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Paige&quot;);</span></a>
-<a name="151"><span class="lineNum">     151 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
+<a name="95"><span class="lineNum">      95 </span>            : //----------------------------------------------------------------</a>
+<a name="96"><span class="lineNum">      96 </span>            : </a>
+<a name="97"><span class="lineNum">      97 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a bet made&quot;)</span></a>
+<a name="98"><span class="lineNum">      98 </span>            : {</a>
+<a name="99"><span class="lineNum">      99 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="100"><span class="lineNum">     100 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 25, BetName::PassLine));</span></a>
+<a name="101"><span class="lineNum">     101 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="102"><span class="lineNum">     102 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice bets $25 on PassLine&quot;);</span></a>
+<a name="103"><span class="lineNum">     103 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Bet);</span></a>
+<a name="104"><span class="lineNum">     104 </span><span class="lineCov">          1 : }</span></a>
+<a name="105"><span class="lineNum">     105 </span>            : </a>
+<a name="106"><span class="lineNum">     106 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: pivot is part of the bet name&quot;)</span></a>
+<a name="107"><span class="lineNum">     107 </span>            : {</a>
+<a name="108"><span class="lineNum">     108 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="109"><span class="lineNum">     109 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 12, BetName::Place, 6));</span></a>
+<a name="110"><span class="lineNum">     110 </span><span class="lineCov">          1 :     CHECK(f.line(0).find(&quot; 6&quot;) != std::string::npos);</span></a>
+<a name="111"><span class="lineNum">     111 </span><span class="lineCov">          1 : }</span></a>
+<a name="112"><span class="lineNum">     112 </span>            : </a>
+<a name="113"><span class="lineNum">     113 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: one line per player per roll&quot;)</span></a>
+<a name="114"><span class="lineNum">     114 </span>            : {</a>
+<a name="115"><span class="lineNum">     115 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="116"><span class="lineNum">     116 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="117"><span class="lineNum">     117 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 30, 0));</span></a>
+<a name="118"><span class="lineNum">     118 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Bob&quot;, 0, 10));</span></a>
+<a name="119"><span class="lineNum">     119 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 10));</span></a>
+<a name="120"><span class="lineNum">     120 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Bob&quot;, 0, 5));</span></a>
+<a name="121"><span class="lineNum">     121 </span><span class="lineCov">          1 :     CHECK(f.out.empty());                     // nothing until the roll ends</span></a>
+<a name="122"><span class="lineNum">     122 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="123"><span class="lineNum">     123 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
+<a name="124"><span class="lineNum">     124 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice won $30, lost $10&quot;);</span></a>
+<a name="125"><span class="lineNum">     125 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Bob lost $15&quot;);</span></a>
+<a name="126"><span class="lineNum">     126 </span><span class="lineCov">          1 : }</span></a>
+<a name="127"><span class="lineNum">     127 </span>            : </a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: money returned from bets that were off&quot;)</span></a>
+<a name="129"><span class="lineNum">     129 </span>            : {</a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="131"><span class="lineNum">     131 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="132"><span class="lineNum">     132 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 0, 25));</span></a>
+<a name="133"><span class="lineNum">     133 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="134"><span class="lineNum">     134 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="135"><span class="lineNum">     135 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice $25 returned, bets off&quot;);</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">          1 : }</span></a>
+<a name="137"><span class="lineNum">     137 </span>            : </a>
+<a name="138"><span class="lineNum">     138 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a roll that changes nothing says nothing&quot;)</span></a>
+<a name="139"><span class="lineNum">     139 </span>            : {</a>
+<a name="140"><span class="lineNum">     140 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="142"><span class="lineNum">     142 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 0));</span></a>
+<a name="143"><span class="lineNum">     143 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
+<a name="145"><span class="lineNum">     145 </span><span class="lineCov">          1 : }</span></a>
+<a name="146"><span class="lineNum">     146 </span>            : </a>
+<a name="147"><span class="lineNum">     147 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: results do not carry over to the next roll&quot;)</span></a>
+<a name="148"><span class="lineNum">     148 </span>            : {</a>
+<a name="149"><span class="lineNum">     149 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="150"><span class="lineNum">     150 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="151"><span class="lineNum">     151 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 10, 0));</span></a>
 <a name="152"><span class="lineNum">     152 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="153"><span class="lineNum">     153 </span>            : </a>
-<a name="154"><span class="lineNum">     154 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
-<a name="155"><span class="lineNum">     155 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Seven out&quot;);</span></a>
-<a name="156"><span class="lineNum">     156 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice won $25, lost $25, 1W,1L&quot;);</span></a>
-<a name="157"><span class="lineNum">     157 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Paige is the new shooter&quot;);</span></a>
-<a name="158"><span class="lineNum">     158 </span><span class="lineCov">          1 : }</span></a>
-<a name="159"><span class="lineNum">     159 </span>            : </a>
-<a name="160"><span class="lineNum">     160 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: bets taken by the table are gone, not taken down&quot;)</span></a>
-<a name="161"><span class="lineNum">     161 </span>            : {</a>
-<a name="162"><span class="lineNum">     162 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="163"><span class="lineNum">     163 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="164"><span class="lineNum">     164 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Any711));</span></a>
-<a name="165"><span class="lineNum">     165 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 5));</span></a>
-<a name="166"><span class="lineNum">     166 </span><span class="lineCov">          1 :     f.narrator.onPointEstablished(6);</span></a>
-<a name="167"><span class="lineNum">     167 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="168"><span class="lineNum">     168 </span>            : </a>
-<a name="169"><span class="lineNum">     169 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
-<a name="170"><span class="lineNum">     170 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Point is 6&quot;);</span></a>
-<a name="171"><span class="lineNum">     171 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice's Any711 bet is gone&quot;);</span></a>
-<a name="172"><span class="lineNum">     172 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Alice lost $5&quot;);</span></a>
-<a name="173"><span class="lineNum">     173 </span><span class="lineCov">          1 : }</span></a>
-<a name="174"><span class="lineNum">     174 </span>            : </a>
-<a name="175"><span class="lineNum">     175 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a bet the player removes is taken down&quot;)</span></a>
-<a name="176"><span class="lineNum">     176 </span>            : {</a>
-<a name="177"><span class="lineNum">     177 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="178"><span class="lineNum">     178 </span><span class="lineCov">          1 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Field));</span></a>
-<a name="179"><span class="lineNum">     179 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
-<a name="180"><span class="lineNum">     180 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice took down Field&quot;);</span></a>
-<a name="181"><span class="lineNum">     181 </span><span class="lineCov">          1 : }</span></a>
-<a name="182"><span class="lineNum">     182 </span>            : </a>
-<a name="183"><span class="lineNum">     183 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: putting odds on a bet&quot;)</span></a>
-<a name="184"><span class="lineNum">     184 </span>            : {</a>
-<a name="185"><span class="lineNum">     185 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="186"><span class="lineNum">     186 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 25, BetName::DontPass));</span></a>
-<a name="187"><span class="lineNum">     187 </span><span class="lineCov">          1 :     Ctrl::UslBetChanged ev;</span></a>
-<a name="188"><span class="lineNum">     188 </span><span class="lineCov">          1 :     ev.playerId = &quot;Alice&quot;; ev.betId = 0; ev.betName = BetName::DontPass;</span></a>
-<a name="189"><span class="lineNum">     189 </span><span class="lineCov">          1 :     ev.pivot = 6; ev.contractAmount = 25; ev.oddsAmount = 30;</span></a>
-<a name="190"><span class="lineNum">     190 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
-<a name="191"><span class="lineNum">     191 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
-<a name="192"><span class="lineNum">     192 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice put $30 odds on DontPass 6&quot;);</span></a>
-<a name="193"><span class="lineNum">     193 </span>            : </a>
-<a name="194"><span class="lineNum">     194 </span><span class="lineCov">          1 :     ev.oddsAmount = 50;                       // $20 more</span></a>
-<a name="195"><span class="lineNum">     195 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
-<a name="196"><span class="lineNum">     196 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Alice put $20 odds on DontPass 6&quot;);</span></a>
-<a name="197"><span class="lineNum">     197 </span>            : </a>
-<a name="198"><span class="lineNum">     198 </span><span class="lineCov">          1 :     ev.oddsAmount = 0; ev.contractAmount = 15;</span></a>
-<a name="199"><span class="lineNum">     199 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
-<a name="200"><span class="lineNum">     200 </span><span class="lineCov">          1 :     CHECK(f.line(3) == &quot;Alice changed DontPass 6 to $15&quot;);</span></a>
+<a name="153"><span class="lineNum">     153 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="154"><span class="lineNum">     154 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="155"><span class="lineNum">     155 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 1);</span></a>
+<a name="156"><span class="lineNum">     156 </span><span class="lineCov">          1 : }</span></a>
+<a name="157"><span class="lineNum">     157 </span>            : </a>
+<a name="158"><span class="lineNum">     158 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: seven-out is reported first, bets taken are summarized&quot;)</span></a>
+<a name="159"><span class="lineNum">     159 </span>            : {</a>
+<a name="160"><span class="lineNum">     160 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="161"><span class="lineNum">     161 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="162"><span class="lineNum">     162 </span>            :     // The Model's order: removals, results, then the table state</a>
+<a name="163"><span class="lineNum">     163 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::DontPass));</span></a>
+<a name="164"><span class="lineNum">     164 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::DontCome));</span></a>
+<a name="165"><span class="lineNum">     165 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 25, 25));</span></a>
+<a name="166"><span class="lineNum">     166 </span><span class="lineCov">          2 :     f.narrator.onPlayerLastRollStats(&quot;Alice&quot;, stats(1, 1));</span></a>
+<a name="167"><span class="lineNum">     167 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
+<a name="168"><span class="lineNum">     168 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Paige&quot;);</span></a>
+<a name="169"><span class="lineNum">     169 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
+<a name="170"><span class="lineNum">     170 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="171"><span class="lineNum">     171 </span>            : </a>
+<a name="172"><span class="lineNum">     172 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
+<a name="173"><span class="lineNum">     173 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Seven out&quot;);</span></a>
+<a name="174"><span class="lineNum">     174 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice won $25, lost $25, 1W,1L&quot;);</span></a>
+<a name="175"><span class="lineNum">     175 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Paige is the new shooter&quot;);</span></a>
+<a name="176"><span class="lineNum">     176 </span><span class="lineCov">          1 : }</span></a>
+<a name="177"><span class="lineNum">     177 </span>            : </a>
+<a name="178"><span class="lineNum">     178 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: bets taken by the table are gone, not taken down&quot;)</span></a>
+<a name="179"><span class="lineNum">     179 </span>            : {</a>
+<a name="180"><span class="lineNum">     180 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="181"><span class="lineNum">     181 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="182"><span class="lineNum">     182 </span><span class="lineCov">          2 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Any711));</span></a>
+<a name="183"><span class="lineNum">     183 </span><span class="lineCov">          1 :     f.narrator.onBetResolved(resolved(&quot;Alice&quot;, 0, 5));</span></a>
+<a name="184"><span class="lineNum">     184 </span><span class="lineCov">          1 :     f.narrator.onPointEstablished(6);</span></a>
+<a name="185"><span class="lineNum">     185 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="186"><span class="lineNum">     186 </span>            : </a>
+<a name="187"><span class="lineNum">     187 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
+<a name="188"><span class="lineNum">     188 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Point is 6&quot;);</span></a>
+<a name="189"><span class="lineNum">     189 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice's Any711 bet lost&quot;);</span></a>
+<a name="190"><span class="lineNum">     190 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Alice lost $5&quot;);</span></a>
+<a name="191"><span class="lineNum">     191 </span><span class="lineCov">          1 : }</span></a>
+<a name="192"><span class="lineNum">     192 </span>            : </a>
+<a name="193"><span class="lineNum">     193 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a bet with no decision on record is simply gone&quot;)</span></a>
+<a name="194"><span class="lineNum">     194 </span>            : {</a>
+<a name="195"><span class="lineNum">     195 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="197"><span class="lineNum">     197 </span><span class="lineCov">          1 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Field, 9));</span></a>
+<a name="198"><span class="lineNum">     198 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="199"><span class="lineNum">     199 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="200"><span class="lineNum">     200 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice's Field bet is gone&quot;);</span></a>
 <a name="201"><span class="lineNum">     201 </span><span class="lineCov">          1 : }</span></a>
 <a name="202"><span class="lineNum">     202 </span>            : </a>
-<a name="203"><span class="lineNum">     203 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: up to two buddies are listed bet by bet&quot;)</span></a>
+<a name="203"><span class="lineNum">     203 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a Come bet that goes to its number&quot;)</span></a>
 <a name="204"><span class="lineNum">     204 </span>            : {</a>
 <a name="205"><span class="lineNum">     205 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="206"><span class="lineNum">     206 </span><span class="lineCov">          1 :     f.roster.buddies = 2;</span></a>
-<a name="207"><span class="lineNum">     207 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 20, BetName::PassLine));</span></a>
-<a name="208"><span class="lineNum">     208 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;b2&quot;, 10, BetName::Field));</span></a>
-<a name="209"><span class="lineNum">     209 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
-<a name="210"><span class="lineNum">     210 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Buddy);</span></a>
-<a name="211"><span class="lineNum">     211 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;b1 bets $20 on PassLine&quot;);</span></a>
-<a name="212"><span class="lineNum">     212 </span><span class="lineCov">          1 : }</span></a>
-<a name="213"><span class="lineNum">     213 </span>            : </a>
-<a name="214"><span class="lineNum">     214 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: three or more buddies are summarized at betting close&quot;)</span></a>
-<a name="215"><span class="lineNum">     215 </span>            : {</a>
-<a name="216"><span class="lineNum">     216 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="217"><span class="lineNum">     217 </span><span class="lineCov">          1 :     f.roster.buddies = 3;</span></a>
-<a name="218"><span class="lineNum">     218 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 20, BetName::PassLine));</span></a>
-<a name="219"><span class="lineNum">     219 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b2&quot;, 10, BetName::Field));</span></a>
-<a name="220"><span class="lineNum">     220 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 5,  BetName::Come));</span></a>
-<a name="221"><span class="lineNum">     221 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::Come));   // still listed</span></a>
-<a name="222"><span class="lineNum">     222 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
-<a name="223"><span class="lineNum">     223 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice bets $5 on Come&quot;);</span></a>
-<a name="224"><span class="lineNum">     224 </span>            : </a>
-<a name="225"><span class="lineNum">     225 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="226"><span class="lineNum">     226 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
-<a name="227"><span class="lineNum">     227 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Buddies bet: b1 2, b2 1&quot;);</span></a>
-<a name="228"><span class="lineNum">     228 </span>            : </a>
-<a name="229"><span class="lineNum">     229 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="230"><span class="lineNum">     230 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();             // nothing more to say</span></a>
-<a name="231"><span class="lineNum">     231 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 2);</span></a>
-<a name="232"><span class="lineNum">     232 </span><span class="lineCov">          1 : }</span></a>
-<a name="233"><span class="lineNum">     233 </span>            : </a>
-<a name="234"><span class="lineNum">     234 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: records are reported after the roll&quot;)</span></a>
-<a name="235"><span class="lineNum">     235 </span>            : {</a>
-<a name="236"><span class="lineNum">     236 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="237"><span class="lineNum">     237 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
-<a name="238"><span class="lineNum">     238 </span>            : </a>
-<a name="239"><span class="lineNum">     239 </span><span class="lineCov">          1 :     Ctrl::UslRecordBroken rec;</span></a>
-<a name="240"><span class="lineNum">     240 </span><span class="lineCov">          1 :     rec.kind = Craps::RecordKind::NumberRun;</span></a>
-<a name="241"><span class="lineNum">     241 </span><span class="lineCov">          1 :     rec.number = 7; rec.length = 4;</span></a>
-<a name="242"><span class="lineNum">     242 </span><span class="lineCov">          1 :     rec.scope = Craps::RecordScope::AllTime;</span></a>
-<a name="243"><span class="lineNum">     243 </span><span class="lineCov">          1 :     f.narrator.onRecordBroken(rec);</span></a>
-<a name="244"><span class="lineNum">     244 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
-<a name="245"><span class="lineNum">     245 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Paige&quot;);</span></a>
-<a name="246"><span class="lineNum">     246 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
-<a name="247"><span class="lineNum">     247 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
-<a name="248"><span class="lineNum">     248 </span>            : </a>
-<a name="249"><span class="lineNum">     249 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
-<a name="250"><span class="lineNum">     250 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Seven out&quot;);</span></a>
-<a name="251"><span class="lineNum">     251 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Paige is the new shooter&quot;);</span></a>
-<a name="252"><span class="lineNum">     252 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;7 has rolled 4 times in a row - new all-time record&quot;);</span></a>
-<a name="253"><span class="lineNum">     253 </span><span class="lineCov">          1 :     CHECK(f.out[2].category == MessageCategory::Milestone);</span></a>
-<a name="254"><span class="lineNum">     254 </span><span class="lineCov">          1 : }</span></a>
-<a name="255"><span class="lineNum">     255 </span>            : </a>
-<a name="256"><span class="lineNum">     256 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: hand records name the shooter&quot;)</span></a>
-<a name="257"><span class="lineNum">     257 </span>            : {</a>
-<a name="258"><span class="lineNum">     258 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="259"><span class="lineNum">     259 </span><span class="lineCov">          1 :     Ctrl::UslRecordBroken rec;</span></a>
-<a name="260"><span class="lineNum">     260 </span><span class="lineCov">          1 :     rec.kind = Craps::RecordKind::Hand;</span></a>
-<a name="261"><span class="lineNum">     261 </span><span class="lineCov">          1 :     rec.length = 31; rec.ended = true;</span></a>
-<a name="262"><span class="lineNum">     262 </span><span class="lineCov">          1 :     rec.shooterId = &quot;Paige&quot;;</span></a>
-<a name="263"><span class="lineNum">     263 </span><span class="lineCov">          1 :     rec.scope = Craps::RecordScope::Session;</span></a>
-<a name="264"><span class="lineNum">     264 </span><span class="lineCov">          1 :     f.narrator.onRecordBroken(rec);          // Outside a roll: immediate</span></a>
-<a name="265"><span class="lineNum">     265 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
-<a name="266"><span class="lineNum">     266 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Paige's hand ended at 31 rolls - new session best&quot;);</span></a>
-<a name="267"><span class="lineNum">     267 </span><span class="lineCov">          1 : }</span></a>
-<a name="268"><span class="lineNum">     268 </span>            : </a>
-<a name="269"><span class="lineNum">     269 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: table state outside a roll is immediate&quot;)</span></a>
-<a name="270"><span class="lineNum">     270 </span>            : {</a>
-<a name="271"><span class="lineNum">     271 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="272"><span class="lineNum">     272 </span><span class="lineCov">          1 :     f.narrator.onPointEstablished(6);</span></a>
-<a name="273"><span class="lineNum">     273 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
-<a name="274"><span class="lineNum">     274 </span><span class="lineCov">          1 :     f.narrator.onPassLineWinner();</span></a>
-<a name="275"><span class="lineNum">     275 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Bob&quot;);</span></a>
-<a name="276"><span class="lineNum">     276 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 4);</span></a>
-<a name="277"><span class="lineNum">     277 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Point is 6&quot;);</span></a>
-<a name="278"><span class="lineNum">     278 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Seven out&quot;);</span></a>
-<a name="279"><span class="lineNum">     279 </span><span class="lineCov">          1 :     CHECK(f.line(3) == &quot;Bob is the new shooter&quot;);</span></a>
-<a name="280"><span class="lineNum">     280 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Table);</span></a>
-<a name="281"><span class="lineNum">     281 </span><span class="lineCov">          1 : }</span></a>
-<a name="282"><span class="lineNum">     282 </span>            : </a>
-<a name="283"><span class="lineNum">     283 </span>            : //----------------------------------------------------------------</a>
-<a name="284"><span class="lineNum">     284 </span>            : </a>
-<a name="285"><span class="lineNum">     285 </span>            : //----------------------------------------------------------------</a>
-<a name="286"><span class="lineNum">     286 </span>            : </a>
-<a name="287"><span class="lineNum">     287 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: welcome comes first, app name and version in blue&quot;)</span></a>
-<a name="288"><span class="lineNum">     288 </span>            : {</a>
-<a name="289"><span class="lineNum">     289 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="290"><span class="lineNum">     290 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v0.1.0-1794863555&quot;);</span></a>
-<a name="291"><span class="lineNum">     291 </span>            : </a>
-<a name="292"><span class="lineNum">     292 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);   // named player, nobody listed</span></a>
-<a name="293"><span class="lineNum">     293 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Welcome to Royal Craps v0.1.0-1794863555&quot;);</span></a>
-<a name="294"><span class="lineNum">     294 </span><span class="lineCov">          1 :     CHECK(f.out[0].segments.back().style == Ctrl::MessageStyle::Brand);</span></a>
-<a name="295"><span class="lineNum">     295 </span><span class="lineCov">          1 : }</span></a>
-<a name="296"><span class="lineNum">     296 </span>            : </a>
-<a name="297"><span class="lineNum">     297 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: unnamed player gets a rename reminder after the welcome&quot;)</span></a>
-<a name="298"><span class="lineNum">     298 </span>            : {</a>
-<a name="299"><span class="lineNum">     299 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="300"><span class="lineNum">     300 </span><span class="lineCov">          1 :     f.roster.user = &quot;unnamed&quot;;</span></a>
-<a name="301"><span class="lineNum">     301 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
-<a name="302"><span class="lineNum">     302 </span>            : </a>
-<a name="303"><span class="lineNum">     303 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
-<a name="304"><span class="lineNum">     304 </span><span class="lineCov">          1 :     CHECK(f.line(0).rfind(&quot;Welcome to &quot;, 0) == 0);</span></a>
-<a name="305"><span class="lineNum">     305 </span><span class="lineCov">          1 :     CHECK(f.line(1).find(&quot;\&quot;unnamed\&quot;&quot;) != std::string::npos);</span></a>
-<a name="306"><span class="lineNum">     306 </span><span class="lineCov">          1 :     CHECK(f.line(1).find(&quot;Rename Player&quot;) != std::string::npos);</span></a>
-<a name="307"><span class="lineNum">     307 </span><span class="lineCov">          1 : }</span></a>
-<a name="308"><span class="lineNum">     308 </span>            : </a>
-<a name="309"><span class="lineNum">     309 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: a named player gets no reminder&quot;)</span></a>
-<a name="310"><span class="lineNum">     310 </span>            : {</a>
-<a name="311"><span class="lineNum">     311 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="312"><span class="lineNum">     312 </span><span class="lineCov">          1 :     f.roster.user = &quot;Zed&quot;;</span></a>
-<a name="313"><span class="lineNum">     313 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
-<a name="314"><span class="lineNum">     314 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 1);</span></a>
-<a name="315"><span class="lineNum">     315 </span><span class="lineCov">          1 : }</span></a>
-<a name="316"><span class="lineNum">     316 </span>            : </a>
-<a name="317"><span class="lineNum">     317 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: players at the table are listed last, in color&quot;)</span></a>
-<a name="318"><span class="lineNum">     318 </span>            : {</a>
-<a name="319"><span class="lineNum">     319 </span><span class="lineCov">          1 :     Fixture f;</span></a>
-<a name="320"><span class="lineNum">     320 </span><span class="lineCov">          1 :     f.roster.user = &quot;unnamed&quot;;</span></a>
-<a name="321"><span class="lineNum">     321 </span><span class="lineCov">          3 :     f.roster.seated = {{&quot;p1&quot;, &quot;unnamed&quot;}, {&quot;b1&quot;, &quot;Buddy&quot;}};</span></a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
-<a name="323"><span class="lineNum">     323 </span>            : </a>
-<a name="324"><span class="lineNum">     324 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
-<a name="325"><span class="lineNum">     325 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;At the table: unnamed, Buddy&quot;);</span></a>
-<a name="326"><span class="lineNum">     326 </span><span class="lineCov">          1 :     CHECK(f.out[2].segments[1].style == Ctrl::MessageStyle::Player);</span></a>
-<a name="327"><span class="lineNum">     327 </span><span class="lineCov">          1 :     CHECK(f.out[2].segments[1].playerId == &quot;p1&quot;);</span></a>
-<a name="328"><span class="lineNum">     328 </span><span class="lineCov">          2 : }</span></a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::Come));      // betId 0</span></a>
+<a name="207"><span class="lineNum">     207 </span><span class="lineCov">          1 :     f.out.clear();</span></a>
+<a name="208"><span class="lineNum">     208 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="209"><span class="lineNum">     209 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(changed(&quot;Alice&quot;, BetName::Come, 0, 5));</span></a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="211"><span class="lineNum">     211 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="212"><span class="lineNum">     212 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice's Come bet moved to the 5, Come is vacant&quot;);</span></a>
+<a name="213"><span class="lineNum">     213 </span><span class="lineCov">          1 : }</span></a>
+<a name="214"><span class="lineNum">     214 </span>            : </a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a Come bet that wins or loses on its first roll&quot;)</span></a>
+<a name="216"><span class="lineNum">     216 </span>            : {</a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="218"><span class="lineNum">     218 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::Come));</span></a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineCov">          1 :     f.out.clear();</span></a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="221"><span class="lineNum">     221 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolvedBet(&quot;Alice&quot;, 0, 5, 0));</span></a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineCov">          1 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Come, 0));</span></a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() &gt;= 1);</span></a>
+<a name="225"><span class="lineNum">     225 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice's Come bet won, Come is vacant&quot;);</span></a>
+<a name="226"><span class="lineNum">     226 </span>            : </a>
+<a name="227"><span class="lineNum">     227 </span><span class="lineCov">          1 :     Fixture g;</span></a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineCov">          1 :     g.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::DontCome));</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineCov">          1 :     g.out.clear();</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineCov">          1 :     g.narrator.onBettingClosed();</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineCov">          2 :     g.narrator.onBetResolved(resolvedBet(&quot;Alice&quot;, 0, 0, 5));</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineCov">          1 :     g.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::DontCome, 0));</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineCov">          1 :     g.narrator.onBettingOpened();</span></a>
+<a name="234"><span class="lineNum">     234 </span><span class="lineCov">          1 :     REQUIRE(g.out.size() &gt;= 1);</span></a>
+<a name="235"><span class="lineNum">     235 </span><span class="lineCov">          1 :     CHECK(g.line(0) == &quot;Alice's DontCome bet lost, DontCome is vacant&quot;);</span></a>
+<a name="236"><span class="lineNum">     236 </span><span class="lineCov">          1 : }</span></a>
+<a name="237"><span class="lineNum">     237 </span>            : </a>
+<a name="238"><span class="lineNum">     238 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a Come bet on its number that wins or loses&quot;)</span></a>
+<a name="239"><span class="lineNum">     239 </span>            : {</a>
+<a name="240"><span class="lineNum">     240 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::Come, 9));</span></a>
+<a name="242"><span class="lineNum">     242 </span><span class="lineCov">          1 :     f.out.clear();</span></a>
+<a name="243"><span class="lineNum">     243 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="244"><span class="lineNum">     244 </span><span class="lineCov">          2 :     f.narrator.onBetResolved(resolvedBet(&quot;Alice&quot;, 0, 5, 0));</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineCov">          1 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Come, 0));</span></a>
+<a name="246"><span class="lineNum">     246 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="247"><span class="lineNum">     247 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() &gt;= 1);</span></a>
+<a name="248"><span class="lineNum">     248 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice's Come 9 bet won&quot;);</span></a>
+<a name="249"><span class="lineNum">     249 </span><span class="lineCov">          1 : }</span></a>
+<a name="250"><span class="lineNum">     250 </span>            : </a>
+<a name="251"><span class="lineNum">     251 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: a bet the player removes is taken down&quot;)</span></a>
+<a name="252"><span class="lineNum">     252 </span>            : {</a>
+<a name="253"><span class="lineNum">     253 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="254"><span class="lineNum">     254 </span><span class="lineCov">          1 :     f.narrator.onBetRemoved(removed(&quot;Alice&quot;, BetName::Field));</span></a>
+<a name="255"><span class="lineNum">     255 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="256"><span class="lineNum">     256 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice took down Field&quot;);</span></a>
+<a name="257"><span class="lineNum">     257 </span><span class="lineCov">          1 : }</span></a>
+<a name="258"><span class="lineNum">     258 </span>            : </a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: putting odds on a bet&quot;)</span></a>
+<a name="260"><span class="lineNum">     260 </span>            : {</a>
+<a name="261"><span class="lineNum">     261 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="262"><span class="lineNum">     262 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 25, BetName::DontPass));</span></a>
+<a name="263"><span class="lineNum">     263 </span><span class="lineCov">          1 :     Ctrl::UslBetChanged ev;</span></a>
+<a name="264"><span class="lineNum">     264 </span><span class="lineCov">          1 :     ev.playerId = &quot;Alice&quot;; ev.betId = 0; ev.betName = BetName::DontPass;</span></a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineCov">          1 :     ev.pivot = 6; ev.contractAmount = 25; ev.oddsAmount = 30;</span></a>
+<a name="266"><span class="lineNum">     266 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
+<a name="267"><span class="lineNum">     267 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
+<a name="268"><span class="lineNum">     268 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Alice put $30 odds on DontPass 6&quot;);</span></a>
+<a name="269"><span class="lineNum">     269 </span>            : </a>
+<a name="270"><span class="lineNum">     270 </span><span class="lineCov">          1 :     ev.oddsAmount = 50;                       // $20 more</span></a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
+<a name="272"><span class="lineNum">     272 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;Alice put $20 odds on DontPass 6&quot;);</span></a>
+<a name="273"><span class="lineNum">     273 </span>            : </a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineCov">          1 :     ev.oddsAmount = 0; ev.contractAmount = 15;</span></a>
+<a name="275"><span class="lineNum">     275 </span><span class="lineCov">          1 :     f.narrator.onBetChanged(ev);</span></a>
+<a name="276"><span class="lineNum">     276 </span><span class="lineCov">          1 :     CHECK(f.line(3) == &quot;Alice changed DontPass 6 to $15&quot;);</span></a>
+<a name="277"><span class="lineNum">     277 </span><span class="lineCov">          1 : }</span></a>
+<a name="278"><span class="lineNum">     278 </span>            : </a>
+<a name="279"><span class="lineNum">     279 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: up to two buddies are listed bet by bet&quot;)</span></a>
+<a name="280"><span class="lineNum">     280 </span>            : {</a>
+<a name="281"><span class="lineNum">     281 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="282"><span class="lineNum">     282 </span><span class="lineCov">          1 :     f.roster.buddies = 2;</span></a>
+<a name="283"><span class="lineNum">     283 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 20, BetName::PassLine));</span></a>
+<a name="284"><span class="lineNum">     284 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;b2&quot;, 10, BetName::Field));</span></a>
+<a name="285"><span class="lineNum">     285 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
+<a name="286"><span class="lineNum">     286 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Buddy);</span></a>
+<a name="287"><span class="lineNum">     287 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;b1 bets $20 on PassLine&quot;);</span></a>
+<a name="288"><span class="lineNum">     288 </span><span class="lineCov">          1 : }</span></a>
+<a name="289"><span class="lineNum">     289 </span>            : </a>
+<a name="290"><span class="lineNum">     290 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: three or more buddies are summarized at betting close&quot;)</span></a>
+<a name="291"><span class="lineNum">     291 </span>            : {</a>
+<a name="292"><span class="lineNum">     292 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineCov">          1 :     f.roster.buddies = 3;</span></a>
+<a name="294"><span class="lineNum">     294 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 20, BetName::PassLine));</span></a>
+<a name="295"><span class="lineNum">     295 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b2&quot;, 10, BetName::Field));</span></a>
+<a name="296"><span class="lineNum">     296 </span><span class="lineCov">          2 :     f.narrator.onBetMade(made(&quot;b1&quot;, 5,  BetName::Come));</span></a>
+<a name="297"><span class="lineNum">     297 </span><span class="lineCov">          1 :     f.narrator.onBetMade(made(&quot;Alice&quot;, 5, BetName::Come));   // still listed</span></a>
+<a name="298"><span class="lineNum">     298 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="299"><span class="lineNum">     299 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Alice bets $5 on Come&quot;);</span></a>
+<a name="300"><span class="lineNum">     300 </span>            : </a>
+<a name="301"><span class="lineNum">     301 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="302"><span class="lineNum">     302 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
+<a name="303"><span class="lineNum">     303 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Buddies bet: b1 2, b2 1&quot;);</span></a>
+<a name="304"><span class="lineNum">     304 </span>            : </a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="306"><span class="lineNum">     306 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();             // nothing more to say</span></a>
+<a name="307"><span class="lineNum">     307 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 2);</span></a>
+<a name="308"><span class="lineNum">     308 </span><span class="lineCov">          1 : }</span></a>
+<a name="309"><span class="lineNum">     309 </span>            : </a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: records are reported after the roll&quot;)</span></a>
+<a name="311"><span class="lineNum">     311 </span>            : {</a>
+<a name="312"><span class="lineNum">     312 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="313"><span class="lineNum">     313 </span><span class="lineCov">          1 :     f.narrator.onBettingClosed();</span></a>
+<a name="314"><span class="lineNum">     314 </span>            : </a>
+<a name="315"><span class="lineNum">     315 </span><span class="lineCov">          1 :     Ctrl::UslRecordBroken rec;</span></a>
+<a name="316"><span class="lineNum">     316 </span><span class="lineCov">          1 :     rec.kind = Craps::RecordKind::NumberRun;</span></a>
+<a name="317"><span class="lineNum">     317 </span><span class="lineCov">          1 :     rec.number = 7; rec.length = 4;</span></a>
+<a name="318"><span class="lineNum">     318 </span><span class="lineCov">          1 :     rec.scope = Craps::RecordScope::AllTime;</span></a>
+<a name="319"><span class="lineNum">     319 </span><span class="lineCov">          1 :     f.narrator.onRecordBroken(rec);</span></a>
+<a name="320"><span class="lineNum">     320 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Paige&quot;);</span></a>
+<a name="322"><span class="lineNum">     322 </span><span class="lineCov">          1 :     CHECK(f.out.empty());</span></a>
+<a name="323"><span class="lineNum">     323 </span><span class="lineCov">          1 :     f.narrator.onBettingOpened();</span></a>
+<a name="324"><span class="lineNum">     324 </span>            : </a>
+<a name="325"><span class="lineNum">     325 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
+<a name="326"><span class="lineNum">     326 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Seven out&quot;);</span></a>
+<a name="327"><span class="lineNum">     327 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Paige is the new shooter&quot;);</span></a>
+<a name="328"><span class="lineNum">     328 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;7 has rolled 4 times in a row - new all-time record&quot;);</span></a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineCov">          1 :     CHECK(f.out[2].category == MessageCategory::Milestone);</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineCov">          1 : }</span></a>
+<a name="331"><span class="lineNum">     331 </span>            : </a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: hand records name the shooter&quot;)</span></a>
+<a name="333"><span class="lineNum">     333 </span>            : {</a>
+<a name="334"><span class="lineNum">     334 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="335"><span class="lineNum">     335 </span><span class="lineCov">          1 :     Ctrl::UslRecordBroken rec;</span></a>
+<a name="336"><span class="lineNum">     336 </span><span class="lineCov">          1 :     rec.kind = Craps::RecordKind::Hand;</span></a>
+<a name="337"><span class="lineNum">     337 </span><span class="lineCov">          1 :     rec.length = 31; rec.ended = true;</span></a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineCov">          1 :     rec.shooterId = &quot;Paige&quot;;</span></a>
+<a name="339"><span class="lineNum">     339 </span><span class="lineCov">          1 :     rec.scope = Craps::RecordScope::Session;</span></a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineCov">          1 :     f.narrator.onRecordBroken(rec);          // Outside a roll: immediate</span></a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);</span></a>
+<a name="342"><span class="lineNum">     342 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Paige's hand ended at 31 rolls - new session best&quot;);</span></a>
+<a name="343"><span class="lineNum">     343 </span><span class="lineCov">          1 : }</span></a>
+<a name="344"><span class="lineNum">     344 </span>            : </a>
+<a name="345"><span class="lineNum">     345 </span><span class="lineCov">          1 : TEST_CASE(&quot;Narrator: table state outside a roll is immediate&quot;)</span></a>
+<a name="346"><span class="lineNum">     346 </span>            : {</a>
+<a name="347"><span class="lineNum">     347 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">          1 :     f.narrator.onPointEstablished(6);</span></a>
+<a name="349"><span class="lineNum">     349 </span><span class="lineCov">          1 :     f.narrator.onSevenOut();</span></a>
+<a name="350"><span class="lineNum">     350 </span><span class="lineCov">          1 :     f.narrator.onPassLineWinner();</span></a>
+<a name="351"><span class="lineNum">     351 </span><span class="lineCov">          1 :     f.narrator.onNewShooter(&quot;Bob&quot;);</span></a>
+<a name="352"><span class="lineNum">     352 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 4);</span></a>
+<a name="353"><span class="lineNum">     353 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Point is 6&quot;);</span></a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineCov">          1 :     CHECK(f.line(1) == &quot;Seven out&quot;);</span></a>
+<a name="355"><span class="lineNum">     355 </span><span class="lineCov">          1 :     CHECK(f.line(3) == &quot;Bob is the new shooter&quot;);</span></a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineCov">          1 :     CHECK(f.out[0].category == MessageCategory::Table);</span></a>
+<a name="357"><span class="lineNum">     357 </span><span class="lineCov">          1 : }</span></a>
+<a name="358"><span class="lineNum">     358 </span>            : </a>
+<a name="359"><span class="lineNum">     359 </span>            : //----------------------------------------------------------------</a>
+<a name="360"><span class="lineNum">     360 </span>            : </a>
+<a name="361"><span class="lineNum">     361 </span>            : //----------------------------------------------------------------</a>
+<a name="362"><span class="lineNum">     362 </span>            : </a>
+<a name="363"><span class="lineNum">     363 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: welcome comes first, app name and version in blue&quot;)</span></a>
+<a name="364"><span class="lineNum">     364 </span>            : {</a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v0.1.0-1794863555&quot;);</span></a>
+<a name="367"><span class="lineNum">     367 </span>            : </a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 1);   // named player, nobody listed</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineCov">          1 :     CHECK(f.line(0) == &quot;Welcome to Royal Craps v0.1.0-1794863555&quot;);</span></a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineCov">          1 :     CHECK(f.out[0].segments.back().style == Ctrl::MessageStyle::Brand);</span></a>
+<a name="371"><span class="lineNum">     371 </span><span class="lineCov">          1 : }</span></a>
+<a name="372"><span class="lineNum">     372 </span>            : </a>
+<a name="373"><span class="lineNum">     373 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: unnamed player gets a rename reminder after the welcome&quot;)</span></a>
+<a name="374"><span class="lineNum">     374 </span>            : {</a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="376"><span class="lineNum">     376 </span><span class="lineCov">          1 :     f.roster.user = &quot;unnamed&quot;;</span></a>
+<a name="377"><span class="lineNum">     377 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
+<a name="378"><span class="lineNum">     378 </span>            : </a>
+<a name="379"><span class="lineNum">     379 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 2);</span></a>
+<a name="380"><span class="lineNum">     380 </span><span class="lineCov">          1 :     CHECK(f.line(0).rfind(&quot;Welcome to &quot;, 0) == 0);</span></a>
+<a name="381"><span class="lineNum">     381 </span><span class="lineCov">          1 :     CHECK(f.line(1).find(&quot;\&quot;unnamed\&quot;&quot;) != std::string::npos);</span></a>
+<a name="382"><span class="lineNum">     382 </span><span class="lineCov">          1 :     CHECK(f.line(1).find(&quot;Rename Player&quot;) != std::string::npos);</span></a>
+<a name="383"><span class="lineNum">     383 </span><span class="lineCov">          1 : }</span></a>
+<a name="384"><span class="lineNum">     384 </span>            : </a>
+<a name="385"><span class="lineNum">     385 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: a named player gets no reminder&quot;)</span></a>
+<a name="386"><span class="lineNum">     386 </span>            : {</a>
+<a name="387"><span class="lineNum">     387 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="388"><span class="lineNum">     388 </span><span class="lineCov">          1 :     f.roster.user = &quot;Zed&quot;;</span></a>
+<a name="389"><span class="lineNum">     389 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
+<a name="390"><span class="lineNum">     390 </span><span class="lineCov">          1 :     CHECK(f.out.size() == 1);</span></a>
+<a name="391"><span class="lineNum">     391 </span><span class="lineCov">          1 : }</span></a>
+<a name="392"><span class="lineNum">     392 </span>            : </a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineCov">          1 : TEST_CASE(&quot;Startup: players at the table are listed last, in color&quot;)</span></a>
+<a name="394"><span class="lineNum">     394 </span>            : {</a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineCov">          1 :     Fixture f;</span></a>
+<a name="396"><span class="lineNum">     396 </span><span class="lineCov">          1 :     f.roster.user = &quot;unnamed&quot;;</span></a>
+<a name="397"><span class="lineNum">     397 </span><span class="lineCov">          3 :     f.roster.seated = {{&quot;p1&quot;, &quot;unnamed&quot;}, {&quot;b1&quot;, &quot;Buddy&quot;}};</span></a>
+<a name="398"><span class="lineNum">     398 </span><span class="lineCov">          1 :     f.narrator.onStartup(&quot;Royal Craps v1&quot;);</span></a>
+<a name="399"><span class="lineNum">     399 </span>            : </a>
+<a name="400"><span class="lineNum">     400 </span><span class="lineCov">          1 :     REQUIRE(f.out.size() == 3);</span></a>
+<a name="401"><span class="lineNum">     401 </span><span class="lineCov">          1 :     CHECK(f.line(2) == &quot;At the table: unnamed, Buddy&quot;);</span></a>
+<a name="402"><span class="lineNum">     402 </span><span class="lineCov">          1 :     CHECK(f.out[2].segments[1].style == Ctrl::MessageStyle::Player);</span></a>
+<a name="403"><span class="lineNum">     403 </span><span class="lineCov">          1 :     CHECK(f.out[2].segments[1].playerId == &quot;p1&quot;);</span></a>
+<a name="404"><span class="lineNum">     404 </span><span class="lineCov">          2 : }</span></a>
 </pre>
       </td>
     </tr>

@@ -144,6 +144,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#controller">Controller</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#controller-overview">Controller Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#source-layout">Source Layout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#controller-crc-cards">Controller CRC Cards</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#gamemain-crc-card">GameMain CRC Card</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#eventhandler-crc-card">EventHandler CRC Card</a></li>
@@ -232,9 +233,21 @@
 <li class="toctree-l4"><a class="reference internal" href="#automation-request-flow">Automation Request Flow</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#quickbets-rules">QuickBets Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#autoodds-rules">AutoOdds Rules</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#buddy-automation">Buddy Automation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#automation-persistence">Automation Persistence</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#automation-related-features">Automation Related Features</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#buddy-automation">Buddy Automation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-purpose">Buddy Automation Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-vocabulary">Buddy Automation Vocabulary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-participants">Buddy Automation Participants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-betting">Buddy Automation Betting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-rolling">Buddy Automation Rolling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-settings">Buddy Automation Settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-delivered-buddies">Buddy Automation Delivered Buddies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-persistence">Buddy Automation Persistence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-decisions-and-deferred-work">Buddy Automation Decisions and Deferred Work</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-related-features">Buddy Automation Related Features</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#bet-flags">Bet Flags</a><ul>
@@ -431,50 +444,52 @@ engineers may find it useful.</p>
 <li><p><a class="reference internal" href="#controller" id="id23">Controller</a></p>
 <ul>
 <li><p><a class="reference internal" href="#controller-overview" id="id24">Controller Overview</a></p></li>
-<li><p><a class="reference internal" href="#controller-crc-cards" id="id25">Controller CRC Cards</a></p></li>
+<li><p><a class="reference internal" href="#source-layout" id="id25">Source Layout</a></p></li>
+<li><p><a class="reference internal" href="#controller-crc-cards" id="id26">Controller CRC Cards</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#view" id="id26">View</a></p>
+<li><p><a class="reference internal" href="#view" id="id27">View</a></p>
 <ul>
-<li><p><a class="reference internal" href="#console-user-interface" id="id27">Console User Interface</a></p></li>
-<li><p><a class="reference internal" href="#cui-core-crc-cards" id="id28">CUI Core CRC Cards</a></p></li>
-<li><p><a class="reference internal" href="#operationmanager-crc-card" id="id29">OperationManager CRC Card</a></p></li>
-<li><p><a class="reference internal" href="#roll-history-and-roll-log" id="id30">Roll History and Roll Log</a></p></li>
-<li><p><a class="reference internal" href="#cui-display-crc-cards" id="id31">CUI Display CRC Cards</a></p></li>
-<li><p><a class="reference internal" href="#graphical-user-interface" id="id32">Graphical User Interface</a></p></li>
+<li><p><a class="reference internal" href="#console-user-interface" id="id28">Console User Interface</a></p></li>
+<li><p><a class="reference internal" href="#cui-core-crc-cards" id="id29">CUI Core CRC Cards</a></p></li>
+<li><p><a class="reference internal" href="#operationmanager-crc-card" id="id30">OperationManager CRC Card</a></p></li>
+<li><p><a class="reference internal" href="#roll-history-and-roll-log" id="id31">Roll History and Roll Log</a></p></li>
+<li><p><a class="reference internal" href="#cui-display-crc-cards" id="id32">CUI Display CRC Cards</a></p></li>
+<li><p><a class="reference internal" href="#graphical-user-interface" id="id33">Graphical User Interface</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#features" id="id33">Features</a></p>
+<li><p><a class="reference internal" href="#features" id="id34">Features</a></p>
 <ul>
-<li><p><a class="reference internal" href="#betting" id="id34">Betting</a></p></li>
-<li><p><a class="reference internal" href="#bet-automation" id="id35">Bet Automation</a></p></li>
-<li><p><a class="reference internal" href="#bet-flags" id="id36">Bet Flags</a></p></li>
-<li><p><a class="reference internal" href="#undo-of-bet-changes" id="id37">Undo of Bet Changes</a></p></li>
-<li><p><a class="reference internal" href="#players-and-buddies" id="id38">Players and Buddies</a></p></li>
-<li><p><a class="reference internal" href="#table-switching" id="id39">Table Switching</a></p></li>
-<li><p><a class="reference internal" href="#message-area" id="id40">Message Area</a></p></li>
-<li><p><a class="reference internal" href="#statistics" id="id41">Statistics</a></p></li>
+<li><p><a class="reference internal" href="#betting" id="id35">Betting</a></p></li>
+<li><p><a class="reference internal" href="#bet-automation" id="id36">Bet Automation</a></p></li>
+<li><p><a class="reference internal" href="#buddy-automation" id="id37">Buddy Automation</a></p></li>
+<li><p><a class="reference internal" href="#bet-flags" id="id38">Bet Flags</a></p></li>
+<li><p><a class="reference internal" href="#undo-of-bet-changes" id="id39">Undo of Bet Changes</a></p></li>
+<li><p><a class="reference internal" href="#players-and-buddies" id="id40">Players and Buddies</a></p></li>
+<li><p><a class="reference internal" href="#table-switching" id="id41">Table Switching</a></p></li>
+<li><p><a class="reference internal" href="#message-area" id="id42">Message Area</a></p></li>
+<li><p><a class="reference internal" href="#statistics" id="id43">Statistics</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#library-general" id="id42">Library General</a></p>
+<li><p><a class="reference internal" href="#library-general" id="id44">Library General</a></p>
 <ul>
-<li><p><a class="reference internal" href="#other-classes-in-lib-gen" id="id43">Other Classes in lib-gen</a></p></li>
-<li><p><a class="reference internal" href="#errorpass" id="id44">ErrorPass</a></p></li>
-<li><p><a class="reference internal" href="#eventmanager" id="id45">EventManager</a></p></li>
-<li><p><a class="reference internal" href="#logger" id="id46">Logger</a></p></li>
-<li><p><a class="reference internal" href="#timermanager" id="id47">TimerManager</a></p></li>
-<li><p><a class="reference internal" href="#multilayerconfig" id="id48">MultiLayerConfig</a></p></li>
+<li><p><a class="reference internal" href="#other-classes-in-lib-gen" id="id45">Other Classes in lib-gen</a></p></li>
+<li><p><a class="reference internal" href="#errorpass" id="id46">ErrorPass</a></p></li>
+<li><p><a class="reference internal" href="#eventmanager" id="id47">EventManager</a></p></li>
+<li><p><a class="reference internal" href="#logger" id="id48">Logger</a></p></li>
+<li><p><a class="reference internal" href="#timermanager" id="id49">TimerManager</a></p></li>
+<li><p><a class="reference internal" href="#multilayerconfig" id="id50">MultiLayerConfig</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#collateral-design" id="id49">Collateral Design</a></p>
+<li><p><a class="reference internal" href="#collateral-design" id="id51">Collateral Design</a></p>
 <ul>
-<li><p><a class="reference internal" href="#language" id="id50">Language</a></p></li>
-<li><p><a class="reference internal" href="#building" id="id51">Building</a></p></li>
-<li><p><a class="reference internal" href="#cots" id="id52">COTS</a></p></li>
-<li><p><a class="reference internal" href="#packaging" id="id53">Packaging</a></p></li>
-<li><p><a class="reference internal" href="#automated-unit-testing" id="id54">Automated Unit Testing</a></p></li>
-<li><p><a class="reference internal" href="#automated-component-testing" id="id55">Automated Component Testing</a></p></li>
-<li><p><a class="reference internal" href="#automated-integration-testing" id="id56">Automated Integration Testing</a></p></li>
+<li><p><a class="reference internal" href="#language" id="id52">Language</a></p></li>
+<li><p><a class="reference internal" href="#building" id="id53">Building</a></p></li>
+<li><p><a class="reference internal" href="#cots" id="id54">COTS</a></p></li>
+<li><p><a class="reference internal" href="#packaging" id="id55">Packaging</a></p></li>
+<li><p><a class="reference internal" href="#automated-unit-testing" id="id56">Automated Unit Testing</a></p></li>
+<li><p><a class="reference internal" href="#automated-component-testing" id="id57">Automated Component Testing</a></p></li>
+<li><p><a class="reference internal" href="#automated-integration-testing" id="id58">Automated Integration Testing</a></p></li>
 </ul>
 </li>
 </ul>
@@ -1888,8 +1903,46 @@ the players’ preferences, undo history and configuration.</p>
 <p>The Controller knows nothing of the screen. It does not call the View. It
 answers with events.</p>
 </section>
+<section id="source-layout">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Source Layout</a><a class="headerlink" href="#source-layout" title="Link to this heading"></a></h3>
+<p>The headers are under <code class="docutils literal notranslate"><span class="pre">include/controller</span></code> and the sources under <code class="docutils literal notranslate"><span class="pre">src</span></code>,
+with the same three folders in each, and the unit tests under <code class="docutils literal notranslate"><span class="pre">utest</span></code>.
+Includes name the folder, for example <code class="docutils literal notranslate"><span class="pre">&lt;controller/core/EventHandler.h&gt;</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Folder</p></th>
+<th class="head"><p>What is in it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">core</span></code></p></td>
+<td><p>The running game: <code class="docutils literal notranslate"><span class="pre">EventHandler</span></code>, <code class="docutils literal notranslate"><span class="pre">GameEvents</span></code>, <code class="docutils literal notranslate"><span class="pre">GameMain</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Gbl</span></code>, <code class="docutils literal notranslate"><span class="pre">CrapsReaders</span></code>, the player and table managers and their
+manifests, <code class="docutils literal notranslate"><span class="pre">PlayerPrefs</span></code>, undo, <code class="docutils literal notranslate"><span class="pre">BetFlags</span></code>, and the plain data
+passed to the View.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configuration</span></code></p></td>
+<td><p>Settings and startup: <code class="docutils literal notranslate"><span class="pre">ConfigManager</span></code> with its layer loaders,
+<code class="docutils literal notranslate"><span class="pre">ConfigSeed</span></code>, <code class="docutils literal notranslate"><span class="pre">StartChoices</span></code>, <code class="docutils literal notranslate"><span class="pre">UserState</span></code>, <code class="docutils literal notranslate"><span class="pre">YamlFile</span></code>, and the
+setting types such as <code class="docutils literal notranslate"><span class="pre">AnimationSpeed</span></code> and <code class="docutils literal notranslate"><span class="pre">BuddyRollSettings</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">automation</span></code></p></td>
+<td><p>Bets and rolls that happen without a keystroke: <code class="docutils literal notranslate"><span class="pre">BetSpec</span></code> and
+<code class="docutils literal notranslate"><span class="pre">BetExecutor</span></code>, <code class="docutils literal notranslate"><span class="pre">QuickBets</span></code>, <code class="docutils literal notranslate"><span class="pre">AutoOdds</span></code>, <code class="docutils literal notranslate"><span class="pre">LastFill</span></code>, the buddy
+<code class="docutils literal notranslate"><span class="pre">Strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">BuddyBrain</span></code> and <code class="docutils literal notranslate"><span class="pre">BuddyRunner</span></code>, and the automatic
+roller.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The folders sort the files. They do not layer them: a file in <code class="docutils literal notranslate"><span class="pre">automation</span></code>
+uses <code class="docutils literal notranslate"><span class="pre">core</span></code> to reach the game, and <code class="docutils literal notranslate"><span class="pre">core</span></code> starts the automation.</p>
+</section>
 <section id="controller-crc-cards">
-<h3><a class="toc-backref" href="#id25" role="doc-backlink">Controller CRC Cards</a><a class="headerlink" href="#controller-crc-cards" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">Controller CRC Cards</a><a class="headerlink" href="#controller-crc-cards" title="Link to this heading"></a></h3>
 <p>The cards below are for the significant classes. The way each feature uses
 them together is in <a class="reference internal" href="#features"><span class="std std-ref">Features</span></a>.</p>
 <section id="gamemain-crc-card">
@@ -2136,11 +2189,11 @@ game reads.</p></li>
 </section>
 </section>
 <section id="view">
-<h2><a class="toc-backref" href="#id26" role="doc-backlink">View</a><a class="headerlink" href="#view" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">View</a><a class="headerlink" href="#view" title="Link to this heading"></a></h2>
 <p>The View is the Console User Interface in <code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>, and the Graphical
 User Interface in <code class="docutils literal notranslate"><span class="pre">lib-gui</span></code>.</p>
 <section id="console-user-interface">
-<h3><a class="toc-backref" href="#id27" role="doc-backlink">Console User Interface</a><a class="headerlink" href="#console-user-interface" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Console User Interface</a><a class="headerlink" href="#console-user-interface" title="Link to this heading"></a></h3>
 <p>The Console User Interface, in <code class="docutils literal notranslate"><span class="pre">lib-cui</span></code>, runs in a terminal using
 ncurses. It needs a terminal of at least 41 rows by 100 columns. If the
 terminal is smaller, the game asks it to resize, and if that fails the game
@@ -2364,7 +2417,7 @@ A response goes to <code class="docutils literal notranslate"><span class="pre">
 </section>
 </section>
 <section id="cui-core-crc-cards">
-<h3><a class="toc-backref" href="#id28" role="doc-backlink">CUI Core CRC Cards</a><a class="headerlink" href="#cui-core-crc-cards" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">CUI Core CRC Cards</a><a class="headerlink" href="#cui-core-crc-cards" title="Link to this heading"></a></h3>
 <section id="cuimain-crc-card">
 <h4>CuiMain CRC Card<a class="headerlink" href="#cuimain-crc-card" title="Link to this heading"></a></h4>
 <p>The entry point of the Console UI.</p>
@@ -2505,7 +2558,7 @@ refreshes the colors and the panels that show players.</p></li>
 </section>
 </section>
 <section id="operationmanager-crc-card">
-<h3><a class="toc-backref" href="#id29" role="doc-backlink">OperationManager CRC Card</a><a class="headerlink" href="#operationmanager-crc-card" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">OperationManager CRC Card</a><a class="headerlink" href="#operationmanager-crc-card" title="Link to this heading"></a></h3>
 <section id="purpose">
 <h4>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code> runs the multi-stage tasks that the person starts from
@@ -2640,14 +2693,18 @@ operation if it is a dialog answer, so that the person is never left stuck.</p>
 <code class="docutils literal notranslate"><span class="pre">BuddyLeavesOperation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MenuPlayers</span></code>. See <a class="reference internal" href="#players-and-buddies"><span class="std std-ref">Players and Buddies</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ListTablesOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">SwitchTableOperation</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BuddyPlaysOperation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MenuControl</span></code>, <em>Buddies</em>: switches a buddy at the table between
+playing and watching.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ListTablesOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">SwitchTableOperation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MenuTable</span></code>. See <a class="reference internal" href="#table-switching"><span class="std std-ref">Table Switching</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BuddyFollowOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">AnimationSpeedOperation</span></code>,
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BuddyFollowOperation</span></code>, <code class="docutils literal notranslate"><span class="pre">AnimationSpeedOperation</span></code>,
 <code class="docutils literal notranslate"><span class="pre">RollHistoryFormatOperation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QuitOperation</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QuitOperation</span></code></p></td>
 <td><p>The main menu.</p></td>
 </tr>
 </tbody>
@@ -2703,7 +2760,7 @@ results</p></li>
 </section>
 </section>
 <section id="roll-history-and-roll-log">
-<h3><a class="toc-backref" href="#id30" role="doc-backlink">Roll History and Roll Log</a><a class="headerlink" href="#roll-history-and-roll-log" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Roll History and Roll Log</a><a class="headerlink" href="#roll-history-and-roll-log" title="Link to this heading"></a></h3>
 <section id="roll-log-purpose">
 <h4>Roll Log Purpose<a class="headerlink" href="#roll-log-purpose" title="Link to this heading"></a></h4>
 <p>Two parts of the CUI show past rolls: the one-line roll history under the
@@ -2767,7 +2824,7 @@ remembered in <code class="docutils literal notranslate"><span class="pre">state
 </section>
 </section>
 <section id="cui-display-crc-cards">
-<h3><a class="toc-backref" href="#id31" role="doc-backlink">CUI Display CRC Cards</a><a class="headerlink" href="#cui-display-crc-cards" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">CUI Display CRC Cards</a><a class="headerlink" href="#cui-display-crc-cards" title="Link to this heading"></a></h3>
 <section id="windowplayerarea-crc-card">
 <h4>WindowPlayerArea CRC Card<a class="headerlink" href="#windowplayerarea-crc-card" title="Link to this heading"></a></h4>
 <p>The betting layout, and the bets on it.</p>
@@ -2849,7 +2906,7 @@ are longer than a line.</p></li>
 </section>
 </section>
 <section id="graphical-user-interface">
-<h3><a class="toc-backref" href="#id32" role="doc-backlink">Graphical User Interface</a><a class="headerlink" href="#graphical-user-interface" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">Graphical User Interface</a><a class="headerlink" href="#graphical-user-interface" title="Link to this heading"></a></h3>
 <p>TBS</p>
 <section id="physics-engine">
 <h4>Physics Engine<a class="headerlink" href="#physics-engine" title="Link to this heading"></a></h4>
@@ -2858,10 +2915,10 @@ are longer than a line.</p></li>
 </section>
 </section>
 <section id="features">
-<h2><a class="toc-backref" href="#id33" role="doc-backlink">Features</a><a class="headerlink" href="#features" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id34" role="doc-backlink">Features</a><a class="headerlink" href="#features" title="Link to this heading"></a></h2>
 <p>Each feature is followed through the Model, Controller and View.</p>
 <section id="betting">
-<h3><a class="toc-backref" href="#id34" role="doc-backlink">Betting</a><a class="headerlink" href="#betting" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">Betting</a><a class="headerlink" href="#betting" title="Link to this heading"></a></h3>
 <section id="betting-purpose">
 <h4>Betting Purpose<a class="headerlink" href="#betting-purpose" title="Link to this heading"></a></h4>
 <p>Betting is the heart of the game. A player puts money on a bet, may change
@@ -2998,7 +3055,7 @@ back to the player. What is saved is the player’s money and statistics. See
 </section>
 </section>
 <section id="bet-automation">
-<h3><a class="toc-backref" href="#id35" role="doc-backlink">Bet Automation</a><a class="headerlink" href="#bet-automation" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">Bet Automation</a><a class="headerlink" href="#bet-automation" title="Link to this heading"></a></h3>
 <section id="automation-purpose">
 <h4>Automation Purpose<a class="headerlink" href="#automation-purpose" title="Link to this heading"></a></h4>
 <p>Three features place bets for a player without the player entering each
@@ -3008,13 +3065,12 @@ bet by hand:</p>
 <li><p><strong>AutoOdds</strong>: odds that are placed automatically on a contract bet when it
 becomes eligible for them.</p></li>
 <li><p><strong>Automated bets</strong>: bets that a buddy player places on its own, according
-to a plan. Buddies are the main reason for this feature, and it is not
-built yet.</p></li>
+to a strategy. <a class="reference internal" href="#buddy-automation"><span class="std std-ref">Buddy Automation</span></a> describes them.</p></li>
 </ul>
 <p>They differ in when they act, not in what they do. All of them turn a list of
 bets into bet requests for a player. This section describes the one mechanism
-they share, so that the parts built first, QuickBets and AutoOdds, are the
-parts that buddy automation will need.</p>
+they share. Buddy automation builds on the parts that QuickBets and AutoOdds
+use.</p>
 <p>The earlier AutoFill and single QuickBet features are removed. LastFill
 covers what AutoFill did, and a QuickBets entry holding one bet covers what a
 single QuickBet did.</p>
@@ -3151,8 +3207,9 @@ chosen.</p>
 <p>The entries live in <code class="docutils literal notranslate"><span class="pre">PlayerPrefs</span></code> and are written to the player file when
 the players are saved, as for Last Fill. No lock guards them. They change
 only in answer to the View’s own request, and the View reads them only before
-or after that request, so the two do not overlap until buddy automation
-reads them from another thread.</p>
+or after that request, so the two do not overlap. Buddy automation changes
+no entry of its own on another thread either: it runs on the same event
+thread as the Controller’s other handlers.</p>
 </section>
 <section id="quickbets-rules">
 <h4>QuickBets Rules<a class="headerlink" href="#quickbets-rules" title="Link to this heading"></a></h4>
@@ -3189,7 +3246,8 @@ more behind a DontPass bet on the 10 than on the 6. Typical examples are
 Configuration menu offers that as a preset and can also set one multiple
 for every point of a bet type.</p></li>
 <li><p><strong>Master switch.</strong> There is one on and off switch for each player, so
-AutoOdds can be paused without losing the table of multiples. When it is on,
+AutoOdds can be paused without losing the table of multiples. It is on by
+default, since it acts only on bets that have a setting. When it is on,
 the View shows a visible indicator, and each automatic placement is
 reported in the Message area, since the feature spends the player’s money
 unprompted.</p></li>
@@ -3209,6 +3267,9 @@ below one odds increment, the bet is skipped and the reason is reported.</p></li
 <li><p><strong>Failures.</strong> Insufficient funds or a refusal from the table skips the
 bet. AutoOdds does not retry within the same pass. It has already marked
 the bet as handled.</p></li>
+<li><p><strong>Full odds.</strong> An entry may also be <code class="docutils literal notranslate"><span class="pre">max</span></code>: the most the table allows for
+that bet at that point, held to the same increment. It is for players who
+always bet the limit, and buddies use it.</p></li>
 <li><p><strong>From DialogBetAmount.</strong> <code class="docutils literal notranslate"><span class="pre">a</span></code> sets the entry for the bet type and point
 of the odds bet being entered to the exact amount entered, and reports it.
 A zero amount removes the entry. The
@@ -3236,24 +3297,6 @@ with the entered amount.</p></li>
 <em>AutoOdds on</em> while it is on, and <em>AutoOdds: n placed</em> after a pass until
 the next roll. Odds that could not be placed are listed in a notice, unless
 the player is in the middle of another dialog; the log has them all.</p></li>
-</ul>
-</section>
-<section id="buddy-automation">
-<h4>Buddy Automation<a class="headerlink" href="#buddy-automation" title="Link to this heading"></a></h4>
-<p>Not built yet. This is what the other parts are shaped for.</p>
-<ul class="simple">
-<li><p>A buddy is an ordinary player with its own <code class="docutils literal notranslate"><span class="pre">PlayerPrefs</span></code>. Its plans,
-AutoOdds and rules are kept in that file, as the user’s are.</p></li>
-<li><p>A rule is a trigger and an action. The first triggers are betting opened
-with no point (come-out), betting opened with a point, and betting opened
-after any roll. The actions are to apply a named plan, or to apply AutoOdds.
-Conditions such as the player’s balance and progressions that change
-amounts after wins and losses come later and fit between the trigger and
-the action.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">EventHandler</span></code> runs the rules for every player that has them at the
-same <code class="docutils literal notranslate"><span class="pre">UslBettingOpened</span></code>, through the same executor.</p></li>
-<li><p>A buddy’s undo stack is never used. It is cleared at each roll as every
-stack is, so it cannot grow.</p></li>
 </ul>
 </section>
 <section id="automation-persistence">
@@ -3297,15 +3340,469 @@ table’s rules and limits apply to it unchanged.</p></li>
 <li><p><a class="reference internal" href="#undo-of-bet-changes"><span class="std std-ref">Undo of Bet Changes</span></a> takes back everything one QuickBets or
 AutoOdds application placed, as one step.</p></li>
 <li><p><a class="reference internal" href="#players-and-buddies"><span class="std std-ref">Players and Buddies</span></a> keep the plans and settings in their
-preferences. Buddy automation is the part not built yet.</p></li>
+preferences.</p></li>
+<li><p><a class="reference internal" href="#buddy-automation"><span class="std std-ref">Buddy Automation</span></a> is the third feature that uses this mechanism.</p></li>
 <li><p><a class="reference internal" href="#table-switching"><span class="std std-ref">Table Switching</span></a> can leave a saved amount below the new table’s
 minimum. The game reports the bet as skipped and the person changes the
 plan if they wish.</p></li>
 </ul>
 </section>
 </section>
+<section id="buddy-automation">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">Buddy Automation</a><a class="headerlink" href="#buddy-automation" title="Link to this heading"></a></h3>
+<section id="buddy-automation-purpose">
+<h4>Buddy Automation Purpose<a class="headerlink" href="#buddy-automation-purpose" title="Link to this heading"></a></h4>
+<p>Buddies are the other players at the table. Without automation they sit and
+watch: they have money, statistics and preferences, but they never bet, roll
+or react. Buddy Automation makes them play, so the table feels like a table
+with people at it, and so the table and player statistics hold more than one
+player’s worth of data.</p>
+<p>The goals are:</p>
+<ul class="simple">
+<li><p>A buddy places bets of its own, in a style that suits the buddy.</p></li>
+<li><p>A buddy that is the shooter rolls the dice by itself.</p></li>
+<li><p>Play is paced so a person can follow it, and the person stays in control.</p></li>
+<li><p>A fresh install plays with no configuration at all.</p></li>
+<li><p>Everything a buddy does goes through the paths the user’s bets use, so
+table rules, limits, funds checks, statistics and events behave the same.</p></li>
+<li><p>The decision logic is pure, so it is unit tested without a table or a
+screen.</p></li>
+</ul>
+<p>These are not goals of the first release, and are not built:</p>
+<ul class="simple">
+<li><p><strong>Personality behavior</strong>: sitting out a roll, eating, dice that leave the
+table, chat and flavor lines. This is saved for the GUI and will be a
+GUI-only feature.</p></li>
+<li><p><strong>Editing a strategy in the UI.</strong> Strategies are hand-edited YAML in the
+player files, and the delivered buddies are the examples.</p></li>
+<li><p><strong>Automating the user player.</strong> That is what QuickBets and AutoOdds are.</p></li>
+<li><p><strong>Strategies that read the roll history</strong>, such as a hot table or due
+numbers.</p></li>
+</ul>
+</section>
+<section id="buddy-automation-vocabulary">
+<h4>Buddy Automation Vocabulary<a class="headerlink" href="#buddy-automation-vocabulary" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Strategy</p></td>
+<td><p>A buddy’s whole betting behavior: plans, rules and limits. It is kept
+in the buddy’s player file.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Plan</p></td>
+<td><p>A named list of bets, like a QuickBets entry, whose amounts may be in
+units.</p></td>
+</tr>
+<tr class="row-even"><td><p>Rule</p></td>
+<td><p>A trigger, optional conditions and an action. When the trigger fires
+and the conditions hold, the action runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trigger</p></td>
+<td><p>The moment a rule is considered, such as the come out opening for
+bets.</p></td>
+</tr>
+<tr class="row-even"><td><p>Condition</p></td>
+<td><p>A test on the buddy or the table: a probability, a balance, who is
+shooting, or how many bets are up.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action</p></td>
+<td><p>What a rule does: apply a plan, apply the buddy’s AutoOdds, take the
+buddy’s bets down, or nothing.</p></td>
+</tr>
+<tr class="row-even"><td><p>Unit</p></td>
+<td><p>An amount written as a multiple of the table’s minimum for that bet,
+so one strategy plays sensibly at a $5 table and at a $25 table.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Roll delay</p></td>
+<td><p>The time a buddy shooter waits after the dice land before it rolls,
+plus a random jitter.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="buddy-automation-participants">
+<h4>Buddy Automation Participants<a class="headerlink" href="#buddy-automation-participants" title="Link to this heading"></a></h4>
+<p>Controller classes. The Model has no changes.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">Rule</span></code>, <code class="docutils literal notranslate"><span class="pre">UnitBet</span></code> and <code class="docutils literal notranslate"><span class="pre">StrategyLimits</span></code> are plain data
+with YAML, held in <code class="docutils literal notranslate"><span class="pre">PlayerPrefs</span></code>. They also parse and print the trigger
+and shooter names.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuddyContext</span></code> is a snapshot of the game that the handler builds for
+one buddy: the point or none, who is shooting, the buddy’s balance and
+session net, the bets up, the AutoOdds candidates, and a function that
+looks up the table’s limits for a bet.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuddyBrain::decide()</span></code> is pure. It returns a <code class="docutils literal notranslate"><span class="pre">BuddyDecision</span></code>: the bets
+to place, whether to take bets down, whether the buddy stops, and
+sentences for the narrator. It reads and writes nothing in the game. This
+is the unit tested part.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuddyRng</span></code> supplies the random numbers. It is separate from the dice, so
+how many buddies are at the table never changes a roll, and it can be
+seeded so a test or a game can be replayed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuddyRunner</span></code>, owned by <code class="docutils literal notranslate"><span class="pre">EventHandler</span></code>, is the thin part that touches
+the game. On a trigger it builds the context for each playing buddy, calls
+<code class="docutils literal notranslate"><span class="pre">decide()</span></code>, and applies the result with <code class="docutils literal notranslate"><span class="pre">BetExecutor</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AutoRoller</span></code> owns the one roll timer. <code class="docutils literal notranslate"><span class="pre">AutoRollClock</span></code> is the small
+state machine inside it, given the time so that it is unit tested.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ConfigManager::buddyRollSettings()</span></code> reads the settings and
+<code class="docutils literal notranslate"><span class="pre">BuddyRollSettings</span></code> holds them with their allowed ranges.</p></li>
+<li><p>In the View, <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code> sends the pause state and key activity,
+<code class="docutils literal notranslate"><span class="pre">WindowAnimation</span></code> shows the countdown, <code class="docutils literal notranslate"><span class="pre">MenuControl</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MenuConfigure</span></code> hold the Buddies and Buddy Rolls entries, and
+<code class="docutils literal notranslate"><span class="pre">GameNarrator</span></code> words what the buddies do.</p></li>
+</ul>
+<p>Everything but the timer’s one publish runs on the event thread, so no lock
+is needed on a buddy’s preferences.</p>
+</section>
+<section id="buddy-automation-betting">
+<h4>Buddy Automation Betting<a class="headerlink" href="#buddy-automation-betting" title="Link to this heading"></a></h4>
+<p><strong>When a buddy acts.</strong> Betting opens at the end of every roll with
+<code class="docutils literal notranslate"><span class="pre">UslBettingOpened</span></code>. <code class="docutils literal notranslate"><span class="pre">EventHandler</span></code> runs the user’s AutoOdds first and
+then <code class="docutils literal notranslate"><span class="pre">BuddyRunner::onBettingOpened()</span></code>. For each buddy at the table, in seat
+order, whose strategy is playing, the runner builds the context, calls
+<code class="docutils literal notranslate"><span class="pre">decide()</span></code>, takes bets down if asked, and applies the bets. A buddy that is
+not at the table, or is watching, is skipped. The View holds a roll’s events
+until the dice have landed, so buddy bets show after the roll’s results, in
+order.</p>
+<p>Betting opens with no event at the start of a game and when a buddy joins,
+so <code class="docutils literal notranslate"><span class="pre">beforeRoll()</span></code>, called from the roll request, lets any buddy that has not
+had its turn in this betting round bet then.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Trigger</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ComeOut</span></code></p></td>
+<td><p>Betting opened, no point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PointOn</span></code></p></td>
+<td><p>Betting opened, a point is established.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EveryRoll</span></code></p></td>
+<td><p>Betting opened, either.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Joined</span></code></p></td>
+<td><p>Read from the file, but not used yet.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What a buddy bets.</strong> A rule’s action names one of the buddy’s plans,
+applies its AutoOdds, takes its bets down, or does nothing. An amount is
+dollars (<code class="docutils literal notranslate"><span class="pre">30</span></code>) or units (<code class="docutils literal notranslate"><span class="pre">5u</span></code>). A unit amount is the table’s minimum for
+that bet, times the number of units, rounded down to the bet’s increment and
+held to its maximum. An amount that comes out below the minimum is skipped,
+never raised. There is no percent of balance form. A Place bet on the number
+that is the point is skipped, as for plans. Everything else, including best
+effort, set not add, and the checks of funds and limits, is done by
+<code class="docutils literal notranslate"><span class="pre">BetExecutor</span></code> and the table, as for the user.</p>
+<p>A buddy has its own AutoOdds table in the format of the user’s, and a rule
+can apply it. The entry form <code class="docutils literal notranslate"><span class="pre">max</span></code> asks for the largest odds the table
+allows for that bet and point, and is clamped by the same limit as any other
+entry. The user’s AutoOdds can use it too.</p>
+<p><strong>Conditions.</strong> All of a rule’s conditions must hold:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">chance</span></code>: a percentage, 0 to 100, drawn once when the rule is considered.
+A chance of 0 or 100 uses no random number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shooter</span></code>: <code class="docutils literal notranslate"><span class="pre">self</span></code>, <code class="docutils literal notranslate"><span class="pre">other</span></code> or <code class="docutils literal notranslate"><span class="pre">any</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minBalance</span></code> and <code class="docutils literal notranslate"><span class="pre">maxBalance</span></code>: the buddy’s balance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maxBets</span></code>: no more than n bets on the table.</p></li>
+</ul>
+<p>A strategy’s <strong>limits</strong>, <code class="docutils literal notranslate"><span class="pre">stopWin</span></code> and <code class="docutils literal notranslate"><span class="pre">stopLoss</span></code>, are measured by the
+buddy’s session net. When one is reached the buddy bets no more for the rest
+of its session, and says so once in the Message Area, for example “Arthur is
+up $320 and stops betting”.</p>
+<p>All rules that apply contribute to a decision, and a later bet on the same
+spot replaces an earlier one.</p>
+<p><strong>Table events.</strong></p>
+<ul class="simple">
+<li><p>At game start, and when a buddy joins during betting, the buddy takes its
+turn on the next roll request, as above.</p></li>
+<li><p>When a buddy leaves, its bets come off and the money goes back.</p></li>
+<li><p>When the buddies follow the user to another table, unit amounts adapt to
+the new table’s minimums. Fixed amounts may be skipped for being under the
+minimum.</p></li>
+<li><p>When the user switches player, nothing changes for the buddies.</p></li>
+</ul>
+<p><strong>Money and statistics.</strong> A buddy plays with its own bank. When the balance
+falls below the player’s <code class="docutils literal notranslate"><span class="pre">refillThreshold</span></code> after a roll, the refill happens
+as for any player. A buddy that cannot afford a bet skips it, and the refusal
+goes to the log. Buddy bets count in the table’s statistics, so House Net in
+the brief window and the table statistics screens include them. A user’s
+statistics are unaffected. Buddy bets are not LastFill entries and a buddy’s
+undo stack is never used by the user’s undo.</p>
+<p><strong>Narration.</strong> Buddy bets use the Message Area’s <code class="docutils literal notranslate"><span class="pre">Buddy</span></code> category. With at
+most two buddies each bet gets a line, and with three or more the bets are
+counted into one line. A bet skipped for a minimum or a limit is only logged,
+because the person did not ask for it. The runner adds only what the bet
+events do not say, which is a stop-win or stop-loss.</p>
+</section>
+<section id="buddy-automation-rolling">
+<h4>Buddy Automation Rolling<a class="headerlink" href="#buddy-automation-rolling" title="Link to this heading"></a></h4>
+<p>When the dice go to a buddy, the buddy rolls them, so the game runs without
+the person.</p>
+<ul class="simple">
+<li><p><strong>Roll delay.</strong> The buddy rolls after the <strong>roll delay</strong> (default 10 s) plus
+a random <strong>jitter</strong> (default 0 to 3 s, drawn fresh for each roll from the
+buddy random generator). A delay of 5.0 s and a jitter of 2.0 s rolls 5.0
+to 7.0 s after the dice land. Both may be fractions of a second.</p></li>
+<li><p><strong>Start of the delay.</strong> The delay counts from the moment the dice have
+landed, so the person gets all of it. The View sends <code class="docutils literal notranslate"><span class="pre">ReqReadyForRoll</span></code>
+when the results are on the screen (when <code class="docutils literal notranslate"><span class="pre">UslBettingOpened</span></code> is released
+from its hold, or at once if nothing is animated) and when the game starts.
+The Controller therefore never needs to know the animation time.</p></li>
+<li><p><strong>Hurry.</strong> The person can press <code class="docutils literal notranslate"><span class="pre">r</span></code> at any time to roll at once. The roll
+happens once and the count is cancelled.</p></li>
+<li><p><strong>User shooter.</strong> A user shooter is never rolled for. The person rolls by
+pressing <code class="docutils literal notranslate"><span class="pre">r</span></code>, and no countdown shows.</p></li>
+<li><p><strong>Same path.</strong> When the count runs out, the timer publishes
+<code class="docutils literal notranslate"><span class="pre">ReqAutoRollDue</span></code> and the event thread rolls exactly as for <code class="docutils literal notranslate"><span class="pre">ReqRollDice</span></code>
+(undo clearing, animation and held events work unchanged), unless the count
+was cancelled or paused in the meantime. A roll by hand, a shooter that
+leaves, or a new table cancels the count.</p></li>
+<li><p><strong>Idle stop.</strong> <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code> sends <code class="docutils literal notranslate"><span class="pre">ReqUserActive</span></code> for key presses, at
+most once a second. When a count is about to start and the last key press
+is older than the <strong>idle time</strong> (default 10 minutes), no count starts and
+the Message Area says the buddies are waiting. The next key press starts
+it. This keeps an unattended game from rolling for hours and growing the
+logs and the statistics. Nothing runs while the user is the shooter. The
+check is made only when a count would start.</p></li>
+</ul>
+<p><strong>Pause.</strong> Automatic rolling is suspended whenever the person is busy with
+something other than the table. <code class="docutils literal notranslate"><span class="pre">ReqSetPaused</span></code> has two independent kinds,
+and the count runs only when neither is set:</p>
+<ul class="simple">
+<li><p><em>Surface</em>, sent by <code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code> whenever anything other than the
+betting menu is on the table screen: another menu (Control, Configure,
+Help, View, Stats), any dialog, or a statistics screen. The betting menu is
+open most of the time and does not pause.</p></li>
+<li><p><em>User</em>, from the Control menu’s Pause and Resume.</p></li>
+</ul>
+<p>When the pause ends, the count continues from the time that was left, but
+never from less than 3 s, so a roll never fires the instant a dialog closes.
+While paused the countdown stays on the screen and does not change. The View
+decides when the person is busy, since it knows what is on the screen, and
+the state lives in the Controller, so the rule holds for a future GUI as
+well. Buddy bets never wait for a pause, because they are made on the event
+thread in the same step as the roll’s results and no timer is involved.</p>
+<p><strong>The countdown.</strong> <code class="docutils literal notranslate"><span class="pre">AutoRoller</span></code> publishes <code class="docutils literal notranslate"><span class="pre">UslAutoRollTimer</span></code> with the state
+(<em>Started</em>, <em>Paused</em>, <em>Resumed</em> or <em>Cancelled</em>) and the time left.
+<code class="docutils literal notranslate"><span class="pre">WindowAnimation</span></code> counts the display down with its own clock, in whole
+seconds in the middle of its window, so there is no event per second and a
+held event still shows the right number when it is released. It is not shown
+while the dice are animating, when the user shoots, when idle stop has
+engaged, or when automation is off.</p>
+</section>
+<section id="buddy-automation-settings">
+<h4>Buddy Automation Settings<a class="headerlink" href="#buddy-automation-settings" title="Link to this heading"></a></h4>
+<p>The settings are in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> under <code class="docutils literal notranslate"><span class="pre">buddies</span></code> and are read at the
+start of each count.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 14.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">buddies.automation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> leaves every roll to the user.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buddies.rollDelay</span></code></p></td>
+<td><p>10.0 s</p></td>
+<td><p>Steady time before a buddy shooter rolls. Allowed 2 to 120.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">buddies.rollJitter</span></code></p></td>
+<td><p>3.0 s</p></td>
+<td><p>Random extra time, 0 up to this value. Allowed 0 to 60.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buddies.idleStop</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Stop automatic rolling when the user is idle.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">buddies.idleMinutes</span></code></p></td>
+<td><p>10</p></td>
+<td><p>The idle time. Allowed 1 to 240.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A value out of range is logged and the default is used, as for the animation
+speed.</p>
+<p>The Configure menu’s <em>Buddy Rolls</em> entry (<code class="docutils literal notranslate"><span class="pre">BuddyRollsOperation</span></code>) changes the
+five settings while playing. It loops over a pick list, sends
+<code class="docutils literal notranslate"><span class="pre">ReqSetBuddyRollSettings</span></code>, and <code class="docutils literal notranslate"><span class="pre">ConfigManager</span></code> puts the values in the
+session layer, which wins over <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. <code class="docutils literal notranslate"><span class="pre">AutoRoller</span></code> throws away a
+count made from the old settings and starts one from the new. The values are
+not remembered in <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>.</p>
+<p>The Control menu’s <em>Buddies</em> entry lists the buddies at the table and
+switches each between <strong>Playing</strong> and <strong>Watching</strong>
+(<code class="docutils literal notranslate"><span class="pre">PlayerAction::BuddyPlays</span></code> and <code class="docutils literal notranslate"><span class="pre">BuddyWatches</span></code>). The choice is the
+<code class="docutils literal notranslate"><span class="pre">playing</span></code> flag, which is saved with the buddy.</p>
+</section>
+<section id="buddy-automation-delivered-buddies">
+<h4>Buddy Automation Delivered Buddies<a class="headerlink" href="#buddy-automation-delivered-buddies" title="Link to this heading"></a></h4>
+<p>The numbers are in units of the table minimum. Nathan is the delivered user
+player and is not automated. The five buddies and the user player make the
+table’s limit of six.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 38.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Buddy</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Play</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arthur</p></td>
+<td><p>High roller, lots of bets each roll</p></td>
+<td><p>Pass Line 5 units on the come out. With a point, a Come bet 5 units
+(up to 8 bets up) and Place 6 and 8 at 2 units. AutoOdds every roll.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paige</p></td>
+<td><p>Super hungry</p></td>
+<td><p>Don’t Pass 2 units on the come out, with AutoOdds.</p></td>
+</tr>
+<tr class="row-even"><td><p>Lenny</p></td>
+<td><p>Throws dice hard</p></td>
+<td><p>Pass Line, Field and the four hardways at 1 unit each on the come out.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Winnifred</p></td>
+<td><p>Beginner</p></td>
+<td><p>Pass Line 1 unit on the come out, AutoOdds, and 10% of the time an
+Any Seven bet.</p></td>
+</tr>
+<tr class="row-even"><td><p>YourMajesty</p></td>
+<td><p>Don’t side wizard</p></td>
+<td><p>Don’t Pass 5 units with Any 7/11 for 1 unit on the come out, a Don’t
+Come bet 5 units each roll with a point, and full odds (<code class="docutils literal notranslate"><span class="pre">max</span></code>) on
+the Don’t bets.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="buddy-automation-persistence">
+<h4>Buddy Automation Persistence<a class="headerlink" href="#buddy-automation-persistence" title="Link to this heading"></a></h4>
+<p>A strategy is the <code class="docutils literal notranslate"><span class="pre">Automation</span></code> key of <code class="docutils literal notranslate"><span class="pre">Prefs</span></code> in the buddy’s player file,
+beside <code class="docutils literal notranslate"><span class="pre">QuickBets</span></code> and <code class="docutils literal notranslate"><span class="pre">AutoOdds</span></code>. This is YourMajesty’s:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Prefs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">AutoOdds</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">multiples</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DontPass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> 4</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 5</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 6</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 8</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 9</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 10</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">DontCome</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> 4</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 5</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 6</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 8</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 9</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="p p-Indicator">,</span><span class="nt"> 10</span><span class="p">:</span><span class="w"> </span><span class="nv">max</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">Automation</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">playing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">plans</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DontLine</span>
+<span class="w">        </span><span class="nt">bets</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">DontPass</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">5u</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">Any711</span><span class="p p-Indicator">,</span><span class="nt">   amount</span><span class="p">:</span><span class="w"> </span><span class="nv">1u</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DontComeBet</span>
+<span class="w">        </span><span class="nt">bets</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">DontCome</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">5u</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> trigger</span><span class="p">:</span><span class="w"> </span><span class="nv">ComeOut</span><span class="p p-Indicator">,</span><span class="nt">   action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> plan</span><span class="p">:</span><span class="w"> </span><span class="nv">DontLine</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> trigger</span><span class="p">:</span><span class="w"> </span><span class="nv">PointOn</span><span class="p p-Indicator">,</span><span class="nt">   action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> plan</span><span class="p">:</span><span class="w"> </span><span class="nv">DontComeBet</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> trigger</span><span class="p">:</span><span class="w"> </span><span class="nv">EveryRoll</span><span class="p p-Indicator">,</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> autoOdds</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">stopWin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<span class="w">      </span><span class="nt">stopLoss</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">400</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">amount</span></code> accepts <code class="docutils literal notranslate"><span class="pre">30</span></code> (dollars) and <code class="docutils literal notranslate"><span class="pre">5u</span></code> (units). The user’s QuickBets
+keep dollars only.</p></li>
+<li><p>Loading follows the Prefs rules already in force: an entry that cannot be
+read is logged and skipped, loading never throws, and a rule naming an
+unknown plan is dropped.</p></li>
+<li><p>A Don’t Come bet can only be made with a point on, so YourMajesty bets it
+from the <code class="docutils literal notranslate"><span class="pre">PointOn</span></code> rule. On the come out a Don’t Pass bet already up is
+“already in place”, and Any711 is a one roll bet, so it is placed again
+each come out.</p></li>
+</ul>
+</section>
+<section id="buddy-automation-decisions-and-deferred-work">
+<h4>Buddy Automation Decisions and Deferred Work<a class="headerlink" href="#buddy-automation-decisions-and-deferred-work" title="Link to this heading"></a></h4>
+<p>Decisions:</p>
+<ul class="simple">
+<li><p>A buddy shooter rolls itself after a delay and the person can hurry it
+with <code class="docutils literal notranslate"><span class="pre">r</span></code>. The user shooter always rolls by hand, and a separate Timed
+Rolls option for the user is not planned, since the buddies are timed.</p></li>
+<li><p>Amounts use units. There is no percent of balance form.</p></li>
+<li><p>Buddy automation is on by default.</p></li>
+<li><p>Idle stop is kept, and both its duration and its on or off are settings.</p></li>
+<li><p>Buddy bets count in the table’s statistics and in the house brief.</p></li>
+<li><p>Place bet increments come from the table’s own rules, the same ones AutoOdds
+uses.</p></li>
+<li><p>The pause rule is the same for every menu other than Betting.</p></li>
+<li><p>The countdown shows whole seconds, even when the delay is small.</p></li>
+<li><p>The ranges above, and the 3 s floor after a pause, are the ones the game
+uses.</p></li>
+</ul>
+<p>Deferred until there is a GUI, along with the personality behavior in the
+purpose above:</p>
+<ul class="simple">
+<li><p>Win and loss streak counts as conditions.</p></li>
+<li><p>Progressions, which change the unit after a win or loss (Martingale,
+Paroli, 1-3-2-6).</p></li>
+<li><p>Press and regress of Place bets.</p></li>
+<li><p>Outcome triggers (<code class="docutils literal notranslate"><span class="pre">SevenOut</span></code>, <code class="docutils literal notranslate"><span class="pre">PointMade</span></code>) for rules that react to a
+result, and the <code class="docutils literal notranslate"><span class="pre">NewShooter</span></code> trigger.</p></li>
+<li><p>Using the <code class="docutils literal notranslate"><span class="pre">Joined</span></code> trigger, and a viewer or editor for strategies.</p></li>
+</ul>
+<p>The risks that shaped the design:</p>
+<ul class="simple">
+<li><p><strong>Unattended play.</strong> Automatic rolling is the one feature that keeps acting
+without the person. The idle stop, the pause rules and a clear message
+make that safe.</p></li>
+<li><p><strong>Statistics change character.</strong> With buddies betting, the table’s
+statistics and the all-time files mix their bets with the user’s. This is
+correct but visible.</p></li>
+<li><p><strong>Place increments and limits.</strong> Units that do not round cleanly produce
+skipped bets. Tests across the delivered tables catch this.</p></li>
+<li><p><strong>Screen noise.</strong> Five buddies each betting four times a roll is too much to
+narrate. The two buddy and counted line rules handle it.</p></li>
+</ul>
+</section>
+<section id="buddy-automation-related-features">
+<h4>Buddy Automation Related Features<a class="headerlink" href="#buddy-automation-related-features" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><a class="reference internal" href="#bet-automation"><span class="std std-ref">Bet Automation</span></a> supplies the plans, AutoOdds and <code class="docutils literal notranslate"><span class="pre">BetExecutor</span></code> that
+every buddy bet goes through.</p></li>
+<li><p><a class="reference internal" href="#players-and-buddies"><span class="std std-ref">Players and Buddies</span></a> keep the strategy and the playing flag in their
+preferences.</p></li>
+<li><p><a class="reference internal" href="#message-area"><span class="std std-ref">Message Area</span></a> shows what the buddies do.</p></li>
+<li><p><a class="reference internal" href="#roll-animation-synchronization"><span class="std std-ref">Roll Animation Synchronization</span></a> holds a roll’s events until the dice
+land, which is what orders buddy bets after the results and starts the
+countdown.</p></li>
+<li><p><a class="reference internal" href="#table-switching"><span class="std std-ref">Table Switching</span></a> decides whether the buddies follow the user.</p></li>
+</ul>
+</section>
+</section>
 <section id="bet-flags">
-<h3><a class="toc-backref" href="#id36" role="doc-backlink">Bet Flags</a><a class="headerlink" href="#bet-flags" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">Bet Flags</a><a class="headerlink" href="#bet-flags" title="Link to this heading"></a></h3>
 <section id="bet-flags-purpose">
 <h4>Bet Flags Purpose<a class="headerlink" href="#bet-flags-purpose" title="Link to this heading"></a></h4>
 <p>A bet flag says whether a wager is live for the next roll. A live bet can
@@ -3533,7 +4030,7 @@ Default.</p></li>
 </section>
 </section>
 <section id="undo-of-bet-changes">
-<h3><a class="toc-backref" href="#id37" role="doc-backlink">Undo of Bet Changes</a><a class="headerlink" href="#undo-of-bet-changes" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id39" role="doc-backlink">Undo of Bet Changes</a><a class="headerlink" href="#undo-of-bet-changes" title="Link to this heading"></a></h3>
 <section id="undo-purpose">
 <h4>Undo Purpose<a class="headerlink" href="#undo-purpose" title="Link to this heading"></a></h4>
 <p>A player can take back bet changes made since the last roll: a bet placed,
@@ -3673,7 +4170,7 @@ applies.</p></li>
 </section>
 </section>
 <section id="players-and-buddies">
-<h3><a class="toc-backref" href="#id38" role="doc-backlink">Players and Buddies</a><a class="headerlink" href="#players-and-buddies" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Players and Buddies</a><a class="headerlink" href="#players-and-buddies" title="Link to this heading"></a></h3>
 <section id="players-and-buddies-purpose">
 <h4>Players and Buddies Purpose<a class="headerlink" href="#players-and-buddies-purpose" title="Link to this heading"></a></h4>
 <p>Up to six players share a table. One of them is the <strong>user player</strong>, the
@@ -3764,6 +4261,11 @@ The manifest is written at once.</p></li>
 at the table. The file is moved to a trash folder and not erased.</p></li>
 <li><p><em>BuddyJoins</em> and <em>BuddyLeaves</em> seat a buddy or take one away. A leaving
 buddy’s bets come off the table and the money goes back to the buddy.</p></li>
+<li><p><em>BuddyPlays</em> and <em>BuddyWatches</em> set the <code class="docutils literal notranslate"><span class="pre">playing</span></code> flag of the buddy’s
+<code class="docutils literal notranslate"><span class="pre">Automation</span></code> strategy, so that a buddy at the table bets by its habits
+or only watches. A buddy with no rules cannot be set to play. The View
+offers it as <em>Buddies</em> on the Control menu, one pick switching a buddy
+to the other state. <code class="docutils literal notranslate"><span class="pre">PlayerInfo</span></code> carries the flag for the list.</p></li>
 </ul>
 <p>Each is answered by <code class="docutils literal notranslate"><span class="pre">RspManagePlayer</span></code>. When it succeeds the table and the
 player publish the usual events, and a rename also publishes
@@ -3809,7 +4311,7 @@ now sit and watch.</p></li>
 </section>
 </section>
 <section id="table-switching">
-<h3><a class="toc-backref" href="#id39" role="doc-backlink">Table Switching</a><a class="headerlink" href="#table-switching" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Table Switching</a><a class="headerlink" href="#table-switching" title="Link to this heading"></a></h3>
 <section id="table-switch-purpose">
 <h4>Table Switch Purpose<a class="headerlink" href="#table-switch-purpose" title="Link to this heading"></a></h4>
 <p>The game comes with several tables, listed in <code class="docutils literal notranslate"><span class="pre">tables.yaml</span></code>. The user
@@ -3907,7 +4409,7 @@ does.</p></li>
 </section>
 </section>
 <section id="message-area">
-<h3><a class="toc-backref" href="#id40" role="doc-backlink">Message Area</a><a class="headerlink" href="#message-area" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id42" role="doc-backlink">Message Area</a><a class="headerlink" href="#message-area" title="Link to this heading"></a></h3>
 <section id="message-area-purpose">
 <h4>Message Area Purpose<a class="headerlink" href="#message-area-purpose" title="Link to this heading"></a></h4>
 <p>The Message Area is the player’s running commentary on the game. It tells
@@ -4185,7 +4687,7 @@ whenever the statistics code finds a record.</p></li>
 </section>
 </section>
 <section id="statistics">
-<h3><a class="toc-backref" href="#id41" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">Statistics</a><a class="headerlink" href="#statistics" title="Link to this heading"></a></h3>
 <section id="statistics-purpose">
 <h4>Statistics Purpose<a class="headerlink" href="#statistics-purpose" title="Link to this heading"></a></h4>
 <p>The game collects a great deal about dice, bets, money and sessions, for each
@@ -4548,7 +5050,7 @@ the Dice screen.</p></li>
 </section>
 </section>
 <section id="library-general">
-<h2><a class="toc-backref" href="#id42" role="doc-backlink">Library General</a><a class="headerlink" href="#library-general" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id44" role="doc-backlink">Library General</a><a class="headerlink" href="#library-general" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">lib-gen</span></code> is a C++ library of general purpose, cross cutting design
 elements. Nothing in it knows about craps, and no other project library is
 below it. Every other library (<code class="docutils literal notranslate"><span class="pre">lib-craps</span></code>, <code class="docutils literal notranslate"><span class="pre">lib-controller</span></code>,
@@ -4558,7 +5060,7 @@ console color (<code class="docutils literal notranslate"><span class="pre">rang
 describes the elements themselves, as CRC cards, so that they can be used in
 another application.</p>
 <section id="other-classes-in-lib-gen">
-<h3><a class="toc-backref" href="#id43" role="doc-backlink">Other Classes in lib-gen</a><a class="headerlink" href="#other-classes-in-lib-gen" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id45" role="doc-backlink">Other Classes in lib-gen</a><a class="headerlink" href="#other-classes-in-lib-gen" title="Link to this heading"></a></h3>
 <p>The smaller classes are not given cards of their own.</p>
 <table class="docutils align-default">
 <colgroup>
@@ -4603,7 +5105,7 @@ lower case, with hyphens for spaces.</p></td>
 </table>
 </section>
 <section id="errorpass">
-<h3><a class="toc-backref" href="#id44" role="doc-backlink">ErrorPass</a><a class="headerlink" href="#errorpass" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id46" role="doc-backlink">ErrorPass</a><a class="headerlink" href="#errorpass" title="Link to this heading"></a></h3>
 <section id="errorpass-crc-card">
 <h4>ErrorPass CRC Card<a class="headerlink" href="#errorpass-crc-card" title="Link to this heading"></a></h4>
 <p>An error, carried as a value.</p>
@@ -4627,7 +5129,10 @@ returns <code class="docutils literal notranslate"><span class="pre">zeus::expec
 error. In the <em>call-chain</em> way, the caller declares an <code class="docutils literal notranslate"><span class="pre">ErrorPass</span></code> and hands
 it down, and the callee fills it in only if it fails. The macro <code class="docutils literal notranslate"><span class="pre">EP_SET</span></code>
 sets an error with the place filled in, and <code class="docutils literal notranslate"><span class="pre">EP_TRACE</span></code> adds the current
-place to the trace.</p>
+place to the trace. <code class="docutils literal notranslate"><span class="pre">EP_FAIL</span></code> is <code class="docutils literal notranslate"><span class="pre">EP_SET</span></code> for the usual case, a processing
+error of indeterminate severity, and yields <code class="docutils literal notranslate"><span class="pre">ReturnCode::Fail</span></code>, so a failing
+function can write <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">EP_FAIL(ep,</span> <span class="pre">name,</span> <span class="pre">message);</span></code>. It is a macro and not
+a function so that the place it records is the failing code’s own.</p>
 <p><strong>Collaborators</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">zeus::expected</span></code>: the carrier in the value-based way</p></li>
@@ -4639,7 +5144,7 @@ one in a response event for the View to show</p></li>
 </section>
 </section>
 <section id="eventmanager">
-<h3><a class="toc-backref" href="#id45" role="doc-backlink">EventManager</a><a class="headerlink" href="#eventmanager" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id47" role="doc-backlink">EventManager</a><a class="headerlink" href="#eventmanager" title="Link to this heading"></a></h3>
 <section id="eventmanager-crc-card">
 <h4>EventManager CRC Card<a class="headerlink" href="#eventmanager-crc-card" title="Link to this heading"></a></h4>
 <p>An asynchronous publish and subscribe bus.</p>
@@ -4669,7 +5174,7 @@ subscribe or publish without deadlock.</p>
 </section>
 </section>
 <section id="logger">
-<h3><a class="toc-backref" href="#id46" role="doc-backlink">Logger</a><a class="headerlink" href="#logger" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id48" role="doc-backlink">Logger</a><a class="headerlink" href="#logger" title="Link to this heading"></a></h3>
 <section id="logger-crc-card">
 <h4>Logger CRC Card<a class="headerlink" href="#logger-crc-card" title="Link to this heading"></a></h4>
 <p>One log for the whole program.</p>
@@ -4699,7 +5204,7 @@ the screen starts</p></li>
 </section>
 </section>
 <section id="timermanager">
-<h3><a class="toc-backref" href="#id47" role="doc-backlink">TimerManager</a><a class="headerlink" href="#timermanager" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id49" role="doc-backlink">TimerManager</a><a class="headerlink" href="#timermanager" title="Link to this heading"></a></h3>
 <section id="timermanager-crc-card">
 <h4>TimerManager CRC Card<a class="headerlink" href="#timermanager-crc-card" title="Link to this heading"></a></h4>
 <p>Many timers on one thread.</p>
@@ -4721,7 +5226,7 @@ callback queues the drawing for the CUI thread</p></li>
 </section>
 </section>
 <section id="multilayerconfig">
-<h3><a class="toc-backref" href="#id48" role="doc-backlink">MultiLayerConfig</a><a class="headerlink" href="#multilayerconfig" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id50" role="doc-backlink">MultiLayerConfig</a><a class="headerlink" href="#multilayerconfig" title="Link to this heading"></a></h3>
 <section id="multilayerconfig-crc-card">
 <h4>MultiLayerConfig CRC Card<a class="headerlink" href="#multilayerconfig-crc-card" title="Link to this heading"></a></h4>
 <p>Settings from several places, read as one.</p>
@@ -4748,33 +5253,33 @@ session layer on top, and fills them. See <a class="reference internal" href="#p
 </section>
 </section>
 <section id="collateral-design">
-<h2><a class="toc-backref" href="#id49" role="doc-backlink">Collateral Design</a><a class="headerlink" href="#collateral-design" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id51" role="doc-backlink">Collateral Design</a><a class="headerlink" href="#collateral-design" title="Link to this heading"></a></h2>
 <section id="language">
-<h3><a class="toc-backref" href="#id50" role="doc-backlink">Language</a><a class="headerlink" href="#language" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id52" role="doc-backlink">Language</a><a class="headerlink" href="#language" title="Link to this heading"></a></h3>
 <p>Implementation language is C++.</p>
 </section>
 <section id="building">
-<h3><a class="toc-backref" href="#id51" role="doc-backlink">Building</a><a class="headerlink" href="#building" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id53" role="doc-backlink">Building</a><a class="headerlink" href="#building" title="Link to this heading"></a></h3>
 <p>Uses the standard project build architecture.</p>
 </section>
 <section id="cots">
-<h3><a class="toc-backref" href="#id52" role="doc-backlink">COTS</a><a class="headerlink" href="#cots" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">COTS</a><a class="headerlink" href="#cots" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="packaging">
-<h3><a class="toc-backref" href="#id53" role="doc-backlink">Packaging</a><a class="headerlink" href="#packaging" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Packaging</a><a class="headerlink" href="#packaging" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="automated-unit-testing">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink">Automated Unit Testing</a><a class="headerlink" href="#automated-unit-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id56" role="doc-backlink">Automated Unit Testing</a><a class="headerlink" href="#automated-unit-testing" title="Link to this heading"></a></h3>
 <p>Classes are unit tested using the COTS doctest framework.</p>
 </section>
 <section id="automated-component-testing">
-<h3><a class="toc-backref" href="#id55" role="doc-backlink">Automated Component Testing</a><a class="headerlink" href="#automated-component-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id57" role="doc-backlink">Automated Component Testing</a><a class="headerlink" href="#automated-component-testing" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 <section id="automated-integration-testing">
-<h3><a class="toc-backref" href="#id56" role="doc-backlink">Automated Integration Testing</a><a class="headerlink" href="#automated-integration-testing" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id58" role="doc-backlink">Automated Integration Testing</a><a class="headerlink" href="#automated-integration-testing" title="Link to this heading"></a></h3>
 <p>TBS</p>
 </section>
 </section>

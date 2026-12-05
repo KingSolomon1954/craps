@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">176</td>
+            <td class="headerCovTableEntry">177</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td class="headerValue">2026-12-05 02:30:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -350,156 +350,156 @@
 <a name="288"><span class="lineNum">     288 </span>            : void</a>
 <a name="289"><span class="lineNum">     289 </span><span class="lineNoCov">          0 : DialogMessage::drawTitle()</span></a>
 <a name="290"><span class="lineNum">     290 </span>            : {</a>
-<a name="291"><span class="lineNum">     291 </span><span class="lineNoCov">          0 :     drawCustomLabel();</span></a>
-<a name="292"><span class="lineNum">     292 </span><span class="lineNoCov">          0 :     drawInfoLabel();</span></a>
-<a name="293"><span class="lineNum">     293 </span><span class="lineNoCov">          0 :     drawWarnLabel();</span></a>
-<a name="294"><span class="lineNum">     294 </span><span class="lineNoCov">          0 :     drawErrorLabel();</span></a>
-<a name="295"><span class="lineNum">     295 </span>            :     </a>
-<a name="296"><span class="lineNum">     296 </span><span class="lineNoCov">          0 :     waddstr(pWin_, msg_.brief.c_str());</span></a>
-<a name="297"><span class="lineNum">     297 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="298"><span class="lineNum">     298 </span>            : </a>
-<a name="299"><span class="lineNum">     299 </span>            : //----------------------------------------------------------------</a>
-<a name="300"><span class="lineNum">     300 </span>            : </a>
-<a name="301"><span class="lineNum">     301 </span>            : void</a>
-<a name="302"><span class="lineNum">     302 </span><span class="lineNoCov">          0 : DialogMessage::drawCustomLabel()</span></a>
-<a name="303"><span class="lineNum">     303 </span>            : {</a>
-<a name="304"><span class="lineNum">     304 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Custom) return;</span></a>
-<a name="305"><span class="lineNum">     305 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
-<a name="306"><span class="lineNum">     306 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, msg_.customLabel.c_str());</span></a>
-<a name="307"><span class="lineNum">     307 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
-<a name="308"><span class="lineNum">     308 </span>            : }</a>
-<a name="309"><span class="lineNum">     309 </span>            :     </a>
-<a name="310"><span class="lineNum">     310 </span>            : //----------------------------------------------------------------</a>
-<a name="311"><span class="lineNum">     311 </span>            : </a>
-<a name="312"><span class="lineNum">     312 </span>            : void</a>
-<a name="313"><span class="lineNum">     313 </span><span class="lineNoCov">          0 : DialogMessage::drawInfoLabel()</span></a>
-<a name="314"><span class="lineNum">     314 </span>            : {</a>
-<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Info) return;</span></a>
-<a name="316"><span class="lineNum">     316 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
-<a name="317"><span class="lineNum">     317 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, InfoLabel_.c_str());</span></a>
-<a name="318"><span class="lineNum">     318 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
-<a name="319"><span class="lineNum">     319 </span>            : }</a>
-<a name="320"><span class="lineNum">     320 </span>            : </a>
-<a name="321"><span class="lineNum">     321 </span>            : //----------------------------------------------------------------</a>
-<a name="322"><span class="lineNum">     322 </span>            : </a>
-<a name="323"><span class="lineNum">     323 </span>            : void</a>
-<a name="324"><span class="lineNum">     324 </span><span class="lineNoCov">          0 : DialogMessage::drawWarnLabel()</span></a>
-<a name="325"><span class="lineNum">     325 </span>            : {</a>
-<a name="326"><span class="lineNum">     326 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Warning) return;</span></a>
-<a name="327"><span class="lineNum">     327 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
-<a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, WarnLabel_.c_str());</span></a>
-<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
-<a name="330"><span class="lineNum">     330 </span>            : }</a>
-<a name="331"><span class="lineNum">     331 </span>            :     </a>
-<a name="332"><span class="lineNum">     332 </span>            : //----------------------------------------------------------------</a>
-<a name="333"><span class="lineNum">     333 </span>            : </a>
-<a name="334"><span class="lineNum">     334 </span>            : void</a>
-<a name="335"><span class="lineNum">     335 </span><span class="lineNoCov">          0 : DialogMessage::drawErrorLabel()</span></a>
-<a name="336"><span class="lineNum">     336 </span>            : {</a>
-<a name="337"><span class="lineNum">     337 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Error) return;</span></a>
-<a name="338"><span class="lineNum">     338 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
-<a name="339"><span class="lineNum">     339 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, ErrorLabel_.c_str());</span></a>
-<a name="340"><span class="lineNum">     340 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
-<a name="341"><span class="lineNum">     341 </span>            : }</a>
-<a name="342"><span class="lineNum">     342 </span>            :     </a>
-<a name="343"><span class="lineNum">     343 </span>            : //----------------------------------------------------------------</a>
-<a name="344"><span class="lineNum">     344 </span>            : </a>
-<a name="345"><span class="lineNum">     345 </span>            : void</a>
-<a name="346"><span class="lineNum">     346 </span><span class="lineNoCov">          0 : DialogMessage::drawText()</span></a>
-<a name="347"><span class="lineNum">     347 </span>            : {        </a>
-<a name="348"><span class="lineNum">     348 </span><span class="lineNoCov">          0 :     int row = 3;</span></a>
-<a name="349"><span class="lineNum">     349 </span><span class="lineNoCov">          0 :     for (const auto&amp; line : msgFmtd_.detail)</span></a>
-<a name="350"><span class="lineNum">     350 </span>            :     {</a>
-<a name="351"><span class="lineNum">     351 </span><span class="lineNoCov">          0 :         mvwprintw(pWin_, row++, 2, &quot;%s&quot;, line.c_str());</span></a>
-<a name="352"><span class="lineNum">     352 </span>            :     }</a>
-<a name="353"><span class="lineNum">     353 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="354"><span class="lineNum">     354 </span>            : </a>
-<a name="355"><span class="lineNum">     355 </span>            : //----------------------------------------------------------------</a>
-<a name="356"><span class="lineNum">     356 </span>            : </a>
-<a name="357"><span class="lineNum">     357 </span>            : void</a>
-<a name="358"><span class="lineNum">     358 </span><span class="lineNoCov">          0 : DialogMessage::attrOn(bool onOff)</span></a>
-<a name="359"><span class="lineNum">     359 </span>            : {</a>
-<a name="360"><span class="lineNum">     360 </span><span class="lineNoCov">          0 :     if (msg_.label == MessageLabel::Custom)</span></a>
-<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 :         attrCustom(onOff);</span></a>
-<a name="362"><span class="lineNum">     362 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Info)</span></a>
-<a name="363"><span class="lineNum">     363 </span><span class="lineNoCov">          0 :         attrInfo(onOff);</span></a>
-<a name="364"><span class="lineNum">     364 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Warning)</span></a>
-<a name="365"><span class="lineNum">     365 </span><span class="lineNoCov">          0 :         attrWarn(onOff);</span></a>
-<a name="366"><span class="lineNum">     366 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Error)</span></a>
-<a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 :         attrError(onOff);</span></a>
-<a name="368"><span class="lineNum">     368 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="369"><span class="lineNum">     369 </span>            : </a>
-<a name="370"><span class="lineNum">     370 </span>            : //----------------------------------------------------------------</a>
-<a name="371"><span class="lineNum">     371 </span>            : </a>
-<a name="372"><span class="lineNum">     372 </span>            : void</a>
-<a name="373"><span class="lineNum">     373 </span><span class="lineNoCov">          0 : DialogMessage::attrCustom(bool onOff)</span></a>
-<a name="374"><span class="lineNum">     374 </span>            : {</a>
-<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
-<a name="376"><span class="lineNum">     376 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageCustom)));</span></a>
-<a name="377"><span class="lineNum">     377 </span>            :     else</a>
-<a name="378"><span class="lineNum">     378 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageCustom)));</span></a>
-<a name="379"><span class="lineNum">     379 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="380"><span class="lineNum">     380 </span>            : </a>
-<a name="381"><span class="lineNum">     381 </span>            : //----------------------------------------------------------------</a>
-<a name="382"><span class="lineNum">     382 </span>            : </a>
-<a name="383"><span class="lineNum">     383 </span>            : void</a>
-<a name="384"><span class="lineNum">     384 </span><span class="lineNoCov">          0 : DialogMessage::attrInfo(bool onOff)</span></a>
-<a name="385"><span class="lineNum">     385 </span>            : {</a>
-<a name="386"><span class="lineNum">     386 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
-<a name="387"><span class="lineNum">     387 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageInfo)));</span></a>
-<a name="388"><span class="lineNum">     388 </span>            :     else</a>
-<a name="389"><span class="lineNum">     389 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageInfo)));</span></a>
-<a name="390"><span class="lineNum">     390 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="391"><span class="lineNum">     391 </span>            : </a>
-<a name="392"><span class="lineNum">     392 </span>            : //----------------------------------------------------------------</a>
-<a name="393"><span class="lineNum">     393 </span>            : </a>
-<a name="394"><span class="lineNum">     394 </span>            : void</a>
-<a name="395"><span class="lineNum">     395 </span><span class="lineNoCov">          0 : DialogMessage::attrWarn(bool onOff)</span></a>
-<a name="396"><span class="lineNum">     396 </span>            : {</a>
-<a name="397"><span class="lineNum">     397 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
-<a name="398"><span class="lineNum">     398 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageWarn)));</span></a>
-<a name="399"><span class="lineNum">     399 </span>            :     else</a>
-<a name="400"><span class="lineNum">     400 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageWarn)));</span></a>
-<a name="401"><span class="lineNum">     401 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="402"><span class="lineNum">     402 </span>            : </a>
-<a name="403"><span class="lineNum">     403 </span>            : //----------------------------------------------------------------</a>
-<a name="404"><span class="lineNum">     404 </span>            : </a>
-<a name="405"><span class="lineNum">     405 </span>            : void</a>
-<a name="406"><span class="lineNum">     406 </span><span class="lineNoCov">          0 : DialogMessage::attrError(bool onOff)</span></a>
-<a name="407"><span class="lineNum">     407 </span>            : {</a>
-<a name="408"><span class="lineNum">     408 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
-<a name="409"><span class="lineNum">     409 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageError)));</span></a>
-<a name="410"><span class="lineNum">     410 </span>            :     else</a>
-<a name="411"><span class="lineNum">     411 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageError)));</span></a>
-<a name="412"><span class="lineNum">     412 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="413"><span class="lineNum">     413 </span>            : </a>
-<a name="414"><span class="lineNum">     414 </span>            : //----------------------------------------------------------------</a>
-<a name="415"><span class="lineNum">     415 </span>            : </a>
-<a name="416"><span class="lineNum">     416 </span>            : bool</a>
-<a name="417"><span class="lineNum">     417 </span><span class="lineNoCov">          0 : DialogMessage::handleKey(int ch)</span></a>
-<a name="418"><span class="lineNum">     418 </span>            : {</a>
-<a name="419"><span class="lineNum">     419 </span><span class="lineNoCov">          0 :     switch (ch)</span></a>
-<a name="420"><span class="lineNum">     420 </span>            :     {</a>
-<a name="421"><span class="lineNum">     421 </span><span class="lineNoCov">          0 :     case 10 :  // enter key</span></a>
-<a name="422"><span class="lineNum">     422 </span>            :     case 27 :  // escape key</a>
-<a name="423"><span class="lineNum">     423 </span><span class="lineNoCov">          0 :     case '.': back(); return true;</span></a>
-<a name="424"><span class="lineNum">     424 </span><span class="lineNoCov">          0 :     default : return false;</span></a>
-<a name="425"><span class="lineNum">     425 </span>            :     }</a>
-<a name="426"><span class="lineNum">     426 </span>            : }</a>
-<a name="427"><span class="lineNum">     427 </span>            : </a>
-<a name="428"><span class="lineNum">     428 </span>            : //----------------------------------------------------------------</a>
-<a name="429"><span class="lineNum">     429 </span>            : </a>
-<a name="430"><span class="lineNum">     430 </span>            : void</a>
-<a name="431"><span class="lineNum">     431 </span><span class="lineNoCov">          0 : DialogMessage::back()</span></a>
-<a name="432"><span class="lineNum">     432 </span>            : {</a>
-<a name="433"><span class="lineNum">     433 </span><span class="lineNoCov">          0 :     setOperationResult(OperationResult::Acknowledged);</span></a>
-<a name="434"><span class="lineNum">     434 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().popSurface();</span></a>
-<a name="435"><span class="lineNum">     435 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="436"><span class="lineNum">     436 </span>            : </a>
-<a name="437"><span class="lineNum">     437 </span>            : //----------------------------------------------------------------</a>
-<a name="438"><span class="lineNum">     438 </span>            : </a>
+<a name="291"><span class="lineNum">     291 </span>            :     // With no label the brief must still start on the title row.</a>
+<a name="292"><span class="lineNum">     292 </span>            :     // The labels move the cursor themselves and the brief follows.</a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineNoCov">          0 :     wmove(pWin_, 1, 2);</span></a>
+<a name="294"><span class="lineNum">     294 </span><span class="lineNoCov">          0 :     drawCustomLabel();</span></a>
+<a name="295"><span class="lineNum">     295 </span><span class="lineNoCov">          0 :     drawInfoLabel();</span></a>
+<a name="296"><span class="lineNum">     296 </span><span class="lineNoCov">          0 :     drawWarnLabel();</span></a>
+<a name="297"><span class="lineNum">     297 </span><span class="lineNoCov">          0 :     drawErrorLabel();</span></a>
+<a name="298"><span class="lineNum">     298 </span>            :     </a>
+<a name="299"><span class="lineNum">     299 </span><span class="lineNoCov">          0 :     waddstr(pWin_, msg_.brief.c_str());</span></a>
+<a name="300"><span class="lineNum">     300 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="301"><span class="lineNum">     301 </span>            : </a>
+<a name="302"><span class="lineNum">     302 </span>            : //----------------------------------------------------------------</a>
+<a name="303"><span class="lineNum">     303 </span>            : </a>
+<a name="304"><span class="lineNum">     304 </span>            : void</a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineNoCov">          0 : DialogMessage::drawCustomLabel()</span></a>
+<a name="306"><span class="lineNum">     306 </span>            : {</a>
+<a name="307"><span class="lineNum">     307 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Custom) return;</span></a>
+<a name="308"><span class="lineNum">     308 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
+<a name="309"><span class="lineNum">     309 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, msg_.customLabel.c_str());</span></a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
+<a name="311"><span class="lineNum">     311 </span>            : }</a>
+<a name="312"><span class="lineNum">     312 </span>            :     </a>
+<a name="313"><span class="lineNum">     313 </span>            : //----------------------------------------------------------------</a>
+<a name="314"><span class="lineNum">     314 </span>            : </a>
+<a name="315"><span class="lineNum">     315 </span>            : void</a>
+<a name="316"><span class="lineNum">     316 </span><span class="lineNoCov">          0 : DialogMessage::drawInfoLabel()</span></a>
+<a name="317"><span class="lineNum">     317 </span>            : {</a>
+<a name="318"><span class="lineNum">     318 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Info) return;</span></a>
+<a name="319"><span class="lineNum">     319 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
+<a name="320"><span class="lineNum">     320 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, InfoLabel_.c_str());</span></a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
+<a name="322"><span class="lineNum">     322 </span>            : }</a>
+<a name="323"><span class="lineNum">     323 </span>            : </a>
+<a name="324"><span class="lineNum">     324 </span>            : //----------------------------------------------------------------</a>
+<a name="325"><span class="lineNum">     325 </span>            : </a>
+<a name="326"><span class="lineNum">     326 </span>            : void</a>
+<a name="327"><span class="lineNum">     327 </span><span class="lineNoCov">          0 : DialogMessage::drawWarnLabel()</span></a>
+<a name="328"><span class="lineNum">     328 </span>            : {</a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Warning) return;</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, WarnLabel_.c_str());</span></a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
+<a name="333"><span class="lineNum">     333 </span>            : }</a>
+<a name="334"><span class="lineNum">     334 </span>            :     </a>
+<a name="335"><span class="lineNum">     335 </span>            : //----------------------------------------------------------------</a>
+<a name="336"><span class="lineNum">     336 </span>            : </a>
+<a name="337"><span class="lineNum">     337 </span>            : void</a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineNoCov">          0 : DialogMessage::drawErrorLabel()</span></a>
+<a name="339"><span class="lineNum">     339 </span>            : {</a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineNoCov">          0 :     if (msg_.label != MessageLabel::Error) return;</span></a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineNoCov">          0 :     attrOn(true);</span></a>
+<a name="342"><span class="lineNum">     342 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 1, 2, ErrorLabel_.c_str());</span></a>
+<a name="343"><span class="lineNum">     343 </span><span class="lineNoCov">          0 :     attrOn(false);</span></a>
+<a name="344"><span class="lineNum">     344 </span>            : }</a>
+<a name="345"><span class="lineNum">     345 </span>            :     </a>
+<a name="346"><span class="lineNum">     346 </span>            : //----------------------------------------------------------------</a>
+<a name="347"><span class="lineNum">     347 </span>            : </a>
+<a name="348"><span class="lineNum">     348 </span>            : void</a>
+<a name="349"><span class="lineNum">     349 </span><span class="lineNoCov">          0 : DialogMessage::drawText()</span></a>
+<a name="350"><span class="lineNum">     350 </span>            : {        </a>
+<a name="351"><span class="lineNum">     351 </span><span class="lineNoCov">          0 :     int row = 3;</span></a>
+<a name="352"><span class="lineNum">     352 </span><span class="lineNoCov">          0 :     for (const auto&amp; line : msgFmtd_.detail)</span></a>
+<a name="353"><span class="lineNum">     353 </span>            :     {</a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineNoCov">          0 :         mvwprintw(pWin_, row++, 2, &quot;%s&quot;, line.c_str());</span></a>
+<a name="355"><span class="lineNum">     355 </span>            :     }</a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="357"><span class="lineNum">     357 </span>            : </a>
+<a name="358"><span class="lineNum">     358 </span>            : //----------------------------------------------------------------</a>
+<a name="359"><span class="lineNum">     359 </span>            : </a>
+<a name="360"><span class="lineNum">     360 </span>            : void</a>
+<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 : DialogMessage::attrOn(bool onOff)</span></a>
+<a name="362"><span class="lineNum">     362 </span>            : {</a>
+<a name="363"><span class="lineNum">     363 </span><span class="lineNoCov">          0 :     if (msg_.label == MessageLabel::Custom)</span></a>
+<a name="364"><span class="lineNum">     364 </span><span class="lineNoCov">          0 :         attrCustom(onOff);</span></a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Info)</span></a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineNoCov">          0 :         attrInfo(onOff);</span></a>
+<a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Warning)</span></a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineNoCov">          0 :         attrWarn(onOff);</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     else if (msg_.label == MessageLabel::Error)</span></a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineNoCov">          0 :         attrError(onOff);</span></a>
+<a name="371"><span class="lineNum">     371 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="372"><span class="lineNum">     372 </span>            : </a>
+<a name="373"><span class="lineNum">     373 </span>            : //----------------------------------------------------------------</a>
+<a name="374"><span class="lineNum">     374 </span>            : </a>
+<a name="375"><span class="lineNum">     375 </span>            : void</a>
+<a name="376"><span class="lineNum">     376 </span><span class="lineNoCov">          0 : DialogMessage::attrCustom(bool onOff)</span></a>
+<a name="377"><span class="lineNum">     377 </span>            : {</a>
+<a name="378"><span class="lineNum">     378 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
+<a name="379"><span class="lineNum">     379 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageCustom)));</span></a>
+<a name="380"><span class="lineNum">     380 </span>            :     else</a>
+<a name="381"><span class="lineNum">     381 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageCustom)));</span></a>
+<a name="382"><span class="lineNum">     382 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="383"><span class="lineNum">     383 </span>            : </a>
+<a name="384"><span class="lineNum">     384 </span>            : //----------------------------------------------------------------</a>
+<a name="385"><span class="lineNum">     385 </span>            : </a>
+<a name="386"><span class="lineNum">     386 </span>            : void</a>
+<a name="387"><span class="lineNum">     387 </span><span class="lineNoCov">          0 : DialogMessage::attrInfo(bool onOff)</span></a>
+<a name="388"><span class="lineNum">     388 </span>            : {</a>
+<a name="389"><span class="lineNum">     389 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
+<a name="390"><span class="lineNum">     390 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageInfo)));</span></a>
+<a name="391"><span class="lineNum">     391 </span>            :     else</a>
+<a name="392"><span class="lineNum">     392 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageInfo)));</span></a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="394"><span class="lineNum">     394 </span>            : </a>
+<a name="395"><span class="lineNum">     395 </span>            : //----------------------------------------------------------------</a>
+<a name="396"><span class="lineNum">     396 </span>            : </a>
+<a name="397"><span class="lineNum">     397 </span>            : void</a>
+<a name="398"><span class="lineNum">     398 </span><span class="lineNoCov">          0 : DialogMessage::attrWarn(bool onOff)</span></a>
+<a name="399"><span class="lineNum">     399 </span>            : {</a>
+<a name="400"><span class="lineNum">     400 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
+<a name="401"><span class="lineNum">     401 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageWarn)));</span></a>
+<a name="402"><span class="lineNum">     402 </span>            :     else</a>
+<a name="403"><span class="lineNum">     403 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageWarn)));</span></a>
+<a name="404"><span class="lineNum">     404 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="405"><span class="lineNum">     405 </span>            : </a>
+<a name="406"><span class="lineNum">     406 </span>            : //----------------------------------------------------------------</a>
+<a name="407"><span class="lineNum">     407 </span>            : </a>
+<a name="408"><span class="lineNum">     408 </span>            : void</a>
+<a name="409"><span class="lineNum">     409 </span><span class="lineNoCov">          0 : DialogMessage::attrError(bool onOff)</span></a>
+<a name="410"><span class="lineNum">     410 </span>            : {</a>
+<a name="411"><span class="lineNum">     411 </span><span class="lineNoCov">          0 :     if (onOff)</span></a>
+<a name="412"><span class="lineNum">     412 </span><span class="lineNoCov">          0 :         wattron(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageError)));</span></a>
+<a name="413"><span class="lineNum">     413 </span>            :     else</a>
+<a name="414"><span class="lineNum">     414 </span><span class="lineNoCov">          0 :         wattroff(pWin_, A_BOLD | COLOR_PAIR(ColorManager::instance().pair(Color::DialogMessageError)));</span></a>
+<a name="415"><span class="lineNum">     415 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="416"><span class="lineNum">     416 </span>            : </a>
+<a name="417"><span class="lineNum">     417 </span>            : //----------------------------------------------------------------</a>
+<a name="418"><span class="lineNum">     418 </span>            : </a>
+<a name="419"><span class="lineNum">     419 </span>            : bool</a>
+<a name="420"><span class="lineNum">     420 </span><span class="lineNoCov">          0 : DialogMessage::handleKey(int ch)</span></a>
+<a name="421"><span class="lineNum">     421 </span>            : {</a>
+<a name="422"><span class="lineNum">     422 </span><span class="lineNoCov">          0 :     switch (ch)</span></a>
+<a name="423"><span class="lineNum">     423 </span>            :     {</a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineNoCov">          0 :     case 10 :  // enter key</span></a>
+<a name="425"><span class="lineNum">     425 </span>            :     case 27 :  // escape key</a>
+<a name="426"><span class="lineNum">     426 </span><span class="lineNoCov">          0 :     case '.': back(); return true;</span></a>
+<a name="427"><span class="lineNum">     427 </span><span class="lineNoCov">          0 :     default : return false;</span></a>
+<a name="428"><span class="lineNum">     428 </span>            :     }</a>
+<a name="429"><span class="lineNum">     429 </span>            : }</a>
+<a name="430"><span class="lineNum">     430 </span>            : </a>
+<a name="431"><span class="lineNum">     431 </span>            : //----------------------------------------------------------------</a>
+<a name="432"><span class="lineNum">     432 </span>            : </a>
+<a name="433"><span class="lineNum">     433 </span>            : void</a>
+<a name="434"><span class="lineNum">     434 </span><span class="lineNoCov">          0 : DialogMessage::back()</span></a>
+<a name="435"><span class="lineNum">     435 </span>            : {</a>
+<a name="436"><span class="lineNum">     436 </span><span class="lineNoCov">          0 :     setOperationResult(OperationResult::Acknowledged);</span></a>
+<a name="437"><span class="lineNum">     437 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().popSurface();</span></a>
+<a name="438"><span class="lineNum">     438 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="439"><span class="lineNum">     439 </span>            : </a>
-<a name="440"><span class="lineNum">     440 </span>            : </a>
+<a name="440"><span class="lineNum">     440 </span>            : //----------------------------------------------------------------</a>
 <a name="441"><span class="lineNum">     441 </span>            : </a>
 <a name="442"><span class="lineNum">     442 </span>            : </a>
 <a name="443"><span class="lineNum">     443 </span>            : </a>
@@ -511,6 +511,9 @@
 <a name="449"><span class="lineNum">     449 </span>            : </a>
 <a name="450"><span class="lineNum">     450 </span>            : </a>
 <a name="451"><span class="lineNum">     451 </span>            : </a>
+<a name="452"><span class="lineNum">     452 </span>            : </a>
+<a name="453"><span class="lineNum">     453 </span>            : </a>
+<a name="454"><span class="lineNum">     454 </span>            : </a>
 </pre>
       </td>
     </tr>

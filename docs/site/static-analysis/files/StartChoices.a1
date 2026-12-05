@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="18016515794746282539">
+<analyzerinfo hash="11445064484744740966">
   <FileInfo check="Uninitialized variables">
-    <unsafe-usage my-id="/work/src/lib-controller/src/StartChoices.cpp:20:1" my-argnr="2" my-argname="name" file="/work/src/lib-controller/src/StartChoices.cpp" line="23" col="13" value="0"/>
-    <unsafe-usage my-id="/work/src/lib-controller/src/StartChoices.cpp:29:1" my-argnr="1" my-argname="kinds" file="/work/src/lib-controller/src/StartChoices.cpp" line="32" col="9" value="0"/>
-    <unsafe-usage my-id="/work/src/lib-controller/src/StartChoices.cpp:91:1" my-argnr="1" my-argname="s" file="/work/src/lib-controller/src/StartChoices.cpp" line="93" col="12" value="0"/>
-    <unsafe-usage my-id="/work/src/lib-controller/src/StartChoices.cpp:113:1" my-argnr="1" my-argname="layer" file="/work/src/lib-controller/src/StartChoices.cpp" line="115" col="14" value="0"/>
-    <unsafe-usage my-id="/work/src/lib-controller/src/StartChoices.cpp:130:1" my-argnr="1" my-argname="manifest" file="/work/src/lib-controller/src/StartChoices.cpp" line="135" col="42" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/StartChoices.cpp:20:1" my-argnr="2" my-argname="name" file="/work/src/lib-controller/src/configuration/StartChoices.cpp" line="23" col="13" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/StartChoices.cpp:29:1" my-argnr="1" my-argname="kinds" file="/work/src/lib-controller/src/configuration/StartChoices.cpp" line="32" col="9" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/StartChoices.cpp:91:1" my-argnr="1" my-argname="s" file="/work/src/lib-controller/src/configuration/StartChoices.cpp" line="93" col="12" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/StartChoices.cpp:113:1" my-argnr="1" my-argname="layer" file="/work/src/lib-controller/src/configuration/StartChoices.cpp" line="115" col="14" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/StartChoices.cpp:130:1" my-argnr="1" my-argname="manifest" file="/work/src/lib-controller/src/configuration/StartChoices.cpp" line="135" col="42" value="0"/>
   </FileInfo>
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="haveFile" lineNumber="20"/>

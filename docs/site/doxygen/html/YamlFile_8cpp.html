@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/src/YamlFile.cpp File Reference</title>
+<title>RoyalCraps: src/lib-controller/src/configuration/YamlFile.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_6ecbfec3aa901a588fcef00f2e22d8ce.html">src</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_6ecbfec3aa901a588fcef00f2e22d8ce.html">src</a></li><li class="navelem"><a class="el" href="dir_0abae49346207b0c232a7c2d9487e194.html">configuration</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -93,7 +93,7 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">YamlFile.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="YamlFile_8h_source.html">controller/YamlFile.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="YamlFile_8h_source.html">controller/configuration/YamlFile.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="FileUtils_8h_source.html">gen/FileUtils.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="Logger_8h_source.html">gen/Logger.h</a>&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
@@ -103,45 +103,45 @@ $(function(){ initResizable(false); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for YamlFile.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="YamlFile_8cpp__incl.png" border="0" usemap="#asrc_2lib-controller_2src_2YamlFile_8cpp" alt=""/></div>
-<map name="asrc_2lib-controller_2src_2YamlFile_8cpp" id="asrc_2lib-controller_2src_2YamlFile_8cpp">
-<area shape="rect" title=" " alt="" coords="335,5,466,45"/>
-<area shape="rect" href="YamlFile_8h.html" title=" " alt="" coords="19,93,174,119"/>
-<area shape="poly" title=" " alt="" coords="336,46,155,92,154,87,334,41"/>
-<area shape="rect" title=" " alt="" coords="277,167,335,192"/>
-<area shape="poly" title=" " alt="" coords="336,38,309,46,282,58,258,74,239,95,235,111,242,128,256,143,275,157,271,161,253,147,237,130,229,112,234,92,255,70,280,53,307,41,334,33"/>
-<area shape="rect" href="FileUtils_8h.html" title=" " alt="" coords="249,93,363,119"/>
-<area shape="poly" title=" " alt="" coords="379,48,333,86,329,82,376,43"/>
-<area shape="rect" title=" " alt="" coords="361,167,435,192"/>
-<area shape="poly" title=" " alt="" coords="403,46,401,153,396,153,398,46"/>
-<area shape="rect" href="Logger_8h.html" title=" " alt="" coords="439,93,544,119"/>
-<area shape="poly" title=" " alt="" coords="424,44,469,82,466,86,421,48"/>
-<area shape="rect" title=" " alt="" coords="568,93,655,119"/>
-<area shape="poly" title=" " alt="" coords="452,43,568,86,567,91,450,48"/>
-<area shape="rect" title=" " alt="" coords="679,93,739,119"/>
-<area shape="poly" title=" " alt="" coords="467,40,666,90,665,95,466,45"/>
-<area shape="rect" title=" " alt="" coords="162,167,253,192"/>
-<area shape="poly" title=" " alt="" coords="116,116,179,157,176,161,113,121"/>
-<area shape="poly" title=" " alt="" coords="131,116,264,161,263,166,129,121"/>
-<area shape="rect" title=" " alt="" coords="5,167,137,192"/>
-<area shape="poly" title=" " alt="" coords="95,120,82,155,77,153,90,118"/>
-<area shape="poly" title=" " alt="" coords="292,121,236,161,233,156,289,117"/>
-<area shape="poly" title=" " alt="" coords="309,119,309,153,303,153,303,119"/>
-<area shape="poly" title=" " alt="" coords="322,117,374,156,371,160,319,121"/>
-<area shape="poly" title=" " alt="" coords="463,121,349,164,347,159,461,116"/>
-<area shape="poly" title=" " alt="" coords="478,121,426,160,422,156,475,117"/>
-<area shape="rect" title=" " alt="" coords="459,167,523,192"/>
-<area shape="poly" title=" " alt="" coords="494,119,494,153,489,153,489,119"/>
-<area shape="rect" title=" " alt="" coords="548,167,611,192"/>
-<area shape="poly" title=" " alt="" coords="507,117,556,156,553,160,504,121"/>
-<area shape="rect" title=" " alt="" coords="635,167,713,192"/>
-<area shape="poly" title=" " alt="" coords="522,116,632,159,630,164,520,121"/>
+<div class="center"><img src="YamlFile_8cpp__incl.png" border="0" usemap="#asrc_2lib-controller_2src_2configuration_2YamlFile_8cpp" alt=""/></div>
+<map name="asrc_2lib-controller_2src_2configuration_2YamlFile_8cpp" id="asrc_2lib-controller_2src_2configuration_2YamlFile_8cpp">
+<area shape="rect" title=" " alt="" coords="296,5,515,45"/>
+<area shape="rect" href="YamlFile_8h.html" title=" " alt="" coords="5,93,179,133"/>
+<area shape="poly" title=" " alt="" coords="337,48,175,92,173,87,336,43"/>
+<area shape="rect" title=" " alt="" coords="281,181,340,207"/>
+<area shape="poly" title=" " alt="" coords="309,48,272,67,256,79,244,95,237,113,244,132,259,154,280,172,276,176,255,158,239,135,232,113,239,92,253,76,269,62,306,43"/>
+<area shape="rect" href="FileUtils_8h.html" title=" " alt="" coords="253,101,368,126"/>
+<area shape="poly" title=" " alt="" coords="386,48,336,93,332,89,383,44"/>
+<area shape="rect" title=" " alt="" coords="366,181,439,207"/>
+<area shape="poly" title=" " alt="" coords="408,46,406,168,400,168,402,46"/>
+<area shape="rect" href="Logger_8h.html" title=" " alt="" coords="443,101,549,126"/>
+<area shape="poly" title=" " alt="" coords="427,44,475,89,472,93,424,48"/>
+<area shape="rect" title=" " alt="" coords="573,101,659,126"/>
+<area shape="poly" title=" " alt="" coords="453,43,576,93,574,98,451,48"/>
+<area shape="rect" title=" " alt="" coords="683,101,743,126"/>
+<area shape="poly" title=" " alt="" coords="498,43,583,64,673,91,679,93,677,98,671,96,582,69,497,48"/>
+<area shape="rect" title=" " alt="" coords="167,181,257,207"/>
+<area shape="poly" title=" " alt="" coords="123,131,184,172,181,176,120,136"/>
+<area shape="poly" title=" " alt="" coords="145,131,269,175,267,180,143,136"/>
+<area shape="rect" title=" " alt="" coords="10,181,142,207"/>
+<area shape="poly" title=" " alt="" coords="91,134,84,168,78,167,86,133"/>
+<area shape="poly" title=" " alt="" coords="298,128,239,175,236,171,294,124"/>
+<area shape="poly" title=" " alt="" coords="313,126,313,167,308,167,308,126"/>
+<area shape="poly" title=" " alt="" coords="326,124,380,170,377,174,323,128"/>
+<area shape="poly" title=" " alt="" coords="470,128,351,179,349,174,468,124"/>
+<area shape="poly" title=" " alt="" coords="484,128,429,174,425,170,481,124"/>
+<area shape="rect" title=" " alt="" coords="464,181,528,207"/>
+<area shape="poly" title=" " alt="" coords="499,126,499,167,493,167,493,126"/>
+<area shape="rect" title=" " alt="" coords="553,181,615,207"/>
+<area shape="poly" title=" " alt="" coords="511,124,563,170,559,174,507,128"/>
+<area shape="rect" title=" " alt="" coords="639,181,718,207"/>
+<area shape="poly" title=" " alt="" coords="524,124,640,173,638,178,522,128"/>
 </map>
 </div>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

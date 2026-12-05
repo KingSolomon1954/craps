@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="17004930909663215892">
+<analyzerinfo hash="11171728821489179380">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="AnimationSpeedOperation"/>
     <functioncall functionName="ApplyQuickBetsOperation"/>
@@ -8,6 +8,8 @@
     <functioncall functionName="BuddyFollowOperation"/>
     <functioncall functionName="BuddyJoinsOperation"/>
     <functioncall functionName="BuddyLeavesOperation"/>
+    <functioncall functionName="BuddyPlaysOperation"/>
+    <functioncall functionName="BuddyRollsOperation"/>
     <functioncall functionName="ConfigureAutoOddsOperation"/>
     <functioncall functionName="CreatePlayerOperation"/>
     <functioncall functionName="DeletePlayerOperation"/>

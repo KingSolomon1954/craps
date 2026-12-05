@@ -1,10 +1,19 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="2975009812305409183">
+<analyzerinfo hash="5352885530721827056">
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/ConfigManager.cpp:83:1" my-argnr="1" my-argname="cfg" file="/work/src/lib-controller/src/configuration/ConfigManager.cpp" line="85" col="23" value="0"/>
+  </FileInfo>
   <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="readNumber" lineNumber="83"/>
     <functioncall functionName="AnimationSpeed"/>
     <functioncall functionName="ConfigManager"/>
     <functioncall functionName="KeyAnimationSpeed"/>
     <functioncall functionName="KeyAnimationSpeedRemembered"/>
+    <functioncall functionName="KeyBuddiesAutomation"/>
+    <functioncall functionName="KeyBuddiesIdleMinutes"/>
+    <functioncall functionName="KeyBuddiesIdleStop"/>
+    <functioncall functionName="KeyBuddiesRollDelay"/>
+    <functioncall functionName="KeyBuddiesRollJitter"/>
     <functioncall functionName="KeyRollHistoryFormat"/>
     <functioncall functionName="KeyRollHistoryFormatRemembered"/>
     <functioncall functionName="LOG_WARN"/>
@@ -17,25 +26,37 @@
     <functioncall functionName="RollHistoryFormat"/>
     <functioncall functionName="Spaced"/>
     <functioncall functionName="addLayer"/>
+    <functioncall functionName="back"/>
     <functioncall functionName="begin"/>
     <functioncall functionName="dumpConfig"/>
+    <functioncall functionName="empty"/>
     <functioncall functionName="end"/>
     <functioncall functionName="exportResolved"/>
+    <functioncall functionName="fixRanges"/>
     <functioncall functionName="get"/>
+    <functioncall functionName="getBool"/>
     <functioncall functionName="getLayer"/>
     <functioncall functionName="getString"/>
     <functioncall functionName="nullopt"/>
     <functioncall functionName="parseAnimationSpeed"/>
     <functioncall functionName="parseRollHistoryFormat"/>
+    <functioncall functionName="pop_back"/>
+    <functioncall functionName="problems"/>
     <functioncall functionName="processCmdLine"/>
     <functioncall functionName="processDefaults"/>
     <functioncall functionName="processEnv"/>
     <functioncall functionName="processFiles"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="readNumber"/>
     <functioncall functionName="runtime_error"/>
     <functioncall functionName="set"/>
+    <functioncall functionName="size"/>
     <functioncall functionName="sortedConfig"/>
+    <functioncall functionName="stod"/>
     <functioncall functionName="string"/>
+    <functioncall functionName="text"/>
     <functioncall functionName="toString"/>
+    <functioncall functionName="to_string"/>
     <functioncall functionName="what"/>
   </FileInfo>
 </analyzerinfo>

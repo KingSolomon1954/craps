@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.12.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>RoyalCraps: src/lib-controller/include/controller/BetExecutor.h Source File</title>
+<title>RoyalCraps: src/lib-controller/include/controller/automation/BetExecutor.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -85,7 +85,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_926574e00a50947e63af1d6b25c1a184.html">lib-controller</a></li><li class="navelem"><a class="el" href="dir_bc3bf02c7fe3f0b55bc09619b78c36f7.html">include</a></li><li class="navelem"><a class="el" href="dir_ab5388dab403efc6cc7dffd3d67d8224.html">controller</a></li><li class="navelem"><a class="el" href="dir_a19895fb5f244c7f7e66bc4049e4477e.html">automation</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -101,7 +101,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="BetSpec_8h.html">controller/BetSpec.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="BetSpec_8h.html">controller/automation/BetSpec.h</a>&gt;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
@@ -168,7 +168,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassCtrl_1_1BetExecutor_html_a321d69819170f7f7b359810dfcdfe28c"><div class="ttname"><a href="classCtrl_1_1BetExecutor.html#a321d69819170f7f7b359810dfcdfe28c">Ctrl::BetExecutor::apply</a></div><div class="ttdeci">static Result apply(Craps::Player &amp;player, const std::vector&lt; BetSpec &gt; &amp;specs, LastFill *lastFill=nullptr)</div><div class="ttdef"><b>Definition</b> BetExecutor.cpp:72</div></div>
 <div class="ttc" id="aclassCtrl_1_1LastFill_html"><div class="ttname"><a href="classCtrl_1_1LastFill.html">Ctrl::LastFill</a></div><div class="ttdoc">Manages last fill amounts for bets.</div><div class="ttdef"><b>Definition</b> LastFill.h:18</div></div>
 <div class="ttc" id="anamespaceCraps_html"><div class="ttname"><a href="namespaceCraps.html">Craps</a></div><div class="ttdoc">Craps Library (lib-craps)</div><div class="ttdef"><b>Definition</b> BetExecutor.h:14</div></div>
-<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AnimationSpeed.h:17</div></div>
+<div class="ttc" id="anamespaceCtrl_html"><div class="ttname"><a href="namespaceCtrl.html">Ctrl</a></div><div class="ttdoc">Controller Library (lib-controller)</div><div class="ttdef"><b>Definition</b> AutoOdds.h:19</div></div>
 <div class="ttc" id="astructCtrl_1_1BetExecutor_1_1Outcome_html"><div class="ttname"><a href="structCtrl_1_1BetExecutor_1_1Outcome.html">Ctrl::BetExecutor::Outcome</a></div><div class="ttdef"><b>Definition</b> BetExecutor.h:32</div></div>
 <div class="ttc" id="astructCtrl_1_1BetExecutor_1_1Outcome_html_a4c765e103bfd494f0d65df8f9a79241f"><div class="ttname"><a href="structCtrl_1_1BetExecutor_1_1Outcome.html#a4c765e103bfd494f0d65df8f9a79241f">Ctrl::BetExecutor::Outcome::spec</a></div><div class="ttdeci">BetSpec spec</div><div class="ttdef"><b>Definition</b> BetExecutor.h:33</div></div>
 <div class="ttc" id="astructCtrl_1_1BetExecutor_1_1Outcome_html_a5adf607057f69d10f04b111599f35929"><div class="ttname"><a href="structCtrl_1_1BetExecutor_1_1Outcome.html#a5adf607057f69d10f04b111599f35929">Ctrl::BetExecutor::Outcome::status</a></div><div class="ttdeci">Status status</div><div class="ttdef"><b>Definition</b> BetExecutor.h:34</div></div>
@@ -183,7 +183,7 @@ $(function(){ initResizable(false); });
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:55 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:00 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

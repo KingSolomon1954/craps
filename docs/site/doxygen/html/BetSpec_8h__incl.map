@@ -1,5 +1,5 @@
-<map id="src/lib&#45;controller/include/controller/BetSpec.h" name="src/lib&#45;controller/include/controller/BetSpec.h">
-<area shape="rect" id="Node000001" title="BetSpec and BetPlan, the common currency of bet automation." alt="" coords="239,5,378,60"/>
+<map id="src/lib&#45;controller/include/controller/automation/BetSpec.h" name="src/lib&#45;controller/include/controller/automation/BetSpec.h">
+<area shape="rect" id="Node000001" title="BetSpec and BetPlan, the common currency of bet automation." alt="" coords="223,5,394,60"/>
 <area shape="rect" id="Node000002" href="$EnumBetName_8h.html" title=" " alt="" coords="49,108,219,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,62,171,104,168,100,254,58"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="186,181,245,207"/>

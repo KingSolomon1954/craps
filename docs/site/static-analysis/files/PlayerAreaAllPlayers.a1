@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="7708513153729231263">
+<analyzerinfo hash="12714621175015873901">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="Bet"/>
     <functioncall functionName="BetId"/>

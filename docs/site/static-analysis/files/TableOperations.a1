@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="1538358914095102867">
+<analyzerinfo hash="13507617613924251309">
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="tableItems" lineNumber="21"/>
     <functioncall functionName="AskBuddies"/>

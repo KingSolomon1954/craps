@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="6971800201094974059">
+<analyzerinfo hash="12968641894373595105">
   <FileInfo check="CheckUnusedFunctions">
-    <functioncall functionName="KeyAnimationSpeed"/>
     <functioncall functionName="KeyAppPath"/>
     <functioncall functionName="KeyDebugLogging"/>
     <functioncall functionName="KeyDirsSysAudio"/>
@@ -32,10 +31,8 @@
     <functioncall functionName="getLayer"/>
     <functioncall functionName="getString"/>
     <functioncall functionName="help"/>
-    <functioncall functionName="invalid_argument"/>
     <functioncall functionName="options"/>
     <functioncall functionName="parse"/>
-    <functioncall functionName="parseAnimationSpeed"/>
     <functioncall functionName="set"/>
     <functioncall functionName="setAppPath"/>
     <functioncall functionName="setSysConfigDir"/>

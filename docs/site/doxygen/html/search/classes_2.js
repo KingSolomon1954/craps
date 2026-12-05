@@ -14,14 +14,12 @@ var searchData=
   ['configureautooddsoperation_11',['ConfigureAutoOddsOperation',['../classCui_1_1ConfigureAutoOddsOperation.html',1,'Cui']]],
   ['counter_12',['Counter',['../structCraps_1_1Counter.html',1,'Craps']]],
   ['crapsbet_13',['CrapsBet',['../classCraps_1_1CrapsBet.html',1,'Craps']]],
-  ['crapscommands_14',['CrapsCommands',['../classCtrl_1_1CrapsCommands.html',1,'Ctrl']]],
-  ['crapseventhandlers_15',['CrapsEventHandlers',['../classCtrl_1_1CrapsEventHandlers.html',1,'Ctrl']]],
-  ['crapsreaders_16',['CrapsReaders',['../classCtrl_1_1CrapsReaders.html',1,'Ctrl']]],
-  ['crapstable_17',['CrapsTable',['../classCraps_1_1CrapsTable.html',1,'Craps']]],
-  ['createplayeroperation_18',['CreatePlayerOperation',['../classCui_1_1CreatePlayerOperation.html',1,'Cui']]],
-  ['cuimain_19',['CuiMain',['../classCui_1_1CuiMain.html',1,'Cui']]],
-  ['cuireceiver_20',['CuiReceiver',['../classCui_1_1CuiReceiver.html',1,'Cui']]],
-  ['cuisender_21',['CuiSender',['../classCui_1_1CuiSender.html',1,'Cui']]],
-  ['cuithread_22',['CuiThread',['../classCui_1_1CuiThread.html',1,'Cui']]],
-  ['cuiutils_23',['CuiUtils',['../classCui_1_1CuiUtils.html',1,'Cui']]]
+  ['crapsreaders_14',['CrapsReaders',['../classCtrl_1_1CrapsReaders.html',1,'Ctrl']]],
+  ['crapstable_15',['CrapsTable',['../classCraps_1_1CrapsTable.html',1,'Craps']]],
+  ['createplayeroperation_16',['CreatePlayerOperation',['../classCui_1_1CreatePlayerOperation.html',1,'Cui']]],
+  ['cuimain_17',['CuiMain',['../classCui_1_1CuiMain.html',1,'Cui']]],
+  ['cuireceiver_18',['CuiReceiver',['../classCui_1_1CuiReceiver.html',1,'Cui']]],
+  ['cuisender_19',['CuiSender',['../classCui_1_1CuiSender.html',1,'Cui']]],
+  ['cuithread_20',['CuiThread',['../classCui_1_1CuiThread.html',1,'Cui']]],
+  ['cuiutils_21',['CuiUtils',['../classCui_1_1CuiUtils.html',1,'Cui']]]
 ];

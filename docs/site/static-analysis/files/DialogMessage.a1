@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="16789622970034465849">
+<analyzerinfo hash="12669293656717676101">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="ACS_HLINE"/>
     <functioncall functionName="ACS_LTEE"/>
@@ -74,6 +74,7 @@
     <functioncall functionName="werase"/>
     <functioncall functionName="winPos_"/>
     <functioncall functionName="winSize_"/>
+    <functioncall functionName="wmove"/>
     <functioncall functionName="wrapFormattedString"/>
   </FileInfo>
 </analyzerinfo>

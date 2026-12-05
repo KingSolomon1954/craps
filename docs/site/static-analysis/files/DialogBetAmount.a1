@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="2105874905370958600">
+<analyzerinfo hash="6637843639536418479">
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl functionName="padLine" lineNumber="38"/>
     <functiondecl functionName="payoutLabel" lineNumber="49"/>
@@ -37,7 +37,6 @@
     <functioncall functionName="details"/>
     <functioncall functionName="doAutoOdds"/>
     <functioncall functionName="doEnter"/>
-    <functioncall functionName="doHelp"/>
     <functioncall functionName="doQuickBets"/>
     <functioncall functionName="doupdate"/>
     <functioncall functionName="drawAmountLimits"/>

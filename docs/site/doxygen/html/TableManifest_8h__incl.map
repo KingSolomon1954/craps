@@ -1,5 +1,5 @@
-<map id="src/lib&#45;controller/include/controller/TableManifest.h" name="src/lib&#45;controller/include/controller/TableManifest.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="113,5,251,60"/>
+<map id="src/lib&#45;controller/include/controller/core/TableManifest.h" name="src/lib&#45;controller/include/controller/core/TableManifest.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="101,5,263,60"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,181,68,207"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,62,99,110,53,171,49,168,95,106,146,58"/>
 <area shape="rect" id="Node000003" href="$CrapsTypes_8h.html" title=" " alt="" coords="109,108,255,133"/>
