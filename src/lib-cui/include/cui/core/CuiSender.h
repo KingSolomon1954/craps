@@ -9,7 +9,7 @@
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <craps/CrapsTypes.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 
 namespace Cui {
 

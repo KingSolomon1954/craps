@@ -5,7 +5,7 @@
 //----------------------------------------------------------------
 
 #include <cui/core/CuiSender.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 

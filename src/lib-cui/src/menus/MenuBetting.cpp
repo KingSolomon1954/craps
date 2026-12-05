@@ -14,7 +14,7 @@
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <cui/core/CuiSender.h>
 #include <cui/core/CuiUtils.h>
 #include <cui/panels/WindowNavBar.h>

@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <ncurses.h>
 
 namespace Cui {

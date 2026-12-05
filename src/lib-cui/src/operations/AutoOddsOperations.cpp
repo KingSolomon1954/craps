@@ -9,8 +9,8 @@
 #include <cui/core/CuiSender.h>
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/AutoOdds.h>
-#include <controller/CrapsReaders.h>
+#include <controller/automation/AutoOdds.h>
+#include <controller/core/CrapsReaders.h>
 
 using namespace Cui;
 

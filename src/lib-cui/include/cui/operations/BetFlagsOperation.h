@@ -7,7 +7,7 @@
 #pragma once
 
 #include <cui/operations/Operation.h>
-#include <controller/BetFlags.h>
+#include <controller/core/BetFlags.h>
 
 namespace Cui {
 

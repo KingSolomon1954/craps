@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <controller/AutoRollClock.h>
+#include <controller/automation/AutoRollClock.h>
 #include <cui/operations/Operation.h>
 
 namespace Cui {

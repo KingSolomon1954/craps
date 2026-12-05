@@ -8,7 +8,7 @@
 #include <cui/bases/ScreenBase.h>
 #include <cui/core/StatsLines.h>
 #include <cui/core/StatsNavigator.h>
-#include <controller/StatsSnapshot.h>
+#include <controller/core/StatsSnapshot.h>
 #include <string>
 
 namespace Cui {

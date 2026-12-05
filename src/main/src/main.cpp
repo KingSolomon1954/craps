@@ -4,7 +4,7 @@
 //
 //----------------------------------------------------------------
 
-#include <controller/GameMain.h>
+#include <controller/core/GameMain.h>
 #include <exception>
 #include <iostream>
 

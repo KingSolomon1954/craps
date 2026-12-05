@@ -22,7 +22,7 @@
 #pragma once
 
 #include <cui/operations/Operation.h>
-#include <controller/PlayerManager.h>
+#include <controller/core/PlayerManager.h>
 
 namespace Cui {
 

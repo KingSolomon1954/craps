@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <chrono>
 #include <cui/bases/PanelBase.h>
 #include <cui/managers/ColorManager.h>

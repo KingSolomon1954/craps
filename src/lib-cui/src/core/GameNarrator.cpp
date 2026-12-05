@@ -6,7 +6,7 @@
 
 #include <cui/core/GameNarrator.h>
 #include <cui/panels/WindowMessageArea.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 

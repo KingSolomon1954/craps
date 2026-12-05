@@ -6,10 +6,10 @@
 
 #include <cui/operations/SettingsOperations.h>
 #include <cui/core/CuiSender.h>
-#include <controller/AnimationSpeed.h>
-#include <controller/BuddyFollow.h>
-#include <controller/CrapsReaders.h>
-#include <controller/RollHistoryFormat.h>
+#include <controller/configuration/AnimationSpeed.h>
+#include <controller/configuration/BuddyFollow.h>
+#include <controller/core/CrapsReaders.h>
+#include <controller/configuration/RollHistoryFormat.h>
 #include <cctype>
 #include <optional>
 #include <string>

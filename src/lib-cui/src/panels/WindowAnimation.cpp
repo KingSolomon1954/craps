@@ -10,7 +10,7 @@
 #include <cui/core/CuiThread.h>
 #include <cui/core/CuiUtils.h>
 #include <cui/core/WorkOrder.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <gen/ErrorPass.h>
 #include <wchar.h>
 

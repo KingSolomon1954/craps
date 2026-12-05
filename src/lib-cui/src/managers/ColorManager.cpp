@@ -5,7 +5,7 @@
 //----------------------------------------------------------------
 
 #include <cui/managers/ColorManager.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <ncurses.h>
 #include <gen/Logger.h>
 #include <algorithm>

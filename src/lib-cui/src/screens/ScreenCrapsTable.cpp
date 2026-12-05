@@ -7,7 +7,7 @@
 #include <cui/screens/ScreenCrapsTable.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <string>
 #include <cui/layouts/LayoutCrapsScreen.h>
 #include <cui/menus/MenuBetting.h>

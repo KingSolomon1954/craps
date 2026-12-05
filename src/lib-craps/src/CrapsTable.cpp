@@ -6,8 +6,8 @@
 
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
-#include <controller/GameEvents.h>
-#include <controller/Globals.h>
+#include <controller/core/GameEvents.h>
+#include <controller/core/Globals.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <fmt/format.h>

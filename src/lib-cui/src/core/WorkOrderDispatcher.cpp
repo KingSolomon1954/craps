@@ -18,7 +18,7 @@
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/panels/WindowRollHistory.h>
 #include <cui/panels/WindowTitleBar.h>
-#include <controller/Globals.h>
+#include <controller/core/Globals.h>
 #include <gen/BuildInfo.h>
 #include <gen/Logger.h>
 #include <cassert>

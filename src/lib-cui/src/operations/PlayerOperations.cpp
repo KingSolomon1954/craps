@@ -9,7 +9,7 @@
 #include <cui/core/GameNarrator.h>
 #include <cui/managers/SurfaceManager.h>
 #include <gen/StringUtils.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 
 using namespace Cui;
 

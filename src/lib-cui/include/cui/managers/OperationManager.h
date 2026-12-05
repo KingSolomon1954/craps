@@ -6,10 +6,10 @@
 
 #pragma once
 
-#include <controller/AutoOdds.h>
-#include <controller/BetFlags.h>
-#include <controller/BetSpec.h>
-#include <controller/GameEvents.h>
+#include <controller/automation/AutoOdds.h>
+#include <controller/core/BetFlags.h>
+#include <controller/automation/BetSpec.h>
+#include <controller/core/GameEvents.h>
 #include <cui/bases/SurfaceBase.h>
 #include <cui/core/StatsNavigator.h>
 #include <cui/managers/CarrierBet.h>

@@ -7,7 +7,7 @@
 #include <craps/Player.h>
 #include <craps/CrapsTable.h>
 #include <craps/DecisionRecord.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <gen/Uuid.h>

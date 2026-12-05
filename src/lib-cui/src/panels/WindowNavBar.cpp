@@ -15,7 +15,7 @@
 #include <cui/panels/WindowMessageArea.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/managers/OperationManager.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <ncurses.h>

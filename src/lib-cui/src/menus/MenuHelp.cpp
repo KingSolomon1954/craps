@@ -7,7 +7,7 @@
 #include <cui/menus/MenuHelp.h>
 #include <cui/core/HelpText.h>
 #include <cui/dialogs/DialogMessage.h>
-#include <controller/Globals.h>
+#include <controller/core/Globals.h>
 #include <gen/BuildInfo.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/core/CuiUtils.h>

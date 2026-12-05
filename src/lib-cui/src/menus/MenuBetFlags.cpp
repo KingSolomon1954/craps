@@ -8,7 +8,7 @@
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/core/CuiUtils.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <gen/Logger.h>
 #include <algorithm>
 

@@ -9,7 +9,7 @@
 #include <cui/managers/ColorManager.h>
 #include <cui/core/StatsFormat.h>
 #include <cui/core/StatsReports.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <gen/ErrorPass.h>
 #include <cui/layouts/LayoutConsole.h>
 #include <cui/managers/SurfaceManager.h>

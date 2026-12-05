@@ -20,21 +20,13 @@
 - undo conditional YAML reading
 - reset YAML to baseline
 
-### Dir split for lib-controlller
-- core
-- configuration
-- automation
-
-### Refactor
-- PlayerManager.cpp has its own trim function, use lib-gen
-- lib-cui std::tolower, lib-controller lower(), lib-gen lower()
-- lib-controller fail() - any opportunities to make that re-usable across
-  other files
-- lib-cui/include/cui/operations/PlayerOperations.h needs separators
-
+### PlayerOperations.h needs separators
 
 ## Done
 
+(Done) Reorganized lib-controlller directories\
+(Done) Refactored StringUtils\
+(Done) Refactored StringUtils\
 (Done) Merged BuddyAutomationSpec.md into design-doc\
 (Done) Filled out user-guide placeholders\
 (Done) Implemented Buddy Automation and betting\

@@ -11,8 +11,8 @@
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/SurfaceManager.h>
 #include <gen/StringUtils.h>
-#include <controller/CrapsReaders.h>
-#include <controller/QuickBets.h>
+#include <controller/core/CrapsReaders.h>
+#include <controller/automation/QuickBets.h>
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <algorithm>

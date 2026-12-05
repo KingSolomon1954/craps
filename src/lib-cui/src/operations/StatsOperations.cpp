@@ -8,8 +8,8 @@
 #include <cui/managers/SurfaceManager.h>
 #include <cui/screens/ScreenStats.h>
 #include <cui/core/CuiUtils.h>
-#include <controller/CrapsReaders.h>
-#include <controller/PlayerManager.h>
+#include <controller/core/CrapsReaders.h>
+#include <controller/core/PlayerManager.h>
 #include <gen/Logger.h>
 
 using namespace Cui;

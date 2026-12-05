@@ -6,7 +6,7 @@
 
 #include <cui/panels/PlayerAreaAllPlayers.h>
 #include <cui/managers/ColorManager.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/CrapsTypes.h>
 #include <gen/ErrorPass.h>
 #include <gen/Logger.h>

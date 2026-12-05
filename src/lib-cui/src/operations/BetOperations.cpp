@@ -7,7 +7,7 @@
 #include <cui/operations/BetOperations.h>
 #include <cui/core/CuiSender.h>
 #include <cui/managers/CarrierBet.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <gen/Logger.h>
