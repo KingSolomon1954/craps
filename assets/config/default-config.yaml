@@ -30,6 +30,13 @@
 #   format: 1         # [ 1..4 ] 1: 7 8 6   2: 7,8,6   3: 7(34)   4: 7(3,4)
 #   scroll: "up"      # [left | right | up | down]
 #
+# buddies:
+#   automation: true  # false: you roll the dice for the buddies too
+#   rollDelay: 10.0   # [ 2..120 ] seconds from the dice landing to a buddy's roll
+#   rollJitter: 3.0   # [ 0..60 ] up to this many seconds more, at random
+#   idleStop: true    # buddies stop rolling when you have done nothing
+#   idleMinutes: 10   # [ 1..240 ] how long that takes
+#
 # log:
 #   debug: false
 #   trace: false

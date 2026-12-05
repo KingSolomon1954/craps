@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="1008406896982743546">
+<analyzerinfo hash="11730313496814687754">
   <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="typeWords" lineNumber="19"/>
+    <functiondecl functionName="typeWords" lineNumber="20"/>
     <functioncall functionName="AskMultiple"/>
     <functioncall functionName="BetId"/>
     <functioncall functionName="Clear"/>
@@ -28,11 +28,13 @@
     <functioncall functionName="getOddsAmount"/>
     <functioncall functionName="getPivot"/>
     <functioncall functionName="getUserPlayerId"/>
+    <functioncall functionName="getline"/>
     <functioncall functionName="instance"/>
     <functioncall functionName="isOddsBet"/>
     <functioncall functionName="isOddsBetName"/>
     <functioncall functionName="isPoint"/>
     <functioncall functionName="isSet"/>
+    <functioncall functionName="lines"/>
     <functioncall functionName="move"/>
     <functioncall functionName="oddsBetNames"/>
     <functioncall functionName="onActionPicked"/>

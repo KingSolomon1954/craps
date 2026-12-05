@@ -1,7 +1,7 @@
-<map id="src/lib&#45;controller/include/controller/GameMessage.h" name="src/lib&#45;controller/include/controller/GameMessage.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="506,5,645,60"/>
+<map id="src/lib&#45;controller/include/controller/core/GameMessage.h" name="src/lib&#45;controller/include/controller/core/GameMessage.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="492,5,659,60"/>
 <area shape="rect" id="Node000002" href="$CrapsTypes_8h.html" title=" " alt="" coords="203,108,350,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,56,330,107,329,102,505,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="492,60,330,107,329,102,491,55"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="375,255,434,280"/>
 <area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="582,60,583,93,581,132,572,172,552,208,530,229,503,245,449,263,447,258,501,240,527,225,548,205,567,170,576,131,578,93,576,61"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="475,181,537,207"/>

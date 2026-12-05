@@ -8,6 +8,7 @@
 
 #include <cui/managers/LocationManager.h>
 #include <string>
+#include <chrono>
 #include <vector>
 
 namespace Cui {
@@ -54,10 +55,14 @@ private:
 
     LocationManager locationMgr_;
 
+    bool pausedSent_ = false;       // What the Controller was last told
+    std::chrono::steady_clock::time_point lastActiveSent_{};
+
 private:
     SurfaceManager() = default;
 
     void shutdownNcursesResources();
+    void syncPause();
     void assignLocation(SurfaceBase* pSurface, SurfaceBase* pParent);
 };
 

@@ -127,3 +127,41 @@ player you can control, use Create New Player.
 If you would like the same buddies at the table every time you start, see
 ``startWithTheseBuddyPlayers`` in the section on configuring
 |AppName|.
+
+How the Buddies Play
+--------------------
+
+Each buddy bets by its own habits. When betting opens, after the roll is
+settled, every buddy at the table makes its bets, one after another in
+seat order, and you see them in the Message area like any other bets. At
+the very start of a game, or after a buddy joins, the buddy bets when you
+press ``r`` to roll. A buddy puts bets on the table only; you still roll
+the dice yourself.
+
+The buddies that come with the game:
+
+* **Arthur** likes plenty of bets. He bets five times the table minimum on
+  the Pass Line with full odds, a Come bet each roll once there is a
+  point, and the 6 and 8.
+* **Paige** bets the Don't Pass line, twice the table minimum, with double
+  odds.
+* **Lenny** bets the Pass Line, the Field and the hardways on the come out.
+* **Winnifred** is a beginner. She bets the Pass Line with single odds and
+  now and then Any Seven.
+* **YourMajesty** plays the Don't side. He bets the Don't Pass with full
+  odds and the Any 7 or 11 along with it, and a Don't Come bet each roll
+  once there is a point.
+
+Amounts are in *units*, a unit being the table minimum for that bet, so a
+buddy bets in proportion to the table. A buddy who cannot afford a bet, or
+is refused by the table, skips it.
+
+To stop a buddy from betting without sending it away, press ``C`` for the
+Control menu, then ``b`` for *Buddies*. The list shows each buddy at the
+table as *playing* or *watching*. Pick one to switch it. A watching buddy
+stays at the table and keeps any bets that are already up until they are
+decided. The choice is saved with the buddy.
+
+A buddy's habits are saved in the buddy's player file under ``Prefs``, in
+``Automation`` and ``AutoOdds``. Those files are ordinary text, but this
+is not a feature meant for editing by hand yet.

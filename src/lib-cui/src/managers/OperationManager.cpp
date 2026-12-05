@@ -101,6 +101,9 @@ bool OperationManager::chooseBuddyFollow()
 bool OperationManager::chooseAnimationSpeed()
     { return begin(std::make_unique<AnimationSpeedOperation>()); }
 
+bool OperationManager::configureBuddyRolls()
+    { return begin(std::make_unique<BuddyRollsOperation>()); }
+
 bool OperationManager::chooseRollHistoryFormat()
     { return begin(std::make_unique<RollHistoryFormatOperation>()); }
 
@@ -153,6 +156,8 @@ OperationManager::playerOperation(PlayerOp op)
         return begin(std::make_unique<BuddyJoinsOperation>());
     case PlayerOp::BuddyLeaves:
         return begin(std::make_unique<BuddyLeavesOperation>());
+    case PlayerOp::BuddyPlays:
+        return begin(std::make_unique<BuddyPlaysOperation>());
     }
     return false;
 }

@@ -10,8 +10,8 @@
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/LastFill.h>
-#include <controller/CrapsReaders.h>
+#include <controller/automation/LastFill.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
 #include <craps/PlayerStats.h>

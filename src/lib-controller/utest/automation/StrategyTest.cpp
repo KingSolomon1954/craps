@@ -1,0 +1,224 @@
+//----------------------------------------------------------------
+//
+// File: StrategyTest.cpp
+//
+//----------------------------------------------------------------
+
+#include <controller/automation/BuddyBrain.h>
+#include <controller/core/PlayerPrefs.h>
+#include <controller/automation/Strategy.h>
+#include <doctest/doctest.h>
+#include <yaml-cpp/yaml.h>
+
+using namespace Ctrl;
+
+namespace {
+
+const char* Sample = R"(
+playing: true
+plans:
+  - name: DontLine
+    bets:
+      - { betName: DontPass, amount: 5u }
+      - { betName: Any711, amount: 1u }
+  - name: Fixed
+    bets:
+      - { betName: Place, pivot: 6, amount: 12 }
+rules:
+  - { trigger: ComeOut, action: { plan: DontLine } }
+  - { trigger: EveryRoll, chance: 50, shooter: other, minBalance: 100, maxBets: 4, action: { autoOdds: true } }
+  - { trigger: PointOn, action: { takeDown: true } }
+limits: { stopWin: 300, stopLoss: 200 }
+)";
+
+} // namespace
+
+//----------------------------------------------------------------
+
+TEST_CASE("UnitBet::parseAmount")
+{
+    unsigned u = 9;
+    Gen::Money d = 9;
+    CHECK(UnitBet::parseAmount("5u", u, d).empty());
+    CHECK(u == 5);
+    CHECK(d == 0);
+    CHECK(UnitBet::parseAmount("25", u, d).empty());
+    CHECK(u == 0);
+    CHECK(d == 25);
+    CHECK(UnitBet::parseAmount("$25", u, d).empty());
+    CHECK(d == 25);
+    CHECK(UnitBet::parseAmount(" 3U ", u, d).empty());
+    CHECK(u == 3);
+    CHECK_FALSE(UnitBet::parseAmount("", u, d).empty());
+    CHECK_FALSE(UnitBet::parseAmount("u", u, d).empty());
+    CHECK_FALSE(UnitBet::parseAmount("0u", u, d).empty());
+    CHECK_FALSE(UnitBet::parseAmount("5%", u, d).empty());
+    CHECK_FALSE(UnitBet::parseAmount("-5", u, d).empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Strategy: reads a sample")
+{
+    Strategy s;
+    s.fromYAML(YAML::Load(Sample));
+    CHECK(s.playing);
+    REQUIRE(s.plans.size() == 2);
+    CHECK(s.plans[0].name == "DontLine");
+    REQUIRE(s.plans[0].bets.size() == 2);
+    CHECK(s.plans[0].bets[0].betName == BetName::DontPass);
+    CHECK(s.plans[0].bets[0].units == 5);
+    CHECK(s.plans[1].bets[0].dollars == 12);
+    CHECK(s.plans[1].bets[0].pivot == 6);
+
+    REQUIRE(s.rules.size() == 3);
+    CHECK(s.rules[0].trigger == Trigger::ComeOut);
+    CHECK(s.rules[0].action == ActionKind::Plan);
+    CHECK(s.rules[0].plan == "DontLine");
+    CHECK(s.rules[1].chance == 50.0);
+    CHECK(s.rules[1].shooter == ShooterIs::Other);
+    CHECK(*s.rules[1].minBalance == 100);
+    CHECK(*s.rules[1].maxBets == 4);
+    CHECK(s.rules[1].action == ActionKind::AutoOdds);
+    CHECK(s.rules[2].action == ActionKind::TakeDown);
+    CHECK(*s.limits.stopWin == 300);
+    CHECK(*s.limits.stopLoss == 200);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Strategy: round trip")
+{
+    Strategy a;
+    a.fromYAML(YAML::Load(Sample));
+    Strategy b;
+    b.fromYAML(YAML::Load(YAML::Dump(a.toYAML())));
+    CHECK(YAML::Dump(a.toYAML()) == YAML::Dump(b.toYAML()));
+    CHECK(b.rules.size() == 3);
+    CHECK(b.plans[0].bets[0].units == 5);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Strategy: forgiving")
+{
+    Strategy s;
+    s.fromYAML(YAML::Load("[1, 2]"));
+    CHECK(s.empty());
+    CHECK_FALSE(s.playing);
+
+    s.fromYAML(YAML::Load(R"(
+playing: true
+plans:
+  - name: Good
+    bets: [ { betName: PassLine, amount: 5u } ]
+  - name: BadAmount
+    bets: [ { betName: PassLine, amount: 5% } ]
+  - name: NoBets
+    bets: []
+rules:
+  - { trigger: Nonsense, action: { autoOdds: true } }
+  - { trigger: ComeOut, action: { plan: Missing } }
+  - { trigger: ComeOut, chance: 150, action: { autoOdds: true } }
+  - { trigger: ComeOut, action: { plan: Good } }
+)"));
+    CHECK(s.playing);
+    REQUIRE(s.plans.size() == 1);
+    CHECK(s.plans[0].name == "Good");
+    REQUIRE(s.rules.size() == 1);
+    CHECK(s.rules[0].plan == "Good");
+
+    s.fromYAML(YAML::Node());
+    CHECK(s.empty());
+    CHECK(s.plans.empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("PlayerPrefs: Automation is saved only when used, and round trips")
+{
+    PlayerPrefs p;
+    const YAML::Node empty = p.toYAML();
+    CHECK_FALSE(empty["Automation"]);
+
+    p.automation().fromYAML(YAML::Load(Sample));
+    const YAML::Node n = p.toYAML();
+    REQUIRE(n["Automation"]);
+
+    PlayerPrefs q;
+    q.fromYAML(n);
+    CHECK(q.automation().playing);
+    CHECK(q.automation().rules.size() == 3);
+
+    q.fromYAML(YAML::Node());
+    CHECK(q.automation().empty());
+}
+
+//----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("PlayerPrefs: YourMajesty's habits play out")
+{
+    PlayerPrefs p;
+    p.fromYAML(YAML::Load(R"(
+LastFills: []
+AutoOdds:
+  enabled: true
+  multiples:
+    DontPass: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+    DontCome: {4: max, 5: max, 6: max, 8: max, 9: max, 10: max}
+Automation:
+  playing: true
+  plans:
+    - name: DontLine
+      bets:
+        - { betName: DontPass, amount: 5u }
+        - { betName: Any711, amount: 1u }
+    - name: DontComeBet
+      bets:
+        - { betName: DontCome, amount: 5u }
+  rules:
+    - { trigger: ComeOut, action: { plan: DontLine } }
+    - { trigger: PointOn, action: { plan: DontComeBet } }
+    - { trigger: EveryRoll, action: { autoOdds: true } }
+)"));
+    REQUIRE(p.automation().rules.size() == 3);
+    CHECK(p.autoOdds().setting(BetName::DontCome, 8).maxOdds);
+
+    auto lim = [](BetName b, unsigned, bool isOdds)
+    {
+        Craps::BetAmountLimits l;
+        l.minimum   = (b == BetName::Any711 || isOdds) ? 1 : 5;
+        l.maximum   = isOdds ? 100 : 500;
+        l.increment = 1;
+        return l;
+    };
+    BuddyRng rng(1);
+
+    BuddyContext c;
+    c.event     = Trigger::ComeOut;
+    c.balance   = 1000;
+    c.limitsFor = lim;
+    auto d = decide(p.automation(), p.autoOdds(), c, rng);
+    REQUIRE(d.specs.size() == 2);
+    CHECK(d.specs[0].betName == BetName::DontPass);
+    CHECK(d.specs[0].amount == 25);
+    CHECK(d.specs[1].betName == BetName::Any711);
+    CHECK(d.specs[1].amount == 1);
+
+    c.event = Trigger::PointOn;
+    AutoOdds::Candidate cand;
+    cand.betId    = 7;
+    cand.betName  = BetName::DontPass;
+    cand.pivot    = 6;
+    cand.contract = 25;
+    cand.limits   = lim(BetName::DontPass, 6, true);
+    c.candidates.push_back(cand);
+    d = decide(p.automation(), p.autoOdds(), c, rng);
+    REQUIRE(d.specs.size() == 2);
+    CHECK(d.specs[0].betName == BetName::DontCome);
+    CHECK(d.specs[0].amount == 25);
+    CHECK(d.specs[1].isOdds);
+    CHECK(d.specs[1].amount == 100);
+}

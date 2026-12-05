@@ -8,13 +8,12 @@ bet by hand:
 * **AutoOdds**: odds that are placed automatically on a contract bet when it
   becomes eligible for them.
 * **Automated bets**: bets that a buddy player places on its own, according
-  to a plan. Buddies are the main reason for this feature, and it is not
-  built yet.
+  to a strategy. :ref:`Buddy Automation` describes them.
 
 They differ in when they act, not in what they do. All of them turn a list of
 bets into bet requests for a player. This section describes the one mechanism
-they share, so that the parts built first, QuickBets and AutoOdds, are the
-parts that buddy automation will need.
+they share. Buddy automation builds on the parts that QuickBets and AutoOdds
+use.
 
 The earlier AutoFill and single QuickBet features are removed. LastFill
 covers what AutoFill did, and a QuickBets entry holding one bet covers what a
@@ -156,8 +155,9 @@ chosen.
 The entries live in ``PlayerPrefs`` and are written to the player file when
 the players are saved, as for Last Fill. No lock guards them. They change
 only in answer to the View's own request, and the View reads them only before
-or after that request, so the two do not overlap until buddy automation
-reads them from another thread.
+or after that request, so the two do not overlap. Buddy automation changes
+no entry of its own on another thread either: it runs on the same event
+thread as the Controller's other handlers.
 
 QuickBets Rules
 ^^^^^^^^^^^^^^^
@@ -194,7 +194,8 @@ on the kind of bet and the point it is on.
   Configuration menu offers that as a preset and can also set one multiple
   for every point of a bet type.
 * **Master switch.** There is one on and off switch for each player, so
-  AutoOdds can be paused without losing the table of multiples. When it is on,
+  AutoOdds can be paused without losing the table of multiples. It is on by
+  default, since it acts only on bets that have a setting. When it is on,
   the View shows a visible indicator, and each automatic placement is
   reported in the Message area, since the feature spends the player's money
   unprompted.
@@ -214,6 +215,9 @@ on the kind of bet and the point it is on.
 * **Failures.** Insufficient funds or a refusal from the table skips the
   bet. AutoOdds does not retry within the same pass. It has already marked
   the bet as handled.
+* **Full odds.** An entry may also be ``max``: the most the table allows for
+  that bet at that point, held to the same increment. It is for players who
+  always bet the limit, and buddies use it.
 * **From DialogBetAmount.** ``a`` sets the entry for the bet type and point
   of the odds bet being entered to the exact amount entered, and reports it.
   A zero amount removes the entry. The
@@ -241,24 +245,6 @@ As built:
   *AutoOdds on* while it is on, and *AutoOdds: n placed* after a pass until
   the next roll. Odds that could not be placed are listed in a notice, unless
   the player is in the middle of another dialog; the log has them all.
-
-Buddy Automation
-^^^^^^^^^^^^^^^^
-
-Not built yet. This is what the other parts are shaped for.
-
-* A buddy is an ordinary player with its own ``PlayerPrefs``. Its plans,
-  AutoOdds and rules are kept in that file, as the user's are.
-* A rule is a trigger and an action. The first triggers are betting opened
-  with no point (come-out), betting opened with a point, and betting opened
-  after any roll. The actions are to apply a named plan, or to apply AutoOdds.
-  Conditions such as the player's balance and progressions that change
-  amounts after wins and losses come later and fit between the trigger and
-  the action.
-* ``EventHandler`` runs the rules for every player that has them at the
-  same ``UslBettingOpened``, through the same executor.
-* A buddy's undo stack is never used. It is cleared at each roll as every
-  stack is, so it cannot grow.
 
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -304,7 +290,8 @@ Automation Related Features
 * :ref:`Undo of Bet Changes` takes back everything one QuickBets or
   AutoOdds application placed, as one step.
 * :ref:`Players and Buddies` keep the plans and settings in their
-  preferences. Buddy automation is the part not built yet.
+  preferences.
+* :ref:`Buddy Automation` is the third feature that uses this mechanism.
 * :ref:`Table Switching` can leave a saved amount below the new table's
   minimum. The game reports the bet as skipped and the person changes the
   plan if they wish.

@@ -6,7 +6,7 @@
 
 #include <cui/panels/WindowPlayerBrief.h>
 #include <cui/core/CuiUtils.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/LastRollStats.h>
 #include <craps/PlayerStats.h>
 #include <cui/core/CuiStructs.h>

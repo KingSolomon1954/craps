@@ -8,6 +8,7 @@
 #include <cui/bases/SurfaceBase.h>
 #include <gen/Logger.h>
 #include <cassert>
+#include <cui/core/CuiSender.h>
 
 #include <cui/menus/MenuControl.h>
 
@@ -74,6 +75,7 @@ void
 SurfaceManager::draw()
 {
     if (stack_.empty()) return;
+    syncPause();
 
     for (auto* surface : stack_)
     {
@@ -94,9 +96,40 @@ void
 SurfaceManager::draw(SurfaceBase* pSurface)
 {
     assert(pSurface);
+    syncPause();
 
     pSurface->draw();
     doupdate();
+}
+
+//----------------------------------------------------------------
+//
+// Buddies do not roll the dice while the person is busy with anything but
+// the betting menu: another menu, a dialog or a statistics screen. Tells
+// the Controller when that changes.
+//
+void
+SurfaceManager::syncPause()
+{
+    // At rest the stack is the table screen with the betting menu on it
+    // (or the table screen alone, briefly).
+    bool busy = false;
+    for (std::size_t i = 1; i < stack_.size(); ++i)
+    {
+        if (stack_[i]->surfaceName() != "MenuBetting")
+        {
+            busy = true;
+        }
+    }
+    if (!stack_.empty() && stack_.front()->surfaceName() != "ScreenCrapsTable")
+    {
+        busy = true;
+    }
+    if (busy != pausedSent_)
+    {
+        pausedSent_ = busy;
+        CuiSender::instance().reqSetPaused(Ctrl::PauseKind::Surface, busy);
+    }
 }
 
 //----------------------------------------------------------------
@@ -263,6 +296,14 @@ SurfaceManager::assignLocation(SurfaceBase* pSurface,
 bool
 SurfaceManager::handleKey(int ch)
 {
+    // The Controller keeps the idle clock. Once a second is plenty.
+    const auto now = std::chrono::steady_clock::now();
+    if (now - lastActiveSent_ >= std::chrono::seconds(1))
+    {
+        lastActiveSent_ = now;
+        CuiSender::instance().reqUserActive();
+    }
+
     if (!stack_.empty())
     {
         LOG_TRACE("SurfaceManager::handleKey() calling handlekey(" +

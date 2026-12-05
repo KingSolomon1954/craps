@@ -6,10 +6,10 @@
 
 #pragma once
 
-#include <controller/AutoOdds.h>
-#include <controller/BetFlags.h>
-#include <controller/BetSpec.h>
-#include <controller/GameEvents.h>
+#include <controller/automation/AutoOdds.h>
+#include <controller/core/BetFlags.h>
+#include <controller/automation/BetSpec.h>
+#include <controller/core/GameEvents.h>
 #include <cui/bases/SurfaceBase.h>
 #include <cui/core/StatsNavigator.h>
 #include <cui/managers/CarrierBet.h>
@@ -69,7 +69,8 @@ public:
         Delete,        ///< Delete a user player
         ListBuddies,   ///< Show the buddy players
         BuddyJoins,    ///< A buddy sits at the table
-        BuddyLeaves    ///< A buddy leaves the table
+        BuddyLeaves,   ///< A buddy leaves the table
+        BuddyPlays     ///< A buddy starts or stops betting
     };
 
     /// The table operations on MenuTable
@@ -96,6 +97,7 @@ public:
     bool autoOddsSetOrUnset();          // AutoOdds for the odds being entered
     bool chooseBuddyFollow();           // What buddies do on a table switch
     bool chooseAnimationSpeed();        // The dice animation speed
+    bool configureBuddyRolls();         // When and how buddies roll
     bool chooseRollHistoryFormat();     // How rolls are listed
     bool confirmQuit();                 // Confirmation to quit
     bool statsOperation(StatsKind kind); // Pick a table or player, show stats

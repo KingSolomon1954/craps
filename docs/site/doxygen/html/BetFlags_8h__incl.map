@@ -1,4 +1,4 @@
-<map id="src/lib&#45;controller/include/controller/BetFlags.h" name="src/lib&#45;controller/include/controller/BetFlags.h">
+<map id="src/lib&#45;controller/include/controller/core/BetFlags.h" name="src/lib&#45;controller/include/controller/core/BetFlags.h">
 <area shape="rect" id="Node000001" title=" " alt="" coords="969,5,1107,60"/>
 <area shape="rect" id="Node000002" href="$CrapsBet_8h.html" title=" " alt="" coords="733,108,865,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="969,61,845,106,843,101,967,56"/>

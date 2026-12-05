@@ -1,5 +1,5 @@
-<map id="src/lib&#45;controller/include/controller/PlayerManifest.h" name="src/lib&#45;controller/include/controller/PlayerManifest.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="200,5,339,60"/>
+<map id="src/lib&#45;controller/include/controller/core/PlayerManifest.h" name="src/lib&#45;controller/include/controller/core/PlayerManifest.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="185,5,353,60"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,108,96,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,63,94,105,92,100,202,58"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="121,108,197,133"/>
@@ -11,7 +11,7 @@
 <area shape="rect" id="Node000006" href="$CrapsTypes_8h.html" title=" " alt="" coords="349,108,496,133"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="317,58,392,99,389,104,315,62"/>
 <area shape="rect" id="Node000011" title=" " alt="" coords="521,108,653,133"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="340,50,532,102,531,107,338,55"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="354,54,532,102,531,107,353,59"/>
 <area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="420,135,401,182,383,242,378,240,396,180,415,133"/>
 <area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="405,136,337,176,334,172,402,131"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="411,181,488,207"/>

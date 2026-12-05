@@ -20,11 +20,13 @@ var searchData=
   ['statspageinfo_17',['StatsPageInfo',['../structCui_1_1StatsPageInfo.html',1,'Cui']]],
   ['statspair_18',['StatsPair',['../structCui_1_1StatsPair.html',1,'Cui']]],
   ['statssubject_19',['StatsSubject',['../structCui_1_1StatsSubject.html',1,'Cui']]],
-  ['stringutils_20',['StringUtils',['../classGen_1_1StringUtils.html',1,'Gen']]],
-  ['summary_21',['Summary',['../structCraps_1_1SessionHistory_1_1Summary.html',1,'Craps::SessionHistory']]],
-  ['surfacebase_22',['SurfaceBase',['../classCui_1_1SurfaceBase.html',1,'Cui']]],
-  ['surfacemanager_23',['SurfaceManager',['../classCui_1_1SurfaceManager.html',1,'Cui']]],
-  ['switchplayeroperation_24',['SwitchPlayerOperation',['../classCui_1_1SwitchPlayerOperation.html',1,'Cui']]],
-  ['switchresult_25',['SwitchResult',['../structCtrl_1_1TableManager_1_1SwitchResult.html',1,'Ctrl::TableManager']]],
-  ['switchtableoperation_26',['SwitchTableOperation',['../classCui_1_1SwitchTableOperation.html',1,'Cui']]]
+  ['strategy_20',['Strategy',['../classCtrl_1_1Strategy.html',1,'Ctrl']]],
+  ['strategylimits_21',['StrategyLimits',['../structCtrl_1_1StrategyLimits.html',1,'Ctrl']]],
+  ['stringutils_22',['StringUtils',['../classGen_1_1StringUtils.html',1,'Gen']]],
+  ['summary_23',['Summary',['../structCraps_1_1SessionHistory_1_1Summary.html',1,'Craps::SessionHistory']]],
+  ['surfacebase_24',['SurfaceBase',['../classCui_1_1SurfaceBase.html',1,'Cui']]],
+  ['surfacemanager_25',['SurfaceManager',['../classCui_1_1SurfaceManager.html',1,'Cui']]],
+  ['switchplayeroperation_26',['SwitchPlayerOperation',['../classCui_1_1SwitchPlayerOperation.html',1,'Cui']]],
+  ['switchresult_27',['SwitchResult',['../structCtrl_1_1TableManager_1_1SwitchResult.html',1,'Ctrl::TableManager']]],
+  ['switchtableoperation_28',['SwitchTableOperation',['../classCui_1_1SwitchTableOperation.html',1,'Cui']]]
 ];

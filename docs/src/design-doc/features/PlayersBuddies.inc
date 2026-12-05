@@ -81,6 +81,12 @@ View asks the person to confirm first if there are bets on the table.
 * *BuddyJoins* and *BuddyLeaves* seat a buddy or take one away. A leaving
   buddy's bets come off the table and the money goes back to the buddy.
 
+* *BuddyPlays* and *BuddyWatches* set the ``playing`` flag of the buddy's
+  ``Automation`` strategy, so that a buddy at the table bets by its habits
+  or only watches. A buddy with no rules cannot be set to play. The View
+  offers it as *Buddies* on the Control menu, one pick switching a buddy
+  to the other state. ``PlayerInfo`` carries the flag for the list.
+
 Each is answered by ``RspManagePlayer``. When it succeeds the table and the
 player publish the usual events, and a rename also publishes
 ``UslPlayerRenamed`` so that the View drops the names it kept.

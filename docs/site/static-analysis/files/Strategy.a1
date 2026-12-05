@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<analyzerinfo hash="11265046587687433042">
+  <FileInfo check="Null pointer">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+  </FileInfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="2" my-argname="key" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="28" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="2" my-argname="key" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="28" value="0"/>
+  </FileInfo>
+  <FileInfo check="CheckUnusedFunctions">
+    <functiondecl functionName="readOpt &lt; Gen :: Money &gt;" lineNumber="19"/>
+    <functiondecl functionName="readOpt &lt; unsigned int &gt;" lineNumber="19"/>
+    <functioncall functionName="Any"/>
+    <functioncall functionName="AutoOdds"/>
+    <functioncall functionName="ComeOut"/>
+    <functioncall functionName="EveryRoll"/>
+    <functioncall functionName="Flow"/>
+    <functioncall functionName="IsDefined"/>
+    <functioncall functionName="IsMap"/>
+    <functioncall functionName="IsNull"/>
+    <functioncall functionName="IsSequence"/>
+    <functioncall functionName="Joined"/>
+    <functioncall functionName="LOG_WARN"/>
+    <functioncall functionName="Map"/>
+    <functioncall functionName="Money"/>
+    <functioncall functionName="Other"/>
+    <functioncall functionName="Plan"/>
+    <functioncall functionName="PointOn"/>
+    <functioncall functionName="Self"/>
+    <functioncall functionName="Sequence"/>
+    <functioncall functionName="SetStyle"/>
+    <functioncall functionName="ShooterIs"/>
+    <functioncall functionName="TakeDown"/>
+    <functioncall functionName="Trigger"/>
+    <functioncall functionName="all_of"/>
+    <functioncall functionName="amountText"/>
+    <functioncall functionName="an"/>
+    <functioncall functionName="as"/>
+    <functioncall functionName="back"/>
+    <functioncall functionName="begin"/>
+    <functioncall functionName="bets"/>
+    <functioncall functionName="bn"/>
+    <functioncall functionName="dollars"/>
+    <functioncall functionName="empty"/>
+    <functioncall functionName="end"/>
+    <functioncall functionName="erase"/>
+    <functioncall functionName="findPlan"/>
+    <functioncall functionName="fromString"/>
+    <functioncall functionName="front"/>
+    <functioncall functionName="inUnits"/>
+    <functioncall functionName="isdigit"/>
+    <functioncall functionName="lim"/>
+    <functioncall functionName="move"/>
+    <functioncall functionName="node"/>
+    <functioncall functionName="nullopt"/>
+    <functioncall functionName="parseAmount"/>
+    <functioncall functionName="parseShooterIs"/>
+    <functioncall functionName="parseTrigger"/>
+    <functioncall functionName="pl"/>
+    <functioncall functionName="plans"/>
+    <functioncall functionName="playing"/>
+    <functioncall functionName="pn"/>
+    <functioncall functionName="pop_back"/>
+    <functioncall functionName="push_back"/>
+    <functioncall functionName="readOpt"/>
+    <functioncall functionName="rl"/>
+    <functioncall functionName="rn"/>
+    <functioncall functionName="rules"/>
+    <functioncall functionName="runtime_error"/>
+    <functioncall functionName="shooterToString"/>
+    <functioncall functionName="size"/>
+    <functioncall functionName="stopLoss"/>
+    <functioncall functionName="stopWin"/>
+    <functioncall functionName="stoul"/>
+    <functioncall functionName="string"/>
+    <functioncall functionName="toLower"/>
+    <functioncall functionName="toString"/>
+    <functioncall functionName="to_string"/>
+    <functioncall functionName="triggerToString"/>
+    <functioncall functionName="true"/>
+    <functioncall functionName="units"/>
+    <functioncall functionName="what"/>
+    <functioncall functionName="withoutWhitespace"/>
+  </FileInfo>
+</analyzerinfo>

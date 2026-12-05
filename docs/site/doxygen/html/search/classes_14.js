@@ -1,20 +1,4 @@
 var searchData=
 [
-  ['wagerlimit_0',['WagerLimit',['../structCraps_1_1TableRules_1_1WagerLimit.html',1,'Craps::TableRules']]],
-  ['windowanimation_1',['WindowAnimation',['../classCui_1_1WindowAnimation.html',1,'Cui']]],
-  ['windowhousebrief_2',['WindowHouseBrief',['../classCui_1_1WindowHouseBrief.html',1,'Cui']]],
-  ['windowmessagearea_3',['WindowMessageArea',['../classCui_1_1WindowMessageArea.html',1,'Cui']]],
-  ['windownavbar_4',['WindowNavBar',['../classCui_1_1WindowNavBar.html',1,'Cui']]],
-  ['windowplayerarea_5',['WindowPlayerArea',['../classCui_1_1WindowPlayerArea.html',1,'Cui']]],
-  ['windowplayerbrief_6',['WindowPlayerBrief',['../classCui_1_1WindowPlayerBrief.html',1,'Cui']]],
-  ['windowposition_7',['WindowPosition',['../structCui_1_1WindowPosition.html',1,'Cui']]],
-  ['windowrect_8',['WindowRect',['../structCui_1_1WindowRect.html',1,'Cui']]],
-  ['windowrollhistory_9',['WindowRollHistory',['../classCui_1_1WindowRollHistory.html',1,'Cui']]],
-  ['windowsize_10',['WindowSize',['../structCui_1_1WindowSize.html',1,'Cui']]],
-  ['windowtitlebar_11',['WindowTitleBar',['../classCui_1_1WindowTitleBar.html',1,'Cui']]],
-  ['winlosscounts_12',['WinLossCounts',['../structCraps_1_1WinLossCounts.html',1,'Craps']]],
-  ['workorderdispatcher_13',['WorkOrderDispatcher',['../classCui_1_1WorkOrderDispatcher.html',1,'Cui']]],
-  ['workorderevent_14',['WorkOrderEvent',['../structCui_1_1WorkOrderEvent.html',1,'Cui']]],
-  ['workorderkey_15',['WorkOrderKey',['../structCui_1_1WorkOrderKey.html',1,'Cui']]],
-  ['workordersurface_16',['WorkOrderSurface',['../structCui_1_1WorkOrderSurface.html',1,'Cui']]]
+  ['yamlfile_0',['YamlFile',['../classCtrl_1_1YamlFile.html',1,'Ctrl']]]
 ];

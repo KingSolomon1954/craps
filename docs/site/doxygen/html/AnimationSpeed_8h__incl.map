@@ -1,13 +1,22 @@
-<map id="src/lib&#45;controller/include/controller/AnimationSpeed.h" name="src/lib&#45;controller/include/controller/AnimationSpeed.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="141,5,286,60"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,108,61,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,62,71,105,68,100,157,58"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="86,108,151,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,62,143,101,140,97,183,58"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="176,108,251,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,60,216,94,211,94,211,60"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="275,108,333,133"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="243,58,284,96,280,100,239,62"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="358,108,455,133"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="273,58,370,100,367,105,271,63"/>
+<map id="src/lib&#45;controller/include/controller/configuration/AnimationSpeed.h" name="src/lib&#45;controller/include/controller/configuration/AnimationSpeed.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="180,5,415,60"/>
+<area shape="rect" id="Node000002" href="$StringUtils_8h.html" title=" " alt="" coords="72,108,203,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,62,172,104,170,99,247,58"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,181,64,207"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="181,50,117,72,88,89,62,110,52,123,46,138,39,168,33,167,40,136,48,120,58,106,85,84,115,67,179,45"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="227,108,283,133"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="287,61,269,97,264,94,282,59"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="307,108,373,133"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="313,59,330,94,326,97,308,61"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="397,108,472,133"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="341,58,406,98,403,103,338,62"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="497,108,594,133"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="374,58,500,101,498,106,372,63"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,136,64,175,61,171,119,131"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="89,181,159,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="138,134,131,168,126,167,133,133"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="183,181,246,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="152,131,194,170,190,174,148,135"/>
+<area shape="rect" id="Node000006" href="$StringUtils_8hpp.html" title=" " alt="" coords="270,181,389,207"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="169,131,286,174,284,179,167,136"/>
 </map>

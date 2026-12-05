@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="7990947355063687233">
+<analyzerinfo hash="1044113053489796951">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="Clone"/>
     <functioncall functionName="IsDefined"/>

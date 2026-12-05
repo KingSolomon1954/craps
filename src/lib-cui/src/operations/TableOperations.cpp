@@ -7,8 +7,8 @@
 #include <cui/operations/TableOperations.h>
 #include <cui/core/CuiSender.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/BuddyFollow.h>
-#include <controller/CrapsReaders.h>
+#include <controller/configuration/BuddyFollow.h>
+#include <controller/core/CrapsReaders.h>
 
 using namespace Cui;
 

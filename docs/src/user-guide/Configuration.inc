@@ -244,6 +244,68 @@ in ``config.yaml``::
 A format in ``config.yaml`` is used at the start of every game, and you can
 still change it during a game with the menu.
 
+Buddy Rolls
+-----------
+
+When a buddy is the shooter, it rolls the dice itself. The game waits a
+little after the dice land, so that you can see the results, and then
+rolls. In the middle of the dice window a count shows the seconds to go,
+*Next roll in 7*. You can roll sooner for the buddy by pressing ``r``.
+When you are the shooter nothing is automatic: you roll by hand.
+
+The wait is the *delay* plus a random part of the *jitter*, picked afresh
+for each roll, so the buddies do not roll like a clock. The settings are
+in ``config.yaml``::
+
+   buddies:
+     automation: true
+     rollDelay: 10.0
+     rollJitter: 3.0
+     idleStop: true
+     idleMinutes: 10
+
+.. list-table::
+   :header-rows: 1
+
+   * - Setting
+     - Meaning
+     - Allowed
+   * - ``automation``
+     - ``false`` leaves every roll to you.
+     - ``true`` or ``false``
+   * - ``rollDelay``
+     - Seconds from the dice landing to the buddy's roll. Fractions are
+       allowed.
+     - 2 to 120
+   * - ``rollJitter``
+     - Up to this many more seconds, chosen at random. ``0`` for none.
+     - 0 to 60
+   * - ``idleStop``
+     - Stop rolling for the buddies when you have pressed no key for
+       ``idleMinutes``.
+     - ``true`` or ``false``
+   * - ``idleMinutes``
+     - How long before that.
+     - 1 to 240
+
+You can change all five while you play. Open the Control menu, choose
+Configuration, then Buddy Rolls (press ``r``). The list shows each setting
+with its value. Pick a yes or no setting to flip it, or a number to type a
+new one. The list comes back after each change, so you can change several;
+press Esc when you are done. The change takes hold at once, even for a count
+already running, and lasts for the rest of this game. To keep a value for
+every game, put it in ``config.yaml``.
+
+A value in ``config.yaml`` out of range is logged and the default is used. If the buddies
+have stopped for lack of activity, a message says so, and the next key
+you press starts them again.
+
+The count waits while you are busy with anything but the betting menu: any
+other menu, a dialog, or a statistics screen. When you are back, it goes on
+with the time it had left, but with at least three seconds. To hold the
+buddies yourself, choose *Pause* on the Control menu and *Resume* to go
+on.
+
 Overriding Settings Temporarily
 -------------------------------
 

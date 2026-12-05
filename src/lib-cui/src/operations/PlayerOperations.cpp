@@ -8,8 +8,8 @@
 #include <cui/core/CuiSender.h>
 #include <cui/core/GameNarrator.h>
 #include <cui/managers/SurfaceManager.h>
-#include <cui/operations/OperationText.h>
-#include <controller/CrapsReaders.h>
+#include <gen/StringUtils.h>
+#include <controller/core/CrapsReaders.h>
 
 using namespace Cui;
 
@@ -137,6 +137,15 @@ PlayerOperation::sayManaged(const Ctrl::RspManagePlayer& rsp)
         GameNarrator::instance().onPlayerLeft(rsp.playerId);
         SurfaceManager::instance().draw();
         break;
+    case Ctrl::PlayerAction::BuddyPlays:
+        say(GameMessage(MessageCategory::Buddy)
+                .player(rsp.playerId, rsp.name).plain(" is now playing"));
+        break;
+    case Ctrl::PlayerAction::BuddyWatches:
+        say(GameMessage(MessageCategory::Buddy)
+                .player(rsp.playerId, rsp.name)
+                .plain(" is now watching, not betting"));
+        break;
     }
 }
 
@@ -166,7 +175,7 @@ PlayerOperation::askName(const std::string& title, const std::string& initial,
 
     auto validator = [roster, exceptId](const std::string& raw) -> std::string
     {
-        const std::string name = trimmed(raw);
+        const std::string name = Gen::StringUtils::trimmed(raw);
         std::string why;
         if (!Ctrl::PlayerManager::checkName(name, why))
         {
@@ -174,7 +183,7 @@ PlayerOperation::askName(const std::string& title, const std::string& initial,
         }
         for (const auto& p : roster)
         {
-            if (p.playerId != exceptId && sameIgnoringCase(p.name, name))
+            if (p.playerId != exceptId && Gen::StringUtils::insensitiveEquals(p.name, name))
             {
                 return "A player named " + p.name + " already exists.";
             }
@@ -434,6 +443,40 @@ BuddyLeavesOperation::onPicked()
 }
 
 //----------------------------------------------------------------
+
+bool
+BuddyPlaysOperation::wants(const Info& p) const
+{
+    return isBuddyKind(p) && p.atTable;
+}
+
+std::string
+BuddyPlaysOperation::noteFor(const Info& p) const
+{
+    return p.playing ? "(playing)" : "(watching)";
+}
+
+void
+BuddyPlaysOperation::showNothingToPick()
+{
+    showNotice("No buddy at the table",
+               "None of the buddy players are at the table.");
+}
+
+void
+BuddyPlaysOperation::onPicked()
+{
+    bool playing = false;
+    for (const auto& p : Ctrl::CrapsReaders::readPlayerRoster())
+    {
+        if (p.playerId == targetId_) playing = p.playing;
+    }
+    sendManage(playing ? Ctrl::PlayerAction::BuddyWatches
+                       : Ctrl::PlayerAction::BuddyPlays,
+               targetId_, std::string());
+}
+
+//----------------------------------------------------------------
 //
 // Rename Player
 //
@@ -463,7 +506,7 @@ RenamePlayerOperation::onText(bool accepted, const std::string& text)
         finish();
         return;
     }
-    sendManage(Ctrl::PlayerAction::Rename, playerId_, trimmed(text));
+    sendManage(Ctrl::PlayerAction::Rename, playerId_, Gen::StringUtils::trimmed(text));
 }
 
 //----------------------------------------------------------------
@@ -490,12 +533,12 @@ CreatePlayerOperation::onText(bool accepted, const std::string& text)
 
     if (!askingDescription_)
     {
-        name_ = trimmed(text);
+        name_ = Gen::StringUtils::trimmed(text);
         askDescription();       // Second question; the first is answered
         return;
     }
     sendManage(Ctrl::PlayerAction::Create, Craps::PlayerId(), name_,
-               trimmed(text));
+               Gen::StringUtils::trimmed(text));
 }
 
 //----------------------------------------------------------------
@@ -508,7 +551,7 @@ CreatePlayerOperation::askDescription()
     auto validator = [](const std::string& raw) -> std::string
     {
         std::string why;
-        if (!Ctrl::PlayerManager::checkDescription(trimmed(raw), why))
+        if (!Ctrl::PlayerManager::checkDescription(Gen::StringUtils::trimmed(raw), why))
         {
             return why;
         }

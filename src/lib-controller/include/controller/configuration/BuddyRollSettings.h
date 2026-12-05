@@ -1,0 +1,37 @@
+//----------------------------------------------------------------
+//
+// File: BuddyRollSettings.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <string>
+
+namespace Ctrl {
+
+/// How buddies roll the dice for themselves. From config.yaml, section
+/// "buddies". Out-of-range values are replaced by the default.
+struct BuddyRollSettings
+{
+    bool   automation  = true;    ///< Buddy shooters roll by themselves
+    double rollDelay   = 10.0;    ///< Seconds from the dice landing
+    double rollJitter  = 3.0;     ///< Up to this many more, at random
+    bool   idleStop    = true;    ///< Stop rolling when nobody is there
+    double idleMinutes = 10.0;    ///< Minutes without input before that
+
+    static constexpr double MinDelay  = 2.0,  MaxDelay  = 120.0;
+    static constexpr double MinJitter = 0.0,  MaxJitter = 60.0;
+    static constexpr double MinIdle   = 1.0,  MaxIdle   = 240.0;
+
+    /// Which of the values are out of range, as sentences, one per value.
+    /// Leaves the values as they are.
+    std::string problems() const;
+
+    /// Replaces each out-of-range value by its default
+    void fixRanges();
+};
+
+} // namespace Ctrl
+
+//----------------------------------------------------------------

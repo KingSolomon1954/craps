@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="13026704104478909740">
+<analyzerinfo hash="3718181566352633512">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="Follow"/>
     <functioncall functionName="IsDefined"/>
@@ -9,8 +9,10 @@
     <functioncall functionName="Node"/>
     <functioncall functionName="as"/>
     <functioncall functionName="autoOdds_"/>
+    <functioncall functionName="automation_"/>
     <functioncall functionName="buddyFollow_"/>
     <functioncall functionName="clear"/>
+    <functioncall functionName="empty"/>
     <functioncall functionName="fromYAML"/>
     <functioncall functionName="lastFill_"/>
     <functioncall functionName="node"/>

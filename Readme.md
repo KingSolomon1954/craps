@@ -40,10 +40,15 @@ thousands of rolls, and for anyone who likes the sound of the dice.
   Place, Buy, Lay, Field, Hardways, and the one-roll Proposition bets
 - Choose between tables, such as the Las Vegas Strip and a High Roller
   table with higher limits and odds
-- Animated dice and a running history of rolls
+- Animated dice, with a speed you can change, and a running history of
+  rolls in the format you prefer
 
 **Play Your Way**
-- Up to five computer buddy players share the table with you
+- Up to five computer buddy players share the table with you. Each bets in
+  its own style, and when a buddy is the shooter it rolls the dice itself
+  after a countdown that you can hurry with a keystroke
+- A message area that keeps up a running commentary on bets, wins and
+  losses, new shooters and records
 - Keep several players, each with a bankroll and a history of their own
 - Quick Bets: a whole set of bets in one keystroke
 - Automatic Odds: take or lay your odds behind line bets for you
@@ -51,7 +56,8 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 - Undo your bets while betting is open
 
 **Know How You Are Doing**
-- Win and loss records for the current session and across all sessions
+- Win and loss records for the current session and across all sessions,
+  with milestones announced as they happen
 - Statistics for the player, the table, and the dice
 - Your players and tables are saved between sessions
 
@@ -59,9 +65,14 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 - A terminal interface built with ncurses (a graphical interface is planned)
 - Written in C++20, with unit tests and documentation built with the code
 
-## Sample Screen Shot
+## Screen Shot - One Player View
 <p align="center">
   <img src="docs/src/images/pub/SampleScreenShot1.png" alt="Screen Shot 1">
+</p>
+
+## Screen Shot - Table Statistics Dice
+<p align="center">
+  <img src="docs/src/images/pub/SampleScreenShot2.png" alt="Screen Shot 2">
 </p>
 
 ## Installation

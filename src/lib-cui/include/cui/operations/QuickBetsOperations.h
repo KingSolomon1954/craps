@@ -7,7 +7,7 @@
 #pragma once
 
 #include <cui/operations/Operation.h>
-#include <controller/BetSpec.h>
+#include <controller/automation/BetSpec.h>
 #include <string>
 #include <vector>
 

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="17740837857900228731">
+<analyzerinfo hash="16778085247225678012">
   <FileInfo check="Uninitialized variables">
     <unsafe-usage my-id="/work/src/lib-cui/src/screens/ScreenStats.cpp:343:1" my-argnr="1" my-argname="s" file="/work/src/lib-cui/src/screens/ScreenStats.cpp" line="346" col="28" value="0"/>
   </FileInfo>

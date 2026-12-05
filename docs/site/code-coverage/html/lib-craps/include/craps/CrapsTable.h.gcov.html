@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td class="headerValue">2026-12-05 02:30:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">4</td>
@@ -284,111 +284,112 @@
 <a name="222"><span class="lineNum">     222 </span>            :     bool evaluateBets();</a>
 <a name="223"><span class="lineNum">     223 </span>            :     void dispenseResults();</a>
 <a name="224"><span class="lineNum">     224 </span>            :     void trimTableBets();</a>
-<a name="225"><span class="lineNum">     225 </span>            :     void clearDrl();</a>
-<a name="226"><span class="lineNum">     226 </span>            :     bool evalOneBet(CrapsBet&amp; bet);</a>
-<a name="227"><span class="lineNum">     227 </span>            : </a>
-<a name="228"><span class="lineNum">     228 </span>            :     void declareBettingClosed();</a>
-<a name="229"><span class="lineNum">     229 </span>            :     void declareBettingOpen();</a>
-<a name="230"><span class="lineNum">     230 </span>            :     void disburseDone();</a>
-<a name="231"><span class="lineNum">     231 </span>            : </a>
-<a name="232"><span class="lineNum">     232 </span>            :     void removePlayerByPtr    (Player* pPlayer);</a>
-<a name="233"><span class="lineNum">     233 </span>            :     void removePlayerBets     (Player* pPlayer);</a>
-<a name="234"><span class="lineNum">     234 </span>            :     void removeBetsByPlayerPtr(BetList&amp; bets, Player* pPlayer);</a>
-<a name="235"><span class="lineNum">     235 </span>            :     bool removeMatchingBet    (BetList&amp; bets, CrapsBet* pBet);</a>
-<a name="236"><span class="lineNum">     236 </span>            :     BetPtr findBetById        (const BetId&amp; betId) const;</a>
-<a name="237"><span class="lineNum">     237 </span>            : </a>
-<a name="238"><span class="lineNum">     238 </span>            :     void disburseHouseResults();</a>
-<a name="239"><span class="lineNum">     239 </span>            :     void disbursePlayerWins();</a>
-<a name="240"><span class="lineNum">     240 </span>            :     void disbursePlayerLoses();</a>
-<a name="241"><span class="lineNum">     241 </span>            :     void disbursePlayerKeeps();</a>
-<a name="242"><span class="lineNum">     242 </span>            : </a>
-<a name="243"><span class="lineNum">     243 </span>            :     void sendEventPlayerJoinedTable(const Player&amp; player) const;</a>
-<a name="244"><span class="lineNum">     244 </span>            :     void sendEventPlayerLeftTable  (const Player&amp; player) const;</a>
-<a name="245"><span class="lineNum">     245 </span>            :     void sendEventBetMade          (const CrapsBet&amp; bet)  const;</a>
-<a name="246"><span class="lineNum">     246 </span>            :     void sendEventBetRemoved       (const CrapsBet&amp; bet)  const;</a>
-<a name="247"><span class="lineNum">     247 </span>            :     void sendEventBetChanged       (const CrapsBet&amp; bet)  const;</a>
-<a name="248"><span class="lineNum">     248 </span>            :     void sendEventDiceThrowStart()                        const;</a>
-<a name="249"><span class="lineNum">     249 </span>            :     void sendEventDiceNewValue()                          const;</a>
-<a name="250"><span class="lineNum">     250 </span>            :     void sendEventTableResolveBetsEnd()                   const;</a>
-<a name="251"><span class="lineNum">     251 </span>            :     void sendEventTableLastRollStatsChanged()             const;</a>
-<a name="252"><span class="lineNum">     252 </span>            :     void sendEventTableSessionStatsChanged()              const;</a>
-<a name="253"><span class="lineNum">     253 </span>            :     void sendEventTableBetsChanged()                      const;</a>
-<a name="254"><span class="lineNum">     254 </span>            :     void sendEventTableBalanceChanged()                   const;</a>
-<a name="255"><span class="lineNum">     255 </span>            :     void sendEventBetEvaluationFailed(const CrapsBet&amp; bet,</a>
-<a name="256"><span class="lineNum">     256 </span>            :                                  const std::string&amp; diag) const;</a>
-<a name="257"><span class="lineNum">     257 </span>            : </a>
-<a name="258"><span class="lineNum">     258 </span>            :     // YAML conversion of the rules, used by toYAML() and fromYAML()</a>
-<a name="259"><span class="lineNum">     259 </span>            :     YAML::Node rulesToYAML() const;</a>
-<a name="260"><span class="lineNum">     260 </span>            :     void rulesFromYAML(const YAML::Node&amp; node);</a>
-<a name="261"><span class="lineNum">     261 </span>            : </a>
-<a name="262"><span class="lineNum">     262 </span>            :     // Validity checks with diagnostics, in CrapsTablePart2.cpp</a>
-<a name="263"><span class="lineNum">     263 </span>            :     std::string diagPrefix    (size_t idx, const CrapsBet&amp; bet) const;</a>
-<a name="264"><span class="lineNum">     264 </span>            :     std::string diagLimits(Gen::Money amt) const;</a>
-<a name="265"><span class="lineNum">     265 </span>            :     bool fifBettingClosed     (const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep)                 const;</a>
-<a name="266"><span class="lineNum">     266 </span>            :     bool fifMissingPlayer     (const CrapsBet&amp; bet,  Gen::ErrorPass&amp; ep)                            const;</a>
-<a name="267"><span class="lineNum">     267 </span>            :     bool fifHavePlayer        (const Player&amp; player, Gen::ErrorPass&amp; ep)                            const;</a>
-<a name="268"><span class="lineNum">     268 </span>            :     bool fifMaxPlayers        (Gen::ErrorPass&amp; ep)                                                  const;</a>
-<a name="269"><span class="lineNum">     269 </span>            :     bool fifBetPtrNull        (const BetPtr pBet, const std::string&amp; fName, Gen::ErrorPass&amp; ep)     const;</a>
-<a name="270"><span class="lineNum">     270 </span>            :     bool fifMissingBet        (const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep)                 const;</a>
-<a name="271"><span class="lineNum">     271 </span>            :     bool fifHaveBet           (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;                </a>
-<a name="272"><span class="lineNum">     272 </span>            :     bool fifComeDisallowed    (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="273"><span class="lineNum">     273 </span>            :     bool fifDontPassDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="274"><span class="lineNum">     274 </span>            :     bool fifBetMustRemain     (BetPtr pBet,         Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="275"><span class="lineNum">     275 </span>            :     bool fifBadBetTypeForOdds (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="276"><span class="lineNum">     276 </span>            :     void clearOneRollFlags();</a>
-<a name="277"><span class="lineNum">     277 </span>            :     bool fifBadBetForFlag     (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="278"><span class="lineNum">     278 </span>            :     bool fifZeroPivotForOdds  (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
-<a name="279"><span class="lineNum">     279 </span>            :     bool fifBadMinMaxLineBets (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="280"><span class="lineNum">     280 </span>            :     bool fifBadMinMaxSideBets (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="281"><span class="lineNum">     281 </span>            :     bool fifZeroAmount        (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="282"><span class="lineNum">     282 </span>            :     bool fifBadPassLineChange (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="283"><span class="lineNum">     283 </span>            :     bool fifBadDontPassChange (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="284"><span class="lineNum">     284 </span>            :     bool fifBadMultiples      (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
-<a name="285"><span class="lineNum">     285 </span>            :     bool fifBadMinMaxForOdds  (const CrapsBet&amp; bet, Gen::Money amt, Gen::ErrorPass&amp; ep)             const;</a>
-<a name="286"><span class="lineNum">     286 </span>            :     bool withinMinMaxLineBets (BetName betName, Gen::Money contractAmount, Gen::ErrorPass&amp; ep)      const;</a>
-<a name="287"><span class="lineNum">     287 </span>            :     bool withinMinMaxSideBets (BetName betName, Gen::Money contractAmount, Gen::ErrorPass&amp; ep)      const;</a>
-<a name="288"><span class="lineNum">     288 </span>            :     bool goodMultiplesSideBets(BetName betName, Gen::Money amt, Gen::ErrorPass&amp; ep)                 const;</a>
-<a name="289"><span class="lineNum">     289 </span>            :     </a>
-<a name="290"><span class="lineNum">     290 </span>            :     // Default bank constants for table</a>
-<a name="291"><span class="lineNum">     291 </span>            :     static constexpr unsigned InitialStartingBankBalance_ = 3000000;</a>
-<a name="292"><span class="lineNum">     292 </span>            :     static constexpr unsigned RefillThreshold_            = 1500000;</a>
-<a name="293"><span class="lineNum">     293 </span>            :     static constexpr unsigned RefillAmount_               = 2000000;</a>
-<a name="294"><span class="lineNum">     294 </span>            : </a>
-<a name="295"><span class="lineNum">     295 </span>            :     using En = Gen::ErrorPass::ErrorName;</a>
-<a name="296"><span class="lineNum">     296 </span>            :     using Et = Gen::ErrorPass::ErrorType;</a>
-<a name="297"><span class="lineNum">     297 </span>            :     using Es = Gen::ErrorPass::Severity;</a>
-<a name="298"><span class="lineNum">     298 </span>            : };</a>
-<a name="299"><span class="lineNum">     299 </span>            : </a>
-<a name="300"><span class="lineNum">     300 </span>            : /*-----------------------------------------------------------*//**</a>
-<a name="301"><span class="lineNum">     301 </span>            : </a>
-<a name="302"><span class="lineNum">     302 </span>            : @class CrapsTable</a>
-<a name="303"><span class="lineNum">     303 </span>            : </a>
-<a name="304"><span class="lineNum">     304 </span>            : @brief Craps Table.</a>
-<a name="305"><span class="lineNum">     305 </span>            : </a>
-<a name="306"><span class="lineNum">     306 </span>            : Operates a Craps Table.</a>
-<a name="307"><span class="lineNum">     307 </span>            : </a>
-<a name="308"><span class="lineNum">     308 </span>            : Responsibilities:</a>
-<a name="309"><span class="lineNum">     309 </span>            : </a>
-<a name="310"><span class="lineNum">     310 </span>            : @li interacts with players, bets, dice rolls, and house bank</a>
-<a name="311"><span class="lineNum">     311 </span>            : @li manages players and their bets</a>
-<a name="312"><span class="lineNum">     312 </span>            : @li accepts/rejects bets from players</a>
-<a name="313"><span class="lineNum">     313 </span>            : @li handles dice rolls and game phases</a>
-<a name="314"><span class="lineNum">     314 </span>            : @li processes dice rolls and bets</a>
-<a name="315"><span class="lineNum">     315 </span>            : @li gives win amounts to player</a>
-<a name="316"><span class="lineNum">     316 </span>            : @li processes payouts and bet resolutions</a>
-<a name="317"><span class="lineNum">     317 </span>            : @li removes wining/losing bets from table</a>
-<a name="318"><span class="lineNum">     318 </span>            : @li gives losing amounts to table bank</a>
-<a name="319"><span class="lineNum">     319 </span>            : @li refills table money from the casino bank</a>
-<a name="320"><span class="lineNum">     320 </span>            : @li controls who the shooter is</a>
-<a name="321"><span class="lineNum">     321 </span>            : @li passes dice to the shooter</a>
-<a name="322"><span class="lineNum">     322 </span>            : @li maintain stats on table play</a>
-<a name="323"><span class="lineNum">     323 </span>            : @li keeps track of the table state (point, current shooter, etc.)</a>
-<a name="324"><span class="lineNum">     324 </span>            : </a>
-<a name="325"><span class="lineNum">     325 </span>            : */</a>
-<a name="326"><span class="lineNum">     326 </span>            : </a>
-<a name="327"><span class="lineNum">     327 </span>            : } // namespace Craps</a>
-<a name="328"><span class="lineNum">     328 </span>            : </a>
-<a name="329"><span class="lineNum">     329 </span>            : //----------------------------------------------------------------</a>
+<a name="225"><span class="lineNum">     225 </span>            :     void announceTravelingBets() const;</a>
+<a name="226"><span class="lineNum">     226 </span>            :     void clearDrl();</a>
+<a name="227"><span class="lineNum">     227 </span>            :     bool evalOneBet(CrapsBet&amp; bet);</a>
+<a name="228"><span class="lineNum">     228 </span>            : </a>
+<a name="229"><span class="lineNum">     229 </span>            :     void declareBettingClosed();</a>
+<a name="230"><span class="lineNum">     230 </span>            :     void declareBettingOpen();</a>
+<a name="231"><span class="lineNum">     231 </span>            :     void disburseDone();</a>
+<a name="232"><span class="lineNum">     232 </span>            : </a>
+<a name="233"><span class="lineNum">     233 </span>            :     void removePlayerByPtr    (Player* pPlayer);</a>
+<a name="234"><span class="lineNum">     234 </span>            :     void removePlayerBets     (Player* pPlayer);</a>
+<a name="235"><span class="lineNum">     235 </span>            :     void removeBetsByPlayerPtr(BetList&amp; bets, Player* pPlayer);</a>
+<a name="236"><span class="lineNum">     236 </span>            :     bool removeMatchingBet    (BetList&amp; bets, CrapsBet* pBet);</a>
+<a name="237"><span class="lineNum">     237 </span>            :     BetPtr findBetById        (const BetId&amp; betId) const;</a>
+<a name="238"><span class="lineNum">     238 </span>            : </a>
+<a name="239"><span class="lineNum">     239 </span>            :     void disburseHouseResults();</a>
+<a name="240"><span class="lineNum">     240 </span>            :     void disbursePlayerWins();</a>
+<a name="241"><span class="lineNum">     241 </span>            :     void disbursePlayerLoses();</a>
+<a name="242"><span class="lineNum">     242 </span>            :     void disbursePlayerKeeps();</a>
+<a name="243"><span class="lineNum">     243 </span>            : </a>
+<a name="244"><span class="lineNum">     244 </span>            :     void sendEventPlayerJoinedTable(const Player&amp; player) const;</a>
+<a name="245"><span class="lineNum">     245 </span>            :     void sendEventPlayerLeftTable  (const Player&amp; player) const;</a>
+<a name="246"><span class="lineNum">     246 </span>            :     void sendEventBetMade          (const CrapsBet&amp; bet)  const;</a>
+<a name="247"><span class="lineNum">     247 </span>            :     void sendEventBetRemoved       (const CrapsBet&amp; bet)  const;</a>
+<a name="248"><span class="lineNum">     248 </span>            :     void sendEventBetChanged       (const CrapsBet&amp; bet)  const;</a>
+<a name="249"><span class="lineNum">     249 </span>            :     void sendEventDiceThrowStart()                        const;</a>
+<a name="250"><span class="lineNum">     250 </span>            :     void sendEventDiceNewValue()                          const;</a>
+<a name="251"><span class="lineNum">     251 </span>            :     void sendEventTableResolveBetsEnd()                   const;</a>
+<a name="252"><span class="lineNum">     252 </span>            :     void sendEventTableLastRollStatsChanged()             const;</a>
+<a name="253"><span class="lineNum">     253 </span>            :     void sendEventTableSessionStatsChanged()              const;</a>
+<a name="254"><span class="lineNum">     254 </span>            :     void sendEventTableBetsChanged()                      const;</a>
+<a name="255"><span class="lineNum">     255 </span>            :     void sendEventTableBalanceChanged()                   const;</a>
+<a name="256"><span class="lineNum">     256 </span>            :     void sendEventBetEvaluationFailed(const CrapsBet&amp; bet,</a>
+<a name="257"><span class="lineNum">     257 </span>            :                                  const std::string&amp; diag) const;</a>
+<a name="258"><span class="lineNum">     258 </span>            : </a>
+<a name="259"><span class="lineNum">     259 </span>            :     // YAML conversion of the rules, used by toYAML() and fromYAML()</a>
+<a name="260"><span class="lineNum">     260 </span>            :     YAML::Node rulesToYAML() const;</a>
+<a name="261"><span class="lineNum">     261 </span>            :     void rulesFromYAML(const YAML::Node&amp; node);</a>
+<a name="262"><span class="lineNum">     262 </span>            : </a>
+<a name="263"><span class="lineNum">     263 </span>            :     // Validity checks with diagnostics, in CrapsTablePart2.cpp</a>
+<a name="264"><span class="lineNum">     264 </span>            :     std::string diagPrefix    (size_t idx, const CrapsBet&amp; bet) const;</a>
+<a name="265"><span class="lineNum">     265 </span>            :     std::string diagLimits(Gen::Money amt) const;</a>
+<a name="266"><span class="lineNum">     266 </span>            :     bool fifBettingClosed     (const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep)                 const;</a>
+<a name="267"><span class="lineNum">     267 </span>            :     bool fifMissingPlayer     (const CrapsBet&amp; bet,  Gen::ErrorPass&amp; ep)                            const;</a>
+<a name="268"><span class="lineNum">     268 </span>            :     bool fifHavePlayer        (const Player&amp; player, Gen::ErrorPass&amp; ep)                            const;</a>
+<a name="269"><span class="lineNum">     269 </span>            :     bool fifMaxPlayers        (Gen::ErrorPass&amp; ep)                                                  const;</a>
+<a name="270"><span class="lineNum">     270 </span>            :     bool fifBetPtrNull        (const BetPtr pBet, const std::string&amp; fName, Gen::ErrorPass&amp; ep)     const;</a>
+<a name="271"><span class="lineNum">     271 </span>            :     bool fifMissingBet        (const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep)                 const;</a>
+<a name="272"><span class="lineNum">     272 </span>            :     bool fifHaveBet           (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;                </a>
+<a name="273"><span class="lineNum">     273 </span>            :     bool fifComeDisallowed    (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="274"><span class="lineNum">     274 </span>            :     bool fifDontPassDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="275"><span class="lineNum">     275 </span>            :     bool fifBetMustRemain     (BetPtr pBet,         Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="276"><span class="lineNum">     276 </span>            :     bool fifBadBetTypeForOdds (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="277"><span class="lineNum">     277 </span>            :     void clearOneRollFlags();</a>
+<a name="278"><span class="lineNum">     278 </span>            :     bool fifBadBetForFlag     (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="279"><span class="lineNum">     279 </span>            :     bool fifZeroPivotForOdds  (const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep)                             const;</a>
+<a name="280"><span class="lineNum">     280 </span>            :     bool fifBadMinMaxLineBets (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="281"><span class="lineNum">     281 </span>            :     bool fifBadMinMaxSideBets (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="282"><span class="lineNum">     282 </span>            :     bool fifZeroAmount        (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="283"><span class="lineNum">     283 </span>            :     bool fifBadPassLineChange (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="284"><span class="lineNum">     284 </span>            :     bool fifBadDontPassChange (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="285"><span class="lineNum">     285 </span>            :     bool fifBadMultiples      (const CrapsBet&amp; bet, Gen::Money amt, size_t idx, Gen::ErrorPass&amp; ep) const;</a>
+<a name="286"><span class="lineNum">     286 </span>            :     bool fifBadMinMaxForOdds  (const CrapsBet&amp; bet, Gen::Money amt, Gen::ErrorPass&amp; ep)             const;</a>
+<a name="287"><span class="lineNum">     287 </span>            :     bool withinMinMaxLineBets (BetName betName, Gen::Money contractAmount, Gen::ErrorPass&amp; ep)      const;</a>
+<a name="288"><span class="lineNum">     288 </span>            :     bool withinMinMaxSideBets (BetName betName, Gen::Money contractAmount, Gen::ErrorPass&amp; ep)      const;</a>
+<a name="289"><span class="lineNum">     289 </span>            :     bool goodMultiplesSideBets(BetName betName, Gen::Money amt, Gen::ErrorPass&amp; ep)                 const;</a>
+<a name="290"><span class="lineNum">     290 </span>            :     </a>
+<a name="291"><span class="lineNum">     291 </span>            :     // Default bank constants for table</a>
+<a name="292"><span class="lineNum">     292 </span>            :     static constexpr unsigned InitialStartingBankBalance_ = 3000000;</a>
+<a name="293"><span class="lineNum">     293 </span>            :     static constexpr unsigned RefillThreshold_            = 1500000;</a>
+<a name="294"><span class="lineNum">     294 </span>            :     static constexpr unsigned RefillAmount_               = 2000000;</a>
+<a name="295"><span class="lineNum">     295 </span>            : </a>
+<a name="296"><span class="lineNum">     296 </span>            :     using En = Gen::ErrorPass::ErrorName;</a>
+<a name="297"><span class="lineNum">     297 </span>            :     using Et = Gen::ErrorPass::ErrorType;</a>
+<a name="298"><span class="lineNum">     298 </span>            :     using Es = Gen::ErrorPass::Severity;</a>
+<a name="299"><span class="lineNum">     299 </span>            : };</a>
+<a name="300"><span class="lineNum">     300 </span>            : </a>
+<a name="301"><span class="lineNum">     301 </span>            : /*-----------------------------------------------------------*//**</a>
+<a name="302"><span class="lineNum">     302 </span>            : </a>
+<a name="303"><span class="lineNum">     303 </span>            : @class CrapsTable</a>
+<a name="304"><span class="lineNum">     304 </span>            : </a>
+<a name="305"><span class="lineNum">     305 </span>            : @brief Craps Table.</a>
+<a name="306"><span class="lineNum">     306 </span>            : </a>
+<a name="307"><span class="lineNum">     307 </span>            : Operates a Craps Table.</a>
+<a name="308"><span class="lineNum">     308 </span>            : </a>
+<a name="309"><span class="lineNum">     309 </span>            : Responsibilities:</a>
+<a name="310"><span class="lineNum">     310 </span>            : </a>
+<a name="311"><span class="lineNum">     311 </span>            : @li interacts with players, bets, dice rolls, and house bank</a>
+<a name="312"><span class="lineNum">     312 </span>            : @li manages players and their bets</a>
+<a name="313"><span class="lineNum">     313 </span>            : @li accepts/rejects bets from players</a>
+<a name="314"><span class="lineNum">     314 </span>            : @li handles dice rolls and game phases</a>
+<a name="315"><span class="lineNum">     315 </span>            : @li processes dice rolls and bets</a>
+<a name="316"><span class="lineNum">     316 </span>            : @li gives win amounts to player</a>
+<a name="317"><span class="lineNum">     317 </span>            : @li processes payouts and bet resolutions</a>
+<a name="318"><span class="lineNum">     318 </span>            : @li removes wining/losing bets from table</a>
+<a name="319"><span class="lineNum">     319 </span>            : @li gives losing amounts to table bank</a>
+<a name="320"><span class="lineNum">     320 </span>            : @li refills table money from the casino bank</a>
+<a name="321"><span class="lineNum">     321 </span>            : @li controls who the shooter is</a>
+<a name="322"><span class="lineNum">     322 </span>            : @li passes dice to the shooter</a>
+<a name="323"><span class="lineNum">     323 </span>            : @li maintain stats on table play</a>
+<a name="324"><span class="lineNum">     324 </span>            : @li keeps track of the table state (point, current shooter, etc.)</a>
+<a name="325"><span class="lineNum">     325 </span>            : </a>
+<a name="326"><span class="lineNum">     326 </span>            : */</a>
+<a name="327"><span class="lineNum">     327 </span>            : </a>
+<a name="328"><span class="lineNum">     328 </span>            : } // namespace Craps</a>
+<a name="329"><span class="lineNum">     329 </span>            : </a>
+<a name="330"><span class="lineNum">     330 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

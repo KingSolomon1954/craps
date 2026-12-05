@@ -5,7 +5,7 @@
 //----------------------------------------------------------------
 
 #include <cui/core/CuiSender.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 
@@ -63,6 +63,18 @@ CuiSender::reqSetAnimationSpeed(Ctrl::AnimationSpeed speed)
 
     Ctrl::ReqSetAnimationSpeed ev;
     ev.speed = speed;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqSetBuddyRollSettings(const Ctrl::BuddyRollSettings& settings)
+{
+    LOG_TRACE("CuiSender::reqSetBuddyRollSettings()");
+
+    Ctrl::ReqSetBuddyRollSettings ev;
+    ev.settings = settings;
     Gen::EventManager::instance().publish(ev);
 }
 
@@ -214,6 +226,37 @@ CuiSender::reqTerminate()
     LOG_TRACE("CuiSender::reqTerminate()");
 
     Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqReadyForRoll()
+{
+    LOG_TRACE("CuiSender::reqReadyForRoll()");
+
+    Gen::EventManager::instance().publish(Ctrl::ReqReadyForRoll{});
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqSetPaused(Ctrl::PauseKind kind, bool paused)
+{
+    LOG_TRACE("CuiSender::reqSetPaused()");
+
+    Ctrl::ReqSetPaused ev;
+    ev.kind   = kind;
+    ev.paused = paused;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+CuiSender::reqUserActive()
+{
+    Gen::EventManager::instance().publish(Ctrl::ReqUserActive{});
 }
 
 //----------------------------------------------------------------

@@ -8,7 +8,7 @@
 
 #include <cui/bases/PanelBase.h>
 #include <cui/layouts/LayoutCrapsScreen.h>
-#include <controller/RollHistoryFormat.h>
+#include <controller/configuration/RollHistoryFormat.h>
 #include <cui/core/RollLog.h>
 
 namespace Cui

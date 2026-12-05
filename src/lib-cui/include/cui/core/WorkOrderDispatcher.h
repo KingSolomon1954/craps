@@ -47,7 +47,7 @@ private:
     void process(const Ctrl::UslPassLineWinner& ev);
     void process(const Ctrl::UslNewShooter& ev);
     void process(const Ctrl::UslBettingOpened& ev);
-//  void process(const Ctrl::UslCountdownRollDice& ev);
+    void process(const Ctrl::UslAutoRollTimer& ev);
     
     void process(const Ctrl::UslBetMade& ev);
     void process(const Ctrl::UslBetResolved& ev);

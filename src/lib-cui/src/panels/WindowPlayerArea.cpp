@@ -7,7 +7,7 @@
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/layouts/LayoutCrapsScreen.h>
 #include <cui/core/CuiUtils.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <gen/ErrorPass.h>
 
 using namespace Cui;

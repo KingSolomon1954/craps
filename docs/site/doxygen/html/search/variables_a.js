@@ -18,8 +18,9 @@ var searchData=
   ['leftbar_15',['leftBar',['../structCui_1_1StatsLine.html#a34db1f6363f60b0a26491bb14db92499',1,'Cui::StatsLine']]],
   ['leftcol_16',['leftCol',['../structCui_1_1LayoutConsole.html#ad33a593afa13e0b80635897d5668edf1',1,'Cui::LayoutConsole::leftCol'],['../classCui_1_1LayoutCrapsScreen.html#a647f83d20449bb11f933a2a46b19d42c',1,'Cui::LayoutCrapsScreen::leftCol']]],
   ['length_17',['length',['../structCtrl_1_1UslRecordBroken.html#a8260dd63775ab1fa1775af6704df6adb',1,'Ctrl::UslRecordBroken::length'],['../structCraps_1_1RecordBroken.html#a7aeaf8212e9211d1d892dc6a2b01b966',1,'Craps::RecordBroken::length']]],
-  ['limits_18',['limits',['../structCtrl_1_1AutoOdds_1_1Candidate.html#a6595a0f9151cb2da824d7c027ee3de31',1,'Ctrl::AutoOdds::Candidate']]],
-  ['livenextroll_19',['liveNextRoll',['../structCtrl_1_1CrapsReaders_1_1FlagLook.html#aa760c50affbeb26721334737a83d65c2',1,'Ctrl::CrapsReaders::FlagLook']]],
-  ['lose_20',['lose',['../structCraps_1_1DecisionRecord.html#ac0fe2134c0417dc8b32a15d1df040d30',1,'Craps::DecisionRecord::lose'],['../structCraps_1_1PointCounts.html#a5949d8bd76635410574e06a45a006ea8',1,'Craps::PointCounts::lose']]],
-  ['losses_21',['losses',['../structCraps_1_1BetOutcomeStats.html#a11c25222a671b38241a8acec31209251',1,'Craps::BetOutcomeStats::losses'],['../structCraps_1_1WinLossCounts.html#aa78f94de8dc5f08726b3cc11ef68c3ed',1,'Craps::WinLossCounts::losses']]]
+  ['limits_18',['limits',['../structCtrl_1_1AutoOdds_1_1Candidate.html#a6595a0f9151cb2da824d7c027ee3de31',1,'Ctrl::AutoOdds::Candidate::limits'],['../classCtrl_1_1Strategy.html#adab29f728f17a4ecf53637a7e40924b3',1,'Ctrl::Strategy::limits']]],
+  ['limitsfor_19',['limitsFor',['../structCtrl_1_1BuddyContext.html#a767ce583fdb164f94f0cae3f9fac1e61',1,'Ctrl::BuddyContext']]],
+  ['livenextroll_20',['liveNextRoll',['../structCtrl_1_1CrapsReaders_1_1FlagLook.html#aa760c50affbeb26721334737a83d65c2',1,'Ctrl::CrapsReaders::FlagLook']]],
+  ['lose_21',['lose',['../structCraps_1_1DecisionRecord.html#ac0fe2134c0417dc8b32a15d1df040d30',1,'Craps::DecisionRecord::lose'],['../structCraps_1_1PointCounts.html#a5949d8bd76635410574e06a45a006ea8',1,'Craps::PointCounts::lose']]],
+  ['losses_22',['losses',['../structCraps_1_1BetOutcomeStats.html#a11c25222a671b38241a8acec31209251',1,'Craps::BetOutcomeStats::losses'],['../structCraps_1_1WinLossCounts.html#aa78f94de8dc5f08726b3cc11ef68c3ed',1,'Craps::WinLossCounts::losses']]]
 ];

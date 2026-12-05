@@ -7,7 +7,7 @@
 #pragma once
 
 #include <cui/core/CuiStructs.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
 #include <ncurses.h>

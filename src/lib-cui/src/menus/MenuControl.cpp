@@ -8,8 +8,11 @@
 #include <cui/menus/MenuConfigure.h>
 #include <cui/menus/MenuPlayers.h>
 #include <cui/menus/MenuTable.h>
+#include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
+#include <cui/core/CuiSender.h>
 #include <cui/core/CuiUtils.h>
+#include <cui/panels/WindowMessageArea.h>
 #include <gen/Logger.h>
 
 using namespace Cui;
@@ -47,10 +50,11 @@ MenuControl::instance()
 // 3  │ [c] Configure         │
 // 4  │ [p] Players           │
 // 5  │ [t] Tables            │
-// 6  │ [a] Pause             │
-// 7  │ [r] Resume            │
-// 8  │ [. or esc] Back       │
-// 9  └───────────────────────┘
+// 6  │ [b] Buddies           │
+// 7  │ [a] Pause             │
+// 8  │ [r] Resume            │
+// 9  │ [. or esc] Back       │
+// 10 └───────────────────────┘
 //
 void
 MenuControl::fillWindow()
@@ -66,9 +70,10 @@ MenuControl::fillWindow()
     mvwaddstr(pWin_,  3, 2, "[c] Configure");
     mvwaddstr(pWin_,  4, 2, "[p] Players");
     mvwaddstr(pWin_,  5, 2, "[t] Tables");
-    mvwaddstr(pWin_,  6, 2, "[a] Pause");
-    mvwaddstr(pWin_,  7, 2, "[r] Resume");
-    mvwaddstr(pWin_,  8, 2, "[. or esc] Back");
+    mvwaddstr(pWin_,  6, 2, "[b] Buddies");
+    mvwaddstr(pWin_,  7, 2, "[a] Pause");
+    mvwaddstr(pWin_,  8, 2, "[r] Resume");
+    mvwaddstr(pWin_,  9, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -128,6 +133,7 @@ MenuControl::handleKey(int ch)
     case 'c': doConfigure();    break;
     case 'p': doPlayers();      break;
     case 't': doTables();       break;
+    case 'b': doBuddies();      break;
     case 'a': doPause();        break;
     case 'r': doResume();       break;
     case '.':
@@ -164,8 +170,21 @@ MenuControl::doTables()
 //----------------------------------------------------------------
 
 void
+MenuControl::doBuddies()
+{
+    (void) OperationManager::instance().playerOperation(
+        OperationManager::PlayerOp::BuddyPlays);
+}
+
+//----------------------------------------------------------------
+
+void
 MenuControl::doPause()
 {
+    CuiSender::instance().reqSetPaused(Ctrl::PauseKind::User, true);
+    WindowMessageArea::instance().post(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+        .plain("Buddy rolls paused. Use Control, Resume to go on"));
+    back();
 }
 
 //----------------------------------------------------------------
@@ -173,6 +192,10 @@ MenuControl::doPause()
 void
 MenuControl::doResume()
 {
+    CuiSender::instance().reqSetPaused(Ctrl::PauseKind::User, false);
+    WindowMessageArea::instance().post(Ctrl::GameMessage(Ctrl::MessageCategory::Feedback)
+        .plain("Buddy rolls resumed"));
+    back();
 }
 
 //----------------------------------------------------------------

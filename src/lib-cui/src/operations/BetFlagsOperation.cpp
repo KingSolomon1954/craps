@@ -7,7 +7,7 @@
 #include <cui/operations/BetFlagsOperation.h>
 #include <cui/core/CuiSender.h>
 #include <cui/managers/SurfaceManager.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <cctype>
 
 using namespace Cui;

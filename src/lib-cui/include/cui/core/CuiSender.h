@@ -9,7 +9,7 @@
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <craps/CrapsTypes.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 
 namespace Cui {
 
@@ -26,6 +26,9 @@ public:
     /// @name Modifiers
     /// @{
     void reqTerminate();
+    void reqReadyForRoll();                      ///< Dice landed, table at rest
+    void reqSetPaused(Ctrl::PauseKind kind, bool paused);
+    void reqUserActive();                        ///< A key was pressed
     Ctrl::CorrelationId reqSwitchPlayer(const Craps::PlayerId& playerId);
     Ctrl::CorrelationId reqSwitchTable(const Craps::TableId& tableId,
                                        bool buddiesFollow);
@@ -36,6 +39,7 @@ public:
                                         const std::string& description = "");
     void reqRollDice();
     void reqSetAnimationSpeed(Ctrl::AnimationSpeed speed);
+    void reqSetBuddyRollSettings(const Ctrl::BuddyRollSettings& settings);
     void reqSetRollHistoryFormat(Ctrl::RollHistoryFormat format);
     Ctrl::CorrelationId reqMakeBet(const Craps::PlayerId& playerId,
                                    BetName betName,

@@ -16,14 +16,20 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### The user-guide placeholders.
-
 ### Packaging for Release
+- undo conditional YAML reading
+- reset YAML to baseline
 
-### Implement Buddy Automation
+### PlayerOperations.h needs separators
 
 ## Done
 
+(Done) Reorganized lib-controlller directories\
+(Done) Refactored StringUtils\
+(Done) Refactored StringUtils\
+(Done) Merged BuddyAutomationSpec.md into design-doc\
+(Done) Filled out user-guide placeholders\
+(Done) Implemented Buddy Automation and betting\
 (Done) Removed manpage. User-guide overtakes it\
 (Done) Implemented basic Help feature. Point to user-guide\
 (Done) Migrated cui.txt into design-doc. Delete cui.txt\

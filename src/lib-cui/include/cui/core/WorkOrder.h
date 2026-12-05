@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <ncurses.h>
 
 namespace Cui {
@@ -53,7 +53,7 @@ using GameEvent = std::variant<
     Ctrl::UslPassLineWinner,
     Ctrl::UslNewShooter,
     Ctrl::UslBettingOpened,
-//  Ctrl::UslCountdownRollDice,      // not yet implemented
+    Ctrl::UslAutoRollTimer,
     
     Ctrl::UslBetMade,
     Ctrl::UslBetResolved,

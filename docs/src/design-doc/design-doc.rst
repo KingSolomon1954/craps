@@ -229,6 +229,37 @@ the players' preferences, undo history and configuration.
 The Controller knows nothing of the screen. It does not call the View. It
 answers with events.
 
+Source Layout
+-------------
+
+The headers are under ``include/controller`` and the sources under ``src``,
+with the same three folders in each, and the unit tests under ``utest``.
+Includes name the folder, for example ``<controller/core/EventHandler.h>``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Folder
+     - What is in it
+   * - ``core``
+     - The running game: ``EventHandler``, ``GameEvents``, ``GameMain``,
+       ``Gbl``, ``CrapsReaders``, the player and table managers and their
+       manifests, ``PlayerPrefs``, undo, ``BetFlags``, and the plain data
+       passed to the View.
+   * - ``configuration``
+     - Settings and startup: ``ConfigManager`` with its layer loaders,
+       ``ConfigSeed``, ``StartChoices``, ``UserState``, ``YamlFile``, and the
+       setting types such as ``AnimationSpeed`` and ``BuddyRollSettings``.
+   * - ``automation``
+     - Bets and rolls that happen without a keystroke: ``BetSpec`` and
+       ``BetExecutor``, ``QuickBets``, ``AutoOdds``, ``LastFill``, the buddy
+       ``Strategy``, ``BuddyBrain`` and ``BuddyRunner``, and the automatic
+       roller.
+
+The folders sort the files. They do not layer them: a file in ``automation``
+uses ``core`` to reach the game, and ``core`` starts the automation.
+
 Controller CRC Cards
 --------------------
 
@@ -292,6 +323,11 @@ Bet Automation
 --------------
 
 .. include:: features/BetAutomation.inc
+
+Buddy Automation
+----------------
+
+.. include:: features/BuddyAutomation.inc
 
 Bet Flags
 ---------

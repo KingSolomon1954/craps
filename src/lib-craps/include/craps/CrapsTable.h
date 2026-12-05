@@ -222,6 +222,7 @@ private:
     bool evaluateBets();
     void dispenseResults();
     void trimTableBets();
+    void announceTravelingBets() const;
     void clearDrl();
     bool evalOneBet(CrapsBet& bet);
 

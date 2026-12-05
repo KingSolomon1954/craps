@@ -7,7 +7,7 @@
 #pragma once
 
 #include <cui/operations/Operation.h>
-#include <controller/GameEvents.h>
+#include <controller/core/GameEvents.h>
 #include <craps/EnumBetName.h>
 
 namespace Cui {

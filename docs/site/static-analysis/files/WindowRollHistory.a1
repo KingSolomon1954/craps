@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="8020755583957099348">
+<analyzerinfo hash="17498959637497035902">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="COLOR_PAIR"/>
     <functioncall functionName="CharLimit"/>

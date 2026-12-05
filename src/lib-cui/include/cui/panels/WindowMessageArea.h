@@ -8,7 +8,7 @@
 #include <cui/bases/PanelBase.h>
 #include <cui/layouts/LayoutCrapsScreen.h>
 #include <cui/core/MessageLog.h>
-#include <controller/GameMessage.h>
+#include <controller/core/GameMessage.h>
 
 namespace Cui
 {

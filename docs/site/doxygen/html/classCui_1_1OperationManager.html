@@ -115,6 +115,8 @@ Public Types</h2></td></tr>
 , <a class="el" href="#a0d048b4332b71839f28bcd90177eb3d8ab7e6f4708f177cb16ca7fa4c1c57b850">ListBuddies</a>
 , <a class="el" href="#a0d048b4332b71839f28bcd90177eb3d8acc4ad94a53c093268bbec3f96d8d49de">BuddyJoins</a>
 , <a class="el" href="#a0d048b4332b71839f28bcd90177eb3d8a0a15c7ebdb469586619f8e177d0bd755">BuddyLeaves</a>
+, <br />
+&#160;&#160;<a class="el" href="#a0d048b4332b71839f28bcd90177eb3d8a178525156e22178dfd955e22c2bd2a32">BuddyPlays</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a0d048b4332b71839f28bcd90177eb3d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player operations on <a class="el" href="classCui_1_1MenuPlayers.html" title="Display choices for game control and configuration.">MenuPlayers</a>.  <a href="#a0d048b4332b71839f28bcd90177eb3d8">More...</a><br /></td></tr>
@@ -156,6 +158,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a572617eaebd3e3dc052a5c289461d9be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75fcc1d84290db3bc4c9e72e991fd6e9" id="r_a75fcc1d84290db3bc4c9e72e991fd6e9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75fcc1d84290db3bc4c9e72e991fd6e9">chooseAnimationSpeed</a> ()</td></tr>
 <tr class="separator:a75fcc1d84290db3bc4c9e72e991fd6e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63102d6918345e9fb953a9099e6758d5" id="r_a63102d6918345e9fb953a9099e6758d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63102d6918345e9fb953a9099e6758d5">configureBuddyRolls</a> ()</td></tr>
+<tr class="separator:a63102d6918345e9fb953a9099e6758d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a81e7ecc4b557b5d2e023e5c56105a431" id="r_a81e7ecc4b557b5d2e023e5c56105a431"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81e7ecc4b557b5d2e023e5c56105a431">chooseRollHistoryFormat</a> ()</td></tr>
 <tr class="separator:a81e7ecc4b557b5d2e023e5c56105a431"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60835b85a1963a40d5be7c7d633d24d7" id="r_a60835b85a1963a40d5be7c7d633d24d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60835b85a1963a40d5be7c7d633d24d7">confirmQuit</a> ()</td></tr>
@@ -273,6 +277,8 @@ Friends</h2></td></tr>
 <tr><td class="fieldname"><a id="a0d048b4332b71839f28bcd90177eb3d8acc4ad94a53c093268bbec3f96d8d49de" name="a0d048b4332b71839f28bcd90177eb3d8acc4ad94a53c093268bbec3f96d8d49de"></a>BuddyJoins&#160;</td><td class="fielddoc"><p>A buddy sits at the table. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a0d048b4332b71839f28bcd90177eb3d8a0a15c7ebdb469586619f8e177d0bd755" name="a0d048b4332b71839f28bcd90177eb3d8a0a15c7ebdb469586619f8e177d0bd755"></a>BuddyLeaves&#160;</td><td class="fielddoc"><p>A buddy leaves the table. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0d048b4332b71839f28bcd90177eb3d8a178525156e22178dfd955e22c2bd2a32" name="a0d048b4332b71839f28bcd90177eb3d8a178525156e22178dfd955e22c2bd2a32"></a>BuddyPlays&#160;</td><td class="fielddoc"><p>A buddy starts or stops betting. </p>
 </td></tr>
 </table>
 
@@ -488,6 +494,23 @@ Friends</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void OperationManager::clearAutoOddsStatus </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a63102d6918345e9fb953a9099e6758d5" name="a63102d6918345e9fb953a9099e6758d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63102d6918345e9fb953a9099e6758d5">&#9670;&#160;</a></span>configureBuddyRolls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OperationManager::configureBuddyRolls </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1100,7 +1123,7 @@ Friends</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 2 2026 18:46:56 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated on Sat Dec 5 2026 02:40:01 for RoyalCraps by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
 </small></address>
 </div><!-- doc-content -->
 </body>

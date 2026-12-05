@@ -12,8 +12,8 @@
 #include <cui/managers/SurfaceManager.h>
 #include <cui/screens/ScreenCrapsTable.h>
 #include <cui/layouts/LayoutConsole.h>
-#include <controller/CrapsReaders.h>
-#include <controller/Globals.h>
+#include <controller/core/CrapsReaders.h>
+#include <controller/core/Globals.h>
 #include <cstdio>
 #include <cstdlib>
 #include <locale.h>

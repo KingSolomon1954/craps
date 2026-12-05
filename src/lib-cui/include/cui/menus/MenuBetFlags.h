@@ -8,7 +8,7 @@
 
 #include <cui/bases/MenuBase.h>
 #include <cui/core/CuiStructs.h>
-#include <controller/BetFlags.h>
+#include <controller/core/BetFlags.h>
 #include <string>
 #include <vector>
 

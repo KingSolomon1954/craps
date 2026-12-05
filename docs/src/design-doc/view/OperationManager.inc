@@ -136,6 +136,9 @@ Operations
        ``DeletePlayerOperation``, ``BuddyJoinsOperation``,
        ``BuddyLeavesOperation``
      - ``MenuPlayers``. See :ref:`Players and Buddies`.
+   * - ``BuddyPlaysOperation``
+     - ``MenuControl``, *Buddies*: switches a buddy at the table between
+       playing and watching.
    * - ``ListTablesOperation``, ``SwitchTableOperation``
      - ``MenuTable``. See :ref:`Table Switching`.
    * - ``BuddyFollowOperation``, ``AnimationSpeedOperation``,

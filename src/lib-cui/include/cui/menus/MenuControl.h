@@ -34,7 +34,7 @@ public:
     
 private:
     WindowPosition   winPos_{};
-    const WindowSize winSize_ = {10, 25};  // rows, cols
+    const WindowSize winSize_ = {11, 25};  // rows, cols
 
 private:
     MenuControl();  // Private ctor
@@ -42,6 +42,7 @@ private:
     void doConfigure();
     void doPlayers();
     void doTables();
+    void doBuddies();
     void doPause();
     void doResume();
     void back();

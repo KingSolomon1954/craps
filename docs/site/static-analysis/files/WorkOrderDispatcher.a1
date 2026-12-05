@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="6939416856549322556">
+<analyzerinfo hash="11199048732066159355">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="LOG_DEBUG"/>
     <functioncall functionName="LOG_TRACE"/>
@@ -15,6 +15,7 @@
     <functioncall functionName="RspSwitchPlayer"/>
     <functioncall functionName="RspSwitchTable"/>
     <functioncall functionName="RspUndoBet"/>
+    <functioncall functionName="UslAutoRollTimer"/>
     <functioncall functionName="UslBettingClosed"/>
     <functioncall functionName="UslDiceNewValue"/>
     <functioncall functionName="UslDiceThrowStart"/>
@@ -35,6 +36,7 @@
     <functioncall functionName="move"/>
     <functioncall functionName="now"/>
     <functioncall functionName="onAutoOddsApplied"/>
+    <functioncall functionName="onAutoRollTimer"/>
     <functioncall functionName="onBetChanged"/>
     <functioncall functionName="onBetMade"/>
     <functioncall functionName="onBetRemoved"/>
@@ -82,6 +84,7 @@
     <functioncall functionName="refreshRoster"/>
     <functioncall functionName="releaseHeldEvents"/>
     <functioncall functionName="reload"/>
+    <functioncall functionName="reqReadyForRoll"/>
     <functioncall functionName="run"/>
     <functioncall functionName="setSurface"/>
     <functioncall functionName="shortInfo"/>

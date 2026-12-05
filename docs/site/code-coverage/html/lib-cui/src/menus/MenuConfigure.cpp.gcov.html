@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">72</td>
+            <td class="headerCovTableEntry">73</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-02 07:45:23</td>
+            <td class="headerValue">2026-12-05 02:30:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -107,9 +107,9 @@
 <a name="45"><span class="lineNum">      45 </span>            : // 3  │ [f] Format Roll History │</a>
 <a name="46"><span class="lineNum">      46 </span>            : // 4  │ [q] QuickBets           │</a>
 <a name="47"><span class="lineNum">      47 </span>            : // 5  │ [a] AutoOdds            │</a>
-<a name="48"><span class="lineNum">      48 </span>            : // 6  │ [t] Timed Rolls         │</a>
-<a name="49"><span class="lineNum">      49 </span>            : // 7  │ [s] Animation Speed     │</a>
-<a name="50"><span class="lineNum">      50 </span>            : // 8  │ [b] Buddies Follow      │</a>
+<a name="48"><span class="lineNum">      48 </span>            : // 6  │ [s] Animation Speed     │</a>
+<a name="49"><span class="lineNum">      49 </span>            : // 7  │ [b] Buddies Follow      │</a>
+<a name="50"><span class="lineNum">      50 </span>            : // 8  │ [r] Buddy Rolls         │</a>
 <a name="51"><span class="lineNum">      51 </span>            : // 9  │ [. or esc] Back         │</a>
 <a name="52"><span class="lineNum">      52 </span>            : // 10 └─────────────────────────┘</a>
 <a name="53"><span class="lineNum">      53 </span>            : //</a>
@@ -127,9 +127,9 @@
 <a name="65"><span class="lineNum">      65 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 3, 2, &quot;[f] Format Roll History&quot;);</span></a>
 <a name="66"><span class="lineNum">      66 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 4, 2, &quot;[q] QuickBets&quot;);</span></a>
 <a name="67"><span class="lineNum">      67 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 5, 2, &quot;[a] AutoOdds&quot;);</span></a>
-<a name="68"><span class="lineNum">      68 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 6, 2, &quot;[t] Timed Rolls&quot;);</span></a>
-<a name="69"><span class="lineNum">      69 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 7, 2, &quot;[s] Animation Speed&quot;);</span></a>
-<a name="70"><span class="lineNum">      70 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 8, 2, &quot;[b] Buddies Follow&quot;);</span></a>
+<a name="68"><span class="lineNum">      68 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 6, 2, &quot;[s] Animation Speed&quot;);</span></a>
+<a name="69"><span class="lineNum">      69 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 7, 2, &quot;[b] Buddies Follow&quot;);</span></a>
+<a name="70"><span class="lineNum">      70 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 8, 2, &quot;[r] Buddy Rolls&quot;);</span></a>
 <a name="71"><span class="lineNum">      71 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 9, 2, &quot;[. or esc] Back&quot;);</span></a>
 <a name="72"><span class="lineNum">      72 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="73"><span class="lineNum">      73 </span>            : </a>
@@ -192,9 +192,9 @@
 <a name="130"><span class="lineNum">     130 </span><span class="lineNoCov">          0 :     case 'f': doFormatRollHistory(); break;</span></a>
 <a name="131"><span class="lineNum">     131 </span><span class="lineNoCov">          0 :     case 'q': doQuickBets();         break;</span></a>
 <a name="132"><span class="lineNum">     132 </span><span class="lineNoCov">          0 :     case 'a': doAutoBets();          break;</span></a>
-<a name="133"><span class="lineNum">     133 </span><span class="lineNoCov">          0 :     case 't': doTimedRolls();        break;</span></a>
-<a name="134"><span class="lineNum">     134 </span><span class="lineNoCov">          0 :     case 's': doAnimationSpeed();    break;</span></a>
-<a name="135"><span class="lineNum">     135 </span><span class="lineNoCov">          0 :     case 'b': doBuddiesFollow();     break;</span></a>
+<a name="133"><span class="lineNum">     133 </span><span class="lineNoCov">          0 :     case 's': doAnimationSpeed();    break;</span></a>
+<a name="134"><span class="lineNum">     134 </span><span class="lineNoCov">          0 :     case 'b': doBuddiesFollow();     break;</span></a>
+<a name="135"><span class="lineNum">     135 </span><span class="lineNoCov">          0 :     case 'r': doBuddyRolls();        break;</span></a>
 <a name="136"><span class="lineNum">     136 </span><span class="lineNoCov">          0 :     case '.':</span></a>
 <a name="137"><span class="lineNum">     137 </span><span class="lineNoCov">          0 :     case 27 : back();                break;</span></a>
 <a name="138"><span class="lineNum">     138 </span><span class="lineNoCov">          0 :     default : handled = false;       break;</span></a>
@@ -229,17 +229,17 @@
 <a name="167"><span class="lineNum">     167 </span>            : //----------------------------------------------------------------</a>
 <a name="168"><span class="lineNum">     168 </span>            : </a>
 <a name="169"><span class="lineNum">     169 </span>            : void</a>
-<a name="170"><span class="lineNum">     170 </span><span class="lineNoCov">          0 : MenuConfigure::doTimedRolls()</span></a>
+<a name="170"><span class="lineNum">     170 </span><span class="lineNoCov">          0 : MenuConfigure::doBuddiesFollow()</span></a>
 <a name="171"><span class="lineNum">     171 </span>            : {</a>
-<a name="172"><span class="lineNum">     172 </span>            :     // TODO</a>
+<a name="172"><span class="lineNum">     172 </span><span class="lineNoCov">          0 :     OperationManager::instance().chooseBuddyFollow();</span></a>
 <a name="173"><span class="lineNum">     173 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="174"><span class="lineNum">     174 </span>            : </a>
 <a name="175"><span class="lineNum">     175 </span>            : //----------------------------------------------------------------</a>
 <a name="176"><span class="lineNum">     176 </span>            : </a>
 <a name="177"><span class="lineNum">     177 </span>            : void</a>
-<a name="178"><span class="lineNum">     178 </span><span class="lineNoCov">          0 : MenuConfigure::doBuddiesFollow()</span></a>
+<a name="178"><span class="lineNum">     178 </span><span class="lineNoCov">          0 : MenuConfigure::doBuddyRolls()</span></a>
 <a name="179"><span class="lineNum">     179 </span>            : {</a>
-<a name="180"><span class="lineNum">     180 </span><span class="lineNoCov">          0 :     OperationManager::instance().chooseBuddyFollow();</span></a>
+<a name="180"><span class="lineNum">     180 </span><span class="lineNoCov">          0 :     OperationManager::instance().configureBuddyRolls();</span></a>
 <a name="181"><span class="lineNum">     181 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="182"><span class="lineNum">     182 </span>            : </a>
 <a name="183"><span class="lineNum">     183 </span>            : //----------------------------------------------------------------</a>

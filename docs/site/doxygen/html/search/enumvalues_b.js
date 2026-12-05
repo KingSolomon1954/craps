@@ -1,16 +1,13 @@
 var searchData=
 [
-  ['networkerror_0',['NetworkError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda47423b8444592efbe331550c5620e821',1,'Gen::ErrorPass']]],
-  ['no_1',['No',['../classCui_1_1SurfaceBase.html#a7f75a3772a01583c63e4a264d0ad3666abafd7322c6e97d25b6299b5d6fe8920b',1,'Cui::SurfaceBase']]],
-  ['none_2',['None',['../classCui_1_1DialogMessage.html#af5b787ee277db064a60404f63c0d6e74a6adf97f83acf6453d4a6a4b1070f3754',1,'Cui::DialogMessage::None'],['../namespaceCtrl_1_1BetFlags.html#a3dfd8a5341aca3e0ab87b2515d544037a6adf97f83acf6453d4a6a4b1070f3754',1,'Ctrl::BetFlags::None'],['../namespaceCraps.html#a8225908f296dc4dc081658ef9978ca06a6adf97f83acf6453d4a6a4b1070f3754',1,'Craps::None']]],
-  ['nopermissionerror_3',['NoPermissionError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdae9404dd96a155a17df17f9731e1fb058',1,'Gen::ErrorPass']]],
-  ['normal_4',['Normal',['../namespaceCtrl.html#a93fe16d4cffeb6d0f078fae61957ff1ca960b44c579bc2f6818d2daaf9e4c16f0',1,'Ctrl']]],
-  ['note_5',['Note',['../structCui_1_1StatsLine.html#a9fec33755708184d3fb1378e2911a76fa3b0649c72650c313a357338dcdfb64ec',1,'Cui::StatsLine']]],
-  ['notfounderror_6',['NotFoundError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdaf0898994338172ae40f4f901ab9b1b43',1,'Gen::ErrorPass']]],
-  ['notimplementederror_7',['NotImplementedError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda690828c56588cbc0b71528e5e0389a96',1,'Gen::ErrorPass']]],
-  ['notworking_8',['NotWorking',['../namespaceCtrl_1_1BetFlags.html#a3286a15c9036eaadf2b45dbef95988dfa4ef163ffccbcd278c86abc12ea1d5a2a',1,'Ctrl::BetFlags']]],
-  ['notworkingnextroll_9',['NotWorkingNextRoll',['../namespaceCtrl_1_1BetFlags.html#a3286a15c9036eaadf2b45dbef95988dfacb0048d869d61b713b2870065296d17e',1,'Ctrl::BetFlags']]],
-  ['nullpointererror_10',['NullPointerError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda8518d1afc0e42bc1d38ed395cb258b9a',1,'Gen::ErrorPass']]],
-  ['nullvalueerror_11',['NullValueError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cdaf904db9195ece10a6e8880d9715368da',1,'Gen::ErrorPass']]],
-  ['numberrun_12',['NumberRun',['../namespaceCraps.html#a6d61b8a0c224dec6ef11be2dea4870e0a287fac17db07bae944f43a32d10acabe',1,'Craps']]]
+  ['major_0',['Major',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aa3b329734e45b57e60f3df64c2cf412a9',1,'Gen::ErrorPass']]],
+  ['menu_1',['Menu',['../namespaceCui.html#a51c160f309688c51ff594f45a456406fab61541208db7fa7dba42c85224405911',1,'Cui']]],
+  ['messagebrand_2',['MessageBrand',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aa8824300dd02f4e95d412cc0ec4ba6d6c',1,'Cui']]],
+  ['messagehighlight_3',['MessageHighlight',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aa960ed9af625ec9356651bd28f8059f92',1,'Cui']]],
+  ['messageinfo_4',['MessageInfo',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aac28d5a93ac1f82ef3c41999d7c3b00b7',1,'Cui']]],
+  ['messagelose_5',['MessageLose',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aab74af6df629626fbc7653f0c49307ce5',1,'Cui']]],
+  ['messagewin_6',['MessageWin',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aa72fe612bacba67a0a3704750d7a31c2e',1,'Cui']]],
+  ['milestone_7',['Milestone',['../namespaceCtrl.html#acf9b33888bd51116e65a09db0bbb6e19ae9c626b8a8b62de7562dfbf51a576ae5',1,'Ctrl']]],
+  ['minor_8',['Minor',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aa6fed0c378a4b4e8c1e7dc5c16dabb388',1,'Gen::ErrorPass']]],
+  ['model_9',['Model',['../namespaceCtrl.html#aba82d930285c670ac7c9f2feaa2759d8aa559b87068921eec05086ce5485e9784',1,'Ctrl']]]
 ];

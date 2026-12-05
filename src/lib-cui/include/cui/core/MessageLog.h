@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <controller/GameMessage.h>
+#include <controller/core/GameMessage.h>
 #include <cstddef>
 #include <deque>
 #include <vector>

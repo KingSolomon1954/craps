@@ -42,9 +42,9 @@ private:
     void doFormatRollHistory();
     void doQuickBets();
     void doAutoBets();
-    void doTimedRolls();
     void doAnimationSpeed();
     void doBuddiesFollow();
+    void doBuddyRolls();
     void back();
 };
 

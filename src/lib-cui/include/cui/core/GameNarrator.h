@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include <controller/GameEvents.h>
-#include <controller/GameMessage.h>
+#include <controller/core/GameEvents.h>
+#include <controller/core/GameMessage.h>
 #include <craps/LastRollStats.h>
 #include <functional>
 #include <map>
@@ -108,9 +108,17 @@ private:
     struct GoneBet
     {
         Craps::PlayerId id;
+        Craps::BetId    betId;
         BetName         betName;
         unsigned        pivot;
     };
+    struct MovedBet                 // A Come bet that went to its number
+    {
+        Craps::PlayerId id;
+        BetName         betName;
+        unsigned        pivot;
+    };
+    enum class Outcome { Won, Lost };
     struct BuddyTally
     {
         std::string name;
@@ -129,6 +137,9 @@ private:
     bool                  sevenOut_  = false;
     std::vector<Result>   results_;                // in order first seen
     std::vector<GoneBet>  gone_;                   // taken by the table
+    std::vector<MovedBet> moved_;                  // Come bets that traveled
+    std::map<Craps::BetId, unsigned> pivots_;      // last pivot seen per bet
+    std::map<Craps::BetId, Outcome>  outcomes_;    // this roll's decisions
     std::vector<Ctrl::GameMessage> tableLines_;    // point, seven out, ...
     std::vector<Ctrl::GameMessage> shooterLines_;
     std::vector<Ctrl::GameMessage> recordLines_;   // streaks and records

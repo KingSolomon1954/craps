@@ -8,7 +8,7 @@
 
 #include <cui/bases/MenuBase.h>
 #include <cui/core/CuiStructs.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <craps/EnumBetName.h>
 #include <craps/CrapsTypes.h>
 #include <gen/MoneyUtils.h>

@@ -6,21 +6,25 @@
 
 add_executable(controller-ut
     utest-controller-main.cpp
-    BetExecutorTest.cpp
-    ConfigManagerTest.cpp
-    ConfigSeedTest.cpp
-    StartChoicesTest.cpp
-    LastFillTest.cpp
-    PlayerManagerNameTest.cpp
-    PlayerManifestTest.cpp
-    PlayerPrefsTest.cpp
-    AutoOddsTest.cpp
-    BetFlagsTest.cpp
-    QuickBetsTest.cpp
-    TableManifestTest.cpp
-    UndoManagerTest.cpp
-    UserStateTest.cpp
-    YamlFileTest.cpp
+    automation/BetExecutorTest.cpp
+    configuration/ConfigManagerTest.cpp
+    configuration/ConfigSeedTest.cpp
+    configuration/StartChoicesTest.cpp
+    automation/LastFillTest.cpp
+    core/PlayerManagerNameTest.cpp
+    core/PlayerManifestTest.cpp
+    core/PlayerPrefsTest.cpp
+    automation/AutoOddsTest.cpp
+    core/BetFlagsTest.cpp
+    automation/AutoRollClockTest.cpp
+    configuration/BuddyRollSettingsTest.cpp
+    automation/BuddyBrainTest.cpp
+    automation/StrategyTest.cpp
+    automation/QuickBetsTest.cpp
+    core/TableManifestTest.cpp
+    core/UndoManagerTest.cpp
+    configuration/UserStateTest.cpp
+    configuration/YamlFileTest.cpp
 )
 
 target_link_libraries(controller-ut

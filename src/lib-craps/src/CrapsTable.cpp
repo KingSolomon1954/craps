@@ -6,8 +6,8 @@
 
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
-#include <controller/GameEvents.h>
-#include <controller/Globals.h>
+#include <controller/core/GameEvents.h>
+#include <controller/core/Globals.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <fmt/format.h>
@@ -929,6 +929,7 @@ CrapsTable::resolveBets()
     }
     dispenseResults();
     trimTableBets();
+    announceTravelingBets();
     clearDrl();
     clearOneRollFlags();    // They were for the roll that just happened
 
@@ -1170,6 +1171,25 @@ CrapsTable::trimTableBets()
             {
                 break;
             }
+        }
+    }
+}
+
+//----------------------------------------------------------------
+//
+// A Come or Don't Come bet that was given its number this roll has moved
+// out of the Come box. Say so, since nothing else does.
+//
+void
+CrapsTable::announceTravelingBets() const
+{
+    for (const auto& dr : drl_)
+    {
+        if (dr.pivotAssigned && !dr.removeBet && dr.pBet != nullptr &&
+            (dr.pBet->betName() == BetName::Come ||
+             dr.pBet->betName() == BetName::DontCome))
+        {
+            sendEventBetChanged(*dr.pBet);
         }
     }
 }

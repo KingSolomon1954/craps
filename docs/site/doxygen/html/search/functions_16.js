@@ -8,11 +8,12 @@ var searchData=
   ['whendecided_5',['whenDecided',['../classCraps_1_1CrapsBet.html#a1f93a34a0606818da1994997626244e4',1,'Craps::CrapsBet']]],
   ['win_6',['win',['../structCtrl_1_1GameMessage.html#a10b72d2aaebfe0383b3383889f02fc7d',1,'Ctrl::GameMessage']]],
   ['withdraw_7',['withdraw',['../classCraps_1_1Bank.html#a464811b3b98bb0f0a9fe379ad00183cb',1,'Craps::Bank']]],
-  ['workorderdispatcher_8',['WorkOrderDispatcher',['../classCui_1_1WorkOrderDispatcher.html#a25aa6a457a9c5cb7741c3cb90e9e944d',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher()=default'],['../classCui_1_1WorkOrderDispatcher.html#afbc4826020c7e5debe02eae9f3ab023c',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(const WorkOrderDispatcher &amp;)=delete'],['../classCui_1_1WorkOrderDispatcher.html#a57ca0aa927fbd8dea588758ce88af1fb',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(WorkOrderDispatcher &amp;&amp;)=delete']]],
-  ['wrap_9',['wrap',['../classCui_1_1MessageLog.html#a547d8fe33a0afe2e670bad06fa7cd04e',1,'Cui::MessageLog::wrap()'],['../namespaceCui_1_1StatsFormat.html#a101c9b1490cd60ed3d9cc2852fa59ea2',1,'Cui::StatsFormat::wrap()']]],
-  ['wrapformattedstring_10',['wrapFormattedString',['../classGen_1_1StringUtils.html#a9433c709c165ffa3e9c22130f9f8137b',1,'Gen::StringUtils']]],
-  ['wrapformattedstrings_11',['wrapFormattedStrings',['../classGen_1_1StringUtils.html#a4dc1e4e468fccf20e4f404596a2e642e',1,'Gen::StringUtils']]],
-  ['wrapline_12',['wrapLine',['../classGen_1_1StringUtils.html#a6ee7c85f05a10da9056f35eaf5cb240f',1,'Gen::StringUtils']]],
-  ['wraptext_13',['wrapText',['../classGen_1_1StringUtils.html#aa9642d99ea16daf12fb5745823a1653f',1,'Gen::StringUtils']]],
-  ['wstringwidth_14',['wstringWidth',['../classCui_1_1CuiUtils.html#acc6feba47c18959d17ed6a82a74741f6',1,'Cui::CuiUtils']]]
+  ['withoutwhitespace_8',['withoutWhitespace',['../classGen_1_1StringUtils.html#a2e15fd7644c4b0fcd214be9f4ca95d5d',1,'Gen::StringUtils']]],
+  ['workorderdispatcher_9',['WorkOrderDispatcher',['../classCui_1_1WorkOrderDispatcher.html#a25aa6a457a9c5cb7741c3cb90e9e944d',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher()=default'],['../classCui_1_1WorkOrderDispatcher.html#afbc4826020c7e5debe02eae9f3ab023c',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(const WorkOrderDispatcher &amp;)=delete'],['../classCui_1_1WorkOrderDispatcher.html#a57ca0aa927fbd8dea588758ce88af1fb',1,'Cui::WorkOrderDispatcher::WorkOrderDispatcher(WorkOrderDispatcher &amp;&amp;)=delete']]],
+  ['wrap_10',['wrap',['../classCui_1_1MessageLog.html#a547d8fe33a0afe2e670bad06fa7cd04e',1,'Cui::MessageLog::wrap()'],['../namespaceCui_1_1StatsFormat.html#a101c9b1490cd60ed3d9cc2852fa59ea2',1,'Cui::StatsFormat::wrap()']]],
+  ['wrapformattedstring_11',['wrapFormattedString',['../classGen_1_1StringUtils.html#a9433c709c165ffa3e9c22130f9f8137b',1,'Gen::StringUtils']]],
+  ['wrapformattedstrings_12',['wrapFormattedStrings',['../classGen_1_1StringUtils.html#a4dc1e4e468fccf20e4f404596a2e642e',1,'Gen::StringUtils']]],
+  ['wrapline_13',['wrapLine',['../classGen_1_1StringUtils.html#a6ee7c85f05a10da9056f35eaf5cb240f',1,'Gen::StringUtils']]],
+  ['wraptext_14',['wrapText',['../classGen_1_1StringUtils.html#aa9642d99ea16daf12fb5745823a1653f',1,'Gen::StringUtils']]],
+  ['wstringwidth_15',['wstringWidth',['../classCui_1_1CuiUtils.html#acc6feba47c18959d17ed6a82a74741f6',1,'Cui::CuiUtils']]]
 ];

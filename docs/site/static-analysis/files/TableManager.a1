@@ -1,8 +1,9 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="5784834755024987508">
+<analyzerinfo hash="5462424221543654948">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="CaughtException"/>
     <functioncall functionName="CrapsTable"/>
+    <functioncall functionName="EP_FAIL"/>
     <functioncall functionName="EP_SET"/>
     <functioncall functionName="ExistsError"/>
     <functioncall functionName="Fail"/>

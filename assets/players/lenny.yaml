@@ -1176,3 +1176,19 @@ Player:
 Prefs:
   LastFills:
     []
+  AutoOdds:
+    enabled: false
+    multiples: {}
+  Automation:
+    playing: true
+    plans:
+      - name: Fun
+        bets:
+          - { betName: PassLine, amount: 1u }
+          - { betName: Field, amount: 1u }
+          - { betName: Hardway, pivot: 4, amount: 1u }
+          - { betName: Hardway, pivot: 6, amount: 1u }
+          - { betName: Hardway, pivot: 8, amount: 1u }
+          - { betName: Hardway, pivot: 10, amount: 1u }
+    rules:
+      - { trigger: ComeOut, action: { plan: Fun } }

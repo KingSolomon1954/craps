@@ -10,7 +10,7 @@
 #include <cui/managers/ColorManager.h>
 #include <cui/core/CuiStructs.h>
 #include <cui/core/CuiUtils.h>
-#include <controller/CrapsReaders.h>
+#include <controller/core/CrapsReaders.h>
 #include <gen/Logger.h>
 
 using namespace Cui;

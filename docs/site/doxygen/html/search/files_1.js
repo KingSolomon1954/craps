@@ -17,7 +17,14 @@ var searchData=
   ['betspec_2eh_14',['BetSpec.h',['../BetSpec_8h.html',1,'']]],
   ['betstats_2ecpp_15',['BetStats.cpp',['../BetStats_8cpp.html',1,'']]],
   ['betstats_2eh_16',['BetStats.h',['../BetStats_8h.html',1,'']]],
-  ['buddyfollow_2eh_17',['BuddyFollow.h',['../BuddyFollow_8h.html',1,'']]],
-  ['buildinfo_2ecpp_18',['BuildInfo.cpp',['../BuildInfo_8cpp.html',1,'']]],
-  ['buildinfo_2eh_19',['BuildInfo.h',['../BuildInfo_8h.html',1,'']]]
+  ['buddybrain_2ecpp_17',['BuddyBrain.cpp',['../BuddyBrain_8cpp.html',1,'']]],
+  ['buddybrain_2eh_18',['BuddyBrain.h',['../BuddyBrain_8h.html',1,'']]],
+  ['buddyfollow_2eh_19',['BuddyFollow.h',['../BuddyFollow_8h.html',1,'']]],
+  ['buddyrng_2eh_20',['BuddyRng.h',['../BuddyRng_8h.html',1,'']]],
+  ['buddyrollsettings_2ecpp_21',['BuddyRollSettings.cpp',['../BuddyRollSettings_8cpp.html',1,'']]],
+  ['buddyrollsettings_2eh_22',['BuddyRollSettings.h',['../BuddyRollSettings_8h.html',1,'']]],
+  ['buddyrunner_2ecpp_23',['BuddyRunner.cpp',['../BuddyRunner_8cpp.html',1,'']]],
+  ['buddyrunner_2eh_24',['BuddyRunner.h',['../BuddyRunner_8h.html',1,'']]],
+  ['buildinfo_2ecpp_25',['BuildInfo.cpp',['../BuildInfo_8cpp.html',1,'']]],
+  ['buildinfo_2eh_26',['BuildInfo.h',['../BuildInfo_8h.html',1,'']]]
 ];

@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include <controller/GameEvents.h>
-#include <controller/GameMessage.h>
+#include <controller/core/GameEvents.h>
+#include <controller/core/GameMessage.h>
 #include <cui/bases/SurfaceBase.h>
 #include <cui/dialogs/DialogPicker.h>
 #include <cui/dialogs/DialogTextInput.h>

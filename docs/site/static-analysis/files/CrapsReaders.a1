@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<analyzerinfo hash="8043992401201428244">
+<analyzerinfo hash="16254599355981069263">
   <FileInfo check="CheckUnusedFunctions">
     <functioncall functionName="BetPlan"/>
     <functioncall functionName="Critical"/>
@@ -17,6 +17,7 @@
     <functioncall functionName="betLabel"/>
     <functioncall functionName="betName"/>
     <functioncall functionName="buddyFollow"/>
+    <functioncall functionName="buddyRollSettings"/>
     <functioncall functionName="canTakeFlag"/>
     <functioncall functionName="categoryOf"/>
     <functioncall functionName="clear"/>

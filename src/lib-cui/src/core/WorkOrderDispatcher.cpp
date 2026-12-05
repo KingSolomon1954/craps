@@ -10,6 +10,7 @@
 #include <cui/managers/ColorManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/managers/OperationManager.h>
+#include <cui/core/CuiSender.h>
 #include <cui/panels/WindowAnimation.h>
 #include <cui/panels/WindowHouseBrief.h>
 #include <cui/panels/WindowMessageArea.h>
@@ -17,7 +18,7 @@
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/panels/WindowRollHistory.h>
 #include <cui/panels/WindowTitleBar.h>
-#include <controller/Globals.h>
+#include <controller/core/Globals.h>
 #include <gen/BuildInfo.h>
 #include <gen/Logger.h>
 #include <cassert>
@@ -76,6 +77,7 @@ WorkOrderDispatcher::process(const WorkOrderSurface& wo)
     case SurfaceType::Startup:
         GameNarrator::instance().onStartup(Gbl::pBuildInfo->shortInfo());
         SurfaceManager::instance().draw();
+        CuiSender::instance().reqReadyForRoll();   // Game at rest
         break;
 
     case SurfaceType::PopSurface:
@@ -104,6 +106,7 @@ WorkOrderDispatcher::passesThrough(const WorkOrderEvent& woe)
             return std::is_same_v<T, Ctrl::UslDiceThrowStart> ||
                    std::is_same_v<T, Ctrl::UslDiceNewValue>   || // splits itself
                    std::is_same_v<T, Ctrl::UslBettingClosed>  ||
+                   std::is_same_v<T, Ctrl::UslAutoRollTimer>  ||
                    std::is_same_v<T, Ctrl::RspMakeBet>        ||
                    std::is_same_v<T, Ctrl::RspOddsBet>        ||
                    std::is_same_v<T, Ctrl::RspRemoveBet>      ||
@@ -304,6 +307,20 @@ WorkOrderDispatcher::process(const Ctrl::UslBettingOpened& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslBettingOpened)");
     GameNarrator::instance().onBettingOpened();
+    SurfaceManager::instance().draw();
+
+    // The dice have landed and the results are showing. A buddy shooter's
+    // countdown may begin.
+    CuiSender::instance().reqReadyForRoll();
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::UslAutoRollTimer& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(UslAutoRollTimer)");
+    WindowAnimation::instance().onAutoRollTimer(ev.what, ev.remainingMs);
     SurfaceManager::instance().draw();
 }
 
