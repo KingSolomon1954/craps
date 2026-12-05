@@ -68,6 +68,18 @@ CuiSender::reqSetAnimationSpeed(Ctrl::AnimationSpeed speed)
 
 //----------------------------------------------------------------
 
+void
+CuiSender::reqSetBuddyRollSettings(const Ctrl::BuddyRollSettings& settings)
+{
+    LOG_TRACE("CuiSender::reqSetBuddyRollSettings()");
+
+    Ctrl::ReqSetBuddyRollSettings ev;
+    ev.settings = settings;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
 Ctrl::CorrelationId
 CuiSender::reqRemoveBet(const Craps::PlayerId& playerId,
                         Craps::BetId betId,

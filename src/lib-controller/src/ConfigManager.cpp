@@ -122,6 +122,29 @@ ConfigManager::buddyRollSettings() const
 //----------------------------------------------------------------
 
 void
+ConfigManager::setBuddyRollSettings(const BuddyRollSettings& in)
+{
+    BuddyRollSettings s = in;
+    s.fixRanges();
+
+    auto text = [](double v)
+    {
+        std::string t = std::to_string(v);
+        while (t.size() > 1 && t.back() == '0') t.pop_back();
+        if (t.back() == '.') t.push_back('0');
+        return t;
+    };
+
+    set(LayerNameSession, KeyBuddiesAutomation,  s.automation ? "true" : "false");
+    set(LayerNameSession, KeyBuddiesIdleStop,    s.idleStop   ? "true" : "false");
+    set(LayerNameSession, KeyBuddiesRollDelay,   text(s.rollDelay));
+    set(LayerNameSession, KeyBuddiesRollJitter,  text(s.rollJitter));
+    set(LayerNameSession, KeyBuddiesIdleMinutes, text(s.idleMinutes));
+}
+
+//----------------------------------------------------------------
+
+void
 ConfigManager::setAnimationSpeed(AnimationSpeed speed)
 {
     set(LayerNameSession, KeyAnimationSpeed, toString(speed));

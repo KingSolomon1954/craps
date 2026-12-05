@@ -11,6 +11,7 @@
 #pragma once
 
 #include <controller/AnimationSpeed.h>
+#include <controller/AutoRollClock.h>
 #include <controller/AutoOdds.h>
 #include <controller/BetFlags.h>
 #include <controller/BuddyFollow.h>
@@ -277,6 +278,7 @@ public:
 
     // Settings
     static AnimationSpeed readAnimationSpeed();
+    static BuddyRollSettings readBuddyRollSettings();
     static RollHistoryFormat readRollHistoryFormat();
     
     // QuickBets of the user player, in order. A copy.

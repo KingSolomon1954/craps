@@ -39,6 +39,7 @@ public:
                                         const std::string& description = "");
     void reqRollDice();
     void reqSetAnimationSpeed(Ctrl::AnimationSpeed speed);
+    void reqSetBuddyRollSettings(const Ctrl::BuddyRollSettings& settings);
     void reqSetRollHistoryFormat(Ctrl::RollHistoryFormat format);
     Ctrl::CorrelationId reqMakeBet(const Craps::PlayerId& playerId,
                                    BetName betName,

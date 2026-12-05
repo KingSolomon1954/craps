@@ -32,6 +32,8 @@ public:
     /// Changes the speed for the rest of this game (the session layer).
     void setAnimationSpeed(AnimationSpeed speed);
     void setRollHistoryFormat(RollHistoryFormat format);
+    /// Changes the buddy roll settings for the rest of this game.
+    void setBuddyRollSettings(const BuddyRollSettings& settings);
     /// @}
 
     /// @name Observers

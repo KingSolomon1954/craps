@@ -97,6 +97,7 @@ public:
     bool autoOddsSetOrUnset();          // AutoOdds for the odds being entered
     bool chooseBuddyFollow();           // What buddies do on a table switch
     bool chooseAnimationSpeed();        // The dice animation speed
+    bool configureBuddyRolls();         // When and how buddies roll
     bool chooseRollHistoryFormat();     // How rolls are listed
     bool confirmQuit();                 // Confirmation to quit
     bool statsOperation(StatsKind kind); // Pick a table or player, show stats

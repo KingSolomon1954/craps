@@ -1189,6 +1189,14 @@ CrapsReaders::readAnimationSpeed()
 
 //----------------------------------------------------------------
 
+BuddyRollSettings
+CrapsReaders::readBuddyRollSettings()
+{
+    return Gbl::pConfigMgr->buddyRollSettings();
+}
+
+//----------------------------------------------------------------
+
 const Craps::PlayerId&
 CrapsReaders::getUserPlayerId()
 {

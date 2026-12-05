@@ -144,6 +144,12 @@ EventHandler::EventHandler()
             this->onReqSetPaused(ev);
         });
 
+    Gen::EventManager::instance().subscribe<Ctrl::ReqSetBuddyRollSettings>(
+        [this](const Ctrl::ReqSetBuddyRollSettings& ev)
+        {
+            this->onReqSetBuddyRollSettings(ev);
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::ReqUserActive>(
         [this](const Ctrl::ReqUserActive& ev)
         {
@@ -1106,6 +1112,17 @@ void
 EventHandler::onReqSetPaused(const Ctrl::ReqSetPaused& ev) const
 {
     autoRoller_.onPaused(ev.kind, ev.paused);
+}
+
+//----------------------------------------------------------------
+
+void
+EventHandler::onReqSetBuddyRollSettings(
+    const Ctrl::ReqSetBuddyRollSettings& ev) const
+{
+    Gbl::pConfigMgr->setBuddyRollSettings(ev.settings);
+    autoRoller_.onSettingsChanged();
+    // No response event
 }
 
 //----------------------------------------------------------------

@@ -36,10 +36,10 @@
   other files
 - lib-cui/include/cui/operations/PlayerOperations.h needs separators
 
-### Implement Buddy Automation
 
 ## Done
 
+(Done) Implemented Buddy Automation and betting\
 (Done) Removed manpage. User-guide overtakes it\
 (Done) Implemented basic Help feature. Point to user-guide\
 (Done) Migrated cui.txt into design-doc. Delete cui.txt\

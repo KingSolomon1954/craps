@@ -125,6 +125,20 @@ AutoRoller::onReadyForRoll()
 
 //----------------------------------------------------------------
 
+//
+// A count under way was made from the old settings. Throw it away and, if
+// the dice are at rest, start one from the new.
+//
+void
+AutoRoller::onSettingsChanged()
+{
+    cancelCount();
+    idleStopped_ = false;
+    maybeArm();
+}
+
+//----------------------------------------------------------------
+
 void
 AutoRoller::onRollStarting()
 {

@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/AutoRollClock.h>
 #include <cui/operations/Operation.h>
 
 namespace Cui {
@@ -34,6 +35,26 @@ public:
     void start() override;
     void onPick(bool accepted, const Craps::PlayerId& playerId,
                 Craps::BetId betId, std::size_t tag) override;
+};
+
+/// Change how buddy shooters roll the dice by themselves. The list shows the
+/// five settings with their values. A pick flips a yes or no setting, or asks
+/// for a number, and then the list comes back, so several can be changed
+/// in one visit. Esc leaves. The changes hold for the rest of this game;
+/// config.yaml has the ones that last.
+class BuddyRollsOperation : public Operation
+{
+public:
+    void start() override;
+    void onPick(bool accepted, const Craps::PlayerId& playerId,
+                Craps::BetId betId, std::size_t tag) override;
+    void onText(bool accepted, const std::string& text) override;
+
+private:
+    void apply(const char* what, const std::string& value);
+
+    Ctrl::BuddyRollSettings settings_;
+    std::size_t             last_ = 0;    // Item the list returns to
 };
 
 /// Pick how the roll history lists the rolls.

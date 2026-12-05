@@ -251,7 +251,7 @@ Buddy Automation
 
 The full specification is ``etc/BuddyAutomationSpec.md``. Built so far:
 the pure core, buddies that bet, and buddies that roll the dice.
-A Configure entry for the roll settings and progressions are still to come.
+Progressions are still to come.
 
 * A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
   is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
@@ -328,8 +328,13 @@ A Configure entry for the roll settings and progressions are still to come.
 * **Settings** are read from the ``buddies`` section of ``config.yaml`` by
   ``ConfigManager::buddyRollSettings()`` at the start of each count. A value
   out of range is logged and replaced by its default.
-* Still to build: a Configure menu entry for the buddy roll settings, and
-  progressions.
+* **Changing the settings while playing.** The Configure menu's Buddy Rolls
+  entry (``BuddyRollsOperation``) loops over a pick list of the five settings
+  and sends ``ReqSetBuddyRollSettings``. ``ConfigManager`` puts them in the
+  session layer, which wins over ``config.yaml``, and ``AutoRoller`` throws
+  away a count made from the old settings and starts one from the new. They
+  are not remembered in ``state.yaml``.
+* Still to build: progressions.
 
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^

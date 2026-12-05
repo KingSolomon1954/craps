@@ -25,6 +25,7 @@ public:
     void onPaused(PauseKind kind, bool paused);
     void onUserActive();                    ///< A key was pressed
     void onRollStarting();                  ///< Any roll, by hand or auto
+    void onSettingsChanged();               ///< Buddy roll settings edited
     /// @}
 
     /// True if the countdown has run out and a roll is due

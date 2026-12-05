@@ -47,6 +47,7 @@ private:
     void onReqSwitchPlayer(const Ctrl::ReqSwitchPlayer& ev) const;
     void onReqSwitchTable(const Ctrl::ReqSwitchTable& ev) const;
     void onReqSetBuddyFollow(const Ctrl::ReqSetBuddyFollow& ev) const;
+    void onReqSetBuddyRollSettings(const Ctrl::ReqSetBuddyRollSettings& ev) const;
     void onReqManagePlayer(const Ctrl::ReqManagePlayer& ev) const;
     void onReqTerminate(const Ctrl::ReqTerminate& ev)     const;
     void onReqReadyForRoll(const Ctrl::ReqReadyForRoll& ev) const;

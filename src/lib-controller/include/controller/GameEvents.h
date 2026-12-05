@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #pragma once
+#include <controller/AutoRollClock.h>
 #include <controller/AnimationSpeed.h>
 #include <controller/BetFlags.h>
 #include <controller/BetSpec.h>
@@ -54,6 +55,7 @@ enum class EventType
     ReqSetPaused,
     ReqUserActive,
     ReqAutoRollDue,
+    ReqSetBuddyRollSettings,
 
     // Responses
     RspMakeBet,
@@ -1066,6 +1068,19 @@ enum class PauseKind
     Surface,    ///< A menu, dialog or screen other than betting is open
     User        ///< The person chose Pause on the Control menu
 };
+
+/// The person changed the buddy roll settings for the rest of this game.
+/// No response.
+struct ReqSetBuddyRollSettings : public GameEvent
+{
+    BuddyRollSettings settings;
+
+    ReqSetBuddyRollSettings()
+        : GameEvent{EventSource::View, EventType::ReqSetBuddyRollSettings}
+    {}
+};
+
+//----------------------------------------------------------------
 
 /// Holds or releases a buddy shooter's countdown. The two kinds are
 /// independent: automatic rolling goes on only when neither is set.

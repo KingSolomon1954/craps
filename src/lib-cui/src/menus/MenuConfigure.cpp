@@ -48,8 +48,9 @@ MenuConfigure::instance()
 // 6  │ [t] Timed Rolls         │
 // 7  │ [s] Animation Speed     │
 // 8  │ [b] Buddies Follow      │
-// 9  │ [. or esc] Back         │
-// 10 └─────────────────────────┘
+// 9  │ [r] Buddy Rolls         │
+// 10 │ [. or esc] Back         │
+// 11 └─────────────────────────┘
 //
 void
 MenuConfigure::fillWindow()
@@ -68,7 +69,8 @@ MenuConfigure::fillWindow()
     mvwaddstr(pWin_, 6, 2, "[t] Timed Rolls");
     mvwaddstr(pWin_, 7, 2, "[s] Animation Speed");
     mvwaddstr(pWin_, 8, 2, "[b] Buddies Follow");
-    mvwaddstr(pWin_, 9, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 9, 2, "[r] Buddy Rolls");
+    mvwaddstr(pWin_, 10, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -133,6 +135,7 @@ MenuConfigure::handleKey(int ch)
     case 't': doTimedRolls();        break;
     case 's': doAnimationSpeed();    break;
     case 'b': doBuddiesFollow();     break;
+    case 'r': doBuddyRolls();        break;
     case '.':
     case 27 : back();                break;
     default : handled = false;       break;
@@ -178,6 +181,14 @@ void
 MenuConfigure::doBuddiesFollow()
 {
     OperationManager::instance().chooseBuddyFollow();
+}
+
+//----------------------------------------------------------------
+
+void
+MenuConfigure::doBuddyRolls()
+{
+    OperationManager::instance().configureBuddyRolls();
 }
 
 //----------------------------------------------------------------
