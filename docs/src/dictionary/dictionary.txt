@@ -58,3 +58,6 @@ Paige
 Lenny
 Winnifred
 YourMajesty
+Martingale
+Paroli
+seedable

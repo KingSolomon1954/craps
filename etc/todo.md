@@ -16,13 +16,9 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### The user-guide placeholders.
-
 ### Packaging for Release
 - undo conditional YAML reading
 - reset YAML to baseline
-
-### Home for etc/BuddyAutomationSpec.md
 
 ### Dir split for lib-controlller
 - core
@@ -39,6 +35,8 @@
 
 ## Done
 
+(Done) Merged BuddyAutomationSpec.md into design-doc\
+(Done) Filled out user-guide placeholders\
 (Done) Implemented Buddy Automation and betting\
 (Done) Removed manpage. User-guide overtakes it\
 (Done) Implemented basic Help feature. Point to user-guide\

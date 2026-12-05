@@ -34,7 +34,7 @@ public:
     
 private:
     WindowPosition   winPos_{};
-    const WindowSize winSize_ = {12, 37};  // rows, cols
+    const WindowSize winSize_ = {11, 37};  // rows, cols
 
 private:
     MenuConfigure();  // Private ctor
@@ -42,7 +42,6 @@ private:
     void doFormatRollHistory();
     void doQuickBets();
     void doAutoBets();
-    void doTimedRolls();
     void doAnimationSpeed();
     void doBuddiesFollow();
     void doBuddyRolls();

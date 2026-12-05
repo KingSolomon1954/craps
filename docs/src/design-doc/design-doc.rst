@@ -293,6 +293,11 @@ Bet Automation
 
 .. include:: features/BetAutomation.inc
 
+Buddy Automation
+----------------
+
+.. include:: features/BuddyAutomation.inc
+
 Bet Flags
 ---------
 

@@ -8,13 +8,12 @@ bet by hand:
 * **AutoOdds**: odds that are placed automatically on a contract bet when it
   becomes eligible for them.
 * **Automated bets**: bets that a buddy player places on its own, according
-  to a plan. Buddies are the main reason for this feature, and it is not
-  built yet.
+  to a strategy. :ref:`Buddy Automation` describes them.
 
 They differ in when they act, not in what they do. All of them turn a list of
 bets into bet requests for a player. This section describes the one mechanism
-they share, so that the parts built first, QuickBets and AutoOdds, are the
-parts that buddy automation will need.
+they share. Buddy automation builds on the parts that QuickBets and AutoOdds
+use.
 
 The earlier AutoFill and single QuickBet features are removed. LastFill
 covers what AutoFill did, and a QuickBets entry holding one bet covers what a
@@ -156,8 +155,9 @@ chosen.
 The entries live in ``PlayerPrefs`` and are written to the player file when
 the players are saved, as for Last Fill. No lock guards them. They change
 only in answer to the View's own request, and the View reads them only before
-or after that request, so the two do not overlap until buddy automation
-reads them from another thread.
+or after that request, so the two do not overlap. Buddy automation changes
+no entry of its own on another thread either: it runs on the same event
+thread as the Controller's other handlers.
 
 QuickBets Rules
 ^^^^^^^^^^^^^^^
@@ -246,96 +246,6 @@ As built:
   the next roll. Odds that could not be placed are listed in a notice, unless
   the player is in the middle of another dialog; the log has them all.
 
-Buddy Automation
-^^^^^^^^^^^^^^^^
-
-The full specification is ``etc/BuddyAutomationSpec.md``. Built so far:
-the pure core, buddies that bet, and buddies that roll the dice.
-Progressions are still to come.
-
-* A buddy is an ordinary player with its own ``PlayerPrefs``. Its strategy
-  is the ``Automation`` key of ``Prefs``, held as a ``Strategy`` (plain data
-  with YAML, like ``QuickBets``). Its AutoOdds are the ordinary ``AutoOdds``
-  key and may use ``max``.
-* A strategy has plans, rules and limits. A plan is a named list of bets,
-  like a QuickBets entry, but an amount may be in units (``5u``): a unit is
-  the table minimum for that bet, and the dollar amount is rounded down to
-  the bet's increment and held to its maximum. An amount below the minimum
-  is skipped, never raised. There is no percent of balance form. The user's
-  QuickBets stay in dollars.
-* A rule is a trigger, optional conditions and an action. Triggers are
-  ``ComeOut``, ``PointOn``, ``EveryRoll`` and ``Joined``. Conditions are a
-  chance in percent, who is shooting (``self``, ``other`` or ``any``), a
-  balance range and a limit on the number of bets up. Actions are to apply
-  a named plan, apply AutoOdds, take the buddy's bets down, or nothing.
-  Rules with a chance of 0 or 100 use no random numbers.
-* The strategy's limits, stop-win and stop-loss, are measured by the buddy's
-  session net. When one is reached the buddy bets no more.
-* ``decide()`` in ``BuddyBrain`` is the pure decision. Given the strategy,
-  the buddy's AutoOdds, a ``BuddyContext`` (a snapshot of what the game
-  looks like, including a function that looks up the table's limits for a
-  bet) and a seedable ``BuddyRng``, it returns a ``BuddyDecision``: the
-  bets to place, whether to take down, whether the buddy stops, and
-  sentences for the narrator. It reads and writes nothing in the game, so
-  it is tested without a table. All rules that apply contribute, and a later
-  bet on the same spot replaces an earlier one.
-* The random numbers for buddies are separate from the dice, so buddy
-  behavior never changes the rolls.
-* ``BuddyRunner`` is the thin part that touches the game. When betting
-  opens, ``EventHandler`` runs the user's AutoOdds and then
-  ``BuddyRunner::onBettingOpened()``. For each buddy at the table, in seat
-  order, whose strategy is playing, it builds the ``BuddyContext`` (who is
-  shooting, balance, session net, bets up, the AutoOdds candidates when the
-  buddy's AutoOdds is on, and the table's limits for a bet), calls
-  ``decide()``, takes bets down if asked, and applies the specs through
-  ``BetExecutor``. The bet events then reach the Message area through the
-  narrator like any other bets, so the runner adds only what the events do
-  not say: that a buddy has reached a stop-win or stop-loss, said once.
-  Anything refused, e.g. for lack of funds, goes to the log.
-* Betting opens with no event at the start of a game and when a buddy joins,
-  so ``beforeRoll()``, called from the roll request, lets any buddy that has
-  not had its turn in this betting round bet then.
-* The ``Joined`` trigger is read from the file but is not used yet.
-* Buddy bets are not LastFill entries and a buddy's undo stack is never
-  used.
-* The Control menu's *Buddies* switches a buddy between playing and
-  watching (``PlayerAction::BuddyPlays`` and ``BuddyWatches``). The
-  ``playing`` flag is saved with the buddy.
-* **Automatic rolls.** ``AutoRoller`` in the Controller rolls for a buddy
-  shooter. The View sends ``ReqReadyForRoll`` when the dice have landed and
-  their results are on the screen (when ``UslBettingOpened`` is released from
-  its hold, or at once if nothing is animated) and when the game starts, so
-  the Controller needs to know nothing of the animation time. If the shooter
-  is not the user and ``buddies.automation`` is on, ``AutoRollClock`` counts
-  the delay plus a fresh random jitter and ``UslAutoRollTimer`` tells the View
-  (*Started*, *Paused*, *Resumed*, *Cancelled*, each with the time left).
-  The View counts down by itself, in whole seconds, in
-  ``WindowAnimation``. When the timer runs out it sends ``ReqAutoRollDue`` to
-  the event thread, which rolls the same way as ``ReqRollDice`` unless the
-  count was cancelled or paused meanwhile. A roll by hand, or a new table,
-  cancels the count.
-* ``AutoRollClock`` is a small state machine that is given the time, so it is
-  unit tested. A paused count keeps what was left, and resuming gives back at
-  least three seconds.
-* **Pause.** ``ReqSetPaused`` has two kinds that are independent: *Surface*,
-  sent by ``SurfaceManager`` whenever the screen is anything but the
-  betting menu alone (another menu, any dialog, a statistics screen), and
-  *User*, from the Control menu's Pause and Resume. The count runs only when
-  neither is set.
-* **Idle stop.** ``SurfaceManager`` sends ``ReqUserActive`` for key presses, at
-  most once a second. If the last one is older than ``buddies.idleMinutes``
-  no count is started and a message says so; the next key press starts it.
-* **Settings** are read from the ``buddies`` section of ``config.yaml`` by
-  ``ConfigManager::buddyRollSettings()`` at the start of each count. A value
-  out of range is logged and replaced by its default.
-* **Changing the settings while playing.** The Configure menu's Buddy Rolls
-  entry (``BuddyRollsOperation``) loops over a pick list of the five settings
-  and sends ``ReqSetBuddyRollSettings``. ``ConfigManager`` puts them in the
-  session layer, which wins over ``config.yaml``, and ``AutoRoller`` throws
-  away a count made from the old settings and starts one from the new. They
-  are not remembered in ``state.yaml``.
-* Still to build: progressions.
-
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^
 
@@ -380,7 +290,8 @@ Automation Related Features
 * :ref:`Undo of Bet Changes` takes back everything one QuickBets or
   AutoOdds application placed, as one step.
 * :ref:`Players and Buddies` keep the plans and settings in their
-  preferences. Buddy automation is the part not built yet.
+  preferences.
+* :ref:`Buddy Automation` is the third feature that uses this mechanism.
 * :ref:`Table Switching` can leave a saved amount below the new table's
   minimum. The game reports the bet as skipped and the person changes the
   plan if they wish.

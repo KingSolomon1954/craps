@@ -45,12 +45,11 @@ MenuConfigure::instance()
 // 3  │ [f] Format Roll History │
 // 4  │ [q] QuickBets           │
 // 5  │ [a] AutoOdds            │
-// 6  │ [t] Timed Rolls         │
-// 7  │ [s] Animation Speed     │
-// 8  │ [b] Buddies Follow      │
-// 9  │ [r] Buddy Rolls         │
-// 10 │ [. or esc] Back         │
-// 11 └─────────────────────────┘
+// 6  │ [s] Animation Speed     │
+// 7  │ [b] Buddies Follow      │
+// 8  │ [r] Buddy Rolls         │
+// 9  │ [. or esc] Back         │
+// 10 └─────────────────────────┘
 //
 void
 MenuConfigure::fillWindow()
@@ -66,11 +65,10 @@ MenuConfigure::fillWindow()
     mvwaddstr(pWin_, 3, 2, "[f] Format Roll History");
     mvwaddstr(pWin_, 4, 2, "[q] QuickBets");
     mvwaddstr(pWin_, 5, 2, "[a] AutoOdds");
-    mvwaddstr(pWin_, 6, 2, "[t] Timed Rolls");
-    mvwaddstr(pWin_, 7, 2, "[s] Animation Speed");
-    mvwaddstr(pWin_, 8, 2, "[b] Buddies Follow");
-    mvwaddstr(pWin_, 9, 2, "[r] Buddy Rolls");
-    mvwaddstr(pWin_, 10, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 6, 2, "[s] Animation Speed");
+    mvwaddstr(pWin_, 7, 2, "[b] Buddies Follow");
+    mvwaddstr(pWin_, 8, 2, "[r] Buddy Rolls");
+    mvwaddstr(pWin_, 9, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -132,7 +130,6 @@ MenuConfigure::handleKey(int ch)
     case 'f': doFormatRollHistory(); break;
     case 'q': doQuickBets();         break;
     case 'a': doAutoBets();          break;
-    case 't': doTimedRolls();        break;
     case 's': doAnimationSpeed();    break;
     case 'b': doBuddiesFollow();     break;
     case 'r': doBuddyRolls();        break;
@@ -165,14 +162,6 @@ void
 MenuConfigure::doAutoBets()
 {
     OperationManager::instance().manageAutoOdds();
-}
-
-//----------------------------------------------------------------
-
-void
-MenuConfigure::doTimedRolls()
-{
-    // TODO
 }
 
 //----------------------------------------------------------------
