@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gen/StringUtils.h>
 #include <array>
 #include <cctype>
 #include <optional>
@@ -43,14 +44,8 @@ inline const char* toString(BuddyFollow b)
 /// Accepts the words above in any case, with surrounding blanks.
 inline std::optional<BuddyFollow> parseBuddyFollow(std::string_view v)
 {
-    std::string w;
-    for (char c : v)
-    {
-        if (!std::isspace(static_cast<unsigned char>(c)))
-        {
-            w += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        }
-    }
+    const std::string w = Gen::StringUtils::toLower(
+        Gen::StringUtils::withoutWhitespace(std::string(v)));
     if (w == "follow") return BuddyFollow::Follow;
     if (w == "stay")   return BuddyFollow::Stay;
     if (w == "ask")    return BuddyFollow::Ask;

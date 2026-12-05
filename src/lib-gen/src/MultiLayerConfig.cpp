@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gen/MultiLayerConfig.h>
+#include <gen/StringUtils.h>
 #include <algorithm>
 
 using namespace Gen;
@@ -120,9 +121,7 @@ MultiLayerConfig::getBool(const std::string& key) const
 {
     if (auto val = getString(key); val.has_value())
     {
-        std::string lower;
-        lower.resize(val->size());
-        std::transform(val->begin(), val->end(), lower.begin(), ::tolower);
+        const std::string lower = StringUtils::toLower(*val);
 
         if (lower == "true" || lower == "1" ||
             lower == "yes"  || lower == "on")

@@ -130,11 +130,9 @@ TableManager::readStatsSnapshot(const Craps::TableId& tableId,
     const std::string fileName = manifest_.getFileName(tableId);
     if (fileName.empty())
     {
-        EP_SET(ep, En::NotFoundError, Et::ProcessingError,
-               Es::Indeterminate,
-               "TableManager::readStatsSnapshot(): no such tableId; \"" +
-               tableId + "\"");
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::NotFoundError,
+                       "TableManager::readStatsSnapshot(): no such tableId; \"" +
+                       tableId + "\"");
     }
 
     try
@@ -146,10 +144,8 @@ TableManager::readStatsSnapshot(const Craps::TableId& tableId,
     }
     catch (const std::exception& e)
     {
-        EP_SET(ep, En::NotFoundError, Et::ProcessingError,
-               Es::Indeterminate,
-               std::string("TableManager::readStatsSnapshot(): ") + e.what());
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::NotFoundError,
+                       std::string("TableManager::readStatsSnapshot(): ") + e.what());
     }
     return Gen::ReturnCode::Success;
 }
@@ -248,33 +244,29 @@ TableManager::switchCrapsTable(const Craps::TableId& toTableId,
 
     if (pCurrentCrapsTable_ == nullptr || Gbl::pPlayerMgr == nullptr)
     {
-        EP_SET(ep, En::IllegalStateError, Et::ProcessingError,
-               Es::Indeterminate, fname + "there is no table or no player "
-               "manager.");
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::IllegalStateError,
+                       fname + "there is no table or no player "
+                       "manager.");
     }
 
     const std::string fileName = manifest_.getFileName(toTableId);
     if (fileName.empty())
     {
-        EP_SET(ep, En::NotFoundError, Et::ProcessingError,
-               Es::Indeterminate, fname + "no such table: \"" + toTableId +
-               "\".");
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::NotFoundError,
+                       fname + "no such table: \"" + toTableId +
+                       "\".");
     }
     if (pCurrentCrapsTable_->getTableId() == toTableId)
     {
-        EP_SET(ep, En::ExistsError, Et::ProcessingError,
-               Es::Indeterminate, fname + "you are already at " +
-               pCurrentCrapsTable_->getTableName() + ".");
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::ExistsError,
+                       fname + "you are already at " +
+                       pCurrentCrapsTable_->getTableName() + ".");
     }
     if (!pCurrentCrapsTable_->isBettingOpen())
     {
-        EP_SET(ep, En::IllegalStateError, Et::ProcessingError,
-               Es::Indeterminate, fname + "betting is closed. Try again "
-               "when the roll is over.");
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::IllegalStateError,
+                       fname + "betting is closed. Try again "
+                       "when the roll is over.");
     }
 
     std::unique_ptr<YamlFile>        newFile;
@@ -285,9 +277,8 @@ TableManager::switchCrapsTable(const Craps::TableId& toTableId,
     }
     catch (const std::exception& e)
     {
-        EP_SET(ep, En::CaughtException, Et::ProcessingError,
-               Es::Indeterminate, fname + e.what());
-        return Gen::ReturnCode::Fail;
+        return EP_FAIL(ep, En::CaughtException,
+                       fname + e.what());
     }
 
     // ---- Leave the old table -------------------------------------

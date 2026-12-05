@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/PlayerManifest.h>
+#include <gen/StringUtils.h>
 #include <controller/ConfigManager.h>
 #include <controller/Globals.h>
 #include <gen/ErrorPass.h>
@@ -15,19 +16,6 @@
 #include <system_error>
 
 using namespace Ctrl;
-
-namespace {
-
-bool
-sameNameIgnoringCase(const std::string& a, const std::string& b)
-{
-    return a.size() == b.size() &&
-        std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) {
-            return std::tolower(static_cast<unsigned char>(x)) ==
-                   std::tolower(static_cast<unsigned char>(y)); });
-}
-
-} // namespace
 
 //----------------------------------------------------------------
 
@@ -181,7 +169,7 @@ PlayerManifest::findByName(const std::string& name) const
 {
     for (const auto& p : players_)
     {
-        if (sameNameIgnoringCase(p.playerName, name))
+        if (Gen::StringUtils::insensitiveEquals(p.playerName, name))
         {
             return &p;
         }

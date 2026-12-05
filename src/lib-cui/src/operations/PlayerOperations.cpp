@@ -8,7 +8,7 @@
 #include <cui/core/CuiSender.h>
 #include <cui/core/GameNarrator.h>
 #include <cui/managers/SurfaceManager.h>
-#include <cui/operations/OperationText.h>
+#include <gen/StringUtils.h>
 #include <controller/CrapsReaders.h>
 
 using namespace Cui;
@@ -175,7 +175,7 @@ PlayerOperation::askName(const std::string& title, const std::string& initial,
 
     auto validator = [roster, exceptId](const std::string& raw) -> std::string
     {
-        const std::string name = trimmed(raw);
+        const std::string name = Gen::StringUtils::trimmed(raw);
         std::string why;
         if (!Ctrl::PlayerManager::checkName(name, why))
         {
@@ -183,7 +183,7 @@ PlayerOperation::askName(const std::string& title, const std::string& initial,
         }
         for (const auto& p : roster)
         {
-            if (p.playerId != exceptId && sameIgnoringCase(p.name, name))
+            if (p.playerId != exceptId && Gen::StringUtils::insensitiveEquals(p.name, name))
             {
                 return "A player named " + p.name + " already exists.";
             }
@@ -506,7 +506,7 @@ RenamePlayerOperation::onText(bool accepted, const std::string& text)
         finish();
         return;
     }
-    sendManage(Ctrl::PlayerAction::Rename, playerId_, trimmed(text));
+    sendManage(Ctrl::PlayerAction::Rename, playerId_, Gen::StringUtils::trimmed(text));
 }
 
 //----------------------------------------------------------------
@@ -533,12 +533,12 @@ CreatePlayerOperation::onText(bool accepted, const std::string& text)
 
     if (!askingDescription_)
     {
-        name_ = trimmed(text);
+        name_ = Gen::StringUtils::trimmed(text);
         askDescription();       // Second question; the first is answered
         return;
     }
     sendManage(Ctrl::PlayerAction::Create, Craps::PlayerId(), name_,
-               trimmed(text));
+               Gen::StringUtils::trimmed(text));
 }
 
 //----------------------------------------------------------------
@@ -551,7 +551,7 @@ CreatePlayerOperation::askDescription()
     auto validator = [](const std::string& raw) -> std::string
     {
         std::string why;
-        if (!Ctrl::PlayerManager::checkDescription(trimmed(raw), why))
+        if (!Ctrl::PlayerManager::checkDescription(Gen::StringUtils::trimmed(raw), why))
         {
             return why;
         }

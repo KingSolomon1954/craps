@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gen/StringUtils.h>
 #include <array>
 #include <cctype>
 #include <optional>
@@ -50,14 +51,8 @@ inline const char* toString(AnimationSpeed s)
 /// an unquoted off or on into a boolean.
 inline std::optional<AnimationSpeed> parseAnimationSpeed(std::string_view v)
 {
-    std::string w;
-    for (char c : v)
-    {
-        if (!std::isspace(static_cast<unsigned char>(c)))
-        {
-            w += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        }
-    }
+    const std::string w = Gen::StringUtils::toLower(
+        Gen::StringUtils::withoutWhitespace(std::string(v)));
     if (w == "off"    || w == "false" || w == "no")  return AnimationSpeed::Off;
     if (w == "on"     || w == "true"  || w == "yes" ||
         w == "normal")                               return AnimationSpeed::Normal;

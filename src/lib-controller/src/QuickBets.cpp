@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/QuickBets.h>
+#include <gen/StringUtils.h>
 #include <gen/Logger.h>
 #include <algorithm>
 #include <cctype>
@@ -121,19 +122,6 @@ QuickBets::checkSpec(const BetSpec& spec)
 
 //----------------------------------------------------------------
 
-namespace {
-
-bool
-sameNameIgnoringCase(const std::string& a, const std::string& b)
-{
-    return a.size() == b.size() &&
-           std::equal(a.begin(), a.end(), b.begin(),
-                      [](unsigned char x, unsigned char y)
-                      { return std::tolower(x) == std::tolower(y); });
-}
-
-} // namespace
-
 //----------------------------------------------------------------
 
 std::string
@@ -144,7 +132,7 @@ QuickBets::create(const std::string& name, const BetSpec& spec)
 
     for (const auto& p : plans_)
     {
-        if (sameNameIgnoringCase(p.name, name))
+        if (Gen::StringUtils::insensitiveEquals(p.name, name))
         {
             return "A QuickBets entry named " + p.name + " already exists.";
         }
@@ -210,7 +198,7 @@ QuickBets::rename(const std::string& name, const std::string& newName)
 
     for (const auto& p : plans_)
     {
-        if (&p != &*it && sameNameIgnoringCase(p.name, newName))
+        if (&p != &*it && Gen::StringUtils::insensitiveEquals(p.name, newName))
         {
             return "A QuickBets entry named " + p.name + " already exists.";
         }

@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gen/ReturnCode.h>
 #include <string>
 #include <vector>
 #include <ostream>
@@ -277,6 +278,35 @@ if (!result)
 */
 #define EP_SET(epObj, errName, errType, severity, errDescription)        \
     epObj.set(errName, errType, severity, errDescription, __FUNCTION__, __FILE__, __LINE__)
+
+/*-----------------------------------------------------------*//**
+
+@def EP_FAIL
+
+@brief Sets a processing error in an error passing object and yields
+       Gen::ReturnCode::Fail.
+
+A shorthand for the common case: a ProcessingError of indeterminate severity,
+followed by returning failure.
+
+@code
+if (name.empty())
+{
+    return EP_FAIL(ep, Gen::ErrorPass::ErrorName::InvalidArgumentError,
+                   "the name is empty");
+}
+@endcode
+
+This is a macro, and not a function, so that the function name, file and line
+that EP_SET records are those of the code that failed, not of a helper.
+
+*/
+#define EP_FAIL(epObj, errName, errDescription)                          \
+    ((void) EP_SET(epObj, errName,                                       \
+                   Gen::ErrorPass::ErrorType::ProcessingError,           \
+                   Gen::ErrorPass::Severity::Indeterminate,              \
+                   errDescription),                                      \
+     Gen::ReturnCode::Fail)
 
 /*-----------------------------------------------------------*//**
 

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/PlayerManager.h>
+#include <gen/StringUtils.h>
 #include <controller/UndoManager.h>
 #include <cassert>
 #include <stdexcept>
@@ -63,22 +64,6 @@ guarded(const std::string& fname, Gen::ErrorPass& ep,
     }
     LOG_ERROR(ep.fullDesc());
     return Gen::ReturnCode::Fail;
-}
-
-Gen::ReturnCode
-fail(Gen::ErrorPass& ep, En name, const std::string& msg)
-{
-    EP_SET(ep, name, Et::ProcessingError, Es::Indeterminate, msg);
-    return Gen::ReturnCode::Fail;
-}
-
-std::string
-trim(const std::string& s)
-{
-    size_t b = 0, e = s.size();
-    while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) b++;
-    while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) e--;
-    return s.substr(b, e - b);
 }
 
 } // namespace
@@ -726,13 +711,13 @@ PlayerManager::nameOk(const std::string& name,
     std::string why;
     if (!checkName(name, why))
     {
-        fail(ep, En::InvalidArgumentError, why);
+        EP_FAIL(ep, En::InvalidArgumentError, why);
         return false;
     }
     const auto* other = manifest_.findByName(name);
     if (other != nullptr && other->playerId != exceptId)
     {
-        fail(ep, En::ExistsError,
+        EP_FAIL(ep, En::ExistsError,
              "A player named " + other->playerName + " already exists.");
         return false;
     }
@@ -912,16 +897,16 @@ PlayerManager::renamePlayer(const Craps::PlayerId& playerId,
         const auto* desc = manifest_.find(playerId);
         if (desc == nullptr)
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         fname + "no such player: \"" + playerId + "\".");
         }
         if (desc->kind != PlayerKind::User)
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc->playerName + " is a buddy player and cannot "
                         "be renamed.");
         }
-        const std::string name = trim(newName);
+        const std::string name = Gen::StringUtils::trimmed(newName);
         if (!nameOk(name, playerId, ep))
         {
             return Gen::ReturnCode::Fail;
@@ -973,16 +958,16 @@ PlayerManager::createPlayer(const std::string& name,
     std::lock_guard<std::mutex> lock(mutex_);
     return guarded(fname, ep, [&]() -> Gen::ReturnCode
     {
-        const std::string trimmed = trim(name);
+        const std::string trimmed = Gen::StringUtils::trimmed(name);
         if (!nameOk(trimmed, Craps::PlayerId(), ep))
         {
             return Gen::ReturnCode::Fail;
         }
-        const std::string about = trim(description);
+        const std::string about = Gen::StringUtils::trimmed(description);
         std::string why;
         if (!checkDescription(about, why))
         {
-            return fail(ep, En::InvalidArgumentError, why);
+            return EP_FAIL(ep, En::InvalidArgumentError, why);
         }
 
         // Start from a default player, then set the starting bank.
@@ -1055,20 +1040,20 @@ PlayerManager::deletePlayer(const Craps::PlayerId& playerId,
         const auto* found = manifest_.find(playerId);
         if (found == nullptr)
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         fname + "no such player: \"" + playerId + "\".");
         }
         const PlayerManifest::PlayerDescription desc = *found;   // copy
 
         if (desc.kind != PlayerKind::User)
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc.playerName + " is a buddy player and cannot "
                         "be deleted.");
         }
         if (pUser_ != nullptr && pUser_->player->getPlayerId() == playerId)
         {
-            return fail(ep, En::IllegalStateError,
+            return EP_FAIL(ep, En::IllegalStateError,
                         desc.playerName + " is the player you are playing "
                         "as. Switch to another player first.");
         }
@@ -1076,7 +1061,7 @@ PlayerManager::deletePlayer(const Craps::PlayerId& playerId,
         if (e != nullptr && Gbl::pTable != nullptr &&
             Gbl::pTable->havePlayer(e->player))
         {
-            return fail(ep, En::IllegalStateError,
+            return EP_FAIL(ep, En::IllegalStateError,
                         desc.playerName + " is at the table.");
         }
 
@@ -1161,22 +1146,22 @@ PlayerManager::buddyJoinsTable(const Craps::PlayerId& playerId,
         const auto* desc = manifest_.find(playerId);
         if (desc == nullptr)
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         fname + "no such player: \"" + playerId + "\".");
         }
         if (desc->kind != PlayerKind::Buddy)
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc->playerName + " is not a buddy player.");
         }
         if (Gbl::pTable == nullptr)
         {
-            return fail(ep, En::IllegalStateError, fname + "no table.");
+            return EP_FAIL(ep, En::IllegalStateError, fname + "no table.");
         }
         Entry* e = ensureLoaded(playerId);                    // throws
         if (Gbl::pTable->havePlayer(e->player))
         {
-            return fail(ep, En::ExistsError,
+            return EP_FAIL(ep, En::ExistsError,
                         e->player->getName() + " is already at the table.");
         }
         auto result = e->player->joinTable(*Gbl::pTable);
@@ -1218,24 +1203,24 @@ PlayerManager::setBuddyPlaying(const Craps::PlayerId& playerId, bool playing,
         const auto* desc = manifest_.find(playerId);
         if (desc == nullptr)
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         fname + "no such player: \"" + playerId + "\".");
         }
         if (desc->kind != PlayerKind::Buddy)
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc->playerName + " is not a buddy player.");
         }
         Entry* e = findEntryById(playerId);
         if (e == nullptr || Gbl::pTable == nullptr ||
             !Gbl::pTable->havePlayer(e->player))
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         desc->playerName + " is not at the table.");
         }
         if (playing && e->prefs.automation().empty())
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc->playerName + " has no habits to play by.");
         }
         e->prefs.automation().playing = playing;
@@ -1268,19 +1253,19 @@ PlayerManager::buddyLeavesTable(const Craps::PlayerId& playerId,
         const auto* desc = manifest_.find(playerId);
         if (desc == nullptr)
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         fname + "no such player: \"" + playerId + "\".");
         }
         if (desc->kind != PlayerKind::Buddy)
         {
-            return fail(ep, En::InvalidArgumentError,
+            return EP_FAIL(ep, En::InvalidArgumentError,
                         desc->playerName + " is not a buddy player.");
         }
         Entry* e = findEntryById(playerId);
         if (e == nullptr || Gbl::pTable == nullptr ||
             !Gbl::pTable->havePlayer(e->player))
         {
-            return fail(ep, En::NotFoundError,
+            return EP_FAIL(ep, En::NotFoundError,
                         desc->playerName + " is not at the table.");
         }
 

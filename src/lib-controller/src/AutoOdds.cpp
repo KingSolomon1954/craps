@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/AutoOdds.h>
+#include <gen/StringUtils.h>
 #include <gen/Logger.h>
 #include <algorithm>
 #include <cctype>
@@ -95,16 +96,10 @@ AutoOdds::oddsAmount(const Setting& setting, Gen::Money contract,
 std::string
 AutoOdds::parseSetting(const std::string& raw, Setting& setting)
 {
-    std::string text;
-    for (char c : raw)
-    {
-        if (!std::isspace(static_cast<unsigned char>(c))) text += c;
-    }
+    std::string text = Gen::StringUtils::withoutWhitespace(raw);
     setting = Setting{};
 
-    if (text.size() == 3 && std::tolower(static_cast<unsigned char>(text[0])) == 'm' &&
-        std::tolower(static_cast<unsigned char>(text[1])) == 'a' &&
-        std::tolower(static_cast<unsigned char>(text[2])) == 'x')
+    if (Gen::StringUtils::insensitiveEquals(text, "max"))
     {
         setting.maxOdds = true;
         return "";

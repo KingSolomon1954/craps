@@ -10,7 +10,7 @@
 #include <cui/dialogs/DialogTextInput.h>
 #include <cui/managers/CarrierBet.h>
 #include <cui/managers/SurfaceManager.h>
-#include <cui/operations/OperationText.h>
+#include <gen/StringUtils.h>
 #include <controller/CrapsReaders.h>
 #include <controller/QuickBets.h>
 #include <craps/EnumBetName.h>
@@ -223,14 +223,14 @@ SaveToQuickBetsOperation::askForName()
 
     auto validator = [plans](const std::string& raw) -> std::string
     {
-        const std::string name = trimmed(raw);
+        const std::string name = Gen::StringUtils::trimmed(raw);
         if (auto why = Ctrl::QuickBets::checkName(name); !why.empty())
         {
             return why;
         }
         for (const auto& p : plans)
         {
-            if (sameIgnoringCase(p.name, name))
+            if (Gen::StringUtils::insensitiveEquals(p.name, name))
             {
                 return "An entry named " + p.name + " already exists.";
             }
@@ -258,7 +258,7 @@ SaveToQuickBetsOperation::onText(bool accepted, const std::string& text)
         finish();
         return;
     }
-    send(Ctrl::ReqEditQuickBets::Action::Create, trimmed(text));
+    send(Ctrl::ReqEditQuickBets::Action::Create, Gen::StringUtils::trimmed(text));
 }
 
 //----------------------------------------------------------------
@@ -441,14 +441,14 @@ ManageQuickBetsOperation::askName()
 
     auto validator = [plans, current](const std::string& raw) -> std::string
     {
-        const std::string name = trimmed(raw);
+        const std::string name = Gen::StringUtils::trimmed(raw);
         if (auto why = Ctrl::QuickBets::checkName(name); !why.empty())
         {
             return why;
         }
         for (const auto& p : plans)
         {
-            if (p.name != current && sameIgnoringCase(p.name, name))
+            if (p.name != current && Gen::StringUtils::insensitiveEquals(p.name, name))
             {
                 return "An entry named " + p.name + " already exists.";
             }
@@ -479,7 +479,7 @@ ManageQuickBetsOperation::askAmount()
 
     auto validator = [](const std::string& raw) -> std::string
     {
-        const std::string text = trimmed(raw);
+        const std::string text = Gen::StringUtils::trimmed(raw);
         if (text.empty())
         {
             return "Enter an amount.";
@@ -511,7 +511,7 @@ ManageQuickBetsOperation::onText(bool accepted, const std::string& text)
         finish();
         return;
     }
-    sendRequest(trimmed(text));     // The new name, or the amount typed
+    sendRequest(Gen::StringUtils::trimmed(text));     // The new name, or the amount typed
 }
 
 //----------------------------------------------------------------

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/Strategy.h>
+#include <gen/StringUtils.h>
 #include <gen/Logger.h>
 #include <algorithm>
 #include <cctype>
@@ -12,13 +13,6 @@
 using namespace Ctrl;
 
 namespace {
-
-std::string
-lower(std::string s)
-{
-    for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    return s;
-}
 
 template <class T>
 std::optional<T>
@@ -46,11 +40,7 @@ UnitBet::parseAmount(const std::string& raw, unsigned& units, Gen::Money& dollar
 {
     units = 0;
     dollars = 0;
-    std::string text;
-    for (char c : raw)
-    {
-        if (!std::isspace(static_cast<unsigned char>(c))) text += c;
-    }
+    std::string text = Gen::StringUtils::withoutWhitespace(raw);
     const bool isUnits = !text.empty() && (text.back() == 'u' || text.back() == 'U');
     if (isUnits) text.pop_back();
     else if (!text.empty() && text.front() == '$') text.erase(0, 1);
@@ -105,10 +95,10 @@ Ctrl::shooterToString(ShooterIs s)
 std::optional<Trigger>
 Ctrl::parseTrigger(const std::string& text)
 {
-    const std::string t = lower(text);
+    const std::string t = Gen::StringUtils::toLower(text);
     for (Trigger v : {Trigger::ComeOut, Trigger::PointOn, Trigger::EveryRoll, Trigger::Joined})
     {
-        if (lower(triggerToString(v)) == t) return v;
+        if (Gen::StringUtils::toLower(triggerToString(v)) == t) return v;
     }
     return std::nullopt;
 }
@@ -118,7 +108,7 @@ Ctrl::parseTrigger(const std::string& text)
 std::optional<ShooterIs>
 Ctrl::parseShooterIs(const std::string& text)
 {
-    const std::string t = lower(text);
+    const std::string t = Gen::StringUtils::toLower(text);
     for (ShooterIs v : {ShooterIs::Any, ShooterIs::Self, ShooterIs::Other})
     {
         if (shooterToString(v) == t) return v;

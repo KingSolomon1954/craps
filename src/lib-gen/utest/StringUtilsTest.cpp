@@ -133,3 +133,39 @@ TEST_CASE("StringUtilsTest:all")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("StringUtilsTest:case")
+{
+    CHECK(StringUtils::toLower("Hello, WORLD 9") == "hello, world 9");
+    CHECK(StringUtils::toUpper("Hello, world 9") == "HELLO, WORLD 9");
+    CHECK(StringUtils::toLower("").empty());
+
+    // A byte above 127 is a negative char. It must pass through untouched.
+    const std::string high("caf\xC3\xA9");
+    CHECK(StringUtils::toLower(high) == high);
+    CHECK(StringUtils::toUpper(high).substr(0, 3) == "CAF");
+
+    CHECK(StringUtils::insensitiveEquals("Max", "mAX"));
+    CHECK(StringUtils::insensitiveEquals("", ""));
+    CHECK_FALSE(StringUtils::insensitiveEquals("Max", "Maxx"));
+    CHECK_FALSE(StringUtils::insensitiveEquals("Max", "Min"));
+    CHECK(StringUtils::insensitiveEquals(high, high));
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("StringUtilsTest:trimmed and withoutWhitespace")
+{
+    const std::string padded("  \t Alice Smith \r\n");
+    CHECK(StringUtils::trimmed(padded) == "Alice Smith");
+    CHECK(padded == "  \t Alice Smith \r\n");          // Original unchanged
+    CHECK(StringUtils::trimmed("   ").empty());
+    CHECK(StringUtils::trimmed("").empty());
+    CHECK(StringUtils::trimmed("xxabcxx", "x") == "abc");
+
+    CHECK(StringUtils::withoutWhitespace(" 5 u\t") == "5u");
+    CHECK(StringUtils::withoutWhitespace("a b  c") == "abc");
+    CHECK(StringUtils::withoutWhitespace("").empty());
+}

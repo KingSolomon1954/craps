@@ -24,6 +24,11 @@ public:
     /// @{
     static std::string toUpper(const std::string& s1);
     static std::string toLower(const std::string& s1);
+
+    /// Copies of the string, leaving the original alone
+    static std::string trimmed(const std::string& s1,
+                               const std::string& s2 = StringUtils::whiteSpace);
+    static std::string withoutWhitespace(const std::string& s1);
     
     static void trim     (std::string& s1, const std::string& s2 = StringUtils::whiteSpace);
     static void trim     (std::string& s1, const char* pChars);

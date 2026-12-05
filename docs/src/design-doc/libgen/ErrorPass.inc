@@ -23,7 +23,10 @@ returns ``zeus::expected<T, ErrorPass>``, which holds either the value or the
 error. In the *call-chain* way, the caller declares an ``ErrorPass`` and hands
 it down, and the callee fills it in only if it fails. The macro ``EP_SET``
 sets an error with the place filled in, and ``EP_TRACE`` adds the current
-place to the trace.
+place to the trace. ``EP_FAIL`` is ``EP_SET`` for the usual case, a processing
+error of indeterminate severity, and yields ``ReturnCode::Fail``, so a failing
+function can write ``return EP_FAIL(ep, name, message);``. It is a macro and not
+a function so that the place it records is the failing code's own.
 
 **Collaborators**
 
