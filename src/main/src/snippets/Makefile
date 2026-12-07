@@ -41,7 +41,7 @@ endef
 
 run-royalcraps:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
-	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
+	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 -e TERM=$$TERM \
 	    gcc14-tools bin/royalcraps \
 	    --sys-config-dir /work/craps/assets/ \
 	    --usr-config-dir /work/craps/_build/local/share/royalcraps \
@@ -61,7 +61,7 @@ run-royalcraps-local:  # Execute on local host
 run-royalcraps-as-if-fresh-install:  # Execute on container
 	podman exec -w $(WORKDIR) gcc14-tools rm -rf /tmp/rc
 	podman exec -it -w $(WORKDIR) \
-	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
+	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 -e TERM=$$TERM \
 	    gcc14-tools bin/royalcraps \
 	    --sys-config-dir /work/craps/assets/ \
 	    --usr-config-dir /tmp/rc/cfg \

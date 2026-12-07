@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ReleaseProcessSpec</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="royal-craps-release-process-specification">Royal Craps Release
+Process Specification</h1>
+<p>Status: <strong>Draft 0.2</strong>, for review and fine tuning.
+Nothing here is built. Decisions D1 to D11 are recorded in section 16.
+D3 and D12 are still open. When agreed, the stable parts move into the
+design doc and this file goes away, as with the Buddy Automation
+spec.</p>
+<p>Author’s note: this draft is based on the tree as of December 2026:
+the <code>Release</code>, <code>Shared Build</code>, <code>Build</code>
+and <code>Deploy docs</code> workflows,
+<code>tools/submakes/release-tarball.mak</code>, the scripts in
+<code>tools/scripts</code>, and how <code>ConfigDefaults</code> finds
+its assets.</p>
+<hr />
+<h2 id="purpose-and-scope">1. Purpose and Scope</h2>
+<p>Define how a version of Royal Craps goes from a clean
+<code>main</code> to something a stranger can download from GitHub,
+install and play, and how we know it is the right thing.</p>
+<p>In scope for the first release:</p>
+<ul>
+<li>One GitHub Release per version, with a downloadable Linux x86_64
+tarball, its checksum, and release notes.</li>
+<li>A version, a tag, a changelog and published docs that all
+agree.</li>
+<li>Every step is a Makefile target that a developer can run locally.
+The GitHub workflow only calls those targets.</li>
+<li>A dry run that does everything except publish.</li>
+</ul>
+<p>Out of scope for the first release (see section 14 for the phases):
+<code>.deb</code>/<code>.rpm</code>, AppImage, Flatpak, Windows, macOS,
+Conan Center, any distribution site other than GitHub.</p>
+<h2 id="constraints-and-principles">2. Constraints and Principles</h2>
+<p>From the project owner:</p>
+<ul>
+<li>Standard practice for a simple game release.</li>
+<li>Build-tree local Makefile rules, scripts and open source tools.</li>
+<li>The existing Makefile release targets and rules may change.</li>
+<li>GitHub is the only final home of a release.</li>
+<li>The existing <code>Release</code> workflow is the starting point and
+can grow.</li>
+</ul>
+<p>Principles drawn from them:</p>
+<ol type="1">
+<li><strong>The Makefile is the process.</strong> If a step cannot be
+run from <code>make</code>, it is not part of the process. CI is a thin
+caller.</li>
+<li><strong>Dry run equals real run.</strong> The release job and the
+local dry run run the same targets. The only difference is the last
+step.</li>
+<li><strong>Nothing is published until everything is verified.</strong>
+The repository and the GitHub Release change in the final stage
+only.</li>
+<li><strong>A release is immutable.</strong> A bad version is never
+fixed in place or reused. It is superseded by the next patch.</li>
+<li><strong>Reproducible where cheap.</strong> Pinned inputs, fixed
+timestamps, sorted archives. The project already follows
+<code>SOURCE_DATE_EPOCH</code> for build info.</li>
+</ol>
+<h2 id="what-a-release-is">3. What a Release Is</h2>
+<p>For version <code>X.Y.Z</code>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git tag</td>
+<td><code>vX.Y.Z</code></td>
+<td>Annotated, on a commit of <code>main</code>.</td>
+</tr>
+<tr>
+<td>Binary tarball</td>
+<td><code>RoyalCraps-X.Y.Z-linux-x86_64.tar.gz</code></td>
+<td>Section 7.</td>
+</tr>
+<tr>
+<td>Checksums</td>
+<td><code>SHA256SUMS</code></td>
+<td>One line per asset.</td>
+</tr>
+<tr>
+<td>Release notes</td>
+<td>GitHub Release body</td>
+<td>The <code>X.Y.Z</code> section of the changelog.</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>GitHub’s automatic source archives</td>
+<td>Not built by us.</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>GitHub Pages, as now</td>
+<td>Deployed after the release.</td>
+</tr>
+</tbody>
+</table>
+<p>A pre-release (<code>vX.Y.Z-rc.N</code>) is the same thing marked as
+a pre-release on GitHub. It is how we rehearse (section 12).</p>
+<h2 id="versioning">4. Versioning</h2>
+<ul>
+<li>Semantic versioning, <code>MAJOR.MINOR.PATCH</code>, in the file
+<code>version</code>, which stays the single source of truth. CMake, the
+build info and the <code>--version</code> output already read it.</li>
+<li>What the numbers mean for a game:
+<ul>
+<li><strong>Major</strong>: an incompatible change the player must
+notice, such as a saved-data format that old versions cannot read, or a
+rule change that alters results.</li>
+<li><strong>Minor</strong>: new player-visible features that keep saved
+data working, such as new tables, new buddies, or new menus.</li>
+<li><strong>Patch</strong>: fixes only.</li>
+</ul></li>
+<li><strong>Saved data compatibility is part of the promise.</strong>
+Player files, tables, <code>config.yaml</code> and
+<code>state.yaml</code> written by an older version must load in a newer
+minor or patch. The release gate includes loading the previous release’s
+seeded files (section 6).</li>
+<li>The <code>version</code> file holds the <strong>last
+released</strong> version. A development build is identified by
+<code>git describe</code>, appended by the build info as
+<code>X.Y.Z+N.gHASH</code> where it is not a tagged commit. (Decision
+D3.)</li>
+<li>The first release is <strong>1.0.0</strong> if the readiness
+checklist is met, with <code>0.x</code> pre-releases before it if you
+want a beta period. (Decision D1.)</li>
+</ul>
+<h2 id="branching-and-roles">5. Branching and Roles</h2>
+<ul>
+<li>Trunk based. Releases are cut from <code>main</code> only. There are
+no release branches until a patch to an old version is actually needed,
+at which point one is created from the tag
+(<code>release/1.0.x</code>).</li>
+<li>One person decides and triggers a release. The workflow is started
+by hand at GitHub (<code>workflow_dispatch</code>), as now.</li>
+<li>Branch protection on <code>main</code> requires the
+<code>Build</code> workflow to pass. The release job needs permission to
+push the release commit. Either allow the Actions bot to bypass the
+rule, or have the job push a tag only and keep the version and changelog
+commit out of <code>main</code> (Decision D8).</li>
+</ul>
+<h2 id="release-gate">6. Release Gate</h2>
+<p>A release is blocked unless all of these hold. Each has a make target
+so it can be run without cutting a release
+(<code>make release-check</code>).</p>
+<p><strong>Automated</strong></p>
+<ul>
+<li>Working tree clean, on <code>main</code>, up to date with
+<code>origin/main</code>, the commit has a passing <code>Build</code>
+run, and the tag does not exist.</li>
+<li>Debug and production builds compile with <code>-Werror</code>.</li>
+<li>Unit tests pass on both.</li>
+<li>Static analysis has no new findings (Decision D6: gate on zero, or
+on the previous baseline).</li>
+<li>Docs build. The spelling check is run and its count is reported, but
+it does not block a release (Decision D6).</li>
+<li>Code coverage is produced. A threshold is optional (Decision
+D6).</li>
+<li>The packaged tarball passes verification (section 9).</li>
+<li>Saved data compatibility: start the new binary against a copy of the
+seeded user area of the previous release and confirm it loads and runs
+one roll headless. First release has nothing to compare, so it is
+checked against fresh seeding only.</li>
+</ul>
+<p><strong>Manual</strong> (a checklist in
+<code>etc/release-checklist.md</code>, ticked by the owner before
+dispatching)</p>
+<ul>
+<li>Play a session on a real terminal: start, bet, roll, buddies roll,
+change tables, quit and restart, check that state is restored.</li>
+<li>Run once in a small, a large and a 256-color and an 8-color
+terminal.</li>
+<li>Readme, user guide Installation and System Requirements, and the
+changelog read well and are current.</li>
+</ul>
+<h2 id="artifact-the-tarball">7. Artifact: the Tarball</h2>
+<h3 id="layout">7.1 Layout</h3>
+<p>The game already looks for its system files at
+<code>&lt;exe dir&gt;/../share/royalcraps</code>, then
+<code>/usr/local/share/royalcraps</code>, then
+<code>/usr/share/royalcraps</code>
+(<code>ConfigDefaults::findSysSharedDir</code>). The tarball uses that
+to be relocatable. It unpacks to a directory that works from wherever it
+is put:</p>
+<pre><code>RoyalCraps-1.0.0/
+    bin/royalcraps
+    share/royalcraps/config/sys-config.yaml
+    share/royalcraps/config/default-config.yaml
+    share/royalcraps/players/*.yaml
+    share/royalcraps/tables/*.yaml
+    share/royalcraps/images/ ...        (only what is used)
+    share/royalcraps/audio/  ...        (when there is any)
+    share/doc/royalcraps/Readme.md
+    share/doc/royalcraps/changelog.md
+    share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (pending Decision D12)
+    LICENSE                              (a copy of etc/License)
+    version
+    install.sh
+    uninstall.sh</code></pre>
+<ul>
+<li>Top level folder named <code>RoyalCraps-X.Y.Z</code>. Files created
+by <code>tar</code> are owned by root, and stamped with the commit
+time.</li>
+<li><strong>Only the production binary ships.</strong> The
+<code>-db</code> debug binary in today’s tarball is dropped. If symbols
+are wanted later, they ship as a separate
+<code>royalcraps-X.Y.Z-linux-x86_64.debug</code> asset, not in the
+player’s tarball.</li>
+<li><code>install.sh [--prefix DIR]</code> copies <code>bin</code> and
+<code>share</code> under the prefix. The default is
+<code>/usr/local</code> when run as root and <code>~/.local</code> when
+not. It never touches the user’s own <code>~/.config</code>,
+<code>~/.local/share/royalcraps</code> or <code>~/.local/state</code>
+areas. The game seeds those on its first run (<code>ConfigSeed</code>).
+<code>uninstall.sh</code> removes what the installer put in, and says
+where the player’s own data is and that it was left alone.</li>
+<li>Running straight from the unpacked folder
+(<code>./bin/royalcraps</code>) must work with no install at all. That
+is the simplest path for a new player.</li>
+</ul>
+<h3 id="what-changes-in-the-repository">7.2 What changes in the
+repository</h3>
+<ul>
+<li>A real <strong>install</strong> definition: CMake
+<code>install()</code> rules for the binary and a Makefile
+<code>install</code> target honoring <code>PREFIX</code> and
+<code>DESTDIR</code>. The release staging step is just
+<code>make install DESTDIR=_build/release/stage PREFIX=/</code>. This
+replaces the ad hoc <code>cp</code> commands in
+<code>create-tarball</code>, so a distribution maintainer can later
+package from the same rule.</li>
+<li>The notes in <code>etc/todo-install.txt</code>
+(<code>/usr/games</code>, setgid <code>games</code>,
+<code>/var/games/royalcraps</code>) assume shared system-wide score
+files. The game keeps state per user under XDG directories, so none of
+that is needed. Recommend retiring that file when the install rules
+land. (Decision D5.)</li>
+<li><strong>Third-party notices</strong> (Decision D12). The libraries
+are linked into the binary, and their licenses ask that the copyright
+and permission notice travel with copies. The published
+<code>docs/src/licenses</code> pages already hold the texts, so the
+notices file is <em>generated from those pages</em> by a script at
+packaging time. There is one source of truth and nothing is typed twice.
+The page set is first adjudicated: see section 13.</li>
+<li><strong>The license file stays at <code>etc/License</code>.</strong>
+No new files in the project root. The tarball carries a copy as
+<code>LICENSE</code> at its top, which is the place a person unpacking
+it looks. The Readme gets a line saying the game is MIT licensed and
+pointing at <code>etc/License</code>. GitHub’s license badge may not
+appear for a file outside the root, which is cosmetic. Copyright years
+are made consistent (<code>etc/License</code> says 2024, the Makefile
+says 2025).</li>
+</ul>
+<h3 id="naming">7.3 Naming</h3>
+<p><code>RoyalCraps-X.Y.Z-linux-x86_64.tar.gz</code>. The project name
+and the platform suffix match what the existing release makefile calls
+<code>PROJ_NAME</code>, and leave room for <code>linux-aarch64</code>
+later without renaming.</p>
+<h2 id="portability">8. Portability</h2>
+<p>This is the largest risk to a first release, because a binary that
+does not start on the player’s distribution is the worst outcome.</p>
+<p>Today the build runs in a container made from the unpinned
+<code>gcc</code> image, so the binary requires that image’s glibc and a
+recent <code>libstdc++</code>. A player on an older distribution would
+see <code>GLIBCXX_3.4.xx not found</code> or
+<code>GLIBC_2.xx not found</code>.</p>
+<p>Recommendation for 1.0:</p>
+<ol type="1">
+<li><strong>Pin the build container</strong> to a specific tag, so
+builds are the same next year.</li>
+<li><strong>Choose a glibc floor</strong> and build on a container at
+that floor. Debian 12 (glibc 2.36) or Ubuntu 22.04 (glibc 2.35) are
+reasonable floors for a 2026 release. The floor is stated in the Readme
+and the user guide’s System Requirements.</li>
+<li><strong>Link <code>libstdc++</code> and <code>libgcc</code>
+statically</strong> (<code>-static-libstdc++    -static-libgcc</code>),
+so the game does not depend on the player’s compiler runtime.</li>
+<li>Conan libraries (ncurses, yaml-cpp, fmt, and so on) should link
+statically. This is the default for those recipes unless an option says
+otherwise. The verification step proves it.</li>
+<li><strong>ncurses and terminfo.</strong> A statically linked ncurses
+looks for terminal descriptions at a path baked in at its build time.
+Verification must run the game on at least one other distribution to
+prove <code>TERM=xterm-256color</code> works. If it does not, the fix is
+to build ncurses with the common terminfo search paths, or to fall back
+on <code>TERMINFO_DIRS</code>. (To verify.)</li>
+</ol>
+<p>Alternative worth a spike before choosing: build in an Alpine
+container against musl, which can give one fully static binary that runs
+on any x86_64 Linux. The cost is a new toolchain image and a check that
+wide characters and locale handling in ncursesw behave. If the spike
+works, it removes items 2, 3 and 5 as concerns. (Decision D2.)</p>
+<p>Architectures: x86_64 only for 1.0. An <code>aarch64</code> build
+(Raspberry Pi, Arm laptops) is a natural second asset using GitHub’s Arm
+runners if available to the repository, or a cross build, and is
+deferred (Decision D4).</p>
+<h2 id="verification-of-the-artifact">9. Verification of the
+Artifact</h2>
+<p>The existing <code>test-tarball.bash</code> only checks that files
+exist. The replacement, <code>make release-verify</code>, does the
+following on the finished tarball and runs the same on a developer
+machine:</p>
+<ol type="1">
+<li>Checksum file matches.</li>
+<li>Unpack to a temporary directory <strong>outside the build
+tree</strong>, with no environment from the build
+(<code>env -i</code>).</li>
+<li>Layout check: every file in section 7.1 is present, binaries are
+executable, nothing unexpected is included (no <code>_build</code>, no
+<code>.git</code>, no debug binary).</li>
+<li><code>readelf</code>/<code>objdump</code> check: the highest
+<code>GLIBC_</code> and <code>GLIBCXX_</code> symbol versions needed are
+at or below the floor from section 8. <code>ldd</code> lists only the
+system libraries that are allowed (<code>libc</code>, <code>libm</code>,
+<code>libpthread</code>, <code>libdl</code>, <code>ld-linux</code>, and
+<code>libtinfo</code> if used).</li>
+<li><code>bin/royalcraps --version</code> prints the version from the
+<code>version</code> file and it equals the tag.</li>
+<li>A <strong>smoke run in a pseudo-terminal</strong>, with an empty
+temporary <code>HOME</code> and XDG variables, started from the unpacked
+tarball: first-run seeding creates the user area, the game reaches the
+table screen, a roll is performed, and it quits cleanly with state
+saved. A small <code>script</code>/<code>expect</code> style driver is
+enough; both are open source and available in the containers.</li>
+<li>Repeat step 6 with the tarball installed by
+<code>install.sh --prefix</code> to a temporary directory, to prove the
+installed layout.</li>
+<li>Optionally repeat 5 to 7 inside a second container on another
+distribution image (for example Ubuntu 22.04 and Fedora), using
+<code>podman</code>, which the project already requires.</li>
+</ol>
+<h2 id="changelog-and-release-notes">10. Changelog and Release
+Notes</h2>
+<p>Today <code>update-changelog.bash</code> writes
+<code>etc/changelog.md</code> from the commit subjects between
+<strong>existing tags</strong>. That has three problems for a first
+release: there are no tags, so the file is empty; the section for the
+release being made is never written because its tag does not yet exist;
+and the whole file is regenerated, so nothing can be edited by hand. The
+link in each line is still the placeholder
+<code>todo-add-link-to-repo</code>.</p>
+<p>Decision D7: <strong>curated</strong> (A below). B is kept only as a
+way to draft entries.</p>
+<p>Two ways forward:</p>
+<ul>
+<li><strong>A. Curated</strong> (recommended for a game).
+<code>etc/changelog.md</code> follows the Keep a Changelog layout, with
+an <code>## Unreleased</code> section that the owner edits as work goes
+in, written for players (“Buddies now roll the dice by themselves”). The
+release step renames <code>Unreleased</code> to
+<code>## X.Y.Z (YYYY-MM-DD)</code>, adds a fresh
+<code>Unreleased</code>, and the same text is the GitHub Release body. A
+check refuses a release with an empty section.</li>
+<li><strong>B. Generated.</strong> Fix the script to take
+<code>last-tag..HEAD</code> for the new version, use real commit links,
+and keep only commits whose subjects start with an agreed prefix
+(<code>feat:</code>, <code>fix:</code>, and so on). Less work per
+release, but only as good as the commit subjects.</li>
+</ul>
+<p>A hybrid is possible: generate a draft with B into the
+<code>Unreleased</code> section for the owner to edit, then release with
+A.</p>
+<h2 id="pipeline">11. Pipeline</h2>
+<h3 id="make-targets">11.1 Make targets</h3>
+<p>All under <code>tools/submakes/release.mak</code> (the current
+<code>release-tarball.mak</code> renamed and reorganized).
+<code>LEVEL</code> is <code>major</code>, <code>minor</code> or
+<code>patch</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Target</th>
+<th>Stage</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>release-check</code></td>
+<td>gate</td>
+<td>Section 6 automated checks, no changes.</td>
+</tr>
+<tr>
+<td><code>release-version</code></td>
+<td>1</td>
+<td>Computes the new version from <code>LEVEL</code>, writes
+<code>version</code>.</td>
+</tr>
+<tr>
+<td><code>release-build</code></td>
+<td>2</td>
+<td>Clean debug and production builds, unit tests.</td>
+</tr>
+<tr>
+<td><code>release-analysis</code></td>
+<td>3</td>
+<td>Static analysis, coverage. Uses its own build folders so the debug
+build is not clobbered (replaces the copy trick in the workflow).</td>
+</tr>
+<tr>
+<td><code>release-docs</code></td>
+<td>4</td>
+<td>Builds docs and spelling.</td>
+</tr>
+<tr>
+<td><code>release-notes</code></td>
+<td>5</td>
+<td>Section 10: rolls the changelog, writes
+<code>_build/release/notes.md</code>.</td>
+</tr>
+<tr>
+<td><code>release-stage</code></td>
+<td>6</td>
+<td><code>make install</code> into the staging folder, notices,
+docs.</td>
+</tr>
+<tr>
+<td><code>release-package</code></td>
+<td>7</td>
+<td>Sorted, fixed-time tar and <code>gzip -n</code>, then
+<code>SHA256SUMS</code>.</td>
+</tr>
+<tr>
+<td><code>release-verify</code></td>
+<td>8</td>
+<td>Section 9.</td>
+</tr>
+<tr>
+<td><code>release-dry-run</code></td>
+<td>all</td>
+<td>Runs 1 to 8 on a throw-away copy of the version and changelog, and
+prints what the publish step would do. Changes nothing in git.</td>
+</tr>
+<tr>
+<td><code>release-publish</code></td>
+<td>9</td>
+<td>Commit, tag, push, create the GitHub Release. CI only, or with an
+explicit <code>CONFIRM=yes</code>.</td>
+</tr>
+<tr>
+<td><code>release-clean</code></td>
+<td></td>
+<td>Deletes <code>_build/release</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>release-major</code>, <code>release-minor</code> and
+<code>release-patch</code> stay as shortcuts for
+<code>release-dry-run LEVEL=...</code>. Any step has its own target so a
+failure can be re-run on its own.</p>
+<h3 id="stage-order-and-why">11.2 Stage order and why</h3>
+<ol type="1">
+<li><strong>Preflight</strong> (<code>release-check</code>). Fail early,
+before building anything.</li>
+<li><strong>Bump the version in the working copy only.</strong> Not
+committed.</li>
+<li><strong>Build, test, analyze, docs.</strong> These all use the new
+version, so the binary and the docs both show it.</li>
+<li><strong>Notes, stage, package, verify.</strong></li>
+<li><strong>Publish, in this order</strong>, because each step only
+happens once the previous one has succeeded and the early steps are the
+easiest to undo:
+<ol type="1">
+<li>Create the GitHub Release as a <strong>draft</strong> with all
+assets uploaded.</li>
+<li>Commit <code>version</code>, <code>etc/changelog.md</code> and the
+published docs with the message <code>Release vX.Y.Z [skip-all]</code>.
+Create the annotated tag <code>vX.Y.Z</code> on it. Push the commit and
+the tag together, atomically.</li>
+<li>Publish the draft, now pointing at the tag.</li>
+</ol></li>
+<li><strong>After.</strong> The docs workflow deploys to GitHub Pages.
+The owner opens the release page and downloads the tarball as a player
+would, once.</li>
+</ol>
+<p>If a step fails before 5.2, nothing in the repository has changed and
+the draft is deleted. If 5.3 fails, the tag exists and the draft can be
+published by hand. Today’s workflow pushes the commit first, so a
+failure leaves a bumped version on <code>main</code> with no
+release.</p>
+<h2 id="github-workflow">12. GitHub Workflow</h2>
+<p><code>release.yml</code> stays the entry point.
+<code>shared-build.yml</code> remains for ordinary builds and loses its
+release branches, so a plain build cannot publish. Changes to what
+exists:</p>
+<ul>
+<li><strong>Inputs:</strong> <code>level</code> (major/minor/patch),
+<code>prerelease</code> (a suffix such as <code>rc.1</code>, empty for a
+final release), <code>dry-run</code> (boolean, default true). A dry run
+runs everything and uploads the tarball as a workflow artifact instead
+of a release.</li>
+<li><strong>Guard:</strong> run only on <code>main</code> (or a
+<code>release/*</code> branch, section 15). Fail at once if dispatched
+from any other branch.</li>
+<li><strong>Steps:</strong> <code>make release-check</code>,
+<code>make release-dry-run LEVEL=...</code>, and if <code>dry-run</code>
+is false, <code>make release-publish</code>. The workflow contains no
+release logic of its own.</li>
+<li><strong>No skip keywords.</strong> The <code>[skip-...]</code>
+commit message controls are for development builds. A release job
+ignores them.</li>
+<li><strong>Concurrency:</strong> one release at a time.</li>
+<li><strong>Permissions:</strong> <code>contents: write</code> only for
+the publish step.</li>
+<li><strong>Publishing</strong> uses the <code>gh</code> command that is
+already on the runner with the workflow token, so there is no
+third-party action to trust. If the
+<code>softprops/action-gh-release</code> action is kept, it is pinned to
+a commit SHA. Other actions are pinned the same way.</li>
+<li><strong>Environment:</strong> the Podman package and the container
+image are pinned, not <code>ubuntu-latest</code> and <code>gcc</code> as
+they are today.</li>
+<li><strong>Provenance</strong> (Decision D9, included):
+<code>actions/attest-build-provenance</code> on the tarball, which needs
+the <code>attestations: write</code> and <code>id-token: write</code>
+permissions on the publish job. A player can then run
+<code>gh attestation verify &lt;tarball&gt; --repo KingSolomon1954/craps</code>
+to prove that GitHub built it from this repository. Attestations are
+free for public repositories. The Readme shows the command.</li>
+<li><strong>Pages:</strong> the existing <code>Deploy docs</code>
+workflow keeps its trigger on a completed <code>Release</code>.</li>
+</ul>
+<h3 id="problems-found-in-the-current-workflow">12.1 Problems found in
+the current workflow</h3>
+<p>These are fixed by this spec. Listed so they are not forgotten:</p>
+<ol type="1">
+<li>The release body links
+<code>KingSolomon1954/ksl-bash-lib#installation</code>, left over from
+another project.</li>
+<li>The workflow can be dispatched from any branch and would push the
+bump commit to it.</li>
+<li>The changelog misses the new version and has placeholder links
+(section 10).</li>
+<li>The release commit is pushed <strong>before</strong> the GitHub
+Release is created (section 11.2).</li>
+<li><code>build.yml</code> ignores the paths <code>./version</code> and
+<code>etc/changelog</code>, which do not match the real files
+(<code>version</code>, <code>etc/changelog.md</code>). The release
+commit may therefore trigger a build. <code>[skip-all]</code> in the
+message avoids it.</li>
+<li>The tarball has no assets, license or docs, carries two binaries,
+and is “tested” by <code>-f</code> and <code>-x</code> checks only. The
+test script reads <code>APP_EXEC</code> by grepping the Makefile.</li>
+<li><code>ubuntu-latest</code>, <code>apt install podman</code>, and the
+<code>gcc</code> image are unpinned.</li>
+<li>Skip keywords are honored during a release.</li>
+</ol>
+<h2 id="documentation-needed-for-1.0">13. Documentation Needed for
+1.0</h2>
+<ul>
+<li><strong>Readme:</strong> replace “Installation: To be supplied” with
+the download, verify (checksum and <code>gh attestation verify</code>),
+unpack, run, install and uninstall steps, the system requirements, and a
+link to the latest release. Add the license line from section 7.2.</li>
+<li><strong>User guide:</strong> the two placeholder sections, System
+Requirements and Installation Instructions, with the terminal size and
+<code>TERM</code> notes and the data folders
+(<code>~/.config/royalcraps</code>,
+<code>~/.local/share/royalcraps</code>,
+<code>~/.local/state/royalcraps</code>).</li>
+<li><strong>Help:</strong> the in-game Help keeps pointing at the
+published documentation on GitHub Pages. The user guide is not packaged
+in the tarball, and there is no man page, because the user guide has a
+section that covers what the man page would.</li>
+<li><strong>Licenses page</strong> (<code>docs/src/licenses</code>),
+which is also the source of the notices file. Adjudication:
+<ul>
+<li>Add <strong>ncurses</strong>. It is linked into the binary through
+Conan and has no page today. Its license is an MIT-style one that asks
+for the notice to be kept.</li>
+<li><code>nlohmann_json</code> is a Conan requirement, but no source
+file uses it. Drop the requirement. If it is ever used, it gets a
+page.</li>
+<li>Remove <code>poco.rst</code>. It is not linked from the page and the
+game does not use Poco.</li>
+<li>Group the page in two: <em>In the game</em> (ncurses, yaml-cpp,
+{fmt}, cxxopts, rang, zeus::expected) and <em>Used to build and
+test</em> (Conan, doctest, the C++ Bootstrap project). Only the first
+group goes into the tarball’s notices. The compiler runtime
+(<code>libstdc++</code>, <code>libgcc</code>) is covered by the GCC
+Runtime Library Exception and needs no notice, but gets one line in the
+page.</li>
+</ul></li>
+<li><strong>Design doc:</strong> a short “Release Process” section
+replacing this spec once it is built.</li>
+</ul>
+<h2 id="phases">14. Phases</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Content</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Fix the defects in 12.1 that need no new design: body text, branch
+guard, <code>build.yml</code> paths. Make
+<code>release-check</code>.</td>
+<td>Existing workflow no longer harms <code>main</code>.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Install rules, staging, packaging, notices from the licenses page,
+<code>release-verify</code>.</td>
+<td>A tarball passes verification locally and in a second
+container.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Portability: pinned container, glibc floor, static
+<code>libstdc++</code>, terminfo check, or the Alpine spike.</td>
+<td>Verified on at least two other distributions.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Changelog (section 10) and rewritten workflow with dry run and the
+publish order of 11.2.</td>
+<td>A dry run on GitHub produces the artifact.</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Rehearsal: a real <code>v1.0.0-rc.1</code> pre-release, downloaded
+and played by hand from a clean account.</td>
+<td>Checklist ticked.</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>v1.0.0</code>.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Later: <code>.deb</code> built with <code>dpkg-deb</code> from the
+same staging tree, an AppImage, <code>aarch64</code>, signed
+artifacts.</p>
+<h2 id="rollback-and-hotfix">15. Rollback and Hotfix</h2>
+<ul>
+<li>A defective release is not edited. Mark it as a pre-release or add a
+warning at the top of its notes, and release the next patch.</li>
+<li>A tag is never moved or deleted once a release is published. A draft
+that never published may be deleted with its tag.</li>
+<li>A fix for an old version branches from its tag as
+<code>release/X.Y.x</code>, and goes through the same targets.
+Everything works on the branch because the guard in section 12 allows
+<code>main</code> and <code>release/*</code>.</li>
+</ul>
+<h2 id="decisions">16. Decisions</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>First version number</td>
+<td><strong>Agreed:</strong> a <code>v1.0.0-rc.1</code> rehearsal, then
+<code>1.0.0</code>.</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>glibc floor with static <code>libstdc++</code>, or a musl-static
+spike</td>
+<td><strong>Open as a spike.</strong> Keep the current container for
+development. Try a separate Alpine/musl release-build container, time
+boxed. Fall back to the glibc plan.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Where the version number lives during development, and who bumps
+it</td>
+<td><strong>Open.</strong> Two models described in the discussion, not
+yet chosen.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>x86_64 only for 1.0</td>
+<td><strong>Agreed.</strong></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Retire the <code>/usr/games</code>, setgid and
+<code>/var/games</code> ideas</td>
+<td><strong>Agreed.</strong></td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Static analysis and coverage as gates</td>
+<td><strong>Agreed:</strong> analysis, no new findings; coverage
+reported. <strong>Spelling is reported, not a gate.</strong> Revisit
+when the docs are clean.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Changelog</td>
+<td><strong>Agreed:</strong> curated.</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Release commit to <code>main</code> by the bot</td>
+<td><strong>Agreed.</strong></td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Provenance attestation</td>
+<td><strong>Agreed:</strong> included.</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>User guide in the tarball; man page</td>
+<td><strong>Agreed:</strong> neither. Help points to GitHub Pages.</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Keep <code>docs/site</code> checked in</td>
+<td><strong>Agreed.</strong></td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Third-party notices: generate the tarball notices file from
+<code>docs/src/licenses</code>, or only link to the published page</td>
+<td><strong>Open.</strong> Recommendation: generate.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceptance">17. Acceptance</h2>
+<p>The release process is done when:</p>
+<ul>
+<li><code>make release-dry-run LEVEL=patch</code> works on a clean
+checkout, offline except for the pulls of pinned container images, and
+leaves git untouched.</li>
+<li>The same targets run by the workflow in dry-run mode produce an
+identical tarball (same SHA256) to the local run, because the inputs are
+pinned and the time is fixed.</li>
+<li>A tarball from the workflow starts and plays, as in section 9, on
+the build distribution and on at least two others.</li>
+<li>A published release has the tag, notes, tarball and checksum, the
+changelog and <code>version</code> on <code>main</code> agree with the
+tag, and the Pages docs show the same version.</li>
+</ul>
+</body>
+</html>
