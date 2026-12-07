@@ -61,3 +61,10 @@ YourMajesty
 Martingale
 Paroli
 seedable
+Dickey
+Felker
+libgcc
+libstdc
+musl
+ncurses
+terminfo

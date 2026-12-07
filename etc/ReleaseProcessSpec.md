@@ -1,9 +1,16 @@
 # Royal Craps Release Process Specification
 
-Status: **Draft 0.2**, for review and fine tuning. Nothing here is built.
-Decisions D1 to D11 are recorded in section 16. D3 and D12 are still open.
+Status: **Draft 0.3**, for review and fine tuning. The Alpine/musl static
+build is proven by a spike (section 8); the rest is not built.
+Decisions D1 to D12 are agreed. D13 and D14 are proposed (section 16).
 When agreed, the stable parts move into the design doc and this file goes
 away, as with the Buddy Automation spec.
+
+Changes from draft 0.2: D2 settled as a static musl build; D3 settled
+(the `version` file is the last released version, section 4); D12 settled
+(notices generated from the licenses pages) and the licenses pages are
+done; D11 reversed: no checked-in `docs/site`, versioned docs live on a
+`gh-pages` branch (section 12.2); phases reordered (section 14).
 
 Author's note: this draft is based on the tree as of December 2026: the
 `Release`, `Shared Build`, `Build` and `Deploy docs` workflows,
@@ -61,11 +68,11 @@ For version `X.Y.Z`:
 | Item | Name | Notes |
 |---|---|---|
 | Git tag | `vX.Y.Z` | Annotated, on a commit of `main`. |
-| Binary tarball | `RoyalCraps-X.Y.Z-linux-x86_64.tar.gz` | Section 7. |
+| Binary tarball | `RoyalCraps-X.Y.Z-linux-x86_64.tar.gz` | Section 7. One static executable (section 8). |
 | Checksums | `SHA256SUMS` | One line per asset. |
 | Release notes | GitHub Release body | The `X.Y.Z` section of the changelog. |
 | Source | GitHub's automatic source archives | Not built by us. |
-| Docs | GitHub Pages, as now | Deployed after the release. |
+| Docs | GitHub Pages, under `/vX.Y.Z/` | Section 12.2. All released versions stay online. |
 
 A pre-release (`vX.Y.Z-rc.N`) is the same thing marked as a pre-release on
 GitHub. It is how we rehearse (section 12).
@@ -86,9 +93,36 @@ GitHub. It is how we rehearse (section 12).
   `config.yaml` and `state.yaml` written by an older version must load in a
   newer minor or patch. The release gate includes loading the previous
   release's seeded files (section 6).
-* The `version` file holds the **last released** version. A development
-  build is identified by `git describe`, appended by the build info as
-  `X.Y.Z+N.gHASH` where it is not a tagged commit. (Decision D3.)
+* **The `version` file holds the last released version** (Decision D3,
+  model 1). Nobody edits it by hand during development, and a feature branch
+  never touches it. The release step bumps it, in the release commit only.
+* **Development builds identify themselves from git.** At configure time
+  CMake runs `git describe --tags --long --dirty` and the build info shows
+  `X.Y.Z+N.gHASH`: the nearest tag, the commits since it, and the commit
+  hash (`+dirty` for uncommitted changes). A build of exactly a tagged
+  commit shows plain `X.Y.Z`. Before the first tag exists, or outside a git
+  checkout, the build shows the `version` file contents with `+dev`. The
+  existing build epoch and builder fields stay.
+* **The release picks the next number from two workflow inputs.**
+  `level` is `major`, `minor`, `patch` or `same`; `prerelease` is empty or a
+  suffix such as `rc.1`. `bump-version.bash` is extended to apply them:
+
+  | `version` now | `level` | `prerelease` | New version |
+  |---|---|---|---|
+  | `0.1.0` | `major` | `rc.1` | `1.0.0-rc.1` |
+  | `1.0.0-rc.1` | `same` | `rc.2` | `1.0.0-rc.2` |
+  | `1.0.0-rc.2` | `same` | (empty) | `1.0.0` |
+  | `1.0.0` | `minor` | (empty) | `1.1.0` |
+  | `1.1.0` | `patch` | (empty) | `1.1.1` |
+
+  `same` is accepted only when the current version carries a pre-release
+  suffix, and the result is checked against the tags so a version can never
+  be reused.
+* **What this needs in the build.** The Alpine build container needs `git`
+  and the repository mounted with its `.git`, with a `safe.directory`
+  setting for the mount. The spike script today copies the tree without
+  `.git`, which is why its build shows "no branch (not in a repo)". Stamping
+  moves into `tools/cmake/buildinfodefs.cmake`.
 * The first release is **1.0.0** if the readiness checklist is met, with
   `0.x` pre-releases before it if you want a beta period. (Decision D1.)
 
@@ -156,13 +190,14 @@ RoyalCraps-1.0.0/
     share/royalcraps/audio/  ...        (when there is any)
     share/doc/royalcraps/Readme.md
     share/doc/royalcraps/changelog.md
-    share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (pending Decision D12)
+    share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (generated, Decision D12)
     LICENSE                              (a copy of etc/License)
     version
     install.sh
     uninstall.sh
 ```
 
+* `bin/royalcraps` is the static musl executable of section 8.
 * Top level folder named `RoyalCraps-X.Y.Z`. Files created by `tar` are owned
   by root, and stamped with the commit time.
 * **Only the production binary ships.** The `-db` debug binary in today's
@@ -193,7 +228,11 @@ RoyalCraps-1.0.0/
   travel with copies. The published `docs/src/licenses` pages already hold
   the texts, so the notices file is *generated from those pages* by a script
   at packaging time. There is one source of truth and nothing is typed
-  twice. The page set is first adjudicated: see section 13.
+  twice. The pages are adjudicated (section 13). The generator
+  `tools/scripts/gen-notices.bash` reads the page order from
+  `docs/src/licenses/licenses.rst`, takes the groups *In the Game* and
+  *In the Static Linux Edition*, skips *Used to Build and Test*, strips the
+  reStructuredText markup, and writes one plain text file.
 * **The license file stays at `etc/License`.** No new files in the project
   root. The tarball carries a copy as `LICENSE` at its top, which is the
   place a person unpacking it looks. The Readme gets a line saying the game
@@ -207,45 +246,70 @@ RoyalCraps-1.0.0/
 suffix match what the existing release makefile calls `PROJ_NAME`, and leave
 room for `linux-aarch64` later without renaming.
 
-## 8. Portability
+## 8. Portability: the Static Build
 
-This is the largest risk to a first release, because a binary that does not
-start on the player's distribution is the worst outcome.
+A binary that does not start on the player's distribution is the worst
+outcome of a first release. The plan removes the question: the release
+binary is **one fully static executable** that needs nothing from the system
+it runs on except the Linux kernel. (Decision D2: this was a spike, and it
+worked.)
 
-Today the build runs in a container made from the unpinned `gcc` image, so
-the binary requires that image's glibc and a recent `libstdc++`. A player
-on an older distribution would see
-`GLIBCXX_3.4.xx not found` or `GLIBC_2.xx not found`.
+**How.** Alpine Linux uses musl instead of glibc, and musl can link
+completely statically. A glibc program effectively cannot, because glibc
+loads parts of itself at run time.
 
-Recommendation for 1.0:
+* **A separate release-build container**, `alpine-static-tools`
+  (`tools/containers/spec-files/dockerfile-alpine-static-tools`, names in
+  `tools/submakes/container-names-alpine-static.mak`). It is used only to
+  build the release binary. The Debian-based `gcc` container stays for
+  development, debugging, valgrind, coverage, static analysis and docs.
+* **Libraries are compiled once, in the image.** Conan's prebuilt binaries
+  are linked against glibc and must not be mixed with musl, so every Conan
+  library is compiled from source. That is done at image build time with
+  `conan install --build="*"` from `tools/conan/conanfile.py` and the lock
+  file, and the result stays in the image's Conan cache. A later run only
+  compiles the game. The remotes are disabled after the bake, so a missing
+  package fails loudly. The image is rebuilt only when the conanfile or lock
+  changes.
+* **Conan remote.** The image uses `conancenter2` (`center2.conan.io`), as
+  `tools/conan/registry-conancenter.properties` does for the day-to-day
+  build. Conan 2.4.0's built-in remote is the frozen old one.
+* **ncurses is the system one.** The CMake build finds wide ncurses with
+  `find_package(Curses)` through `tools/cmake/curses.cmake` and links it
+  through the `curses_dep` target, which also defines `NCURSES_WIDECHAR`.
+  In the Alpine image that is the `ncurses-dev` and `ncurses-static`
+  packages. Conan's `ncurses` requirement was removed: it was never used,
+  and its terminfo directory was a path relative to its install prefix.
+* **Static link.** `-static` in the linker flags; `curses.cmake` then looks
+  for the `.a` library only.
 
-1. **Pin the build container** to a specific tag, so builds are the same
-   next year.
-2. **Choose a glibc floor** and build on a container at that floor. Debian
-   12 (glibc 2.36) or Ubuntu 22.04 (glibc 2.35) are reasonable floors for a
-   2026 release. The floor is stated in the Readme and the user guide's
-   System Requirements.
-3. **Link `libstdc++` and `libgcc` statically** (`-static-libstdc++
-   -static-libgcc`), so the game does not depend on the player's compiler
-   runtime.
-4. Conan libraries (ncurses, yaml-cpp, fmt, and so on) should link
-   statically. This is the default for those recipes unless an option says
-   otherwise. The verification step proves it.
-5. **ncurses and terminfo.** A statically linked ncurses looks for terminal
-   descriptions at a path baked in at its build time. Verification must run
-   the game on at least one other distribution to prove `TERM=xterm-256color`
-   works. If it does not, the fix is to build ncurses with the common
-   terminfo search paths, or to fall back on `TERMINFO_DIRS`. (To verify.)
+**Proven by the spike** (`make cntr-spike-alpine-static`, then
+`make cntr-try-alpine-static`): the unit tests pass linked statically
+against musl, `file` reports "statically linked", and the binary starts and
+plays on Debian 12, Ubuntu 22.04 and Fedora 41 with the `TERM` variations
+tried by hand, including the too-small-terminal handling. The terminfo
+lookup concern from draft 0.2 did not materialize.
 
-Alternative worth a spike before choosing: build in an Alpine container
-against musl, which can give one fully static binary that runs on any
-x86_64 Linux. The cost is a new toolchain image and a check that wide
-characters and locale handling in ncursesw behave. If the spike works, it
-removes items 2, 3 and 5 as concerns. (Decision D2.)
+**Editions.** The 1.0 release is the console edition, which is what this
+section covers. A future GUI cannot be fully static: static musl programs
+cannot `dlopen`, and GUI stacks (SDL, OpenGL, Vulkan, X11, Wayland, audio)
+load system libraries and drivers at run time. Expect two flavors then: the
+static console edition, and a dynamic glibc GUI edition shipped as an
+AppImage or Flatpak. The Alpine container remains the right home of the
+console edition either way. `lib-gui` is a placeholder today and was not
+examined.
 
-Architectures: x86_64 only for 1.0. An `aarch64` build (Raspberry Pi, Arm
-laptops) is a natural second asset using GitHub's Arm runners if available
-to the repository, or a cross build, and is deferred (Decision D4).
+**Pinning.** The release-build image is built once, pushed to `ghcr.io`
+(`make cntr-push-alpine-static-tools`) and referenced by digest in the
+release makefile. The Alpine base tag is fixed (`3.21`).
+
+**Architectures.** x86_64 only for 1.0. An `aarch64` build is a natural
+second asset using GitHub's Arm runners or a cross build, and is deferred
+(Decision D4).
+
+**Fallback.** If a future problem makes the static build unacceptable, the
+alternative is a glibc build on a pinned older Debian or Ubuntu container
+with `-static-libstdc++ -static-libgcc`. It is not planned.
 
 ## 9. Verification of the Artifact
 
@@ -259,10 +323,9 @@ and runs the same on a developer machine:
 3. Layout check: every file in section 7.1 is present, binaries are
    executable, nothing unexpected is included (no `_build`, no `.git`, no
    debug binary).
-4. `readelf`/`objdump` check: the highest `GLIBC_` and `GLIBCXX_` symbol
-   versions needed are at or below the floor from section 8. `ldd` lists only
-   the system libraries that are allowed (`libc`, `libm`, `libpthread`,
-   `libdl`, `ld-linux`, and `libtinfo` if used).
+4. Static check: `file` reports "statically linked", `readelf -l` shows no
+   interpreter and no `NEEDED` entries, and `ldd` says "not a dynamic
+   executable".
 5. `bin/royalcraps --version` prints the version from the `version` file and
    it equals the tag.
 6. A **smoke run in a pseudo-terminal**, with an empty temporary `HOME` and
@@ -273,9 +336,11 @@ and runs the same on a developer machine:
    containers.
 7. Repeat step 6 with the tarball installed by `install.sh --prefix` to a
    temporary directory, to prove the installed layout.
-8. Optionally repeat 5 to 7 inside a second container on another
-   distribution image (for example Ubuntu 22.04 and Fedora), using `podman`,
-   which the project already requires.
+8. Repeat 5 and 6 inside containers of other distributions: Debian 12,
+   Ubuntu 22.04 and Fedora 41 at least, using `podman`, which the project
+   already requires. `make cntr-try-alpine-static` does this for `--version`
+   today and grows into this step. Run with `TERM=xterm-256color`,
+   `TERM=xterm` and `TERM=linux`, and `LANG=C.UTF-8`.
 
 ## 10. Changelog and Release Notes
 
@@ -315,15 +380,16 @@ renamed and reorganized). `LEVEL` is `major`, `minor` or `patch`.
 |---|---|---|
 | `release-check` | gate | Section 6 automated checks, no changes. |
 | `release-version` | 1 | Computes the new version from `LEVEL`, writes `version`. |
-| `release-build` | 2 | Clean debug and production builds, unit tests. |
+| `release-build` | 2 | Debug build and unit tests in the `gcc` container; the production binary and its unit tests in the Alpine static container (section 8). Replaces the spike target. |
 | `release-analysis` | 3 | Static analysis, coverage. Uses its own build folders so the debug build is not clobbered (replaces the copy trick in the workflow). |
-| `release-docs` | 4 | Builds docs and spelling. |
+| `release-docs` | 4 | Builds the docs for this version, and spelling. Output in `_build/release/docs`, including the coverage and static analysis reports (section 12.2). |
 | `release-notes` | 5 | Section 10: rolls the changelog, writes `_build/release/notes.md`. |
 | `release-stage` | 6 | `make install` into the staging folder, notices, docs. |
 | `release-package` | 7 | Sorted, fixed-time tar and `gzip -n`, then `SHA256SUMS`. |
 | `release-verify` | 8 | Section 9. |
 | `release-dry-run` | all | Runs 1 to 8 on a throw-away copy of the version and changelog, and prints what the publish step would do. Changes nothing in git. |
-| `release-publish` | 9 | Commit, tag, push, create the GitHub Release. CI only, or with an explicit `CONFIRM=yes`. |
+| `release-publish` | 9 | Draft Release, commit, tag, push, publish the Release. CI only, or with an explicit `CONFIRM=yes`. |
+| `release-docs-publish` | 10 | Pushes the docs to the `gh-pages` branch (section 12.2). Runs after `release-publish`, and can be re-run on its own. |
 | `release-clean` | | Deletes `_build/release`. |
 
 `release-major`, `release-minor` and `release-patch` stay as shortcuts for
@@ -340,12 +406,15 @@ re-run on its own.
 5. **Publish, in this order**, because each step only happens once the
    previous one has succeeded and the early steps are the easiest to undo:
    1. Create the GitHub Release as a **draft** with all assets uploaded.
-   2. Commit `version`, `etc/changelog.md` and the published docs with the
-      message `Release vX.Y.Z [skip-all]`. Create the annotated tag `vX.Y.Z`
+   2. Commit `version` and `etc/changelog.md` (the docs are not in `main`,
+      section 12.2) with the message `Release vX.Y.Z [skip-all]`. Create the annotated tag `vX.Y.Z`
       on it. Push the commit and the tag together, atomically.
    3. Publish the draft, now pointing at the tag.
-6. **After.** The docs workflow deploys to GitHub Pages. The owner opens the
-   release page and downloads the tarball as a player would, once.
+   4. `release-docs-publish` updates the `gh-pages` branch (section 12.2).
+      This comes last because a docs failure must not undo a release that
+      players can already download.
+6. **After.** GitHub Pages serves the new `/vX.Y.Z/` docs. The owner opens
+   the release page and downloads the tarball as a player would, once.
 
 If a step fails before 5.2, nothing in the repository has changed and the
 draft is deleted. If 5.3 fails, the tag exists and the draft can be published
@@ -375,16 +444,20 @@ Changes to what exists:
   workflow token, so there is no third-party action to trust. If the
   `softprops/action-gh-release` action is kept, it is pinned to a commit
   SHA. Other actions are pinned the same way.
-* **Environment:** the Podman package and the container image are pinned,
-  not `ubuntu-latest` and `gcc` as they are today.
+* **Environment:** the Podman package and the container images (the `gcc`
+  image and the Alpine static image, by digest) are pinned, not
+  `ubuntu-latest` and `gcc` as they are today. The job pulls the Alpine image
+  from `ghcr.io` with `make cntr-pull-alpine-static-tools`, so CI never
+  compiles the libraries.
 * **Provenance** (Decision D9, included): `actions/attest-build-provenance`
   on the tarball, which needs the `attestations: write` and `id-token: write`
   permissions on the publish job. A player can then run
   `gh attestation verify <tarball> --repo KingSolomon1954/craps` to prove
   that GitHub built it from this repository. Attestations are free for
   public repositories. The Readme shows the command.
-* **Pages:** the existing `Deploy docs` workflow keeps its trigger on a
-  completed `Release`.
+* **Pages:** the `Deploy docs to GitHub Pages` workflow is retired. The
+  Release job publishes the docs itself by pushing to `gh-pages` and needs
+  `contents: write` for that push (section 12.2).
 
 ### 12.1 Problems found in the current workflow
 
@@ -407,35 +480,91 @@ These are fixed by this spec. Listed so they are not forgotten:
 7. `ubuntu-latest`, `apt install podman`, and the `gcc` image are unpinned.
 8. Skip keywords are honored during a release.
 
+### 12.2 Versioned documentation on GitHub Pages
+
+Goal: several released versions of the docs online at once, each at a stable
+URL, with a way to reach the latest. (Decision D11, revised: the published
+docs move off `main`.)
+
+**Layout of the `gh-pages` branch** (generated content only, no source):
+
+```
+index.html          the list of versions, newest stable marked; links down
+versions.json       machine readable list, written by the publish step
+latest/             a copy of the newest stable release's docs
+v1.0.0/             complete docs of 1.0.0, never changed afterwards
+v1.1.0/
+v1.0.0-rc.1/        pre-releases are published but do not move latest/
+    index.html, user-guide/, design-doc/, licenses/ ...
+    code-coverage/, static-analysis/        reports of that version
+```
+
+* **Root URL.** `https://kingsolomon1954.github.io/craps/` shows the version
+  list. `.../craps/latest/` is the address for "the current docs".
+* **Per version coverage and analysis reports.** `release-analysis` already
+  produces them. They now live inside that version's folder. The
+  preserve-and-restore logic in `docs-publish.bash` for coverage and static
+  analysis goes away.
+* **Publish step** (`release-docs-publish`, CI or local): fetch `gh-pages`
+  into a worktree at `_build/gh-pages`, copy `_build/release/docs` to
+  `vX.Y.Z/`, refuse if that folder already exists, update `versions.json`
+  and the root `index.html` with a small script, copy to `latest/` unless
+  the version is a pre-release, commit as `Docs vX.Y.Z`, push. Pushes made
+  with the workflow token still run GitHub's built-in Pages deployment.
+* **Settings, once:** repository Settings, Pages, source "Deploy from a
+  branch", branch `gh-pages`, folder `/ (root)`. The `Deploy docs to GitHub
+  Pages` workflow file is deleted.
+* **In `main`:** `docs/site` is removed. `docs-publish.bash` and
+  `docs-publish.mak` are replaced by `release-docs-publish`. The unversioned
+  site that exists today stays up until the first versioned publish.
+* **Old links.** The Readme and the in-game Help link to the unversioned
+  site (`.../craps/index.html`, `.../craps/user-guide/user-guide.html`).
+  They move to versioned URLs (Decision D13). The bare unversioned paths stop
+  working once the root becomes the version list; this is acceptable before
+  1.0 and is why it is done before the first release.
+* **Version awareness inside the docs** is added in two steps. First, each
+  page's sidebar gets an "All versions" link to the root. Later, optional: a
+  Sphinx template that reads `versions.json` to show a version dropdown and a
+  banner on old versions ("you are reading 1.0.0; the latest is 1.2.0").
+* **Repository size.** Pages content is generated, so history on `gh-pages`
+  has no value. Start with ordinary commits (Decision D14). If the branch
+  grows too large, a publish can replace the branch with a single squashed
+  commit, because every older version is carried forward unchanged in the
+  tree.
+* **Correcting old docs.** A release is immutable, but a typo in a published
+  version's docs may be fixed by hand with `release-docs-publish
+  VERSION=X.Y.Z FORCE=yes`, run from that tag's checkout. The fix is
+  recorded in the commit message. This is the one allowed exception.
+
 ## 13. Documentation Needed for 1.0
 
 * **Readme:** replace "Installation: To be supplied" with the download,
   verify (checksum and `gh attestation verify`), unpack, run, install and
-  uninstall steps, the system requirements, and a link to the latest
-  release. Add the license line from section 7.2.
+  uninstall steps, the system requirements (any 64-bit x86 Linux, a UTF-8
+  terminal), and a link to the latest release. Add the license line from
+  section 7.2. Its documentation links move to the versioned URLs
+  (section 12.2).
 * **User guide:** the two placeholder sections, System Requirements and
   Installation Instructions, with the terminal size and `TERM` notes and the
   data folders (`~/.config/royalcraps`, `~/.local/share/royalcraps`,
   `~/.local/state/royalcraps`).
 * **Help:** the in-game Help keeps pointing at the published documentation
-  on GitHub Pages. The user guide is not packaged in the tarball, and there
-  is no man page, because the user guide has a section that covers what the
-  man page would.
+  on GitHub Pages, at the versioned URL of the running release, or at
+  `latest/` for a development build (Decision D13, `HelpText.h`). The
+  user guide is not packaged in the tarball, and there is no man page,
+  because the user guide has a section that covers what the man page would.
 * **Licenses page** (`docs/src/licenses`), which is also the source of the
-  notices file. Adjudication:
-  * Add **ncurses**. It is linked into the binary through Conan and has no
-    page today. Its license is an MIT-style one that asks for the notice to
-    be kept.
-  * `nlohmann_json` is a Conan requirement, but no source file uses it. Drop
-    the requirement. If it is ever used, it gets a page.
-  * Remove `poco.rst`. It is not linked from the page and the game does not
-    use Poco.
-  * Group the page in two: *In the game* (ncurses, yaml-cpp, {fmt}, cxxopts,
-    rang, zeus::expected) and *Used to build and test* (Conan, doctest, the
-    C++ Bootstrap project). Only the first group goes into the tarball's
-    notices. The compiler runtime (`libstdc++`, `libgcc`) is covered by the
-    GCC Runtime Library Exception and needs no notice, but gets one line in
-    the page.
+  notices file. **Done** in the patch that accompanies this draft:
+  * Added **ncurses**, **musl libc** and the **GCC runtime libraries**
+    (libstdc++ and libgcc, under the GCC Runtime Library Exception).
+  * Removed `poco.rst`. The unused `nlohmann_json` and the unused Conan
+    `ncurses` requirement are removed from the conanfile and lock files.
+  * Grouped the page in three: *In the Game*, *In the Static Linux Edition*
+    (musl, GCC runtime) and *Used to Build and Test* (Conan, doctest, the
+    C++ Bootstrap project). The first two go into the tarball's notices.
+  * New words are added to the spelling dictionary.
+  * To verify when the notices generator exists: the musl and ncurses
+    copyright lines are current for the versions in the Alpine image.
 * **Design doc:** a short "Release Process" section replacing this spec once
   it is built.
 
@@ -444,11 +573,12 @@ These are fixed by this spec. Listed so they are not forgotten:
 | Phase | Content | Done when |
 |---|---|---|
 | A | Fix the defects in 12.1 that need no new design: body text, branch guard, `build.yml` paths. Make `release-check`. | Existing workflow no longer harms `main`. |
-| B | Install rules, staging, packaging, notices from the licenses page, `release-verify`. | A tarball passes verification locally and in a second container. |
-| C | Portability: pinned container, glibc floor, static `libstdc++`, terminfo check, or the Alpine spike. | Verified on at least two other distributions. |
-| D | Changelog (section 10) and rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
-| E | Rehearsal: a real `v1.0.0-rc.1` pre-release, downloaded and played by hand from a clean account. | Checklist ticked. |
-| F | `v1.0.0`. | |
+| B | Static build, productionized: push and pin the Alpine image, `release-build`, git stamping of dev builds (section 4), `git` in the container. Remove the spike targets. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
+| C | Install rules, staging, packaging, notices generator, `release-verify` including the multi-distribution step. | A tarball passes verification locally on three other distributions. |
+| D | Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
+| E | Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
+| F | Rehearsal: a real `v1.0.0-rc.1` pre-release, downloaded and played by hand from a clean account. | Checklist ticked. |
+| G | `v1.0.0`. | |
 
 Later: `.deb` built with `dpkg-deb` from the same staging tree, an AppImage,
 `aarch64`, signed artifacts.
@@ -468,8 +598,8 @@ Later: `.deb` built with `dpkg-deb` from the same staging tree, an AppImage,
 | # | Question | Status |
 |---|---|---|
 | D1 | First version number | **Agreed:** a `v1.0.0-rc.1` rehearsal, then `1.0.0`. |
-| D2 | glibc floor with static `libstdc++`, or a musl-static spike | **Open as a spike.** Keep the current container for development. Try a separate Alpine/musl release-build container, time boxed. Fall back to the glibc plan. |
-| D3 | Where the version number lives during development, and who bumps it | **Open.** Two models described in the discussion, not yet chosen. |
+| D2 | glibc floor with static `libstdc++`, or a musl-static build | **Agreed:** Alpine/musl static console edition, proven by the spike (section 8). The `gcc` container stays for development. A GUI edition will be dynamic. |
+| D3 | Where the version number lives during development, and who bumps it | **Agreed:** model 1. `version` is the last released version; dev builds use `git describe`; the release inputs bump it (section 4). |
 | D4 | x86_64 only for 1.0 | **Agreed.** |
 | D5 | Retire the `/usr/games`, setgid and `/var/games` ideas | **Agreed.** |
 | D6 | Static analysis and coverage as gates | **Agreed:** analysis, no new findings; coverage reported. **Spelling is reported, not a gate.** Revisit when the docs are clean. |
@@ -477,8 +607,10 @@ Later: `.deb` built with `dpkg-deb` from the same staging tree, an AppImage,
 | D8 | Release commit to `main` by the bot | **Agreed.** |
 | D9 | Provenance attestation | **Agreed:** included. |
 | D10 | User guide in the tarball; man page | **Agreed:** neither. Help points to GitHub Pages. |
-| D11 | Keep `docs/site` checked in | **Agreed.** |
-| D12 | Third-party notices: generate the tarball notices file from `docs/src/licenses`, or only link to the published page | **Open.** Recommendation: generate. |
+| D11 | Keep `docs/site` checked in | **Reversed:** no checked-in site. Versioned docs on a `gh-pages` branch (section 12.2). |
+| D12 | Third-party notices: generate the tarball notices file from `docs/src/licenses`, or only link to the published page | **Agreed:** generate. Licenses pages done. |
+| D13 | Which docs the Readme and in-game Help link to | **Proposed:** the versioned URL of the running release; `latest/` for development builds and the Readme. |
+| D14 | History of the `gh-pages` branch | **Proposed:** ordinary commits; squash later only if the size matters. |
 
 ## 17. Acceptance
 

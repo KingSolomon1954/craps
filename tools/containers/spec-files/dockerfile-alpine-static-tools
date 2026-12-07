@@ -82,10 +82,11 @@ RUN cd /tmp/conan-bake \
  && rm -rf /tmp/conan-bake \
  && chmod -R a+rwX ${CONAN_HOME}
 
-# The project's CMake links the system ncurses by name ("ncursesw"), as
-# the Debian based gcc container does with libncurses-dev. So supply the
-# header and the static wide-character library here. This layer comes
-# after the expensive Conan bake so changing it does not redo that.
+# The project's CMake finds the system ncurses with find_package(Curses),
+# see tools/cmake/curses.cmake, just as the Debian based gcc container
+# uses libncurses-dev. So supply the header and the static wide-character
+# library here. This layer comes after the expensive Conan bake so
+# changing it does not redo that.
 RUN apk add --no-cache ncurses-dev ncurses-static
 
 CMD ["/bin/bash"]

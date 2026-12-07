@@ -54,8 +54,7 @@ $CNTR_TECH run --rm \
     cmake src -B _build/prod \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_TOOLCHAIN_FILE=generators/conan_toolchain.cmake \
-        -DCMAKE_EXE_LINKER_FLAGS=-static \
-        -DCMAKE_CXX_FLAGS=-DNCURSES_WIDECHAR=1
+        -DCMAKE_EXE_LINKER_FLAGS=-static
 
     echo "== Build"
     make -C _build/prod -j"$(nproc)"
