@@ -1,6 +1,6 @@
 # Royal Craps Release Process Specification
 
-Status: **Draft 0.3**, for review and fine tuning. The Alpine/musl static
+Status: **Draft 0.3.1** (phases A and B built), for review and fine tuning. The Alpine/musl static
 build is proven by a spike (section 8); the rest is not built.
 Decisions D1 to D12 are agreed. D13 and D14 are proposed (section 16).
 When agreed, the stable parts move into the design doc and this file goes
@@ -97,12 +97,34 @@ GitHub. It is how we rehearse (section 12).
   model 1). Nobody edits it by hand during development, and a feature branch
   never touches it. The release step bumps it, in the release commit only.
 * **Development builds identify themselves from git.** At configure time
-  CMake runs `git describe --tags --long --dirty` and the build info shows
-  `X.Y.Z+N.gHASH`: the nearest tag, the commits since it, and the commit
-  hash (`+dirty` for uncommitted changes). A build of exactly a tagged
-  commit shows plain `X.Y.Z`. Before the first tag exists, or outside a git
-  checkout, the build shows the `version` file contents with `+dev`. The
-  existing build epoch and builder fields stay.
+  `tools/cmake/buildinfodefs.cmake` runs `git describe --tags --long --dirty`
+  and the build info shows:
+
+  | Build | Shows |
+  |---|---|
+  | exactly the commit tagged `v1.0.0` | `1.0.0` |
+  | 37 commits after it | `1.0.0+37.gabc1234` |
+  | the same with uncommitted changes | `1.0.0+37.gabc1234.dirty` |
+  | no release tag exists yet | `0.1.0+dev.gabc1234` |
+  | not a git tree, nothing supplied | `0.1.0+dev` |
+
+  A string without `+` identifies a release. It is the "version" in
+  `--version`, the log's start line, and the About text. `BuildInfo::describe()`
+  returns it. The build epoch and builder fields stay.
+* **Release builds are stamped from the `version` file.** The release
+  process bumps `version` and creates the tag afterwards, so at build time
+  the tag does not exist. The pipeline sets `RELEASE_BUILD=1`, and the
+  binary shows exactly the contents of `version`. A plain
+  `make release-build` without it shows the development string.
+* **The container needs no git.** `tools/scripts/git-build-info.bash` runs
+  on the host and hands the epoch, date, branch, commit and `git describe`
+  to the container as `BLD_GIT_*` environment variables, which the CMake
+  file prefers over running git itself. The Debian development container,
+  which does run git over a mounted tree owned by another user, passes
+  `-c safe.directory` on each command.
+* Stamping happens when CMake configures, as the epoch and commit already
+  did. A new commit shows in the version after the next configure, not after
+  a plain `make`.
 * **The release picks the next number from two workflow inputs.**
   `level` is `major`, `minor`, `patch` or `same`; `prerelease` is empty or a
   suffix such as `rc.1`. `bump-version.bash` is extended to apply them:
@@ -299,9 +321,14 @@ AppImage or Flatpak. The Alpine container remains the right home of the
 console edition either way. `lib-gui` is a placeholder today and was not
 examined.
 
-**Pinning.** The release-build image is built once, pushed to `ghcr.io`
-(`make cntr-push-alpine-static-tools`) and referenced by digest in the
-release makefile. The Alpine base tag is fixed (`3.21`).
+**Pinning.** The release-build image is built once and pushed to `ghcr.io`
+(`make cntr-push-alpine-static-tools`). `make cntr-digest-alpine-static-tools`
+prints its digest, which is recorded as `CNTR_ALPINE_STATIC_TOOLS_DIGEST` in
+`tools/submakes/container-names-alpine-static.mak`. From then on
+`release-build-static` and `cntr-pull-alpine-static-tools` use the image by
+digest, so the build runs in exactly the image that was tested. The Alpine
+base tag is fixed (`3.21`). The image is rebuilt, re-pushed and re-pinned
+only when the conanfile or lock changes.
 
 **Architectures.** x86_64 only for 1.0. An `aarch64` build is a natural
 second asset using GitHub's Arm runners or a cross build, and is deferred
@@ -572,8 +599,8 @@ v1.0.0-rc.1/        pre-releases are published but do not move latest/
 
 | Phase | Content | Done when |
 |---|---|---|
-| A | Fix the defects in 12.1 that need no new design: body text, branch guard, `build.yml` paths. Make `release-check`. | Existing workflow no longer harms `main`. |
-| B | Static build, productionized: push and pin the Alpine image, `release-build`, git stamping of dev builds (section 4), `git` in the container. Remove the spike targets. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
+| A | **Built.** Fix the defects in 12.1 that need no new design: body text, branch guard, `build.yml` paths. Make `release-check`. | Existing workflow no longer harms `main`. |
+| B | **Built.** Static build productionized: `release-build`, `release-build-static`, `release-try-distros`, git stamping (section 4), pinning by digest. The spike targets are gone. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
 | C | Install rules, staging, packaging, notices generator, `release-verify` including the multi-distribution step. | A tarball passes verification locally on three other distributions. |
 | D | Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
 | E | Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
