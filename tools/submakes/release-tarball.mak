@@ -29,6 +29,17 @@ release-minor: release
 release-patch: BUMP := patch
 release-patch: release
 
+# Release gate, the automated part. Changes nothing. LEVEL is optional:
+# with LEVEL=major|minor|patch it also checks that the tag the release
+# would create does not already exist. See ReleaseProcessSpec.md.
+#
+release-check:
+	@$(D_SCP)/release-check.bash version $(LEVEL)
+
+# Same, but skips everything that needs the network.
+release-check-offline:
+	@RELEASE_CHECK_OFFLINE=1 $(D_SCP)/release-check.bash version $(LEVEL)
+
 # Runs all the release targets similar to the Release workflow, but here
 # nothing is actually checked-in or tagged. This allows for developing,
 # debugging and confirming release targets and artifacts.
@@ -77,7 +88,8 @@ test-tarball:
 release-clean:
 	rm -rf $(_D_REL)
 
-.PHONY: create-tarball bump-version \
+.PHONY: release-check release-check-offline \
+        create-tarball bump-version \
         update-changelog test-tarball \
         release-major release-minor \
         release-patch release-clean
@@ -85,6 +97,8 @@ release-clean:
 # ------------ Help Section ------------
 
 HELP_TXT += "\n\
+release-check,    Release gate checks, optional LEVEL=major|minor|patch\n\
+release-check-offline, Same without the network checks\n\
 create-tarball,   Creates a release tarball\n\
 update-changelog, Updates changelog\n\
 bump-version,     Update version file\n\

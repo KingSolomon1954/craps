@@ -26,9 +26,9 @@
 # These can be placed anywhere within commit message. Multiple controls
 # are honored. Not case sensitive.
 #
-# Controls for skipping steps is meant for developer builds and not
-# expected for a release-build, however, the workflow is not coded to
-# prevent it.
+# Controls for skipping steps are meant for developer builds. A Release
+# is started with workflow_dispatch, which has no commit message, so the
+# controls cannot take effect on a release.
 # 
 # ----------------------------------------------
 
@@ -51,11 +51,12 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 jobs:
 
   shared-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: "!contains(github.event.head_commit.message, '[skip-all]')"
 
     steps:
@@ -65,6 +66,14 @@ jobs:
 
       - name: Install podman
         run: sudo apt install -y podman
+
+      # Release gate, see ReleaseProcessSpec.md section 6. Fails the
+      # release before anything is built or changed.
+      - name: Release gate (release-only)
+        if: ${{ inputs.do-release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make release-check LEVEL=${{ inputs.release-level }}
 
       - name: Bump version number (release-only)
         if: ${{ inputs.do-release }}
@@ -148,7 +157,8 @@ jobs:
           git config user.name  github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
           git add docs/site version etc/changelog.md
-          git commit -m "Release ${{ steps.version_info.outputs.tagName }}"
+          # [skip-all] keeps the push of this commit from starting a build.
+          git commit -m "Release ${{ steps.version_info.outputs.tagName }} [skip-all]"
           git push
 
       - name: Push tarball to Github Release (release-only)
@@ -158,7 +168,7 @@ jobs:
           files:    ${{ steps.version_info.outputs.tarFile }}
           name:     ${{ steps.version_info.outputs.tagName }}
           tag_name: ${{ steps.version_info.outputs.tagName }}
-          body: "Download ${{ steps.version_info.outputs.tarFileBase }}\nFor installing see [Readme](https://github.com/KingSolomon1954/ksl-bash-lib#installation)"
+          body: "Download ${{ steps.version_info.outputs.tarFileBase }}\nFor installing see [Readme](https://github.com/KingSolomon1954/craps#installation)"
           draft: false
           prerelease: false
           

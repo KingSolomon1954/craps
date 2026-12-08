@@ -14,14 +14,17 @@ on:
     # Prevent a build loop that can occur when a release
     # is triggered and artifacts are checked-in.
     #
+    # The release commit changes only these paths.
+    #
     paths-ignore:
       - docs/site/**
-      - ./version
-      - etc/changelog
+      - version
+      - etc/changelog.md
 
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 jobs:
 

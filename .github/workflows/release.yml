@@ -2,7 +2,7 @@
 #
 # Creates a new release on GitHub
 #
-# * triggered manually at GitHub GUI
+# * triggered manually at GitHub GUI, only from main or a release/* branch
 # * prompts for release level [major, minor, patch]
 # * bumps version number accordingly
 # * creates a changelog
@@ -33,10 +33,29 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 jobs:
 
+  # A release commits the version bump and pushes it to the branch the
+  # workflow was started from. Refuse to run anywhere but main or a
+  # maintenance branch.
+  #
+  guard-branch:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Releases are cut from main or release/* only
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          case "${REF}" in
+              refs/heads/main|refs/heads/release/*) echo "Branch OK: ${REF}" ;;
+              *) echo "::error::Release must run on main or release/*, not ${REF}"
+                 exit 1 ;;
+          esac
+
   build-and-release:
+    needs: guard-branch
     uses: ./.github/workflows/shared-build.yml
     with:
       do-release: true
