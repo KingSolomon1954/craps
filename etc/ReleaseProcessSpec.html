@@ -171,11 +171,12 @@
 <body>
 <h1 id="royal-craps-release-process-specification">Royal Craps Release
 Process Specification</h1>
-<p>Status: <strong>Draft 0.3</strong>, for review and fine tuning. The
-Alpine/musl static build is proven by a spike (section 8); the rest is
-not built. Decisions D1 to D12 are agreed. D13 and D14 are proposed
-(section 16). When agreed, the stable parts move into the design doc and
-this file goes away, as with the Buddy Automation spec.</p>
+<p>Status: <strong>Draft 0.3.1</strong> (phases A and B built), for
+review and fine tuning. The Alpine/musl static build is proven by a
+spike (section 8); the rest is not built. Decisions D1 to D12 are
+agreed. D13 and D14 are proposed (section 16). When agreed, the stable
+parts move into the design doc and this file goes away, as with the
+Buddy Automation spec.</p>
 <p>Changes from draft 0.2: D2 settled as a static musl build; D3 settled
 (the <code>version</code> file is the last released version, section 4);
 D12 settled (notices generated from the licenses pages) and the licenses
@@ -308,14 +309,60 @@ version</strong> (Decision D3, model 1). Nobody edits it by hand during
 development, and a feature branch never touches it. The release step
 bumps it, in the release commit only.</p></li>
 <li><p><strong>Development builds identify themselves from git.</strong>
-At configure time CMake runs
-<code>git describe --tags --long --dirty</code> and the build info shows
-<code>X.Y.Z+N.gHASH</code>: the nearest tag, the commits since it, and
-the commit hash (<code>+dirty</code> for uncommitted changes). A build
-of exactly a tagged commit shows plain <code>X.Y.Z</code>. Before the
-first tag exists, or outside a git checkout, the build shows the
-<code>version</code> file contents with <code>+dev</code>. The existing
-build epoch and builder fields stay.</p></li>
+At configure time <code>tools/cmake/buildinfodefs.cmake</code> runs
+<code>git describe --tags --long --dirty</code> and the build info
+shows:</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exactly the commit tagged <code>v1.0.0</code></td>
+<td><code>1.0.0</code></td>
+</tr>
+<tr>
+<td>37 commits after it</td>
+<td><code>1.0.0+37.gabc1234</code></td>
+</tr>
+<tr>
+<td>the same with uncommitted changes</td>
+<td><code>1.0.0+37.gabc1234.dirty</code></td>
+</tr>
+<tr>
+<td>no release tag exists yet</td>
+<td><code>0.1.0+dev.gabc1234</code></td>
+</tr>
+<tr>
+<td>not a git tree, nothing supplied</td>
+<td><code>0.1.0+dev</code></td>
+</tr>
+</tbody>
+</table>
+<p>A string without <code>+</code> identifies a release. It is the
+“version” in <code>--version</code>, the log’s start line, and the About
+text. <code>BuildInfo::describe()</code> returns it. The build epoch and
+builder fields stay.</p></li>
+<li><p><strong>Release builds are stamped from the <code>version</code>
+file.</strong> The release process bumps <code>version</code> and
+creates the tag afterwards, so at build time the tag does not exist. The
+pipeline sets <code>RELEASE_BUILD=1</code>, and the binary shows exactly
+the contents of <code>version</code>. A plain
+<code>make release-build</code> without it shows the development
+string.</p></li>
+<li><p><strong>The container needs no git.</strong>
+<code>tools/scripts/git-build-info.bash</code> runs on the host and
+hands the epoch, date, branch, commit and <code>git describe</code> to
+the container as <code>BLD_GIT_*</code> environment variables, which the
+CMake file prefers over running git itself. The Debian development
+container, which does run git over a mounted tree owned by another user,
+passes <code>-c safe.directory</code> on each command.</p></li>
+<li><p>Stamping happens when CMake configures, as the epoch and commit
+already did. A new commit shows in the version after the next configure,
+not after a plain <code>make</code>.</p></li>
 <li><p><strong>The release picks the next number from two workflow
 inputs.</strong> <code>level</code> is <code>major</code>,
 <code>minor</code>, <code>patch</code> or <code>same</code>;
@@ -575,11 +622,17 @@ at run time. Expect two flavors then: the static console edition, and a
 dynamic glibc GUI edition shipped as an AppImage or Flatpak. The Alpine
 container remains the right home of the console edition either way.
 <code>lib-gui</code> is a placeholder today and was not examined.</p>
-<p><strong>Pinning.</strong> The release-build image is built once,
+<p><strong>Pinning.</strong> The release-build image is built once and
 pushed to <code>ghcr.io</code>
-(<code>make cntr-push-alpine-static-tools</code>) and referenced by
-digest in the release makefile. The Alpine base tag is fixed
-(<code>3.21</code>).</p>
+(<code>make cntr-push-alpine-static-tools</code>).
+<code>make cntr-digest-alpine-static-tools</code> prints its digest,
+which is recorded as <code>CNTR_ALPINE_STATIC_TOOLS_DIGEST</code> in
+<code>tools/submakes/container-names-alpine-static.mak</code>. From then
+on <code>release-build-static</code> and
+<code>cntr-pull-alpine-static-tools</code> use the image by digest, so
+the build runs in exactly the image that was tested. The Alpine base tag
+is fixed (<code>3.21</code>). The image is rebuilt, re-pushed and
+re-pinned only when the conanfile or lock changes.</p>
 <p><strong>Architectures.</strong> x86_64 only for 1.0. An
 <code>aarch64</code> build is a natural second asset using GitHub’s Arm
 runners or a cross build, and is deferred (Decision D4).</p>
@@ -987,16 +1040,17 @@ replacing this spec once it is built.</li>
 <tbody>
 <tr>
 <td>A</td>
-<td>Fix the defects in 12.1 that need no new design: body text, branch
-guard, <code>build.yml</code> paths. Make
+<td><strong>Built.</strong> Fix the defects in 12.1 that need no new
+design: body text, branch guard, <code>build.yml</code> paths. Make
 <code>release-check</code>.</td>
 <td>Existing workflow no longer harms <code>main</code>.</td>
 </tr>
 <tr>
 <td>B</td>
-<td>Static build, productionized: push and pin the Alpine image,
-<code>release-build</code>, git stamping of dev builds (section 4),
-<code>git</code> in the container. Remove the spike targets.</td>
+<td><strong>Built.</strong> Static build productionized:
+<code>release-build</code>, <code>release-build-static</code>,
+<code>release-try-distros</code>, git stamping (section 4), pinning by
+digest. The spike targets are gone.</td>
 <td><code>make release-build</code> yields a static binary and tests
 pass; dev builds show <code>X.Y.Z+N.gHASH</code>.</td>
 </tr>
