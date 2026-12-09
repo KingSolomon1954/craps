@@ -84,6 +84,7 @@ jobs:
     permissions:
       contents: read
       actions: read       # release-check asks which Build runs passed
+      packages: read      # pull the static build image from ghcr.io
     env:
       LEVEL: ${{ inputs.level }}
       PRERELEASE: ${{ inputs.prerelease }}
@@ -98,6 +99,9 @@ jobs:
 
       # The static build container is pulled by digest, never built here.
       - name: Pull the Alpine static tools image
+        env:
+          GHCR_IO_USERNAME: ${{ github.actor }}
+          GHCR_IO_PAT: ${{ github.token }}
         run: make cntr-pull-alpine-static-tools
 
       - name: Prepare the release
