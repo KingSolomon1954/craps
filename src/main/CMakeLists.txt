@@ -99,3 +99,6 @@ target_link_libraries(ncurses-too-small-resize
 # )
 
 # --------------------------------------------------------
+
+# What "install" installs, used by the release build.
+include(install-rules)

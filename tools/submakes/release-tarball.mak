@@ -57,6 +57,26 @@ release-try-distros:
 	        $$img /rc/bin/royalcraps --version || exit 1; \
 	done
 
+# Tarball from the static tree: third-party notices, LICENSE, install and
+# uninstall scripts, SHA256SUMS. Builds nothing. Run release-build-static first.
+#
+release-package:
+	@$(D_SCP)/release-package.bash $(_D_REL_STATIC) \
+	    $(abspath $(D_BLD))/release $(CURDIR) $(PROJ_NAME)
+
+# Checks the tarball as a player meets it: checksum, layout, static, version,
+# plays from the unpacked folder and from an install. TARBALL is optional.
+#
+_RELEASE_TARBALL = $(or $(TARBALL),$(firstword $(wildcard $(abspath $(D_BLD))/release/$(PROJ_NAME)-*-linux-x86_64.tar.gz)))
+
+release-verify:
+	@CNTR_TECH=$(CNTR_TECH) $(D_SCP)/release-verify.bash $(_RELEASE_TARBALL)
+
+# Same, and repeats the version and play checks in other distributions.
+release-verify-distros:
+	@CNTR_TECH=$(CNTR_TECH) VERIFY_DISTROS="$(_RELEASE_TRY_IMAGES)" \
+	    $(D_SCP)/release-verify.bash $(_RELEASE_TARBALL)
+
 release-major: BUMP := major
 release-major: release
 
@@ -127,7 +147,8 @@ release-clean:
 
 .PHONY: release-check release-check-offline \
         release-build release-build-debug release-build-static \
-        release-try-distros \
+        release-try-distros release-package release-verify \
+        release-verify-distros \
         create-tarball bump-version \
         update-changelog test-tarball \
         release-major release-minor \
@@ -139,6 +160,9 @@ HELP_TXT += "\n\
 release-build,    Debug build plus unit tests, and the static production build\n\
 release-build-static, Static production binary and unit tests in $(CNTR_ALPINE_STATIC_TOOLS_NAME)\n\
 release-try-distros, Runs the static binary on Debian, Ubuntu and Fedora\n\
+release-package,  Builds the release tarball and SHA256SUMS from the static tree\n\
+release-verify,   Verifies the tarball: layout, static, version, plays it\n\
+release-verify-distros, Same, plus runs in Debian, Ubuntu and Fedora\n\
 release-check,    Release gate checks, optional LEVEL=major|minor|patch\n\
 release-check-offline, Same without the network checks\n\
 create-tarball,   Creates a release tarball\n\

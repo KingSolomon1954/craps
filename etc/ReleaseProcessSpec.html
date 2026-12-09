@@ -171,7 +171,7 @@
 <body>
 <h1 id="royal-craps-release-process-specification">Royal Craps Release
 Process Specification</h1>
-<p>Status: <strong>Draft 0.3.1</strong> (phases A and B built), for
+<p>Status: <strong>Draft 0.3.2</strong> (phases A, B and C built), for
 review and fine tuning. The Alpine/musl static build is proven by a
 spike (section 8); the rest is not built. Decisions D1 to D12 are
 agreed. D13 and D14 are proposed (section 16). When agreed, the stable
@@ -486,8 +486,8 @@ is put:</p>
     share/royalcraps/config/default-config.yaml
     share/royalcraps/players/*.yaml
     share/royalcraps/tables/*.yaml
-    share/royalcraps/images/ ...        (only what is used)
-    share/royalcraps/audio/  ...        (when there is any)
+    share/royalcraps/images/ ...        (only when the game uses any;
+    share/royalcraps/audio/  ...         none ship today)
     share/doc/royalcraps/Readme.md
     share/doc/royalcraps/changelog.md
     share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (generated, Decision D12)
@@ -521,14 +521,14 @@ is the simplest path for a new player.</li>
 <h3 id="what-changes-in-the-repository">7.2 What changes in the
 repository</h3>
 <ul>
-<li>A real <strong>install</strong> definition: CMake
-<code>install()</code> rules for the binary and a Makefile
-<code>install</code> target honoring <code>PREFIX</code> and
-<code>DESTDIR</code>. The release staging step is just
-<code>make install DESTDIR=_build/release/stage PREFIX=/</code>. This
-replaces the ad hoc <code>cp</code> commands in
-<code>create-tarball</code>, so a distribution maintainer can later
-package from the same rule.</li>
+<li>A real <strong>install</strong> definition (built): CMake
+<code>install()</code> rules in
+<code>tools/cmake/install-rules.cmake</code> for the binary, the assets
+and the docs. The static build stages with
+<code>cmake --install --strip --prefix</code>, so the release uses the
+same rules as anyone packaging from source. A Makefile
+<code>install</code> target for development builds is not built;
+<code>cmake --install</code> does the job.</li>
 <li>The notes in <code>etc/todo-install.txt</code>
 (<code>/usr/games</code>, setgid <code>games</code>,
 <code>/var/games/royalcraps</code>) assume shared system-wide score
@@ -542,7 +542,7 @@ and permission notice travel with copies. The published
 notices file is <em>generated from those pages</em> by a script at
 packaging time. There is one source of truth and nothing is typed twice.
 The pages are adjudicated (section 13). The generator
-<code>tools/scripts/gen-notices.bash</code> reads the page order from
+<code>tools/scripts/gen-notices.py</code> reads the page order from
 <code>docs/src/licenses/licenses.rst</code>, takes the groups <em>In the
 Game</em> and <em>In the Static Linux Edition</em>, skips <em>Used to
 Build and Test</em>, strips the reStructuredText markup, and writes one
@@ -675,6 +675,26 @@ does this for <code>--version</code> today and grows into this step. Run
 with <code>TERM=xterm-256color</code>, <code>TERM=xterm</code> and
 <code>TERM=linux</code>, and <code>LANG=C.UTF-8</code>.</li>
 </ol>
+<h3 id="as-built-phase-c">9.1 As built (Phase C)</h3>
+<p><code>make release-build-static release-package release-verify</code>,
+with <code>RELEASE_BUILD=1</code> for a release stamp.
+<code>release-verify-distros</code> adds step 8.</p>
+<ul>
+<li><code>tools/scripts/release-package.bash</code> assembles the tree,
+runs <code>gen-notices.py</code>, and writes a reproducible tarball
+(sorted names, owner 0/0, <code>gzip -n</code>, times from
+<code>SOURCE_DATE_EPOCH</code>, default the last commit) and
+<code>SHA256SUMS</code>.</li>
+<li><code>tools/scripts/release-verify.bash</code> does steps 1 to 8.
+The pseudo-terminal driver is <code>tools/scripts/smoke-run.py</code>
+(Python standard library only). The driver reaches the table, presses
+<code>r</code>, quits with <code>Q</code> then <code>y</code>, and needs
+exit status 0. The verifier then expects <code>state.yaml</code> and the
+log in the state directory. A missing user config or data area is a
+warning.</li>
+<li><code>EXPECT_VERSION</code> makes the verifier compare against the
+tag, as the pipeline will in Phase E.</li>
+</ul>
 <h2 id="changelog-and-release-notes">10. Changelog and Release
 Notes</h2>
 <p>Today <code>update-changelog.bash</code> writes

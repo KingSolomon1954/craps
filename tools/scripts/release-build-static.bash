@@ -21,6 +21,8 @@
 # Result:
 #     <output>/bin/royalcraps
 #     <output>/share/royalcraps/...     the assets
+#     <output>/share/doc/royalcraps/... Readme, changelog, LICENSE
+#   all placed by tools/cmake/install-rules.cmake.
 #
 # The container image holds the compiled Conan libraries, see
 # tools/containers/spec-files/dockerfile-alpine-static-tools.
@@ -99,10 +101,8 @@ $CNTR_TECH run --rm \
     echo "== Version"
     "$BIN" --version
 
-    echo "== Staging into /out"
-    mkdir -p /out/bin /out/share/royalcraps
-    cp "$BIN" /out/bin/royalcraps
-    cp -r assets/. /out/share/royalcraps/
+    echo "== Installing into /out (the same install rules a player gets)"
+    cmake --install _build/prod --prefix /out --strip
     ls -l /out/bin/royalcraps
 '
 

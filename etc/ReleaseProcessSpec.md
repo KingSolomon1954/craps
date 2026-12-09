@@ -1,6 +1,6 @@
 # Royal Craps Release Process Specification
 
-Status: **Draft 0.3.1** (phases A and B built), for review and fine tuning. The Alpine/musl static
+Status: **Draft 0.3.2** (phases A, B and C built), for review and fine tuning. The Alpine/musl static
 build is proven by a spike (section 8); the rest is not built.
 Decisions D1 to D12 are agreed. D13 and D14 are proposed (section 16).
 When agreed, the stable parts move into the design doc and this file goes
@@ -208,8 +208,8 @@ RoyalCraps-1.0.0/
     share/royalcraps/config/default-config.yaml
     share/royalcraps/players/*.yaml
     share/royalcraps/tables/*.yaml
-    share/royalcraps/images/ ...        (only what is used)
-    share/royalcraps/audio/  ...        (when there is any)
+    share/royalcraps/images/ ...        (only when the game uses any;
+    share/royalcraps/audio/  ...         none ship today)
     share/doc/royalcraps/Readme.md
     share/doc/royalcraps/changelog.md
     share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (generated, Decision D12)
@@ -236,11 +236,12 @@ RoyalCraps-1.0.0/
 
 ### 7.2 What changes in the repository
 
-* A real **install** definition: CMake `install()` rules for the binary and
-  a Makefile `install` target honoring `PREFIX` and `DESTDIR`. The release
-  staging step is just `make install DESTDIR=_build/release/stage PREFIX=/`.
-  This replaces the ad hoc `cp` commands in `create-tarball`, so a
-  distribution maintainer can later package from the same rule.
+* A real **install** definition (built): CMake `install()` rules in
+  `tools/cmake/install-rules.cmake` for the binary, the assets and the docs.
+  The static build stages with `cmake --install --strip --prefix`, so the
+  release uses the same rules as anyone packaging from source. A Makefile
+  `install` target for development builds is not built; `cmake --install`
+  does the job.
 * The notes in `etc/todo-install.txt` (`/usr/games`, setgid `games`,
   `/var/games/royalcraps`) assume shared system-wide score files. The game
   keeps state per user under XDG directories, so none of that is needed.
@@ -251,7 +252,7 @@ RoyalCraps-1.0.0/
   the texts, so the notices file is *generated from those pages* by a script
   at packaging time. There is one source of truth and nothing is typed
   twice. The pages are adjudicated (section 13). The generator
-  `tools/scripts/gen-notices.bash` reads the page order from
+  `tools/scripts/gen-notices.py` reads the page order from
   `docs/src/licenses/licenses.rst`, takes the groups *In the Game* and
   *In the Static Linux Edition*, skips *Used to Build and Test*, strips the
   reStructuredText markup, and writes one plain text file.
@@ -368,6 +369,23 @@ and runs the same on a developer machine:
    already requires. `make cntr-try-alpine-static` does this for `--version`
    today and grows into this step. Run with `TERM=xterm-256color`,
    `TERM=xterm` and `TERM=linux`, and `LANG=C.UTF-8`.
+
+### 9.1 As built (Phase C)
+
+`make release-build-static release-package release-verify`, with
+`RELEASE_BUILD=1` for a release stamp. `release-verify-distros` adds step 8.
+
+* `tools/scripts/release-package.bash` assembles the tree, runs
+  `gen-notices.py`, and writes a reproducible tarball (sorted names, owner
+  0/0, `gzip -n`, times from `SOURCE_DATE_EPOCH`, default the last commit)
+  and `SHA256SUMS`.
+* `tools/scripts/release-verify.bash` does steps 1 to 8. The pseudo-terminal
+  driver is `tools/scripts/smoke-run.py` (Python standard library only).
+  The driver reaches the table, presses `r`, quits with `Q` then `y`, and
+  needs exit status 0. The verifier then expects `state.yaml` and the log in
+  the state directory. A missing user config or data area is a warning.
+* `EXPECT_VERSION` makes the verifier compare against the tag, as the
+  pipeline will in Phase E.
 
 ## 10. Changelog and Release Notes
 
