@@ -7,6 +7,7 @@
 #include <gen/Logger.h>
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <sstream>
 #include <string>
 #include <unistd.h>
@@ -91,6 +92,26 @@ TEST_CASE("Logger: failing to open a file keeps the current one")
     CHECK(readFile(dir / "good.log").find("still-works-marker")
           != std::string::npos);
     fs::remove_all(dir);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Logger: turning the console off is itself silent on the console")
+{
+    Logger& log = Logger::instance();
+
+    std::ostringstream captured;
+    std::streambuf* old = std::cout.rdbuf(captured.rdbuf());
+    log.enableConsoleLogging();
+    log.logInfo("console-marker-on");
+    log.disableConsoleLogging();
+    log.logInfo("console-marker-off");
+    std::cout.rdbuf(old);
+
+    const std::string text = captured.str();
+    CHECK(text.find("console-marker-on")  != std::string::npos);
+    CHECK(text.find("Console logging")    == std::string::npos);
+    CHECK(text.find("console-marker-off") == std::string::npos);
 }
 
 //----------------------------------------------------------------

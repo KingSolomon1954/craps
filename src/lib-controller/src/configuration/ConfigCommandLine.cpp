@@ -156,6 +156,45 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
 }
 
 //----------------------------------------------------------------
+//
+// A cheap look at the arguments, before configuration is resolved, so
+// the program can stay quiet for a request that only prints text and
+// exits. The real parsing, and any complaint about bad arguments,
+// stays in processCmdLine().
+//
+/*-----------------------------------------------------------*//**
+
+Tells whether the command line asks only for information: the version
+or the usage text. Such a run prints that text and exits, so it should
+not show the start-up log lines on the console first.
+
+@param[in] argc
+    Number of items in argv array.
+
+@param[in] argv
+    Array of command line args.
+
+@return
+    True if -v, --version, -h or --help is given. Arguments after a
+    lone "--" are not looked at.
+*/
+bool
+ConfigCommandLine::isInfoRequest(int argc, char* argv[])
+{
+    for (int i = 1; i < argc; ++i)
+    {
+        const std::string arg = argv[i];
+        if (arg == "--") break;
+        if (arg == "-v" || arg == "--version" ||
+            arg == "-h" || arg == "--help")
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+//----------------------------------------------------------------
 
 void
 ConfigCommandLine::setAppPath(char* argv[], Gen::ConfigLayer& cfg)

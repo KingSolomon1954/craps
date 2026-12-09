@@ -33,6 +33,7 @@ public:
     /// @name Observers
     /// @{
     std::string_view appName()    const;
+    std::string_view describe()   const;
     std::string_view quadlet()    const;
     std::string_view triplet()    const;
     std::string_view doublet()    const;
@@ -64,6 +65,7 @@ private:
     std::string creator_;
     std::string branch_;
     std::string commitHash_;
+    std::string describe_;
     std::string quadlet_;
     std::string triplet_;
     std::string doublet_;

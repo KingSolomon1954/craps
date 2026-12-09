@@ -24,13 +24,15 @@ public:
                                Gen::MultiLayerConfig& multiConfig);
     /// @}
 
+    /// @name Observers
+    /// @{
+    static bool isInfoRequest(int argc, char* argv[]);
+    /// @}
+
     /// @name Modifiers
     /// @{
     /// @}
 
-    /// @name Observers
-    /// @{
-    /// @}
 private:
     static void setAppPath(char* argv[], Gen::ConfigLayer& cfg);
     static void setSysConfigDir(const std::string& sysSharedStr,

@@ -20,6 +20,43 @@ ifndef APP_EXEC
     $(error Parent makefile must define 'APP_EXEC')
 endif
 
+include $(D_MAK)/container-names-alpine-static.mak
+
+# ------------ Release build, see ReleaseProcessSpec.md section 8 ------------
+#
+# The debug build and its unit tests run in the gcc container. The
+# production binary is built in the Alpine static tools container as one
+# fully static executable, and its unit tests run there too.
+#
+_D_REL_STATIC := $(abspath $(D_BLD))/release/static
+
+release-build: release-build-debug release-build-static
+
+release-build-debug: debug unit-test-debug
+
+# RELEASE_BUILD=1 (set by the release pipeline after the version bump)
+# stamps the binary with the contents of the version file. Without it the
+# binary carries the development version from git describe.
+#
+release-build-static:
+	@RELEASE_BUILD=$(RELEASE_BUILD) $(D_SCP)/release-build-static.bash \
+	    $(CNTR_TECH) $(CNTR_ALPINE_STATIC_TOOLS_PINNED) $(CURDIR) \
+	    $(_D_REL_STATIC)
+
+# Runs the static binary on other distributions to show it needs nothing
+# from them. Shows --version only. This grows into part of release-verify.
+#
+_RELEASE_TRY_IMAGES := docker.io/library/debian:12-slim \
+                       docker.io/library/ubuntu:22.04 \
+                       docker.io/library/fedora:41
+
+release-try-distros:
+	@for img in $(_RELEASE_TRY_IMAGES); do \
+	    echo "== $$img"; \
+	    $(CNTR_TECH) run --rm --volume $(_D_REL_STATIC):/rc:ro \
+	        $$img /rc/bin/royalcraps --version || exit 1; \
+	done
+
 release-major: BUMP := major
 release-major: release
 
@@ -89,6 +126,8 @@ release-clean:
 	rm -rf $(_D_REL)
 
 .PHONY: release-check release-check-offline \
+        release-build release-build-debug release-build-static \
+        release-try-distros \
         create-tarball bump-version \
         update-changelog test-tarball \
         release-major release-minor \
@@ -97,6 +136,9 @@ release-clean:
 # ------------ Help Section ------------
 
 HELP_TXT += "\n\
+release-build,    Debug build plus unit tests, and the static production build\n\
+release-build-static, Static production binary and unit tests in $(CNTR_ALPINE_STATIC_TOOLS_NAME)\n\
+release-try-distros, Runs the static binary on Debian, Ubuntu and Fedora\n\
 release-check,    Release gate checks, optional LEVEL=major|minor|patch\n\
 release-check-offline, Same without the network checks\n\
 create-tarball,   Creates a release tarball\n\

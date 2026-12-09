@@ -37,29 +37,52 @@ if (NOT PROJECT_TOP)
     message(FATAL_ERROR "PROJECT_TOP not found. Aborting...")
 endif()
 
-if (EXISTS ${PROJECT_TOP}/.git)
-    # Get timestamp from last commit log entry.
-    execute_process(COMMAND
-        git log -1 --pretty=%ct         #  unix time stamp
-        OUTPUT_VARIABLE BLD_EPOCH
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-    execute_process(COMMAND
-        git log -1 --pretty=%cI         #  in ISO 8601 format
-        OUTPUT_VARIABLE BLD_DATETIME
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-    execute_process(COMMAND
-        git branch --show-current
-        OUTPUT_VARIABLE BLD_BRANCH
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-    execute_process(COMMAND
-        git rev-parse --short=16 HEAD
-        OUTPUT_VARIABLE BLD_COMMIT_HASH
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-else()
+# Where the git derived values come from, in this order:
+#
+# 1. The environment variables BLD_GIT_*. A release build in a container
+#    gets them from the host (tools/scripts/git-build-info.bash), so the
+#    container needs neither git nor the repository history.
+# 2. git, run here, when the source tree is a git working tree.
+# 3. Fallback values.
+#
+# The "-c safe.directory" lets git read a repository owned by another
+# user, as is the case in a container with a mounted source tree.
+
+set(BLD_EPOCH        "")
+set(BLD_DATETIME     "")
+set(BLD_BRANCH       "")
+set(BLD_COMMIT_HASH  "")
+set(bldDescribeRaw   "")
+
+if (DEFINED ENV{BLD_GIT_COMMIT_HASH})
+    set(BLD_EPOCH        "$ENV{BLD_GIT_EPOCH}")
+    set(BLD_DATETIME     "$ENV{BLD_GIT_DATETIME}")
+    set(BLD_BRANCH       "$ENV{BLD_GIT_BRANCH}")
+    set(BLD_COMMIT_HASH  "$ENV{BLD_GIT_COMMIT_HASH}")
+    set(bldDescribeRaw   "$ENV{BLD_GIT_DESCRIBE}")
+elseif (EXISTS ${PROJECT_TOP}/.git)
+    set(bldGit git -C ${PROJECT_TOP} -c safe.directory=${PROJECT_TOP})
+    execute_process(COMMAND ${bldGit} log -1 --pretty=%ct  # unix time stamp
+        OUTPUT_VARIABLE BLD_EPOCH ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(COMMAND ${bldGit} log -1 --pretty=%cI  # ISO 8601
+        OUTPUT_VARIABLE BLD_DATETIME ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(COMMAND ${bldGit} branch --show-current
+        OUTPUT_VARIABLE BLD_BRANCH ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(COMMAND ${bldGit} rev-parse --short=16 HEAD
+        OUTPUT_VARIABLE BLD_COMMIT_HASH ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    # Fails when no release tag exists yet. That is not an error.
+    execute_process(
+        COMMAND ${bldGit} describe --tags --long --dirty --match "v[0-9]*"
+        OUTPUT_VARIABLE bldDescribeRaw ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+    unset(bldGit)
+endif()
+
+if ("${BLD_COMMIT_HASH}" STREQUAL "")
     # Not in git tree, use current date/time.
     # message(STATUS ".git folder not found, using UTC timestamp")
     STRING(TIMESTAMP BLD_EPOCH "%s" UTC)
@@ -67,6 +90,49 @@ else()
     set(BLD_BRANCH       "no branch (not in a repo)")
     set(BLD_COMMIT_HASH  "no hash (not in a repo)")
 endif()
+
+# The version string shown to the player and in logs. The "version" file
+# holds the last RELEASED version and nobody edits it during development,
+# so a development build says how far past the last release tag it is:
+#
+#   1.0.0                  exactly the commit tagged v1.0.0
+#   1.0.0+37.gabc1234      37 commits after v1.0.0, at commit abc1234
+#   1.0.0+37.gabc1234.dirty  ... with uncommitted changes
+#   0.1.0+dev.gabc1234     no release tag exists yet
+#   0.1.0+dev              not a git tree and nothing supplied
+#
+# A release build is the exception. The release process bumps "version"
+# and tags afterwards, so at build time the tag does not exist yet. It
+# sets BLD_RELEASE_BUILD and the version file is the string.
+#
+if (DEFINED ENV{BLD_RELEASE_BUILD})
+    set(BLD_DESCRIBE "${VERSION_TRIPLET}")
+elseif ("${bldDescribeRaw}" MATCHES
+        "^v([0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?)-([0-9]+)-g([0-9a-f]+)(-dirty)?$")
+    set(bldTag    "${CMAKE_MATCH_1}")
+    set(bldAhead  "${CMAKE_MATCH_3}")
+    set(bldHash   "${CMAKE_MATCH_4}")
+    set(bldDirty  "${CMAKE_MATCH_5}")
+    if (bldAhead EQUAL 0 AND "${bldDirty}" STREQUAL "")
+        set(BLD_DESCRIBE "${bldTag}")
+    else()
+        set(BLD_DESCRIBE "${bldTag}+${bldAhead}.g${bldHash}")
+        if (NOT "${bldDirty}" STREQUAL "")
+            set(BLD_DESCRIBE "${BLD_DESCRIBE}.dirty")
+        endif()
+    endif()
+    unset(bldTag)
+    unset(bldAhead)
+    unset(bldHash)
+    unset(bldDirty)
+elseif (EXISTS ${PROJECT_TOP}/.git OR DEFINED ENV{BLD_GIT_COMMIT_HASH})
+    string(SUBSTRING "${BLD_COMMIT_HASH}" 0 7 bldShortHash)
+    set(BLD_DESCRIBE "${VERSION_TRIPLET}+dev.g${bldShortHash}")
+    unset(bldShortHash)
+else()
+    set(BLD_DESCRIBE "${VERSION_TRIPLET}+dev")
+endif()
+unset(bldDescribeRaw)
 
 # Build creator whether in git tree or not
 if (DEFINED ENV{GITHUB_ACTOR})

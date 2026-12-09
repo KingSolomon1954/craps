@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/core/GameMain.h>
+#include <controller/configuration/ConfigCommandLine.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/EventHandler.h>
 #include <controller/core/Globals.h>
@@ -42,6 +43,7 @@ GameMain::GameMain(int argc, char* argv[])
 {
     instancePtr_ = this;
     std::unique_ptr<Gen::BuildInfo>       pBuildInfo(initBuildInfo());         (void) pBuildInfo;
+    quietForInfoRequest(argc, argv);      // --version, --help: text only
     logStartBanner();                     // Held until log file is known
     std::unique_ptr<Ctrl::ConfigManager>  pCfg(initConfigManager(argc, argv)); (void) pCfg;
     setupLogging();                       // Log file now known
@@ -70,6 +72,25 @@ void
 GameMain::terminateApp()
 {
     signalHandler_.terminate();
+}
+
+//----------------------------------------------------------------
+
+//----------------------------------------------------------------
+//
+// A run that only prints the version or the usage text and exits has no
+// use for the start-up log lines on the console. Everything else keeps
+// them, because until the screen UI starts they are how a configuration
+// problem is reported. Nothing is written to a log file for such a run,
+// because it exits before the log file is set.
+//
+void
+GameMain::quietForInfoRequest(int argc, char* argv[])
+{
+    if (ConfigCommandLine::isInfoRequest(argc, argv))
+    {
+        disableConsoleLogging();
+    }
 }
 
 //----------------------------------------------------------------

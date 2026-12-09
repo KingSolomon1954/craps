@@ -3,6 +3,7 @@
 #define BLD_MAJOR       (${PROJECT_VERSION_MAJOR})
 #define BLD_MINOR       (${PROJECT_VERSION_MINOR})
 #define BLD_PATCH       (${PROJECT_VERSION_PATCH})
+#define BLD_DESCRIBE    "${BLD_DESCRIBE}"
 #define BLD_NUMBER      (${BLD_EPOCH})
 #define BLD_EPOCH       (${BLD_EPOCH})
 #define BLD_DATETIME    "${BLD_DATETIME}"

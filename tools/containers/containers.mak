@@ -64,31 +64,19 @@ cntr-push-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
 
 cntr-pull-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
 	# Pulling Alpine static tools container
-	$(CNTR_TECH) pull $(CNTR_ALPINE_STATIC_TOOLS_PATH)
+	$(CNTR_TECH) pull $(CNTR_ALPINE_STATIC_TOOLS_PINNED)
 
-# Spike: build the game statically in the Alpine container, run the unit
-# tests, and leave the result in _build/alpine-static. Touches nothing else.
+# Prints the digest of the pushed image. Record it in
+# tools/submakes/container-names-alpine-static.mak so release builds
+# use exactly this image.
 #
-_D_ALPINE_STATIC_OUT := $(abspath $(D_BLD))/alpine-static
-
-cntr-spike-alpine-static:
-	@$(D_SCP)/alpine-static-spike.bash $(CNTR_TECH) \
-	    $(CNTR_ALPINE_STATIC_TOOLS_PATH) $(CURDIR) $(_D_ALPINE_STATIC_OUT)
-
-# Runs the static binary on a few other distributions to show it needs
-# nothing from them. Shows --version only. To play, see the end of the
-# spike output.
-#
-_ALPINE_STATIC_TRY_IMAGES := docker.io/library/debian:12-slim \
-                             docker.io/library/ubuntu:22.04 \
-                             docker.io/library/fedora:41
-
-cntr-try-alpine-static:
-	@for img in $(_ALPINE_STATIC_TRY_IMAGES); do \
-	    echo "== $$img"; \
-	    $(CNTR_TECH) run --rm --volume $(_D_ALPINE_STATIC_OUT):/rc:ro \
-	        $$img /rc/bin/royalcraps --version || exit 1; \
-	done
+cntr-digest-alpine-static-tools:
+	@d=$$($(CNTR_TECH) image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' \
+	    $(CNTR_ALPINE_STATIC_TOOLS_PATH) | grep '^$(CNTR_ALPINE_STATIC_TOOLS_REPO)/' | head -1 | sed 's/.*@//'); \
+	if [ -z "$$d" ]; then \
+	    echo "No digest. Push the image first: make cntr-push-alpine-static-tools"; exit 1; \
+	fi; \
+	echo "CNTR_ALPINE_STATIC_TOOLS_DIGEST := $$d"
 
 cntr-build-sphinx-tools:
 	# Building Sphinx tools container
@@ -115,8 +103,7 @@ cntr-pull-gcc11-tools,   Pulls   $(CNTR_GCC_11_TOOLS_NAME) from $(CNTR_GCC_11_TO
 cntr-build-alpine-static-tools, Creates $(CNTR_ALPINE_STATIC_TOOLS_NAME) image, compiles libraries\n\
 cntr-push-alpine-static-tools,  Pushes  $(CNTR_ALPINE_STATIC_TOOLS_NAME) to $(CNTR_ALPINE_STATIC_TOOLS_REPO)\n\
 cntr-pull-alpine-static-tools,  Pulls   $(CNTR_ALPINE_STATIC_TOOLS_NAME) from $(CNTR_ALPINE_STATIC_TOOLS_REPO)\n\
-cntr-spike-alpine-static,       Builds and tests a static binary in $(CNTR_ALPINE_STATIC_TOOLS_NAME)\n\
-cntr-try-alpine-static,         Runs the static binary on other distributions\n\
+cntr-digest-alpine-static-tools, Prints the digest of the pushed $(CNTR_ALPINE_STATIC_TOOLS_NAME) image\n\
 cntr-build-sphinx-tools, Creates $(CNTR_SPHINX_TOOLS_NAME) image\n\
 cntr-push-sphinx-tools,  Pushes  $(CNTR_SPHINX_TOOLS_NAME) to $(CNTR_SPHINX_TOOLS_REPO)\n\
 cntr-pull-sphinx-tools,  Pulls   $(CNTR_SPHINX_TOOLS_NAME) from $(CNTR_SPHINX_TOOLS_REPO)\n\
