@@ -16,7 +16,7 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### Packaging for Release
+### baseline YAML files
 - undo conditional YAML reading
 - reset YAML to baseline
 
@@ -24,6 +24,7 @@
 
 ## Done
 
+(Done) Packaging for Release
 (Done) Reorganized lib-controlller directories\
 (Done) Refactored StringUtils\
 (Done) Refactored StringUtils\
