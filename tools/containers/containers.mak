@@ -66,16 +66,23 @@ cntr-pull-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
 	# Pulling Alpine static tools container
 	$(CNTR_TECH) pull $(CNTR_ALPINE_STATIC_TOOLS_PINNED)
 
-# Prints the digest of the pushed image. Record it in
+# Prints the digest the registry serves for the pushed image. Record it in
 # tools/submakes/container-names-alpine-static.mak so release builds
 # use exactly this image.
 #
-cntr-digest-alpine-static-tools:
-	@d=$$($(CNTR_TECH) image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' \
-	    $(CNTR_ALPINE_STATIC_TOOLS_PATH) | grep '^$(CNTR_ALPINE_STATIC_TOOLS_REPO)/' | head -1 | sed 's/.*@//'); \
-	if [ -z "$$d" ]; then \
-	    echo "No digest. Push the image first: make cntr-push-alpine-static-tools"; exit 1; \
-	fi; \
+# The local copy is removed and the tag is pulled again, so the answer comes
+# from the registry and not from what this machine remembers. The local list
+# of digests (RepoDigests) can name a digest the registry never had, for
+# example one left from an earlier push, and then a pull by digest fails
+# with "manifest unknown".
+#
+cntr-digest-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
+	@echo "Pulling $(CNTR_ALPINE_STATIC_TOOLS_PATH) fresh from the registry ..." >&2
+	@$(CNTR_TECH) rmi -f $(CNTR_ALPINE_STATIC_TOOLS_PATH) > /dev/null 2>&1 || true
+	@$(CNTR_TECH) pull --quiet $(CNTR_ALPINE_STATIC_TOOLS_PATH) > /dev/null || \
+	    { echo "Cannot pull the tag. Push the image first: make cntr-push-alpine-static-tools" >&2; exit 1; }
+	@d=$$($(CNTR_TECH) image inspect --format '{{.Digest}}' $(CNTR_ALPINE_STATIC_TOOLS_PATH)); \
+	case "$$d" in sha256:*) ;; *) echo "No digest found" >&2; exit 1;; esac; \
 	echo "CNTR_ALPINE_STATIC_TOOLS_DIGEST := $$d"
 
 cntr-build-sphinx-tools:
