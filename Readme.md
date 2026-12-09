@@ -76,7 +76,40 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 </p>
 
 ## Installation
-To be supplied
+Royal Craps runs on any 64-bit x86 Linux with a UTF-8 terminal at least 100
+columns wide and 41 rows high. It is one static program and needs nothing
+else installed.
+
+1. Download `RoyalCraps-X.Y.Z-linux-x86_64.tar.gz` and `SHA256SUMS` from the
+   [latest release](https://github.com/kingsolomon1954/craps/releases/latest).
+2. Check the download, unpack it, and play:
+
+   ```bash
+   sha256sum --check --ignore-missing SHA256SUMS
+   tar xzf RoyalCraps-X.Y.Z-linux-x86_64.tar.gz
+   cd RoyalCraps-X.Y.Z
+   ./bin/royalcraps
+   ```
+
+   Nothing has to be installed. The game runs from the unpacked folder.
+
+3. To put the game on your path instead, run `./install.sh` in the unpacked
+   folder. It installs under `/usr/local` when run as root and under
+   `~/.local` otherwise, and `./install.sh --prefix DIR` chooses another
+   place. `./uninstall.sh` removes what it installed.
+
+Your players, tables, settings and the state of your last game are kept in
+`~/.config/royalcraps`, `~/.local/share/royalcraps` and
+`~/.local/state/royalcraps`. The game creates them the first time it runs,
+and neither installing nor uninstalling touches them.
+
+To check that GitHub built the download from this repository:
+
+```bash
+gh attestation verify RoyalCraps-X.Y.Z-linux-x86_64.tar.gz --repo kingsolomon1954/craps
+```
+
+Royal Craps is released under the MIT License (see `etc/License`).
 
 ## Published Documentation (GitHub Pages)
 [All versions](https://kingsolomon1954.github.io/craps/) are listed on the site's front page.

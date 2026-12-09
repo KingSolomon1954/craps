@@ -330,7 +330,7 @@ QuickBets::toYAML() const
             b["pivot"]   = s.pivot;
             if (s.isOdds)
             {
-                b["isOdds"] = true;
+                b["isOddsBet"] = true;
             }
             b["amount"] = s.amount;
             bets.push_back(b);
@@ -372,7 +372,7 @@ QuickBets::fromYAML(const YAML::Node& node)
                 BetSpec s;
                 s.betName = EnumBetName::fromString(b["betName"].as<std::string>());
                 s.pivot   = b["pivot"]  ? b["pivot"].as<unsigned>()  : 0u;
-                s.isOdds  = b["isOdds"] ? b["isOdds"].as<bool>()     : false;
+                s.isOdds  = b["isOddsBet"] ? b["isOddsBet"].as<bool>()     : false;
                 s.amount  = b["amount"].as<Gen::Money>();
                 plan.specs.push_back(s);
             }

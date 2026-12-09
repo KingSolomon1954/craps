@@ -198,7 +198,7 @@ TEST_CASE_FIXTURE(CrapsTableFixture, "CrapsTable: aggregate component wager limi
     YAML::Node yaml = YAML::Load(getTableYamlStringUtest());
     YAML::Node rules = yaml["Rules"];
     rules["aggregates"] = YAML::Node(YAML::NodeType::Map);
-    rules["aggregates"]["CandE"]["maximumComponentWager"] = 3;
+    rules["aggregates"]["C&E"]["maximumComponentWager"] = 3;
     rules["aggregates"]["World"]["maximumComponentWager"] = 3;
 
     std::unique_ptr<CrapsTable> table(

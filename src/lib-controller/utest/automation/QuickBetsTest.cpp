@@ -170,13 +170,13 @@ TEST_CASE("QuickBets:fromYAML is forgiving")
         CHECK(qb.plans().empty());
     }
 
-    SUBCASE("pivot and isOdds may be left out")
+    SUBCASE("pivot and isOddsBet may be left out")
     {
         qb.fromYAML(YAML::Load(R"(
 - name: Line
   bets:
     - { betName: PassLine, amount: 10 }
-    - { betName: PassLine, isOdds: true, amount: 30 }
+    - { betName: PassLine, isOddsBet: true, amount: 30 }
 )"));
         REQUIRE(qb.plans().size() == 1);
         REQUIRE(qb.plans()[0].specs.size() == 2);

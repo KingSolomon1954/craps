@@ -79,8 +79,7 @@ Prefs:
 @endcode
 
 Each list is read on its own, so a bad or missing list only empties
-that list. Keys it does not know, such as the AutoFills of older player files,
-are ignored and are not written back.
+that list. Keys it does not know are ignored and are not written back.
 
 */
 

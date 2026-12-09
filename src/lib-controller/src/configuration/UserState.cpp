@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/configuration/UserState.h>
+#include <controller/configuration/FormatVersion.h>
 #include <fstream>
 #include <stdexcept>
 #include <system_error>
@@ -68,6 +69,7 @@ UserState::read(const fs::path& file, UserState& state, std::string& whyNot)
     try
     {
         const YAML::Node root = YAML::LoadFile(file.string());
+        FormatVersion::check(root, FileName);
         const YAML::Node last = root["last"];
         if (!last || !last.IsMap())
         {
@@ -148,6 +150,7 @@ UserState::save(const fs::path& stateDir) const
     last["buddyPlayers"] = list;
 
     YAML::Node root;
+    FormatVersion::stamp(root);
     root["last"] = last;
 
     if (animationSpeed)

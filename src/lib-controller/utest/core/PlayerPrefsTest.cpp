@@ -143,12 +143,12 @@ TEST_CASE("PlayerPrefs:instances are independent")
 
 //----------------------------------------------------------------
 //
-// Player files written before AutoFill and the old QuickBet were
-// removed may still carry an AutoFills section, and QuickBets entries
-// in the old one-bet form. They must load without trouble. AutoFills
-// is not written back, and old-form QuickBets entries are dropped.
+// A hand-edited player file may carry a section the game does not know,
+// and QuickBets entries that are not in the current form. They must load
+// without trouble. The unknown section is not written back, and the bad
+// QuickBets entries are dropped.
 //
-TEST_CASE("PlayerPrefs:legacy AutoFills and old-form QuickBets are ignored")
+TEST_CASE("PlayerPrefs:unknown keys are ignored and bad QuickBets entries dropped")
 {
     PlayerPrefs prefs;
     prefs.fromYAML(YAML::Load(R"(

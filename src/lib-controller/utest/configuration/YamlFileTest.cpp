@@ -250,3 +250,55 @@ TEST_CASE("YamlFile:save failures throw")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("YamlFile: save writes the format version first")
+{
+    TempDir t;
+    writeText(t.path("p.yaml"), "Player:\n  playerId: abc\nPrefs:\n  x: 1\n");
+    YamlFile f(t.path("p.yaml"));
+    f.load("Player");
+    f.save();
+
+    std::ifstream in(t.path("p.yaml"));
+    std::string text((std::istreambuf_iterator<char>(in)), {});
+    const auto v = text.find("formatVersion: 1");
+    REQUIRE(v != std::string::npos);
+    CHECK(v < text.find("Player:"));
+    CHECK(text.find("Prefs:") != std::string::npos);   // other sections kept
+    CHECK(text.find("formatVersion") == text.rfind("formatVersion"));
+
+    YamlFile again(t.path("p.yaml"));
+    CHECK_NOTHROW(again.load("Player"));               // and it loads
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("YamlFile: a file without a format version is format 1")
+{
+    TempDir t;
+    writeText(t.path("p.yaml"), "Player:\n  playerId: abc\n");
+    YamlFile f(t.path("p.yaml"));
+    CHECK_NOTHROW(f.load("Player"));
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("YamlFile: a newer or invalid format version is refused")
+{
+    TempDir t;
+    SUBCASE("newer")
+    {
+        writeText(t.path("p.yaml"), "formatVersion: 2\nPlayer:\n  a: 1\n");
+    }
+    SUBCASE("not a number")
+    {
+        writeText(t.path("p.yaml"), "formatVersion: soon\nPlayer:\n  a: 1\n");
+    }
+    SUBCASE("zero")
+    {
+        writeText(t.path("p.yaml"), "formatVersion: 0\nPlayer:\n  a: 1\n");
+    }
+    CHECK(loadFailsNamingFile(t.path("p.yaml")));
+}
+
+//----------------------------------------------------------------

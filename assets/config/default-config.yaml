@@ -12,8 +12,11 @@
 # paige). Names are file names in the data directory
 # (~/.local/share/royalcraps/tables and .../players).
 #
+# formatVersion says which version of this file's layout it is. Leave it be.
+#
+formatVersion: 1
+
 # table:
-#   startWithTable: "las-vegas-strip.yaml"    # Always start at this table
 #   startWithUserPlayer: "unnamed.yaml"       # Always start as this player,
 #                                             # whoever you were last time
 #   startWithBuddyPlayers: true               # false: start alone, whoever

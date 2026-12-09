@@ -111,11 +111,11 @@ while |AppName| is not running:
        - name: Line with odds
          bets:
            - { betName: PassLine, amount: 10 }
-           - { betName: PassLine, isOdds: true, amount: 30 }
+           - { betName: PassLine, isOddsBet: true, amount: 30 }
 
 ``betName`` is the name of the bet, as it appears in your player file's bet
 list. ``pivot`` is the point or number for bets that have one, such as Place,
-Buy, Lay and Hardway bets, and may be left out for the others. ``isOdds`` is
+Buy, Lay and Hardway bets, and may be left out for the others. ``isOddsBet`` is
 only for the odds on ``PassLine`` and ``DontPass``, and may be left out.
 
 Some limits keep the lists readable. You can have up to 20 entries and an

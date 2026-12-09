@@ -47,7 +47,8 @@ ConfigManager::ConfigManager(int argc, char* argv[])
         ConfigCommandLine::processCmdLine(argc, argv, *this);
         ConfigEnv::processEnv(*this);
         ConfigFiles::processFiles(*this); // last since file locations are overridable
-        dumpConfig();
+        // dumpConfig();   // Prints every resolved setting to the console.
+                           // Uncomment to debug configuration.
     }
     catch(const std::exception& e)
     {

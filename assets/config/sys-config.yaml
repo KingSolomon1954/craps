@@ -1,3 +1,4 @@
+formatVersion: 1
 table:
   defaultTable: "las-vegas-strip.yaml"
   defaultUserPlayer: "unnamed.yaml"

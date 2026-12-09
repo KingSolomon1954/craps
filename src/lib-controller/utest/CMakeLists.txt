@@ -26,6 +26,7 @@ add_executable(controller-ut
     core/UndoManagerTest.cpp
     configuration/UserStateTest.cpp
     configuration/YamlFileTest.cpp
+    configuration/FormatVersionTest.cpp
 )
 
 target_link_libraries(controller-ut

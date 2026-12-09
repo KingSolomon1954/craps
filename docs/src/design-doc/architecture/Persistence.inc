@@ -54,6 +54,16 @@ document of named sections:
 * ``save()`` writes to a temporary file in the same directory and renames
   it over the real file. A failed or interrupted write leaves the old file
   intact.
+* Every file starts with ``formatVersion``, the version of the file layout,
+  which is 1 in the first release. ``Ctrl::FormatVersion`` checks it on
+  load and writes it on save. A file with no version is read as version 1,
+  and a file with a newer version than the game knows is refused with a
+  message that says so. The player and table files, the ``players.yaml``
+  and ``tables.yaml`` manifests, ``state.yaml`` and the packaged
+  ``sys-config.yaml`` carry it, and so does the copy of
+  ``default-config.yaml`` that becomes the user's ``config.yaml``. Its
+  value goes up only for a change that an older release cannot read, and
+  from then on the game keeps reading every earlier version.
 * Loading is forgiving where it can be. An entry in a preferences section
   that cannot be read is logged and skipped. The one required section of a
   file must be present, or the file fails to load.

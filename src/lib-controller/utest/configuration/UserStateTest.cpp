@@ -216,7 +216,7 @@ TEST_CASE("UserState: unusable state files are refused")
     {
         fx.write("last:\n  table: a.yaml\n  userPlayer: b.yaml\n");
     }
-    SUBCASE("format of an earlier version")
+    SUBCASE("a different layout")
     {
         fx.write("table:\n  startTable: a.yaml\n  userIsPlayer: b.yaml\n"
                  "  startPlayers: [b.yaml]\n");
@@ -224,6 +224,34 @@ TEST_CASE("UserState: unusable state files are refused")
 
     CHECK_FALSE(UserState::read(fx.file(), got, why));
     CHECK_FALSE(why.empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("UserState: writes the format version first and refuses a newer one")
+{
+    StateFixture fx;
+    UserState s;
+    s.table      = "las-vegas-strip.yaml";
+    s.userPlayer = "paige.yaml";
+    s.save(fx.dir);
+
+    {
+        std::ifstream f(fx.file());
+        std::string text((std::istreambuf_iterator<char>(f)), {});
+        const auto v = text.find("formatVersion: 1");
+        REQUIRE(v != std::string::npos);
+        CHECK(v < text.find("last:"));
+    }
+
+    UserState got;
+    std::string why;
+    CHECK(UserState::read(fx.file(), got, why));
+
+    fx.write("formatVersion: 2\nlast:\n  table: a.yaml\n  userPlayer: b.yaml\n"
+             "  buddyPlayers: []\n");
+    CHECK_FALSE(UserState::read(fx.file(), got, why));
+    CHECK(why.find("format 2") != std::string::npos);
 }
 
 //----------------------------------------------------------------

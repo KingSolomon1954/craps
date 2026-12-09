@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/core/PlayerManifest.h>
+#include <controller/configuration/FormatVersion.h>
 #include <gen/StringUtils.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/Globals.h>
@@ -60,6 +61,7 @@ PlayerManifest::loadFromFile()
     {
         std::ifstream fin = Gen::FileUtils::openOrThrow(path);
         YAML::Node root = YAML::Load(fin);
+        FormatVersion::check(root, "players.yaml");
         fromYAML(root["players"]);
     }
     catch (const std::runtime_error& e)
@@ -243,6 +245,7 @@ PlayerManifest::toYAML() const
         seq.push_back(p.toYAML());
     }
     YAML::Node root;
+    FormatVersion::stamp(root);
     root["players"] = seq;
     return root;
 }

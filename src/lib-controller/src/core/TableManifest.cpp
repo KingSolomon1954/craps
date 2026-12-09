@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/core/TableManifest.h>
+#include <controller/configuration/FormatVersion.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/Globals.h>
 #include <gen/ErrorPass.h>
@@ -36,6 +37,7 @@ TableManifest::loadFromFile()
     {
         std::ifstream fin = Gen::FileUtils::openOrThrow(path);
         YAML::Node root = YAML::Load(fin);
+        FormatVersion::check(root, "tables.yaml");
         fromYAML(root["tables"]);
     }
     catch (const std::runtime_error& e)

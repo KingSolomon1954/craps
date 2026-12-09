@@ -89,6 +89,13 @@ TEST_CASE("PlayerManifest: toYAML and fromYAML round trip")
 
 //----------------------------------------------------------------
 
+TEST_CASE("PlayerManifest: toYAML carries the format version")
+{
+    CHECK(loaded().toYAML()["formatVersion"].as<int>() == 1);
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("PlayerManifest: find, add, rename and remove")
 {
     auto m = loaded();

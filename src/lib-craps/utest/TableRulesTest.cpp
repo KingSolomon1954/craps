@@ -59,25 +59,6 @@ TEST_CASE("TableRules: YAML round trip preserves configurable rules")
 }
 
 
-TEST_CASE("TableRules: reads legacy table-wide aggregate settings")
-{
-    TableRules defaults;
-    YAML::Node yaml = defaults.toYAML();
-    yaml.remove("aggregates");
-    yaml["aggregateLimitBasis"] = "potentialWin";
-    yaml["aggregateMaximumPotentialWin"] = 750;
-    yaml["aggregateMaximumComponentWager"] = 20;
-
-    TableRules restored;
-    restored.fromYAML(yaml);
-    for (const auto name : {BetName::CandE, BetName::Horn, BetName::World})
-    {
-        CHECK(restored.aggregateLimit(name).basis == TableRules::LimitBasis::PotentialWin);
-        CHECK(restored.aggregateLimit(name).maximumPotentialWin == 750);
-        CHECK(restored.aggregateLimit(name).maximumComponentWager == 20);
-    }
-}
-
 TEST_CASE("TableRules: rejects invalid configuration")
 {
     TableRules rules;
@@ -101,22 +82,14 @@ TEST_CASE("TableRules: rejects invalid configuration")
 }
 
 
-TEST_CASE("TableRules: accepts both C&E aggregate YAML keys")
+TEST_CASE("TableRules: reads the C&E aggregate YAML key")
 {
     YAML::Node yaml = YAML::Load(R"yaml(
-aggregates:
-  CandE:
-    maximumComponentWager: 3
-)yaml");
-    TableRules rules;
-    rules.fromYAML(yaml);
-    CHECK(rules.aggregateLimit(BetName::CandE).maximumComponentWager == 3);
-
-    yaml = YAML::Load(R"yaml(
 aggregates:
   "C&E":
     maximumComponentWager: 7
 )yaml");
+    TableRules rules;
     rules.fromYAML(yaml);
     CHECK(rules.aggregateLimit(BetName::CandE).maximumComponentWager == 7);
 }

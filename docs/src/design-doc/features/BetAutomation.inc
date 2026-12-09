@@ -249,9 +249,8 @@ As built:
 Automation Persistence
 ^^^^^^^^^^^^^^^^^^^^^^
 
-In the player file under ``Prefs``. ``QuickBets`` replaces the old
-one-bet form of the same name, and ``AutoFills`` is gone. ``pivot`` and
-``isOdds`` may be left out, and default to 0 and false:
+In the player file under ``Prefs``. ``pivot`` and ``isOddsBet`` may be left
+out, and default to 0 and false:
 
 .. code-block:: yaml
 
@@ -264,7 +263,7 @@ one-bet form of the same name, and ``AutoFills`` is gone. ``pivot`` and
      - name: Line with odds
        bets:
          - { betName: PassLine, amount: 10 }
-         - { betName: PassLine, isOdds: true, amount: 30 }
+         - { betName: PassLine, isOddsBet: true, amount: 30 }
    AutoOdds:
      enabled: true
      multiples:

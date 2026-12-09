@@ -147,7 +147,7 @@ Strategy::toYAML() const
             YAML::Node bn(YAML::NodeType::Map);
             bn["betName"] = EnumBetName::toString(b.betName);
             if (b.pivot != 0) bn["pivot"] = b.pivot;
-            if (b.isOdds)     bn["isOdds"] = true;
+            if (b.isOdds)     bn["isOddsBet"] = true;
             bn["amount"] = b.amountText();
             bn.SetStyle(YAML::EmitterStyle::Flow);
             bets.push_back(bn);
@@ -236,7 +236,7 @@ Strategy::fromYAML(const YAML::Node& node)
                         throw std::runtime_error("bad bet name");
                     }
                     if (bn["pivot"])  b.pivot  = bn["pivot"].as<unsigned>();
-                    if (bn["isOdds"]) b.isOdds = bn["isOdds"].as<bool>();
+                    if (bn["isOddsBet"]) b.isOdds = bn["isOddsBet"].as<bool>();
                     const std::string why = UnitBet::parseAmount(
                         bn["amount"].as<std::string>(), b.units, b.dollars);
                     if (!why.empty()) throw std::runtime_error(why);
