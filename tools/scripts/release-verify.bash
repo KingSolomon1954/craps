@@ -204,14 +204,20 @@ elif [[ -z $CNTR_TECH ]]; then
     skip "no podman or docker"
 else
     for img in $VERIFY_DISTROS; do
-        got=$($CNTR_TECH run --rm --volume "$R":/rc:ro "$img" /rc/bin/royalcraps --version 2>&1 \
+        # Pull first, quietly. A pull inside "run" prints its progress on the
+        # same stream as the version, and a runner starts with no images.
+        if ! $CNTR_TECH pull --quiet "$img" > /dev/null 2> "$W/pull.err"; then
+            fail "$img: cannot pull the image: $(tail -1 "$W/pull.err")"
+            continue
+        fi
+        got=$($CNTR_TECH run --rm --pull=never --volume "$R":/rc:ro "$img" /rc/bin/royalcraps --version 2>&1 \
               | sed 's/\x1b\[[0-9;]*m//g' | head -1)
         if [[ $got == "Royal Craps v$expect" ]]; then pass "$img: $got"
         else fail "$img: --version said \"$got\""; continue; fi
         for t in $VERIFY_TERMS; do
             h=$W/home-$RANDOM; mkdir -p "$h"
             if python3 "$SMOKE" --inherit-env --term "$t" -- \
-                $CNTR_TECH run --rm -it -e TERM="$t" -e LANG=C.UTF-8 -e HOME=/tmp/rc-home \
+                $CNTR_TECH run --rm --pull=never -it -e TERM="$t" -e LANG=C.UTF-8 -e HOME=/tmp/rc-home \
                 --volume "$R":/rc:ro "$img" /rc/bin/royalcraps > "$W/smoke.out" 2>&1; then
                 pass "$img: smoke run (TERM=$t)"
             else
