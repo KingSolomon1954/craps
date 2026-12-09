@@ -13,8 +13,7 @@ namespace
 std::string
 statsName(BetName name)
 {
-    std::string s = EnumBetName::toString(name);
-    return s == "CandE" ? "C&E" : s;
+    return EnumBetName::toString(name);
 }
 
 bool

@@ -11,26 +11,11 @@
 
 using namespace Craps;
 
-namespace
-{
-// C&E has historically appeared in configuration files under both its
-// display name ("C&E") and its identifier-style name ("CandE"). Keep this
-// compatibility local to TableRules rather than changing EnumBetName.
-YAML::Node findAggregateEntry(const YAML::Node& aggregates, BetName name)
-{
-    const auto canonicalName = EnumBetName::toString(name);
-    auto entry = aggregates[canonicalName];
-    if (entry || name != BetName::CandE)
-        return entry;
-    return aggregates["CandE"];
-}
-}
-
 //----------------------------------------------------------------
 
 TableRules::TableRules()
 {
-    // Preserve the defaults used by the previous CrapsTable implementation.
+    // Default wager limits.
     for (auto& limit : wagers)
         limit = {5, 1000, 1};
 
@@ -278,36 +263,13 @@ TableRules::fromYAML(const YAML::Node& node)
     readCommission(node["buyCommission"], buyCommission, "buyCommission");
     readCommission(node["layCommission"], layCommission, "layCommission");
 
-    // Read the earlier table-wide aggregate settings for backward
-    // compatibility, then allow the per-bet settings to override them.
-    if (node["aggregateLimitBasis"] || node["aggregateMaximumPotentialWin"] ||
-        node["aggregateMaximumComponentWager"])
-    {
-        LimitBasis basis = LimitBasis::AmountWagered;
-        if (node["aggregateLimitBasis"])
-        {
-            const auto value = node["aggregateLimitBasis"].as<std::string>();
-            if (value == "amountWagered") basis = LimitBasis::AmountWagered;
-            else if (value == "potentialWin") basis = LimitBasis::PotentialWin;
-            else throw std::runtime_error("Unknown aggregateLimitBasis: " + value);
-        }
-        for (const auto name : {BetName::CandE, BetName::Horn, BetName::World})
-        {
-            auto& limit = aggregateLimit(name);
-            limit.basis = basis;
-            if (node["aggregateMaximumPotentialWin"])
-                limit.maximumPotentialWin = node["aggregateMaximumPotentialWin"].as<Gen::Money>();
-            if (node["aggregateMaximumComponentWager"])
-                limit.maximumComponentWager = node["aggregateMaximumComponentWager"].as<Gen::Money>();
-        }
-    }
     if (const auto aggregatesNode = node["aggregates"])
     {
         if (!aggregatesNode.IsMap())
             throw std::runtime_error("TableRules.aggregates must be a map");
         for (const auto name : {BetName::CandE, BetName::Horn, BetName::World})
         {
-            const auto entry = findAggregateEntry(aggregatesNode, name);
+            const auto entry = aggregatesNode[EnumBetName::toString(name)];
             if (!entry) continue;
             auto& limit = aggregateLimit(name);
             if (entry["basis"])

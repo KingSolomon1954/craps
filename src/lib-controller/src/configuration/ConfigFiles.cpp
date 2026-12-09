@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/configuration/ConfigFiles.h>
+#include <controller/configuration/FormatVersion.h>
 #include <filesystem>
 #include <functional>
 #include <controller/configuration/ConfigManager.h>
@@ -143,6 +144,7 @@ ConfigFiles::yamlToMultiConfig(const std::string& filename,
     try
     {
         YAML::Node root = YAML::LoadFile(filename);
+        FormatVersion::check(root, filename);
 
         std::function<void(const YAML::Node&, const std::string&)> recurse;
         recurse = [&](const YAML::Node& node, const std::string& prefix)
@@ -151,6 +153,11 @@ ConfigFiles::yamlToMultiConfig(const std::string& filename,
             {
                 for (const auto& kv : node)
                 {
+                    if (prefix.empty() &&
+                        kv.first.as<std::string>() == FormatVersion::Key)
+                    {
+                        continue;   // File format, not a setting
+                    }
                     std::string key = prefix.empty()
                         ? kv.first.as<std::string>()
                         : prefix + "." + kv.first.as<std::string>();

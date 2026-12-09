@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/configuration/YamlFile.h>
+#include <controller/configuration/FormatVersion.h>
 #include <gen/FileUtils.h>
 #include <gen/Logger.h>
 #include <fstream>
@@ -46,6 +47,14 @@ YamlFile::load(const std::string& requiredSection)
     {
         throw std::runtime_error(fname + "file is not a YAML map");
     }
+    try
+    {
+        FormatVersion::check(root, "\"" + path_.string() + "\"");
+    }
+    catch (const std::exception& e)
+    {
+        throw std::runtime_error(fname + e.what());
+    }
     if (!root[requiredSection].IsMap())
     {
         throw std::runtime_error(fname + "missing section: \"" +
@@ -82,7 +91,17 @@ YamlFile::save() const
             throw std::runtime_error(fname + "unable to open \"" +
                                      tmp.string() + "\" for writing");
         }
-        fout << root_ << "\n";
+        // The version always comes first, then the sections as they were.
+        YAML::Node out;
+        FormatVersion::stamp(out);
+        for (const auto& kv : root_)
+        {
+            if (kv.first.as<std::string>() != FormatVersion::Key)
+            {
+                out[kv.first] = kv.second;
+            }
+        }
+        fout << out << "\n";
         fout.flush();
         if (!fout.good())
         {

@@ -1,14 +1,10 @@
 ## TODO
 
-### Write script to copy files/assets to install locations
-
 ### Need an asset reset tool
 - zero stats and other values 
 - for table and players
 
 ### Need unit test ConfigManagerTest
-
-### Implement a Timed Roll option
 
 ### Want DialogBetAmount to show whether off-on-comeout
 
@@ -16,15 +12,15 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### baseline YAML files
-- undo conditional YAML reading
-- reset YAML to baseline
-
 ### PlayerOperations.h needs separators
 
 ## Done
 
-(Done) Packaging for Release
+(Done) Installation section updated in Readme.md\
+(Done) Baselined YAML files, added a file format key\
+(Done) Implement a Timed Roll option - not going to implement\
+(Done) Wrote install.sh and uninstall.sh\
+(Done) Packaging for Release\
 (Done) Reorganized lib-controlller directories\
 (Done) Refactored StringUtils\
 (Done) Refactored StringUtils\

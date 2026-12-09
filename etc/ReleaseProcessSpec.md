@@ -1,205 +1,201 @@
-# Royal Craps Release Process Specification
+# Royal Craps Release Process
 
-Status: **Draft 0.4.0** (phases A to E built), for review and fine tuning. The Alpine/musl static
-build is proven by a spike (section 8); the rest is not built.
-Decisions D1 to D14 are agreed (section 16).
-When agreed, the stable parts move into the design doc and this file goes
-away, as with the Buddy Automation spec.
+This document describes how a version of Royal Craps goes from a clean `main`
+to something a stranger can download from GitHub, install and play, and how
+each step is checked. It describes what is built. The owner's step by step
+instructions are in `ReleaseHowTo.md`.
 
-Changes from draft 0.2: D2 settled as a static musl build; D3 settled
-(the `version` file is the last released version, section 4); D12 settled
-(notices generated from the licenses pages) and the licenses pages are
-done; D11 reversed: no checked-in `docs/site`, versioned docs live on a
-`gh-pages` branch (section 12.2); phases reordered (section 14).
+## 1. Principles
 
-Author's note: this draft is based on the tree as of December 2026: the
-`Release`, `Shared Build`, `Build` and `Deploy docs` workflows,
-`tools/submakes/release-tarball.mak`, the scripts in `tools/scripts`, and
-how `ConfigDefaults` finds its assets.
-
----
-
-## 1. Purpose and Scope
-
-Define how a version of Royal Craps goes from a clean `main` to something a
-stranger can download from GitHub, install and play, and how we know it is
-the right thing.
-
-In scope for the first release:
-
-* One GitHub Release per version, with a downloadable Linux x86_64 tarball,
-  its checksum, and release notes.
-* A version, a tag, a changelog and published docs that all agree.
-* Every step is a Makefile target that a developer can run locally. The
-  GitHub workflow only calls those targets.
-* A dry run that does everything except publish.
-
-Out of scope for the first release (see section 14 for the phases):
-`.deb`/`.rpm`, AppImage, Flatpak, Windows, macOS, Conan Center, any
-distribution site other than GitHub.
-
-## 2. Constraints and Principles
-
-From the project owner:
-
-* Standard practice for a simple game release.
-* Build-tree local Makefile rules, scripts and open source tools.
-* The existing Makefile release targets and rules may change.
-* GitHub is the only final home of a release.
-* The existing `Release` workflow is the starting point and can grow.
-
-Principles drawn from them:
-
-1. **The Makefile is the process.** If a step cannot be run from `make`,
-   it is not part of the process. CI is a thin caller.
-2. **Dry run equals real run.** The release job and the local dry run run
-   the same targets. The only difference is the last step.
-3. **Nothing is published until everything is verified.** The repository
-   and the GitHub Release change in the final stage only.
+1. **The Makefile is the process.** Every step is a `make` target that can be
+   run on a developer machine. The GitHub workflow only calls them.
+2. **Dry run equals real run.** The dry run and the real release run the same
+   preparation. The only difference is that the real release then publishes.
+3. **Nothing is published until everything is verified.** The repository, the
+   GitHub Release and the docs change in the last stage only.
 4. **A release is immutable.** A bad version is never fixed in place or
-   reused. It is superseded by the next patch.
-5. **Reproducible where cheap.** Pinned inputs, fixed timestamps, sorted
-   archives. The project already follows `SOURCE_DATE_EPOCH` for build info.
+   reused. The next patch supersedes it.
+5. **Pinned inputs.** The release build runs in a container image pinned by
+   digest, the workflow's actions are pinned by commit, and the tarball is
+   assembled with sorted names and fixed timestamps.
 
-## 3. What a Release Is
+## 2. What a Release Is
 
 For version `X.Y.Z`:
 
 | Item | Name | Notes |
 |---|---|---|
-| Git tag | `vX.Y.Z` | Annotated, on a commit of `main`. |
-| Binary tarball | `RoyalCraps-X.Y.Z-linux-x86_64.tar.gz` | Section 7. One static executable (section 8). |
-| Checksums | `SHA256SUMS` | One line per asset. |
-| Release notes | GitHub Release body | The `X.Y.Z` section of the changelog. |
+| Git tag | `vX.Y.Z` | Annotated, on the release commit on `main`. |
+| Tarball | `RoyalCraps-X.Y.Z-linux-x86_64.tar.gz` | Section 6. One static executable (section 7). |
+| Checksums | `SHA256SUMS` | Covers the tarball. |
+| Release notes | GitHub Release body | The `X.Y.Z` section of the changelog, plus install and verify instructions (section 9). |
+| Attestation | GitHub build provenance | Proves GitHub built the tarball from this repository (section 11). |
+| Docs | GitHub Pages, under `/vX.Y.Z/` | All released versions stay online (section 12). |
 | Source | GitHub's automatic source archives | Not built by us. |
-| Docs | GitHub Pages, under `/vX.Y.Z/` | Section 12.2. All released versions stay online. |
 
 A pre-release (`vX.Y.Z-rc.N`) is the same thing marked as a pre-release on
-GitHub. It is how we rehearse (section 12).
+GitHub. It never becomes "latest".
 
-## 4. Versioning
+Not produced: `.deb`/`.rpm`, AppImage, Flatpak, Windows, macOS, `aarch64`. The
+only distribution channel is GitHub.
 
-* Semantic versioning, `MAJOR.MINOR.PATCH`, in the file `version`, which
-  stays the single source of truth. CMake, the build info and the
-  `--version` output already read it.
-* What the numbers mean for a game:
-  * **Major**: an incompatible change the player must notice, such as a
-    saved-data format that old versions cannot read, or a rule change that
-    alters results.
-  * **Minor**: new player-visible features that keep saved data working,
-    such as new tables, new buddies, or new menus.
-  * **Patch**: fixes only.
-* **Saved data compatibility is part of the promise.** Player files, tables,
-  `config.yaml` and `state.yaml` written by an older version must load in a
-  newer minor or patch. The release gate includes loading the previous
-  release's seeded files (section 6).
-* **The `version` file holds the last released version** (Decision D3,
-  model 1). Nobody edits it by hand during development, and a feature branch
-  never touches it. The release step bumps it, in the release commit only.
-* **Development builds identify themselves from git.** At configure time
-  `tools/cmake/buildinfodefs.cmake` runs `git describe --tags --long --dirty`
-  and the build info shows:
+## 3. Versioning
 
-  | Build | Shows |
-  |---|---|
-  | exactly the commit tagged `v1.0.0` | `1.0.0` |
-  | 37 commits after it | `1.0.0+37.gabc1234` |
-  | the same with uncommitted changes | `1.0.0+37.gabc1234.dirty` |
-  | no release tag exists yet | `0.1.0+dev.gabc1234` |
-  | not a git tree, nothing supplied | `0.1.0+dev` |
+### 3.1 The version file and the numbers
 
-  A string without `+` identifies a release. It is the "version" in
-  `--version`, the log's start line, and the About text. `BuildInfo::describe()`
-  returns it. The build epoch and builder fields stay.
-* **Release builds are stamped from the `version` file.** The release
-  process bumps `version` and creates the tag afterwards, so at build time
-  the tag does not exist. The pipeline sets `RELEASE_BUILD=1`, and the
-  binary shows exactly the contents of `version`. A plain
-  `make release-build` without it shows the development string.
-* **The container needs no git.** `tools/scripts/git-build-info.bash` runs
-  on the host and hands the epoch, date, branch, commit and `git describe`
-  to the container as `BLD_GIT_*` environment variables, which the CMake
-  file prefers over running git itself. The Debian development container,
-  which does run git over a mounted tree owned by another user, passes
-  `-c safe.directory` on each command.
-* Stamping happens when CMake configures, as the epoch and commit already
-  did. A new commit shows in the version after the next configure, not after
-  a plain `make`.
-* **The release picks the next number from two workflow inputs.**
-  `level` is `major`, `minor`, `patch` or `same`; `prerelease` is empty or a
-  suffix such as `rc.1`. `bump-version.bash` is extended to apply them:
+Semantic versioning, `MAJOR.MINOR.PATCH` with an optional pre-release suffix,
+in the file `version`. It is the single source of truth. CMake, the build info
+and `--version` read it.
 
-  | `version` now | `level` | `prerelease` | New version |
-  |---|---|---|---|
-  | `0.1.0` | `major` | `rc.1` | `1.0.0-rc.1` |
-  | `1.0.0-rc.1` | `same` | `rc.2` | `1.0.0-rc.2` |
-  | `1.0.0-rc.2` | `same` | (empty) | `1.0.0` |
-  | `1.0.0` | `minor` | (empty) | `1.1.0` |
-  | `1.1.0` | `patch` | (empty) | `1.1.1` |
+* **Major**: an incompatible change the player must notice, such as saved data
+  that older versions cannot read, or a rule change that alters results.
+* **Minor**: new player-visible features that keep saved data working.
+* **Patch**: fixes only.
 
-  `same` is accepted only when the current version carries a pre-release
-  suffix, and the result is checked against the tags so a version can never
-  be reused.
-* **What this needs in the build.** The Alpine build container needs `git`
-  and the repository mounted with its `.git`, with a `safe.directory`
-  setting for the mount. The spike script today copies the tree without
-  `.git`, which is why its build shows "no branch (not in a repo)". Stamping
-  moves into `tools/cmake/buildinfodefs.cmake`.
-* The first release is **1.0.0** if the readiness checklist is met, with
-  `0.x` pre-releases before it if you want a beta period. (Decision D1.)
+**The `version` file holds the last released version.** Nobody edits it during
+development and a feature branch never touches it. The release step bumps it,
+and the release commit is the only commit that changes it.
 
-## 5. Branching and Roles
+### 3.2 Development builds and release builds
 
-* Trunk based. Releases are cut from `main` only. There are no release
-  branches until a patch to an old version is actually needed, at which point
-  one is created from the tag (`release/1.0.x`).
-* One person decides and triggers a release. The workflow is started by hand
-  at GitHub (`workflow_dispatch`), as now.
-* Branch protection on `main` requires the `Build` workflow to pass.
-  The release job needs permission to push the release commit. Either allow
-  the Actions bot to bypass the rule, or have the job push a tag only and
-  keep the version and changelog commit out of `main` (Decision D8).
+At configure time `tools/cmake/buildinfodefs.cmake` runs
+`git describe --tags --long --dirty --match "v[0-9]*"`. The build shows:
 
-## 6. Release Gate
+| Build | Shows |
+|---|---|
+| exactly the commit tagged `v1.0.0` | `1.0.0` |
+| 37 commits after it | `1.0.0+37.gabc1234` |
+| the same with uncommitted changes | `1.0.0+37.gabc1234.dirty` |
+| no release tag exists | `0.1.0+dev.gabc1234` |
+| not a git tree, nothing supplied | `0.1.0+dev` |
 
-A release is blocked unless all of these hold. Each has a make target so it
-can be run without cutting a release (`make release-check`).
+A version string without `+` identifies a release. It is the "version" in
+`--version`, the log's first line and the About text, and
+`BuildInfo::describe()` returns it.
 
-**Automated**
+* **Release builds are stamped from the `version` file.** The release bumps
+  `version` before it builds, and creates the tag afterwards, so at build time
+  the tag does not exist. The pipeline sets `RELEASE_BUILD=1` and the binary
+  shows exactly the contents of `version`.
+* **The containers need no git.** `tools/scripts/git-build-info.bash` runs on
+  the host and passes the epoch, date, branch, commit and `git describe` to the
+  container as `BLD_GIT_*` environment variables, which the CMake file prefers
+  over running git. The Debian development container, which does run git over
+  a mounted tree owned by another user, passes `-c safe.directory` on each git
+  command.
+* Stamping happens when CMake configures. A new commit shows in the version
+  after the next configure.
 
-* Working tree clean, on `main`, up to date with `origin/main`, the commit
-  has a passing `Build` run, and the tag does not exist.
-* Debug and production builds compile with `-Werror`.
-* Unit tests pass on both.
-* Static analysis has no new findings (Decision D6: gate on zero, or on
-  the previous baseline).
-* Docs build. The spelling check is run and its count is reported, but it
-  does not block a release (Decision D6).
-* Code coverage is produced. A threshold is optional (Decision D6).
-* The packaged tarball passes verification (section 9).
-* Saved data compatibility: start the new binary against a copy of the
-  seeded user area of the previous release and confirm it loads and runs one
-  roll headless. First release has nothing to compare, so it is checked
-  against fresh seeding only.
+### 3.3 Choosing the next version
 
-**Manual** (a checklist in `etc/release-checklist.md`, ticked by the owner
-before dispatching)
+The release takes two inputs, `LEVEL` (`major`, `minor`, `patch` or `same`) and
+`PRERELEASE` (empty, or a suffix such as `rc.1`). `tools/scripts/bump-version.bash`
+applies them:
 
-* Play a session on a real terminal: start, bet, roll, buddies roll, change
-  tables, quit and restart, check that state is restored.
-* Run once in a small, a large and a 256-color and an 8-color terminal.
-* Readme, user guide Installation and System Requirements, and the
-  changelog read well and are current.
+| `version` now | `LEVEL` | `PRERELEASE` | New version |
+|---|---|---|---|
+| `0.1.0` | `major` | `rc.1` | `1.0.0-rc.1` |
+| `1.0.0-rc.1` | `same` | `rc.2` | `1.0.0-rc.2` |
+| `1.0.0-rc.2` | `same` | (empty) | `1.0.0` |
+| `1.0.0` | `minor` | (empty) | `1.1.0` |
+| `1.1.0` | `patch` | (empty) | `1.1.1` |
+| `1.1.0` | `patch` | `rc.1` | `1.1.1-rc.1` |
 
-## 7. Artifact: the Tarball
+Rules:
 
-### 7.1 Layout
+* `major`, `minor` and `patch` need a final version to start from. Finish a
+  pre-release with `same` first.
+* `same` needs a pre-release to start from, and the new suffix must differ from
+  the current one. An empty suffix makes the final release.
+* A suffix is dot separated identifiers of letters, digits and hyphens, and a
+  numeric identifier has no leading zero (`rc.1`, `beta.2`, `rc.10`).
+* The gate refuses a version whose tag already exists, locally or on `origin`.
 
-The game already looks for its system files at
-`<exe dir>/../share/royalcraps`, then `/usr/local/share/royalcraps`, then
-`/usr/share/royalcraps` (`ConfigDefaults::findSysSharedDir`). The tarball
-uses that to be relocatable. It unpacks to a directory that works from
-wherever it is put:
+### 3.4 YAML file formats
+
+The player files, tables, manifests, `config.yaml` and `state.yaml` that the
+1.0.0 game reads and writes are the **baseline**. The loaders have no code for
+earlier development formats. The two paths that existed (the table-wide
+`aggregateLimitBasis`, `aggregateMaximumPotentialWin` and
+`aggregateMaximumComponentWager` keys, and the `CandE` spelling of the C&E
+aggregate key) were removed before 1.0.0.
+
+Every YAML file starts with `formatVersion: 1` (`Ctrl::FormatVersion`). A
+file with no version is read as version 1, and a file with a newer version
+than the game knows is refused with a message that says so. Writers always
+write the current version. The version number goes up only for a change that
+an older release cannot read.
+
+From 1.0.0 on:
+
+* The game seeds a user's folders from the shipped files on first run, and
+  only creates files that are missing. An existing user file is never
+  overwritten, so files written by an older release stay in the old form.
+  **A loader must therefore keep reading files written by every earlier
+  release of the same major version.**
+* A change to a file format that older files cannot satisfy raises
+  `FormatVersion::Current`, and is a major version of the game. The loader
+  then reads both formats.
+* Loaders already tolerate what a hand-edited file may hold: unknown keys are
+  ignored and not written back, and a bad entry in a list (a QuickBets entry,
+  a bet in a list of last fills) is skipped with a warning and does not stop
+  the load. Writers always write the current form.
+* Before a release that changed a file format, run the new build against a
+  copy of the previous release's user folders (`~/.config/royalcraps`,
+  `~/.local/share/royalcraps`, `~/.local/state/royalcraps`) by pointing `HOME`
+  at the copy. This check is by hand; the release scripts do not do it.
+
+## 4. Branches and Roles
+
+* Trunk based. Releases are cut from `main`. A branch `release/X.Y.x` can be
+  created from a tag when a patch to an old version is needed; the same
+  targets work there, and the guard allows `main` and `release/*` only.
+* One person decides and starts a release, by hand, from GitHub's Actions page
+  (`workflow_dispatch`).
+* The release commit is pushed to the branch by the workflow's token. Branch
+  protection on that branch must allow it.
+* The `Build` workflow must have passed on the commit being released.
+
+## 5. The Release Gate
+
+`make release-check`, with `LEVEL=` and `PRERELEASE=` when a release is
+meant, changes nothing and fails on any of these:
+
+* **Tools:** `git`, `python3`, a container tool (`podman` or `docker`), and
+  `gh` are present.
+* **Files:** the files the process reads exist, and `version` holds a valid
+  version.
+* **Changelog** (when a level is given): `etc/changelog.md` has entries under
+  `## Unreleased`.
+* **Git:** on `main` or `release/*`, not detached; the working tree is clean;
+  `HEAD` equals `origin/<branch>` after a fetch.
+* **Build run:** the `Build` workflow has a passing run for `HEAD`. If `HEAD`
+  changed only paths the workflow ignores, there is no such run and the gate
+  fails; merge an ordinary commit first. This is also the case right after a
+  release, because the release commit skips the build.
+* **Tag** (when a level is given): the new version is computable, and its tag
+  exists neither locally nor on `origin`.
+
+Offline (`RELEASE_CHECK_OFFLINE=1`, or `make release-check-offline`) the checks
+that need the network are skipped and reported as SKIP.
+
+Beyond the gate, the pipeline itself refuses to continue when any of these
+fail: the debug and production unit tests, the docs build, the docs checks of
+section 12, the tarball verification of section 8, and the final checks of the
+publish step (section 10.2).
+
+**Reported, not gating:** static analysis findings, code coverage, and the
+spelling check. The analysis and coverage reports are built and published with
+the docs of the version.
+
+## 6. The Tarball
+
+### 6.1 Layout
+
+The game looks for its system files at `<exe dir>/../share/royalcraps`, then
+`/usr/local/share/royalcraps`, then `/usr/share/royalcraps`
+(`ConfigDefaults::findSysSharedDir`), so the unpacked folder runs from
+wherever it is put.
 
 ```
 RoyalCraps-1.0.0/
@@ -208,570 +204,388 @@ RoyalCraps-1.0.0/
     share/royalcraps/config/default-config.yaml
     share/royalcraps/players/*.yaml
     share/royalcraps/tables/*.yaml
-    share/royalcraps/images/ ...        (only when the game uses any;
-    share/royalcraps/audio/  ...         none ship today)
     share/doc/royalcraps/Readme.md
     share/doc/royalcraps/changelog.md
-    share/doc/royalcraps/THIRD-PARTY-NOTICES.txt   (generated, Decision D12)
-    LICENSE                              (a copy of etc/License)
+    share/doc/royalcraps/LICENSE
+    share/doc/royalcraps/THIRD-PARTY-NOTICES.txt
+    LICENSE
     version
     install.sh
     uninstall.sh
 ```
 
-* `bin/royalcraps` is the static musl executable of section 8.
-* Top level folder named `RoyalCraps-X.Y.Z`. Files created by `tar` are owned
-  by root, and stamped with the commit time.
-* **Only the production binary ships.** The `-db` debug binary in today's
-  tarball is dropped. If symbols are wanted later, they ship as a separate
-  `royalcraps-X.Y.Z-linux-x86_64.debug` asset, not in the player's tarball.
-* `install.sh [--prefix DIR]` copies `bin` and `share` under the prefix. The
-  default is `/usr/local` when run as root and `~/.local` when not. It never
-  touches the user's own `~/.config`, `~/.local/share/royalcraps` or
-  `~/.local/state` areas. The game seeds those on its first run
-  (`ConfigSeed`). `uninstall.sh` removes what the installer put in, and says
-  where the player's own data is and that it was left alone.
-* Running straight from the unpacked folder (`./bin/royalcraps`) must work
-  with no install at all. That is the simplest path for a new player.
+* `bin/royalcraps` is the static musl executable of section 7. Only the
+  production binary ships.
+* `share/royalcraps/images` and `audio` are installed only if the game has
+  files for them; none ship today. The game works without them.
+* Files are owned by root (0/0), have fixed permissions, and are stamped with
+  the time of the last commit (or `SOURCE_DATE_EPOCH`). The tar has sorted
+  names and is compressed with `gzip -n`. Given the same static build tree, the
+  tarball is byte for byte the same. Two separate compilations are not, because
+  the binary carries its build time and builder in its build info.
+* The packaged `Readme.md` has its documentation links rewritten from
+  `.../craps/latest/` to `.../craps/vX.Y.Z/`.
+* The user guide and a man page are not in the tarball. The in-game Help and
+  the Readme point to the published docs.
 
-### 7.2 What changes in the repository
+### 6.2 Install rules
 
-* A real **install** definition (built): CMake `install()` rules in
-  `tools/cmake/install-rules.cmake` for the binary, the assets and the docs.
-  The static build stages with `cmake --install --strip --prefix`, so the
-  release uses the same rules as anyone packaging from source. A Makefile
-  `install` target for development builds is not built; `cmake --install`
-  does the job.
-* The notes in `etc/todo-install.txt` (`/usr/games`, setgid `games`,
-  `/var/games/royalcraps`) assume shared system-wide score files. The game
-  keeps state per user under XDG directories, so none of that is needed.
-  Recommend retiring that file when the install rules land. (Decision D5.)
-* **Third-party notices** (Decision D12). The libraries are linked into the
-  binary, and their licenses ask that the copyright and permission notice
-  travel with copies. The published `docs/src/licenses` pages already hold
-  the texts, so the notices file is *generated from those pages* by a script
-  at packaging time. There is one source of truth and nothing is typed
-  twice. The pages are adjudicated (section 13). The generator
-  `tools/scripts/gen-notices.py` reads the page order from
-  `docs/src/licenses/licenses.rst`, takes the groups *In the Game* and
-  *In the Static Linux Edition*, skips *Used to Build and Test*, strips the
-  reStructuredText markup, and writes one plain text file.
-* **The license file stays at `etc/License`.** No new files in the project
-  root. The tarball carries a copy as `LICENSE` at its top, which is the
-  place a person unpacking it looks. The Readme gets a line saying the game
-  is MIT licensed and pointing at `etc/License`. GitHub's license badge may
-  not appear for a file outside the root, which is cosmetic. Copyright years
-  are made consistent (`etc/License` says 2024, the Makefile says 2025).
+`tools/cmake/install-rules.cmake` defines what is installed: the binary, the
+`config`, `players` and `tables` YAML files, and the Readme, changelog and
+license under `share/doc/royalcraps`. The static build stages with
+`cmake --install --strip --prefix`, so the release uses the same rules as
+anyone packaging from source. There is no Makefile `install` target for
+development builds.
 
-### 7.3 Naming
+### 6.3 install.sh and uninstall.sh
 
-`RoyalCraps-X.Y.Z-linux-x86_64.tar.gz`. The project name and the platform
-suffix match what the existing release makefile calls `PROJ_NAME`, and leave
-room for `linux-aarch64` later without renaming.
+* `install.sh [--prefix DIR]` copies `bin` and `share` under the prefix:
+  `/usr/local` when run as root, `~/.local` otherwise. It writes
+  `share/doc/royalcraps/install-manifest.txt` listing what it installed.
+* It does not touch the player's own areas. The game creates them on first
+  run.
+* `uninstall.sh [--prefix DIR]` removes exactly what the manifest lists, and
+  says where the player's own data is and that it was left alone.
+* Installing is optional. `./bin/royalcraps` runs straight from the unpacked
+  folder.
 
-## 8. Portability: the Static Build
+### 6.4 License and third-party notices
 
-A binary that does not start on the player's distribution is the worst
-outcome of a first release. The plan removes the question: the release
-binary is **one fully static executable** that needs nothing from the system
-it runs on except the Linux kernel. (Decision D2: this was a spike, and it
-worked.)
+* The license stays at `etc/License`. The tarball carries it as `LICENSE` at
+  the top and under `share/doc/royalcraps`.
+* The libraries are linked into the binary, and their licenses ask that the
+  notices travel with copies. `tools/scripts/gen-notices.py` generates
+  `THIRD-PARTY-NOTICES.txt` from the published licenses pages in
+  `docs/src/licenses`: it reads the page order from `licenses.rst`, takes the
+  groups *In the Game* and *In the Static Linux Edition*, skips *Used to Build
+  and Test*, strips the reStructuredText markup, and writes one plain text
+  file. The pages are the single source of truth.
 
-**How.** Alpine Linux uses musl instead of glibc, and musl can link
-completely statically. A glibc program effectively cannot, because glibc
-loads parts of itself at run time.
+### 6.5 Naming
 
-* **A separate release-build container**, `alpine-static-tools`
-  (`tools/containers/spec-files/dockerfile-alpine-static-tools`, names in
-  `tools/submakes/container-names-alpine-static.mak`). It is used only to
-  build the release binary. The Debian-based `gcc` container stays for
-  development, debugging, valgrind, coverage, static analysis and docs.
-* **Libraries are compiled once, in the image.** Conan's prebuilt binaries
-  are linked against glibc and must not be mixed with musl, so every Conan
-  library is compiled from source. That is done at image build time with
-  `conan install --build="*"` from `tools/conan/conanfile.py` and the lock
-  file, and the result stays in the image's Conan cache. A later run only
-  compiles the game. The remotes are disabled after the bake, so a missing
-  package fails loudly. The image is rebuilt only when the conanfile or lock
-  changes.
-* **Conan remote.** The image uses `conancenter2` (`center2.conan.io`), as
-  `tools/conan/registry-conancenter.properties` does for the day-to-day
-  build. Conan 2.4.0's built-in remote is the frozen old one.
-* **ncurses is the system one.** The CMake build finds wide ncurses with
+`RoyalCraps-X.Y.Z-linux-x86_64.tar.gz`. The platform suffix leaves room for
+`linux-aarch64` later.
+
+## 7. The Static Build
+
+The release binary is one fully static executable that needs nothing from the
+system it runs on except the Linux kernel.
+
+* **Alpine and musl.** A musl program can link completely statically, which
+  glibc effectively cannot. The release is built in a separate container,
+  `alpine-static-tools` (`tools/containers/spec-files/dockerfile-alpine-static-tools`,
+  names in `tools/submakes/container-names-alpine-static.mak`). The Debian
+  based `gcc` container stays for development, debugging, valgrind, coverage,
+  static analysis and docs.
+* **Libraries are compiled once, in the image.** Conan's prebuilt binaries are
+  linked against glibc and must not be mixed with musl, so every Conan library
+  is compiled from source at image build time with `conan install --build="*"`
+  from `tools/conan/conanfile.py` and its lock file. The result stays in the
+  image's Conan cache. A release build compiles only the game. The remotes are
+  disabled after the bake, so a missing package fails loudly. The image uses
+  the `conancenter2` remote (`center2.conan.io`), as the day-to-day build does.
+* **ncurses is the system one.** CMake finds wide ncurses with
   `find_package(Curses)` through `tools/cmake/curses.cmake` and links it
-  through the `curses_dep` target, which also defines `NCURSES_WIDECHAR`.
-  In the Alpine image that is the `ncurses-dev` and `ncurses-static`
-  packages. Conan's `ncurses` requirement was removed: it was never used,
-  and its terminfo directory was a path relative to its install prefix.
-* **Static link.** `-static` in the linker flags; `curses.cmake` then looks
-  for the `.a` library only.
+  through the `curses_dep` target, which also defines `NCURSES_WIDECHAR`. In the
+  Alpine image it comes from the `ncurses-dev` and `ncurses-static` packages.
+  Conan does not supply ncurses.
+* **Static link.** `-static` in the linker flags.
+* **Pinning.** The image is built, then pushed to `ghcr.io`
+  (`make cntr-build-alpine-static-tools`, `make cntr-push-alpine-static-tools`).
+  `make cntr-digest-alpine-static-tools` pulls the tag fresh and prints the
+  digest the registry serves; that line is recorded as
+  `CNTR_ALPINE_STATIC_TOOLS_DIGEST` in the names file. From then on
+  `release-build-static` and `cntr-pull-alpine-static-tools` use the image by
+  digest. The Alpine base tag is fixed (`3.21`). The image is rebuilt,
+  re-pushed and re-pinned only when the Dockerfile, conanfile or lock changes.
+  The package on `ghcr.io` is public.
+* **Architecture.** x86_64 only.
+* **Editions.** This is the console edition. A future GUI cannot be fully
+  static, because static musl programs cannot `dlopen` and GUI stacks load
+  system libraries and drivers at run time. It is expected to be a separate
+  dynamic glibc edition (AppImage or Flatpak). `lib-gui` is a placeholder
+  today.
 
-**Proven by the spike** (`make cntr-spike-alpine-static`, then
-`make cntr-try-alpine-static`): the unit tests pass linked statically
-against musl, `file` reports "statically linked", and the binary starts and
-plays on Debian 12, Ubuntu 22.04 and Fedora 41 with the `TERM` variations
-tried by hand, including the too-small-terminal handling. The terminfo
-lookup concern from draft 0.2 did not materialize.
+`make release-build-static` (script `tools/scripts/release-build-static.bash`)
+runs the build and the unit tests in that container, and stages the result
+with `cmake --install --strip` into `_build/release/static`. `make
+release-try-distros` runs the staged binary's `--version` on Debian 12, Ubuntu
+22.04 and Fedora 41.
 
-**Editions.** The 1.0 release is the console edition, which is what this
-section covers. A future GUI cannot be fully static: static musl programs
-cannot `dlopen`, and GUI stacks (SDL, OpenGL, Vulkan, X11, Wayland, audio)
-load system libraries and drivers at run time. Expect two flavors then: the
-static console edition, and a dynamic glibc GUI edition shipped as an
-AppImage or Flatpak. The Alpine container remains the right home of the
-console edition either way. `lib-gui` is a placeholder today and was not
-examined.
+## 8. Verification of the Tarball
 
-**Pinning.** The release-build image is built once and pushed to `ghcr.io`
-(`make cntr-push-alpine-static-tools`). `make cntr-digest-alpine-static-tools`
-prints its digest, which is recorded as `CNTR_ALPINE_STATIC_TOOLS_DIGEST` in
-`tools/submakes/container-names-alpine-static.mak`. From then on
-`release-build-static` and `cntr-pull-alpine-static-tools` use the image by
-digest, so the build runs in exactly the image that was tested. The Alpine
-base tag is fixed (`3.21`). The image is rebuilt, re-pushed and re-pinned
-only when the conanfile or lock changes.
+`make release-verify` (script `tools/scripts/release-verify.bash`) checks the
+finished tarball as a player would meet it. Nothing trusts the build tree: the
+tarball is unpacked into a temporary directory outside it. Steps:
 
-**Architectures.** x86_64 only for 1.0. An `aarch64` build is a natural
-second asset using GitHub's Arm runners or a cross build, and is deferred
-(Decision D4).
+1. `SHA256SUMS` matches the tarball.
+2. Unpack. There is exactly one top directory, `RoyalCraps-X.Y.Z`.
+3. Layout: every required file is present, the executables are executable,
+   nothing else is in the tarball, everything is owned by 0/0, the notices are
+   not empty, and the packaged Readme links to this version's docs and not to
+   `latest/`.
+4. Static: `file` says "statically linked", `readelf` shows no interpreter and
+   no `NEEDED` entries, and `ldd` says "not a dynamic executable".
+5. Version: `bin/royalcraps --version` prints `Royal Craps vX.Y.Z`, where
+   `X.Y.Z` is `EXPECT_VERSION` (the pipeline sets it from `version`) or else the
+   tarball's own `version` file, and the file name carries the same version.
+6. Smoke run from the unpacked folder: `tools/scripts/smoke-run.py` starts the
+   game in a pseudo-terminal with an empty `HOME`, reaches the table screen,
+   presses `r` for a roll, quits with `Q` then `y`, and needs exit status 0.
+   The verifier then expects the state file and the log in the user's state
+   directory. A missing user config or data folder is only a warning.
+7. Install with `install.sh --prefix` into a temporary directory, repeat the
+   smoke run from there, then uninstall and check that no file is left.
+8. Other distributions (`make release-verify-distros`, and always in the
+   release pipeline): pull Debian 12, Ubuntu 22.04 and Fedora 41, run
+   `--version` in each, and repeat the smoke run with `TERM=xterm-256color`,
+   `TERM=xterm` and `TERM=linux`, `LANG=C.UTF-8`. The images are pulled first
+   and run with `--pull=never`.
 
-**Fallback.** If a future problem makes the static build unacceptable, the
-alternative is a glibc build on a pinned older Debian or Ubuntu container
-with `-static-libstdc++ -static-libgcc`. It is not planned.
+The result is `VERIFIED` or `NOT VERIFIED` with the failures listed, and the
+exit status says which.
 
-## 9. Verification of the Artifact
+## 9. Changelog and Release Notes
 
-The existing `test-tarball.bash` only checks that files exist. The
-replacement, `make release-verify`, does the following on the finished tarball
-and runs the same on a developer machine:
+`etc/changelog.md` follows the Keep a Changelog layout. The owner writes
+entries for players under `## Unreleased` as work goes in, and commits them.
+`tools/scripts/changelog.py` does what the release needs:
 
-1. Checksum file matches.
-2. Unpack to a temporary directory **outside the build tree**, with no
-   environment from the build (`env -i`).
-3. Layout check: every file in section 7.1 is present, binaries are
-   executable, nothing unexpected is included (no `_build`, no `.git`, no
-   debug binary).
-4. Static check: `file` reports "statically linked", `readelf -l` shows no
-   interpreter and no `NEEDED` entries, and `ldd` says "not a dynamic
-   executable".
-5. `bin/royalcraps --version` prints the version from the `version` file and
-   it equals the tag.
-6. A **smoke run in a pseudo-terminal**, with an empty temporary `HOME` and
-   XDG variables, started from the unpacked tarball: first-run seeding
-   creates the user area, the game reaches the table screen, a roll is
-   performed, and it quits cleanly with state saved. A small `script`/`expect`
-   style driver is enough; both are open source and available in the
-   containers.
-7. Repeat step 6 with the tarball installed by `install.sh --prefix` to a
-   temporary directory, to prove the installed layout.
-8. Repeat 5 and 6 inside containers of other distributions: Debian 12,
-   Ubuntu 22.04 and Fedora 41 at least, using `podman`, which the project
-   already requires. `make cntr-try-alpine-static` does this for `--version`
-   today and grows into this step. Run with `TERM=xterm-256color`,
-   `TERM=xterm` and `TERM=linux`, and `LANG=C.UTF-8`.
-
-### 9.1 As built (Phase C)
-
-`make release-build-static release-package release-verify`, with
-`RELEASE_BUILD=1` for a release stamp. `release-verify-distros` adds step 8.
-
-* `tools/scripts/release-package.bash` assembles the tree, runs
-  `gen-notices.py`, and writes a reproducible tarball (sorted names, owner
-  0/0, `gzip -n`, times from `SOURCE_DATE_EPOCH`, default the last commit)
-  and `SHA256SUMS`.
-* `tools/scripts/release-verify.bash` does steps 1 to 8. The pseudo-terminal
-  driver is `tools/scripts/smoke-run.py` (Python standard library only).
-  The driver reaches the table, presses `r`, quits with `Q` then `y`, and
-  needs exit status 0. The verifier then expects `state.yaml` and the log in
-  the state directory. A missing user config or data area is a warning.
-* `EXPECT_VERSION` makes the verifier compare against the tag, as the
-  pipeline will in Phase E.
-
-## 10. Changelog and Release Notes
-
-Today `update-changelog.bash` writes `etc/changelog.md` from the commit
-subjects between **existing tags**. That has three problems for a first
-release: there are no tags, so the file is empty; the section for the
-release being made is never written because its tag does not yet exist; and
-the whole file is regenerated, so nothing can be edited by hand. The link in
-each line is still the placeholder `todo-add-link-to-repo`.
-
-Decision D7: **curated** (A below). B is kept only as a way to draft entries.
-
-Two ways forward:
-
-* **A. Curated** (recommended for a game). `etc/changelog.md` follows the
-  Keep a Changelog layout, with an `## Unreleased` section that the owner
-  edits as work goes in, written for players ("Buddies now roll the dice by
-  themselves"). The release step renames `Unreleased` to
-  `## X.Y.Z (YYYY-MM-DD)`, adds a fresh `Unreleased`, and the same text is
-  the GitHub Release body. A check refuses a release with an empty section.
-* **B. Generated.** Fix the script to take `last-tag..HEAD` for the new
-  version, use real commit links, and keep only commits whose subjects start
-  with an agreed prefix (`feat:`, `fix:`, and so on). Less work per release,
-  but only as good as the commit subjects.
-
-A hybrid is possible: generate a draft with B into the `Unreleased` section
-for the owner to edit, then release with A.
-
-### 10.1 As built (Phase E)
-
-Option A was built. `etc/changelog.md` is a Keep a Changelog file with an
-`## Unreleased` section that the owner edits. `tools/scripts/changelog.py`
-does the three things the release needs:
-
-* `check`: the Unreleased section has at least one entry. A sub heading or
-  an HTML comment is not an entry. The release gate runs it, so an empty
-  changelog stops a release before anything is built.
-* `roll`: for a **final** release, Unreleased becomes `## X.Y.Z (date)` and
-  a new empty Unreleased goes above it. It refuses a version that has a
-  section already.
+* `check`: the Unreleased section has at least one entry. A sub heading or an
+  HTML comment is not an entry. The gate runs it.
+* `roll`: for a **final** release, Unreleased becomes `## X.Y.Z (date)` and a
+  new empty Unreleased goes above it. It refuses an empty Unreleased and a
+  version that already has a section.
 * `notes`: prints one section.
 
-A **pre-release does not touch the changelog.** Its notes are the Unreleased
-text under a line saying it is a pre-release, and the changelog is rolled
-once, by the final release, so the changelog never holds `-rc` sections and
-1.0.0 lists everything. The old `update-changelog.bash`, which wrote the
-file from commit subjects, is gone.
+A **pre-release does not change the changelog.** Its notes are the Unreleased
+text under a line saying it is a pre-release. The changelog is rolled once, by
+the final release, so it never holds `-rc` sections and 1.0.0 lists
+everything.
 
-`release-notes.bash` adds to every release's notes how to check the
-checksum, unpack and install, the `gh attestation verify` command, and the
-link to that version's docs. The same text is the GitHub Release body.
+`tools/scripts/release-notes.bash` writes `_build/release/notes.md`: the
+section, then how to check the checksum, unpack and install, the
+`gh attestation verify` command, and the link to that version's docs. This
+text is the GitHub Release body.
 
-The file starts with a draft of the first release written from the Readme's
-feature list. Edit it before 1.0.0.
+## 10. The Pipeline
 
-## 11. Pipeline
+### 10.1 Make targets
 
-### 11.1 Make targets
-
-All under `tools/submakes/release.mak` (the current `release-tarball.mak`
-renamed and reorganized). `LEVEL` is `major`, `minor` or `patch`.
+All in `tools/submakes/release.mak`. `LEVEL` is `major`, `minor`, `patch` or
+`same`; `PRERELEASE` is a suffix or empty (section 3.3).
 
 | Target | Stage | What it does |
 |---|---|---|
 | `release-test-scripts` | 0 | Tests of `bump-version.bash` and `changelog.py`. Seconds. |
-| `release-check` | gate | Section 6 automated checks, including that the changelog has entries and the new tag is free. No changes. |
-| `release-version` | 1 | Computes the new version from `LEVEL` and `PRERELEASE`, writes `version`. |
-| `release-build` | 2 | Debug build and unit tests in the `gcc` container; the production binary and its unit tests in the Alpine static container (section 8). |
-| `release-analysis` | 3 | Static analysis, then coverage. The release binary is already staged, so clobbering the debug tree is harmless and the old copy trick is gone. |
-| `release-docs` | 4 | Builds the docs, then checks that they carry this version and real coverage and analysis pages. |
-| `release-notes` | 5 | Section 10: rolls the changelog (final releases), writes `_build/release/notes.md`. |
-| `release-package` | 6 and 7 | Stages the install tree, notices; sorted, fixed-time tar and `gzip -n`; `SHA256SUMS`. |
-| `release-verify-distros` | 8 | Section 9, with the other distributions. |
-| `release-outgoing` | | Gathers tarball, checksums, notes, the new `version` and `changelog.md`, the docs site and `manifest.env` into `_build/release/outgoing`. This folder is what the workflow hands from the building job to the publishing job. |
-| `release-prepare` | 0 to 8 | All of the above in order. Leaves the new version and changelog in the working tree. |
-| `release-dry-run` | all | `release-prepare`, then puts `version` and the changelog back and prints what the publish step would do. Changes nothing in git. `GATE_ADVISORY=1` lets it run on a feature branch to rehearse the build stages. |
-| `release-publish` | 9 | Draft Release, commit, tag, push, publish the Release, then the docs. CI, or an explicit `CONFIRM=yes`. Refuses any branch but `main` and `release/*`. |
-| `release-docs-publish` | 10 | The docs step of `release-publish`, runnable alone. |
-| `release-reset` | | Puts `version` and `etc/changelog.md` back. |
+| `release-check` | gate | Section 5. Changes nothing. |
+| `release-version` | 1 | Computes the new version and writes `version`. |
+| `release-build` | 2 | Debug build and unit tests in the `gcc` container; the production binary and its unit tests in the Alpine static container (section 7). |
+| `release-analysis` | 3 | Static analysis, then code coverage. |
+| `release-docs` | 4 | Builds the docs, then checks they carry this version and real coverage and analysis pages (section 12). |
+| `release-notes` | 5 | Section 9. Rolls the changelog (final releases) and writes `_build/release/notes.md`. |
+| `release-package` | 6, 7 | Stages the tree, generates the notices, makes the tarball and `SHA256SUMS`. |
+| `release-verify-distros` | 8 | Section 8, including the other distributions. |
+| `release-outgoing` | | Gathers the tarball, checksums, notes, the new `version` and `changelog.md`, the docs site and `manifest.env` into `_build/release/outgoing`, the folder the workflow hands from the building job to the publishing job. |
+| `release-prepare` | 0 to 8 | All of the above, in order. Leaves the new version and changelog in the working tree. |
+| `release-dry-run` | | `release-prepare`, then restores `version` and `etc/changelog.md` to exactly what they were before the run (copies are saved first, so an uncommitted edit survives), and prints what the publish step would do. Changes nothing in git. |
+| `release-publish` | 9 | Section 10.2. Runs in GitHub Actions, or with `CONFIRM=yes`. |
+| `release-docs-stage`, `release-docs-publish` | | Section 12. `release-publish` runs the second; it can also be run alone. |
+| `release-check-offline` | | `release-check` without the network checks. |
+| `release-reset` | | `git checkout` of `version` and `etc/changelog.md`: back to the last commit. Discards uncommitted edits to them. |
 | `release-clean` | | Deletes `_build/release`. |
+| `release-major`, `-minor`, `-patch`, `-same` | | Shortcuts for `release-dry-run LEVEL=...`. |
 
-`LEVEL` is `major`, `minor`, `patch` or `same`, and `PRERELEASE` is a suffix
-such as `rc.1` or empty. The rules are in `bump-version.bash` and in the
-table of section 4. A level other than `same` needs a final version to start
-from, and `same` needs a pre-release.
+`GATE_ADVISORY=1` lets a dry run continue past a failed gate, to rehearse the
+build stages on a feature branch or a dirty tree. Such a run cannot publish:
+`release-publish` runs only from `main` or `release/*` at the commit that was
+built. Do not run release targets with `make -n`: make executes recipe lines
+that contain `$(MAKE)` even then.
 
-`release-major`, `release-minor`, `release-patch` and `release-same` stay as
-shortcuts for `release-dry-run LEVEL=...`. Any step has its own target so a failure can be
-re-run on its own.
+### 10.2 What publish does
 
-### 11.2 Stage order and why
+`tools/scripts/release-publish.bash` (also run by the workflow) publishes a
+bundle that `release-prepare` made. It first checks, and changes nothing if
+any fails: the bundle's checksums, that its `version` file matches
+`manifest.env`, that the notes name the version, that the docs pass their
+checks (section 12), that the branch is `main` or `release/*`, that `HEAD` is
+the commit the bundle was built from, that the tag does not exist locally or
+on `origin`, and that only `version` and `etc/changelog.md` differ in the
+working tree. It then runs, in this order, so that each step happens only after
+the previous one has succeeded and the early steps are the easiest to undo:
 
-1. **Preflight** (`release-check`). Fail early, before building anything.
-2. **Bump the version in the working copy only.** Not committed.
-3. **Build, test, analyze, docs.** These all use the new version, so the
-   binary and the docs both show it.
-4. **Notes, stage, package, verify.**
-5. **Publish, in this order**, because each step only happens once the
-   previous one has succeeded and the early steps are the easiest to undo:
-   1. Create the GitHub Release as a **draft** with all assets uploaded.
-   2. Commit `version` and `etc/changelog.md` (the docs are not in `main`,
-      section 12.2) with the message `Release vX.Y.Z [skip-all]`. Create the
-      annotated tag `vX.Y.Z` on it. Push the commit and the tag together,
-      atomically. If `main` moved since the build, the push is refused, the
-      draft is deleted, the local commit and tag are removed, and the release
-      is run again from the new head.
-   3. Publish the draft, now pointing at the tag.
-   4. `release-docs-publish` updates the `gh-pages` branch (section 12.2).
-      This comes last because a docs failure must not undo a release that
-      players can already download.
-6. **After.** GitHub Pages serves the new `/vX.Y.Z/` docs. The owner opens
-   the release page and downloads the tarball as a player would, once.
+1. Create the GitHub Release as a **draft**, with the tarball and
+   `SHA256SUMS` uploaded.
+2. Commit `version` and `etc/changelog.md` as `Release vX.Y.Z [skip-all]`,
+   create the annotated tag `vX.Y.Z`, and push the commit and the tag
+   together, atomically.
+3. Publish the draft (marked pre-release, and not "latest", for a
+   pre-release).
+4. Push the docs to `gh-pages` (section 12). This comes last because a docs
+   failure must not undo a release that players can already download.
 
-If a step fails before 5.2, nothing in the repository has changed and the
-draft is deleted. If 5.3 fails, the tag exists and the draft can be published
-by hand. Today's workflow pushes the commit first, so a failure leaves a
-bumped version on `main` with no release.
+Failure handling:
 
-## 12. GitHub Workflow
+* **Before the push in step 2:** the script deletes its draft, removes the
+  local tag, and resets the working tree to the commit that was built. Nothing
+  was published.
+* **If `main` moved** since the build, the atomic push is refused and the case
+  above applies. The release is run again from the new head.
+* **After the push:** nothing is rolled back. The script says that the tag is
+  on `origin` and how to finish by hand: `gh release edit vX.Y.Z --draft=false`
+  and `make release-docs-publish`.
 
-`release.yml` stays the entry point. `shared-build.yml` remains for ordinary
-builds and loses its release branches, so a plain build cannot publish.
-Changes to what exists:
+## 11. The GitHub Workflow
 
-* **Inputs:** `level` (major/minor/patch), `prerelease` (a suffix such as
-  `rc.1`, empty for a final release), `dry-run` (boolean, default true).
-  A dry run runs everything and uploads the tarball as a workflow artifact
-  instead of a release.
-* **Guard:** run only on `main` (or a `release/*` branch, section 15). Fail
-  at once if dispatched from any other branch.
-* **Steps:** `make release-check`, `make release-dry-run LEVEL=...`, and if
-  `dry-run` is false, `make release-publish`. The workflow contains no
-  release logic of its own.
-* **No skip keywords.** The `[skip-...]` commit message controls are for
-  development builds. A release job ignores them.
-* **Concurrency:** one release at a time.
-* **Permissions:** `contents: write` only for the publish step.
-* **Publishing** uses the `gh` command that is already on the runner with the
-  workflow token, so there is no third-party action to trust. If the
-  `softprops/action-gh-release` action is kept, it is pinned to a commit
-  SHA. Other actions are pinned the same way.
-* **Environment:** the Podman package and the container images (the `gcc`
-  image and the Alpine static image, by digest) are pinned, not
-  `ubuntu-latest` and `gcc` as they are today. The job pulls the Alpine image
-  from `ghcr.io` with `make cntr-pull-alpine-static-tools`, so CI never
-  compiles the libraries.
-* **Provenance** (Decision D9, included): `actions/attest-build-provenance`
-  on the tarball, which needs the `attestations: write` and `id-token: write`
-  permissions on the publish job. A player can then run
-  `gh attestation verify <tarball> --repo KingSolomon1954/craps` to prove
-  that GitHub built it from this repository. Attestations are free for
-  public repositories. The Readme shows the command.
-* **Pages:** the `Deploy docs to GitHub Pages` workflow is retired. The
-  Release job publishes the docs itself by pushing to `gh-pages` and needs
-  `contents: write` for that push (section 12.2).
+`.github/workflows/release.yml` is started by hand (`workflow_dispatch`) with
+these inputs:
 
-### 12.0 As built (Phase E)
+| Input | Meaning |
+|---|---|
+| `level` | `major`, `minor`, `patch` or `same` |
+| `prerelease` | a suffix such as `rc.1`, empty for a final release |
+| `dry-run` | default true. Builds everything and uploads the result; publishes nothing. |
 
-`release.yml` has three jobs.
+Jobs:
 
-* `guard-branch`: `main` or `release/*` only.
-* `prepare` (permissions: `contents: read`, `actions: read`): checks out with
-  tags, installs podman, pulls the pinned Alpine image, runs
-  `make release-prepare LEVEL=... PRERELEASE=...`, prints the publish plan,
-  and uploads `_build/release/outgoing` as the artifact `release-bundle`
-  (14 days). It runs with `dry-run` true or false, so a dry run is the real
-  preparation.
-* `publish` (only when `dry-run` is false; `contents: write`,
-  `id-token: write`, `attestations: write`): checks out, downloads the
-  bundle, **builds nothing**, attests the tarball with
-  `actions/attest-build-provenance`, then runs `release-publish.bash`.
-  The script re-checks the bundle (checksums, version, that the docs pass
-  their checks, that the head is the commit that was built, that the tag is
-  free) before it touches anything.
+* **`guard-branch`**: the run must be on `main` or `release/*`.
+* **`prepare`** (permissions `contents: read`, `actions: read`,
+  `packages: read`): checks out with tags, installs podman, logs in to
+  `ghcr.io` with the workflow token and pulls the pinned Alpine image, runs
+  `make release-prepare`, prints the publish plan, and uploads
+  `_build/release/outgoing` as the artifact `release-bundle` (14 days). It runs
+  the same way on a dry run and a real release.
+* **`publish`** (only when `dry-run` is false; `contents: write`,
+  `id-token: write`, `attestations: write`): checks out, downloads the bundle,
+  builds nothing, attests the tarball with `actions/attest-build-provenance`,
+  and runs `release-publish.bash`.
 
-Inputs are `level`, `prerelease` and `dry-run` (default true). Concurrency
-group `release`, not cancelled. The workflow contains no release logic. The
-`Build` workflow (`shared-build.yml`) lost every release step, takes no
-inputs, has `contents: read`, and no longer makes a tarball. The tarball is
-made and verified by the release dry run only; running a dry run now and then
-before a release is the way to find packaging breakage early.
+The workflow contains no release logic. One release runs at a time (a second
+waits). The skip keywords in commit messages are not read by it.
 
-`tools/scripts/pin-actions.bash` pins every `uses:` in the workflows to a
-commit SHA, keeping the tag as a comment. It needs `gh`, so it is run by the
-owner once, and again to take newer versions. Until it is run the actions are
-referenced by tag.
+Every action is pinned to a commit SHA with its version as a comment, by
+`tools/scripts/pin-actions.bash`. The script needs `gh`, and is run by the
+owner to pin and to take newer versions: edit the `# vN` comments, then run
+it. If any lookup fails, no file is changed.
 
-Things to know:
+`Build` (`build.yml`, calling `shared-build.yml`) builds, tests, analyzes and
+builds the docs on every push. It has `contents: read`, takes no release
+input, and does not make a tarball; the tarball is made and verified by the
+release dry run and the release only.
 
-* The release commit is pushed to `main` by the workflow token. A branch
-  protection rule on `main` must allow it (Decision D8).
-* A push made with the workflow token does not start other workflows, which
-  is wanted for the release commit. GitHub's own Pages build for the
-  `gh-pages` branch is separate; Phase F confirms that it runs after such a
-  push.
-* The Build check in the gate wants a passing `Build` run on the head commit.
-  Right after a release the head is the release commit, which skips the
-  build, so the next release needs at least one ordinary commit first.
+**Provenance.** A player can run
+`gh attestation verify <tarball> --repo KingSolomon1954/craps` to prove that
+GitHub built the tarball from this repository.
 
-### 12.1 Problems found in the current workflow
+**Settings the process depends on:**
 
-These are fixed by this spec. Listed so they are not forgotten:
+* Pages source is "Deploy from a branch", `gh-pages`, folder `/ (root)`.
+* The `alpine-static-tools` package is public.
+* Branch protection on `main` lets the `github-actions` bot push the release
+  commit and tag.
 
-1. The release body links `KingSolomon1954/ksl-bash-lib#installation`,
-   left over from another project.
-2. The workflow can be dispatched from any branch and would push the bump
-   commit to it.
-3. The changelog misses the new version and has placeholder links (section 10).
-4. The release commit is pushed **before** the GitHub Release is created
-   (section 11.2).
-5. `build.yml` ignores the paths `./version` and `etc/changelog`, which do
-   not match the real files (`version`, `etc/changelog.md`). The release
-   commit may therefore trigger a build. `[skip-all]` in the message avoids
-   it.
-6. The tarball has no assets, license or docs, carries two binaries, and is
-   "tested" by `-f` and `-x` checks only. The test script reads `APP_EXEC`
-   by grepping the Makefile.
-7. `ubuntu-latest`, `apt install podman`, and the `gcc` image are unpinned.
-8. Skip keywords are honored during a release.
+A push made with the workflow token does not start other workflows. That is
+wanted for the release commit (which also says `[skip-all]`). GitHub's own
+Pages build for the `gh-pages` branch is separate from workflows.
 
-### 12.2 Versioned documentation on GitHub Pages
+## 12. Versioned Documentation
 
-Goal: several released versions of the docs online at once, each at a stable
-URL, with a way to reach the latest. (Decision D11, revised: the published
-docs move off `main`.)
-
-**Layout of the `gh-pages` branch** (generated content only, no source):
+Several released versions of the docs are online at once, each at a stable
+address. `docs/site` is not in the repository; the published docs live on the
+`gh-pages` branch, which holds generated content only.
 
 ```
-index.html          the list of versions, newest stable marked; links down
-versions.json       machine readable list, written by the publish step
+index.html          the list of versions, newest stable marked
+versions.json       the same list, machine readable
 latest/             a copy of the newest stable release's docs
 v1.0.0/             complete docs of 1.0.0, never changed afterwards
 v1.1.0/
 v1.0.0-rc.1/        pre-releases are published but do not move latest/
-    index.html, user-guide/, design-doc/, licenses/ ...
+    index.html, user-guide/, design-doc/, licenses/, doxygen/ ...
     code-coverage/, static-analysis/        reports of that version
 ```
 
-* **Root URL.** `https://kingsolomon1954.github.io/craps/` shows the version
-  list. `.../craps/latest/` is the address for "the current docs".
-* **Per version coverage and analysis reports.** `release-analysis` already
-  produces them. They now live inside that version's folder. The
-  preserve-and-restore logic in `docs-publish.bash` for coverage and static
-  analysis goes away.
-* **Publish step** (built): `make release-docs-stage` and `make
-  release-docs-publish`, both running `tools/scripts/docs-publish-pages.bash`.
-  *Stage* is the dry run and *publish* is the same run plus the push.
-  The script adds a git worktree of `gh-pages` at `_build/gh-pages` (an orphan
-  branch the first time), copies `_build/site` to `vX.Y.Z/`, and refuses when
-  that folder exists. It has two more refusals: the built docs must mention
-  the version being published (stale docs under a new version are the classic
-  mistake), and a stable version needs real code coverage and static
-  analysis pages, not placeholders (`ALLOW_PLACEHOLDER=yes` overrides).
-  `tools/scripts/docs-versions.py` then updates `versions.json` and the
-  root `index.html`, and says which version `latest/` must hold: the highest
-  *stable* version by semantic version order, so a pre-release never moves
-  it, and neither does a patch to an older line. `latest/` is refreshed from
-  that version's folder, and the result is committed as `Docs vX.Y.Z`.
-  Pushes made with the workflow token still run GitHub's built-in Pages
-  deployment. The commit and push use the repository's own git
-  configuration, so CI credentials work the same way.
-* **Settings, once:** repository Settings, Pages, source "Deploy from a
-  branch", branch `gh-pages`, folder `/ (root)`. The `Deploy docs to GitHub
-  Pages` workflow file is deleted.
-* **In `main`:** `docs/site` is removed (`git rm -r docs/site`, a
-  separate commit because of its size). `docs-publish.bash` is gone and
-  `docs-publish.mak` now holds the two targets above. The Pages workflow
-  file is deleted, and `build.yml` no longer ignores `docs/site`. Until
-  Phase E rewrites `shared-build.yml`, the existing Release workflow no
-  longer publishes docs. The unversioned site that exists today stays up
-  until the Pages source is switched, which is done after the first versioned
-  publish so that the site is never empty.
-* **Links** (Decision D13, built). The Readme in the repository links to
-  `.../craps/latest/...`, which is right for GitHub's front page. The
-  tarball's copy is rewritten at packaging time to `.../craps/vX.Y.Z/...`,
-  and `release-verify` fails if a `latest/` link is left in it. The in-game
-  Help works out its address at run time from the build's version:
-  `HelpText::docsBaseUrl()` gives `v1.0.0/` for a release build and
-  `latest/` for a development build (any version containing `+`). A
-  pre-release such as `1.0.0-rc.12` makes the user guide link wider than the
-  Help dialog, so Help then shows the docs front page and says to choose
-  User Guide. The bare unversioned paths stop working once the root becomes
-  the version list; this is acceptable before 1.0.
-* **Version awareness inside the docs** is added in two steps. First (built),
-  each page's sidebar gets an "All versions" link to the root, from
-  `docs/src/templates/layout.html`. Later, optional: a
-  Sphinx template that reads `versions.json` to show a version dropdown and a
-  banner on old versions ("you are reading 1.0.0; the latest is 1.2.0").
-* **Repository size.** Pages content is generated, so history on `gh-pages`
-  has no value. Start with ordinary commits (Decision D14). If the branch
-  grows too large, a publish can replace the branch with a single squashed
-  commit, because every older version is carried forward unchanged in the
-  tree.
+* Root: `https://kingsolomon1954.github.io/craps/` shows the version list.
+  `.../craps/latest/` is the current docs.
+* `make release-docs` builds the docs for the version in `version`, after
+  analysis and coverage have produced their reports, and checks them (below).
+* `make release-docs-stage` and `make release-docs-publish` run
+  `tools/scripts/docs-publish-pages.bash`. *Stage* is the dry run: everything
+  except the push, in a git worktree at `_build/gh-pages`. *Publish* is the
+  same plus the push. The script refuses:
+  * a version whose `vX.Y.Z/` folder already exists (`FORCE=yes` replaces it);
+  * docs that do not mention the version being published, which are docs built
+    for another version;
+  * a final release whose coverage or static analysis pages are placeholders
+    (`ALLOW_PLACEHOLDER=yes` overrides; a pre-release only warns).
+  It copies `_build/site` to `vX.Y.Z/` and commits `Docs vX.Y.Z` as an ordinary
+  commit on `gh-pages`. `CHECK_ONLY=yes` runs only the refusals.
+* `tools/scripts/docs-versions.py` updates `versions.json` and `index.html`,
+  and decides what `latest/` holds: the highest *stable* version by semantic
+  version order. A pre-release never moves it, and neither does a patch to an
+  older line.
+* **Links.** The Readme in the repository links to `.../craps/latest/...`. The
+  tarball's copy is rewritten to the version's folder (section 6.1). The
+  in-game Help computes its address at run time: `HelpText::docsBaseUrl()`
+  gives `.../craps/vX.Y.Z/` for a release build and `.../craps/latest/` for a
+  development build (any version containing `+`). A pre-release name can make
+  the user guide link wider than the Help dialog; Help then shows the docs
+  front page and says to choose User Guide.
+* **"All versions"** is a link in the sidebar of every page
+  (`docs/src/templates/layout.html`, address set in `docs/src/conf.py`).
 * **Correcting old docs.** A release is immutable, but a typo in a published
-  version's docs may be fixed by hand with `release-docs-publish
-  VERSION=X.Y.Z FORCE=yes`, run from that tag's checkout. The fix is
-  recorded in the commit message. This is the one allowed exception.
+  version's docs can be fixed with
+  `FORCE=yes make release-docs-publish VERSION=X.Y.Z`. This is the one allowed
+  exception, and the commit message says it was replaced.
+* **Size.** The branch is ordinary commits. If it grows too large, a publish
+  may replace the branch with one squashed commit, because every older version
+  is carried unchanged in the tree.
 
-## 13. Documentation Needed for 1.0
+## 13. Project Documentation
 
-* **Readme:** replace "Installation: To be supplied" with the download,
-  verify (checksum and `gh attestation verify`), unpack, run, install and
-  uninstall steps, the system requirements (any 64-bit x86 Linux, a UTF-8
-  terminal), and a link to the latest release. Add the license line from
-  section 7.2. Its documentation links move to the versioned URLs
-  (section 12.2).
-* **User guide:** the two placeholder sections, System Requirements and
-  Installation Instructions, with the terminal size and `TERM` notes and the
-  data folders (`~/.config/royalcraps`, `~/.local/share/royalcraps`,
-  `~/.local/state/royalcraps`).
-* **Help:** the in-game Help keeps pointing at the published documentation
-  on GitHub Pages, at the versioned URL of the running release, or at
-  `latest/` for a development build (Decision D13, `HelpText.h`). The
-  user guide is not packaged in the tarball, and there is no man page,
-  because the user guide has a section that covers what the man page would.
-* **Licenses page** (`docs/src/licenses`), which is also the source of the
-  notices file. **Done** in the patch that accompanies this draft:
-  * Added **ncurses**, **musl libc** and the **GCC runtime libraries**
-    (libstdc++ and libgcc, under the GCC Runtime Library Exception).
-  * Removed `poco.rst`. The unused `nlohmann_json` and the unused Conan
-    `ncurses` requirement are removed from the conanfile and lock files.
-  * Grouped the page in three: *In the Game*, *In the Static Linux Edition*
-    (musl, GCC runtime) and *Used to Build and Test* (Conan, doctest, the
-    C++ Bootstrap project). The first two go into the tarball's notices.
-  * New words are added to the spelling dictionary.
-  * To verify when the notices generator exists: the musl and ncurses
-    copyright lines are current for the versions in the Alpine image.
-* **Design doc:** a short "Release Process" section replacing this spec once
-  it is built.
+* **Readme:** the front page of the repository, with links to the latest docs.
+  Its Installation section is written for the first release.
+* **User guide:** published with the docs, not packaged.
+* **Help:** the in-game Help points to the published docs of the running
+  release (section 12).
+* **Licenses page** (`docs/src/licenses`): the texts of the libraries in the
+  game and in the static edition, grouped *In the Game*, *In the Static Linux
+  Edition* and *Used to Build and Test*. It is published with the docs and is
+  the source of the tarball's notices file.
 
-## 14. Phases
+## 14. Rollback and Hotfix
 
-| Phase | Content | Done when |
-|---|---|---|
-| A | **Built.** Fix the defects in 12.1 that need no new design: body text, branch guard, `build.yml` paths. Make `release-check`. | Existing workflow no longer harms `main`. |
-| B | **Built.** Static build productionized: `release-build`, `release-build-static`, `release-try-distros`, git stamping (section 4), pinning by digest. The spike targets are gone. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
-| C | Install rules, staging, packaging, notices generator, `release-verify` including the multi-distribution step. | A tarball passes verification locally on three other distributions. |
-| D | **Built.** Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
-| E | **Built.** Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
-| F | Rehearsal: a real `v1.0.0-rc.1` pre-release, downloaded and played by hand from a clean account. | Checklist ticked. |
-| G | `v1.0.0`. | |
-
-Later: `.deb` built with `dpkg-deb` from the same staging tree, an AppImage,
-`aarch64`, signed artifacts.
-
-## 15. Rollback and Hotfix
-
-* A defective release is not edited. Mark it as a pre-release or add a
-  warning at the top of its notes, and release the next patch.
+* A defective release is not edited. Mark it as a pre-release or add a warning
+  at the top of its notes, and release the next patch.
 * A tag is never moved or deleted once a release is published. A draft that
-  never published may be deleted with its tag.
-* A fix for an old version branches from its tag as `release/X.Y.x`, and goes
-  through the same targets. Everything works on the branch because the
-  guard in section 12 allows `main` and `release/*`.
+  never published is deleted by the script, with no tag.
+* A fix for an old version branches from its tag as `release/X.Y.x` and goes
+  through the same targets.
 
-## 16. Decisions
+## 15. Not Built
 
-| # | Question | Status |
-|---|---|---|
-| D1 | First version number | **Agreed:** a `v1.0.0-rc.1` rehearsal, then `1.0.0`. |
-| D2 | glibc floor with static `libstdc++`, or a musl-static build | **Agreed:** Alpine/musl static console edition, proven by the spike (section 8). The `gcc` container stays for development. A GUI edition will be dynamic. |
-| D3 | Where the version number lives during development, and who bumps it | **Agreed:** model 1. `version` is the last released version; dev builds use `git describe`; the release inputs bump it (section 4). |
-| D4 | x86_64 only for 1.0 | **Agreed.** |
-| D5 | Retire the `/usr/games`, setgid and `/var/games` ideas | **Agreed.** |
-| D6 | Static analysis and coverage as gates | **Agreed:** analysis, no new findings; coverage reported. **Spelling is reported, not a gate.** Revisit when the docs are clean. |
-| D7 | Changelog | **Agreed:** curated. |
-| D8 | Release commit to `main` by the bot | **Agreed.** |
-| D9 | Provenance attestation | **Agreed:** included. |
-| D10 | User guide in the tarball; man page | **Agreed:** neither. Help points to GitHub Pages. |
-| D11 | Keep `docs/site` checked in | **Reversed:** no checked-in site. Versioned docs on a `gh-pages` branch (section 12.2). |
-| D12 | Third-party notices: generate the tarball notices file from `docs/src/licenses`, or only link to the published page | **Agreed:** generate. Licenses pages done. |
-| D13 | Which docs the Readme and in-game Help link to | **Agreed:** the versioned URL of the running release; `latest/` for development builds and the Readme. |
-| D14 | History of the `gh-pages` branch | **Agreed:** ordinary commits; squash later only if the size matters. |
+* Packages other than the tarball (`.deb`, `.rpm`, AppImage, Flatpak), other
+  platforms, and `aarch64`.
+* An automated saved-data compatibility check (section 3.4 describes the
+  manual one).
+* Gates on static analysis findings, coverage, or spelling.
+* A debug symbols asset.
+* Signed artifacts, beyond the build provenance attestation.
+* A version dropdown or "old version" banner in the docs.
+* A `Build` job that makes and verifies the tarball on every push.
 
-## 17. Acceptance
+## 16. Where Things Are
 
-The release process is done when:
-
-* `make release-dry-run LEVEL=patch` works on a clean checkout, offline except
-  for the pulls of pinned container images, and leaves git untouched.
-* The same targets run by the workflow in dry-run mode produce an identical
-  tarball (same SHA256) to the local run, because the inputs are pinned and
-  the time is fixed.
-* A tarball from the workflow starts and plays, as in section 9, on the
-  build distribution and on at least two others.
-* A published release has the tag, notes, tarball and checksum, the changelog
-  and `version` on `main` agree with the tag, and the Pages docs show the same
-  version.
+| What | Where |
+|---|---|
+| Version | `version` |
+| Changelog | `etc/changelog.md` |
+| Owner's step by step guide | `etc/ReleaseHowTo.md` |
+| Make targets | `tools/submakes/release.mak`, `tools/submakes/docs-publish.mak`, `tools/containers/containers.mak` |
+| Scripts | `tools/scripts/` (`release-*.bash`, `bump-version.bash`, `changelog.py`, `gen-notices.py`, `smoke-run.py`, `docs-publish-pages.bash`, `docs-versions.py`, `pin-actions.bash`, `git-build-info.bash`, `test-release-scripts.bash`) |
+| Tarball install and uninstall | `tools/release/install.sh`, `tools/release/uninstall.sh` |
+| Install rules | `tools/cmake/install-rules.cmake` |
+| Version stamping | `tools/cmake/buildinfodefs.cmake`, `tools/cmake/BuildInfoDefs.h.in` |
+| Static build image | `tools/containers/spec-files/dockerfile-alpine-static-tools`, `tools/submakes/container-names-alpine-static.mak` |
+| Workflows | `.github/workflows/release.yml`, `build.yml`, `shared-build.yml` |
+| Docs templates and licenses | `docs/src/templates/`, `docs/src/licenses/` |

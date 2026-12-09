@@ -109,10 +109,10 @@ QuickBets:
   - name: Line with odds
     bets:
       - { betName: PassLine, amount: 10 }
-      - { betName: PassLine, isOdds: true, amount: 30 }
+      - { betName: PassLine, isOddsBet: true, amount: 30 }
 @endcode
 
-pivot and isOdds may be left out; they are 0 and false. Entries and
+pivot and isOddsBet may be left out; they are 0 and false. Entries and
 bets that cannot be used are logged and skipped, and the entries
 beyond the limit are dropped.
 

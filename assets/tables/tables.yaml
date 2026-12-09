@@ -5,6 +5,8 @@
 # the same as the tableId inside that file. A table that has no file
 # here must not be listed, because the game offers every table listed.
 #
+
+formatVersion: 1
 tables:
   - tableId: Table-1
     tableName: Las Vegas Strip
