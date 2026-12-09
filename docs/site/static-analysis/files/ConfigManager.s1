@@ -1,1 +1,0 @@
-readNumber call:[LOG_WARN,getString,size,stod,string]

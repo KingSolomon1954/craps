@@ -17,6 +17,7 @@ endif
 include $(D_MAK)/container-tech.mak
 include $(D_MAK)/container-names-gcc14.mak
 include $(D_MAK)/container-names-gcc11.mak
+include $(D_MAK)/container-names-alpine-static.mak
 include $(D_MAK)/container-names-sphinx.mak
 include $(D_MAK)/container-registry.mak
 
@@ -48,6 +49,35 @@ cntr-pull-gcc11-tools: login-$(CNTR_GCC_11_TOOLS_REPO)
 	# Pulling gcc11 tools container
 	$(CNTR_TECH) pull $(CNTR_GCC_11_TOOLS_PATH)
 
+# The Alpine static tools image compiles the Conan libraries while it is
+# being built, so building it takes a while. The build context is the
+# Conan folder, which holds conanfile.py and prod.lock.
+#
+cntr-build-alpine-static-tools:
+	# Building Alpine static tools container, compiles libraries, be patient
+	$(CNTR_TECH) build -t $(CNTR_ALPINE_STATIC_TOOLS_PATH) \
+	    -f $(_D_CNTR_FILES)/dockerfile-alpine-static-tools $(D_CONAN)
+
+cntr-push-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
+	# Pushing Alpine static tools container
+	$(CNTR_TECH) push $(CNTR_ALPINE_STATIC_TOOLS_PATH)
+
+cntr-pull-alpine-static-tools: login-$(CNTR_ALPINE_STATIC_TOOLS_REPO)
+	# Pulling Alpine static tools container
+	$(CNTR_TECH) pull $(CNTR_ALPINE_STATIC_TOOLS_PINNED)
+
+# Prints the digest of the pushed image. Record it in
+# tools/submakes/container-names-alpine-static.mak so release builds
+# use exactly this image.
+#
+cntr-digest-alpine-static-tools:
+	@d=$$($(CNTR_TECH) image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' \
+	    $(CNTR_ALPINE_STATIC_TOOLS_PATH) | grep '^$(CNTR_ALPINE_STATIC_TOOLS_REPO)/' | head -1 | sed 's/.*@//'); \
+	if [ -z "$$d" ]; then \
+	    echo "No digest. Push the image first: make cntr-push-alpine-static-tools"; exit 1; \
+	fi; \
+	echo "CNTR_ALPINE_STATIC_TOOLS_DIGEST := $$d"
+
 cntr-build-sphinx-tools:
 	# Building Sphinx tools container
 	$(CNTR_TECH) build -t $(CNTR_SPHINX_TOOLS_PATH) \
@@ -70,6 +100,10 @@ cntr-pull-gcc14-tools,   Pulls   $(CNTR_GCC_14_TOOLS_NAME) from $(CNTR_GCC_14_TO
 cntr-build-gcc11-tools,  Creates $(CNTR_GCC_11_TOOLS_NAME) image\n\
 cntr-push-gcc11-tools,   Pushes  $(CNTR_GCC_11_TOOLS_NAME) to $(CNTR_GCC_11_TOOLS_REPO)\n\
 cntr-pull-gcc11-tools,   Pulls   $(CNTR_GCC_11_TOOLS_NAME) from $(CNTR_GCC_11_TOOLS_REPO)\n\
+cntr-build-alpine-static-tools, Creates $(CNTR_ALPINE_STATIC_TOOLS_NAME) image, compiles libraries\n\
+cntr-push-alpine-static-tools,  Pushes  $(CNTR_ALPINE_STATIC_TOOLS_NAME) to $(CNTR_ALPINE_STATIC_TOOLS_REPO)\n\
+cntr-pull-alpine-static-tools,  Pulls   $(CNTR_ALPINE_STATIC_TOOLS_NAME) from $(CNTR_ALPINE_STATIC_TOOLS_REPO)\n\
+cntr-digest-alpine-static-tools, Prints the digest of the pushed $(CNTR_ALPINE_STATIC_TOOLS_NAME) image\n\
 cntr-build-sphinx-tools, Creates $(CNTR_SPHINX_TOOLS_NAME) image\n\
 cntr-push-sphinx-tools,  Pushes  $(CNTR_SPHINX_TOOLS_NAME) to $(CNTR_SPHINX_TOOLS_REPO)\n\
 cntr-pull-sphinx-tools,  Pulls   $(CNTR_SPHINX_TOOLS_NAME) from $(CNTR_SPHINX_TOOLS_REPO)\n\

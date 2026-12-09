@@ -1,9 +1,0 @@
-<?xml version="1.0"?>
-<analyzerinfo hash="9679955500661109453">
-  <FileInfo check="CheckUnusedFunctions">
-    <functioncall functionName="askConfirmation"/>
-    <functioncall functionName="finish"/>
-    <functioncall functionName="instance"/>
-    <functioncall functionName="reqTerminate"/>
-  </FileInfo>
-</analyzerinfo>

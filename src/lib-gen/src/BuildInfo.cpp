@@ -45,6 +45,7 @@ BuildInfo::BuildInfo(std::string_view appName)
     sstr << major_ << "." << minor_;
     doublet_ = sstr.str();
     sstr.str("");
+    describe_ = BLD_DESCRIBE;
 }
 
 /*-----------------------------------------------------------*//**
@@ -124,6 +125,7 @@ BuildInfo::BuildInfo(
     sstr << major_ << "." << minor_;
     doublet_ = sstr.str();
     sstr.str("");
+    describe_ = triplet_;
 }
 
 /*-----------------------------------------------------------*//**
@@ -159,6 +161,27 @@ std::string_view
 BuildInfo::quadlet() const 
 {
     return quadlet_;
+}
+
+/*-----------------------------------------------------------*//**
+
+Returns the version as the player and the logs should see it. It
+comes from the git tags (see tools/cmake/buildinfodefs.cmake):
+
+    1.0.0                    a release build
+    1.0.0+37.gabc1234        37 commits after release 1.0.0
+    0.1.0+dev.gabc1234       no release tag exists yet
+
+A string without a '+' identifies a release. Builds made with the
+explicit constructor have no git information and return the triplet.
+
+@return
+    The descriptive version string.
+*/
+std::string_view
+BuildInfo::describe() const
+{
+    return describe_;
 }
 
 /*-----------------------------------------------------------*//**
@@ -311,11 +334,13 @@ BuildInfo::epoch() const
 
 Returns a short formatted string containing version info.
 
-This is just the quadlet prepended with the application name.
+This is just the descriptive version prepended with the application
+name.
 
 Example formatted output looks like this:
 
-    AppName v2.3.1-1608191117
+    AppName v2.3.1
+    AppName v2.3.1+37.gabc1234
 
 @return
     A short form of version info.
@@ -323,7 +348,7 @@ Example formatted output looks like this:
 std::string
 BuildInfo::shortInfo() const
 {
-    return appName_ + " v" + quadlet_;
+    return appName_ + " v" + describe_;
 }
 
 /*-----------------------------------------------------------*//**
@@ -332,7 +357,7 @@ Returns a long formatted string of version and build info.
 
 Example formatted output looks like this:
 @code{.unparsed}
-   SampleApp v2.3.1-1608191117
+   SampleApp v2.3.1+37.gabc1234
        Built by: Elvis
        Build date: 2020-12-17T07:45:17Z
        Build epoch: 1608191117
@@ -348,7 +373,7 @@ BuildInfo::fullInfo() const
 {
     std::ostringstream sstr;
     sstr << appName_ << " v"
-         << quadlet_ << std::endl;
+         << describe_ << std::endl;
     sstr
         << "    Built by: "         << creator_    << std::endl
         << "    Build date: "       << dateTime_   << std::endl

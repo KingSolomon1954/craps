@@ -1,3 +1,0 @@
-put call:[c_str,mvwaddnstr] noreturn:[mvwaddnstr]
-columnsOf
-attrFor call:[COLOR_PAIR,instance,pair]

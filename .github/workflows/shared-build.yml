@@ -1,12 +1,9 @@
 # ----------------------------------------------
 #
-# Combined workflow to build and release.
+# Builds and tests the code. Called by build.yml on every push.
 #
-# If do-release is false (passed in from calling workflow), then a
-# regular build is performed.
-#
-# If do-release is true (passed in from calling workflow), then in
-# addition to a regular build, a release is packaged up.
+# Releases are not made here. They have their own workflow, release.yml,
+# so a plain build can never publish anything.
 #
 # Supports developer controls to skip various parts of the build.
 # The following are the recognized control keywords. 
@@ -21,15 +18,10 @@
 # [skip-analysis]
 # [skip-coverage]
 # [skip-docs]
-# [skip-tarball]
 #
 # These can be placed anywhere within commit message. Multiple controls
 # are honored. Not case sensitive.
 #
-# Controls for skipping steps is meant for developer builds and not
-# expected for a release-build, however, the workflow is not coded to
-# prevent it.
-# 
 # ----------------------------------------------
 
 name: Shared Build
@@ -38,37 +30,23 @@ run-name: Shared Build on branch "${{ github.ref_name }}" - ${{ github.event.hea
 on:
 
   workflow_call:
-    inputs:
-      do-release:
-        description: If true performs a release in addition to a build
-        required: true
-        type: boolean
-      release-level:
-        description: The release level [major, minor, patch]
-        required: true
-        type: string
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
 
   shared-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: "!contains(github.event.head_commit.message, '[skip-all]')"
 
     steps:
       
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
       - name: Install podman
         run: sudo apt install -y podman
-
-      - name: Bump version number (release-only)
-        if: ${{ inputs.do-release }}
-        run: make BUMP=${{ inputs.release-level }} bump-version
 
       - name: Build debug
         if: "!contains(github.event.head_commit.message, '[skip-compile-both]') && \
@@ -100,65 +78,9 @@ jobs:
 
       - name: Run code coverage
         if: "!contains(github.event.head_commit.message, '[skip-coverage]')"
-        # First, preserve the debug build since code-coverage will 
-        # clobber it. Restore it afterwards, cause we want debug build 
-        # to be packaged, not code coverage build.
-        run: |
-          mkdir -p _build/tmp-save-debug/
-          cp -r _build/debug _build/tmp-save-debug/
-          make code-coverage
-          cp -r _build/tmp-save-debug/debug _build/
-          rm -rf _build/tmp-save-debug
-        
+        run: make code-coverage
+
       - name: Build docs
         if: "!contains(github.event.head_commit.message, '[skip-docs]')"
         run: |
           make docs
-          make docs-publish
-
-      - name: Create changelog (release-only)
-        if: ${{ inputs.do-release }}
-        run: make update-changelog
-
-      - name: Create tarball
-        if: "!contains(github.event.head_commit.message, '[skip-tarball]')"
-        id: version_info
-        run: |
-          make create-tarball
-          triplet=$(cat version)
-          appName=$(cat _build/release/app-name)
-          tarFile=$(cat _build/release/tarfile-name)
-          tarFileBase=$(basename $tarFile)
-          tagName=v$triplet
-          echo "triplet=$triplet"         >> ${GITHUB_OUTPUT}
-          echo "appName=$appName"         >> ${GITHUB_OUTPUT}
-          echo "tarFile=$tarFile"         >> ${GITHUB_OUTPUT}
-          echo "tarFileBase=$tarFileBase" >> ${GITHUB_OUTPUT}
-          echo "tagName=v$triplet"        >> ${GITHUB_OUTPUT}
-
-      - name: Test tarball
-        if: "!contains(github.event.head_commit.message, '[skip-tarball]')"
-        run:  make test-tarball
-
-        # Performs a checkin on docs, version file and changelog.
-        # Therefore workflow needs "contents" write permission.
-      - name: Checkin artifacts (release-only)
-        if: ${{ inputs.do-release }}
-        run: |
-          git config user.name  github-actions[bot]
-          git config user.email github-actions[bot]@users.noreply.github.com
-          git add docs/site version etc/changelog.md
-          git commit -m "Release ${{ steps.version_info.outputs.tagName }}"
-          git push
-
-      - name: Push tarball to Github Release (release-only)
-        if: ${{ inputs.do-release }}
-        uses: softprops/action-gh-release@v2
-        with:
-          files:    ${{ steps.version_info.outputs.tarFile }}
-          name:     ${{ steps.version_info.outputs.tagName }}
-          tag_name: ${{ steps.version_info.outputs.tagName }}
-          body: "Download ${{ steps.version_info.outputs.tarFileBase }}\nFor installing see [Readme](https://github.com/KingSolomon1954/ksl-bash-lib#installation)"
-          draft: false
-          prerelease: false
-          

@@ -82,8 +82,12 @@ Logger::enableConsoleLogging()
 void
 Logger::disableConsoleLogging()
 {
-    if (consoleEnabled_) log(Level::Info, "Console logging disabled");
+    // Turn the console off first so the notice goes to the log file
+    // only. Written to the console it would be the last line on the
+    // screen just before the screen UI takes over, or noise.
+    bool wasEnabled = consoleEnabled_;
     consoleEnabled_ = false;
+    if (wasEnabled) log(Level::Info, "Console logging disabled");
 }
 
 //----------------------------------------------------------------

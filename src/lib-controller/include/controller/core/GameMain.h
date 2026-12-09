@@ -57,6 +57,7 @@ private:
     void                  initView();
     void                  logStartBanner();
     void                  setupLogging();
+    void                  quietForInfoRequest(int argc, char* argv[]);
     void                  disableConsoleLogging();
     void                  explicitShutdown();
     UserState             gatherUserState() const;

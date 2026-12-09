@@ -86,25 +86,45 @@ HelpText::keys()
 //----------------------------------------------------------------
 
 std::string
-HelpText::userGuide()
+HelpText::docsBaseUrl(std::string_view describe)
 {
-    return
-        "The User Guide explains the game, the menus, bets, QuickBets, "
-        "AutoOdds, Undo, Statistics and configuration, with examples.\n"
-        "\n"
-        "Open this address in a web browser:\n"
-        "\n" +
-        std::string(UserGuideUrl) + "\n"
-        "\n"
-        "The rest of the documentation is at:\n"
-        "\n" +
-        std::string(WebsiteUrl);
+    if (describe.empty() || describe.find('+') != std::string_view::npos)
+        return std::string(SiteRoot) + "latest/";
+    return std::string(SiteRoot) + "v" + std::string(describe) + "/";
 }
 
 //----------------------------------------------------------------
 
 std::string
-HelpText::about(const std::string& versionInfo)
+HelpText::userGuide(const std::string& docsBaseUrl)
+{
+    // A long pre-release name can make the direct link wider than the
+    // dialog, and a link must stay on one line. Then point at the front
+    // page of the docs instead.
+    std::string url = docsBaseUrl + std::string(UserGuidePath);
+    std::string how = "Open this address in a web browser:\n";
+    if (static_cast<int>(url.size()) > MaxLineWidth)
+    {
+        url = docsBaseUrl + std::string(DocsTopPath);
+        how = "Open this address in a web browser, then choose User Guide:\n";
+    }
+    return
+        "The User Guide explains the game, the menus, bets, QuickBets, "
+        "AutoOdds, Undo, Statistics and configuration, with examples.\n"
+        "\n" +
+        how +
+        "\n" +
+        url + "\n"
+        "\n"
+        "The documentation of every version is listed at:\n"
+        "\n" +
+        std::string(SiteRoot);
+}
+
+//----------------------------------------------------------------
+
+std::string
+HelpText::about(const std::string& versionInfo, const std::string& docsBaseUrl)
 {
     return
         versionInfo + "\n"
@@ -112,7 +132,7 @@ HelpText::about(const std::string& versionInfo)
         "A craps game for the Linux terminal.\n"
         "\n"
         "Documentation:\n" +
-        std::string(WebsiteUrl) + "\n"
+        docsBaseUrl + std::string(DocsTopPath) + "\n"
         "\n"
         "Run with --version for build information and --help for the\n"
         "command line options.";

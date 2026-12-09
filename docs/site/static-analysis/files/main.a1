@@ -1,8 +1,0 @@
-<?xml version="1.0"?>
-<analyzerinfo hash="4867027153618466165">
-  <FileInfo check="CheckUnusedFunctions">
-    <functiondecl functionName="main" lineNumber="14"/>
-    <functioncall functionName="craps"/>
-    <functioncall functionName="what"/>
-  </FileInfo>
-</analyzerinfo>

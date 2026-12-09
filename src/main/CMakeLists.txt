@@ -22,7 +22,7 @@ target_link_libraries(${APP_EXEC}
     PRIVATE controller
     PRIVATE cui
     PRIVATE gui
-    PRIVATE ncursesw
+    PRIVATE curses_dep
 )
 
 # Address Sanitizer flags
@@ -51,7 +51,7 @@ add_executable(ncurses-snippet
 )
 
 target_link_libraries(ncurses-snippet
-    PRIVATE ncursesw
+    PRIVATE curses_dep
 )
 
 #------------------
@@ -61,7 +61,7 @@ add_executable(ncurses-animation
 )
 
 target_link_libraries(ncurses-animation
-    PRIVATE ncursesw
+    PRIVATE curses_dep
 )
 
 #------------------
@@ -71,7 +71,7 @@ add_executable(ncurses-dynamic-menu
 )
 
 target_link_libraries(ncurses-dynamic-menu
-    PRIVATE ncursesw
+    PRIVATE curses_dep
 )
 
 #------------------
@@ -81,7 +81,7 @@ add_executable(ncurses-too-small-resize
 )
 
 target_link_libraries(ncurses-too-small-resize
-    PRIVATE ncursesw
+    PRIVATE curses_dep
 )
 
 #------------------
@@ -99,3 +99,6 @@ target_link_libraries(ncurses-too-small-resize
 # )
 
 # --------------------------------------------------------
+
+# What "install" installs, used by the release build.
+include(install-rules)

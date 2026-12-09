@@ -7,6 +7,7 @@
 add_executable(controller-ut
     utest-controller-main.cpp
     automation/BetExecutorTest.cpp
+    configuration/ConfigCommandLineTest.cpp
     configuration/ConfigManagerTest.cpp
     configuration/ConfigSeedTest.cpp
     configuration/StartChoicesTest.cpp

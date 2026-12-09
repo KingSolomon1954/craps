@@ -75,8 +75,7 @@ target_include_directories(cui
 )
 
 target_link_libraries(cui
-    PUBLIC gen controller
-    PRIVATE ncurses 
+    PUBLIC gen controller curses_dep
 )
 
 target_compile_definitions(cui

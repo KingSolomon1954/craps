@@ -40,8 +40,8 @@ ${BRIGHT}* Spell check all repo docs interactively:${CLEAR}
 
     > make spelling-it
 
-    Meant to be run on your desktop. Runs against *.rst files found
-    under docs/src folder. You are prompted on screen for corrections
+    Meant to be run on your desktop. Runs against *.rst and *.inc files
+    found under docs/src folder. You are prompted on screen for corrections
     file by file. Each file will be changed in-place. On screen options
     include updating the private dictionary.
 
@@ -58,8 +58,8 @@ ${BRIGHT}* Spell check all docs in batch mode:${CLEAR}
 
     > make spelling
 
-    Meant to be run on your desktop. Runs against *.rst files found
-    under docs/src folder. Creates a file
+    Meant to be run on your desktop. Runs against *.rst and *.inc files
+    found under docs/src folder. Creates a file
     _build/spelling/spelling-results.txt that lists mispelled and
     unrecognized words. Source files and private dictionary are
     untouched.

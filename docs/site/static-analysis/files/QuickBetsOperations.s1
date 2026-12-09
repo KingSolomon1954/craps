@@ -1,2 +1,0 @@
-findPlan
-entryItems call:[clear,describe,move,push_back,size] noreturn:[push_back]

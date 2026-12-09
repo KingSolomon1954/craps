@@ -70,7 +70,7 @@ WindowNavBar::drawStaticContent()
 void
 WindowNavBar::populate()
 {
-    mvwprintw(pWin_, 0, 0, textLine_.c_str());
+    mvwprintw(pWin_, 0, 0, "%s", textLine_.c_str());
 }
 
 //----------------------------------------------------------------

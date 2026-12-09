@@ -1,5 +1,0 @@
-isUserKind
-isBuddyKind
-userNote
-buddyNote
-otherUserPlayer call:[isUserKind]

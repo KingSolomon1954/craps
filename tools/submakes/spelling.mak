@@ -58,7 +58,7 @@ $(_F_SPELLING_HELP):
 	$(error Missing $@)
 
 $(_F_SPELLING_LIST): $(_D_SPELLING_OUT) _spelling-force
-	find $(D_DOCS)/src -name '*.rst' > $@
+	find $(D_DOCS)/src \( -name '*.rst' -o -name '*.inc' \) > $@
 
 _spelling-force:
 
@@ -78,6 +78,7 @@ endef
 $(eval $(call _SPELLING_RULE_BATCH,md))
 $(eval $(call _SPELLING_RULE_BATCH,adoc))
 $(eval $(call _SPELLING_RULE_BATCH,rst))
+$(eval $(call _SPELLING_RULE_BATCH,inc))
 $(eval $(call _SPELLING_RULE_BATCH,html))
 
 # ------------ Single File Interactive Mode Section ------------
@@ -93,6 +94,7 @@ endef
 $(eval $(call _SPELLING_RULE_INTERACTIVE,md))
 $(eval $(call _SPELLING_RULE_INTERACTIVE,adoc))
 $(eval $(call _SPELLING_RULE_INTERACTIVE,rst))
+$(eval $(call _SPELLING_RULE_INTERACTIVE,inc))
 $(eval $(call _SPELLING_RULE_INTERACTIVE,html))
 
 # ------------ All Docs Batch Mode Section ------------

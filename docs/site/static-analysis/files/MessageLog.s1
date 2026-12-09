@@ -1,6 +1,0 @@
-Wrapper call:[newRow] noreturn:[newRow]
-word call:[append,newRow,size,substr] noreturn:[newRow]
-spaces call:[append,size] noreturn:[append]
-take call:[back,empty,erase,find_last_not_of,move,pop_back,size] noreturn:[move,pop_back]
-newRow call:[back,emplace_back,push_back,string]
-append call:[back,empty,push_back,size] noreturn:[push_back]

@@ -17,6 +17,8 @@ TEST_CASE("BuildInfoTest:all")
     std::string name("C++Starter");
     BuildInfo b(name);
     CHECK(b.appName() == name);
+    CHECK(!b.describe().empty());
+    CHECK(b.describe().starts_with(b.triplet()));
     CHECK(!b.quadlet().empty());
     CHECK(!b.triplet().empty());
     CHECK(!b.doublet().empty());
@@ -33,6 +35,18 @@ TEST_CASE("BuildInfoTest:all")
     // confirm appName and name are de-coupled
     name = "trash";
     CHECK(b.appName() == "C++Starter");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BuildInfoTest:explicit values have no git info")
+{
+    BuildInfo b("App", 2, 3, 1, 7, 1608191117,
+                "2020-12-17T07:45:17Z", "Elvis", "main", "abcdef");
+    CHECK(b.triplet()   == "2.3.1");
+    CHECK(b.describe()  == "2.3.1");
+    CHECK(b.shortInfo() == "App v2.3.1");
+    CHECK(b.fullInfo().starts_with("App v2.3.1\n"));
 }
 
 //----------------------------------------------------------------

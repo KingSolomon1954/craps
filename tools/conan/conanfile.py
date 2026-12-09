@@ -19,11 +19,9 @@ class AppRecipe(ConanFile):
         self.folders.generators = os.path.join("_build", btype, "generators")
 
     def requirements(self):
-        self.requires("nlohmann_json/[~3.12.0]")
         self.requires("zeus_expected/1.1.1")
-        self.requires("fmt/11.2.0");
+        self.requires("fmt/12.2.1");
         self.requires("cxxopts/3.2.0")
-        self.requires("ncurses/6.5")
         self.requires("rang/3.2")
         self.requires("yaml-cpp/[~0.8.0]")
         self.requires("doctest/[~2.4.11]")

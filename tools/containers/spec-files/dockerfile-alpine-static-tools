@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------
+#
+# Build container for the fully static release binary.
+#
+# Alpine Linux uses musl in place of glibc, and musl can link a program
+# completely statically. The result is one executable that needs
+# nothing from the machine it runs on.
+#
+# The expensive part is compiling the Conan libraries (ncurses, yaml-cpp,
+# fmt and so on) from source, because Conan Center's prebuilt binaries are
+# built against glibc and must not be mixed with musl. That is done ONCE,
+# here, when the image is built. The compiled libraries are kept in the
+# image's Conan cache. A later "run" of the container finds them there
+# and compiles only the game.
+#
+# Build it with:  make cntr-build-alpine-static-tools
+#
+# The build context is tools/conan, so conanfile.py and prod.lock are the
+# very ones the project uses. When either changes, rebuild this image.
+#
+# ---------------------------------------------------------------------
+
+FROM docker.io/library/alpine:3.21
+
+# Toolchain and the utilities the release steps use. Alpine's default
+# tar is BusyBox's, which lacks --sort and friends, so GNU tar and
+# coreutils are installed. gcc, g++ and libstdc++.a (static) come with
+# build-base. musl-dev supplies the static libc.
+RUN apk add --no-cache \
+        bash \
+        build-base \
+        linux-headers \
+        cmake \
+        make \
+        git \
+        pkgconf \
+        perl \
+        m4 \
+        autoconf \
+        automake \
+        libtool \
+        python3 \
+        tar \
+        gzip \
+        xz \
+        coreutils \
+        findutils \
+        grep \
+        sed \
+        file
+
+# Conan, same version as the day to day container. Alpine's Python is
+# externally managed, so use a virtual environment.
+RUN python3 -m venv /opt/conan-venv \
+ && /opt/conan-venv/bin/pip install --no-cache-dir conan==2.4.0 \
+ && ln -s /opt/conan-venv/bin/conan /usr/local/bin/conan
+
+# A fixed, world writable Conan home so any user id can use the cache.
+ENV CONAN_HOME=/opt/conan-home
+RUN mkdir -p ${CONAN_HOME} && conan profile detect --force
+
+# Use the same remote as the day to day build (see
+# tools/conan/registry-conancenter.properties). Conan 2.4.0's built-in
+# "conancenter" remote points at the old, frozen center.conan.io, which
+# does not have recent recipe revisions. Replace it, so there is one
+# source and it matches the lock files.
+RUN conan remote remove conancenter \
+ && conan remote add conancenter2 https://center2.conan.io
+
+# Compile the libraries once. --build="*" (not "missing") forces every
+# package to be compiled here from source, so nothing glibc built can
+# slip in as a download. Once baked, the remotes are disabled: if a later
+# build needs a package that is not in the cache, it fails loudly and
+# does not quietly download the wrong one.
+COPY conanfile.py prod.lock /tmp/conan-bake/
+RUN cd /tmp/conan-bake \
+ && conan install conanfile.py \
+        --lockfile=prod.lock \
+        --settings=build_type=Release \
+        --build="*" \
+ && conan remote disable "*" \
+ && rm -rf /tmp/conan-bake \
+ && chmod -R a+rwX ${CONAN_HOME}
+
+# The project's CMake finds the system ncurses with find_package(Curses),
+# see tools/cmake/curses.cmake, just as the Debian based gcc container
+# uses libncurses-dev. So supply the header and the static wide-character
+# library here. This layer comes after the expensive Conan bake so
+# changing it does not redo that.
+RUN apk add --no-cache ncurses-dev ncurses-static
+
+CMD ["/bin/bash"]

@@ -280,7 +280,7 @@ DialogMessage::drawBorders()
 void
 DialogMessage::drawPrompt()
 {
-    mvwprintw(pWin_, winSize_.rows - 2, 2, msgFmtd_.prompt.c_str());
+    mvwprintw(pWin_, winSize_.rows - 2, 2, "%s", msgFmtd_.prompt.c_str());
 }
 
 //----------------------------------------------------------------
