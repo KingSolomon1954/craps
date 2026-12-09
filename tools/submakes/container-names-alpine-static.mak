@@ -20,7 +20,7 @@ CNTR_ALPINE_STATIC_TOOLS_NAME  := alpine-static-tools
 # The release build must use exactly the image that was tested. After
 # pushing a new image, run "make cntr-digest-alpine-static-tools" and
 # paste the value here. While empty, the tag in _PATH is used.
-CNTR_ALPINE_STATIC_TOOLS_DIGEST := sha256:91469cc27d44f73d47711d703319f7bde7a35819eadfd3a8bbf13b3dfdfa1c3b
+CNTR_ALPINE_STATIC_TOOLS_DIGEST := sha256:a8d5eebd9a7f9beca7b85783a0bfdf0387afab0e000bba25a359ecce06908646
 
 # What the release build runs: the image by digest when one is recorded.
 CNTR_ALPINE_STATIC_TOOLS_PINNED := $(if $(CNTR_ALPINE_STATIC_TOOLS_DIGEST),$(CNTR_ALPINE_STATIC_TOOLS_REPO)/$(CNTR_ALPINE_STATIC_TOOLS_IMAGE)@$(CNTR_ALPINE_STATIC_TOOLS_DIGEST),$(CNTR_ALPINE_STATIC_TOOLS_PATH))
