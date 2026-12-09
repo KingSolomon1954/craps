@@ -1,2 +1,0 @@
-readOpt < Gen :: Money > call:[IsDefined,IsNull]
-readOpt < unsigned int > call:[IsDefined,IsNull]

@@ -1,9 +1,0 @@
-describe
-label
-describe
-label call:[toString,toupper]
-sample
-number call:[back,pop_back,to_string] noreturn:[pop_back]
-onOff
-parseNumber call:[empty,find_first_not_of,size,stod]
-rangeText call:[number]

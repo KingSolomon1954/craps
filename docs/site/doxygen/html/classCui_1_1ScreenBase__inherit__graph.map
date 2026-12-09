@@ -1,9 +1,0 @@
-<map id="Cui::ScreenBase" name="Cui::ScreenBase">
-<area shape="rect" id="Node000001" title="Specialized surface type for full screens." alt="" coords="111,79,237,104"/>
-<area shape="rect" id="Node000003" href="$classCui_1_1ScreenCrapsTable.html" title="Craps Table Screen." alt="" coords="5,152,172,177"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,115,104,154,101,150,148,110"/>
-<area shape="rect" id="Node000004" href="$classCui_1_1ScreenStats.html" title="The full screen on which statistics are shown." alt="" coords="197,152,325,177"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="200,110,248,150,245,154,197,115"/>
-<area shape="rect" id="Node000002" href="$classCui_1_1SurfaceBase.html" title="Common abstraction for anything occupying a visible/input surface." alt="" coords="108,5,240,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,44,177,79,171,79,171,44"/>
-</map>
