@@ -52,7 +52,7 @@ include $(D_MAK)/conan-consumer.mak
 include $(D_MAK)/cpp-unit-test.mak
 include $(D_MAK)/cpp-code-coverage.mak
 include $(D_MAK)/cpp-static-analysis.mak
-include $(D_MAK)/release-tarball.mak
+include $(D_MAK)/release.mak
 include $(D_CNTRS)/containers.mak
 include $(D_MAK)/spelling.mak
 include $(D_MAK)/print-debug.mak

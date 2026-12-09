@@ -1,6 +1,6 @@
 # Royal Craps Release Process Specification
 
-Status: **Draft 0.3.3** (phases A to D built), for review and fine tuning. The Alpine/musl static
+Status: **Draft 0.4.0** (phases A to E built), for review and fine tuning. The Alpine/musl static
 build is proven by a spike (section 8); the rest is not built.
 Decisions D1 to D14 are agreed (section 16).
 When agreed, the stable parts move into the design doc and this file goes
@@ -414,6 +414,33 @@ Two ways forward:
 A hybrid is possible: generate a draft with B into the `Unreleased` section
 for the owner to edit, then release with A.
 
+### 10.1 As built (Phase E)
+
+Option A was built. `etc/changelog.md` is a Keep a Changelog file with an
+`## Unreleased` section that the owner edits. `tools/scripts/changelog.py`
+does the three things the release needs:
+
+* `check`: the Unreleased section has at least one entry. A sub heading or
+  an HTML comment is not an entry. The release gate runs it, so an empty
+  changelog stops a release before anything is built.
+* `roll`: for a **final** release, Unreleased becomes `## X.Y.Z (date)` and
+  a new empty Unreleased goes above it. It refuses a version that has a
+  section already.
+* `notes`: prints one section.
+
+A **pre-release does not touch the changelog.** Its notes are the Unreleased
+text under a line saying it is a pre-release, and the changelog is rolled
+once, by the final release, so the changelog never holds `-rc` sections and
+1.0.0 lists everything. The old `update-changelog.bash`, which wrote the
+file from commit subjects, is gone.
+
+`release-notes.bash` adds to every release's notes how to check the
+checksum, unpack and install, the `gh attestation verify` command, and the
+link to that version's docs. The same text is the GitHub Release body.
+
+The file starts with a draft of the first release written from the Readme's
+feature list. Edit it before 1.0.0.
+
 ## 11. Pipeline
 
 ### 11.1 Make targets
@@ -423,22 +450,30 @@ renamed and reorganized). `LEVEL` is `major`, `minor` or `patch`.
 
 | Target | Stage | What it does |
 |---|---|---|
-| `release-check` | gate | Section 6 automated checks, no changes. |
-| `release-version` | 1 | Computes the new version from `LEVEL`, writes `version`. |
-| `release-build` | 2 | Debug build and unit tests in the `gcc` container; the production binary and its unit tests in the Alpine static container (section 8). Replaces the spike target. |
-| `release-analysis` | 3 | Static analysis, coverage. Uses its own build folders so the debug build is not clobbered (replaces the copy trick in the workflow). |
-| `release-docs` | 4 | Builds the docs for this version, and spelling. Output in `_build/release/docs`, including the coverage and static analysis reports (section 12.2). |
-| `release-notes` | 5 | Section 10: rolls the changelog, writes `_build/release/notes.md`. |
-| `release-stage` | 6 | `make install` into the staging folder, notices, docs. |
-| `release-package` | 7 | Sorted, fixed-time tar and `gzip -n`, then `SHA256SUMS`. |
-| `release-verify` | 8 | Section 9. |
-| `release-dry-run` | all | Runs 1 to 8 on a throw-away copy of the version and changelog, and prints what the publish step would do. Changes nothing in git. |
-| `release-publish` | 9 | Draft Release, commit, tag, push, publish the Release. CI only, or with an explicit `CONFIRM=yes`. |
-| `release-docs-publish` | 10 | Pushes the docs to the `gh-pages` branch (section 12.2). Runs after `release-publish`, and can be re-run on its own. |
+| `release-test-scripts` | 0 | Tests of `bump-version.bash` and `changelog.py`. Seconds. |
+| `release-check` | gate | Section 6 automated checks, including that the changelog has entries and the new tag is free. No changes. |
+| `release-version` | 1 | Computes the new version from `LEVEL` and `PRERELEASE`, writes `version`. |
+| `release-build` | 2 | Debug build and unit tests in the `gcc` container; the production binary and its unit tests in the Alpine static container (section 8). |
+| `release-analysis` | 3 | Static analysis, then coverage. The release binary is already staged, so clobbering the debug tree is harmless and the old copy trick is gone. |
+| `release-docs` | 4 | Builds the docs, then checks that they carry this version and real coverage and analysis pages. |
+| `release-notes` | 5 | Section 10: rolls the changelog (final releases), writes `_build/release/notes.md`. |
+| `release-package` | 6 and 7 | Stages the install tree, notices; sorted, fixed-time tar and `gzip -n`; `SHA256SUMS`. |
+| `release-verify-distros` | 8 | Section 9, with the other distributions. |
+| `release-outgoing` | | Gathers tarball, checksums, notes, the new `version` and `changelog.md`, the docs site and `manifest.env` into `_build/release/outgoing`. This folder is what the workflow hands from the building job to the publishing job. |
+| `release-prepare` | 0 to 8 | All of the above in order. Leaves the new version and changelog in the working tree. |
+| `release-dry-run` | all | `release-prepare`, then puts `version` and the changelog back and prints what the publish step would do. Changes nothing in git. `GATE_ADVISORY=1` lets it run on a feature branch to rehearse the build stages. |
+| `release-publish` | 9 | Draft Release, commit, tag, push, publish the Release, then the docs. CI, or an explicit `CONFIRM=yes`. Refuses any branch but `main` and `release/*`. |
+| `release-docs-publish` | 10 | The docs step of `release-publish`, runnable alone. |
+| `release-reset` | | Puts `version` and `etc/changelog.md` back. |
 | `release-clean` | | Deletes `_build/release`. |
 
-`release-major`, `release-minor` and `release-patch` stay as shortcuts for
-`release-dry-run LEVEL=...`. Any step has its own target so a failure can be
+`LEVEL` is `major`, `minor`, `patch` or `same`, and `PRERELEASE` is a suffix
+such as `rc.1` or empty. The rules are in `bump-version.bash` and in the
+table of section 4. A level other than `same` needs a final version to start
+from, and `same` needs a pre-release.
+
+`release-major`, `release-minor`, `release-patch` and `release-same` stay as
+shortcuts for `release-dry-run LEVEL=...`. Any step has its own target so a failure can be
 re-run on its own.
 
 ### 11.2 Stage order and why
@@ -452,8 +487,11 @@ re-run on its own.
    previous one has succeeded and the early steps are the easiest to undo:
    1. Create the GitHub Release as a **draft** with all assets uploaded.
    2. Commit `version` and `etc/changelog.md` (the docs are not in `main`,
-      section 12.2) with the message `Release vX.Y.Z [skip-all]`. Create the annotated tag `vX.Y.Z`
-      on it. Push the commit and the tag together, atomically.
+      section 12.2) with the message `Release vX.Y.Z [skip-all]`. Create the
+      annotated tag `vX.Y.Z` on it. Push the commit and the tag together,
+      atomically. If `main` moved since the build, the push is refused, the
+      draft is deleted, the local commit and tag are removed, and the release
+      is run again from the new head.
    3. Publish the draft, now pointing at the tag.
    4. `release-docs-publish` updates the `gh-pages` branch (section 12.2).
       This comes last because a docs failure must not undo a release that
@@ -503,6 +541,49 @@ Changes to what exists:
 * **Pages:** the `Deploy docs to GitHub Pages` workflow is retired. The
   Release job publishes the docs itself by pushing to `gh-pages` and needs
   `contents: write` for that push (section 12.2).
+
+### 12.0 As built (Phase E)
+
+`release.yml` has three jobs.
+
+* `guard-branch`: `main` or `release/*` only.
+* `prepare` (permissions: `contents: read`, `actions: read`): checks out with
+  tags, installs podman, pulls the pinned Alpine image, runs
+  `make release-prepare LEVEL=... PRERELEASE=...`, prints the publish plan,
+  and uploads `_build/release/outgoing` as the artifact `release-bundle`
+  (14 days). It runs with `dry-run` true or false, so a dry run is the real
+  preparation.
+* `publish` (only when `dry-run` is false; `contents: write`,
+  `id-token: write`, `attestations: write`): checks out, downloads the
+  bundle, **builds nothing**, attests the tarball with
+  `actions/attest-build-provenance`, then runs `release-publish.bash`.
+  The script re-checks the bundle (checksums, version, that the docs pass
+  their checks, that the head is the commit that was built, that the tag is
+  free) before it touches anything.
+
+Inputs are `level`, `prerelease` and `dry-run` (default true). Concurrency
+group `release`, not cancelled. The workflow contains no release logic. The
+`Build` workflow (`shared-build.yml`) lost every release step, takes no
+inputs, has `contents: read`, and no longer makes a tarball. The tarball is
+made and verified by the release dry run only; running a dry run now and then
+before a release is the way to find packaging breakage early.
+
+`tools/scripts/pin-actions.bash` pins every `uses:` in the workflows to a
+commit SHA, keeping the tag as a comment. It needs `gh`, so it is run by the
+owner once, and again to take newer versions. Until it is run the actions are
+referenced by tag.
+
+Things to know:
+
+* The release commit is pushed to `main` by the workflow token. A branch
+  protection rule on `main` must allow it (Decision D8).
+* A push made with the workflow token does not start other workflows, which
+  is wanted for the release commit. GitHub's own Pages build for the
+  `gh-pages` branch is separate; Phase F confirms that it runs after such a
+  push.
+* The Build check in the gate wants a passing `Build` run on the head commit.
+  Right after a release the head is the release commit, which skips the
+  build, so the next release needs at least one ordinary commit first.
 
 ### 12.1 Problems found in the current workflow
 
@@ -644,7 +725,7 @@ v1.0.0-rc.1/        pre-releases are published but do not move latest/
 | B | **Built.** Static build productionized: `release-build`, `release-build-static`, `release-try-distros`, git stamping (section 4), pinning by digest. The spike targets are gone. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
 | C | Install rules, staging, packaging, notices generator, `release-verify` including the multi-distribution step. | A tarball passes verification locally on three other distributions. |
 | D | **Built.** Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
-| E | Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
+| E | **Built.** Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
 | F | Rehearsal: a real `v1.0.0-rc.1` pre-release, downloaded and played by hand from a clean account. | Checklist ticked. |
 | G | `v1.0.0`. | |
 

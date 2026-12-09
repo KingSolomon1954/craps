@@ -1,27 +1,37 @@
 # ----------------------------------------------
 #
-# Creates a new release on GitHub
+# Releases Royal Craps. Started by hand from the GitHub Actions page, on
+# main or a release/* branch. See ReleaseProcessSpec.md section 12.
 #
-# * triggered manually at GitHub GUI, only from main or a release/* branch
-# * prompts for release level [major, minor, patch]
-# * bumps version number accordingly
-# * creates a changelog
-# * runs a fresh build
-# * packages release in tarball: e.g. cpp-bootstrap-1.0.0.tgz
-# * checks in docs with new version number
-# * checks in version file and changelog
-# * tags commit of release with "vMajor.Minor.Patch"
+# Inputs
+#   level       major | minor | patch | same.  "same" continues a pre-release.
+#   prerelease  a suffix such as rc.1, empty for a final release
+#   dry-run     true (the default) builds everything and uploads the result
+#               as a workflow artifact, and publishes nothing
+#
+# Two jobs, so that only the second one can change anything:
+#
+#   prepare   Read-only. "make release-prepare": gate, version bump, build,
+#             tests, analysis, docs, notes, tarball, verification on other
+#             distributions. Uploads the result as the artifact
+#             "release-bundle".
+#   publish   Skipped on a dry run. Downloads the bundle, builds nothing,
+#             attests the tarball, then runs release-publish: draft release,
+#             release commit and tag, publish, docs on gh-pages.
+#
+# There is no release logic in this file. The Makefile is the process and
+# this file calls it, so the same steps can be run on a laptop.
 #
 # ----------------------------------------------
 
 name: Release
-run-name: Release on branch "${{ github.ref_name }}"
+run-name: Release ${{ inputs.level }} ${{ inputs.prerelease }} on "${{ github.ref_name }}"${{ inputs.dry-run && ' (dry run)' || '' }}
 
 on:
-  workflow_dispatch: # Manually triggered workflow
+  workflow_dispatch:
     inputs:
       level:
-        description: Semantic version level to bump
+        description: Version level to bump ("same" continues a pre-release)
         required: true
         default: patch
         type: choice
@@ -29,17 +39,30 @@ on:
           - major
           - minor
           - patch
+          - same
+      prerelease:
+        description: Pre-release suffix such as rc.1, empty for a final release
+        required: false
+        default: ''
+        type: string
+      dry-run:
+        description: Build everything and upload it, publish nothing
+        required: true
+        default: true
+        type: boolean
 
 permissions:
-  contents: write
-  id-token: write
-  actions: read
+  contents: read
+
+# One release at a time. A second one waits, it is not cancelled.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
 
-  # A release commits the version bump and pushes it to the branch the
-  # workflow was started from. Refuse to run anywhere but main or a
-  # maintenance branch.
+  # A release commits to the branch it was started from. Refuse anything
+  # but main or a maintenance branch.
   #
   guard-branch:
     runs-on: ubuntu-24.04
@@ -54,10 +77,74 @@ jobs:
                  exit 1 ;;
           esac
 
-  build-and-release:
+  prepare:
     needs: guard-branch
-    uses: ./.github/workflows/shared-build.yml
-    with:
-      do-release: true
-      release-level: ${{ inputs.level }}
-    secrets: inherit  # Pass repository secrets to the shared workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      actions: read       # release-check asks which Build runs passed
+    env:
+      LEVEL: ${{ inputs.level }}
+      PRERELEASE: ${{ inputs.prerelease }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0  # tags, for the version check and git describe
+
+      - name: Install podman
+        run: sudo apt install -y podman
+
+      # The static build container is pulled by digest, never built here.
+      - name: Pull the Alpine static tools image
+        run: make cntr-pull-alpine-static-tools
+
+      - name: Prepare the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make release-prepare LEVEL="${LEVEL}" PRERELEASE="${PRERELEASE}"
+
+      - name: What publishing would do
+        run: tools/scripts/release-publish.bash --plan "${PWD}" _build/release/outgoing
+
+      - name: Upload the release bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: release-bundle
+          path: _build/release/outgoing
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: prepare
+    if: ${{ !inputs.dry-run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write     # release commit, tag, GitHub Release, gh-pages
+      id-token: write     # attestation
+      attestations: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the release bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          name: release-bundle
+          path: _build/release/outgoing
+
+      # Proof that GitHub built this tarball from this repository.
+      # Players check it with: gh attestation verify <tarball> --repo ...
+      - name: Attest the tarball
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2
+        with:
+          subject-path: _build/release/outgoing/RoyalCraps-*-linux-x86_64.tar.gz
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/scripts/release-publish.bash "${PWD}" _build/release/outgoing

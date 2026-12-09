@@ -20,6 +20,8 @@
 #                        The one allowed exception, for a typo in old docs.
 #   ALLOW_PLACEHOLDER=yes  accept placeholder code coverage and static
 #                        analysis pages in a stable release.
+#   CHECK_ONLY=yes       run the checks on the built docs (version, placeholder
+#                        pages) and stop. Touches no git branch.
 #   PAGES_DATE           YYYY-MM-DD for the version list. Default: today, UTC.
 #
 # What it does: refuses a version that exists, copies DOCS_OUT to
@@ -61,6 +63,11 @@ if [[ -n $placeholders ]]; then
     else
         die "placeholder pages in:$placeholders. Run make code-coverage static-analysis docs (ALLOW_PLACEHOLDER=yes to override)"
     fi
+fi
+
+if [[ ${CHECK_ONLY:-} == yes ]]; then
+    echo "docs-publish: the docs are fit to publish as v$VERSION"
+    exit 0
 fi
 
 git() { command git -C "$REPO" "$@"; }

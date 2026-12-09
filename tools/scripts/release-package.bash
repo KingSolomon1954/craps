@@ -39,7 +39,7 @@ STAGE=$OUT/stage
 
 [ -x "$STATIC/bin/royalcraps" ] || {
     echo "No static build in $STATIC. Run: make release-build-static" >&2; exit 1; }
-[[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || {
+[[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
     echo "Bad version in the version file: \"$VERSION\"" >&2; exit 1; }
 
 if [ -z "${SOURCE_DATE_EPOCH:-}" ]; then

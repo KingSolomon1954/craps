@@ -21,15 +21,10 @@ on:
       - etc/changelog.md
 
 permissions:
-  contents: write
-  id-token: write
-  actions: read
+  contents: read
 
 jobs:
 
   do-build:
     uses: ./.github/workflows/shared-build.yml
-    with:
-      do-release: false
-      release-level: none
     secrets: inherit  # Pass repository secrets to the shared workflow

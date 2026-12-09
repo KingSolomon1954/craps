@@ -6,9 +6,11 @@
 # fit state to cut a release. Changes nothing.
 #
 # $1 - version file                 e.g. ./version
-# $2 - level (optional)             major | minor | patch
+# $2 - level (optional)             major | minor | patch | same
 #      When given, the version that level would produce is computed and
-#      its tag must not already exist, locally or on origin.
+#      its tag must not already exist, locally or on origin, and the
+#      changelog must have something to release.
+# $3 - prerelease (optional)        a suffix such as rc.1, empty for final
 #
 # Environment:
 #   RELEASE_CHECK_OFFLINE=1   skip every check that needs the network
@@ -22,6 +24,7 @@
 
 VERSION_FILE=${1:-version}
 LEVEL=${2:-}
+PRERELEASE=${3:-}
 OFFLINE=${RELEASE_CHECK_OFFLINE:-}
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
@@ -63,10 +66,10 @@ checkFiles()
     if [[ -f $VERSION_FILE ]]; then
         local v
         v=$(cat "$VERSION_FILE")
-        if [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        if [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
             pass "version file holds $v"
         else
-            fail "version file does not hold MAJOR.MINOR.PATCH: \"$v\""
+            fail "version file does not hold MAJOR.MINOR.PATCH[-prerelease]: \"$v\""
         fi
     fi
 }
@@ -182,14 +185,15 @@ checkTag()
     local tmp new
     tmp=$(mktemp)
     cp "$VERSION_FILE" "$tmp"
-    if ! "$SCRIPT_DIR/bump-version.bash" "$LEVEL" "$tmp" > /dev/null 2>&1; then
+    local why
+    if ! why=$("$SCRIPT_DIR/bump-version.bash" "$LEVEL" "$PRERELEASE" "$tmp" 2>&1 > /dev/null); then
         rm -f "$tmp"
-        fail "cannot compute a \"$LEVEL\" version from $(cat "$VERSION_FILE")"
+        fail "cannot compute a \"$LEVEL\" \"$PRERELEASE\" version from $(cat "$VERSION_FILE"): $why"
         return
     fi
     new=$(cat "$tmp")
     rm -f "$tmp"
-    pass "a $LEVEL release would be $new (tag v$new)"
+    pass "level \"$LEVEL\" prerelease \"$PRERELEASE\" gives $new (tag v$new)"
 
     if git rev-parse --verify --quiet "refs/tags/v$new" > /dev/null; then
         fail "tag v$new already exists locally"
@@ -210,9 +214,27 @@ checkTag()
 
 # -----------------------------------------------------------------
 
+checkChangelog()
+{
+    echo "Changelog"
+    if [[ -z $LEVEL ]]; then
+        skip "Unreleased section has entries (no level given)"
+        return
+    fi
+    local why
+    if why=$(python3 "$SCRIPT_DIR/changelog.py" check etc/changelog.md 2>&1); then
+        pass "etc/changelog.md has entries under Unreleased"
+    else
+        fail "${why#changelog: }"
+    fi
+}
+
+# -----------------------------------------------------------------
+
 echo "Release check"
 checkTools
 checkFiles
+checkChangelog
 checkGit
 checkBuildRun
 checkTag
