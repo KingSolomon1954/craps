@@ -1,0 +1,37 @@
+<map id="src/lib&#45;cui/include/cui/panels/WindowRollHistory.h" name="src/lib&#45;cui/include/cui/panels/WindowRollHistory.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="479,5,710,45"/>
+<area shape="rect" id="Node000002" href="$PanelBase_8h.html" title=" " alt="" coords="173,101,339,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,48,315,100,314,95,520,43"/>
+<area shape="rect" id="Node000007" href="$LayoutCrapsScreen_8h.html" title=" " alt="" coords="364,101,599,126"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="571,48,509,94,506,90,568,43"/>
+<area shape="rect" id="Node000010" href="$RollHistoryFormat_8h.html" title=" " alt="" coords="623,93,796,133"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="622,43,675,83,672,87,619,48"/>
+<area shape="rect" id="Node000014" href="$RollLog_8h.html" title=" " alt="" coords="942,101,1079,126"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="686,43,942,95,941,100,685,48"/>
+<area shape="rect" id="Node000003" href="$SurfaceBase_8h.html" title=" " alt="" coords="42,181,222,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,128,163,176,160,172,236,124"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="293,255,352,280"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="263,125,315,241,310,243,259,127"/>
+<area shape="rect" id="Node000004" href="$CuiStructs_8h.html" title=" " alt="" coords="5,255,160,280"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,209,101,245,96,242,122,205"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="185,255,269,280"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="149,205,202,244,199,248,146,209"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="164,204,281,248,279,253,162,209"/>
+<area shape="poly" id="edge10_Node000007_Node000005" title=" " alt="" coords="464,128,259,250,256,245,461,124"/>
+<area shape="rect" id="Node000008" href="$LayoutConsole_8h.html" title=" " alt="" coords="399,181,604,207"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="487,126,498,167,492,169,482,127"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="421,255,491,280"/>
+<area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="454,128,418,150,402,165,389,182,386,200,393,216,407,232,425,245,422,249,404,236,389,219,381,200,384,180,398,161,415,146,451,124"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="496,208,473,245,468,242,492,206"/>
+<area shape="poly" id="edge15_Node000010_Node000006" title=" " alt="" coords="698,135,664,173,642,193,617,209,569,226,502,241,366,263,365,258,501,236,568,221,615,204,639,189,661,169,694,132"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="679,181,735,207"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="711,134,710,167,705,167,706,133"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="759,181,833,207"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="732,132,775,170,771,174,729,136"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="858,181,955,207"/>
+<area shape="poly" id="edge16_Node000010_Node000013" title=" " alt="" coords="758,131,866,174,864,179,756,136"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1066,181,1137,207"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="1026,124,1079,170,1076,174,1022,128"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="979,181,1042,207"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="1013,126,1013,167,1008,167,1008,126"/>
+</map>

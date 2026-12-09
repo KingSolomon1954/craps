@@ -1,0 +1,2120 @@
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Craps User Guide &mdash; RoyalCraps 0.0.0-test documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d678955e"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Doxygen" href="../doxygen/html/index.html" />
+    <link rel="prev" title="Royal Craps Documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            RoyalCraps
+              <img src="../_static/logo1-102x102.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                0.0.0-test
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  <p class="caption" role="heading"><span class="caption-text">Versions</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external" href="https://kingsolomon1954.github.io/craps/">All versions</a></li>
+  </ul>
+  
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#system-requirements">System requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-instructions">Installation Instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#user-interface-overview">User Interface Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-table-screen">The Table Screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#menus-and-keys">Menus and Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogs">Dialogs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#buddies-and-the-table">Buddies and the Table</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#players">Players</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-from-a-list">Choosing From a List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#your-first-player">Your First Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#creating-and-switching">Creating and Switching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deleting-a-player">Deleting a Player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#buddy-players">Buddy Players</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-the-buddies-play">How the Buddies Play</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#tables">Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#switching-tables">Switching Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#your-buddies">Your Buddies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#your-saved-bets-and-other-tables">Your Saved Bets and Other Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-the-tables-come-from">Where the Tables Come From</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#undoing-bets">Undoing Bets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-can-be-undone">What can be undone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-cannot-be-undone">What cannot be undone</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#quickbets">QuickBets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#applying-a-quickbets-entry">Applying a QuickBets entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-happens-to-each-bet">What happens to each bet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#undo">Undo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#saving-a-bet-as-a-quickbets-entry">Saving a bet as a QuickBets entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changing-your-quickbets-entries">Changing your QuickBets entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#writing-entries-in-the-player-file">Writing entries in the player file</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#autoodds">AutoOdds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-you-can-set">What you can set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-autoodds">Configuring AutoOdds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-autoodds-while-you-enter-odds">Setting AutoOdds while you enter odds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#when-it-acts">When it acts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#bet-flags-turning-bets-off-and-on">Bet Flags: Turning Bets Off and On</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#which-bets-can-be-flagged">Which bets can be flagged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-three-states">The three states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-flags">Setting flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#seeing-the-flags">Seeing the flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#undoing-flag-changes">Undoing flag changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#the-message-area">The Message Area</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reading-older-messages">Reading older messages</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-appname">Configuring Royal Craps</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#where-the-files-are">Where the Files Are</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-config-yaml-file">The <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-table-and-players">Choosing the Table and Players</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#how-appname-remembers">How Royal Craps Remembers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#other-settings">Other Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dice-roll-animation-speed">Dice Roll Animation Speed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#roll-history-format">Roll History Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#buddy-rolls">Buddy Rolls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overriding-settings-temporarily">Overriding Settings Temporarily</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-appname-statistics">Understanding Royal Craps Statistics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#where-statistics-are-kept">Where statistics are kept</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#roll-counters-and-streaks">Roll counters and streaks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dice-number-counts">Dice number counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#come-out-and-point-rolls">Come out and point rolls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#points-and-seven-outs">Points and seven-outs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#come-out-results">Come out results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pass-and-come-points">Pass and Come points</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#field-results">Field results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardway-results">Hardway results</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bet-statistics">Bet statistics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#contract-amount-and-odds-amount">Contract amount and odds amount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#statistics-by-point-and-by-roll">Statistics by point and by roll</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#one-roll-bets">One roll bets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardway-bets">Hardway bets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#simulated-would-have-statistics">Simulated (“would have”) statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#roll-activity">Roll activity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#repeaters">Repeaters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#table-repeaters">Table repeaters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#player-repeaters">Player repeaters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bank-statistics">Bank statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#session-history">Session history</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-statistics-screens">The statistics screens</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#opening-a-statistics-screen">Opening a statistics screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keys">Keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#table-screens">Table screens</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#player-screens">Player screens</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reading-the-numbers">Reading the numbers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#getting-help">Getting Help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-appname-from-the-command-line">Running Royal Craps from the Command Line</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#options">Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#environment-variables">Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exit-status">Exit Status</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../doxygen/html/index.html">Doxygen API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code-coverage/html/index.html">Code Coverage Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../static-analysis/report/index.html">Static Analysis Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-doc/design-doc.html">Design Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../licenses/licenses.html">Licenses</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">RoyalCraps</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Royal Craps User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/user-guide/user-guide.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="appname-user-guide">
+<h1>Royal Craps User Guide<a class="headerlink" href="#appname-user-guide" title="Link to this heading"></a></h1>
+<p>This is the User Guide for Royal Craps version 0.0.0-test.
+It contains information useful for operating this application.</p>
+<p>Royal Craps is a craps game for the Linux terminal. It plays the way a
+casino table does, with the full layout, the real payouts and the house
+commission, and you can play it alone or with computer buddy players at the
+table. It offers these features:</p>
+<ul class="simple">
+<li><p>Line, Odds, Come, Place, Buy, Lay, Field, Hardway, and Proposition Bets</p></li>
+<li><p>Choice of tables: Las Vegas Strip and High Roller</p></li>
+<li><p>Automatic Odds</p></li>
+<li><p>Quick Bets</p></li>
+<li><p>Bet Flags: keep bets up, take them down, or work them on the next roll</p></li>
+<li><p>Undo</p></li>
+<li><p>Play with Up to Five Computer Buddies</p></li>
+<li><p>Several players, each with a bankroll and history of their own</p></li>
+<li><p>On-Screen Dice Roll Animation</p></li>
+<li><p>Dice Roll history</p></li>
+<li><p>Dice Stats</p></li>
+<li><p>Player Stats Current Session</p></li>
+<li><p>Player Stats Across All Sessions</p></li>
+<li><p>Table Stats Current Session</p></li>
+<li><p>Table Stats All Sessions</p></li>
+<li><p>Terminal Based UI (future GUI)</p></li>
+</ul>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#system-requirements" id="id2">System requirements</a></p></li>
+<li><p><a class="reference internal" href="#installation-instructions" id="id3">Installation Instructions</a></p></li>
+<li><p><a class="reference internal" href="#user-interface-overview" id="id4">User Interface Overview</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-table-screen" id="id5">The Table Screen</a></p></li>
+<li><p><a class="reference internal" href="#menus-and-keys" id="id6">Menus and Keys</a></p></li>
+<li><p><a class="reference internal" href="#dialogs" id="id7">Dialogs</a></p></li>
+<li><p><a class="reference internal" href="#buddies-and-the-table" id="id8">Buddies and the Table</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#players" id="id9">Players</a></p>
+<ul>
+<li><p><a class="reference internal" href="#choosing-from-a-list" id="id10">Choosing From a List</a></p></li>
+<li><p><a class="reference internal" href="#your-first-player" id="id11">Your First Player</a></p></li>
+<li><p><a class="reference internal" href="#creating-and-switching" id="id12">Creating and Switching</a></p></li>
+<li><p><a class="reference internal" href="#deleting-a-player" id="id13">Deleting a Player</a></p></li>
+<li><p><a class="reference internal" href="#buddy-players" id="id14">Buddy Players</a></p></li>
+<li><p><a class="reference internal" href="#how-the-buddies-play" id="id15">How the Buddies Play</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#tables" id="id16">Tables</a></p>
+<ul>
+<li><p><a class="reference internal" href="#switching-tables" id="id17">Switching Tables</a></p></li>
+<li><p><a class="reference internal" href="#your-buddies" id="id18">Your Buddies</a></p></li>
+<li><p><a class="reference internal" href="#your-saved-bets-and-other-tables" id="id19">Your Saved Bets and Other Tables</a></p></li>
+<li><p><a class="reference internal" href="#where-the-tables-come-from" id="id20">Where the Tables Come From</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#undoing-bets" id="id21">Undoing Bets</a></p>
+<ul>
+<li><p><a class="reference internal" href="#what-can-be-undone" id="id22">What can be undone</a></p></li>
+<li><p><a class="reference internal" href="#what-cannot-be-undone" id="id23">What cannot be undone</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#quickbets" id="id24">QuickBets</a></p>
+<ul>
+<li><p><a class="reference internal" href="#applying-a-quickbets-entry" id="id25">Applying a QuickBets entry</a></p></li>
+<li><p><a class="reference internal" href="#what-happens-to-each-bet" id="id26">What happens to each bet</a></p></li>
+<li><p><a class="reference internal" href="#undo" id="id27">Undo</a></p></li>
+<li><p><a class="reference internal" href="#saving-a-bet-as-a-quickbets-entry" id="id28">Saving a bet as a QuickBets entry</a></p></li>
+<li><p><a class="reference internal" href="#changing-your-quickbets-entries" id="id29">Changing your QuickBets entries</a></p></li>
+<li><p><a class="reference internal" href="#writing-entries-in-the-player-file" id="id30">Writing entries in the player file</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#autoodds" id="id31">AutoOdds</a></p>
+<ul>
+<li><p><a class="reference internal" href="#what-you-can-set" id="id32">What you can set</a></p></li>
+<li><p><a class="reference internal" href="#configuring-autoodds" id="id33">Configuring AutoOdds</a></p></li>
+<li><p><a class="reference internal" href="#setting-autoodds-while-you-enter-odds" id="id34">Setting AutoOdds while you enter odds</a></p></li>
+<li><p><a class="reference internal" href="#when-it-acts" id="id35">When it acts</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#bet-flags-turning-bets-off-and-on" id="id36">Bet Flags: Turning Bets Off and On</a></p>
+<ul>
+<li><p><a class="reference internal" href="#which-bets-can-be-flagged" id="id37">Which bets can be flagged</a></p></li>
+<li><p><a class="reference internal" href="#the-three-states" id="id38">The three states</a></p></li>
+<li><p><a class="reference internal" href="#setting-flags" id="id39">Setting flags</a></p></li>
+<li><p><a class="reference internal" href="#seeing-the-flags" id="id40">Seeing the flags</a></p></li>
+<li><p><a class="reference internal" href="#undoing-flag-changes" id="id41">Undoing flag changes</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#the-message-area" id="id42">The Message Area</a></p>
+<ul>
+<li><p><a class="reference internal" href="#reading-older-messages" id="id43">Reading older messages</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#configuring-appname" id="id44">Configuring Royal Craps</a></p>
+<ul>
+<li><p><a class="reference internal" href="#where-the-files-are" id="id45">Where the Files Are</a></p></li>
+<li><p><a class="reference internal" href="#the-config-yaml-file" id="id46">The <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> File</a></p></li>
+<li><p><a class="reference internal" href="#choosing-the-table-and-players" id="id47">Choosing the Table and Players</a></p></li>
+<li><p><a class="reference internal" href="#other-settings" id="id48">Other Settings</a></p></li>
+<li><p><a class="reference internal" href="#dice-roll-animation-speed" id="id49">Dice Roll Animation Speed</a></p></li>
+<li><p><a class="reference internal" href="#roll-history-format" id="id50">Roll History Format</a></p></li>
+<li><p><a class="reference internal" href="#buddy-rolls" id="id51">Buddy Rolls</a></p></li>
+<li><p><a class="reference internal" href="#overriding-settings-temporarily" id="id52">Overriding Settings Temporarily</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#understanding-appname-statistics" id="id53">Understanding Royal Craps Statistics</a></p>
+<ul>
+<li><p><a class="reference internal" href="#where-statistics-are-kept" id="id54">Where statistics are kept</a></p></li>
+<li><p><a class="reference internal" href="#roll-counters-and-streaks" id="id55">Roll counters and streaks</a></p></li>
+<li><p><a class="reference internal" href="#bet-statistics" id="id56">Bet statistics</a></p></li>
+<li><p><a class="reference internal" href="#repeaters" id="id57">Repeaters</a></p></li>
+<li><p><a class="reference internal" href="#bank-statistics" id="id58">Bank statistics</a></p></li>
+<li><p><a class="reference internal" href="#session-history" id="id59">Session history</a></p></li>
+<li><p><a class="reference internal" href="#the-statistics-screens" id="id60">The statistics screens</a></p></li>
+<li><p><a class="reference internal" href="#reading-the-numbers" id="id61">Reading the numbers</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#getting-help" id="id62">Getting Help</a></p></li>
+<li><p><a class="reference internal" href="#running-appname-from-the-command-line" id="id63">Running Royal Craps from the Command Line</a></p>
+<ul>
+<li><p><a class="reference internal" href="#options" id="id64">Options</a></p></li>
+<li><p><a class="reference internal" href="#environment-variables" id="id65">Environment Variables</a></p></li>
+<li><p><a class="reference internal" href="#exit-status" id="id66">Exit Status</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This guide shows you how to play Royal Craps and how to get the most from it.
+It is for the person at the keyboard. It does not assume that you know the
+game of craps, but it does not teach the rules of craps either. It explains
+how Royal Craps works, what its menus and settings do, and what the numbers on
+the screen mean.</p>
+<p>The guide is arranged by what you want to do:</p>
+<ul class="simple">
+<li><p><strong>User Interface Overview</strong> is a tour of the table screen, the menus and the
+keys.</p></li>
+<li><p><strong>Players</strong> and <strong>Tables</strong> cover who is playing and where.</p></li>
+<li><p><strong>Undo</strong>, <strong>QuickBets</strong>, <strong>AutoOdds</strong> and <strong>Bet Flags</strong> cover the ways to
+place, change and take back bets with fewer keystrokes.</p></li>
+<li><p><strong>The Message Area</strong> explains the running commentary on the table screen.</p></li>
+<li><p><strong>Configuring</strong> Royal Craps covers the files the game keeps, and the
+settings you may change.</p></li>
+<li><p><strong>Statistics</strong> explains the records the game keeps of how you, the table
+and the dice are doing.</p></li>
+<li><p><strong>Getting Help</strong> and <strong>Running</strong> Royal Craps <strong>from the Command Line</strong> cover
+the in-game Help Menu and the options you can give when you start the game.</p></li>
+</ul>
+<p>How the game is built is described in the design document.</p>
+</section>
+<section id="system-requirements">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">System requirements</a><a class="headerlink" href="#system-requirements" title="Link to this heading"></a></h2>
+<p>&lt;detail requirements folks need to use the software, e.g. hw specs, OS, etc&gt;</p>
+</section>
+<section id="installation-instructions">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Installation Instructions</a><a class="headerlink" href="#installation-instructions" title="Link to this heading"></a></h2>
+<p>&lt;cover how the user can install the software&gt;</p>
+</section>
+<section id="user-interface-overview">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">User Interface Overview</a><a class="headerlink" href="#user-interface-overview" title="Link to this heading"></a></h2>
+<p>Royal Craps runs in a terminal window, using text and color. The window must be
+at least 100 columns wide and 41 rows high. If it is smaller the game says so
+and exits. Everything is done from the keyboard. There is no mouse.</p>
+<section id="the-table-screen">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">The Table Screen</a><a class="headerlink" href="#the-table-screen" title="Link to this heading"></a></h3>
+<p>The table screen is where you play. It is always on the screen, and menus
+and dialogs open on top of it.</p>
+<ul class="simple">
+<li><p><strong>Title bar</strong> (top left). The table you are at, with its minimum and
+maximum line bets and the odds it allows.</p></li>
+<li><p><strong>Roll history</strong> (below the title bar). The rolls so far, newest first. You
+can choose how they are written, as described in Configuring Royal Craps.</p></li>
+<li><p><strong>Player area</strong> (middle left). The bets. It shows all the players at the
+table together, or one player at a time. The View menu switches between
+them.</p></li>
+<li><p><strong>Message Area</strong> (bottom left). The running commentary: who bet what, what
+the buddies did, wins and losses, and records. See The Message Area.</p></li>
+<li><p><strong>Dice window</strong> (top right). The animated dice and the shooter’s name.
+When a buddy is the shooter, a count shows the seconds until the buddy
+rolls.</p></li>
+<li><p><strong>House brief</strong> (right, middle). How the table is doing: the house net
+and the number of bets won and lost.</p></li>
+<li><p><strong>Player brief</strong> (right, bottom). Your balance, your own win and loss
+numbers, and the result of the last roll.</p></li>
+<li><p><strong>Navigation bar</strong> (the bottom line). The menus you can open, each with its
+key.</p></li>
+</ul>
+</section>
+<section id="menus-and-keys">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Menus and Keys</a><a class="headerlink" href="#menus-and-keys" title="Link to this heading"></a></h3>
+<p>The keys on the navigation bar are capital letters, and they work whenever
+the table is showing:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 86.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Menu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></td>
+<td><p><strong>Betting.</strong> Place and remove bets, undo, apply QuickBets, and roll
+the dice. This menu is open most of the time, so the bet keys work
+straight away. Press <code class="docutils literal notranslate"><span class="pre">r</span></code> to roll.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
+<td><p><strong>Control.</strong> Configure the game, change players and tables, switch
+the buddies between playing and watching, and pause or resume the
+buddies’ rolls.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">V</span></code></p></td>
+<td><p><strong>View.</strong> Show all the players, or one player, and move between them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+<td><p><strong>Statistics.</strong> The table and player statistics screens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></td>
+<td><p><strong>Help.</strong> Quick Start, the list of keys, and the address of this
+guide.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q</span></code></p></td>
+<td><p><strong>Quit.</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>Each menu lists its choices with the key for each in square brackets, such as
+<code class="docutils literal notranslate"><span class="pre">[p]</span> <span class="pre">Pass</span> <span class="pre">Line</span></code>. Press that key to choose. <code class="docutils literal notranslate"><span class="pre">.</span></code> or Esc closes a menu and
+goes back one step. The Message Area can be scrolled with the arrow, Page Up,
+Page Down, Home and End keys when no menu or dialog is open.</p>
+</section>
+<section id="dialogs">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Dialogs</a><a class="headerlink" href="#dialogs" title="Link to this heading"></a></h3>
+<p>When a choice needs more from you, a small window opens over the table. It
+may ask for an amount, a name or a pick from a list, or it may ask you to
+confirm. Enter accepts, and Esc cancels. Errors and warnings appear in their
+own windows and wait until you acknowledge them.</p>
+</section>
+<section id="buddies-and-the-table">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Buddies and the Table</a><a class="headerlink" href="#buddies-and-the-table" title="Link to this heading"></a></h3>
+<p>The buddies play on their own. They place their bets when betting opens, and
+when a buddy is the shooter it rolls the dice itself after a short wait, which
+you can cut short by pressing <code class="docutils literal notranslate"><span class="pre">r</span></code>. While you have a menu or a dialog open,
+or a statistics screen showing, the buddies wait for you. When you are the
+shooter, you roll the dice yourself.</p>
+</section>
+</section>
+<section id="players">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Players</a><a class="headerlink" href="#players" title="Link to this heading"></a></h2>
+<p>At Royal Craps you play as one <strong>player</strong>. Your player has a name, a bank,
+and statistics that are kept from one visit to the next. You can have as
+many players as you like, and you can play as any of them, one at a time.</p>
+<p>Other players can sit at the table with you. These are <strong>buddy players</strong>:
+they come with the game, they bet on their own, and you can watch how they
+do. A buddy player is not a player you can become; buddies are described
+at the end of this section.</p>
+<p>Everything in this section is in the <em>Player Menu</em>. Press <code class="docutils literal notranslate"><span class="pre">C</span></code> for
+the Control menu, then <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l</span></code></p></td>
+<td><p><strong>List Players</strong> shows the players you can play as, each with a short
+description. The one you are playing now is marked <code class="docutils literal notranslate"><span class="pre">(you)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td><p><strong>Switch to Player</strong> changes who you play as.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r</span></code></p></td>
+<td><p><strong>Rename Player</strong> changes the name of the player you are playing as.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c</span></code></p></td>
+<td><p><strong>Create New Player</strong> asks for a name and a short description, then
+makes a new player.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td><p><strong>Delete Player</strong> deletes a player you are not playing as.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+<td><p><strong>List Buddies</strong> shows the buddy players, with their descriptions,
+and which are at the table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">j</span></code></p></td>
+<td><p><strong>Buddy Joins Table</strong> seats a buddy player at the table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><strong>Buddy Leaves Table</strong> sends a buddy player away from the table.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="choosing-from-a-list">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Choosing From a List</a><a class="headerlink" href="#choosing-from-a-list" title="Link to this heading"></a></h3>
+<p>Players are listed with their descriptions, like this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌────────────────────────────────────────────┐
+│ Your Players                               │
+├────────────────────────────────────────────┤
+│ Nathan   (you) | Primary player            │
+│ Howie          | Left-handed dice thrower  │
+├────────────────────────────────────────────┤
+│ [. or esc or enter] Back                   │
+└────────────────────────────────────────────┘
+</pre></div>
+</div>
+<p>A description that is too long for the screen is cut short with three
+dots.</p>
+<p>Where you pick a player from a list, use the up and down arrow keys and
+press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>, or press the letter shown next to the name. <code class="docutils literal notranslate"><span class="pre">Esc</span></code> backs
+out without doing anything.</p>
+</section>
+<section id="your-first-player">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Your First Player</a><a class="headerlink" href="#your-first-player" title="Link to this heading"></a></h3>
+<p>The first time you run Royal Craps you are playing as a player named
+<em>unnamed</em>. Use Rename Player to choose a name. A name can be up to 16
+letters, digits, spaces and ordinary punctuation, and no two players can
+have the same name. Capital and small letters count as the same: you
+cannot have both <em>Howie</em> and <em>howie</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Renaming changes only the name. Your bank and statistics stay with you.
+The player’s file keeps its original name, for example <code class="docutils literal notranslate"><span class="pre">unnamed.yaml</span></code>,
+so it is still found by <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>, which refer
+to players by file name.</p>
+</div>
+</section>
+<section id="creating-and-switching">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Creating and Switching</a><a class="headerlink" href="#creating-and-switching" title="Link to this heading"></a></h3>
+<p>Create New Player asks for a name and then for a short description, such as
+<em>Left-handed dice thrower</em>. The description is optional: press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>
+with nothing typed to skip it. A description can be up to 40 characters.
+The new player starts with a fresh bank of $10,000 and no statistics. It
+does <em>not</em> switch to the new player. Use
+Switch to Player when you are ready to play as them.</p>
+<p>When you switch, the player you were playing leaves the table and the new
+player takes their seat. If the player you were playing has bets on the
+table you are asked first. Those bets are not lost: they are taken off the
+table and the money goes back to that player’s bank.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Whenever a player leaves the table, for any reason, any bets they have
+on the table are returned to their bank. This is the same when you
+quit the game.</p>
+</div>
+</section>
+<section id="deleting-a-player">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Deleting a Player</a><a class="headerlink" href="#deleting-a-player" title="Link to this heading"></a></h3>
+<p>Delete Player asks you to confirm. You cannot delete the player you are
+playing as, so you always have at least one player. A deleted player’s
+file is not erased. It is moved into a <code class="docutils literal notranslate"><span class="pre">trash</span></code> folder inside the
+<code class="docutils literal notranslate"><span class="pre">players</span></code> folder in your data directory, and you can move it back by hand
+if you change your mind. Because the player is also removed from
+<code class="docutils literal notranslate"><span class="pre">players.yaml</span></code>, you would need to add that entry back as well.</p>
+</section>
+<section id="buddy-players">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Buddy Players</a><a class="headerlink" href="#buddy-players" title="Link to this heading"></a></h3>
+<p>Buddy players sit at the table with you and make their own bets. Use
+Buddy Joins Table and Buddy Leaves Table to change who is there. A buddy
+who leaves has any bets returned and has their results saved. A table holds
+at most six players, counting you, so a buddy cannot join a full table.</p>
+<p>Buddy players cannot be renamed, deleted, or played as. If you want a
+player you can control, use Create New Player.</p>
+<p>If you would like the same buddies at the table every time you start, see
+<code class="docutils literal notranslate"><span class="pre">startWithTheseBuddyPlayers</span></code> in the section on configuring
+Royal Craps.</p>
+</section>
+<section id="how-the-buddies-play">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">How the Buddies Play</a><a class="headerlink" href="#how-the-buddies-play" title="Link to this heading"></a></h3>
+<p>Each buddy bets by its own habits. When betting opens, after the roll is
+settled, every buddy at the table makes its bets, one after another in
+seat order, and you see them in the Message area like any other bets. At
+the very start of a game, or after a buddy joins, the buddy bets when you
+press <code class="docutils literal notranslate"><span class="pre">r</span></code> to roll. A buddy puts bets on the table only; you still roll
+the dice yourself.</p>
+<p>The buddies that come with the game:</p>
+<ul class="simple">
+<li><p><strong>Arthur</strong> likes plenty of bets. He bets five times the table minimum on
+the Pass Line with full odds, a Come bet each roll once there is a
+point, and the 6 and 8.</p></li>
+<li><p><strong>Paige</strong> bets the Don’t Pass line, twice the table minimum, with double
+odds.</p></li>
+<li><p><strong>Lenny</strong> bets the Pass Line, the Field and the hardways on the come out.</p></li>
+<li><p><strong>Winnifred</strong> is a beginner. She bets the Pass Line with single odds and
+now and then Any Seven.</p></li>
+<li><p><strong>YourMajesty</strong> plays the Don’t side. He bets the Don’t Pass with full
+odds and the Any 7 or 11 along with it, and a Don’t Come bet each roll
+once there is a point.</p></li>
+</ul>
+<p>Amounts are in <em>units</em>, a unit being the table minimum for that bet, so a
+buddy bets in proportion to the table. A buddy who cannot afford a bet, or
+is refused by the table, skips it.</p>
+<p>To stop a buddy from betting without sending it away, press <code class="docutils literal notranslate"><span class="pre">C</span></code> for the
+Control menu, then <code class="docutils literal notranslate"><span class="pre">b</span></code> for <em>Buddies</em>. The list shows each buddy at the
+table as <em>playing</em> or <em>watching</em>. Pick one to switch it. A watching buddy
+stays at the table and keeps any bets that are already up until they are
+decided. The choice is saved with the buddy.</p>
+<p>A buddy’s habits are saved in the buddy’s player file under <code class="docutils literal notranslate"><span class="pre">Prefs</span></code>, in
+<code class="docutils literal notranslate"><span class="pre">Automation</span></code> and <code class="docutils literal notranslate"><span class="pre">AutoOdds</span></code>. Those files are ordinary text, but this
+is not a feature meant for editing by hand yet.</p>
+</section>
+</section>
+<section id="tables">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Tables</a><a class="headerlink" href="#tables" title="Link to this heading"></a></h2>
+<p>Royal Craps comes with more than one <strong>table</strong>. Each table has its own rules,
+its own bet limits and odds, and its own bank, and it keeps its own
+statistics from one visit to the next. You play at one table at a time.</p>
+<p>Everything in this section is in the <em>Table Menu</em>. Press <code class="docutils literal notranslate"><span class="pre">C</span></code> for the
+Control menu, then <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">l</span></code></p></td>
+<td><p><strong>List Tables</strong> shows every table with a short description. The one
+you are at is marked <code class="docutils literal notranslate"><span class="pre">(current)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td><p><strong>Switch to Table</strong> moves you to another table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code> or Esc</p></td>
+<td><p>Back to the Control menu.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="switching-tables">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Switching Tables</a><a class="headerlink" href="#switching-tables" title="Link to this heading"></a></h3>
+<p>Pick the table you want from the list. The table you are at is not on it.</p>
+<p>You can switch only while betting is open, between rolls. While the dice are
+rolling the switch is refused with a message, and you can try again when the
+roll is over. A point does not carry over. The new table starts with a
+come-out roll and you are the shooter.</p>
+<p>When you switch:</p>
+<ul class="simple">
+<li><p>Every bet on the table you leave is taken down and the money goes back to
+the player who made it. If you have bets on the table, you are asked to
+confirm first.</p></li>
+<li><p>The table you leave records the session, and its statistics and bank are
+saved.</p></li>
+<li><p>Your undo history is cleared, because the bets it would undo are gone.</p></li>
+<li><p>AutoOdds forgets the bets it had handled, and starts fresh at the new
+table.</p></li>
+<li><p>The roll history and the title bar start over for the new table.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Your player, with its bank and statistics, goes with you. Only the table
+changes.</p>
+</div>
+</section>
+<section id="your-buddies">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Your Buddies</a><a class="headerlink" href="#your-buddies" title="Link to this heading"></a></h3>
+<p>The buddy players at the table can go with you or not. The choice is yours,
+and you make it in the Configure menu, under <em>Buddies Follow</em> (press <code class="docutils literal notranslate"><span class="pre">b</span></code>):</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Follow</span></code></dt><dd><p>The buddies go to the new table with you. This is the usual setting.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Stay</span></code></dt><dd><p>The buddies leave the game when you switch. Their bets are returned and
+their results are saved. You can seat them again at the new table with
+Buddy Joins Table.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Ask</span></code></dt><dd><p>You are asked each time you switch, if any buddy is at the table.
+Answer Yes for the buddies to come along, or No for them to leave.
+Esc cancels the switch.</p>
+</dd>
+</dl>
+<p>The setting belongs to the player you are playing as and is kept with that
+player. Buddies who go along keep their seats in the same order.</p>
+<p>After the switch, a message tells you how many buddies came along and how
+many left the game, and how many bets were returned.</p>
+</section>
+<section id="your-saved-bets-and-other-tables">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Your Saved Bets and Other Tables</a><a class="headerlink" href="#your-saved-bets-and-other-tables" title="Link to this heading"></a></h3>
+<p>Your QuickBets, your Last Fill amounts (the amount you used last time for
+each kind of bet) and your AutoOdds settings belong to your player, not to
+a table. They go with you when you switch. Tables differ in their limits
+and odds, so something that worked at one table can be refused at another:</p>
+<ul class="simple">
+<li><p>A bet amount below the new table’s minimum, or above its maximum, is
+refused, and the message gives the table’s limits. A QuickBets entry
+places the bets that fit and skips the ones that do not.</p></li>
+<li><p>An odds amount larger than the new table allows is refused.</p></li>
+<li><p>An AutoOdds setting given as a multiple, such as <code class="docutils literal notranslate"><span class="pre">3x</span></code>, follows each
+table’s own odds limit. One given as a dollar amount does not.</p></li>
+</ul>
+<p>Royal Craps does not change your saved bets for you. If you will play at the
+new table for a while, change your QuickBets and AutoOdds settings to suit
+it, and place your bets by hand once so that Last Fill follows. Keep in
+mind that they then replace what you had, and they are what you will have
+when you go back. If you are only visiting, place your bets by hand and
+leave your saved ones as they are.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The new table’s limits are shown in the title bar, after the table name.</p>
+</div>
+</section>
+<section id="where-the-tables-come-from">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Where the Tables Come From</a><a class="headerlink" href="#where-the-tables-come-from" title="Link to this heading"></a></h3>
+<p>The tables come with the game, like the buddy players do. They are listed
+in <code class="docutils literal notranslate"><span class="pre">tables.yaml</span></code> in the <code class="docutils literal notranslate"><span class="pre">tables</span></code> folder, and each table has a file
+there, such as <code class="docutils literal notranslate"><span class="pre">las-vegas-strip.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">las-vegas-high-roller.yaml</span></code>.
+There is no way to make a table in the game in this version.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A table file holds the table’s rules and its statistics. If you have
+played before this version, a new table file is added to your <code class="docutils literal notranslate"><span class="pre">tables</span></code>
+folder only if it is not already there. Your existing tables, and the
+statistics in them, are never replaced.</p>
+</div>
+<p>The game opens at the table you were at when you last quit.</p>
+</section>
+</section>
+<section id="undoing-bets">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Undoing Bets</a><a class="headerlink" href="#undoing-bets" title="Link to this heading"></a></h2>
+<p>Changed your mind? Press <code class="docutils literal notranslate"><span class="pre">u</span></code> on the Betting menu to take back the last
+change you made to your bets. Press <code class="docutils literal notranslate"><span class="pre">u</span></code> again to take back the one before
+that, and so on, until you run out of changes to take back.</p>
+<p>Undo is on the <em>Betting Menu</em>. Press <code class="docutils literal notranslate"><span class="pre">b</span></code> for the Betting menu, then <code class="docutils literal notranslate"><span class="pre">u</span></code>.
+From the table screen you can also press <code class="docutils literal notranslate"><span class="pre">u</span></code> by itself.</p>
+<section id="what-can-be-undone">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">What can be undone</a><a class="headerlink" href="#what-can-be-undone" title="Link to this heading"></a></h3>
+<p>Each of these is one step that <code class="docutils literal notranslate"><span class="pre">u</span></code> takes back:</p>
+<ul class="simple">
+<li><p>Placing a bet. Undo takes the bet down and returns its money.</p></li>
+<li><p>Changing a bet’s amount. Undo puts back the amount the bet had before.</p></li>
+<li><p>Setting or changing odds. Undo puts back the previous odds, or takes the
+odds down if there were none.</p></li>
+<li><p>Taking a bet down. Undo puts the bet back on the table, with its odds, and
+takes its money again.</p></li>
+<li><p>Taking down all your removable bets at once, with the <em>all</em> choice of Remove
+Bets (<code class="docutils literal notranslate"><span class="pre">x</span></code>). All of them are put back together by a single undo.</p></li>
+</ul>
+<p>Money always follows the bets. Undoing a bet you placed returns your money,
+and undoing a bet you took down takes it again. If you have since spent the
+money, so that it can no longer be put back, the undo is refused with a
+message and nothing is changed.</p>
+<p>Undo puts a bet back the way it was, even where the rules would not let you
+make that change by hand. For example, you can take down a <code class="docutils literal notranslate"><span class="pre">DontPass</span></code> bet
+after the point is set, and undo will put it back.</p>
+</section>
+<section id="what-cannot-be-undone">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">What cannot be undone</a><a class="headerlink" href="#what-cannot-be-undone" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Anything before the last roll.</strong> Rolling the dice decides your bets, so
+the list of things you can undo starts empty after every roll. Undo is
+only for the betting you have done since the dice last landed.</p></li>
+<li><p><strong>While the dice are rolling.</strong> Betting is closed then. Wait until betting
+reopens and the steps are still there.</p></li>
+<li><p><strong>Other players’ bets.</strong> Undo only takes back the bets of the player you
+are playing as. A buddy’s bets are never touched. Each player has their
+own list, so switching players and back does not lose your steps, as long
+as you do not roll in between.</p></li>
+<li><p><strong>Changing tables.</strong> Your list starts empty at a new table.</p></li>
+<li><p><strong>Redo.</strong> There is no way to undo an undo. Place the bet again.</p></li>
+<li><p><strong>Things that are not bets.</strong> Settings, such as Animation Speed, are not
+affected.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If there is nothing to undo, you get a message that says so. If an undo
+is refused for another reason, you get a message with the reason, and
+the list of steps that you could undo is cleared, because your bets may
+no longer match it. Your bets and your money are left as they were.</p>
+</div>
+<p>Undo does not change your Last Fill amounts.
+That still remembers the last amount you entered, even if you undid that bet.</p>
+</section>
+</section>
+<section id="quickbets">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">QuickBets</a><a class="headerlink" href="#quickbets" title="Link to this heading"></a></h2>
+<p>A QuickBets entry is a named bundle of bets that you can place with a few
+key presses. For example, an entry called <em>Place Hi</em> can hold a Place bet on
+the 8, 9 and 10, so that one pick puts all three on the table.</p>
+<section id="applying-a-quickbets-entry">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Applying a QuickBets entry</a><a class="headerlink" href="#applying-a-quickbets-entry" title="Link to this heading"></a></h3>
+<p>Press <code class="docutils literal notranslate"><span class="pre">b</span></code> for the <em>Betting Menu</em>, then <code class="docutils literal notranslate"><span class="pre">q</span></code>. A list shows your entries,
+each with its name and the bets it holds. Pick one with the arrow keys and
+Enter, or press the letter shown next to it, and the bets are placed. Esc leaves the list
+without placing anything.</p>
+<p>You can apply an entry whenever betting is open.</p>
+</section>
+<section id="what-happens-to-each-bet">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">What happens to each bet</a><a class="headerlink" href="#what-happens-to-each-bet" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>One bet per spot.</strong> If you already have a bet on a spot that the entry
+covers, that bet is set to the entry’s amount. It is not added to. If the
+amount is already the same, nothing changes.</p></li>
+<li><p><strong>Bets that cannot be placed are skipped.</strong> Perhaps you do not have the
+money, or the table does not allow that amount. The other bets in the entry
+are still placed, and a message tells you which ones were skipped and why.
+When every bet is placed there is no message.</p></li>
+<li><p><strong>Line odds.</strong> An entry may hold odds on a Pass Line or Don’t Pass bet.
+The odds are placed after the bet they sit on. Odds can only be placed once
+the point is set, so on the come out roll they are skipped. Odds on Come
+and Don’t Come bets cannot be part of an entry.</p></li>
+<li><p><strong>Your Last Fill amounts</strong> are updated, just as if you had placed each
+bet yourself.</p></li>
+</ul>
+</section>
+<section id="undo">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Undo</a><a class="headerlink" href="#undo" title="Link to this heading"></a></h3>
+<p>Applying an entry is a single step for Undo. Press <code class="docutils literal notranslate"><span class="pre">u</span></code> once and every bet
+that the entry placed or changed is put back the way it was. See
+<a class="reference internal" href="#undoing-bets"><span class="std std-ref">Undoing Bets</span></a>.</p>
+</section>
+<section id="saving-a-bet-as-a-quickbets-entry">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Saving a bet as a QuickBets entry</a><a class="headerlink" href="#saving-a-bet-as-a-quickbets-entry" title="Link to this heading"></a></h3>
+<p>The easiest way to build an entry is while you are entering a bet. In the
+dialog where you type the amount, press <code class="docutils literal notranslate"><span class="pre">q</span></code> for <em>QuickBets - Set or Add</em>.
+The dialog shows the bet and the amount you have typed, for example
+<em>Place bet 6 $24</em>, and offers these choices:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code> <em>Set as new QuickBets entry</em> asks for a name and makes a new entry
+that holds this one bet.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code> and so on, one for each entry you already have, add the
+bet to that entry. If the entry already has a bet on that spot, its amount is
+changed to the amount you typed.</p></li>
+</ul>
+<p>Esc leaves without saving. After a choice, a message says what was saved and
+you are back at the amount dialog, where you can still place the bet.</p>
+<p>The bet is saved as it is: you do not have to place it first. Press <code class="docutils literal notranslate"><span class="pre">q</span></code>
+again with a different bet to keep building the entry.</p>
+<p>Some rules:</p>
+<ul class="simple">
+<li><p>An entry’s name can be up to 24 characters and must not match another
+entry’s name, whatever the capital letters.</p></li>
+<li><p>You can have up to 20 entries, and an entry can hold up to 12 bets. If more
+entries than fit on the screen exist, the Up and Down keys show the rest.</p></li>
+<li><p>Entries can hold odds only for Pass Line and Don’t Pass bets. For other
+odds bets the message says so.</p></li>
+</ul>
+</section>
+<section id="changing-your-quickbets-entries">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">Changing your QuickBets entries</a><a class="headerlink" href="#changing-your-quickbets-entries" title="Link to this heading"></a></h3>
+<p>Press <code class="docutils literal notranslate"><span class="pre">c</span></code> for the <em>Control Menu</em>, then <code class="docutils literal notranslate"><span class="pre">c</span></code> for <em>Configure</em>, then <code class="docutils literal notranslate"><span class="pre">q</span></code>
+for <em>QuickBets</em>. A list shows your entries. Pick one, then pick what to do
+with it:</p>
+<ul class="simple">
+<li><p><strong>Rename</strong> asks for a new name, starting with the old one.</p></li>
+<li><p><strong>Change an amount</strong> lists the bets in the entry. Pick one and type its new
+amount.</p></li>
+<li><p><strong>Remove a bet</strong> lists the bets in the entry. Pick one to take it out. An
+entry always keeps at least one bet, so to get rid of the last one,
+delete the entry.</p></li>
+<li><p><strong>Delete</strong> asks you to confirm and then deletes the whole entry.</p></li>
+</ul>
+<p>A message tells you what changed, and you are back at the Configure menu. Esc
+leaves any list or question without changing anything.</p>
+<p>New entries, and more bets for an entry, are made from the bet amount
+dialog as described above, since that is where the bet is already chosen.</p>
+<p>Changes are saved with your player when you leave the game.</p>
+</section>
+<section id="writing-entries-in-the-player-file">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">Writing entries in the player file</a><a class="headerlink" href="#writing-entries-in-the-player-file" title="Link to this heading"></a></h3>
+<p>Entries can also be written in your player file, in the <code class="docutils literal notranslate"><span class="pre">Prefs</span></code> section,
+while Royal Craps is not running:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">Prefs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">QuickBets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Place Hi</span>
+<span class="w">      </span><span class="nt">bets</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">Place</span><span class="p p-Indicator">,</span><span class="nt"> pivot</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nt">  amount</span><span class="p">:</span><span class="w"> </span><span class="nv">24</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">Place</span><span class="p p-Indicator">,</span><span class="nt"> pivot</span><span class="p">:</span><span class="w"> </span><span class="nv">9</span><span class="p p-Indicator">,</span><span class="nt">  amount</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">Place</span><span class="p p-Indicator">,</span><span class="nt"> pivot</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Line with odds</span>
+<span class="w">      </span><span class="nt">bets</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">PassLine</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> betName</span><span class="p">:</span><span class="w"> </span><span class="nv">PassLine</span><span class="p p-Indicator">,</span><span class="nt"> isOdds</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> amount</span><span class="p">:</span><span class="w"> </span><span class="nv">30</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">betName</span></code> is the name of the bet, as it appears in your player file’s bet
+list. <code class="docutils literal notranslate"><span class="pre">pivot</span></code> is the point or number for bets that have one, such as Place,
+Buy, Lay and Hardway bets, and may be left out for the others. <code class="docutils literal notranslate"><span class="pre">isOdds</span></code> is
+only for the odds on <code class="docutils literal notranslate"><span class="pre">PassLine</span></code> and <code class="docutils literal notranslate"><span class="pre">DontPass</span></code>, and may be left out.</p>
+<p>Some limits keep the lists readable. You can have up to 20 entries and an
+entry can hold up to 12 bets. An entry with no name or no usable bets, or
+with more entries than the limit, is ignored when the game starts, and the
+reason is written to the log.</p>
+</section>
+</section>
+<section id="autoodds">
+<h2><a class="toc-backref" href="#id31" role="doc-backlink">AutoOdds</a><a class="headerlink" href="#autoodds" title="Link to this heading"></a></h2>
+<p>AutoOdds puts odds behind your contract bets for you. You say what odds you
+want for each kind of bet and each point, and after each roll AutoOdds places
+them. AutoOdds is on for a new player, but it only acts on the bets you have
+settings for, so nothing happens until you set some. You can turn it off
+with the switch in the Configure menu.</p>
+<section id="what-you-can-set">
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">What you can set</a><a class="headerlink" href="#what-you-can-set" title="Link to this heading"></a></h3>
+<p>For each of Pass Line, Don’t Pass, Come and Don’t Come, and for each of the
+points 4, 5, 6, 8, 9 and 10, you can set either:</p>
+<ul class="simple">
+<li><p>an <strong>amount</strong>, such as $50, which is placed as it is; or</p></li>
+<li><p>a <strong>multiple</strong>, such as 5x, which is that many times the contract bet. A $10
+Pass Line bet with 5x on the 6 gets $50 odds when 6 is the point.</p></li>
+</ul>
+<p>A point with nothing set gets no automatic odds.</p>
+</section>
+<section id="configuring-autoodds">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">Configuring AutoOdds</a><a class="headerlink" href="#configuring-autoodds" title="Link to this heading"></a></h3>
+<p>Press <code class="docutils literal notranslate"><span class="pre">C</span></code> for <em>Control</em>, <code class="docutils literal notranslate"><span class="pre">c</span></code> for <em>Configure</em> and then <code class="docutils literal notranslate"><span class="pre">a</span></code> for
+<em>AutoOdds</em>. A list offers:</p>
+<ul class="simple">
+<li><p><strong>Turn on</strong> or <strong>Turn off</strong>. Turning it off keeps what you set.</p></li>
+<li><p><strong>List Bets</strong>. A notice lists what is set for each bet type.</p></li>
+<li><p><strong>Set AutoOdds Bet</strong>. Pick a bet type, pick a point or <em>All points</em>, and
+type an amount like <code class="docutils literal notranslate"><span class="pre">50</span></code> or <code class="docutils literal notranslate"><span class="pre">$50</span></code>, or a multiple like <code class="docutils literal notranslate"><span class="pre">3x</span></code>. Typing
+<code class="docutils literal notranslate"><span class="pre">0</span></code> clears it.</p></li>
+<li><p><strong>3-4-5 preset</strong>. Sets 3x for the 4 and 10, 4x for the 5 and 9, and 5x for
+the 6 and 8, for all four bet types.</p></li>
+<li><p><strong>Clear all</strong>. After you confirm, removes everything you set.</p></li>
+</ul>
+</section>
+<section id="setting-autoodds-while-you-enter-odds">
+<h3><a class="toc-backref" href="#id34" role="doc-backlink">Setting AutoOdds while you enter odds</a><a class="headerlink" href="#setting-autoodds-while-you-enter-odds" title="Link to this heading"></a></h3>
+<p>While you enter an odds bet, press <code class="docutils literal notranslate"><span class="pre">a</span></code> for <em>AutoOdds - Set or Unset</em>.
+AutoOdds for that bet type and point is set to exactly the amount you have
+typed, in dollars. If you have typed nothing or 0, it is unset. Pressing
+<code class="docutils literal notranslate"><span class="pre">a</span></code> does not place the bet. You can press Enter afterwards to place the
+odds you typed.</p>
+<p>If you have turned AutoOdds off, the notice reminds you to turn it on.</p>
+</section>
+<section id="when-it-acts">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">When it acts</a><a class="headerlink" href="#when-it-acts" title="Link to this heading"></a></h3>
+<p>After each roll, once the point and the Come bets have settled and betting is
+open again, AutoOdds looks at your contract bets that have a point and no
+odds. It places the amount you set for that bet type and point:</p>
+<ul class="simple">
+<li><p><strong>The table’s limits apply.</strong> The amount is rounded down to the table’s odds
+increment and is no more than the table allows. If it is less than one
+increment, the odds are skipped and a notice tells you why.</p></li>
+<li><p><strong>Each bet is tried once.</strong> If you take odds down by hand, or the table
+refuses them, AutoOdds leaves that bet alone from then on.</p></li>
+<li><p><strong>Not enough money</strong> skips the odds. They are not tried again.</p></li>
+<li><p><strong>One undo.</strong> Everything AutoOdds places after a roll is one step for
+Undo (<code class="docutils literal notranslate"><span class="pre">u</span></code>).</p></li>
+</ul>
+<p>While AutoOdds is on, the bottom bar shows <em>AutoOdds on</em>. After it places odds
+it shows how many, such as <em>AutoOdds: 2 placed</em>, until the next roll.</p>
+<p>AutoOdds works for the player you are playing as, and its settings are kept
+in that player’s file with the rest of the player’s settings.</p>
+</section>
+</section>
+<section id="bet-flags-turning-bets-off-and-on">
+<h2><a class="toc-backref" href="#id36" role="doc-backlink">Bet Flags: Turning Bets Off and On</a><a class="headerlink" href="#bet-flags-turning-bets-off-and-on" title="Link to this heading"></a></h2>
+<p>A bet that is <em>working</em> can win or lose on the next roll. A bet that is
+<em>not working</em> is left alone on that roll: it stays on the table, and it
+neither wins nor loses. Bet Flags lets you say which of your bets work.</p>
+<p>At a real table the dealer decides by the house rule: Place, Buy and Lay
+bets, and odds, are off on the come out roll, and Hardways are always on.
+Bet Flags lets you change that for a roll, or until you change it back.</p>
+<section id="which-bets-can-be-flagged">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">Which bets can be flagged</a><a class="headerlink" href="#which-bets-can-be-flagged" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Place, Buy, Lay and Hardway bets.</p></li>
+<li><p>The <strong>odds</strong> on a Pass Line, Don’t Pass, Come or Don’t Come bet. The
+flag is for the odds only, never for the bet itself. If the odds are not
+working on the roll that decides the bet, the bet still wins or loses and
+the odds are returned to you.</p></li>
+</ul>
+<p>Pass Line, Don’t Pass, Come and Don’t Come bets with no odds, the Field and
+the one roll bets cannot be flagged.</p>
+</section>
+<section id="the-three-states">
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">The three states</a><a class="headerlink" href="#the-three-states" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Table Default</strong> follows the house rule above. Every bet starts this way.</p></li>
+<li><p><strong>Working</strong> means the bet is on for every roll, the come out too.</p></li>
+<li><p><strong>Not-Working</strong> means the bet is off for every roll.</p></li>
+</ul>
+<p>A <strong>Next Roll</strong> choice changes only the next roll, then goes away on its own.
+It leaves the state you set alone. For example, a Place bet that is Working
+and set to Not-Working Next Roll sits out one roll and is Working again after.</p>
+</section>
+<section id="setting-flags">
+<h3><a class="toc-backref" href="#id39" role="doc-backlink">Setting flags</a><a class="headerlink" href="#setting-flags" title="Link to this heading"></a></h3>
+<p>Press <code class="docutils literal notranslate"><span class="pre">b</span></code> for the <em>Betting Menu</em>, then <code class="docutils literal notranslate"><span class="pre">g</span></code> for <em>Bet Flags</em>. The menu
+offers only the kinds of bets you have:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code> <em>Individual Bet</em>. A list shows each bet with its flags now. Pick one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> <em>All Bets</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">o</span></code> <em>Odds Bets</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code> <em>Place Bets</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code> <em>Buy Bets</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l</span></code> <em>Lay Bets</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">h</span></code> <em>Hardway Bets</em></p></li>
+</ul>
+<p>Each choice opens a list of five changes, for example for place bets:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> <em>Set Place Bets Not-Working</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code> <em>Set Place Bets Not-Working Next Roll</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> <em>Set Place Bets Working</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d</span></code> <em>Set Place Bets Working Next Roll</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">e</span></code> <em>Set Place Bets To Table Default</em></p></li>
+</ul>
+<p>Pick one with the arrow keys and Enter, or press its letter. <code class="docutils literal notranslate"><span class="pre">.</span></code> or Esc
+goes back one step. A notice then says what was done, for example
+<em>Set Place bets to Working: 2 bets changed, 1 already set</em>. If you have no
+bet that can take a flag, the menu says so instead.</p>
+<p>Setting Working, Not-Working or Table Default also cancels a Next Roll choice
+you made earlier. Taking the odds down to $0 sets that bet back to Table
+Default.</p>
+</section>
+<section id="seeing-the-flags">
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Seeing the flags</a><a class="headerlink" href="#seeing-the-flags" title="Link to this heading"></a></h3>
+<p>The amounts in your bet area tell you:</p>
+<ul class="simple">
+<li><p>An amount that is <strong>dim</strong> is not working on the next roll.</p></li>
+<li><p>An amount that is <strong>underlined</strong> has a flag set by you, or a Next Roll
+choice.</p></li>
+</ul>
+<p>So a Place bet that is Not-Working shows dim and underlined. A Place bet that
+is on its house rule shows dim during the come out and normal while a point
+is set. You can change flags whenever betting is open.</p>
+</section>
+<section id="undoing-flag-changes">
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Undoing flag changes</a><a class="headerlink" href="#undoing-flag-changes" title="Link to this heading"></a></h3>
+<p>A flag change is a single step for Undo, however many bets it changed. Press
+<code class="docutils literal notranslate"><span class="pre">u</span></code> once and each bet gets back the flags it had.</p>
+<p>Flags are not saved between games. Bets start on Table Default.</p>
+</section>
+</section>
+<section id="the-message-area">
+<h2><a class="toc-backref" href="#id42" role="doc-backlink">The Message Area</a><a class="headerlink" href="#the-message-area" title="Link to this heading"></a></h2>
+<p>The large area at the bottom left of the table screen is the Message Area.
+It tells you what is going on: who bet what, what a buddy did, what the
+table is doing, and when something remarkable happens. The newest message
+is at the top.</p>
+<p>It is not where errors appear. Errors and warnings are shown in their own
+dialogs.</p>
+<section id="reading-older-messages">
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">Reading older messages</a><a class="headerlink" href="#reading-older-messages" title="Link to this heading"></a></h3>
+<p>The area keeps the last 200 messages. To read further back:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Down</span></code> and <code class="docutils literal notranslate"><span class="pre">Up</span></code> scroll one line at a time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PgDn</span></code> and <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> scroll a screenful.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">End</span></code> jumps to the oldest message and <code class="docutils literal notranslate"><span class="pre">Home</span></code> returns to the newest.</p></li>
+</ul>
+<p>An arrow at the right edge shows there is more in that direction. The keys
+work whenever the table screen is showing and no menu or dialog is open,
+including while the dice are rolling. While you are reading older
+messages, new ones do not push them out of view. Press <code class="docutils literal notranslate"><span class="pre">Home</span></code> to see them.</p>
+<p>The messages are not saved. When you quit, they are gone.</p>
+</section>
+</section>
+<section id="configuring-appname">
+<h2><a class="toc-backref" href="#id44" role="doc-backlink">Configuring Royal Craps</a><a class="headerlink" href="#configuring-appname" title="Link to this heading"></a></h2>
+<p>Royal Craps needs no configuration. The first time it runs it creates what
+it needs and puts you at a table, ready to play. This section is for when
+you want something different: always starting as a particular player, for
+example, or starting without the other players.</p>
+<p>Everything you can set lives in one small text file named <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+<section id="where-the-files-are">
+<h3><a class="toc-backref" href="#id45" role="doc-backlink">Where the Files Are</a><a class="headerlink" href="#where-the-files-are" title="Link to this heading"></a></h3>
+<p>Royal Craps keeps your files in your own home directory. The locations follow
+the usual Linux (XDG) conventions, and each can be moved by setting the
+environment variable shown.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>What is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">~/.config/royalcraps</span></code>
+(<code class="docutils literal notranslate"><span class="pre">$XDG_CONFIG_HOME</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>, your settings. This is the only file in this
+section that you edit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~/.local/share/royalcraps</span></code>
+(<code class="docutils literal notranslate"><span class="pre">$XDG_DATA_HOME</span></code>)</p></td>
+<td><p>Your players and tables, with their bank balances and statistics.
+Royal Craps saves these for you.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">~/.local/state/royalcraps</span></code>
+(<code class="docutils literal notranslate"><span class="pre">$XDG_STATE_HOME</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>, which remembers where you left off, and the log
+file <code class="docutils literal notranslate"><span class="pre">royalcraps.log</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Players and tables are changed by the game every time you play. Do not
+edit them by hand while the game is running, and make a copy first if
+you want to experiment.</p>
+</div>
+</section>
+<section id="the-config-yaml-file">
+<h3><a class="toc-backref" href="#id46" role="doc-backlink">The <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> File</a><a class="headerlink" href="#the-config-yaml-file" title="Link to this heading"></a></h3>
+<p>When Royal Craps first runs it creates <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> for you. Every setting
+in it is <em>commented out</em>, so out of the box the file changes nothing. To
+use a setting, remove the <code class="docutils literal notranslate"><span class="pre">#</span></code> at the start of its line and change the
+value. The game reads the file when it starts, so quit and restart the game
+for a change to take effect.</p>
+<p>Royal Craps never rewrites this file. Your edits and your comments are safe.</p>
+<p>A few things to know about the file format, which is called YAML:</p>
+<ul class="simple">
+<li><p>Indentation matters. Use spaces, never tabs, and keep each setting lined
+up under the heading it belongs to.</p></li>
+<li><p>A line that begins with <code class="docutils literal notranslate"><span class="pre">#</span></code> is a comment and is ignored.</p></li>
+<li><p>A list is written one item per line, each starting with a dash.</p></li>
+<li><p>File names such as <code class="docutils literal notranslate"><span class="pre">arthur.yaml</span></code> are the names of the files in your
+players and tables directories. Quotes around them are optional.</p></li>
+</ul>
+<p>If you make a mistake that stops the file from being read, the game tells you
+which file and why when it starts. To get a fresh copy, delete
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and start the game again. It creates a new one, and your
+players and tables are not touched.</p>
+</section>
+<section id="choosing-the-table-and-players">
+<h3><a class="toc-backref" href="#id47" role="doc-backlink">Choosing the Table and Players</a><a class="headerlink" href="#choosing-the-table-and-players" title="Link to this heading"></a></h3>
+<p>By default Royal Craps starts where you last left off: the same table, you
+playing as the same player, and with the same other players seated. These
+four settings let you override that. Each one is independent of the others,
+and any you leave out are decided by where you last left off.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">table</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">startWithTable</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;las-vegas-strip.yaml&quot;</span>
+<span class="w">  </span><span class="nt">startWithUserPlayer</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;nathan.yaml&quot;</span>
+<span class="w">  </span><span class="nt">startWithBuddyPlayers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">startWithTheseBuddyPlayers</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;arthur.yaml&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;paige.yaml&quot;</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">startWithTable</span></code></dt><dd><p>Always start at this table.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">startWithUserPlayer</span></code></dt><dd><p>Always start as this player, even if you quit last time as someone else.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">startWithBuddyPlayers</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>, and <code class="docutils literal notranslate"><span class="pre">true</span></code> if you leave it out. A <strong>buddy</strong> is
+any other player seated at your table. Set this to <code class="docutils literal notranslate"><span class="pre">false</span></code> to always
+start by yourself, no matter who sat with you last time and no matter
+what is listed in <code class="docutils literal notranslate"><span class="pre">startWithTheseBuddyPlayers</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">startWithTheseBuddyPlayers</span></code></dt><dd><p>Always start with these buddies, up to five. Leave this out to start
+with the buddies from your last game.</p>
+</dd>
+</dl>
+<p>A few examples:</p>
+<dl class="simple">
+<dt><em>Always start as nathan, with whoever was at the table last time.</em></dt><dd><p>Set only <code class="docutils literal notranslate"><span class="pre">startWithUserPlayer:</span> <span class="pre">&quot;nathan.yaml&quot;</span></code>.</p>
+</dd>
+<dt><em>Always start alone.</em></dt><dd><p>Set only <code class="docutils literal notranslate"><span class="pre">startWithBuddyPlayers:</span> <span class="pre">false</span></code>.</p>
+</dd>
+<dt><em>Always start with the same three players at the Las Vegas table.</em></dt><dd><p>Set <code class="docutils literal notranslate"><span class="pre">startWithTable</span></code>, <code class="docutils literal notranslate"><span class="pre">startWithUserPlayer</span></code> and
+<code class="docutils literal notranslate"><span class="pre">startWithTheseBuddyPlayers</span></code>.</p>
+</dd>
+</dl>
+<section id="how-appname-remembers">
+<h4>How Royal Craps Remembers<a class="headerlink" href="#how-appname-remembers" title="Link to this heading"></a></h4>
+<p>When you quit, Royal Craps writes down your table, your player, your
+buddies, your dice animation speed and your roll history format in
+<code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>. Next time, any setting you did not make in
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is taken from there. Your own settings always take
+priority over it. If you quit with nobody else at the table, the next
+game starts that way too.</p>
+<p>The very first time, with no <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> yet, you start at the Las Vegas
+Strip table as the player <code class="docutils literal notranslate"><span class="pre">unnamed</span></code>, with two buddies, <code class="docutils literal notranslate"><span class="pre">arthur</span></code> and
+<code class="docutils literal notranslate"><span class="pre">paige</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> is only a memory and is always safe to delete. The next game
+then starts from your settings, or from the first-time defaults. You never
+need to edit it. Anything you want to keep belongs in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game is built to always start. If <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names a table or
+player that does not exist, say because of a typing mistake or a player
+you removed, the game ignores that one name, writes a warning to the log
+file and falls back to the next choice (where you left off, then the
+defaults). Check the log if the game does not start as you expected.</p>
+</div>
+</section>
+</section>
+<section id="other-settings">
+<h3><a class="toc-backref" href="#id48" role="doc-backlink">Other Settings</a><a class="headerlink" href="#other-settings" title="Link to this heading"></a></h3>
+<p>These settings are in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> too. They are shown commented out with
+their default values.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">table:</span> <span class="pre">maxSessions</span></code></dt><dd><p>How many past sessions each table keeps in its history, for the statistics
+across all sessions. When there are more, the oldest are dropped. The
+default is 50.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">log:</span> <span class="pre">debug</span></code> and <code class="docutils literal notranslate"><span class="pre">log:</span> <span class="pre">trace</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> turns on more detailed messages in the log file. This is useful
+when something is wrong and you are asked for the log, and it makes the
+file grow quickly, so leave both <code class="docutils literal notranslate"><span class="pre">false</span></code> otherwise.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The file also lists <code class="docutils literal notranslate"><span class="pre">rollHistory:</span> <span class="pre">scroll</span></code>, <code class="docutils literal notranslate"><span class="pre">sound</span></code> and
+<code class="docutils literal notranslate"><span class="pre">player:</span> <span class="pre">maxSessions</span></code>
+settings. These are reserved for features that are not in the game yet,
+and changing them has no effect in this version.</p>
+</div>
+</section>
+<section id="dice-roll-animation-speed">
+<h3><a class="toc-backref" href="#id49" role="doc-backlink">Dice Roll Animation Speed</a><a class="headerlink" href="#dice-roll-animation-speed" title="Link to this heading"></a></h3>
+<p>The dice tumble across the table before the roll is shown. The bets are not
+settled until the dice land, so you never see a result before the roll. If
+you would rather not wait, you can speed the animation up or turn it off.</p>
+<p>The speeds are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">off</span></code></dt><dd><p>No animation. The roll shows at once.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fast</span></code></dt><dd><p>Twice as fast as normal.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">normal</span></code></dt><dd><p>The usual pace. This is the default.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">slow</span></code></dt><dd><p>One and a half times slower than normal.</p>
+</dd>
+</dl>
+<p>To change the speed while you play, open the Control menu, choose
+Configuration, then Animation Speed (press <code class="docutils literal notranslate"><span class="pre">s</span></code>). Pick a speed from the
+list. It takes effect on the next roll. The current speed is marked.</p>
+<p>The speed you pick is remembered in <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> when you quit, so the next
+game starts at the same speed. To always start at a particular speed, no
+matter what you chose last time, put it in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">animation</span><span class="p">:</span>
+  <span class="n">speed</span><span class="p">:</span> <span class="n">fast</span>
+</pre></div>
+</div>
+<p>A speed in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is used at the start of every game, and you can
+still change it during a game with the menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the speed is not one of the four words above, the game writes a
+warning to the log file and uses <code class="docutils literal notranslate"><span class="pre">normal</span></code>. Unquoted <code class="docutils literal notranslate"><span class="pre">off</span></code> is also
+understood in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</div>
+</section>
+<section id="roll-history-format">
+<h3><a class="toc-backref" href="#id50" role="doc-backlink">Roll History Format</a><a class="headerlink" href="#roll-history-format" title="Link to this heading"></a></h3>
+<p>The roll history under the title bar lists the most recent rolls, newest
+first. You can choose how each roll is written. The formats run from the most
+compact, which fits the most rolls, to the most detailed:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>Looks like</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">8</span> <span class="pre">6</span> <span class="pre">10</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7,8,6,10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7(34)</span> <span class="pre">8(44)</span> <span class="pre">6(33)</span> <span class="pre">10(65)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7(3,4)</span> <span class="pre">8(4,4)</span> <span class="pre">6(3,3)</span> <span class="pre">10(6,5)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The numbers in parentheses are the two dice. Format 1 is the default.</p>
+<p>To change the format while you play, open the Control menu, choose
+Configuration, then Format Roll History (press <code class="docutils literal notranslate"><span class="pre">f</span></code>). Press <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">4</span></code>,
+or move to a line and press Enter. The current format is marked. The whole
+history is redrawn at once in the new format and keeps its colors for seven
+outs, pass line winners and points.</p>
+<p>Like the animation speed, the format you pick is remembered in
+<code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> when you quit. To always start with a particular format, put it
+in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rollHistory</span><span class="p">:</span>
+  <span class="nb">format</span><span class="p">:</span> <span class="mi">3</span>
+</pre></div>
+</div>
+<p>A format in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is used at the start of every game, and you can
+still change it during a game with the menu.</p>
+</section>
+<section id="buddy-rolls">
+<h3><a class="toc-backref" href="#id51" role="doc-backlink">Buddy Rolls</a><a class="headerlink" href="#buddy-rolls" title="Link to this heading"></a></h3>
+<p>When a buddy is the shooter, it rolls the dice itself. The game waits a
+little after the dice land, so that you can see the results, and then
+rolls. In the middle of the dice window a count shows the seconds to go,
+<em>Next roll in 7</em>. You can roll sooner for the buddy by pressing <code class="docutils literal notranslate"><span class="pre">r</span></code>.
+When you are the shooter nothing is automatic: you roll by hand.</p>
+<p>The wait is the <em>delay</em> plus a random part of the <em>jitter</em>, picked afresh
+for each roll, so the buddies do not roll like a clock. The settings are
+in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">buddies</span><span class="p">:</span>
+  <span class="n">automation</span><span class="p">:</span> <span class="n">true</span>
+  <span class="n">rollDelay</span><span class="p">:</span> <span class="mf">10.0</span>
+  <span class="n">rollJitter</span><span class="p">:</span> <span class="mf">3.0</span>
+  <span class="n">idleStop</span><span class="p">:</span> <span class="n">true</span>
+  <span class="n">idleMinutes</span><span class="p">:</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Allowed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">automation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> leaves every roll to you.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rollDelay</span></code></p></td>
+<td><p>Seconds from the dice landing to the buddy’s roll. Fractions are
+allowed.</p></td>
+<td><p>2 to 120</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rollJitter</span></code></p></td>
+<td><p>Up to this many more seconds, chosen at random. <code class="docutils literal notranslate"><span class="pre">0</span></code> for none.</p></td>
+<td><p>0 to 60</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idleStop</span></code></p></td>
+<td><p>Stop rolling for the buddies when you have pressed no key for
+<code class="docutils literal notranslate"><span class="pre">idleMinutes</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">idleMinutes</span></code></p></td>
+<td><p>How long before that.</p></td>
+<td><p>1 to 240</p></td>
+</tr>
+</tbody>
+</table>
+<p>You can change all five while you play. Open the Control menu, choose
+Configuration, then Buddy Rolls (press <code class="docutils literal notranslate"><span class="pre">r</span></code>). The list shows each setting
+with its value. Pick a yes or no setting to flip it, or a number to type a
+new one. The list comes back after each change, so you can change several;
+press Esc when you are done. The change takes hold at once, even for a count
+already running, and lasts for the rest of this game. To keep a value for
+every game, put it in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+<p>A value in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> out of range is logged and the default is used. If the buddies
+have stopped for lack of activity, a message says so, and the next key
+you press starts them again.</p>
+<p>The count waits while you are busy with anything but the betting menu: any
+other menu, a dialog, or a statistics screen. When you are back, it goes on
+with the time it had left, but with at least three seconds. To hold the
+buddies yourself, choose <em>Pause</em> on the Control menu and <em>Resume</em> to go
+on.</p>
+</section>
+<section id="overriding-settings-temporarily">
+<h3><a class="toc-backref" href="#id52" role="doc-backlink">Overriding Settings Temporarily</a><a class="headerlink" href="#overriding-settings-temporarily" title="Link to this heading"></a></h3>
+<p>Settings come from several places. When the same setting is given in more
+than one, the later one in this list wins:</p>
+<ol class="arabic simple">
+<li><p>The program’s built-in defaults and the settings shipped with it.</p></li>
+<li><p>Your <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p></li>
+<li><p>Environment variables.</p></li>
+<li><p>The command line.</p></li>
+</ol>
+<p>The command line is the quickest way to try something once without editing
+any file. These options are available:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--debug</span></code> and <code class="docutils literal notranslate"><span class="pre">--trace</span></code></dt><dd><p>Turn on the detailed logging described above for this run only.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-config-dir</span></code>, <code class="docutils literal notranslate"><span class="pre">--usr-data-dir</span></code> and <code class="docutils literal notranslate"><span class="pre">--usr-state-dir</span></code></dt><dd><p>Use another directory in place of the config, data or state locations
+above. Pointing all three at a new, empty directory gives you a brand new
+game, exactly as on a first run, without touching your real players. This
+is a good way to try the game out safely.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--help</span></code></dt><dd><p>Lists every option.</p>
+</dd>
+</dl>
+<p>The environment variable <code class="docutils literal notranslate"><span class="pre">ROYALCRAPS_START_TABLE</span></code> chooses the table for
+a run, taking priority over <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</section>
+</section>
+<section id="understanding-appname-statistics">
+<h2><a class="toc-backref" href="#id53" role="doc-backlink">Understanding Royal Craps Statistics</a><a class="headerlink" href="#understanding-appname-statistics" title="Link to this heading"></a></h2>
+<p>Royal Craps records a large number of statistics while you play. This section
+describes what is recorded, how each statistic is counted, and the nuances
+that matter when you interpret the numbers. It assumes you already know
+the rules of craps and the standard bets.</p>
+<p>Statistics are only as useful as your understanding of what they count.
+Several of the statistics in Royal Craps deliberately differ from what a
+casual reader would assume, for example a Hardway bet’s loss is split into
+<em>easy way</em> and <em>seven</em>, and a Place bet is not counted on the come out roll.
+Those choices are called out below.</p>
+<p>The statistics are shown on full-screen displays you open from the table
+screen. “The statistics screens” below explains how to open and move
+around them and what each one shows. The sections before it describe what
+is counted and why.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Craps dice are independent. Every statistic here describes the past and
+none of them predicts the next roll. Streaks, repeaters and
+“hot” or “cold” tables are interesting to study, but a number is no more
+likely to appear after a long absence than after a recent hit.</p>
+</div>
+<section id="where-statistics-are-kept">
+<h3><a class="toc-backref" href="#id54" role="doc-backlink">Where statistics are kept</a><a class="headerlink" href="#where-statistics-are-kept" title="Link to this heading"></a></h3>
+<p>Every statistic belongs to one of two owners and covers one of two time
+spans.</p>
+<p><strong>Table statistics</strong> describe the dice and the table: every roll made at
+the table, regardless of who bet. They are independent of which players are
+seated.</p>
+<p><strong>Player statistics</strong> describe one player: the bets that player made, the
+results of those bets, and that player’s bank activity. Each player has
+their own set, so you can compare how two players fared on the same rolls.</p>
+<p><strong>Current session</strong> statistics cover the time since you started the program.
+<strong>All-time</strong> statistics accumulate across every session. When a session
+ends, the current session statistics are merged into the all-time statistics
+and saved to the table and player YAML files. Because all-time values are
+kept in those files, they survive restarts. Current session values start
+over at zero each time you launch the game.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The all-time statistics do not include the current session until it
+ends. While you play, the all-time figures stay as they were when you
+started, and the current session figures grow. Add the two to see the
+total so far.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The all-time maximum values (largest single win, longest streak and so
+on) are the maximum over all sessions, not the sum of the session maximums.</p>
+</div>
+</section>
+<section id="roll-counters-and-streaks">
+<h3><a class="toc-backref" href="#id55" role="doc-backlink">Roll counters and streaks</a><a class="headerlink" href="#roll-counters-and-streaks" title="Link to this heading"></a></h3>
+<p>Most dice statistics are kept as a <strong>counter</strong>. A counter records two
+things:</p>
+<ul class="simple">
+<li><p>the <strong>count</strong>, which is how many times the event occurred, and</p></li>
+<li><p>the <strong>max repeats</strong>, which is the longest run of consecutive occurrences
+of that same event.</p></li>
+</ul>
+<p>A run is consecutive <em>rolls</em>, not consecutive visits. If the event is
+“a 6 is rolled”, then a run of three means the dice came up 6 on three
+rolls in a row. The first occurrence starts a run and does not count as a
+repeat, so a number rolled twice in a row has one repeat.</p>
+<section id="dice-number-counts">
+<h4>Dice number counts<a class="headerlink" href="#dice-number-counts" title="Link to this heading"></a></h4>
+<p>For each total from 2 to 12 the game counts how many times it was rolled
+and its longest back-to-back run. These are the basic statistics from which
+most players judge whether the dice are behaving as expected. Over a large
+number of rolls the counts approach the standard two-dice frequencies
+(a 7 on 1 roll in 6, a 6 or 8 on 5 rolls in 36 each, and so on).</p>
+</section>
+<section id="come-out-and-point-rolls">
+<h4>Come out and point rolls<a class="headerlink" href="#come-out-and-point-rolls" title="Link to this heading"></a></h4>
+<p>Every roll is either a <strong>come out roll</strong> (no point is established) or a
+<strong>point roll</strong> (a point is on). The game counts both, along with how many of
+each occurred back to back.</p>
+<p>The game also counts, for each total from 2 to 12, how often that total was
+rolled <em>while a point was on</em>. This matters for bets that are not working on
+the come out roll, such as Place, Buy and Lay bets. Those bets can only be
+decided by point rolls, so these counts are the right basis for judging them.</p>
+</section>
+<section id="points-and-seven-outs">
+<h4>Points and seven-outs<a class="headerlink" href="#points-and-seven-outs" title="Link to this heading"></a></h4>
+<p>The number of points established is counted overall and per point number
+(4, 5, 6, 8, 9 and 10). A <strong>seven-out</strong> is a 7 rolled while a point is on.
+Each seven-out ends a shooter’s turn, so the game keeps a <strong>shooter roll
+count</strong>: the number of rolls in the current shooter’s turn, which restarts
+at zero on a seven-out. A come out 7 is a natural and does not end the turn.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A shooter’s roll count includes the come out roll that established the
+point and any come out rolls after a point is made. It is the length of
+the whole turn, not only the time with a point on.</p>
+</div>
+</section>
+<section id="come-out-results">
+<h4>Come out results<a class="headerlink" href="#come-out-results" title="Link to this heading"></a></h4>
+<p>On a come out roll the game counts 2, 3, 7, 11 and 12 separately, and also
+counts <strong>craps</strong> as a group (2, 3 and 12). Each of these is a counter, so
+you can see, for example, the longest string of come out sevens.</p>
+<p>The game also counts the come out decisions of the four line bets:</p>
+<ul class="simple">
+<li><p>Pass Line wins on a come out 7 or 11 and loses on 2, 3 or 12.</p></li>
+<li><p>Don’t Pass wins on 2 or 3 and loses on 7 or 11. A come out 12 is a push
+and is counted as neither a win nor a loss.</p></li>
+<li><p>Come and Don’t Come are tracked the same way, using the roll made while
+a point is on as <em>their</em> come out roll.</p></li>
+</ul>
+</section>
+<section id="pass-and-come-points">
+<h4>Pass and Come points<a class="headerlink" href="#pass-and-come-points" title="Link to this heading"></a></h4>
+<p>For each point number the game counts how many times a Pass Line, Come,
+Don’t Pass and Don’t Come bet on that point was won and how many times it
+was lost, with repeat streaks. This is what lets you see, for instance, how
+often a 4 is made compared with how often a 7 beats it. The ratio of wins to
+losses on a given point is expected to approach the true odds (2 to 1 for 4
+and 10, 3 to 2 for 5 and 9, 6 to 5 for 6 and 8).</p>
+</section>
+<section id="field-results">
+<h4>Field results<a class="headerlink" href="#field-results" title="Link to this heading"></a></h4>
+<p>The Field is counted as a win on 2, 3, 4, 9, 10, 11 or 12 and a loss on 5,
+6, 7 or 8, each with streaks.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a count of rolls where a Field bet <em>would have</em> won or lost
+whether or not anyone bet. It does not account for the 2 and 12 payout
+(2 to 1 or 3 to 1 depending on table rules), which only affects the money
+statistics.</p>
+</div>
+</section>
+<section id="hardway-results">
+<h4>Hardway results<a class="headerlink" href="#hardway-results" title="Link to this heading"></a></h4>
+<p>For 4, 6, 8 and 10 the game counts hard way wins (a pair rolled) and losses.
+Losses are split by cause:</p>
+<ul class="simple">
+<li><p><strong>easy way</strong>: the number was rolled any way other than as a pair, and</p></li>
+<li><p><strong>seven</strong>: a 7 was rolled.</p></li>
+</ul>
+<p>This split is worth watching. A Hardway player who is losing mostly to
+sevens has a different problem from one losing mostly to easy ways, and the
+house edge you are really facing depends on which of the two dominates.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hardway statistics assume hardways work on the come out roll. When you
+are looking at the table statistics, Hardway counts therefore include
+come out rolls.</p>
+</div>
+</section>
+</section>
+<section id="bet-statistics">
+<h3><a class="toc-backref" href="#id56" role="doc-backlink">Bet statistics</a><a class="headerlink" href="#bet-statistics" title="Link to this heading"></a></h3>
+<p>Each player has bet statistics. These record every bet that reached a
+decision: win, lose, or neither (a bet that was taken down or that stayed up
+and was <strong>kept</strong>).</p>
+<p>For every bet type the game records the <strong>count</strong> of wins and losses, the
+<strong>amount</strong> won or lost, and the <strong>amount bet</strong>. You can compare those to see
+profit or loss, the average bet, and how a bet type performed overall.</p>
+<p>Overall totals are also kept: bets made, won, lost and kept; total
+dollars at risk, won, lost and kept; and the largest single bet, win, loss
+and keep. For the number of bets and the amount bet on one roll, the game
+tracks the current value, the maximum, and the total, which lets you see how
+heavily a player bets on a typical roll as well as on their heaviest roll.</p>
+<p>Each bet type also records the <strong>distance</strong>, which is how many rolls its bets
+stayed up before they were decided. The average distance is the total
+distance divided by the count.</p>
+<section id="contract-amount-and-odds-amount">
+<h4>Contract amount and odds amount<a class="headerlink" href="#contract-amount-and-odds-amount" title="Link to this heading"></a></h4>
+<p>Pass Line, Come, Don’t Pass and Don’t Come bets can have odds. The amount
+won, lost and bet is stored as a <em>combined</em> figure, and the odds part is
+also stored separately. So you can see the profit on the line bet itself
+and the profit on the odds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Odds are not a separate bet type in the statistics. They appear inside
+their parent bet. The “amount bet” for a Pass Line bet includes any odds
+behind it, which is why the Pass Line’s dollars bet look larger than the
+contract bets alone.</p>
+<p>When judging odds, look at the odds portion. It is the only part of the
+wager with a zero house edge, and it is the only part that tells you
+whether odds were worth taking.</p>
+</div>
+</section>
+<section id="statistics-by-point-and-by-roll">
+<h4>Statistics by point and by roll<a class="headerlink" href="#statistics-by-point-and-by-roll" title="Link to this heading"></a></h4>
+<p>Bets are recorded by name and, where it matters, by the number that
+decided them:</p>
+<ul class="simple">
+<li><p><strong>Come out versus point</strong>: line bet decisions made on the come out roll
+are stored separately from decisions made after a point is established, so
+you can see how much of a Pass Line player’s profit comes from the come
+out and how much from the points.</p></li>
+<li><p><strong>By point</strong>: Pass Line, Come, Don’t Pass, Don’t Come, Place, Buy, Lay and
+Hardway statistics are stored per number (4, 5, 6, 8, 9, 10), so you can see
+which numbers made or lost money.</p></li>
+<li><p><strong>Do and Don’t side</strong>: the game can combine all “do” bets
+(Pass Line and Come) and all “don’t” bets (Don’t Pass and Don’t Come)
+into a single figure each, to show how the right-way and wrong-way sides
+compare.</p></li>
+<li><p><strong>Field by number</strong>: Field results are stored per rolled number, so you can
+see how much of the profit came from 2 and 12 versus the other
+winners.</p></li>
+</ul>
+</section>
+<section id="one-roll-bets">
+<h4>One roll bets<a class="headerlink" href="#one-roll-bets" title="Link to this heading"></a></h4>
+<p>Any Craps, Any Seven, Any 7/11, C&amp;E, Horn and World are decided on the next
+roll. In addition to their totals, these are stored by the number that was
+rolled. For example, you can see how many times a Horn bet won on a 12 versus
+a 3.</p>
+<p>Horn, C&amp;E and World are combination bets. Part of the wager wins and the rest
+loses, so a single result may be a net win even though some of the components
+lost. The game classifies each decision:</p>
+<ul class="simple">
+<li><p><strong>Entire loss</strong>: the whole wager lost, for example a World bet on a point
+number.</p></li>
+<li><p><strong>Partial win</strong>: a net win with losing components, for example a Horn bet
+that hits a 2 or a C&amp;E bet on 11.</p></li>
+<li><p><strong>Break even</strong>: a component won but net profit is zero, for example a
+World bet on a 7.</p></li>
+<li><p><strong>Clean win</strong>: a win with no losing parts, as with Field, Any Seven and
+Any Craps.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For combination bets, the amount won or lost is stored <strong>net of the
+losing components</strong>. A Horn bet of $4 total that wins on a 2 does not
+count as a win of $30 plus three losses of $1. It counts as the net
+figure. If you want to know how often a Horn hit, use the by-roll
+statistics.</p>
+</div>
+</section>
+<section id="hardway-bets">
+<h4>Hardway bets<a class="headerlink" href="#hardway-bets" title="Link to this heading"></a></h4>
+<p>Hardway losses are stored split by cause, as in the table statistics above:
+the easy way versus a seven. This means you can see for each hardway number
+whether a player is being beaten by sevens or by the easy way.</p>
+</section>
+<section id="simulated-would-have-statistics">
+<h4>Simulated (“would have”) statistics<a class="headerlink" href="#simulated-would-have-statistics" title="Link to this heading"></a></h4>
+<p>Besides what a player actually bet, the game can show how often each bet
+<em>would have</em> won or lost given the rolls seen at the table. These are the
+<strong>simulated counts</strong>. They answer questions like “how often would a
+Place 6 have won if I had kept it up the whole time?”</p>
+<p>They are derived from the table roll statistics rather than from any
+player’s bets, so they apply even for bets the player never made. They make
+the following assumptions, which you should keep in mind:</p>
+<ul class="simple">
+<li><p>Place, Buy and Lay bets are counted from point rolls only, since those
+bets are off on the come out roll.</p></li>
+<li><p>Hardway bets are counted on every roll, as if they work on the come out.</p></li>
+<li><p>One roll bets are counted on every roll.</p></li>
+</ul>
+<p>The table’s Line Bets, Proposition And Hardways and Dice screens show these
+simulated counts. A player’s screens show only what that player bet.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Simulated counts describe the dice and are not a measurement of your own
+performance. If your actual win rate on a bet type is well away from the
+simulated rate, the difference comes from when and how you bet, not from
+luck at the table.</p>
+</div>
+</section>
+<section id="roll-activity">
+<h4>Roll activity<a class="headerlink" href="#roll-activity" title="Link to this heading"></a></h4>
+<p>The game also tracks activity per roll: how many bets were up, won and lost
+on a single roll, and the busiest roll seen so far. The <strong>last roll statistics</strong>
+describe only the most recent roll: the dollars and bets on the table
+before the roll, and the dollars and bets won and lost on it. They are
+shown on the table screen and in the Message Area, not on the statistics
+screens.</p>
+</section>
+</section>
+<section id="repeaters">
+<h3><a class="toc-backref" href="#id57" role="doc-backlink">Repeaters</a><a class="headerlink" href="#repeaters" title="Link to this heading"></a></h3>
+<p>A <strong>repeater</strong> statistic answers the question serious players ask most
+often: <em>how many times does a number show up before a 7 ends the run?</em></p>
+<p>Royal Craps records this as a <strong>histogram</strong>. For a given number, the game
+stores how many times the number was hit before a 7, and how often each of
+those hit counts happened. For example, for the number 6 you might see:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Hits before 7    Times
+0                 61
+1                 52
+2                 40
+3                 29
+...
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game stores <em>hits</em>, not <em>repeats</em>. A number that appeared once before
+the 7 has one hit and zero repeats. Players often say “it repeated twice”
+to mean three hits. Make sure you convert when comparing against
+other sources.</p>
+</div>
+<section id="table-repeaters">
+<h4>Table repeaters<a class="headerlink" href="#table-repeaters" title="Link to this heading"></a></h4>
+<p>The table keeps two kinds, and the difference matters.</p>
+<p><strong>Point repeaters</strong> cover the numbers 2, 3, 4, 5, 6, 8, 9, 10, 11 and 12.
+Any 7 ends a run, including a come out 7. All rolls count, including the
+roll that establishes the point. This is the raw “hits before a 7” for each
+number, and is the statistic that matches how most players describe a
+number’s behaviour.</p>
+<p><strong>Place repeaters</strong> cover only 4, 5, 6, 8, 9 and 10. Only rolls made while a
+point is on count as hits, and only a seven-out ends a run. A come out 7
+does not end a Place run because a Place bet is not working on the come out
+roll. A run of zero hits is recorded when a seven-out ends a run with
+nothing in it, so the histogram’s zero entry reflects how often a Place
+bet on that number would have lost without ever being paid.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A number rolled on the come out roll to establish the point is a hit for
+point repeaters, and is <em>not</em> a hit for place repeaters. That single
+difference accounts for most of the gap between the two histograms for
+the same number.</p>
+</div>
+</section>
+<section id="player-repeaters">
+<h4>Player repeaters<a class="headerlink" href="#player-repeaters" title="Link to this heading"></a></h4>
+<p>Each player has their own repeaters, for the numbers 4, 5, 6, 8, 9 and 10
+only. These are <strong>participation based</strong>. They measure the runs that the
+player’s own bets actually took part in, not every roll at the table.</p>
+<ul class="simple">
+<li><p><strong>Point repeaters</strong> count hits of a number while the player held a Pass
+Line or Come bet on that number. The roll that establishes the point
+counts as a hit, a number is counted at most once per roll, and any 7 ends
+the run.</p></li>
+<li><p><strong>Place repeaters</strong> count hits on the player’s winning Place bets.
+A seven-out ends the run.</p></li>
+<li><p><strong>Buy repeaters</strong> do the same for winning Buy bets.</p></li>
+</ul>
+<p>Winning Place, Buy, Pass Line and Come bets are taken down in Royal Craps
+once paid, so a player who re-places a bet after a win continues the same
+run. A run therefore spans the re-placed bets rather than restarting at
+each bet.</p>
+<p>The histogram’s zero entry has a precise meaning for players. A zero is
+recorded when the player held a Place or Buy bet on a number, a seven-out
+came, and the number was never hit. It is <em>not</em> recorded for numbers the
+player was not betting. If the number was hit but the bet was not up at the
+time, the run closes with the hits it did get.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A come out 7 closes the runs only of Place and Buy bets that actually
+lost on that 7, that is, bets the player had working. It does not close
+runs on bets that are off.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Running tallies of unfinished runs are not saved. If you quit in the
+middle of a run, that partial run is discarded rather than
+being added to the histogram.</p>
+</div>
+</section>
+</section>
+<section id="bank-statistics">
+<h3><a class="toc-backref" href="#id58" role="doc-backlink">Bank statistics</a><a class="headerlink" href="#bank-statistics" title="Link to this heading"></a></h3>
+<p>Each player and each table keeps a record of bank activity:</p>
+<ul class="simple">
+<li><p>the number and total amount of <strong>deposits</strong>,</p></li>
+<li><p>the number and total amount of <strong>withdrawals</strong>,</p></li>
+<li><p>the number and total amount of <strong>refills</strong>, and</p></li>
+<li><p>the largest total deposited and the largest total withdrawn in a
+single session, each with the date it happened.</p></li>
+</ul>
+<p>A bank also remembers the <strong>starting bank</strong>, which is the balance it was
+created with, and the <strong>bank at session start</strong>, which is the balance it had
+when the current session began. The balance now is the bank at session start
+plus deposits and refills less withdrawals. A bank saved before the starting
+bank was recorded shows a dash for it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A deposit is money coming into the bank and a withdrawal is money going
+out of it, and that has a different meaning for a player and for the
+table. A player’s bank pays out the money put on bets, so those are
+withdrawals, and takes in what comes back from the table, so a win with
+its stake returned and a bet taken down are deposits. The table’s bank
+is the reverse: it takes in the bets it wins, which are the players’
+losses, and pays out the winnings. For both, deposits less withdrawals is
+what the bank gained.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A refill is money the bank adds automatically when a bank’s balance
+falls below the configured refill threshold. It is tracked apart from
+deposits so that your deposits show money you chose to put in, and your
+refills show how often the bank ran low.</p>
+</div>
+</section>
+<section id="session-history">
+<h3><a class="toc-backref" href="#id59" role="doc-backlink">Session history</a><a class="headerlink" href="#session-history" title="Link to this heading"></a></h3>
+<p>The game keeps a summary for each past session: its date and duration, how
+many players took part, how many bets were made, and the total intake and
+payout. Only the most recent summaries are kept, 50 by default. From the
+summaries and the all-time totals it reports the number of sessions, the date
+of the first session, the longest session, and the results of each session
+in order, newest first.</p>
+<p><strong>Intake</strong> is the bank’s deposits for the session and <strong>payout</strong> is its
+withdrawals, as described under bank statistics. The <strong>balance</strong> of a session
+is <code class="docutils literal notranslate"><span class="pre">intake</span> <span class="pre">-</span> <span class="pre">payout</span></code>, which is what the bank kept. For the table this is
+how much the house kept. A table that runs long enough shows the house edge
+in these figures. For a player a negative balance means the player put more
+on bets than came back.</p>
+<p>The <strong>result percent</strong> puts the balance in proportion. For a table it is the
+balance as a percent of the intake. For a player it is the balance as a
+percent of the payout, which is the money the player put on bets, so it
+reads as the return on the money bet. It is shown for each session and over
+all sessions.</p>
+<p>The <strong>best session</strong> is the one that kept the most and the <strong>worst session</strong>
+is the one that kept the least, with the date of each. They are remembered for
+every session ever played, even after the summary has dropped off the end of
+the list. A file saved before they were remembered takes them from the
+summaries that are still listed.</p>
+<p>The <strong>averages per session</strong> are the all-time totals divided by the number
+of sessions played: bets, amount wagered, bets won and lost, intake, payout
+and balance. They need at least one finished session, and the session in
+progress is not part of them.</p>
+</section>
+<section id="the-statistics-screens">
+<h3><a class="toc-backref" href="#id60" role="doc-backlink">The statistics screens</a><a class="headerlink" href="#the-statistics-screens" title="Link to this heading"></a></h3>
+<section id="opening-a-statistics-screen">
+<h4>Opening a statistics screen<a class="headerlink" href="#opening-a-statistics-screen" title="Link to this heading"></a></h4>
+<p>Press <code class="docutils literal notranslate"><span class="pre">S</span></code> on the table screen to open the Statistics menu. It offers
+<code class="docutils literal notranslate"><span class="pre">t</span></code> for a table and <code class="docutils literal notranslate"><span class="pre">p</span></code> for a player, and <code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to go back.
+Choosing one lists everyone known of that kind, not only those seated at the
+table now. Players at the table now are highlighted, and the table or player
+in play starts selected. Pick one to open its first screen.</p>
+<p>Statistics cannot be opened while the dice are in the air. Wait for them to
+land and press <code class="docutils literal notranslate"><span class="pre">S</span></code> again.</p>
+<p>Each statistics screen fills the terminal down to the line above the key bar
+at the bottom. The title names the subject, shows its place in the list (such
+as 2 of 5), and shows whether you are looking at the <strong>Session</strong> or
+<strong>All-Time</strong> figures. A row of tabs names every screen, with the current one
+highlighted. The key bar shows the keys that work here.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game is paused while a statistics screen is showing. Nothing can be
+bet or rolled, and anything the game does on its own, such as buddy
+betting, automatic rolls and roll timers, waits until you leave.</p>
+</div>
+</section>
+<section id="keys">
+<h4>Keys<a class="headerlink" href="#keys" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Left</span></code> and <code class="docutils literal notranslate"><span class="pre">Right</span></code></dt><dd><p>Move to the previous or next screen of the same table or player.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Tab</span></code></dt><dd><p>Switch between <strong>Session</strong> and <strong>All-Time</strong>. The choice stays as you move
+between screens and subjects.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code></dt><dd><p>Show the next or previous table or player on the same screen, in the
+order of the list you picked from. The order wraps at either end.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Up</span></code>, <code class="docutils literal notranslate"><span class="pre">Down</span></code>, <code class="docutils literal notranslate"><span class="pre">PgUp</span></code> and <code class="docutils literal notranslate"><span class="pre">PgDn</span></code></dt><dd><p>Scroll a list that does not fit. Only the session history on Bank And
+Sessions needs this. Changing screen, subject or view starts it at the
+top.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">H</span></code> and <code class="docutils literal notranslate"><span class="pre">Q</span></code></dt><dd><p>Help and Quit, as on the table screen.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">Esc</span></code></dt><dd><p>Go back to the table screen.</p>
+</dd>
+</dl>
+<p>A statistic that has nothing recorded shows a dash, not a zero, so that
+“never happened” is not mistaken for “happened zero times”.</p>
+<p>If you choose a table or player that is not part of the current session,
+the Session view says so, because nothing was recorded for them this
+session. Press <code class="docutils literal notranslate"><span class="pre">Tab</span></code> for their All-Time figures, which are read from their
+files without changing the game.</p>
+</section>
+<section id="table-screens">
+<h4>Table screens<a class="headerlink" href="#table-screens" title="Link to this heading"></a></h4>
+<p>A table has nine screens.</p>
+<dl class="simple">
+<dt><strong>Overview</strong></dt><dd><p>The headline numbers in three parts. Dice: rolls, hands (seven-outs),
+point rolls, rolls per hand, points established and made, the share of
+points made, and the bets decided per roll. Come Out Rolls: the share of
+come out rolls that were sevens, elevens, twos, threes and twelves, and
+the points established. Money: the bets decided, the amount wagered, what
+the players won and lost, the table’s result and hold, and the average and
+biggest bet, win and loss. The All-Time view also shows the sessions
+played, the longest session and the first session.</p>
+</dd>
+<dt><strong>Dice</strong></dt><dd><p>How often each total from 2 to 12 came up, as a bar graph beside the
+count, the actual percent and the percent expected from fair dice, with
+the number of rolls. Also the Hard Ways, with the win rate and the losses
+to the easy way and to a seven, and the Dice Probabilities, which are the
+ways and probability of each total.</p>
+</dd>
+<dt><strong>Streaks</strong></dt><dd><p>The longest run of each number and the longest drought without it, the
+longest hands, the longest runs of Pass Line and Field wins and losses,
+hard way wins in a row, and the longest runs of come out results. For the
+session of a table in play, the streak in progress is shown beside each
+record as Now.</p>
+</dd>
+<dt><strong>Repeaters</strong></dt><dd><p>How many runs ended with each number of hits, for each number. See
+“Repeaters” above. One block is for point repeaters, where any 7 ends
+the run, and one for place repeaters, where only a seven-out does.
+The place block has a column for runs that ended with no hits. Each row
+also shows the total runs, the average hits per run and the best run.</p>
+</dd>
+<dt><strong>Line Bets</strong></dt><dd><p>Pass Line beside Don’t Pass, and Come beside Don’t Come. Each has a row
+for the come out and for each point number with wins, losses, win percent
+and the most wins and losses in a row. These are the simulated counts,
+what the bet would have done had it been made every time.</p>
+</dd>
+<dt><strong>Props/Hard</strong> (Proposition And Hardways)</dt><dd><p>The Hard Ways with losses split into the easy way and a seven, and the
+one roll bets: Field, Any Craps, Any Seven, Any 7 or 11, C &amp; E, Horn and
+World, each with the rolls that win it. Again these are the simulated
+counts.</p>
+</dd>
+<dt><strong>Bets</strong></dt><dd><p>A ledger with a row for each kind of bet and a total, showing bets
+decided, won and lost, the win percent, the amount wagered, the net
+result, the part of the net that came from odds, and the average number
+of rolls a bet stayed up. Below it are the biggest bet, win, loss and kept
+bet, and the most bets and money on the table, won, lost and kept in a
+single roll. This counts the bets of every player at the table.</p>
+</dd>
+<dt><strong>Bank/Sessions</strong> (Bank And Sessions)</dt><dd><p>The table’s bank and its sessions. See “Bank statistics” and “Session
+history” above. The Session view shows the bank and what the table kept
+this session. The All-Time view adds the sessions block with the best and
+worst session, the averages per session and the session history list.</p>
+</dd>
+<dt><strong>History</strong> (Roll History)</dt><dd><p>The last 120 rolls of the table in play, newest first. Read down a column
+and then across to the next. Seven-outs, pass line wins and points set
+are colored as in the table screen’s roll log, and a legend names the
+colors. Beside the grid is a summary of those rolls. Below it is the
+distribution of those rolls against fair dice, with the count, actual
+and expected percent, the difference in percentage points, and how many
+rolls ago each number was last seen. A last line says whether the
+difference is normal variation or unusual for fair dice. It uses a
+chi-square test at the 95 percent level and needs at least 30 rolls to
+say anything. The roll history is kept for the current session only, so
+the All-Time view and any table not in play show a note instead.</p>
+</dd>
+</dl>
+</section>
+<section id="player-screens">
+<h4>Player screens<a class="headerlink" href="#player-screens" title="Link to this heading"></a></h4>
+<p>A player has six screens, using the same layouts where they match.</p>
+<dl class="simple">
+<dt><strong>Overview</strong></dt><dd><p>The player’s net result and win rate, the amount wagered, won and lost,
+the biggest bet, win and loss, and the average bet, win and loss. The
+All-Time view adds the sessions.</p>
+</dd>
+<dt><strong>Line Bets</strong></dt><dd><p>The player’s own Pass Line, Don’t Pass, Come and Don’t Come results by
+point, with wins, losses, win percent, the net money and the part of it
+from odds.</p>
+</dd>
+<dt><strong>Props/Hard</strong></dt><dd><p>The player’s hardway and one roll bets, with the money wagered and the
+net result, and the hardway losses to the easy way and to a seven.</p>
+</dd>
+<dt><strong>Bets</strong></dt><dd><p>The same ledger as the table’s, for this player’s bets only.</p>
+</dd>
+<dt><strong>Repeaters</strong></dt><dd><p>The player’s own repeaters. See “Player repeaters” above. There is a block
+for Pass Line and Come, for Place bets and for Buy bets, each with a row
+for each point number.</p>
+</dd>
+<dt><strong>Bank/Sessions</strong></dt><dd><p>The player’s bank and sessions, laid out as the table’s. See the notes
+above on what deposits, withdrawals and the balance mean for a player.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="reading-the-numbers">
+<h3><a class="toc-backref" href="#id61" role="doc-backlink">Reading the numbers</a><a class="headerlink" href="#reading-the-numbers" title="Link to this heading"></a></h3>
+<p>A few cautions that apply to every statistic above.</p>
+<p><strong>Sample size.</strong> Craps results swing widely over short samples. A few hundred
+rolls is too few to say anything about a bet’s performance. Expect numbers
+to approach their theoretical values only after thousands of rolls, and
+dollar results are noisier still because of varying bet sizes.</p>
+<p><strong>Table versus player statistics.</strong> Table statistics describe the dice.
+Player statistics describe the dice <em>and</em> the player’s timing, bet sizing
+and choices. Always compare a player’s numbers against the table’s before
+drawing a conclusion about the player.</p>
+<p><strong>House edge.</strong> The house edge of a bet is the average loss per dollar
+resolved. The game’s bet dialogs list each bet’s edge, so compare your own
+results to them. Single-roll bets resolve every roll and quickly show their
+edge. Line bets resolve slowly and take far more bets to settle.</p>
+<p><strong>What is not counted.</strong> Pushes (such as Don’t Pass on a come out 12) are
+not wins and losses. Bets that are kept or taken down do not contribute to
+win or loss counts.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Screenshots of the statistics screens will be added to this section.</p>
+</div>
+</section>
+</section>
+<section id="getting-help">
+<h2><a class="toc-backref" href="#id62" role="doc-backlink">Getting Help</a><a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
+<p>Press <code class="docutils literal notranslate"><span class="pre">H</span></code> on the table screen, or on a statistics screen, to open the
+<em>Help Menu</em>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p><strong>Quick Start</strong> is a short course in how a round of craps goes, and
+the steps to place your first bet here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><strong>Keys</strong> lists what each key does on the table, in the menus, in the
+amount dialog and on the statistics screens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td><p><strong>User Guide</strong> shows the address of this guide on the web, so you can
+open it in a browser. The game does not open a browser itself, so it
+works over a remote login and without a network connection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+<td><p><strong>About</strong> shows the version and where to find the documentation.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">.</span></code> or Esc closes a help window, and again closes the menu.</p>
+<p>Each bet has its own help built in. When you choose a bet, the amount dialog
+shows what the bet pays, the house edge, how it wins and loses, and how
+you have done on it.</p>
+</section>
+<section id="running-appname-from-the-command-line">
+<span id="command-line"></span><h2><a class="toc-backref" href="#id63" role="doc-backlink">Running Royal Craps from the Command Line</a><a class="headerlink" href="#running-appname-from-the-command-line" title="Link to this heading"></a></h2>
+<p>Royal Craps runs in a terminal window. Start it with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>royalcraps [options]
+</pre></div>
+</div>
+<p>With no options the game starts, loads your last game and shows the table.
+Options change how a single run behaves. None of them is remembered. The
+next run starts again from your settings (see <a class="reference internal" href="#overriding-settings-temporarily"><span class="std std-ref">Overriding Settings Temporarily</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The terminal must be at least 41 rows by 100 columns. If it is smaller,
+the game asks to resize it, and if that fails it stops and tells you the
+size it needs.</p>
+</div>
+<section id="options">
+<h3><a class="toc-backref" href="#id64" role="doc-backlink">Options</a><a class="headerlink" href="#options" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-h</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code></dt><dd><p>Print the list of options and exit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code></dt><dd><p>Print the version, who built it and when, then exit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--con</span></code></dt><dd><p>Run in the console. This is the default, so the option is not needed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--gui</span></code></dt><dd><p>Reserved for a future graphical version. It is not available yet.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-config-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.config/royalcraps</span></code> for your
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-data-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.local/share/royalcraps</span></code> for your players,
+tables and records.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--usr-state-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of <code class="docutils literal notranslate"><span class="pre">~/.local/state/royalcraps</span></code> for <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code>
+and the log files.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--sys-config-dir</span></code> <em>directory</em></dt><dd><p>Use <em>directory</em> instead of the shared files that come with the game: the
+tables, the buddy players and the default settings.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--debug</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-debug</span></code></dt><dd><p>Turn the detailed log on or off for this run.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--trace</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-trace</span></code></dt><dd><p>Turn the very detailed log on or off for this run. It is large, so use
+it only when you are chasing a problem.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pointing all three <code class="docutils literal notranslate"><span class="pre">--usr-</span></code> directories at a new, empty directory gives
+you a brand new game, exactly as on a first run, without touching your
+real players. It is a safe way to try the game out.</p>
+</div>
+</section>
+<section id="environment-variables">
+<h3><a class="toc-backref" href="#id65" role="doc-backlink">Environment Variables</a><a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ROYALCRAPS_START_TABLE</span></code></dt><dd><p>The table to start at, in place of the one in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</dd>
+</dl>
+<p>A command line option beats an environment variable, and an environment
+variable beats <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p>
+</section>
+<section id="exit-status">
+<h3><a class="toc-backref" href="#id66" role="doc-backlink">Exit Status</a><a class="headerlink" href="#exit-status" title="Link to this heading"></a></h3>
+<p>Royal Craps exits with <code class="docutils literal notranslate"><span class="pre">0</span></code> after a normal quit, <code class="docutils literal notranslate"><span class="pre">--help</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--version</span></code>. It exits with <code class="docutils literal notranslate"><span class="pre">1</span></code> after printing a message about a problem
+it could not recover from, such as an unknown option or a bad value.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Royal Craps Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../doxygen/html/index.html" class="btn btn-neutral float-right" title="Doxygen" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, KingSolomon1954.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

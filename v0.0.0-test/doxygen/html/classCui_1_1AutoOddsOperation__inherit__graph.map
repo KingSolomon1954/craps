@@ -1,0 +1,9 @@
+<map id="Cui::AutoOddsOperation" name="Cui::AutoOddsOperation">
+<area shape="rect" id="Node000001" title=" " alt="" coords="157,79,336,104"/>
+<area shape="rect" id="Node000003" href="$classCui_1_1ConfigureAutoOddsOperation.html" title=" " alt="" coords="5,152,245,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,113,147,154,144,149,214,109"/>
+<area shape="rect" id="Node000004" href="$classCui_1_1SetAutoOddsOperation.html" title=" " alt="" coords="270,152,469,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="279,108,351,149,348,154,277,113"/>
+<area shape="rect" id="Node000002" href="$classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="189,5,304,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,44,249,79,244,79,244,44"/>
+</map>

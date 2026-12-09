@@ -1,0 +1,11 @@
+{
+  "latest": null,
+  "versions": [
+    {
+      "version": "0.0.0-test",
+      "prerelease": true,
+      "date": "2026-12-09",
+      "path": "v0.0.0-test/"
+    }
+  ]
+}
