@@ -123,7 +123,6 @@ jobs:
         if: "!contains(github.event.head_commit.message, '[skip-docs]')"
         run: |
           make docs
-          make docs-publish
 
       - name: Create changelog (release-only)
         if: ${{ inputs.do-release }}
@@ -149,14 +148,14 @@ jobs:
         if: "!contains(github.event.head_commit.message, '[skip-tarball]')"
         run:  make test-tarball
 
-        # Performs a checkin on docs, version file and changelog.
+        # Performs a checkin on the version file and changelog.
         # Therefore workflow needs "contents" write permission.
       - name: Checkin artifacts (release-only)
         if: ${{ inputs.do-release }}
         run: |
           git config user.name  github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
-          git add docs/site version etc/changelog.md
+          git add version etc/changelog.md
           # [skip-all] keeps the push of this commit from starting a build.
           git commit -m "Release ${{ steps.version_info.outputs.tagName }} [skip-all]"
           git push

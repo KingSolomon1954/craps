@@ -19,8 +19,8 @@ Comments here if needed.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/kingsolomon1954/craps/build.yml)](https://github.com/kingsolomon1954/craps/actions/workflows/build.yml)
 [![Version](https://img.shields.io/github/v/release/kingsolomon1954/craps)](https://github.com/kingsolomon1954/craps/releases)
-[![Coverage](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fkingsolomon1954.github.io%2Fcraps%2Fcode-coverage%2Fhtml%2Fcode-coverage-badge.yml&query=badge.coverage-percent&suffix=%25&label=coverage)](https://kingsolomon1954.github.io/craps/code-coverage/html/index.html)
-[![Analysis](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fkingsolomon1954.github.io%2Fcraps%2Fstatic-analysis%2Freport%2Fstatic-analysis-badge.yml&query=badge.error-count&suffix=%20issues&label=analysis)](https://kingsolomon1954.github.io/craps/static-analysis/report/index.html)
+[![Coverage](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fkingsolomon1954.github.io%2Fcraps%2Flatest%2Fcode-coverage%2Fhtml%2Fcode-coverage-badge.yml&query=badge.coverage-percent&suffix=%25&label=coverage)](https://kingsolomon1954.github.io/craps/latest/code-coverage/html/index.html)
+[![Analysis](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fkingsolomon1954.github.io%2Fcraps%2Flatest%2Fstatic-analysis%2Freport%2Fstatic-analysis-badge.yml&query=badge.error-count&suffix=%20issues&label=analysis)](https://kingsolomon1954.github.io/craps/latest/static-analysis/report/index.html)
 
 ## What is Royal Craps?
 Royal Craps is a craps game for the Linux terminal. It plays the game the
@@ -79,13 +79,15 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 To be supplied
 
 ## Published Documentation (GitHub Pages)
-- [Documentation Top](https://kingsolomon1954.github.io/craps/index.html)
-- [User Guide](https://kingsolomon1954.github.io/craps/user-guide/user-guide.html)
-- [Design Doc](https://kingsolomon1954.github.io/craps/design-doc/design-doc.html)
-- [Doxygen API](https://kingsolomon1954.github.io/craps/doxygen/html/index.html)
-- [Static Analysis](https://kingsolomon1954.github.io/craps/static-analysis/report/index.html)
-- [Code Coverage](https://kingsolomon1954.github.io/craps/code-coverage/html/index.html)
-- [Licenses](https://kingsolomon1954.github.io/craps/licenses/licenses.html)
+[All versions](https://kingsolomon1954.github.io/craps/) are listed on the site's front page.
+
+- [Documentation Top](https://kingsolomon1954.github.io/craps/latest/index.html)
+- [User Guide](https://kingsolomon1954.github.io/craps/latest/user-guide/user-guide.html)
+- [Design Doc](https://kingsolomon1954.github.io/craps/latest/design-doc/design-doc.html)
+- [Doxygen API](https://kingsolomon1954.github.io/craps/latest/doxygen/html/index.html)
+- [Static Analysis](https://kingsolomon1954.github.io/craps/latest/static-analysis/report/index.html)
+- [Code Coverage](https://kingsolomon1954.github.io/craps/latest/code-coverage/html/index.html)
+- [Licenses](https://kingsolomon1954.github.io/craps/latest/licenses/licenses.html)
 
 ## Building
 The build runs in a Podman or Docker container, so you need only

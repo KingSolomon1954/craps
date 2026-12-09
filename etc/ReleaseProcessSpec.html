@@ -171,12 +171,11 @@
 <body>
 <h1 id="royal-craps-release-process-specification">Royal Craps Release
 Process Specification</h1>
-<p>Status: <strong>Draft 0.3.2</strong> (phases A, B and C built), for
+<p>Status: <strong>Draft 0.3.3</strong> (phases A to D built), for
 review and fine tuning. The Alpine/musl static build is proven by a
-spike (section 8); the rest is not built. Decisions D1 to D12 are
-agreed. D13 and D14 are proposed (section 16). When agreed, the stable
-parts move into the design doc and this file goes away, as with the
-Buddy Automation spec.</p>
+spike (section 8); the rest is not built. Decisions D1 to D14 are agreed
+(section 16). When agreed, the stable parts move into the design doc and
+this file goes away, as with the Buddy Automation spec.</p>
 <p>Changes from draft 0.2: D2 settled as a static musl build; D3 settled
 (the <code>version</code> file is the last released version, section 4);
 D12 settled (notices generated from the licenses pages) and the licenses
@@ -962,34 +961,61 @@ docs”.</li>
 inside that version’s folder. The preserve-and-restore logic in
 <code>docs-publish.bash</code> for coverage and static analysis goes
 away.</li>
-<li><strong>Publish step</strong> (<code>release-docs-publish</code>, CI
-or local): fetch <code>gh-pages</code> into a worktree at
-<code>_build/gh-pages</code>, copy <code>_build/release/docs</code> to
-<code>vX.Y.Z/</code>, refuse if that folder already exists, update
-<code>versions.json</code> and the root <code>index.html</code> with a
-small script, copy to <code>latest/</code> unless the version is a
-pre-release, commit as <code>Docs vX.Y.Z</code>, push. Pushes made with
-the workflow token still run GitHub’s built-in Pages deployment.</li>
+<li><strong>Publish step</strong> (built):
+<code>make release-docs-stage</code> and
+<code>make   release-docs-publish</code>, both running
+<code>tools/scripts/docs-publish-pages.bash</code>. <em>Stage</em> is
+the dry run and <em>publish</em> is the same run plus the push. The
+script adds a git worktree of <code>gh-pages</code> at
+<code>_build/gh-pages</code> (an orphan branch the first time), copies
+<code>_build/site</code> to <code>vX.Y.Z/</code>, and refuses when that
+folder exists. It has two more refusals: the built docs must mention the
+version being published (stale docs under a new version are the classic
+mistake), and a stable version needs real code coverage and static
+analysis pages, not placeholders (<code>ALLOW_PLACEHOLDER=yes</code>
+overrides). <code>tools/scripts/docs-versions.py</code> then updates
+<code>versions.json</code> and the root <code>index.html</code>, and
+says which version <code>latest/</code> must hold: the highest
+<em>stable</em> version by semantic version order, so a pre-release
+never moves it, and neither does a patch to an older line.
+<code>latest/</code> is refreshed from that version’s folder, and the
+result is committed as <code>Docs vX.Y.Z</code>. Pushes made with the
+workflow token still run GitHub’s built-in Pages deployment. The commit
+and push use the repository’s own git configuration, so CI credentials
+work the same way.</li>
 <li><strong>Settings, once:</strong> repository Settings, Pages, source
 “Deploy from a branch”, branch <code>gh-pages</code>, folder
 <code>/ (root)</code>. The <code>Deploy docs to GitHub   Pages</code>
 workflow file is deleted.</li>
 <li><strong>In <code>main</code>:</strong> <code>docs/site</code> is
-removed. <code>docs-publish.bash</code> and
-<code>docs-publish.mak</code> are replaced by
-<code>release-docs-publish</code>. The unversioned site that exists
-today stays up until the first versioned publish.</li>
-<li><strong>Old links.</strong> The Readme and the in-game Help link to
-the unversioned site (<code>.../craps/index.html</code>,
-<code>.../craps/user-guide/user-guide.html</code>). They move to
-versioned URLs (Decision D13). The bare unversioned paths stop working
-once the root becomes the version list; this is acceptable before 1.0
-and is why it is done before the first release.</li>
+removed (<code>git rm -r docs/site</code>, a separate commit because of
+its size). <code>docs-publish.bash</code> is gone and
+<code>docs-publish.mak</code> now holds the two targets above. The Pages
+workflow file is deleted, and <code>build.yml</code> no longer ignores
+<code>docs/site</code>. Until Phase E rewrites
+<code>shared-build.yml</code>, the existing Release workflow no longer
+publishes docs. The unversioned site that exists today stays up until
+the Pages source is switched, which is done after the first versioned
+publish so that the site is never empty.</li>
+<li><strong>Links</strong> (Decision D13, built). The Readme in the
+repository links to <code>.../craps/latest/...</code>, which is right
+for GitHub’s front page. The tarball’s copy is rewritten at packaging
+time to <code>.../craps/vX.Y.Z/...</code>, and
+<code>release-verify</code> fails if a <code>latest/</code> link is left
+in it. The in-game Help works out its address at run time from the
+build’s version: <code>HelpText::docsBaseUrl()</code> gives
+<code>v1.0.0/</code> for a release build and <code>latest/</code> for a
+development build (any version containing <code>+</code>). A pre-release
+such as <code>1.0.0-rc.12</code> makes the user guide link wider than
+the Help dialog, so Help then shows the docs front page and says to
+choose User Guide. The bare unversioned paths stop working once the root
+becomes the version list; this is acceptable before 1.0.</li>
 <li><strong>Version awareness inside the docs</strong> is added in two
-steps. First, each page’s sidebar gets an “All versions” link to the
-root. Later, optional: a Sphinx template that reads
-<code>versions.json</code> to show a version dropdown and a banner on
-old versions (“you are reading 1.0.0; the latest is 1.2.0”).</li>
+steps. First (built), each page’s sidebar gets an “All versions” link to
+the root, from <code>docs/src/templates/layout.html</code>. Later,
+optional: a Sphinx template that reads <code>versions.json</code> to
+show a version dropdown and a banner on old versions (“you are reading
+1.0.0; the latest is 1.2.0”).</li>
 <li><strong>Repository size.</strong> Pages content is generated, so
 history on <code>gh-pages</code> has no value. Start with ordinary
 commits (Decision D14). If the branch grows too large, a publish can
@@ -1083,7 +1109,7 @@ distributions.</td>
 </tr>
 <tr>
 <td>D</td>
-<td>Versioned docs: <code>release-docs</code>,
+<td><strong>Built.</strong> Versioned docs: <code>release-docs</code>,
 <code>release-docs-publish</code>, remove <code>docs/site</code>, retire
 the Pages workflow, change the Pages source, versioned Readme and Help
 links, “All versions” sidebar link.</td>
@@ -1214,14 +1240,14 @@ when the docs are clean.</td>
 <tr>
 <td>D13</td>
 <td>Which docs the Readme and in-game Help link to</td>
-<td><strong>Proposed:</strong> the versioned URL of the running release;
+<td><strong>Agreed:</strong> the versioned URL of the running release;
 <code>latest/</code> for development builds and the Readme.</td>
 </tr>
 <tr>
 <td>D14</td>
 <td>History of the <code>gh-pages</code> branch</td>
-<td><strong>Proposed:</strong> ordinary commits; squash later only if
-the size matters.</td>
+<td><strong>Agreed:</strong> ordinary commits; squash later only if the
+size matters.</td>
 </tr>
 </tbody>
 </table>

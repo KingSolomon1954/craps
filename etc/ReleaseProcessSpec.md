@@ -1,8 +1,8 @@
 # Royal Craps Release Process Specification
 
-Status: **Draft 0.3.2** (phases A, B and C built), for review and fine tuning. The Alpine/musl static
+Status: **Draft 0.3.3** (phases A to D built), for review and fine tuning. The Alpine/musl static
 build is proven by a spike (section 8); the rest is not built.
-Decisions D1 to D12 are agreed. D13 and D14 are proposed (section 16).
+Decisions D1 to D14 are agreed (section 16).
 When agreed, the stable parts move into the design doc and this file goes
 away, as with the Buddy Automation spec.
 
@@ -550,25 +550,48 @@ v1.0.0-rc.1/        pre-releases are published but do not move latest/
   produces them. They now live inside that version's folder. The
   preserve-and-restore logic in `docs-publish.bash` for coverage and static
   analysis goes away.
-* **Publish step** (`release-docs-publish`, CI or local): fetch `gh-pages`
-  into a worktree at `_build/gh-pages`, copy `_build/release/docs` to
-  `vX.Y.Z/`, refuse if that folder already exists, update `versions.json`
-  and the root `index.html` with a small script, copy to `latest/` unless
-  the version is a pre-release, commit as `Docs vX.Y.Z`, push. Pushes made
-  with the workflow token still run GitHub's built-in Pages deployment.
+* **Publish step** (built): `make release-docs-stage` and `make
+  release-docs-publish`, both running `tools/scripts/docs-publish-pages.bash`.
+  *Stage* is the dry run and *publish* is the same run plus the push.
+  The script adds a git worktree of `gh-pages` at `_build/gh-pages` (an orphan
+  branch the first time), copies `_build/site` to `vX.Y.Z/`, and refuses when
+  that folder exists. It has two more refusals: the built docs must mention
+  the version being published (stale docs under a new version are the classic
+  mistake), and a stable version needs real code coverage and static
+  analysis pages, not placeholders (`ALLOW_PLACEHOLDER=yes` overrides).
+  `tools/scripts/docs-versions.py` then updates `versions.json` and the
+  root `index.html`, and says which version `latest/` must hold: the highest
+  *stable* version by semantic version order, so a pre-release never moves
+  it, and neither does a patch to an older line. `latest/` is refreshed from
+  that version's folder, and the result is committed as `Docs vX.Y.Z`.
+  Pushes made with the workflow token still run GitHub's built-in Pages
+  deployment. The commit and push use the repository's own git
+  configuration, so CI credentials work the same way.
 * **Settings, once:** repository Settings, Pages, source "Deploy from a
   branch", branch `gh-pages`, folder `/ (root)`. The `Deploy docs to GitHub
   Pages` workflow file is deleted.
-* **In `main`:** `docs/site` is removed. `docs-publish.bash` and
-  `docs-publish.mak` are replaced by `release-docs-publish`. The unversioned
-  site that exists today stays up until the first versioned publish.
-* **Old links.** The Readme and the in-game Help link to the unversioned
-  site (`.../craps/index.html`, `.../craps/user-guide/user-guide.html`).
-  They move to versioned URLs (Decision D13). The bare unversioned paths stop
-  working once the root becomes the version list; this is acceptable before
-  1.0 and is why it is done before the first release.
-* **Version awareness inside the docs** is added in two steps. First, each
-  page's sidebar gets an "All versions" link to the root. Later, optional: a
+* **In `main`:** `docs/site` is removed (`git rm -r docs/site`, a
+  separate commit because of its size). `docs-publish.bash` is gone and
+  `docs-publish.mak` now holds the two targets above. The Pages workflow
+  file is deleted, and `build.yml` no longer ignores `docs/site`. Until
+  Phase E rewrites `shared-build.yml`, the existing Release workflow no
+  longer publishes docs. The unversioned site that exists today stays up
+  until the Pages source is switched, which is done after the first versioned
+  publish so that the site is never empty.
+* **Links** (Decision D13, built). The Readme in the repository links to
+  `.../craps/latest/...`, which is right for GitHub's front page. The
+  tarball's copy is rewritten at packaging time to `.../craps/vX.Y.Z/...`,
+  and `release-verify` fails if a `latest/` link is left in it. The in-game
+  Help works out its address at run time from the build's version:
+  `HelpText::docsBaseUrl()` gives `v1.0.0/` for a release build and
+  `latest/` for a development build (any version containing `+`). A
+  pre-release such as `1.0.0-rc.12` makes the user guide link wider than the
+  Help dialog, so Help then shows the docs front page and says to choose
+  User Guide. The bare unversioned paths stop working once the root becomes
+  the version list; this is acceptable before 1.0.
+* **Version awareness inside the docs** is added in two steps. First (built),
+  each page's sidebar gets an "All versions" link to the root, from
+  `docs/src/templates/layout.html`. Later, optional: a
   Sphinx template that reads `versions.json` to show a version dropdown and a
   banner on old versions ("you are reading 1.0.0; the latest is 1.2.0").
 * **Repository size.** Pages content is generated, so history on `gh-pages`
@@ -620,7 +643,7 @@ v1.0.0-rc.1/        pre-releases are published but do not move latest/
 | A | **Built.** Fix the defects in 12.1 that need no new design: body text, branch guard, `build.yml` paths. Make `release-check`. | Existing workflow no longer harms `main`. |
 | B | **Built.** Static build productionized: `release-build`, `release-build-static`, `release-try-distros`, git stamping (section 4), pinning by digest. The spike targets are gone. | `make release-build` yields a static binary and tests pass; dev builds show `X.Y.Z+N.gHASH`. |
 | C | Install rules, staging, packaging, notices generator, `release-verify` including the multi-distribution step. | A tarball passes verification locally on three other distributions. |
-| D | Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
+| D | **Built.** Versioned docs: `release-docs`, `release-docs-publish`, remove `docs/site`, retire the Pages workflow, change the Pages source, versioned Readme and Help links, "All versions" sidebar link. | A throw-away version `v0.0.0-test` publishes to `gh-pages` and shows in the list. |
 | E | Changelog (section 10), `bump-version.bash` levels (section 4), and the rewritten workflow with dry run and the publish order of 11.2. | A dry run on GitHub produces the artifact. |
 | F | Rehearsal: a real `v1.0.0-rc.1` pre-release, downloaded and played by hand from a clean account. | Checklist ticked. |
 | G | `v1.0.0`. | |
@@ -654,8 +677,8 @@ Later: `.deb` built with `dpkg-deb` from the same staging tree, an AppImage,
 | D10 | User guide in the tarball; man page | **Agreed:** neither. Help points to GitHub Pages. |
 | D11 | Keep `docs/site` checked in | **Reversed:** no checked-in site. Versioned docs on a `gh-pages` branch (section 12.2). |
 | D12 | Third-party notices: generate the tarball notices file from `docs/src/licenses`, or only link to the published page | **Agreed:** generate. Licenses pages done. |
-| D13 | Which docs the Readme and in-game Help link to | **Proposed:** the versioned URL of the running release; `latest/` for development builds and the Readme. |
-| D14 | History of the `gh-pages` branch | **Proposed:** ordinary commits; squash later only if the size matters. |
+| D13 | Which docs the Readme and in-game Help link to | **Agreed:** the versioned URL of the running release; `latest/` for development builds and the Readme. |
+| D14 | History of the `gh-pages` branch | **Agreed:** ordinary commits; squash later only if the size matters. |
 
 ## 17. Acceptance
 

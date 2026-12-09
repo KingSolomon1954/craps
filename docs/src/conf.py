@@ -64,6 +64,13 @@ html_static_path = ["static"]
 
 html_logo = "images/pub/logo1-102x102.png"
 
+# Every published version lives in its own folder under this address, with
+# a list of all of them at the root. The sidebar links to it
+# (templates/layout.html).
+html_context = {
+    "all_versions_url": "https://kingsolomon1954.github.io/craps/",
+}
+
 # ----------------------------------------------------------------
 #
 # Global substitutions

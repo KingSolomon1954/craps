@@ -104,7 +104,6 @@ release-check-offline:
 release: bump-version \
 	 update-changelog \
 	 docs \
-	 docs-publish \
 	 create-tarball \
 	 test-tarball
 

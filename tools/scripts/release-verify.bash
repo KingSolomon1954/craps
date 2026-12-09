@@ -108,6 +108,11 @@ fi
 badOwner=$(tar --numeric-owner -tvzf "$TARBALL" | awk '$2 != "0/0"' | head -3)
 [[ -z $badOwner ]] || fail "files not owned by 0/0: $badOwner"
 [[ -s $R/share/doc/royalcraps/THIRD-PARTY-NOTICES.txt ]] || fail "notices file is empty"
+if grep -q "/craps/latest/\|%2Fcraps%2Flatest%2F" "$R/share/doc/royalcraps/Readme.md"; then
+    fail "the packaged Readme still links to latest/ docs"
+elif ! grep -q "/craps/v$(cat "$R/version")/" "$R/share/doc/royalcraps/Readme.md"; then
+    fail "the packaged Readme does not link to this version's docs"
+fi
 cmp -s "$R/LICENSE" "$R/share/doc/royalcraps/LICENSE" || fail "the two LICENSE files differ"
 if [[ $nFail -eq 0 ]]; then pass "layout is as specified, nothing unexpected"; fi
 
@@ -126,8 +131,9 @@ else
     skip "readelf not installed"
 fi
 if command -v ldd > /dev/null; then
-    if ldd "$BIN" 2>&1 | grep -qi "not a dynamic executable"; then pass "ldd: not a dynamic executable"
-    else fail "ldd does not call it static: $(ldd "$BIN" 2>&1 | head -2)"; fi
+    lddOut=$(ldd "$BIN" 2>&1 || true)   # ldd exits 1 for a static file
+    if grep -qi "not a dynamic executable" <<< "$lddOut"; then pass "ldd: not a dynamic executable"
+    else fail "ldd does not call it static: $(head -2 <<< "$lddOut")"; fi
 fi
 
 # -----------------------------------------------------------------

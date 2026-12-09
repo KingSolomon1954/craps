@@ -57,6 +57,15 @@ cp "$REPO/version"                  "$STAGE/$TOP/version"
 cp "$REPO/tools/release/install.sh"   "$STAGE/$TOP/install.sh"
 cp "$REPO/tools/release/uninstall.sh" "$STAGE/$TOP/uninstall.sh"
 
+# The packaged Readme links to the docs of this version. The Readme in the
+# repository links to latest/, which is right for GitHub's front page.
+echo "== Readme links to v$VERSION docs"
+sed -i -e "s|/craps/latest/|/craps/v$VERSION/|g" \
+       -e "s|%2Fcraps%2Flatest%2F|%2Fcraps%2Fv$VERSION%2F|g" \
+    "$STAGE/$TOP/share/doc/royalcraps/Readme.md"
+grep -q "/craps/v$VERSION/" "$STAGE/$TOP/share/doc/royalcraps/Readme.md" || {
+    echo "Readme has no documentation links to rewrite" >&2; exit 1; }
+
 echo "== Third-party notices"
 mkdir -p "$STAGE/$TOP/share/doc/royalcraps"
 python3 "$SCRIPT_DIR/gen-notices.py" "$REPO/docs/src/licenses" "$VERSION" \

@@ -15,6 +15,18 @@
 
 using namespace Cui;
 
+namespace {
+
+// Documentation address of the running build: its own version's folder
+// for a release, "latest/" for a development build.
+std::string
+docsUrl()
+{
+    return HelpText::docsBaseUrl(Gbl::pBuildInfo->describe());
+}
+
+} // namespace
+
 //----------------------------------------------------------------
 
 MenuHelp::MenuHelp()
@@ -156,7 +168,7 @@ MenuHelp::doKeys()
 void
 MenuHelp::doUserGuide()
 {
-    showText("User Guide", HelpText::userGuide());
+    showText("User Guide", HelpText::userGuide(docsUrl()));
 }
 
 //----------------------------------------------------------------
@@ -164,7 +176,7 @@ MenuHelp::doUserGuide()
 void
 MenuHelp::doAbout()
 {
-    showText("About", HelpText::about(Gbl::pBuildInfo->shortInfo()));
+    showText("About", HelpText::about(Gbl::pBuildInfo->shortInfo(), docsUrl()));
 }
 
 //----------------------------------------------------------------
