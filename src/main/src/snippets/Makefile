@@ -44,18 +44,18 @@ run-royalcraps:  # Execute on container
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 -e TERM=$$TERM \
 	    gcc14-tools bin/royalcraps \
 	    --sys-config-dir /work/craps/assets/ \
-	    --usr-config-dir /work/craps/_build/local/share/royalcraps \
-	    --usr-data-dir   /work/craps/_build/local/share/royalcraps \
-	    --usr-state-dir  /work/craps/_build/local/state/royalcraps \
+	    --usr-config-dir /work/craps/_run/local/share/royalcraps \
+	    --usr-data-dir   /work/craps/_run/local/share/royalcraps \
+	    --usr-state-dir  /work/craps/_run/local/state/royalcraps \
 	    --debug --trace
 
 run-royalcraps-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
 	_build/debug/bin/royalcraps \
 	    --sys-config-dir  assets/ \
-	    --usr-config-dir _build/local/share/royalcraps \
-	    --usr-data-dir   _build/local/share/royalcraps \
-	    --usr-state-dir  _build/local/state/royalcraps \
+	    --usr-config-dir _run/local/share/royalcraps \
+	    --usr-data-dir   _run/local/share/royalcraps \
+	    --usr-state-dir  _run/local/state/royalcraps \
 	    --debug --trace
 
 run-royalcraps-as-if-fresh-install:  # Execute on container
