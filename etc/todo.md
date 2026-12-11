@@ -16,6 +16,8 @@
 
 ### Is there a stat for average distance for a bet's decision?
 
+### Address the TODOs in the code base
+
 ## Done
 
 (Done) Remove unused UslEvaluateBetFailed

@@ -1,7 +1,10 @@
 # Typical workspace files
 .vscode
 _build
+_run
 Readme.html
+royal-craps-full.tar.gz
+etc/Enhancements.html
 *~
 \#*\#
 .#*

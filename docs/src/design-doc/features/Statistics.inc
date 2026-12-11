@@ -125,7 +125,8 @@ Statistics Screens For A Table
        Seven, Any 7 or 11, C & E, Horn and World. The columns are bets
        decided, won, lost, win percent, money wagered, net result, the part
        of the net that came from odds, and the average rolls a bet stayed
-       up. A last row totals all bets. Below the ledger, the biggest bet,
+       up, for all decided bets, for the winners and for the losers. A
+       last row totals all bets. Below the ledger, the biggest bet,
        win, loss and bet that stayed up, and the most bets and money on the
        table, won, lost and kept in one roll. The kinds of bet fit on one
        screen, so nothing scrolls. The table's ledger counts the bets of every
