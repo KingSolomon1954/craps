@@ -12,10 +12,14 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### PlayerOperations.h needs separators
+### Readme.md needs a couple more sample Table screen shots
+
+### Is there a stat for average distance for a bet's decision?
 
 ## Done
 
+(Done) Remove unused UslEvaluateBetFailed
+(Done) PlayerOperations.h needs separators
 (Done) Installation section updated in Readme.md\
 (Done) Baselined YAML files, added a file format key\
 (Done) Implement a Timed Roll option - not going to implement\

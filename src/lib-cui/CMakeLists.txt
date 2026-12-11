@@ -67,7 +67,6 @@ add_library(cui STATIC
     src/panels/WindowTitleBar.cpp
     src/screens/ScreenCrapsTable.cpp
     src/screens/ScreenStats.cpp
-#   src/menus/MenuPlaceBet.cpp
 )
 
 target_include_directories(cui

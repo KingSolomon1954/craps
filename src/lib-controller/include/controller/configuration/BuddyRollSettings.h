@@ -10,8 +10,10 @@
 
 namespace Ctrl {
 
-/// How buddies roll the dice for themselves. From config.yaml, section
-/// "buddies". Out-of-range values are replaced by the default.
+/// @brief How buddies roll the dice for themselves
+//
+/// From config.yaml, section
+/// ". Out-of-range values are replaced by the default.
 struct BuddyRollSettings
 {
     bool   automation  = true;    ///< Buddy shooters roll by themselves

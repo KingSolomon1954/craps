@@ -58,10 +58,13 @@ constexpr int GraphBarWidth = 20;
 constexpr int GraphCountEnd = 31;    ///< Last column of the count
 constexpr int GraphShareEnd = 38;
 constexpr int GraphExpEnd   = 45;
+
 } // namespace StatsLayout
 
-/// One line of a statistics screen: blank, a heading, a note, one or two
-/// pairs side by side, cells at columns, or one or two bars side by side.
+/// @brief One line of a statistics screen
+///
+/// A blank, a heading, a note, one or two pairs side by side, cells at
+/// columns, or one or two bars side by side.
 struct StatsLine
 {
     enum class Kind { Blank, Heading, Note, Pairs, Cells, Bars };
@@ -79,11 +82,14 @@ struct StatsLine
 };
 
 /*-----------------------------------------------------------*//**
+
 @class StatsLines
+
 @brief The content of one statistics screen, as lines.
 
 Built by the functions in StatsReports and drawn by ScreenStats. It has no
 ncurses, so the numbers on a screen can be tested.
+
 */
 class StatsLines
 {
@@ -136,4 +142,5 @@ private:
 };
 
 } // namespace Cui
+
 //----------------------------------------------------------------

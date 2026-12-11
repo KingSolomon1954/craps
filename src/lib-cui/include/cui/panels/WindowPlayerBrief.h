@@ -15,7 +15,8 @@
 namespace Cui
 {
 
-    class WindowPlayerBrief : PanelBase
+/// Window showing abbreviated Player information
+class WindowPlayerBrief : PanelBase
 {
 public:
     /// @name Lifecycle

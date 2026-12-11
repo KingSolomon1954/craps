@@ -11,6 +11,8 @@
 
 namespace Ctrl {
 
+/// @brief Random numbers for buddy decisions and roll timing.
+///    
 /// Random numbers for buddy decisions and roll timing. Kept apart from
 /// the dice so that buddy behavior never touches the rolls, and seedable
 /// so that tests are repeatable.

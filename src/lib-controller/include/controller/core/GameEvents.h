@@ -87,7 +87,6 @@ enum class EventType
 
     UslBetMade,
     UslBetResolved,
-    UslBetEvaluationFailed,
     UslBetRemoved,
     UslBetChanged,
     UslUserPlayerSwitched,
@@ -170,6 +169,7 @@ struct GameEvent
 //
 //----------------------------------------------------------------
 
+/// The Table is now open for betting
 struct UslBettingOpened : public GameEvent
 {
     UslBettingOpened()
@@ -179,8 +179,10 @@ struct UslBettingOpened : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The countdown for a buddy shooter's roll. The View counts down on its
-/// own from remainingMs, so only changes are announced.
+/// @brief Countdown timer for buddy rolls
+///
+/// The countdown for a buddy shooter's roll. The View counts down on
+/// its own from remainingMs, so only changes are announced.
 struct UslAutoRollTimer : public GameEvent
 {
     enum class What
@@ -201,6 +203,7 @@ struct UslAutoRollTimer : public GameEvent
 
 //----------------------------------------------------------------
 
+/// The Table is now closed for betting
 struct UslBettingClosed : public GameEvent
 {
     UslBettingClosed()
@@ -210,6 +213,7 @@ struct UslBettingClosed : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Dice have started rolling
 struct UslDiceThrowStart : public GameEvent
 {
     unsigned rollCount = 0;
@@ -220,6 +224,7 @@ struct UslDiceThrowStart : public GameEvent
 
 //----------------------------------------------------------------
 
+/// There is a new dice value
 struct UslDiceNewValue : public GameEvent
 {
     unsigned rollCount = 0;
@@ -234,6 +239,7 @@ struct UslDiceNewValue : public GameEvent
 
 //----------------------------------------------------------------
 
+/// The Table has started adjudicating bets
 struct UslResolveBetsStart : public GameEvent
 {
     UslResolveBetsStart()
@@ -243,6 +249,7 @@ struct UslResolveBetsStart : public GameEvent
 
 //----------------------------------------------------------------
 
+/// The Table has finished adjudicating bets
 struct UslResolveBetsEnd : public GameEvent
 {
     UslResolveBetsEnd()
@@ -252,6 +259,7 @@ struct UslResolveBetsEnd : public GameEvent
 
 //----------------------------------------------------------------
 
+/// A point has been established
 struct UslPointEstablished : public GameEvent
 {
     unsigned point = 0;
@@ -262,6 +270,7 @@ struct UslPointEstablished : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Seven out
 struct UslSevenOut : public GameEvent
 {
     UslSevenOut()
@@ -271,6 +280,7 @@ struct UslSevenOut : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Pass line winner
 struct UslPassLineWinner : public GameEvent
 {
     UslPassLineWinner()
@@ -280,6 +290,7 @@ struct UslPassLineWinner : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Dice have moved to the next shooter
 struct UslNewShooter : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -291,6 +302,7 @@ struct UslNewShooter : public GameEvent
 
 //----------------------------------------------------------------
 
+/// A bet has been accepted on the Table
 struct UslBetMade : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -307,20 +319,7 @@ struct UslBetMade : public GameEvent
 
 //----------------------------------------------------------------
 
-struct UslBetEvaluationFailed : public GameEvent
-{
-    Craps::PlayerId playerId;
-    Craps::BetId    betId;
-    BetName         betName = BetName::Invalid;
-    std::string     description;
-
-    UslBetEvaluationFailed()
-        : GameEvent{EventSource::Model, EventType::UslBetEvaluationFailed}
-    {}
-};
-
-//----------------------------------------------------------------
-
+/// A bet has been removed from the Table
 struct UslBetRemoved : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -334,6 +333,7 @@ struct UslBetRemoved : public GameEvent
 
 //----------------------------------------------------------------
 
+/// A bet has changed on the Table
 struct UslBetChanged : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -350,6 +350,7 @@ struct UslBetChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// A single bet has been resolved
 struct UslBetResolved : public GameEvent
 {
     Craps::PlayerId playerId;                          ///< Player ID
@@ -367,6 +368,7 @@ struct UslBetResolved : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Number of bets on the Table have changed
 struct UslTableBetsChanged : public GameEvent
 {
     unsigned   numBetsOnTable;
@@ -379,6 +381,7 @@ struct UslTableBetsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Table stats have changed
 struct UslTableSessionStatsChanged : public GameEvent
 {
     unsigned numBetsWon;
@@ -391,6 +394,7 @@ struct UslTableSessionStatsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Table stats for Last Roll have changed
 struct UslTableLastRollStatsChanged : public GameEvent
 {
     Craps::LastRollStats stats;
@@ -402,6 +406,7 @@ struct UslTableLastRollStatsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Amount of money on the Table has changed
 struct UslTableBalanceChanged : public GameEvent
 {
     Gen::Money balance;          // how much left in bank
@@ -414,6 +419,7 @@ struct UslTableBalanceChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Bets for Player has changed
 struct UslPlayerBetsChanged : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -427,6 +433,7 @@ struct UslPlayerBetsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Player stats have changed for this session
 struct UslPlayerSessionStatsChanged : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -440,6 +447,7 @@ struct UslPlayerSessionStatsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Last roll stats for Player have changed
 struct UslPlayerLastRollStatsChanged : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -452,6 +460,7 @@ struct UslPlayerLastRollStatsChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Balance for Player has changed
 struct UslPlayerBalanceChanged : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -465,6 +474,7 @@ struct UslPlayerBalanceChanged : public GameEvent
 
 //----------------------------------------------------------------
 
+/// New Player has joined the table
 struct UslPlayerJoinedTable : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -476,6 +486,7 @@ struct UslPlayerJoinedTable : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Player has left the table
 struct UslPlayerLeftTable : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -491,6 +502,7 @@ struct UslPlayerLeftTable : public GameEvent
 //
 //----------------------------------------------------------------
 
+/// Player wants to make a bet
 struct ReqMakeBet : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -505,7 +517,9 @@ struct ReqMakeBet : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqMakeBet. A player has one bet per spot, so asking for a
+/// @brief Answer to ReqMakeBet
+///
+/// A player has one bet per spot, so asking for a
 /// bet the player already has changes that bet's amount instead of
 /// making a second one. Then changed is true, previousAmount is what it
 /// was, and betId is the existing bet.
@@ -525,7 +539,7 @@ struct RspMakeBet : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The person wants to play as a different player.
+/// The person wants to play as a different player
 struct ReqSwitchPlayer : public GameEvent
 {
     Craps::PlayerId playerId;   ///< The player to become the user player
@@ -537,7 +551,9 @@ struct ReqSwitchPlayer : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqSwitchPlayer. If not switched, the user player is
+/// @brief Answer to ReqSwitchPlayer
+///
+/// If not switched, the user player is
 /// unchanged and still at the table, and error says why.
 struct RspSwitchPlayer : public GameEvent
 {
@@ -553,6 +569,8 @@ struct RspSwitchPlayer : public GameEvent
 
 //----------------------------------------------------------------
 
+/// @brief Move the user player to another table
+///
 /// Ask to move the user player, and the buddies who follow, to another
 /// table. Betting must be open. Bets on the table come down and the money
 /// is returned. The answer is RspSwitchTable.
@@ -568,7 +586,9 @@ struct ReqSwitchTable : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqSwitchTable. If not switched, the table, the players and
+/// @brief Answer to ReqSwitchTable.
+///
+/// If not switched, the table, the players and
 /// their bets are as they were, and error says why.
 struct RspSwitchTable : public GameEvent
 {
@@ -588,7 +608,9 @@ struct RspSwitchTable : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The table changed. Sent after RspSwitchTable, only when the switch
+/// @brief The table changed
+///
+/// Sent after RspSwitchTable, only when the switch
 /// happened. Everything the View shows about the table, its players and
 /// the bets is stale.
 struct UslTableSwitched : public GameEvent
@@ -603,8 +625,10 @@ struct UslTableSwitched : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Change what the buddies do when the user player changes tables. It is
-/// kept with the user player. No response.
+/// @brief Set buddies to follow during switch table
+///
+/// Change what the buddies do when the user player changes tables. 
+/// It is kept with the user player. No response.
 struct ReqSetBuddyFollow : public GameEvent
 {
     BuddyFollow value = BuddyFollow::Follow;
@@ -616,7 +640,9 @@ struct ReqSetBuddyFollow : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The user player changed. Sent after RspSwitchPlayer, only when the
+/// @brief The user player changed
+///
+/// Sent after RspSwitchPlayer, only when the
 /// switch happened. Everything the View shows about the user is stale.
 struct UslUserPlayerSwitched : public GameEvent
 {
@@ -642,6 +668,8 @@ enum class PlayerAction
     BuddyWatches   ///< buddy playerId stops betting, stays at the table
 };
 
+/// @brief Manager Players at the a table
+///
 /// The person wants to change the roster of players or who is at the
 /// table. Answered by RspManagePlayer.
 struct ReqManagePlayer : public GameEvent
@@ -658,7 +686,9 @@ struct ReqManagePlayer : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqManagePlayer. If not ok, nothing changed and error says
+/// @brief Answer to ReqManagePlayer
+///
+/// If not ok, nothing changed and error says
 /// why. For Create, playerId is the new player.
 struct RspManagePlayer : public GameEvent
 {
@@ -675,7 +705,9 @@ struct RspManagePlayer : public GameEvent
 
 //----------------------------------------------------------------
 
-/// A player's name changed. Names the View has kept are stale.
+/// @brief Player's name has changed
+///
+/// Names already used by the View are stale.
 struct UslPlayerRenamed : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -688,6 +720,7 @@ struct UslPlayerRenamed : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Make an Odds Bet
 struct ReqOddsBet : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -703,6 +736,7 @@ struct ReqOddsBet : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Answer to Make an Odds Bet
 struct RspOddsBet : public GameEvent
 {
     bool            accepted = false;
@@ -717,7 +751,9 @@ struct RspOddsBet : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Change how the dice roll animation plays, for the rest of this game.
+/// @brief Change speed of dice roll animation
+///
+/// This affects the rest of this game.
 /// The choice is remembered at quit. No response.
 struct ReqSetAnimationSpeed : public GameEvent
 {
@@ -730,7 +766,9 @@ struct ReqSetAnimationSpeed : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Change how the roll history is shown, for the rest of this game.
+/// @brief Change how the roll history is shown
+///
+/// This affects the rest of this game.
 /// The choice is remembered at quit. The answer is
 /// UslRollHistoryFormatChanged.
 struct ReqSetRollHistoryFormat : public GameEvent
@@ -744,7 +782,10 @@ struct ReqSetRollHistoryFormat : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The roll history format is now as given. The View redraws.
+/// @brief The roll history format has changed
+///
+/// The roll history format has changed is now as given.
+/// The View redraws.
 struct UslRollHistoryFormatChanged : public GameEvent
 {
     RollHistoryFormat format = RollHistoryFormat::Spaced;
@@ -756,8 +797,9 @@ struct UslRollHistoryFormatChanged : public GameEvent
 
 //----------------------------------------------------------------
 
-/// A streak beat the session or all-time record, or ended after doing
-/// so. See Craps::RecordWatch.
+/// @brief A streak beat the session or all-time record
+///
+/// That or it ended after doing so.  See Craps::RecordWatch.
 struct UslRecordBroken : public GameEvent
 {
     Craps::RecordKind  kind   = Craps::RecordKind::NumberRun;
@@ -774,7 +816,9 @@ struct UslRecordBroken : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Something worth telling the player, for the View's Message Area.
+/// @brief Something worth telling the player
+///
+/// Shown in the View's Message Area.
 /// Sent for things only the Controller knows (buddy activity,
 /// records). Not for errors or logging.
 struct UslGameMessage : public GameEvent
@@ -788,7 +832,9 @@ struct UslGameMessage : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Take a bet off the table. Funds (contract and odds) return to the player.
+/// @brief Take a bet off the table
+///
+/// Funds (contract and odds) return to the player.
 struct ReqRemoveBet : public GameEvent
 {
     Craps::PlayerId playerId;
@@ -804,7 +850,9 @@ struct ReqRemoveBet : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqRemoveBet. When accepted, betName/pivot say what was
+/// @brief Answer to ReqRemoveBet
+///
+/// When accepted, betName/pivot say what was
 /// removed and returned is the money that went back to the player.
 struct RspRemoveBet : public GameEvent
 {
@@ -823,6 +871,8 @@ struct RspRemoveBet : public GameEvent
 
 //----------------------------------------------------------------
 
+/// @brief Undo the last bet
+///
 /// Take back the player's most recent bet change since the last roll.
 struct ReqUndoBet : public GameEvent
 {
@@ -835,9 +885,11 @@ struct ReqUndoBet : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqUndoBet. When accepted, description says what was done,
-/// e.g. "Took down your $10 Place 6 bet". Otherwise error says why, such
-/// as nothing to undo or betting being closed.
+/// @brief Answer to ReqUndoBet
+///
+/// When accepted, description says what was done,
+/// e.g. "Took down your $10 Place 6 bet". Otherwise error says why, 
+/// such as nothing to undo or betting being closed.
 struct RspUndoBet : public GameEvent
 {
     bool            accepted = false;
@@ -852,6 +904,8 @@ struct RspUndoBet : public GameEvent
 
 //----------------------------------------------------------------
 
+/// @brief Apply a QuickBet
+///
 /// Apply the named QuickBets entry for a player. Always answers with
 /// RspApplyQuickBets. The bet and balance events follow as for any bet.
 struct ReqApplyQuickBets : public GameEvent
@@ -866,7 +920,9 @@ struct ReqApplyQuickBets : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqApplyQuickBets. accepted means the entry was applied, even
+/// @brief Answer to ReqApplyQuickBets
+///
+/// Accepted means the entry was applied, even
 /// if some of its bets were skipped; see the counts. Otherwise error says
 /// why nothing was tried, such as betting being closed or no such entry.
 struct RspApplyQuickBets : public GameEvent
@@ -889,7 +945,9 @@ struct RspApplyQuickBets : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Change the player's QuickBets. Always answers with RspEditQuickBets.
+/// @brief Change the player's QuickBets
+///
+/// Always answers with RspEditQuickBets.
 ///
 /// | Action    | Uses                                                    |
 /// | --------- | ------------------------------------------------------- |
@@ -918,9 +976,11 @@ struct ReqEditQuickBets : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqEditQuickBets. When accepted, message says what was done,
-/// e.g. Added Place 6 $24 to "Place Hi". Otherwise error says why not.
-/// Changes are kept in the player's prefs and saved with the players.
+/// @brief Answer to ReqEditQuickBets
+///
+/// When accepted, message says what was done, e.g. Added Place 6 $24 to
+/// "Place Hi". Otherwise error says why not.  Changes are kept in the
+/// player's prefs and saved with the players.
 struct RspEditQuickBets : public GameEvent
 {
     bool            accepted = false;
@@ -936,8 +996,9 @@ struct RspEditQuickBets : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Change the player's AutoOdds settings. Always answers with
-/// RspEditAutoOdds. Nothing here touches the table.
+/// @brief Change the player's AutoOdds
+///
+/// Always answers with RspEditAutoOdds. Nothing here touches the table.
 ///
 /// | Action     | Uses                                                   |
 /// | ---------- | ------------------------------------------------------ |
@@ -966,7 +1027,9 @@ struct ReqEditAutoOdds : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqEditAutoOdds. When accepted, message says what was done,
+/// @brief Answer to ReqEditAutoOdds
+///
+/// When accepted, message says what was done,
 /// e.g. "AutoOdds for PassLine 6: set to 5x". Otherwise error says why not.
 /// Changes are kept in the player's prefs and saved with the players.
 struct RspEditAutoOdds : public GameEvent
@@ -983,6 +1046,8 @@ struct RspEditAutoOdds : public GameEvent
 
 //----------------------------------------------------------------
 
+/// @brief Auto Odds have been applied
+///
 /// Sent after betting reopens when AutoOdds put odds on, or wanted to and
 /// could not. The odds bets themselves are announced by the usual bet
 /// events. headline is e.g. "AutoOdds: 2 placed", skippedDetail has one
@@ -1002,7 +1067,9 @@ struct UslAutoOddsApplied : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Turn bets off or on. Always answers with RspSetBetFlags. Betting must
+/// @brief Turn bets off or on
+///
+/// Always answers with RspSetBetFlags. Betting must
 /// be open.
 ///
 /// scope says which bets: Bet is the one named by betId, the others are
@@ -1022,10 +1089,12 @@ struct ReqSetBetFlags : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Answer to ReqSetBetFlags. When accepted, message says what was done,
-/// e.g. "Odds bets set to Not-Working: 2 changed"; changed and unchanged
-/// count the bets, unchanged being those that already had that state.
-/// Otherwise error says why not. A change is one undo step.
+/// @brief Answer to ReqSetBetFlags
+///
+/// When accepted, message says what was done, e.g. "Odds bets set to
+/// Not-Working: 2 changed"; changed and unchanged count the bets,
+/// unchanged being those that already had that state.  Otherwise error
+/// says why not. A change is one undo step.
 struct RspSetBetFlags : public GameEvent
 {
     bool            accepted = false;
@@ -1042,6 +1111,7 @@ struct RspSetBetFlags : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Roll dice
 struct ReqRollDice : public GameEvent
 {
     ReqRollDice()
@@ -1051,6 +1121,8 @@ struct ReqRollDice : public GameEvent
 
 //----------------------------------------------------------------
 
+/// @brief The View is at rest (animation has finished)
+///
 /// The View shows the table at rest: the dice have landed and the results
 /// are on the screen, or the game has just started. A buddy shooter's
 /// countdown starts here.
@@ -1069,6 +1141,8 @@ enum class PauseKind
     User        ///< The person chose Pause on the Control menu
 };
 
+/// @brief Change Buddy roll settings
+///
 /// The person changed the buddy roll settings for the rest of this game.
 /// No response.
 struct ReqSetBuddyRollSettings : public GameEvent
@@ -1082,8 +1156,10 @@ struct ReqSetBuddyRollSettings : public GameEvent
 
 //----------------------------------------------------------------
 
-/// Holds or releases a buddy shooter's countdown. The two kinds are
-/// independent: automatic rolling goes on only when neither is set.
+/// @brief Holds or releases a buddy shooter's countdown timer
+///
+/// The two kinds are independent: automatic rolling goes on only when
+/// neither is set.
 struct ReqSetPaused : public GameEvent
 {
     PauseKind kind   = PauseKind::Surface;
@@ -1096,7 +1172,10 @@ struct ReqSetPaused : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The person did something: pressed a key. Resets the idle clock.
+/// @brief The person did something at the UI
+///
+/// This means the person is still around.
+/// For example: pressed a key. Use to reset the idle clock.
 struct ReqUserActive : public GameEvent
 {
     ReqUserActive()
@@ -1106,8 +1185,10 @@ struct ReqUserActive : public GameEvent
 
 //----------------------------------------------------------------
 
-/// The countdown for a buddy's roll has run out. Sent by the timer so that
-/// the roll itself is done on the event thread.
+/// @brief The Buddy's roll timer expired
+///
+/// The countdown for a buddy's roll has run out. Sent by the timer so
+/// that the roll itself is performed on the event thread.
 struct ReqAutoRollDue : public GameEvent
 {
     ReqAutoRollDue()
@@ -1117,6 +1198,7 @@ struct ReqAutoRollDue : public GameEvent
 
 //----------------------------------------------------------------
 
+/// Terminate the program
 struct ReqTerminate : public GameEvent
 {
     ReqTerminate()

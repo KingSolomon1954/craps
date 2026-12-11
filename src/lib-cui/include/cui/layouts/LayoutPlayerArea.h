@@ -10,6 +10,7 @@
 
 namespace Cui {
     
+/// Layout for All Players window
 struct LayoutAllPlayers
 {
     // These are screen 0,0 coordinates, for external borders
@@ -18,6 +19,7 @@ struct LayoutAllPlayers
     static constexpr int col3 = 48;
 };
 
+/// Layout for One Player window
 struct LayoutOnePlayer
 {
     // These are screen 0,0 coordinates, for external borders

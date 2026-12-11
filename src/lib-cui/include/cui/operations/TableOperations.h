@@ -13,7 +13,9 @@
 
 namespace Cui {
 
-/// Show the tables, the one you are at marked "(current)". Nothing is sent.
+/// @brief Show the tables
+///
+/// The table you are at is marked "(current)". Nothing is sent.
 class ListTablesOperation : public Operation
 {
 public:
@@ -22,8 +24,9 @@ public:
                 Craps::BetId betId, std::size_t tag) override;
 };
 
-/// Switch to another table:
+/// @brief Switch to another table:
 ///
+/// Switch to another table:
 ///   pick a table
 ///   [confirm, if bets are on the table: they are returned]
 ///   [ask if the buddies go along, if the Configure setting says to ask

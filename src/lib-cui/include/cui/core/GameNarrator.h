@@ -17,7 +17,8 @@
 
 namespace Cui {
 
-/// What the narrator needs to know about the people at the table.
+/// @brief What the narrator needs to know about the people at the table
+//
 /// Separate so tests can supply their own.
 class NarratorRoster
 {

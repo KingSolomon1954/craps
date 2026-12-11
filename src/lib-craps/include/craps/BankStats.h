@@ -14,6 +14,7 @@ namespace Craps {
 
 //----------------------------------------------------------------
 
+/// Statistics for tracking bank activity
 class BankStats
 {
 public:

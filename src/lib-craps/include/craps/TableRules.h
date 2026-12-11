@@ -13,6 +13,7 @@
 
 namespace Craps {
 
+/// Limits for a bet amount
 struct BetAmountLimits
 {
     Gen::Money minimum = 0;
@@ -22,7 +23,7 @@ struct BetAmountLimits
 };
 
 /**
- * Rules governing wagers, odds, payouts, and commissions at a craps table.
+ * @brief Rules governing wagers, odds, payouts, and commissions
  *
  * This is a value object owned by CrapsTable.  It deliberately contains no
  * table state (players, bets, point, or bankroll); those are evaluated by

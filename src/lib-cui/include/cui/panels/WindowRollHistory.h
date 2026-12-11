@@ -14,7 +14,8 @@
 namespace Cui
 {
 
-    class WindowRollHistory : PanelBase
+/// Display history of dice rolls
+class WindowRollHistory : PanelBase
 {
 public:
     /// @name Lifecycle

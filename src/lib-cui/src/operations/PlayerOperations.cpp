@@ -32,7 +32,6 @@ bool otherUserPlayer(const Info& p) { return isUserKind(p) && !p.isUser; }
 //
 // Show Players
 //
-
 void
 ShowPlayersOperation::start()
 {
@@ -70,7 +69,6 @@ ShowPlayersOperation::onPick(bool, const Craps::PlayerId&, Craps::BetId,
 //
 // What the operations that manage players share
 //
-
 void
 PlayerOperation::sendManage(Ctrl::PlayerAction action,
                             const Craps::PlayerId& id,
@@ -199,7 +197,6 @@ PlayerOperation::askName(const std::string& title, const std::string& initial,
 //
 // Operations that pick a player
 //
-
 void
 PickPlayerOperation::start()
 {
@@ -252,6 +249,8 @@ SwitchPlayerOperation::wants(const Info& p) const
 {
     return otherUserPlayer(p);
 }
+
+//----------------------------------------------------------------
 
 std::string
 SwitchPlayerOperation::noteFor(const Info& p) const
@@ -329,12 +328,13 @@ SwitchPlayerOperation::onRspSwitchPlayer(const Ctrl::RspSwitchPlayer& rsp)
 //
 // Delete Player
 //
-
 bool
 DeletePlayerOperation::wants(const Info& p) const
 {
     return otherUserPlayer(p);
 }
+
+//----------------------------------------------------------------
 
 std::string
 DeletePlayerOperation::noteFor(const Info& p) const
@@ -389,12 +389,13 @@ DeletePlayerOperation::onManaged(const Ctrl::RspManagePlayer&)
 //
 // Buddy Joins, Buddy Leaves
 //
-
 bool
 BuddyJoinsOperation::wants(const Info& p) const
 {
     return isBuddyKind(p) && !p.atTable;
 }
+
+//----------------------------------------------------------------
 
 std::string
 BuddyJoinsOperation::noteFor(const Info& p) const
@@ -402,12 +403,16 @@ BuddyJoinsOperation::noteFor(const Info& p) const
     return buddyNote(p);
 }
 
+//----------------------------------------------------------------
+
 void
 BuddyJoinsOperation::showNothingToPick()
 {
     showNotice("No buddy to add",
                "All of the buddy players are already at the table.");
 }
+
+//----------------------------------------------------------------
 
 void
 BuddyJoinsOperation::onPicked()
@@ -423,11 +428,15 @@ BuddyLeavesOperation::wants(const Info& p) const
     return isBuddyKind(p) && p.atTable;
 }
 
+//----------------------------------------------------------------
+
 std::string
 BuddyLeavesOperation::noteFor(const Info& p) const
 {
     return buddyNote(p);
 }
+
+//----------------------------------------------------------------
 
 void
 BuddyLeavesOperation::showNothingToPick()
@@ -435,6 +444,8 @@ BuddyLeavesOperation::showNothingToPick()
     showNotice("No buddy at the table",
                "None of the buddy players are at the table.");
 }
+
+//----------------------------------------------------------------
 
 void
 BuddyLeavesOperation::onPicked()
@@ -450,11 +461,15 @@ BuddyPlaysOperation::wants(const Info& p) const
     return isBuddyKind(p) && p.atTable;
 }
 
+//----------------------------------------------------------------
+
 std::string
 BuddyPlaysOperation::noteFor(const Info& p) const
 {
     return p.playing ? "(playing)" : "(watching)";
 }
+
+//----------------------------------------------------------------
 
 void
 BuddyPlaysOperation::showNothingToPick()
@@ -462,6 +477,8 @@ BuddyPlaysOperation::showNothingToPick()
     showNotice("No buddy at the table",
                "None of the buddy players are at the table.");
 }
+
+//----------------------------------------------------------------
 
 void
 BuddyPlaysOperation::onPicked()
@@ -480,7 +497,6 @@ BuddyPlaysOperation::onPicked()
 //
 // Rename Player
 //
-
 void
 RenamePlayerOperation::start()
 {
@@ -513,7 +529,6 @@ RenamePlayerOperation::onText(bool accepted, const std::string& text)
 //
 // Create Player
 //
-
 void
 CreatePlayerOperation::start()
 {

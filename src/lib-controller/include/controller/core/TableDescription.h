@@ -23,7 +23,7 @@ struct TableDescription
 
 /*-----------------------------------------------------------*//**
 
-@struct TableDescriptions
+@struct TableDescription
 
 @brief description of a Craps Table
 

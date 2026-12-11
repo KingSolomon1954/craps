@@ -16,6 +16,7 @@
 
 namespace Craps {
 
+/// Statistics for a bet
 struct BetStat
 {
     unsigned count       = 0;
@@ -31,6 +32,7 @@ struct BetStat
     bool operator==(const BetStat&) const = default;  // Only generates ==
 };
 
+/// Statistics for the result of bets of a type
 struct BetOutcomeStats
 {
     BetStat wins;
@@ -42,6 +44,7 @@ struct BetOutcomeStats
     bool operator==(const BetOutcomeStats&) const = default;
 };
 
+/// Statistics for the number of bet of a type
 struct NumBets
 {
     unsigned current = 0;
@@ -54,6 +57,7 @@ struct NumBets
     bool operator==(const NumBets&) const = default;  // Only generates ==
 };
 
+/// Statistics for the dollar amount of bets of a type
 struct AmtBets
 {
     Gen::Money current = 0;
@@ -88,7 +92,7 @@ enum class BetScope { ComeOut, Points, All };
 //
 enum class RollOutcome { EntireLoss, PartialWin, BreakEven, CleanWin };
 
-// Hardway losses split by what ended the bet.
+/// Hardway losses split by what ended the bet.
 struct HardwayLosses
 {
     BetStat easy;    // Rolled the number the easy way
@@ -97,6 +101,7 @@ struct HardwayLosses
 
 //----------------------------------------------------------------
 
+/// Collection of statistics for a bet type
 class BetStats
 {
 public:

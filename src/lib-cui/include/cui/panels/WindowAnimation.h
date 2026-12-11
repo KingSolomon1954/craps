@@ -19,7 +19,8 @@
 namespace Cui
 {
 
-    class WindowAnimation : PanelBase
+/// Animation window for dice rolls    
+class WindowAnimation : PanelBase
 {
 public:
     /// @name Lifecycle

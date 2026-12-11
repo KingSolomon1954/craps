@@ -246,8 +246,8 @@ TEST_CASE_FIXTURE(CrapsTableFixture, "CrapsTable:bet evaluation failure is propa
     REQUIRE(p1->joinTable(t));
     REQUIRE(p1->testMakeBet(BetName::Field, 10, 0));
 
-    // Point 3 is invalid. The roll must not be partially settled or advance
-    // the point; an UslBetEvaluationFailed event is published for the bet.
+    // Point 3 is invalid. The roll must not be partially settled or 
+    // advance the point
     t.testSetState(3, 1, 2);
     t.testRollDice(1, 1);
     CHECK(t.isBettingOpen());

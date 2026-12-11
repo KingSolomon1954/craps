@@ -14,6 +14,7 @@
 namespace Cui
 {
     
+/// Bottom bar to offer always on screen menu choices
 class WindowNavBar : PanelBase
 {
 public:

@@ -14,6 +14,7 @@
 
 namespace Craps {
 
+/// A struct to hold stats on bets
 struct Counter
 {
     unsigned count_     = 0;
@@ -41,6 +42,7 @@ struct Counter
     bool operator==(const Counter&) const = default;  // Only generates ==
 };
 
+/// A struct to hold stats on point bets
 struct PointCounts
 {
     Counter wins;
@@ -54,14 +56,14 @@ struct PointCounts
 
 //----------------------------------------------------------------
 
-// Number of times a bet type would have won/lost given the rolls seen.
+/// Number of times a bet type would have won/lost given the rolls seen
 struct WinLossCounts
 {
     unsigned wins   = 0;
     unsigned losses = 0;
 };
 
-// Simulated hardway losses split by cause.
+/// Simulated hardway losses split by cause
 struct HardwayLossCounts
 {
     unsigned easy  = 0;   // Number rolled the easy way
@@ -70,6 +72,7 @@ struct HardwayLossCounts
 
 //----------------------------------------------------------------
 
+/// Collection of statistics on every roll
 class RollStats
 {
 public:

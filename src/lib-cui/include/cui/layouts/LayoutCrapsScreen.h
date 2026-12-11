@@ -12,6 +12,7 @@
 
 namespace Cui {
     
+/// Layout for the full screen Craps window
 class LayoutCrapsScreen
 {
 public:
