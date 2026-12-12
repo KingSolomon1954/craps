@@ -155,27 +155,27 @@ There are several Run Bets:
 - Point run bets are accepted only on come-out rolls
 - Initial come-out roll abides by normal PassLine win/lose rules,
   including winning or losing the wager on a natural or craps result
-- Point is established and activates the streak counter
-- PassLine Streak
+- Point is established and activates the run counter
+- PassLine Runs
   - Bet resolves on upon 7-out. Pay outs are given at this time, if any
   - If the point hits, the counter is incremented
   - Next come-out roll for this bet is neutral WRT naturals and craps
-  - PassLine Streak bet can be removed any time, and bet amount is returned
+  - PassLine run bet can be removed any time, and bet amount is returned
     to player, but it cannot be set to off and on
   - At time of removal, if a PassLine bet achieved a pay out it will be paid
-  - PassLine Streak bet can not be increased or reduced
-- DontPass Streak
+  - PassLine run bet can not be increased or reduced
+- DontPass Runs
   - Bet resolves upon point being made. Pay outs are given at this time, if any
   - If the shooter 7-outs, the counter is incremented, bet remains on the table
   - Next come-out roll for this bet is neutral WRT naturals and craps
-  - DontPass Streak bet can be removed any time, and bet amount is returned
+  - DontPass run bet can be removed any time, and bet amount is returned
     to player, but it cannot be set to off and on
   - At time of removal, if a DontPass bet achieved a pay out it will be paid
-  - DontPass Streak bet can not be increased or reduced
+  - DontPass run bet can not be increased or reduced
 
 ### 3. Payouts
 
-PassLine Streak Pay Outs:
+PassLine Run Pay Outs:
 
 - 3 PassLine point wins in a row, pays X to Y
 - 4 PassLine point wins in a row, pays X to Y
@@ -185,7 +185,7 @@ PassLine Streak Pay Outs:
 - Payout capped at 7
 
 
-DontPass Streak Pay Outs:
+DontPass Run Pay Outs:
 
 - 3 DontPass point wins in a row, pays X to Y
 - 4 DontPass point wins in a row, pays X to Y
