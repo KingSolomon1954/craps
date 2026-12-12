@@ -125,29 +125,34 @@ Progressive bets are categorized into:
 established-point cycle. The wager settles when that cycle ends or the
 player removes it.
 
-**Streak Bets** - Tracks consecutive completed Pass Line or Don't Pass decisions. The
+**Royal Run Bets** - Tracks consecutive completed Pass Line or Don't Pass decisions. The
 wager survives certain come-out outcomes and accumulates results across
 multiple points.
 
-## Streak Bets
+## Royal Run Bets
 
 ### 1. Overview
 
-Streak bets are **progressive, single-wager bets** that track progress
-towards the number of consecutive PassLine wins or DontPass wins. At
-the end of its qualifying sequence, it pays exactly one award: the
-highest tier achieved. If the minimum tier isn't achieved, the wager
-loses.
+Run bets are **progressive, single-wager bets** that track progress
+towards the number of consecutive Craps bet wins, such as PassLine wins,
+DontPass wins, Field bet wins, Hardway wins, etc.. At the end of its
+qualifying sequence, it pays exactly one award: the highest tier
+achieved. If the minimum tier isn't achieved, the wager loses.
 
-There are two Streak Bets:
+There are several Run Bets:
 
-- **PassLine Streaks** - number of consecutive PassLine point wins (not come-out rolls)
-- **DontPass Streaks** - number of consecutive DontPass point wins (not come-out rolls)
+- **PassLine Run Bet** - number of consecutive PassLine point wins (not come-out rolls)
+- **DontPass Run Bet** - number of consecutive DontPass point wins (not come-out rolls)
+- **Field Run Bet** - number of consecutive Field bet wins
+- **Hardway Run Bet** - number of consecutive Hardway bet wins
+- **C&E Run Bet** - number of consecutive Hardway bet wins
+- others (future)
 
 ### 2. Specific Rules:
 
-- Player does not need to have an active PassLine or DontPass bet
-- Streak bet is accepted only on come-out rolls
+- Player does not need to have an active PassLine or DontPass bet for 
+  point bet runs
+- Point run bets are accepted only on come-out rolls
 - Initial come-out roll abides by normal PassLine win/lose rules,
   including winning or losing the wager on a natural or craps result
 - Point is established and activates the streak counter

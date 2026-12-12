@@ -75,6 +75,11 @@ thousands of rolls, and for anyone who likes the sound of the dice.
   <img src="docs/src/images/pub/SampleScreenShot2.png" alt="Screen Shot 2">
 </p>
 
+## Screen Shot - Table Statistics Bets
+<p align="center">
+  <img src="docs/src/images/pub/SampleScreenShot3.png" alt="Screen Shot 3">
+</p>
+
 ## Installation
 Royal Craps runs on any 64-bit x86 Linux with a UTF-8 terminal at least 100
 columns wide and 41 rows high. It is one static program and needs nothing
