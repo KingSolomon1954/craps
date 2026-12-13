@@ -128,7 +128,6 @@ void
 ScreenCrapsTable::onDetach()
 {
     LOG_TRACE("ScreenCrapsTable::onDetach()");
-    // TODO
 }
 
 //----------------------------------------------------------------
@@ -140,7 +139,6 @@ void
 ScreenCrapsTable::onPause()
 {
     LOG_TRACE("ScreenCrapsTable::onPause()");
-    // TODO
 }
 
 //----------------------------------------------------------------
@@ -152,7 +150,6 @@ void
 ScreenCrapsTable::onResume()
 {
     LOG_TRACE("ScreenCrapsTable::onResume()");
-    // TODO
 }
 
 //----------------------------------------------------------------
@@ -223,138 +220,3 @@ ScreenCrapsTable::showNavBarViewsMenu()
 }
 
 //----------------------------------------------------------------
-
-
-
-
-
-
-#if 0
-
-// Move this somewhere AmountDialog ? 
-
-//----------------------------------------------------------------
-//
-// Interpret single-char menu actions
-//
-void
-ScreenCrapsTable::handleMenuInput(int ch)
-{
-    if (ch == ' ')
-    {
-        // TODO: push/toggle menu screen
-        return;
-    }
-    switch(activeMenu_)
-    {
-    case Menus::Betting:  menuInputBetting(ch); break;
-    case Menus::Stats:    menuInputStats(ch);   break;
-    }
-}
-
-//----------------------------------------------------------------
-//
-// Gather then interpret command line input
-//
-
-std::string lineBuffer_;
-
-void
-ScreenCrapsTable::handleLineInput(int ch)
-{
-    if (ch == '\n')
-    {
-        processLineBuffer();
-        lineBuffer_.clear();
-        drawInputPrompt();
-    } 
-    else if (ch == KEY_BACKSPACE || ch == 127)
-    {
-        if (!lineBuffer_.empty())
-        {
-            lineBuffer_.pop_back();
-        }
-        drawInputPrompt();
-    }
-    else if (isprint(ch))
-    {
-        lineBuffer_.push_back(static_cast<char>(ch));
-        drawInputPrompt();
-    }
-}
-
-//----------------------------------------------------------------
-//
-// Gather then interpret command line input
-//
-void
-ScreenCrapsTable::handleAmountInput(int ch)
-{
-    // TODO add left/right arrow keys and deletion under cursor
-    if (ch == '\n')
-    {
-        processLineBuffer();
-        lineBuffer_.clear();
-        drawInputPrompt();
-    }
-    else if (ch == KEY_BACKSPACE || ch == 127)
-    {
-        if (!lineBuffer_.empty())
-        {
-            lineBuffer_.pop_back();
-        }
-        drawInputPrompt();
-    }
-    else if (isprint(ch))
-    {
-        lineBuffer_.push_back(static_cast<char>(ch));
-        drawInputPrompt();
-    }
-}
-
-//----------------------------------------------------------------
-
-void
-ScreenCrapsTable::drawInputPrompt()
-{
-//   werase(w_.command);
-//    mvwprintw(w_.command, 0, 0, "> %s", lineBuffer_.c_str());
-//    wrefresh(w_.command);
-}
-
-//----------------------------------------------------------------
-
-#include <controller/CrapsGame.h>
-
-void
-ScreenCrapsTable::menuInputBetting(int ch)
-{
-//    LOG_TRACE("ScreenCrapsTable::menuInputBetting()");
-    if (ch == 'b')
-    {
-        // back to previous menu
-        view_.popScreen();
-    }
-    if (ch == 'q')
-    {
-        Ctrl::CrapsGame::instance()->terminateApp();
-    }
-}
-
-//----------------------------------------------------------------
-
-void
-ScreenCrapsTable::menuInputStats(int ch)
-{
-    if (ch == 'b')
-    {
-        // back to previous menu 
-        view_.popScreen();
-    }
-    if (ch == 'q')
-    {
-        Ctrl::CrapsGame::instance()->terminateApp();
-    }
-}
-
-#endif

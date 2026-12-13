@@ -181,9 +181,7 @@ losses:
   - If DonPass run bet reaches the cap payout the bet is
     resolved at that time and comes off the table.
 
-**Payouts**
-
-PassLine Run Pay Outs:
+**PassLine Run Pay Outs**
 
 - 3 PassLine point wins in a row, pays X to Y
 - 4 PassLine point wins in a row, pays X to Y
@@ -192,7 +190,7 @@ PassLine Run Pay Outs:
 - 7 PassLine point wins in a row, pays X to Y
 - Payout capped at 7
 
-DontPass Run Pay Outs:
+**DontPass Run Pay Outs**
 
 - 3 DontPass point wins in a row, pays X to Y
 - 4 DontPass point wins in a row, pays X to Y
@@ -214,9 +212,7 @@ DontPass Run Pay Outs:
 - If run bet reaches the cap payout the bet is resolved at that time and
   comes off the table.
 
-**Payouts**
-
-Field Run Pay Outs:
+**Field Run Pay Outs**
 
 - 3 Field wins in a row, pays X to Y
 - 4 Field wins in a row, pays X to Y
@@ -225,7 +221,7 @@ Field Run Pay Outs:
 - 7 Field wins in a row, pays X to Y
 - Payout capped at 7
 
-No-Field Run Pay Outs:
+**No-Field Run Pay Outs**
 
 - 3 No-Field wins in a row, pays X to Y
 - 4 No-Field wins in a row, pays X to Y
@@ -250,9 +246,7 @@ No-Field Run Pay Outs:
 - If run bet reaches the cap payout the bet is resolved at that time and
   comes off the table.
 
-**Payouts**
-
-Hardway Run Pay Outs:
+**Hardway Run Pay Out**
 
 - 3 Hardway wins in a row, pays X to Y
 - 4 Hardway wins in a row, pays X to Y
@@ -261,7 +255,7 @@ Hardway Run Pay Outs:
 - 7 Hardway wins in a row, pays X to Y
 - Payout capped at 7
 
-No-Hardway Run Pay Outs:
+**No-Hardway Run Pay Outs**
 
 - 3 No-Hardway wins in a row, pays X to Y
 - 4 No-Hardway wins in a row, pays X to Y
@@ -313,9 +307,7 @@ Cluster), then a larger payout is given.
 - If Ratchet bet reaches the top tier, the bet is resolved, paid, and
   comes off the table.
 
-### Payouts
-
-Rainbow Ratchet Pays Outs:
+**Rainbow Ratchet Pays Outs**
 
 - 5 clicks pays X to Y
 - 6 clicks pays X to Y
@@ -325,7 +317,7 @@ Rainbow Ratchet Pays Outs:
 - 10 clicks if point is made last, pays X to Y
 - Royal Cluster, same as previous but no repeats, pays X to Y
 
-Point Ratchet Pay Outs:
+**Point Ratchet Pay Outs**
 
 - 3 clicks pays X to Y
 - 4 clicks pays X to Y
@@ -333,7 +325,7 @@ Point Ratchet Pay Outs:
 - 6 clicks if point is made last, pays X to Y
 - Royal Cluster, same as previous but no repeats, pays X to Y
 
-Edge Ratchet Pays Outs:
+**Edge Ratchet Pays Outs**
 
 - 2 ticks pays X to Y
 - 3 ticks pays X to Y

@@ -12,12 +12,10 @@
 
 ### Unit Tests for the Operations Helpers.
 
-### Readme.md needs a couple more sample Table screen shots
-
-### Address the TODOs in the code base
-
 ## Done
 
+(Done) Addressed the TODOs in the code base\
+(Done) Updated Readme.md, updated sample screen shots\
 (Done) Added stats display for average distance for a bet's decision\
 (Done) Improved incomplete Doxygen comments\
 (Done) Remove unused UslEvaluateBetFailed\

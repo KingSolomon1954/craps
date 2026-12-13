@@ -60,13 +60,11 @@ OperationManager::isActive() const
 //
 // The workflows. Each one is an Operation (see cui/operations/).
 //
-
 void
 OperationManager::makeBet()
 {
     if (!begin(std::make_unique<MakeBetOperation>()))
     {
-        // TODO can't just log if this happens
         LOG_WARN("OperationManager::makeBet(): operation already active");
     }
 }
@@ -178,6 +176,8 @@ OperationManager::onPickResult(bool accepted, const Craps::PlayerId& playerId,
     }
 }
 
+//----------------------------------------------------------------
+
 void
 OperationManager::onQuickBetsChoice(bool accepted, std::size_t index)
 {
@@ -186,6 +186,8 @@ OperationManager::onQuickBetsChoice(bool accepted, std::size_t index)
         current_->onQuickBetsChoice(accepted, index);
     }
 }
+
+//----------------------------------------------------------------
 
 void
 OperationManager::onTextResult(bool accepted, const std::string& text)
@@ -196,6 +198,8 @@ OperationManager::onTextResult(bool accepted, const std::string& text)
     }
 }
 
+//----------------------------------------------------------------
+
 void
 OperationManager::onConfirmationResult(SurfaceBase::OperationResult result)
 {
@@ -204,6 +208,8 @@ OperationManager::onConfirmationResult(SurfaceBase::OperationResult result)
         current_->onConfirm(result);
     }
 }
+
+//----------------------------------------------------------------
 
 void
 OperationManager::onErrorAcknowledged()
@@ -299,7 +305,6 @@ OperationManager::showError(const Gen::ErrorPass& error,
 {
     LOG_TRACE("OperationManager::showError()");
 
-    // TODO labels should have already been set
     Gen::ErrorPass displayError = error;
     if (displayError.errorTypeStr().empty())
         displayError.setErrorType(defaultType);
