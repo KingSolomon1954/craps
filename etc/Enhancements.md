@@ -133,22 +133,25 @@ multiple points.
 
 ### 1. Overview
 
-Run bets are **progressive, single-wager bets** that track progress
-towards the number of consecutive Craps bet wins, such as PassLine wins,
-DontPass wins, Field bet wins, Hardway wins, etc.. At the end of its
-qualifying sequence, it pays exactly one award: the highest tier
-achieved. If the minimum tier isn't achieved, the wager loses.
+Royal Run bets are **progressive, single-wager bets** that track
+progress towards the number of consecutive Craps bet wins, such as
+PassLine wins, DontPass wins, Field bet wins, Hardway wins, etc.. At the
+end of a qualifying sequence, it pays exactly one award: the highest
+tier achieved. If the minimum tier isn't achieved, the wager loses.
 
-There are several Run Bets:
+There are several Royal Run Bets:
 
-- **PassLine Run Bet** - number of consecutive PassLine point wins (not come-out rolls)
-- **DontPass Run Bet** - number of consecutive DontPass point wins (not come-out rolls)
-- **Field Run Bet** - number of consecutive Field bet wins
-- **Hardway Run Bet** - number of consecutive Hardway bet wins
-- **C&E Run Bet** - number of consecutive Hardway bet wins
+- **PassLine Run** - number of consecutive PassLine point wins (not come-out rolls)
+- **DontPass Run** - number of consecutive DontPass point wins (not come-out rolls)
+- **Field Run** - number of consecutive Field bet wins
+- **No-Field Run** - number of consecutive Field bet losses
+- **Hardway Run** - number of consecutive Hardway bet wins
+- **No-Hardway Run** - number of consecutive Hardway bet losses
+- **C&E Run** - number of consecutive C&E wins
+- **No-C&E Run** - number of consecutive C&E losses
 - others (future)
 
-### 2. Specific Rules:
+### 2. Specific Rules: PassLine and DontPass Runs
 
 - Player does not need to have an active PassLine or DontPass bet for 
   point bet runs
@@ -157,7 +160,7 @@ There are several Run Bets:
   including winning or losing the wager on a natural or craps result
 - Point is established and activates the run counter
 - PassLine Runs
-  - Bet resolves on upon 7-out. Pay outs are given at this time, if any
+  - Bet resolves on upon 7-out. Pay outs are paid at this time, if any
   - If the point hits, the counter is incremented
   - Next come-out roll for this bet is neutral WRT naturals and craps
   - PassLine run bet can be removed any time, and bet amount is returned
@@ -165,15 +168,18 @@ There are several Run Bets:
   - At time of removal, if a PassLine bet achieved a pay out it will be paid
   - PassLine run bet can not be increased or reduced
 - DontPass Runs
-  - Bet resolves upon point being made. Pay outs are given at this time, if any
-  - If the shooter 7-outs, the counter is incremented, bet remains on the table
+  - Bet resolves upon point being made. Pay outs are given at this time,
+    if any
+  - If the shooter 7-outs, the counter is incremented, bet remains on
+    the table
   - Next come-out roll for this bet is neutral WRT naturals and craps
   - DontPass run bet can be removed any time, and bet amount is returned
     to player, but it cannot be set to off and on
-  - At time of removal, if a DontPass bet achieved a pay out it will be paid
+  - At time of removal, if a DontPass run bet achieved a pay out it will
+    be paid
   - DontPass run bet can not be increased or reduced
 
-### 3. Payouts
+### 3. PassLine/DontPass Run Bet Payouts
 
 PassLine Run Pay Outs:
 
@@ -184,7 +190,6 @@ PassLine Run Pay Outs:
 - 7 PassLine point wins in a row, pays X to Y
 - Payout capped at 7
 
-
 DontPass Run Pay Outs:
 
 - 3 DontPass point wins in a row, pays X to Y
@@ -192,6 +197,68 @@ DontPass Run Pay Outs:
 - 5 DontPass point wins in a row, pays X to Y
 - 6 DontPass point wins in a row, pays X to Y
 - 7 DontPass point wins in a row, pays X to Y
+- Payout capped at 7
+
+### 4. Specific Rules: Field/No-Field Run Bets
+
+- Field/No-Field Run bets are accepted any time
+- A player is allowed one Field Run bet and one No-Field Run bet at a time
+- The two bets can be overlapping on the table at the same time
+- Field/No-Field Run Bet resolves upon normal Field bet win/loss,
+  respeectively, or when player removes it
+- Field/No-Field Run Bets cannot be increased or reduced or set to off and on
+- At time of removal, if the bet achieved a pay out it will be paid
+
+### 5. Field/No-Field Run Bet Payouts
+
+Field Run Pay Outs:
+
+- 3 Field wins in a row, pays X to Y
+- 4 Field wins in a row, pays X to Y
+- 5 Field wins in a row, pays X to Y
+- 6 Field wins in a row, pays X to Y
+- 7 Field wins in a row, pays X to Y
+- Payout capped at 7
+
+No-Field Run Pay Outs:
+
+- 3 Field lossess in a row, pays X to Y
+- 4 Field lossess in a row, pays X to Y
+- 5 Field lossess in a row, pays X to Y
+- 6 Field lossess in a row, pays X to Y
+- 7 Field lossess in a row, pays X to Y
+- Payout capped at 7
+
+### 6. Specific Rules: Hardway/No-Hardway Run Bets
+
+- Hardway/No-Hardway Run bets are accepted any time
+- A player is allowed one Hardway Run bet and one No-Hardway Run bet at
+  a time per number
+- The two bets can be overlapping on the table at the same time
+- Hardway/No-Hardway Run Bet resolves upon normal Hardway bet win/loss,
+  respeectively, or when player removes it
+- Hardway/No-Hardway Run Bets cannot be increased or reduced or set
+  to off and on
+- At time of removal, if the bet achieved a pay out it will be paid
+
+### 7. Hardway/No-Hardway Run Bet Payouts
+
+Hardway Run Pay Outs:
+
+- 3 Hardway wins in a row, pays X to Y
+- 4 Hardway wins in a row, pays X to Y
+- 5 Hardway wins in a row, pays X to Y
+- 6 Hardway wins in a row, pays X to Y
+- 7 Hardway wins in a row, pays X to Y
+- Payout capped at 7
+
+No-Hardway Run Pay Outs:
+
+- 3 No-Hardway lossess in a row, pays X to Y
+- 4 No-Hardway lossess in a row, pays X to Y
+- 5 No-Hardway lossess in a row, pays X to Y
+- 6 No-Hardway lossess in a row, pays X to Y
+- 7 No-Hardway lossess in a row, pays X to Y
 - Payout capped at 7
 
 ## Ratchet Bets
