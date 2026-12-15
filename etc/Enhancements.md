@@ -78,22 +78,6 @@ described in sections below.
 
 Las Vegas casinos have a progression bet called "Lucky Shooter"
 
-Result                          Payout
-All 5 hits + original point     1,000 for 1
-Original point + 5 hits           150 for 1
-Original point + 4 hits            15 for 1
-Original point + 3 hits             5 for 1
-
-Here's an example of how the progression works:
-Roll        Result              Accumulated hits
-Come-out    6 (original point)  0
-Next        4                   1
-Next        9                   2
-Next        5                   3
-Next        10                  4
-Next        8                   5
-Next        6                   Jackpot!
-
 How Lucky Shooter works:
 
 There are six possible point numbers in craps:
@@ -111,6 +95,27 @@ But there's an important detail: the five hits must be five different
 point numbers. They cannot be repeated numbers.  The shooter must roll
 these numbers without repeating a previously hit number to accumulate
 hits.
+
+Here's an example of how the progression works:
+
+| Roll     | Result               |  Accumulated hits |
+|---       |---                   |---                |
+| Come-out |   6 (original point) | 0                 |
+| Next     |   4                  | 1                 |
+| Next     |   9                  | 2                 |
+| Next     |   5                  | 3                 |
+| Next     |   10                 | 4                 |
+| Next     |   8                  | 5                 |
+| Next     |   6                  | Jackpot!          |
+
+**Payouts**
+
+| Result | Payout |
+|---|---|
+| All 5 hits + original point |    1,000 for 1 |
+| Original point + 5 hits     |      150 for 1 |
+| Original point + 4 hits     |       15 for 1 |
+| Original point + 3 hits     |        5 for 1 |
 
 ## Royal Craps Progressive Bets
 
@@ -140,15 +145,16 @@ There are a number of Royal Run Bets, each with a variant for wins and
 losses:
 
 - **PassLine**/**DontPass Run** - number of consecutive point wins/losses
-- **Comeout/No-ComeoutRun** - number of consecutive comeout rolls wins/losses
-- **Field**/**No-Field Run** - number of consecutive Field bet wins/losses 
+- **Comeout/No-Comeout Run** - number of consecutive comeout rolls wins/losses
+- **Place/No-Place Run** - number of consecutive place bet rolls wins/losses
 - **Hardway/No-Hardway Run** - number of consecutive Hardway bet wins/losses
+- **Field**/**No-Field Run** - number of consecutive Field bet wins/losses 
 - others (future)
 
 Table rules determines min and max bet amount, as well as how
 many tiers the table supports.
 
-### PassLine and DontPass Runs Bets
+### 1. PassLine and DontPass Runs Bets
 
 - Player does not need to have an active PassLine or DontPass bet
   to place a point run bet.
@@ -187,8 +193,9 @@ many tiers the table supports.
 - 4 PassLine point wins in a row, pays X to Y
 - 5 PassLine point wins in a row, pays X to Y
 - 6 PassLine point wins in a row, pays X to Y
-- 7 PassLine point wins in a row, pays X to Y
-- Payout capped at 7
+- Payout capped at 6
+- Special bonus, called a Royal Run, if the 6 consecutive point
+  wins were each for a different point number, then the bet pays X to Y.
 
 **DontPass Run Pay Outs**
 
@@ -196,10 +203,11 @@ many tiers the table supports.
 - 4 DontPass point wins in a row, pays X to Y
 - 5 DontPass point wins in a row, pays X to Y
 - 6 DontPass point wins in a row, pays X to Y
-- 7 DontPass point wins in a row, pays X to Y
-- Payout capped at 7
+- Payout capped at 6
+- Special bonus, called a Royal Run, if the 6 consecutive DontPass
+  wins were each for a different point number, then the bet pays X to Y.
 
-### Comeout/No-Comeout Run Bets
+### 2. Comeout/No-Comeout Run Bets
 
 - Player does not need to have an active PassLine or DontPass bet
   to make Comeout run bets.
@@ -248,7 +256,101 @@ many tiers the table supports.
 - 4 No-Comeout wins in a row, pays X to Y
 - Payout capped at 4
 
-### Field/No-Field Run Bets
+### 3.  Place/No-Place Run Bets
+
+- Player does not need to have an active Place or line bet
+  to make a Place/No-Place run bet.
+- Place/No-Place run bets are accepted only after a point has
+  been established, although anytime within a point roll is fine.
+- Player selects a point number of interest, 4,5,6,8,9,10.
+- Place run bets
+  - Ends on a 7 or if the player removes it. 
+  - Rolling your selected number increments the
+    counter, other numbers have no bearing.
+- No-Place run bets
+  - Ends on a 7 or rolling your selected number or if the player removes
+    it.
+  - The counter increments for each roll of a point number other than
+    your selected number. Repeats count.
+- When the run bet ends, the player is paid and the bet comes off the
+  table.
+- A player is allowed one Place run bet and one No-Place run bet at
+  a time for the particular number. They are independent bets. The two
+  bets can be overlapping on the table at the same time.
+- Place/No-Place run bet can be removed any time, and bet amount is
+  returned to player, but it cannot be set to off and back on.
+  At time of removal, if the bet achieved a pay out it is paid.
+- Placel/No-Place run bets cannot be increased or reduced or set to
+  off and back on.
+
+**Place Run Pay Out**
+
+| Number | 1 Hit       | 2 Hits      | 3 Hits      | 4 Hits      |
+| ---    | ---         | ---         | ---         | ---         |
+| 4      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 5      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 6      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 8      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 9      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 10     | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+
+Payout capped at 4 hits
+
+**No-Place Run Pay Outs**
+
+| Number | 6 Hits      | 7 Hits      | 8 Hits      | 9 Hits      |
+| ---    | ---         | ---         | ---         | ---         |
+| 4      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 5      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 6      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 8      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 9      | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 10     | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+
+Payout capped at 4 hits
+
+### 4. Hardway/No-Hardway Run Bets
+
+- Hardway/No-Hardway run bets are accepted any time.
+- Player selects a hardway number of interest, 4,6,8,10.
+- A Hardway run bet ends on a 7 or when your selected number comes up
+  easy, or if player removes it.  Rolling your selected number the hard
+  way increments the counter, other numbers have no bearing.
+- A No-Hardway run bet ends on a 7 or your selected number comes up
+  hard, or if player removes it. Rolling your selected number the easy
+  way increments the counter, other numbers have no bearing.
+- Hardway/No-Hardway run bets are active during a comeout roll after a
+  point is made.
+- When the run bet ends, the player is paid and the bet comes off the
+  table.
+- A player is allowed one Hardway run bet and one No-Hardway run bet at
+  a time for the particular number. They are independent bets. The two
+  bets can be overlapping on the table at the same time.
+- Hardway/No-Hardway run bet can be removed any time, and bet amount is
+  returned to player, but it cannot be set to off and back on.
+  At time of removal, if the bet achieved a pay out it is paid.
+- Hardway/No-Hardway run bets cannot be increased or reduced or set to
+  off and back on.
+
+**Hardway Run Pay Out**
+
+| Number   | 1 Hit       | 2 Hits      | 3 Hits      | 4 Hits      |
+| ---      | ---         | ---         | ---         | ---         |
+| 4, 10    | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 6, 8     | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+
+Payout capped at 4 hits
+
+**No-Hardway Run Pay Outs**
+
+| Number   | 1 Hit       | 2 Hits      | 3 Hits      | 4 Hits      |
+| ---      | ---         | ---         | ---         | ---         |
+| 4, 10    | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+| 6, 8     | Pays X to Y | Pays X to Y | Pays X to Y | Pays X to Y |
+
+Payout capped at 4 hits
+
+### 5. Field/No-Field Run Bets
 
 - Field/No-Field run bets are accepted any time.
 - A player is allowed one Field run bet and one No-Field run bet at
@@ -279,42 +381,6 @@ many tiers the table supports.
 - 5 No-Field wins in a row, pays X to Y
 - 6 No-Field wins in a row, pays X to Y
 - 7 No-Field wins in a row, pays X to Y
-- Payout capped at 7
-
-### Hardway/No-Hardway Run Bets
-
-- Hardway/No-Hardway run bets are accepted any time.
-- Player selects a hardway number of interest.
-- A player is allowed one Hardway run bet and one No-Hardway run bet at
-  a time for the particular number. They are independent bets. The two
-  bets can be overlapping on the table at the same time.
-- Hardway/No-Hardway run bet resolves upon normal Hardway bet win/loss,
-  respeectively, or when player removes it.
-- Hardway/No-Hardway run bet can be removed any time, and bet amount is
-  returned to player, but it cannot be set to off and back on.
-  At time of removal, if the bet achieved a pay out it is paid.
-- Hardway/No-Hardway run bets cannot be increased or reduced or set to
-  off and back on. At time of removal, if the bet achieved a pay out it
-  is paid.
-- If run bet reaches the cap payout the bet is resolved and paid at 
-  that time and comes off the table.
-
-**Hardway Run Pay Out**
-
-- 3 Hardway wins in a row, pays X to Y
-- 4 Hardway wins in a row, pays X to Y
-- 5 Hardway wins in a row, pays X to Y
-- 6 Hardway wins in a row, pays X to Y
-- 7 Hardway wins in a row, pays X to Y
-- Payout capped at 7
-
-**No-Hardway Run Pay Outs**
-
-- 3 No-Hardway wins in a row, pays X to Y
-- 4 No-Hardway wins in a row, pays X to Y
-- 5 No-Hardway wins in a row, pays X to Y
-- 6 No-Hardway wins in a row, pays X to Y
-- 7 No-Hardway wins in a row, pays X to Y
 - Payout capped at 7
 
 ## Ratchet Bets
@@ -348,12 +414,15 @@ Cluster), then a larger payout is given.
 
 - Player does not need to have an active point bet.
 - A Ratchet bet is accepted only on come-out rolls.
-- It survives a come-out roll according to normal PassLine rules,
-  so it wins on 7-11, loses 2,3,12, otherwise point is established
-  and Ratchet click counting starts.
-- Ratchet bets can be removed any time and bet amount is returned to player.
-  Ratchet bets cannot be set to off and on. At time of removal, if a Ratchet
-  bet achieved a pay out it will be paid.
+- It survives a come-out roll according to normal PassLine rules, so it
+  wins on 7-11 and it comes off the table, loses on 2,3,12 and it comes
+  off the table, otherwise point is established and Ratchet click
+  counting starts.
+- Ratchet bets can be removed any time and bet amount is returned to
+  player.
+- At time of removal, if a Ratchet bet achieved a pay out it will be
+  paid.
+- Ratchet bets cannot be set to off and on.
 - Ratchet bets can not be increased or reduced.
 - If Ratchet bet reaches the top tier, the bet is resolved, paid, and
   comes off the table.
