@@ -59,12 +59,12 @@ WindowMessageArea::handleKey(int ch)
     auto& log = MessageLog::instance();
     switch (ch)
     {
-    case KEY_UP:    log.scrollNewer();      return true;
-    case KEY_DOWN:  log.scrollOlder();      return true;
-    case KEY_PPAGE: log.pageNewer();        return true;
-    case KEY_NPAGE: log.pageOlder();        return true;
-    case KEY_HOME:  log.scrollToNewest();   return true;
-    case KEY_END:   log.scrollToOldest();   return true;
+    case KEY_UP:    log.scrollOlder();      return true;
+    case KEY_DOWN:  log.scrollNewer();      return true;
+    case KEY_PPAGE: log.pageOlder();        return true;
+    case KEY_NPAGE: log.pageNewer();        return true;
+    case KEY_HOME:  log.scrollToOldest();   return true;
+    case KEY_END:   log.scrollToNewest();   return true;
     default:                                return false;
     }
 }
@@ -116,9 +116,12 @@ WindowMessageArea::draw()
 {
     werase(pWin_);
 
+    // Like a terminal: the newest row is on the bottom row, and when
+    // there are few messages the blank space is above them.
     const auto& log = MessageLog::instance();
-    int row = 0;
-    for (const auto& r : log.visibleRows())
+    const auto  rows = log.visibleRows();
+    int row = Layout::height - static_cast<int>(rows.size());
+    for (const auto& r : rows)
     {
         int col = Layout::textCol;
         for (const auto& seg : r)
@@ -133,10 +136,20 @@ WindowMessageArea::draw()
     }
 
     const int arrowCol = Layout::width - 1;
-    if (log.newerAbove())
+    if (log.olderAbove())
         mvwaddch(pWin_, 0, arrowCol, ACS_UARROW);
-    if (log.olderBelow())
+    if (log.newerBelow())
         mvwaddch(pWin_, Layout::height - 1, arrowCol, ACS_DARROW);
+
+    // Marks the newest message. It sits in the blank column left of the
+    // text and is not part of any message. Not shown while scrolled back,
+    // when the bottom row is not the newest.
+    if (!rows.empty() && !log.newerBelow())
+    {
+        wattron(pWin_, A_BOLD);
+        mvwaddch(pWin_, Layout::height - 1, 0, ACS_RARROW);
+        wattroff(pWin_, A_BOLD);
+    }
 
     CuiUtils::transfer(pWin_);
 }

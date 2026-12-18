@@ -10,7 +10,8 @@ player's worth of data.
 The goals are:
 
 * A buddy places bets of its own, in a style that suits the buddy.
-* A buddy that is the shooter rolls the dice by itself.
+* A buddy that is the shooter can roll the dice by itself, when the person
+  turns that on.
 * Play is paced so a person can follow it, and the person stays in control.
 * A fresh install plays with no configuration at all.
 * Everything a buddy does goes through the paths the user's bets use, so
@@ -186,8 +187,10 @@ events do not say, which is a stop-win or stop-loss.
 Buddy Automation Rolling
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-When the dice go to a buddy, the buddy rolls them, so the game runs without
-the person.
+When automatic rolling is on and the dice go to a buddy, the buddy rolls them,
+so the game runs without the person. It is off by default, so a new player
+can study the table without the dice moving, and rolls for the buddies too
+with ``r``.
 
 * **Roll delay.** The buddy rolls after the **roll delay** (default 10 s) plus
   a random **jitter** (default 0 to 3 s, drawn fresh for each roll from the
@@ -255,8 +258,9 @@ start of each count.
      - Default
      - Meaning
    * - ``buddies.automation``
-     - ``true``
-     - ``false`` leaves every roll to the user.
+     - ``false``
+     - ``true`` lets buddy shooters roll by themselves. ``false`` leaves
+       every roll to the user.
    * - ``buddies.rollDelay``
      - 10.0 s
      - Steady time before a buddy shooter rolls. Allowed 2 to 120.
@@ -366,11 +370,13 @@ Buddy Automation Decisions and Deferred Work
 
 Decisions:
 
-* A buddy shooter rolls itself after a delay and the person can hurry it
-  with ``r``. The user shooter always rolls by hand, and a separate Timed
+* A buddy shooter rolls itself after a delay when automatic rolling is on,
+  and the person can hurry it with ``r``. It is off by default. The user shooter always rolls by hand, and a separate Timed
   Rolls option for the user is not planned, since the buddies are timed.
 * Amounts use units. There is no percent of balance form.
-* Buddy automation is on by default.
+* Buddy betting is on by default. Automatic rolling is off by default,
+  because dice that spin on their own distract a person who is still
+  working out what to bet, most of all a new player.
 * Idle stop is kept, and both its duration and its on or off are settings.
 * Buddy bets count in the table's statistics and in the house brief.
 * Place bet increments come from the table's own rules, the same ones AutoOdds

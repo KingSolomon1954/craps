@@ -163,8 +163,8 @@ MessageLog::post(const GameMessage& msg)
     {
         offset_ += static_cast<int>(wrap(msg, width_).size());
     }
-    messages_.push_front(msg);
-    if (messages_.size() > Capacity) messages_.pop_back();
+    messages_.push_back(msg);
+    if (messages_.size() > Capacity) messages_.pop_front();
     clamp();
 }
 
@@ -205,7 +205,7 @@ MessageLog::maxOffset() const
 //----------------------------------------------------------------
 
 bool
-MessageLog::olderBelow() const
+MessageLog::olderAbove() const
 {
     return offset_ < maxOffset();
 }
@@ -223,17 +223,24 @@ MessageLog::clamp()
 std::vector<MessageRow>
 MessageLog::visibleRows() const
 {
+    // Walk from the newest row backward, then flip to top-first order.
     std::vector<MessageRow> out;
     int skip = offset_;
-    for (const auto& m : messages_)
+    for (auto m = messages_.rbegin(); m != messages_.rend(); ++m)
     {
-        for (auto& row : wrap(m, width_))
+        auto rows = wrap(*m, width_);
+        for (auto r = rows.rbegin(); r != rows.rend(); ++r)
         {
             if (skip > 0) { --skip; continue; }
-            out.push_back(std::move(row));
-            if (static_cast<int>(out.size()) == height_) return out;
+            out.push_back(std::move(*r));
+            if (static_cast<int>(out.size()) == height_)
+            {
+                std::reverse(out.begin(), out.end());
+                return out;
+            }
         }
     }
+    std::reverse(out.begin(), out.end());
     return out;
 }
 

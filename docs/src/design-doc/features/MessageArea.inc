@@ -15,7 +15,12 @@ messages are not kept between runs.
 Message Area Behavior
 ^^^^^^^^^^^^^^^^^^^^^
 
-* The newest message is at the top. Older ones are further down.
+* The area works like a terminal window. The newest message is on the
+  bottom row and older ones are above it. A ``>`` in the blank column at the
+  left of the bottom row marks the newest message. It is not part of any
+  message. While the player has scrolled back, the bottom row is not the
+  newest, so the ``>`` is not shown. Until the area fills, the messages sit
+  at the bottom with blank space above.
 * Most messages fit on one line. A longer message continues on following
   lines, indented two spaces, and is never cut off.
 * The area keeps the last 200 messages. Older ones are dropped.
@@ -24,14 +29,14 @@ Message Area Behavior
   other thing to notice is yellow. Plain text takes the color of the
   message's category: table news is yellow, feedback is cyan, records are
   bold green, and bets and buddy news are the normal color.
-* An arrow at the top right means newer messages are above the view, and an
-  arrow at the bottom right means older ones are below.
-* **Scrolling.** ``Up`` and ``Down`` move one line. ``PgUp`` and ``PgDn``
-  move a screenful. ``Home`` returns to the newest message and ``End``
-  jumps to the oldest. The keys work on the table screen while no menu or
+* An arrow at the top right means older messages are above the view, and an
+  arrow at the bottom right means newer ones are below.
+* **Scrolling.** ``Up`` moves back toward older messages and ``Down`` toward newer
+  ones, one line at a time. ``PgUp`` and ``PgDn`` move a screenful.
+  ``Home`` jumps to the oldest message and ``End`` returns to the newest. The keys work on the table screen while no menu or
   dialog is open, including while the dice are rolling.
 * When the player has scrolled back, a new message does not move the lines
-  being read. ``Home`` shows it.
+  being read. ``End`` shows it.
 
 Message Area Participants
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -201,8 +206,8 @@ not read well: bets removed, then each bet's result, then the point or
 seven-out, then the new shooter. The narrator holds all of it from
 ``UslBettingClosed`` until ``UslBettingOpened`` and then reports in this
 order: table state, bets the table took, one line per player, new shooter.
-Since the newest message is on top, the player reads the roll from the
-bottom up.
+The messages are posted in that order, so the player reads the roll from
+top to bottom.
 
 **One line per player per roll.** ``UslBetResolved`` arrives once per bet.
 The narrator adds up each player's winnings, losses and money returned from

@@ -64,7 +64,7 @@ TEST_CASE("MessageLog wrap: styles survive and rows keep the category")
     CHECK(rows[0].category == MessageCategory::Table);
 }
 
-TEST_CASE("MessageLog: newest first")
+TEST_CASE("MessageLog: newest last")
 {
     MessageLog log;
     log.setViewport(20, 5);
@@ -72,8 +72,22 @@ TEST_CASE("MessageLog: newest first")
     log.post(msg("two"));
     auto rows = log.visibleRows();
     REQUIRE(rows.size() == 2);
-    CHECK(rowText(rows[0]) == "two");
-    CHECK(rowText(rows[1]) == "one");
+    CHECK(rowText(rows[0]) == "one");
+    CHECK(rowText(rows[1]) == "two");
+}
+
+TEST_CASE("MessageLog: a full view shows the newest rows, in order")
+{
+    MessageLog log;
+    log.setViewport(12, 3);
+    log.post(msg("old"));
+    log.post(msg("aaaa bbbb cccc dddd"));     // 2 rows
+    log.post(msg("new"));
+    auto rows = log.visibleRows();
+    REQUIRE(rows.size() == 3);
+    CHECK(rowText(rows[0]) == "aaaa bbbb");
+    CHECK(rowText(rows[1]) == "  cccc dddd");
+    CHECK(rowText(rows[2]) == "new");
 }
 
 TEST_CASE("MessageLog: blank messages are ignored")
@@ -93,7 +107,7 @@ TEST_CASE("MessageLog: capacity drops the oldest")
     CHECK(log.size() == MessageLog::Capacity);
     log.scrollToOldest();
     auto rows = log.visibleRows();
-    CHECK(rowText(rows.back()) == "m10");
+    CHECK(rowText(rows.front()) == "m10");
 }
 
 TEST_CASE("MessageLog: scrolling clamps at both ends")
@@ -104,17 +118,18 @@ TEST_CASE("MessageLog: scrolling clamps at both ends")
 
     log.scrollNewer();
     CHECK(log.offset() == 0);
-    CHECK_FALSE(log.newerAbove());
-    CHECK(log.olderBelow());
+    CHECK_FALSE(log.newerBelow());
+    CHECK(log.olderAbove());
 
     log.scrollOlder(2);
     CHECK(log.offset() == 2);
-    CHECK(rowText(log.visibleRows()[0]) == "m7");
+    CHECK(log.newerBelow());
+    CHECK(rowText(log.visibleRows().back()) == "m7");
 
     log.scrollOlder(100);
     CHECK(log.offset() == 7);
-    CHECK_FALSE(log.olderBelow());
-    CHECK(rowText(log.visibleRows().back()) == "m0");
+    CHECK_FALSE(log.olderAbove());
+    CHECK(rowText(log.visibleRows().front()) == "m0");
 
     log.scrollToNewest();
     CHECK(log.offset() == 0);
@@ -142,7 +157,7 @@ TEST_CASE("MessageLog: a new message does not move a scrolled-back view")
     CHECK(rowText(log.visibleRows()[0]) == before);
 
     log.scrollToNewest();
-    CHECK(rowText(log.visibleRows()[0]) == "fresh");
+    CHECK(rowText(log.visibleRows().back()) == "fresh");
 }
 
 TEST_CASE("MessageLog: multi-row messages count by rows")
@@ -152,7 +167,7 @@ TEST_CASE("MessageLog: multi-row messages count by rows")
     log.post(msg("aaaa bbbb cccc dddd"));     // 2 rows
     log.post(msg("x"));                       // 1 row
     CHECK(log.totalRows() == 3);
-    CHECK(log.olderBelow());
+    CHECK(log.olderAbove());
     log.scrollOlder();
     CHECK(rowText(log.visibleRows()[0]) == "aaaa bbbb");
 }

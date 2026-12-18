@@ -62,12 +62,13 @@ Colors for the game and for each player.
 WindowMessageArea CRC Card
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The running commentary on the game, newest first.
+The running commentary on the game, newest last.
 
 **Responsibilities**
 
-* **Show messages** in color, newest at the top, wrapping the few that
-  are longer than a line.
+* **Show messages** in color, newest on the bottom row like a terminal
+  window and marked with a ``>``, wrapping the few that are longer than a
+  line.
 * **Scroll** with the arrow, page, Home and End keys.
 * **Show where it is** with arrows when there are lines out of view.
 * **Accept messages** from the CUI through ``post()``. See

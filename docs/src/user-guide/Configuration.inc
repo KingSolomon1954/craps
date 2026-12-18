@@ -247,18 +247,25 @@ still change it during a game with the menu.
 Buddy Rolls
 -----------
 
-When a buddy is the shooter, it rolls the dice itself. The game waits a
-little after the dice land, so that you can see the results, and then
-rolls. In the middle of the dice window a count shows the seconds to go,
-*Next roll in 7*. You can roll sooner for the buddy by pressing ``r``.
-When you are the shooter nothing is automatic: you roll by hand.
+By default you roll the dice for everyone, buddies included. Press ``r``
+when it is a buddy's turn to shoot, just as you do for yourself. Nothing
+moves until you are ready.
+
+If you would rather the buddies roll for themselves, turn on automatic buddy rolls: in the Control menu choose
+Configuration, then Buddy Rolls, and flip *Buddies roll*, or set
+``automation: true`` in ``config.yaml``.
+When a buddy is the shooter, the game then waits a little after the dice
+land, so that you can see the results, and rolls. In the middle of the dice
+window a count shows the seconds to go, *Next roll in 7*. You can still roll
+sooner for the buddy by pressing ``r``. When you are the shooter nothing is
+automatic: you roll by hand.
 
 The wait is the *delay* plus a random part of the *jitter*, picked afresh
 for each roll, so the buddies do not roll like a clock. The settings are
 in ``config.yaml``::
 
    buddies:
-     automation: true
+     automation: true     # the default is false
      rollDelay: 10.0
      rollJitter: 3.0
      idleStop: true
@@ -271,7 +278,8 @@ in ``config.yaml``::
      - Meaning
      - Allowed
    * - ``automation``
-     - ``false`` leaves every roll to you.
+     - ``true`` lets buddy shooters roll by themselves. The default,
+       ``false``, leaves every roll to you.
      - ``true`` or ``false``
    * - ``rollDelay``
      - Seconds from the dice landing to the buddy's roll. Fractions are

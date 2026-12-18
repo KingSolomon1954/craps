@@ -16,7 +16,8 @@ namespace Ctrl {
 /// ". Out-of-range values are replaced by the default.
 struct BuddyRollSettings
 {
-    bool   automation  = true;    ///< Buddy shooters roll by themselves
+    bool   automation  = false;   ///< Buddy shooters roll by themselves. Off
+                                  ///< by default: the person rolls for them
     double rollDelay   = 10.0;    ///< Seconds from the dice landing
     double rollJitter  = 3.0;     ///< Up to this many more, at random
     bool   idleStop    = true;    ///< Stop rolling when nobody is there
