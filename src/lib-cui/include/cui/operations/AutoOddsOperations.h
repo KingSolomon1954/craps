@@ -12,6 +12,8 @@
 
 namespace Cui {
 
+/// @brief The two AutoOdds operations
+///    
 /// What the two AutoOdds operations share: one ReqEditAutoOdds, and a
 /// notice with the answer. An error leaves the person where they were, on
 /// the Configure menu or in the bet amount dialog, both still on the stack.
@@ -25,7 +27,7 @@ protected:
     void send(Ctrl::ReqEditAutoOdds request);
 };
 
-/// AutoOdds, from the Configuration menu.
+/// @brief AutoOdds from the Configuration menu
 ///
 /// One pick list of things to do:
 ///
@@ -70,6 +72,8 @@ private:
     unsigned point_    = 0;                  // The point picked; 0 means all
 };
 
+/// @brief Set the Auto Odds Operation
+///
 /// From the bet amount dialog while entering odds: set AutoOdds for this
 /// bet type and point to exactly the amount entered. An amount of zero
 /// unsets it. One request, and the player stays in the amount dialog, with

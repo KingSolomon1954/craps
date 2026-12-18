@@ -5,6 +5,7 @@
 // The operation that begins the Statistics screens.
 //
 //----------------------------------------------------------------
+
 #pragma once
 
 #include <cui/operations/Operation.h>
@@ -13,10 +14,10 @@
 
 namespace Cui {
 
-/// Pick a table or a player, then show its statistics:
+/// @brief Pick a table or a player to show statistics
 ///
-///   pick (the table in play, or you, starts selected)
-///   show ScreenStats
+/// Pick (the table in play, or you, starts selected)
+/// to show ScreenStats
 ///
 /// Nothing is sent to the Controller. See "Statistics" in the design
 /// document.
@@ -35,4 +36,5 @@ private:
 };
 
 } // namespace Cui
+
 //----------------------------------------------------------------

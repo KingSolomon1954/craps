@@ -17,12 +17,19 @@ using namespace Cui;
 
 Move window contents to ncurses virtual backing store
 
+wnoutrefresh() copies only the lines of a window that are marked changed.
+A window that was filled once and reused (most menus) has no changed
+lines, so it would copy nothing and a window drawn earlier in the same
+pass would stay visible through it. touchwin() marks every line changed
+so that the window always lands on top.
+
 @param[in] pWin
     The ncurses window of interest.
 */
 void
 CuiUtils::transfer(WINDOW* pWin)
 {
+    touchwin(pWin);
     wnoutrefresh(pWin);
 }
 

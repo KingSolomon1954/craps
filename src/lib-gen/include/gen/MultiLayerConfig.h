@@ -18,6 +18,7 @@
 
 namespace Gen {
 
+/// @brief A layer in a multi-layer configuration set
 class ConfigLayer
 {
 public:
@@ -29,6 +30,7 @@ private:
     std::unordered_map<std::string, std::string> values_;
 };
 
+/// @brief Configuration values organized in layers of priority
 class MultiLayerConfig
 {
 public:

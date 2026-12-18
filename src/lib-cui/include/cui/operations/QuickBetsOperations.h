@@ -13,9 +13,11 @@
 
 namespace Cui {
 
-/// Pick one of the user's QuickBets entries and apply it. The pick list
-/// shows each entry's name and a short description of its bets. Applying
-/// is one request; the answer says what was placed and what was skipped.
+/// @brief Pick one of the user's QuickBets entries and apply it
+///
+/// The pick list shows each entry's name and a short description of its
+/// bets. Applying is one request; the answer says what was placed and
+/// what was skipped.
 class ApplyQuickBetsOperation : public Operation
 {
 public:
@@ -28,10 +30,13 @@ private:
     std::vector<std::string> names_;    // What the list offered, by tag
 };
 
-/// What the two operations that change QuickBets entries share: they send
-/// a ReqEditQuickBets, and the answer is a notice on the screen the person
-/// came from. An error also leaves the person where they were, because the
-/// bet amount dialog or the Configure menu is still on the stack.
+/// @brief The two operations that change QuickBets
+///
+/// What the two operations that change QuickBets entries share: they
+/// send a ReqEditQuickBets, and the answer is a notice on the screen
+/// the person came from. An error also leaves the person where they
+/// were, because the bet amount dialog or the Configure menu is still
+/// on the stack.
 class EditQuickBetsOperation : public Operation
 {
 public:
@@ -45,11 +50,13 @@ protected:
     virtual const char* doneTitle() const = 0;
 };
 
-/// Save the bet being entered into a QuickBets entry. DialogBetAmount
-/// starts this with the amount already in CarrierBet. The player picks a
-/// new entry or an existing one to add to. A new entry asks for a name.
-/// Afterwards the player is back at DialogBetAmount, with a notice saying
-/// what happened, so the bet can still be placed.
+/// @brief Save the bet being entered into QuickBets 
+///
+/// DialogBetAmount starts this with the amount already in
+/// CarrierBet. The player picks a new entry or an existing one to add
+/// to. A new entry asks for a name.  Afterwards the player is back at
+/// DialogBetAmount, with a notice saying what happened, so the bet can
+/// still be placed.
 class SaveToQuickBetsOperation : public EditQuickBetsOperation
 {
 public:
@@ -66,7 +73,7 @@ private:
     std::vector<std::string> names_;    // The entries the dialog offered
 };
 
-/// Managing QuickBets, from the Configuration menu.
+/// @brief Managing QuickBets, from the Configuration menu.
 ///
 /// Pick an entry, then pick what to do with it: rename it, change the
 /// amount of one of its bets, remove one of its bets, or delete it. Each

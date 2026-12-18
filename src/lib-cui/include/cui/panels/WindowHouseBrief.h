@@ -14,6 +14,7 @@
 namespace Cui
 {
 
+/// Window showing Table / House information
 class WindowHouseBrief : PanelBase
 {
 public:

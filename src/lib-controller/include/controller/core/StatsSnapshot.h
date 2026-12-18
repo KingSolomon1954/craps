@@ -11,8 +11,9 @@
 
 namespace Ctrl {
 
-/// Everything a View needs to show the statistics of one player. A copy,
-/// so the View can keep it while the game goes on.
+/// @brief Everything a View needs to show the statistics of one player.
+///
+///  A copy, so the View can keep it while the game goes on.
 struct PlayerStatsSnapshot
 {
     /// True when the player is not part of this run of the game and was

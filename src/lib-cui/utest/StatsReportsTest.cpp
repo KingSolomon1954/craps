@@ -1028,9 +1028,10 @@ TEST_CASE("Player props and hardways with nothing recorded show dashes")
 namespace {
 
 // Bets ledger rows: label, bets, won, lost, win %, wagered, net, odds net,
-// avg rolls
+// avg rolls, avg rolls of winners, avg rolls of losers
 constexpr std::size_t BlBets = 1, BlWon = 2, BlLost = 3, BlPct = 4,
-                      BlWager = 5, BlNet = 6, BlOdds = 7, BlRolls = 8;
+                      BlWager = 5, BlNet = 6, BlOdds = 7, BlRolls = 8,
+                      BlWinRolls = 9, BlLoseRolls = 10;
 
 void
 fillBets(Craps::BetStats& bs)
@@ -1067,7 +1068,7 @@ TEST_CASE("Table bets ledger has a row for every kind of bet")
                               "Place", "Buy", "Lay", "Hardway", "Field",
                               "Any Craps", "Any Seven", "Any 7 or 11",
                               "C & E", "Horn", "World", "All Bets"})
-        CHECK_MESSAGE(out.row(label).size() == 9, label);
+        CHECK_MESSAGE(out.row(label).size() == 11, label);
     CHECK(out.size() <= 30);
 }
 
@@ -1086,10 +1087,14 @@ TEST_CASE("Table bets ledger numbers")
     CHECK(pass[BlNet]   == F::signedMoney(20));
     CHECK(pass[BlOdds]  == F::signedMoney(12));
     CHECK(pass[BlRolls] == F::ratio(12, 4));
+    CHECK(pass[BlWinRolls]  == F::ratio(9, 3));
+    CHECK(pass[BlLoseRolls] == F::ratio(3, 1));
 
     const auto horn = out.row("Horn");
     CHECK(horn[BlNet]   == F::signedMoney(-10));
     CHECK(horn[BlRolls] == F::ratio(2, 2));
+    CHECK(horn[BlWinRolls]  == std::string(F::Dash));   // Never won
+    CHECK(horn[BlLoseRolls] == F::ratio(2, 2));
 
     const auto all = out.row("All Bets");
     CHECK(all[BlBets]  == "6");
@@ -1098,6 +1103,9 @@ TEST_CASE("Table bets ledger numbers")
     CHECK(all[BlWager] == F::moneyOrDash(50));
     CHECK(all[BlNet]   == F::signedMoney(10));
     CHECK(all[BlOdds]  == F::signedMoney(12));
+    CHECK(all[BlRolls]     == F::ratio(14, 6));
+    CHECK(all[BlWinRolls]  == F::ratio(9, 3));
+    CHECK(all[BlLoseRolls] == F::ratio(5, 3));
 }
 
 TEST_CASE("Bets ledger shows dashes for a bet never decided")

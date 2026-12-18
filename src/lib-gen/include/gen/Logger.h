@@ -14,6 +14,7 @@
 
 namespace Gen {
 
+/// @brief Logging facility
 class Logger
 {
 public:

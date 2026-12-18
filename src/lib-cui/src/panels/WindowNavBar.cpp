@@ -126,7 +126,7 @@ WindowNavBar::doControl()
 void
 WindowNavBar::doBetting()
 {
-    // TODO
+    // Empty
 }
 
 //----------------------------------------------------------------
@@ -134,7 +134,7 @@ WindowNavBar::doBetting()
 void
 WindowNavBar::doView()
 {
-    // TODO
+    // Empty
 }
 
 //----------------------------------------------------------------

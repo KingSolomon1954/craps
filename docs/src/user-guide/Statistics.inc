@@ -191,7 +191,10 @@ heavily a player bets on a typical roll as well as on their heaviest roll.
 
 Each bet type also records the **distance**, which is how many rolls its bets
 stayed up before they were decided. The average distance is the total
-distance divided by the count.
+distance divided by the count. The Bets screen shows the average for all of a
+bet type's decided bets, and separately for the ones that won and the ones that
+lost, since a bet that wins often stays up for a different time than one that
+loses.
 
 Contract amount and odds amount
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -576,7 +579,8 @@ A table has nine screens.
    A ledger with a row for each kind of bet and a total, showing bets
    decided, won and lost, the win percent, the amount wagered, the net
    result, the part of the net that came from odds, and the average number
-   of rolls a bet stayed up. Below it are the biggest bet, win, loss and kept
+   of rolls a bet stayed up, for all decided bets, for the winners and for
+   the losers. Below it are the biggest bet, win, loss and kept
    bet, and the most bets and money on the table, won, lost and kept in a
    single roll. This counts the bets of every player at the table.
 

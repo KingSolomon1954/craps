@@ -58,6 +58,8 @@ private:
 
 //----------------------------------------------------------------
 
+/// @brief Undo a modified bet
+///    
 /// The contract amount or the odds amount of a bet changed. Undo puts
 /// both back. Make this before making the change.
 class UndoBetModifiedAmount : public UndoBet
@@ -74,6 +76,8 @@ private:
 
 //----------------------------------------------------------------
 
+/// @brief Undo a betting flags change
+///
 /// The flags of a bet changed. Undo puts back the standing state and the
 /// one roll override. Make this before making the change.
 class UndoBetFlagsChanged : public UndoBet
@@ -90,9 +94,11 @@ private:
 };
 
 //----------------------------------------------------------------
-
-/// Several changes that are one step to the player, such as taking down
-/// all removable bets. Undone together, last change first.
+///
+/// @brief Several changes that are one step to the player
+///
+/// Such as taking down all removable bets. Undone together,
+/// last change first.
 class UndoGroup : public UndoBet
 {
 public:

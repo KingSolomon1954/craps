@@ -99,6 +99,23 @@ SurfaceManager::draw(SurfaceBase* pSurface)
     syncPause();
 
     pSurface->draw();
+
+    // A part of the table screen (the animation window, say) may sit
+    // under a menu or dialog. Drawing it alone would paint over them,
+    // so put everything stacked above it back on top.
+    std::size_t above = 1;
+    for (std::size_t i = 0; i < stack_.size(); ++i)
+    {
+        if (stack_[i] == pSurface)
+        {
+            above = i + 1;
+        }
+    }
+    for (std::size_t i = above; i < stack_.size(); ++i)
+    {
+        stack_[i]->draw();
+    }
+
     doupdate();
 }
 

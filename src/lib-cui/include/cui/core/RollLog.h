@@ -13,6 +13,8 @@
 
 namespace Cui {
 
+/// @brief One remembered roll
+///
 /// One remembered roll and what it meant. The flags are set after the
 /// roll, as the results arrive, so colors can be redrawn at any time.
 struct RollEntry

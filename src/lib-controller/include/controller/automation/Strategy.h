@@ -17,8 +17,10 @@
 
 namespace Ctrl {
 
-/// One bet of a buddy plan. The amount is either a number of units (a unit
-/// is the table minimum for that bet) or fixed dollars. Exactly one is set.
+/// @brief One bet of a buddy plan
+///    
+/// The amount is either a number of units (a unit is the 
+/// table minimum for that bet) or fixed dollars. Exactly one is set.
 struct UnitBet
 {
     BetName    betName = BetName::Invalid;
@@ -62,6 +64,7 @@ inline std::ostream& operator<<(std::ostream& os, ShooterIs s) { return os << sh
 std::optional<Trigger>   parseTrigger(const std::string& text);
 std::optional<ShooterIs> parseShooterIs(const std::string& text);
 
+/// Used with betting automation
 struct Rule
 {
     Trigger     trigger    = Trigger::EveryRoll;

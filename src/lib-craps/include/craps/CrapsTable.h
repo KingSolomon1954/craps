@@ -253,8 +253,6 @@ private:
     void sendEventTableSessionStatsChanged()              const;
     void sendEventTableBetsChanged()                      const;
     void sendEventTableBalanceChanged()                   const;
-    void sendEventBetEvaluationFailed(const CrapsBet& bet,
-                                 const std::string& diag) const;
 
     // YAML conversion of the rules, used by toYAML() and fromYAML()
     YAML::Node rulesToYAML() const;

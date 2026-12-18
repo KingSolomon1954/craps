@@ -18,6 +18,7 @@
 namespace Cui
 {
 
+/// Window to manage the player area
 class WindowPlayerArea : PanelBase
 {
 public:

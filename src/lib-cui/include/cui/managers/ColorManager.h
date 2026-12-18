@@ -47,6 +47,8 @@ enum class PlayerColor : std::size_t
     Six
 };
 
+
+/// Manage colors
 class ColorManager
 {
 public:

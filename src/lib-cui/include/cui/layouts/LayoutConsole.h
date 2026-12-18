@@ -10,8 +10,7 @@
 
 namespace Cui {
 
-// Layout shared across all full screens
-
+/// Layout parameters shared across all full screens
 struct LayoutConsole
 {
     // Minimum supported terminal size 41x100

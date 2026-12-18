@@ -12,8 +12,10 @@
 
 namespace Cui {
 
-/// Make a bet, or put odds on one, from what is in the CarrierBet. One
-/// request. On success the betting menus unwind to the table.
+/// @brief Make a bet, or put odds on one
+///
+/// Uses what's in the CarrierBet. One request. On success the betting
+/// menus unwind to the table.
 class MakeBetOperation : public Operation
 {
 public:
@@ -25,8 +27,10 @@ private:
     void onResult(bool accepted, const Gen::ErrorPass& error);
 };
 
-/// Take back the player's latest bet change. One request. The bet and
-/// balance events that follow redraw the screens as for any bet change.
+/// @brief Take back the player's latest bet change
+///
+/// One request. The bet and balance events that follow redraw the
+/// screens as for any bet change.
 class UndoBetOperation : public Operation
 {
 public:
@@ -34,6 +38,8 @@ public:
     void onRspUndoBet(const Ctrl::RspUndoBet& rsp) override;
 };
 
+/// @brief Allow user to choose a bet undo
+///    
 /// Lists what can come down from the user player's bets and lets the
 /// person pick one entry, or all of them.
 ///

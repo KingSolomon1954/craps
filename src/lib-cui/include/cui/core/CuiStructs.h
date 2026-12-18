@@ -11,18 +11,21 @@ namespace Cui
 
 static constexpr int MaxPlayers = 6;
 
+/// Sizing a window
 struct WindowSize
 {
     int rows = 0;
     int cols = 0;
 };
 
+/// Window position
 struct WindowPosition
 {
     int row = 0;
     int col = 0;
 };
 
+/// Sizing a rectangle
 struct WindowRect
 {
     int row  = 0;
@@ -51,6 +54,7 @@ enum class LocationKind
     Independent
 };
 
+/// Requesting a location to place a window
 struct LocationRequest
 {
     WindowSize size;

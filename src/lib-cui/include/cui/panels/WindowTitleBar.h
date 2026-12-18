@@ -12,7 +12,8 @@
 namespace Cui
 {
 
-    class WindowTitleBar : PanelBase
+/// Manage the topmost window, holds the title
+class WindowTitleBar : PanelBase
 {
 public:
     /// @name Lifecycle

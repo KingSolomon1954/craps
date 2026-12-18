@@ -1296,14 +1296,16 @@ StatsReports::playerPropsHard(const Ctrl::PlayerStatsSnapshot& snap,
 namespace {
 
 // The bets ledger: a row for every kind of bet.
-constexpr int BlBetsEnd   = 20;
-constexpr int BlWonEnd    = 28;
-constexpr int BlLostEnd   = 36;
-constexpr int BlPctEnd    = 44;
-constexpr int BlWagerEnd  = 55;
-constexpr int BlNetEnd    = 66;
-constexpr int BlOddsEnd   = 77;
-constexpr int BlRollsEnd  = 88;
+constexpr int BlBetsEnd   = 18;
+constexpr int BlWonEnd    = 25;
+constexpr int BlLostEnd   = 32;
+constexpr int BlPctEnd    = 39;
+constexpr int BlWagerEnd  = 50;
+constexpr int BlNetEnd    = 61;
+constexpr int BlOddsEnd   = 71;
+constexpr int BlRollsEnd  = 80;   // Average rolls, all decided bets
+constexpr int BlWinRollsEnd  = 88;   // Average rolls, winning bets
+constexpr int BlLoseRollsEnd = 95;   // Average rolls, losing bets
 
 struct LedgerBet
 {
@@ -1336,10 +1338,17 @@ blRolls(unsigned long long totDistance, unsigned long long decided)
     return F::ratio(totDistance, decided);
 }
 
+// The sum of the distances of the bets decided one way, and how many.
+struct Distance
+{
+    unsigned long long won  = 0;   // Total rolls of the winning bets
+    unsigned long long lost = 0;   // Total rolls of the losing bets
+};
+
 Row
 blRow(const std::string& label, unsigned long long won, unsigned long long lost,
       Gen::Money wagered, long long net, long long oddsNet,
-      unsigned long long totDistance, bool bold)
+      const Distance& dist, bool bold)
 {
     const unsigned long long decided = won + lost;
     const bool none = (decided == 0);
@@ -1354,8 +1363,13 @@ blRow(const std::string& label, unsigned long long won, unsigned long long lost,
             {(none || oddsNet == 0) ? std::string(F::Dash)
                                     : F::signedMoney(oddsNet), BlOddsEnd,
              true, (none || oddsNet == 0) ? StatsStyle::Dim : resultStyle(oddsNet)},
-            {none ? std::string(F::Dash) : blRolls(totDistance, decided),
-             BlRollsEnd, true, StatsStyle::Plain}};
+            {none ? std::string(F::Dash)
+                  : blRolls(dist.won + dist.lost, decided),
+             BlRollsEnd, true, StatsStyle::Plain},
+            {won == 0 ? std::string(F::Dash) : blRolls(dist.won, won),
+             BlWinRollsEnd, true, StatsStyle::Plain},
+            {lost == 0 ? std::string(F::Dash) : blRolls(dist.lost, lost),
+             BlLoseRollsEnd, true, StatsStyle::Plain}};
 }
 
 StatsLines
@@ -1373,19 +1387,20 @@ betsLedger(const Craps::BetStats& bs, bool noteNotInPlay)
                {"Wagered",   BlWagerEnd, true, StatsStyle::Dim},
                {"Net",       BlNetEnd,   true, StatsStyle::Dim},
                {"Odds Net",  BlOddsEnd,  true, StatsStyle::Dim},
-               {"Avg Rolls", BlRollsEnd, true, StatsStyle::Dim}});
+               {"AvgRolls",  BlRollsEnd, true, StatsStyle::Dim},
+               {"Winners",   BlWinRollsEnd,  true, StatsStyle::Dim},
+               {"Losers",    BlLoseRollsEnd, true, StatsStyle::Dim}});
 
     long long oddsNetTot = 0;
-    unsigned long long distTot = 0;
+    Distance distTot;
     for (const auto& b : LedgerBets)
     {
         const auto o = bs.tally(b.name);
         const long long oddsNet = diff(o.wins.oddsAmount, o.losses.oddsAmount);
-        const unsigned long long dist =
-            static_cast<unsigned long long>(o.wins.totDistance) +
-            o.losses.totDistance;
-        oddsNetTot += oddsNet;
-        distTot    += dist;
+        const Distance dist{o.wins.totDistance, o.losses.totDistance};
+        oddsNetTot   += oddsNet;
+        distTot.won  += dist.won;
+        distTot.lost += dist.lost;
         out.cells(blRow(b.label, o.wins.count, o.losses.count,
                         o.wins.amountBet + o.losses.amountBet,
                         diff(o.wins.amount, o.losses.amount), oddsNet, dist,
@@ -1419,8 +1434,8 @@ betsLedger(const Craps::BetStats& bs, bool noteNotInPlay)
     out.blank();
     for (const auto& line : F::wrap(
              "Bets is the number decided. Wagered includes odds. Odds Net is "
-             "the part of Net that came from odds. Avg Rolls is how long a "
-             "bet stayed up before it was decided.", 94))
+             "the part of Net that came from odds. AvgRolls is how long a "
+             "bet stayed up; Winners and Losers split it by outcome.", 94))
         out.cells({{line, 2, false, StatsStyle::Dim}});
     return out;
 }

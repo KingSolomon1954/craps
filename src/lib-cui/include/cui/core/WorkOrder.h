@@ -36,6 +36,7 @@ enum class SurfaceType
 
 //----------------------------------------------------------------
 
+/// Pass around input key value    
 struct WorkOrderKey
 {
     int key = ERR;
@@ -92,7 +93,8 @@ using GameEvent = std::variant<
     Ctrl::RspSwitchTable,
     Ctrl::RspManagePlayer
     >;
-    
+
+/// Pass around work orders 
 struct WorkOrderEvent
 {
     GameEvent event;
@@ -100,6 +102,7 @@ struct WorkOrderEvent
 
 //----------------------------------------------------------------
     
+/// Identify a work order surface
 struct WorkOrderSurface
 {
     SurfaceType type = SurfaceType::Unset;  // Must always be set

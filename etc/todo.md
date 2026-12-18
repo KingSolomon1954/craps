@@ -8,14 +8,16 @@
 
 ### Want DialogBetAmount to show whether off-on-comeout
 
-### Want illegal bets to be unselectable in menus (grayed-out)
-
 ### Unit Tests for the Operations Helpers.
-
-### PlayerOperations.h needs separators
 
 ## Done
 
+(Done) Addressed the TODOs in the code base\
+(Done) Updated Readme.md, updated sample screen shots\
+(Done) Added stats display for average distance for a bet's decision\
+(Done) Improved incomplete Doxygen comments\
+(Done) Remove unused UslEvaluateBetFailed\
+(Done) PlayerOperations.h needs separators\
 (Done) Installation section updated in Readme.md\
 (Done) Baselined YAML files, added a file format key\
 (Done) Implement a Timed Roll option - not going to implement\

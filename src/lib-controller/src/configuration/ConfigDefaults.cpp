@@ -226,9 +226,6 @@ ConfigDefaults::loadGameDefaults(Gen::ConfigLayer& cfg)
     cfg.set(ConfigManager::KeyTablePlayer6, "");
 
     cfg.set(ConfigManager::KeyPlayerMaxSessions, "50");
-
-
-// TODO more ...
 }
 
 //----------------------------------------------------------------

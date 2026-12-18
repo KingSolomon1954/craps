@@ -8,6 +8,7 @@
 
 namespace Cui {
     
+/// Layout for the Title bar window
 struct LayoutTitleBar
 {
     static constexpr int col1 = 11;

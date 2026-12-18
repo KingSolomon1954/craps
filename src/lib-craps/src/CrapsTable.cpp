@@ -777,8 +777,7 @@ CrapsTable::rollDice()
     currentStats_.recordDiceRoll(point_, dice_);
     if (!resolveBets())
     {
-        // Do not advance the point or dispense partial results. The failure
-        // is logged and published as UslBetEvaluationFailed.
+        // Do not advance the point or dispense partial results. 
         declareBettingOpen();
         return;
     }
@@ -787,8 +786,6 @@ CrapsTable::rollDice()
     publishRecords(shooterId);
     declareBettingOpen();
 }
-
-//----------------------------------------------------------------
 
 //----------------------------------------------------------------
 //
@@ -992,7 +989,6 @@ CrapsTable::evalOneBet(CrapsBet& bet)
     }
 
     ep.prepend("CrapsTable::evalOneBet() ");
-    sendEventBetEvaluationFailed(bet, ep.fullDesc());
     return false;
 }
 
@@ -1745,22 +1741,6 @@ CrapsTable::sendEventTableBetsChanged() const
     ev.numBetsOnTable = getNumBetsOnTable();
     ev.amountOnTable  = getAmountOnTable();
     
-    Gen::EventManager::instance().publish(ev);
-}
-
-//----------------------------------------------------------------
-
-void
-CrapsTable::sendEventBetEvaluationFailed(const CrapsBet& bet,
-                                         const std::string& diag) const
-{
-    LOG_ERROR(diag);
-    Ctrl::UslBetEvaluationFailed ev;
-    ev.playerId    = bet.player().getPlayerId();
-    ev.betId       = bet.betId();
-    ev.betName     = bet.betName();
-    ev.description = diag;
-
     Gen::EventManager::instance().publish(ev);
 }
 

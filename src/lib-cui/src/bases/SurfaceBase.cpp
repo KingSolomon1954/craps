@@ -153,7 +153,6 @@ SurfaceBase::repos(const WindowPosition& pos)
                         "position WINDOW for: " + surfaceName_;
         throw std::runtime_error(s);
     }
-    // TODO maybe add assert that size is not bigger than full screen
     mvwin(pWin_, pos.row, pos.col);
 }
 

@@ -18,7 +18,7 @@ namespace Cui {
 // that started it. Cancelling changes nothing.
 //
 
-/// Pick what the buddy players do when the user player changes tables.
+/// Pick what the buddy players do when the user player changes tables
 class BuddyFollowOperation : public Operation
 {
 public:
@@ -27,8 +27,10 @@ public:
                 Craps::BetId betId, std::size_t tag) override;
 };
 
-/// Pick how fast the dice roll animation plays. The setting applies to
-/// the rest of this game and is remembered for the next one.
+/// @brief Pick how fast the dice roll animation plays
+///
+/// The setting applies to the rest of this game and is remembered for
+/// the next one.
 class AnimationSpeedOperation : public Operation
 {
 public:
@@ -37,11 +39,13 @@ public:
                 Craps::BetId betId, std::size_t tag) override;
 };
 
-/// Change how buddy shooters roll the dice by themselves. The list shows the
-/// five settings with their values. A pick flips a yes or no setting, or asks
-/// for a number, and then the list comes back, so several can be changed
-/// in one visit. Esc leaves. The changes hold for the rest of this game;
-/// config.yaml has the ones that last.
+/// @brief Change how buddy shooters roll the dice by themselves
+///
+/// The list shows the five settings with their values. A pick flips a
+/// yes or no setting, or asks for a number, and then the list comes
+/// back, so several can be changed in one visit. Esc leaves. The
+/// changes hold for the rest of this game; config.yaml has the ones
+/// that last.
 class BuddyRollsOperation : public Operation
 {
 public:

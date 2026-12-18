@@ -1,0 +1,111 @@
+I'm now considering implementing progressive bets before the first
+release under the CUI version mainly because when we start with the
+GUI version, it will take a good long while and I would like to have the
+Craps model fully in place and debugged before starting on the GUI.
+
+Plus I think there is a reasonable way for players to make progressive
+bets and show bet status on the table.  I still do not want to increase
+the size of the terminal window for these bets, so I'm thinking that on
+MenuBetting we add a new hot key "[v] Progressive Bets" which opens a
+menu for progressive bets. MenuProgressive looks something like this:
+
+┌───────────────────────┐
+│ Progressive Bets Menu │
+├───────────────────────┤
+│ [ ] Show Bets         │
+│ [ ] Show Payouts      │
+│                       │
+│ Run Bets              │
+│ [ ] PassLine Run      │
+│ [ ] DontPass Run      │
+│ [ ] Natural Run       │
+│ [ ] Craps Run         │
+│ [ ] Field Run         │
+│ [ ] Place Run         │
+│ [ ] DontPlace Run     │
+│ [ ] Hardway Run       │
+│ [ ] Easyway Run       │
+│                       │
+│ Ratchet Bets          │
+│ [ ] Point Ratchet     │
+│ [ ] Edge Ratchet      │
+│ [ ] Rainbow Ratchet   │
+│ [. or esc] Back       │
+└───────────────────────┘
+
+Here's an attempt at a window mock up that shows the status of progressive bets.
+
+WindowProgressiveBets
+─────────────────────
+┌────────────────────────────────────────────────────────────────────────────────────┐
+│ PassLine Run                Progressive Bets          Point Ratchet                │
+│ ┌─────┬───┬───┬───┬───┬───┬───┐                       ┌─────┬──┬──┬───┬───┬───┬───┐│
+│ │ $--         │   │   │   │   │                       │ $--       │   │   │   │   ││
+│ └─────┴───┴───┴───┴───┴───┴───┘                       └─────┴──┴──┴───┴───┴───┴───┘│
+│ DontPass Run                                                 Edge Ratchet          │
+│ ┌─────┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐              ┌─────┬──┬──┬──┬──┬──┐│
+│ │ $--                     │   │   │   │   │   │              │ $--    │  │  │  │  ││
+│ └─────┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘              └─────┴──┴──┴──┴──┴──┘│
+│ Craps Run                           Rainbow Ratchet                                │
+│ ┌─────┬───┬───┬───┐                 ┌─────┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐│
+│ │ $-- │   │   │   │                 │ $--                     │   │   │   │   │   ││
+│ └─────┴───┴───┴───┘                 └─────┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘│
+│ Natural Run                                                                        │
+│ ┌─────┬───┬───┬───┬───┐                                                            │
+│ │ $-- │   │   │   │   │                                                            │
+│ └─────┴───┴───┴───┴───┘                                                            │
+│ Field Run                           DontField Run                                  │
+│ ┌─────┬───┬───┬───┬───┬───┬───┐     ┌─────┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐│
+│ │ $--         │   │   │   │   │     │ $--         │   │   │   │   │   │   │   │   ││
+│ └─────┴───┴───┴───┴───┴───┴───┘     └─────┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘│
+│                                                                                    │
+│ ┌───┬───────────────┬────────────────────────┐  ┌───┬─────────────┬──────────────┐ │
+│ │Num│ Place Run     │ DontPlace Run          │  │Num│ Hardway Run │ Easy Way Run │ │
+│ │   │      1 2 3 4  │      1 2 3 4 5 6 7 8 9 │  │   │      1 2 3  │      1 2 3 4 │ │
+│ ├───┼───────────────┼────────────────────────┤  ├───┼─────────────┼──────────────┤ │
+│ │ 4 │ $--  - - - -  │ $--  - - - - - - - - - │  │ 4 │ $--  - - -  │ $--  - - - - │ │
+│ │ 5 │ $--  - - - -  │ $--  - - - - - - - - - │  │ 6 │ $--  - - -  │ $--  - - - - │ │
+│ │ 6 │ $--  - - - -  │ $--  - - - - - - - - - │  │ 8 │ $--  - - -  │ $--  - - - - │ │
+│ │ 8 │ $--  - - - -  │ $--  - - - - - - - - - │  │10 │ $--  - - -  │ $--  - - - - │ │
+│ │ 9 │ $--  - - - -  │ $--  - - - - - - - - - │  └───┴─────────────┴──────────────┘ │
+│ │10 │ $--  - - - -  │ $--  - - - - - - - - - │                                     │
+│ └───┴───────────────┴────────────────────────┘                                     │
+└────────────────────────────────────────────────────────────────────────────────────┘                                          
+
+* Each bet shows its full tiers using boxes or columns.
+
+* Run bets with point numbers are shown in a table format with columns.
+
+* "$--" is the amount field. Empty is indicated by the two dashes,
+  otherwise it would show the bet amount.
+
+* The boxes that are drawn with an incomplete border indicate a tier
+  that has no payout but is required along the way to a win.
+
+* A box is filled in with qualifying dice rolls, so the player can see
+  which numbers have been rolled and in what order.
+
+* With the table format, a filled in circle (same symbol as used with the
+  AllPlayersView) replaces a "-" when the number hits. We'll use color
+  coding on the DontPlace run hit columns to indicate hits that are
+  non-paying versus the winning number of hits columns.
+
+* The sizing of the amount field (2 digits) assumes that progressive
+  bets are maximally limited to <= $99.
+
+I would also add an indication on the PlayerAreaOnePlayer View that
+there are or are no progressive bets active on the table. I would create
+a box by taking room away from the Field Bet area, that conveys that
+information.  Something like this:
+
+├───────────────────────────────────┴─────────────┬──────────────────┤                             │
+│                                 Field           │ Progressive Bets │                             │
+│ HisRoyalMajesty        2  3  4  9  10  11  12   │      n bets      │                             │
+│                                                 │                  │                             │
+├─────────────────────────────────────────────────┴──────────────────┤  
+
+where "n" is zero or the player's count of current progressive bets.
+
+I also think we'll need a dedicated "Show Payouts" window just for
+progressive bets.
+

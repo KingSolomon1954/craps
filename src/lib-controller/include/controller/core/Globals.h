@@ -8,7 +8,7 @@
 
 #include <string>
 
-// Note: Globals in unamed namespace
+// Globals are in unamed namespace
 
 namespace Gen {
     class BuildInfo;       // fwd    
@@ -25,6 +25,7 @@ namespace Ctrl {
     class TableManager;    // fwd
 }
 
+/// Collection of public global classes
 class Gbl
 {
 public:

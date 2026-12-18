@@ -15,6 +15,7 @@ namespace Ctrl {
 class TableManifest
 {
 public:
+    /// Used with TableManifest
     struct TableDescription
     {
         Craps::TableId tableId;

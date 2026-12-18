@@ -67,7 +67,7 @@ MenuNavBarViews::fillWindow()
     mvwaddstr(pWin_, 3, 2, "[a] All Players");
     mvwaddstr(pWin_, 4, 2, "[o] One Player");
     mvwaddstr(pWin_, 5, 2, "[n] Next Player");
-    mvwaddstr(pWin_, 6, 2, "[p] Previous PLayer");
+    mvwaddstr(pWin_, 6, 2, "[p] Previous Player");
     mvwaddstr(pWin_, 7, 2, "[. or esc] Back");
 }
 

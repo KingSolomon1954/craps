@@ -22,6 +22,7 @@
 namespace Cui
 {
 
+/// Manage the PlayerAreaAllPlayers window
 class PlayerAreaAllPlayers
 {
 public:

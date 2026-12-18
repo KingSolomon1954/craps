@@ -13,8 +13,10 @@
 
 namespace Cui {
 
-/// One screen row of a message: styled runs that fit the viewport width.
-/// Remembers its message's category so plain text can be colored by it.
+/// @brief One screen row of a message
+///
+/// Messages are styled runs that fit the viewport width.  Remembers its
+/// message's category so plain text can be colored by it.
 struct MessageRow : std::vector<Ctrl::MessageSegment>
 {
     Ctrl::MessageCategory category = Ctrl::MessageCategory::Feedback;

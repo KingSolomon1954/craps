@@ -19,6 +19,7 @@
 namespace Cui
 {
 
+/// Manage the PlayerAreaOnePlayer window
 class PlayerAreaOnePlayer
 {
 public:

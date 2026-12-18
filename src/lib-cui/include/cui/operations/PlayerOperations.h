@@ -40,6 +40,8 @@ private:
     const bool buddies_;
 };
 
+/// @brief Identifies shared info for ReqManagePlayer operations
+/// 
 /// What the operations that send a ReqManagePlayer share: the request, the
 /// answer, and where an error leaves the person (on the Players menu).
 class PlayerOperation : public Operation
@@ -74,6 +76,8 @@ private:
     void sayManaged(const Ctrl::RspManagePlayer& rsp);
 };
 
+/// @brief Pick one player for the operation
+///
 /// An operation that begins by picking one player from the roster. The
 /// subclass says which players are offered and what is done with the one
 /// picked.
@@ -157,8 +161,10 @@ private:
     void onPicked() override;
 };
 
-/// A buddy at the table starts or stops betting by its habits. Picking a
-/// buddy switches it between playing and watching.
+/// @brief Pick a buddy to watch or play
+///
+/// A buddy at the table starts or stops betting by its habits. Picking
+/// a buddy switches it between playing and watching.
 class BuddyPlaysOperation : public PickPlayerOperation
 {
 private:
@@ -183,6 +189,8 @@ private:
     Craps::PlayerId playerId_;      // The user player
 };
 
+/// @brief Create a user player operation
+///
 /// Create a user player: a name, then an optional short description.
 /// Esc at either question cancels the whole creation.
 class CreatePlayerOperation : public PlayerOperation
