@@ -1,5 +1,0 @@
-<map id="Cui::QuitOperation" name="Cui::QuitOperation">
-<area shape="rect" id="Node000001" title="Ask the person to confirm, then tell the Controller to terminate." alt="" coords="5,79,148,104"/>
-<area shape="rect" id="Node000002" href="$classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="19,5,134,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,44,79,79,74,79,74,44"/>
-</map>
