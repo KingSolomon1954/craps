@@ -14,7 +14,7 @@ using namespace Ctrl;
 TEST_CASE("BuddyRollSettings: defaults and ranges")
 {
     BuddyRollSettings s;
-    CHECK(s.automation);
+    CHECK_FALSE(s.automation);
     CHECK(s.rollDelay == 10.0);
     CHECK(s.rollJitter == 3.0);
     CHECK(s.idleStop);

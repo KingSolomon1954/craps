@@ -70,8 +70,8 @@ and dialogs open on top of it.
 * **Message Area** (bottom left). The running commentary: who bet what, what
   the buddies did, wins and losses, and records. See The Message Area.
 * **Dice window** (top right). The animated dice and the shooter's name.
-  When a buddy is the shooter, a count shows the seconds until the buddy
-  rolls.
+  When automatic buddy rolls are on and a buddy is the shooter, a count shows
+  the seconds until the buddy rolls.
 * **House brief** (right, middle). How the table is doing: the house net
   and the number of bets won and lost.
 * **Player brief** (right, bottom). Your balance, your own win and loss
@@ -125,11 +125,12 @@ own windows and wait until you acknowledge them.
 Buddies and the Table
 ---------------------
 
-The buddies play on their own. They place their bets when betting opens, and
-when a buddy is the shooter it rolls the dice itself after a short wait, which
-you can cut short by pressing ``r``. While you have a menu or a dialog open,
-or a statistics screen showing, the buddies wait for you. When you are the
-shooter, you roll the dice yourself.
+The buddies place their bets on their own when betting opens. You roll the
+dice for everyone by pressing ``r``, the buddies included. If you turn on
+automatic buddy rolls (see Buddy Rolls), a buddy shooter rolls the dice itself
+after a short wait, which you can cut short by pressing ``r``. While you have a
+menu or a dialog open, or a statistics screen showing, the buddies wait for
+you. When you are the shooter, you always roll the dice yourself.
 
 .. include:: Players.inc
 

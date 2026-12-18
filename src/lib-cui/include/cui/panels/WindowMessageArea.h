@@ -25,7 +25,7 @@ public:
     /// @{
     void draw() override;
 
-    /// Add a message at the top of the area. Does not redraw: the
+    /// Add a message at the bottom of the area. Does not redraw: the
     /// caller redraws, as with every other panel.
     void post(const Ctrl::GameMessage& msg);
 
@@ -54,8 +54,9 @@ private:
         static constexpr int height   = botRow   - topRow  + 1;
         static constexpr int width    = rightCol - leftCol + 1;
 
-        // One blank column each side. The right one holds the
-        // "more above/below" arrows.
+        // One blank column each side. The left one holds the marker for
+        // the newest message. The right one holds the "more above/below"
+        // arrows.
         static constexpr int textCol   = 1;
         static constexpr int textWidth = width - 2;
         static_assert(height == 13);
@@ -72,7 +73,7 @@ private:
 
 @class WindowMessageArea
 
-@brief Panel listing recent game-play messages, newest at the top
+@brief Panel listing recent game-play messages, newest at the bottom
 
 @li The player's running commentary: bets made, feedback, buddy
     activity, table changes, milestones. Not for errors or logging.

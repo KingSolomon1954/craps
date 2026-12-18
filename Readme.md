@@ -45,8 +45,9 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 
 **Play Your Way**
 - Up to five computer buddy players share the table with you. Each bets in
-  its own style, and when a buddy is the shooter it rolls the dice itself
-  after a countdown that you can hurry with a keystroke
+  its own style. You roll the dice for the buddies, or turn on automatic
+  buddy rolls and let a buddy shooter roll after a countdown that you can
+  hurry with a keystroke
 - A message area that keeps up a running commentary on bets, wins and
   losses, new shooters and records
 - Keep several players, each with a bankroll and a history of their own

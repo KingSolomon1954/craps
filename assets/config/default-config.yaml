@@ -34,7 +34,7 @@ formatVersion: 1
 #   scroll: "up"      # [left | right | up | down]
 #
 # buddies:
-#   automation: true  # false: you roll the dice for the buddies too
+#   automation: false # true: buddy shooters roll the dice by themselves
 #   rollDelay: 10.0   # [ 2..120 ] seconds from the dice landing to a buddy's roll
 #   rollJitter: 3.0   # [ 0..60 ] up to this many seconds more, at random
 #   idleStop: true    # buddies stop rolling when you have done nothing
