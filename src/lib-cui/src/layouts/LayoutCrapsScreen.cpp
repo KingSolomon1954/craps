@@ -15,6 +15,16 @@ using namespace Cui;
 
 //----------------------------------------------------------------
 //
+// Note: this file calls wnoutrefresh() directly rather than
+// CuiUtils::transfer(). The window here spans the whole screen and the
+// panels draw into it first, then call back to touch up junctions.
+// transfer() marks the entire window changed, so it would copy the blank
+// interior over the panels already drawn. wnoutrefresh() copies only
+// the lines that were actually changed.
+//
+
+//----------------------------------------------------------------
+//
 // pWin is owned by ScreenCrapsTable. In this class we borrow it 
 // to draw borders. Several Panels call into here later to fix 
 // up borders surrounding their Panel.
@@ -106,7 +116,7 @@ LayoutCrapsScreen::draw()
     mvwaddch(pWin_, C::navBorderTopRow, C::navBorderRightCol, ACS_RTEE);
     assert(C::navBorderRightCol == 99);
 
-    CuiUtils::transfer(pWin_);
+    wnoutrefresh(pWin_);   // Not transfer(): see note at top of file
 }
 
 //----------------------------------------------------------------
@@ -125,7 +135,7 @@ LayoutCrapsScreen::drawExternalJunctionsAllPlayers()
     mvwaddch(pWin_, L::playerAreaBorderBotRow, A::col2, ACS_BTEE);
     mvwaddch(pWin_, L::playerAreaBorderBotRow, A::col3, ACS_BTEE);
 
-    CuiUtils::transfer(pWin_);
+    wnoutrefresh(pWin_);   // Not transfer(): see note at top of file
 }
 
 //----------------------------------------------------------------
@@ -174,7 +184,7 @@ LayoutCrapsScreen::drawExternalJunctionsOnePlayer()
     mvwaddch(pWin_, O::rowCraps,    L::playerAreaBorderRightCol, ACS_RTEE);
     mvwaddch(pWin_, O::rowLineBets, L::playerAreaBorderRightCol, ACS_RTEE);
 
-    CuiUtils::transfer(pWin_);
+    wnoutrefresh(pWin_);   // Not transfer(): see note at top of file
 }
 
 //----------------------------------------------------------------
@@ -227,7 +237,7 @@ LayoutCrapsScreen::drawExternalJunctionsTitleBar()
     mvwaddch(pWin_, L::titleBarBorderBotRow, T::col2, ACS_BTEE);
     mvwaddch(pWin_, L::titleBarBorderBotRow, T::col3, ACS_BTEE);
 
-    CuiUtils::transfer(pWin_);
+    wnoutrefresh(pWin_);   // Not transfer(): see note at top of file
 }
 
 //----------------------------------------------------------------
