@@ -8,8 +8,6 @@
 
 ### Want DialogBetAmount to show whether off-on-comeout
 
-### Want illegal bets to be unselectable in menus (grayed-out)
-
 ### Unit Tests for the Operations Helpers.
 
 ## Done
