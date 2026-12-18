@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Null pointer">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+  </FileInfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="2" my-argname="key" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="28" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="1" my-argname="n" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/Strategy.cpp:19:1" my-argnr="2" my-argname="key" file="/work/src/lib-controller/src/automation/Strategy.cpp" line="21" col="28" value="0"/>
+  </FileInfo>
+  <hash>11637481159653065874</hash>
+</analyzerinfo>

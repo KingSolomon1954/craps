@@ -1,0 +1,7 @@
+<map id="Cui::PickPlayerOperation" name="Cui::PickPlayerOperation">
+<area shape="rect" id="Node000001" title="Pick one player for the operation." alt="" coords="5,152,188,177"/>
+<area shape="rect" id="Node000002" href="$classCui_1_1PlayerOperation.html" title="Identifies shared info for ReqManagePlayer operations." alt="" coords="19,79,175,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,118,99,152,94,152,94,118"/>
+<area shape="rect" id="Node000003" href="$classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="39,5,154,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,44,99,79,94,79,94,44"/>
+</map>

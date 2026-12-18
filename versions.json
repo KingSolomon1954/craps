@@ -1,6 +1,12 @@
 {
-  "latest": null,
+  "latest": "1.0.0",
   "versions": [
+    {
+      "version": "1.0.0",
+      "prerelease": false,
+      "date": "2026-12-18",
+      "path": "v1.0.0/"
+    },
     {
       "version": "0.0.0-test",
       "prerelease": true,

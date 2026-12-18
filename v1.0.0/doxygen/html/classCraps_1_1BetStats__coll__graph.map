@@ -1,0 +1,7 @@
+<map id="Craps::BetStats" name="Craps::BetStats">
+<area shape="rect" id="Node000001" title="Collection of statistics for a bet type." alt="" coords="97,161,219,187"/>
+<area shape="rect" id="Node000002" href="$structCraps_1_1NumBets.html" title="Statistics for the number of bet of a type." alt="" coords="5,5,132,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,45,59,90,63,114,72,136,86,149,103,159,101,164,83,154,68,139,57,116,54,90,59,44"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1AmtBets.html" title="Statistics for the dollar amount of bets of a type." alt="" coords="187,5,310,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="251,45,243,91,235,116,221,139,207,153,190,163,187,159,204,149,217,136,230,114,238,90,245,44"/>
+</map>

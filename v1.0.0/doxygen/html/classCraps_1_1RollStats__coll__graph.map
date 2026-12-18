@@ -1,0 +1,7 @@
+<map id="Craps::RollStats" name="Craps::RollStats">
+<area shape="rect" id="Node000001" title="Collection of statistics on every roll." alt="" coords="102,301,227,327"/>
+<area shape="rect" id="Node000002" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="5,5,124,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,45,47,92,39,153,39,185,44,217,53,248,68,276,83,290,103,300,101,305,80,295,64,279,48,250,38,218,34,186,34,153,42,91,54,44"/>
+<area shape="rect" id="Node000003" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="198,5,331,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="272,44,277,91,276,152,265,218,254,250,237,279,223,294,205,304,202,299,220,289,233,276,249,248,260,217,271,152,271,91,266,44"/>
+</map>

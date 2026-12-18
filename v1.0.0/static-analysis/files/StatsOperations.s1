@@ -1,0 +1,2 @@
+playerSubjects call:[empty,move,push_back,readPlayerRoster,size] noreturn:[push_back,size]
+tableSubjects call:[getActiveCrapsTable,move,push_back,readTableList,size] noreturn:[push_back,size]

@@ -1,0 +1,17 @@
+<map id="Craps::TableStats" name="Craps::TableStats">
+<area shape="rect" id="Node000001" title="Track statistics about rolls and dice." alt="" coords="359,397,493,423"/>
+<area shape="rect" id="Node000002" href="$classCraps_1_1BetStats.html" title="Collection of statistics for a bet type." alt="" coords="187,301,310,327"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,331,359,371,405,395,403,400,357,376,281,335"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1NumBets.html" title="Statistics for the number of bet of a type." alt="" coords="5,5,132,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="65,45,57,93,55,155,58,188,66,219,78,249,96,275,110,285,132,292,188,303,187,309,130,297,107,289,92,279,73,252,60,221,53,188,50,155,52,93,60,44"/>
+<area shape="rect" id="Node000004" href="$structCraps_1_1AmtBets.html" title="Statistics for the dollar amount of bets of a type." alt="" coords="187,5,310,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="251,44,251,301,246,301,246,44"/>
+<area shape="rect" id="Node000005" href="$classCraps_1_1RollStats.html" title="Collection of statistics on every roll." alt="" coords="363,301,489,327"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="429,341,429,397,423,397,423,341"/>
+<area shape="rect" id="Node000006" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="367,5,485,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="429,44,429,301,423,301,423,44"/>
+<area shape="rect" id="Node000007" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="559,5,693,31"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="634,44,642,93,643,156,639,189,631,222,618,252,598,279,584,286,558,293,489,306,488,301,556,288,582,281,595,275,613,249,626,220,634,188,638,156,636,94,629,45"/>
+<area shape="rect" id="Node000008" href="$classCraps_1_1SessionHistory.html" title="Capture session summaries in a history file." alt="" coords="513,301,677,327"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="565,336,495,376,450,399,448,395,493,371,563,331"/>
+</map>

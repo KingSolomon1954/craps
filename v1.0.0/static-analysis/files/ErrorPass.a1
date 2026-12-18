@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-gen/src/ErrorPass.cpp:552:1" my-argnr="1" my-argname="out" file="/work/src/lib-gen/src/ErrorPass.cpp" line="596" col="5" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-gen/src/ErrorPass.cpp:552:1" my-argnr="2" my-argname="ep" file="/work/src/lib-gen/src/ErrorPass.cpp" line="557" col="9" value="0"/>
+  </FileInfo>
+  <hash>9634594790984490619</hash>
+</analyzerinfo>

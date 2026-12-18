@@ -1,0 +1,17 @@
+<map id="Gbl" name="Gbl">
+<area shape="rect" id="Node000001" title="Collection of public global classes." alt="" coords="525,151,569,177"/>
+<area shape="rect" id="Node000002" href="$classGen_1_1BuildInfo.html" title="Captured information about a program&#39;s build." alt="" coords="239,18,354,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,23,401,25,437,31,472,42,503,61,522,81,535,106,547,150,542,152,530,108,517,84,500,65,469,47,436,36,401,30,367,28"/>
+<area shape="rect" id="Node000003" href="$classCtrl_1_1ConfigManager.html" title="Manage Craps configuraiton." alt="" coords="221,71,372,97"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="386,85,445,96,503,118,523,133,538,149,535,153,519,136,500,122,444,101,385,91"/>
+<area shape="rect" id="Node000004" href="$classGen_1_1MultiLayerConfig.html" title="Configuration values organized in layers of priority." alt="" coords="5,71,172,97"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="186,81,221,81,221,87,186,87"/>
+<area shape="rect" id="Node000005" href="$classCtrl_1_1EventHandler.html" title="Processes GameEvents for lib&#45;controller." alt="" coords="226,125,367,150"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="381,144,526,159,525,164,381,149"/>
+<area shape="rect" id="Node000006" href="$classCraps_1_1CrapsTable.html" title="Craps Table." alt="" coords="227,178,366,203"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="380,195,440,193,501,184,524,174,526,179,502,189,440,199,380,200"/>
+<area shape="rect" id="Node000007" href="$classCtrl_1_1PlayerManager.html" title="Managers players." alt="" coords="221,231,372,257"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="385,249,444,243,473,235,500,223,524,201,538,176,543,178,528,204,503,228,475,240,445,248,386,254"/>
+<area shape="rect" id="Node000008" href="$classCtrl_1_1TableManager.html" title="Management across multiple Craps Tables." alt="" coords="225,285,369,310"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="383,306,413,305,444,301,473,292,500,277,520,254,532,227,543,176,548,177,537,228,524,257,503,281,475,297,445,306,414,311,383,312"/>
+</map>

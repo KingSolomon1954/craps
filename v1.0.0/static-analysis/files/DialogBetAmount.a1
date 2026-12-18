@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="ctu">
+<function-call call-id="/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp:86:1" call-funcname="money" call-argnr="1" file="/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp" line="111" col="52" call-argexpr="magnitude" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0" warning="true">
+  <path file="/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp" line="110" col="56" info="Assuming that condition &apos;net&lt;0&apos; is not redundant"/>
+  <path file="/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp" line="110" col="56" info="Assuming condition &apos;net&lt;0&apos; is false"/>
+  <path file="/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp" line="110" col="51" info="Assignment &apos;magnitude=static_cast&lt;Gen::Money&gt;(net&lt;0?-net:net)&apos;, assigned value is 0"/>
+</function-call>  </FileInfo>
+  <hash>18445558946591915995</hash>
+</analyzerinfo>

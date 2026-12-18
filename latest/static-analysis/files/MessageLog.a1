@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="ctu">
+<function-call call-id="/work/src/lib-cui/src/core/MessageLog.cpp:76:10" call-funcname="newRow" call-argnr="1" file="/work/src/lib-cui/src/core/MessageLog.cpp" line="23" col="57" call-argexpr="false" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/>  </FileInfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-cui/src/core/MessageLog.cpp:25:10" my-argnr="2" my-argname="w" file="/work/src/lib-cui/src/core/MessageLog.cpp" line="28" col="22" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/core/MessageLog.cpp:88:10" my-argnr="2" my-argname="text" file="/work/src/lib-cui/src/core/MessageLog.cpp" line="100" col="35" value="0"/>
+  </FileInfo>
+  <hash>1654000030840613726</hash>
+</analyzerinfo>

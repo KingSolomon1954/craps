@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="ctu">
+<function-call call-id="/work/src/lib-cui/src/core/StatsFormat.cpp:18:1" call-funcname="count" call-argnr="1" file="/work/src/lib-cui/src/core/StatsFormat.cpp" line="53" col="57" call-argexpr="mag" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0" warning="true">
+  <path file="/work/src/lib-cui/src/core/StatsFormat.cpp" line="51" col="17" info="Assuming that condition &apos;amount&lt;0&apos; is not redundant"/>
+  <path file="/work/src/lib-cui/src/core/StatsFormat.cpp" line="51" col="17" info="Assuming condition &apos;amount&lt;0&apos; is false"/>
+  <path file="/work/src/lib-cui/src/core/StatsFormat.cpp" line="51" col="22" info="Assignment &apos;mag=(amount&lt;0)?(0ULL-static_cast&lt;unsigned long long&gt;(amount)):static_cast&lt;unsigned long long&gt;(amount)&apos;, assigned value is 0"/>
+</function-call>  </FileInfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-cui/src/core/StatsFormat.cpp:145:1" my-argnr="1" my-argname="text" file="/work/src/lib-cui/src/core/StatsFormat.cpp" line="150" col="18" value="0"/>
+  </FileInfo>
+  <hash>11227173136043434131</hash>
+</analyzerinfo>

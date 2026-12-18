@@ -1,0 +1,7 @@
+<map id="Ctrl::UslTableLastRollStatsChanged" name="Ctrl::UslTableLastRollStatsChanged">
+<area shape="rect" id="Node000001" title="Table stats for Last Roll have changed." alt="" coords="56,101,249,141"/>
+<area shape="rect" id="Node000002" href="$structCtrl_1_1GameEvent.html" title="Base class for all Events." alt="" coords="5,5,135,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,40,139,99,135,103,86,43"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1LastRollStats.html" title="Statistics regarding the previous roll." alt="" coords="159,5,311,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,43,170,103,166,99,215,40"/>
+</map>

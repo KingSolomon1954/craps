@@ -1,0 +1,5 @@
+<map id="Craps::BankStats" name="Craps::BankStats">
+<area shape="rect" id="Node000001" title="Statistics for tracking bank activity." alt="" coords="5,121,139,147"/>
+<area shape="rect" id="Node000002" href="$classGen_1_1Timepoint.html" title="Timepoint abstraction with various conversions and operators." alt="" coords="11,5,133,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,45,75,121,69,121,69,45"/>
+</map>

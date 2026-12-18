@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/configuration/ConfigManager.cpp:84:1" my-argnr="1" my-argname="cfg" file="/work/src/lib-controller/src/configuration/ConfigManager.cpp" line="86" col="23" value="0"/>
+  </FileInfo>
+  <hash>4679693619537613031</hash>
+</analyzerinfo>

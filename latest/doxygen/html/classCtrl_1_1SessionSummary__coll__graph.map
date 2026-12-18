@@ -1,0 +1,5 @@
+<map id="Ctrl::SessionSummary" name="Ctrl::SessionSummary">
+<area shape="rect" id="Node000001" title="A record about a player or table session." alt="" coords="5,121,172,147"/>
+<area shape="rect" id="Node000002" href="$classGen_1_1Timepoint.html" title="Timepoint abstraction with various conversions and operators." alt="" coords="27,5,150,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,45,91,121,86,121,86,45"/>
+</map>

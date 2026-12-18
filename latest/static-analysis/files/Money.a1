@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-gen/src/Money.cpp:331:15" my-argnr="2" my-argname="m" file="/work/src/lib-gen/src/Money.cpp" line="339" col="30" value="0"/>
+  </FileInfo>
+  <hash>17658762421353773157</hash>
+</analyzerinfo>

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/core/PlayerManager.cpp:48:1" my-argnr="3" my-argname="op" file="/work/src/lib-controller/src/core/PlayerManager.cpp" line="53" col="16" value="0"/>
+  </FileInfo>
+  <hash>2003733477276625066</hash>
+</analyzerinfo>

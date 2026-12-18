@@ -1,0 +1,5 @@
+<map id="Craps::PointCounts" name="Craps::PointCounts">
+<area shape="rect" id="Node000001" title="A struct to hold stats on point bets." alt="" coords="5,121,151,147"/>
+<area shape="rect" id="Node000002" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="19,5,137,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,45,81,121,75,121,75,45"/>
+</map>
