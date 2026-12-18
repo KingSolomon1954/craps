@@ -11,6 +11,8 @@ the Unreleased text as its notes and leaves this file alone.
 
 ## Unreleased
 
+## 1.0.0 (2026-12-18)
+
 ### Added
 - First release of Royal Craps, a craps game for the Linux terminal.
 - The complete casino layout: Pass and Don't Pass, Come and Don't Come,
