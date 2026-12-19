@@ -82,7 +82,7 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 </p>
 
 ## Game Play
-![Royal Craps in play](docs/src/images/pub/royalcraps1-asciinema-20.gif)
+![Royal Craps in play](docs/src/images/pub/royalcraps1-solarized-dark-20.gif)
 
 ## Installation
 Royal Craps runs on any 64-bit x86 Linux with a UTF-8 terminal at least 100
