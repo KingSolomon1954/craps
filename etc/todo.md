@@ -10,6 +10,8 @@
 
 ### Unit Tests for the Operations Helpers.
 
+### Design Doc has unfinished sections at the end
+
 ## Done
 
 (Done) Addressed the TODOs in the code base\
