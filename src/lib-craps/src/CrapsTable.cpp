@@ -781,6 +781,7 @@ CrapsTable::rollDice()
         declareBettingOpen();
         return;
     }
+    settleProgressiveBets();   // Needs the point as it was before the roll
     advanceState();            // Updates point, updates shooter
     lastRollStats_.rollCount = getNumRolls();
     publishRecords(shooterId);
@@ -1432,6 +1433,42 @@ CrapsTable::collectPlacementCommission(CrapsBet& bet, Gen::Money amount)
     houseBank_.deposit(amount);
     bet.setPlacementCommissionInternal(amount);
     sendEventTableBalanceChanged();
+}
+
+//----------------------------------------------------------------
+
+void
+CrapsTable::settleProgressiveWithHouse(const ProgressiveOutcome& outcome)
+{
+    using Result = ProgressiveSettlement::Result;
+    switch (outcome.settlement.result)
+    {
+    case Result::Lose:
+        houseBank_.deposit(outcome.wager);
+        break;
+    case Result::Win:
+        houseBank_.withdraw(outcome.won);
+        break;
+    case Result::Return:
+        return;      // Nothing changes hands
+    }
+    sendEventTableBalanceChanged();
+}
+
+//----------------------------------------------------------------
+//
+// Every player's progressive bets see the roll that was just made, with
+// the point as it was before that roll.
+//
+void
+CrapsTable::settleProgressiveBets()
+{
+    const ProgressiveRoll roll{dice_.value(), dice_.d1() == dice_.d2(), point_};
+    for (auto p : players_)
+    {
+        for (const auto& outcome : p->settleProgressive(roll))
+            settleProgressiveWithHouse(outcome);
+    }
 }
 
 //----------------------------------------------------------------

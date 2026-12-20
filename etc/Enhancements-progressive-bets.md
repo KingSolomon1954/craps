@@ -35,9 +35,10 @@ These are stated once. Each bet below lists only what is different.
   nothing to it, and it starts counting with the first point established
   after that.
 - **Working on the come-out.** A Run that tracks an ordinary bet follows that
-  bet's table rule for the come-out roll. Place, DontPlace, Hardway and Easyway
-  Runs are off on the come-out by default: a come-out 7 does not end them and
-  a come-out roll of the number does not count. A table can turn them on. Field
+  bet's rule for the come-out roll, so the defaults match the ordinary bets:
+  Place Run and DontPlace Run are off on the come-out (a come-out 7 does not
+  end them and a come-out roll of the number does not count), and Hardway Run
+  and Easyway Run are on, as hardways are. A table can change any of the four. Field
   Run, like the Field bet, always works. Natural Run and Craps Run only count
   come-out rolls, by definition. The chances do not depend on this setting,
   since every counted roll has the same odds either way. It only changes how
@@ -114,7 +115,8 @@ count.
 
 The player picks 4, 5, 6, 8, 9 or 10. Both are placed at any time. Whether
 they work on the come-out follows the table's rule for the ordinary bet
-(Place bets are off by default).
+(Place bets are off on the come-out by default, so these are too; DontPlace
+follows Place).
 
 - **Place Run** adds 1 each time the chosen number is rolled. A 7 ends it
   (a come-out 7 only if the bet works on the come-out).
@@ -128,7 +130,7 @@ they work on the come-out follows the table's rule for the ordinary bet
 
 The player picks 4, 6, 8 or 10. Both are placed at any time. Whether they
 work on the come-out follows the table's rule for the ordinary Hardway bet
-(off by default).
+(hardways are on by default, so these are too; Easyway follows Hardway).
 
 - **Hardway Run** adds 1 each time the chosen number is rolled the hard way.
   A 7, or the chosen number rolled the easy way, ends it.
@@ -406,6 +408,36 @@ Easyway Run, Point Ratchet, Edge Ratchet and Rainbow Ratchet.
   a number it hands back, and takes the dice, the point before the roll and
   whether the Place, DontPlace, Hardway and Easyway Runs work on the come-out.
   The table, bank and player code settle the money.
-- Table rules also need the come-out setting for Place, DontPlace, Hardway
-  and Easyway Runs, and the Royal multiple.
+- Table rules take an optional `progressive:` key. Every field is optional and
+  a table without the key gets the defaults shown:
+
+  ```yaml
+  progressive:
+    minimum: 5           # wager limits for every progressive bet
+    maximum: 1000
+    increment: 1
+    worksOnComeOut:      # count come-out rolls? (defaults shown)
+      PlaceRun: false
+      DontPlaceRun: false
+      HardwayRun: true
+      EasywayRun: true
+    ladders:             # replaces the standard ladder (default: none)
+      NaturalRun:        # or a kind and number, "PlaceRun6", for that number
+        tiers:
+          - { count: 1, centi: 100 }   # hundredths of the wager: 100 = 1 to 1
+          - { count: 4, centi: 9600 }
+        royal: 0         # Royal Run, Royal Cluster or Jackpot, if the bet has one
+  ```
+
+- Winnings are paid in whole dollars, rounded down, so rounding never favors
+  the player. It does favor the house on small wagers. Measured over every
+  bet and number with the standard ladders, the house edge for a player who
+  holds to the end is at least 1.5% at every wager, and at most about 6% at
+  $5, 4% at $7 to $10 and 3% at $15. The Place, Hardway and Easyway Runs
+  (small low tiers) are the ones that suffer; the Runs with big first tiers
+  stay near 1.5%. Rounding to the nearest dollar instead would let a player
+  who picks his wager size beat the house (by up to 9% at $1), so it is not
+  used. That is also why the default minimum is $5 and not $1: at $1 the
+  house edge ranges up to 23%. A table may raise the minimum to cut the edge
+  further, or lower it knowing what it costs.
 - A release that adds these bets would be a minor version.

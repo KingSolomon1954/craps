@@ -20,8 +20,10 @@ add_library(craps STATIC
     src/Player.cpp
     src/PlayerStats.cpp
     src/ProgressiveBet.cpp
+    src/ProgressiveBets.cpp
     src/ProgressiveKind.cpp
     src/ProgressiveLadder.cpp
+    src/ProgressiveRules.cpp
     src/Repeaters.cpp
     src/RollStats.cpp
     src/SessionHistory.cpp

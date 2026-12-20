@@ -160,6 +160,7 @@ TableRules::toYAML() const
         aggregateNode[EnumBetName::toString(name)] = entry;
     }
     node["aggregates"] = aggregateNode;
+    node["progressive"] = progressive.toYAML();
     return node;
 }
 
@@ -285,6 +286,8 @@ TableRules::fromYAML(const YAML::Node& node)
                 limit.maximumComponentWager = entry["maximumComponentWager"].as<Gen::Money>();
         }
     }
+    if (const auto progressiveNode = node["progressive"])
+        progressive.fromYAML(progressiveNode);
     validate();
 }
 
@@ -321,6 +324,7 @@ TableRules::validate() const
     for (const auto& payout : fieldPayouts)
         if (payout.denominator == 0)
             throw std::runtime_error("Field payout denominator must be greater than zero");
+    progressive.validate();
 }
 
 //----------------------------------------------------------------
