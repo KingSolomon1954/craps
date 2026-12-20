@@ -19,6 +19,9 @@ add_library(craps STATIC
     src/EnumBetName.cpp
     src/Player.cpp
     src/PlayerStats.cpp
+    src/ProgressiveBet.cpp
+    src/ProgressiveKind.cpp
+    src/ProgressiveLadder.cpp
     src/Repeaters.cpp
     src/RollStats.cpp
     src/SessionHistory.cpp
