@@ -139,6 +139,12 @@ public:
     void recordLose(const DecisionRecord& dr);
     void recordKeep(const CrapsBet& bet);
     void recordCommon(Gen::Money amtBet);
+    /// A progressive bet that was decided. Not a CrapsBet, so it is keyed
+    /// by name, e.g. "PassLineRun" or "PlaceRun6". amount is the profit
+    /// for a win and the wager for a loss.
+    void recordProgressive(bool win, const std::string& key,
+                           Gen::Money wager, Gen::Money amount);
+    void recordTotals(bool win, Gen::Money amtBet, Gen::Money amount);
     void recordOutcome(bool win, const CrapsBet& bet, Gen::Money amount,
                        unsigned roll, Gen::Money oddsAmt);
     void resetRollCounts();

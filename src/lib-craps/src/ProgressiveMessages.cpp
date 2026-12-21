@@ -91,6 +91,35 @@ ProgressiveMessages::placed(const PlayerId& id, const std::string& name,
 //----------------------------------------------------------------
 
 GameMessage
+ProgressiveMessages::changed(const PlayerId& id, const std::string& name,
+                             ProgressiveKind kind, unsigned number,
+                             Gen::Money from, Gen::Money to)
+{
+    GameMessage m(MessageCategory::Bet);
+    m.player(id, name)
+     .plain(" changes ").info(label(kind, number))
+     .plain(" from ").plain(Gen::MoneyUtils::toString(from))
+     .plain(" to ").win(Gen::MoneyUtils::toString(to));
+    return m;
+}
+
+//----------------------------------------------------------------
+
+GameMessage
+ProgressiveMessages::tierReached(const PlayerId& id, const std::string& name,
+                                 const ProgressiveTierHit& hit)
+{
+    GameMessage m(MessageCategory::Bet);
+    m.player(id, name)
+     .plain(" ").info(label(hit.kind, hit.number))
+     .plain(" bet achieved a tier " + std::to_string(hit.tier) +
+            " payout (" + oddsText(hit.centi) + " to 1)");
+    return m;
+}
+
+//----------------------------------------------------------------
+
+GameMessage
 ProgressiveMessages::ended(const PlayerId& id, const std::string& name,
                            const ProgressiveOutcome& o, bool takenDown)
 {

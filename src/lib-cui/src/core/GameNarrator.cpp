@@ -313,6 +313,8 @@ GameNarrator::flushRoll()
         }
     }
 
+    for (const auto& m : progressiveLines_) post(m);
+
     for (const auto& r : results_)
     {
         if (r.won == 0 && r.lost == 0 && r.returned == 0) continue;
@@ -344,6 +346,7 @@ GameNarrator::flushRoll()
     for (const auto& m : recordLines_)  post(m);
 
     tableLines_.clear();
+    progressiveLines_.clear();
     gone_.clear();
     moved_.clear();
     outcomes_.clear();
@@ -352,6 +355,18 @@ GameNarrator::flushRoll()
     recordLines_.clear();
     sevenOut_ = false;
     inRoll_   = false;
+}
+
+//----------------------------------------------------------------
+
+//
+// A message the Model sent about a progressive bet. During a roll it waits
+// its turn, after the table's lines.
+//
+void
+GameNarrator::onGameMessage(const Ctrl::GameMessage& m)
+{
+    if (inRoll_) progressiveLines_.push_back(m); else post(m);
 }
 
 //----------------------------------------------------------------

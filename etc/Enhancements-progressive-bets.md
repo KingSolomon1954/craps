@@ -53,8 +53,39 @@ These are stated once. Each bet below lists only what is different.
   and for bets on a number, one of each kind per number. A bet and its
   opposite (for example Place Run and DontPlace Run) are independent and
   may be up at the same time.
-- **Fixed amount.** A progressive bet cannot be increased, reduced, or turned
-  off and back on.
+- **Changing a bet.** Until a bet has been through its first roll, it is as
+  free to change as any other bet. Making the same bet again replaces its
+  wager with the new one, up or down (the new wager must be one the table
+  allows), the player may take it down and get the wager back whole whatever
+  its kind, and each of those can be undone. From its first roll, whatever
+  the roll did to it, the bet is fixed until it ends.
+- **On the table.** Progressive bets count with the player's and the table's
+  bets on the table, in number and in amount. A message tells the player when
+  a bet that goes on reaches a payout tier.
+- **Last fill and QuickBets.** The wager prompt starts with the wager of the
+  bet as it is, if the bet can still be changed, otherwise with the last
+  wager used for that bet and number. Progressive bets can be saved in
+  QuickBets entries along with ordinary ones, with `q` in the wager prompt
+  (the bet is saved, not placed), and applying an entry places them last. In
+  the player's file they are written with a `progressive:` key in place of
+  `betName`. A QuickBets entry or a last fill saved by this version can be
+  read by an older one, which skips the progressive lines.
+- **The status window** (View, `v`) shows every progressive bet, the player's
+  or not. A Run or Ratchet is a row of boxes: the amount, then a box for each
+  count up to the top tier. Counts below the lowest tier pay nothing but have
+  to be got through, so they share the amount box. The numbers that counted
+  fill the boxes in order, and a tier reached is in bold. The bets that take a
+  number (Place, DontPlace, Hardway and Easyway Run) are a table with a row
+  for each number and a column for each count; a filled circle is a count
+  reached, and the counts that pay nothing are dimmed. `$--` is an empty
+  amount. The amount field is two digits, which is why the default maximum
+  wager is $99; a wager over $99 shows as `99+`. `p` shows what every bet
+  pays at this table.
+- **Results.** A decided progressive bet counts as a bet won or lost in the
+  player's and the table's statistics and in the last roll totals, like any
+  other bet. A win counts the profit and a loss counts the wager. The
+  statistics name the bets "PassLineRun", "PlaceRun6" and so on. A bet the
+  player took down with no tier reached is not a decision.
 - **Removal.** The player may remove a bet between rolls. Below the lowest
   tier, the wager is returned. At or above it, the tier achieved is paid
   (holding is never worse than removing there, so this is for convenience).
@@ -414,7 +445,7 @@ Easyway Run, Point Ratchet, Edge Ratchet and Rainbow Ratchet.
   ```yaml
   progressive:
     minimum: 5           # wager limits for every progressive bet
-    maximum: 1000
+    maximum: 99
     increment: 1
     worksOnComeOut:      # count come-out rolls? (defaults shown)
       PlaceRun: false

@@ -94,6 +94,7 @@ public:
     bool betFlags(Ctrl::BetFlags::Scope scope); // Turn bets off or on
     bool applyQuickBets();              // Pick a QuickBets entry and apply it
     bool quickBetsSetOrAdd();           // Save the bet being entered
+    bool quickBetsSaveBet(const Ctrl::BetSpec& spec);   // Save this bet
     bool manageQuickBets();             // Rename, change, trim, delete entries
     bool manageAutoOdds();              // Turn on or off, set, clear AutoOdds
     bool autoOddsSetOrUnset();          // AutoOdds for the odds being entered
@@ -129,6 +130,7 @@ public:
     void onPickResult(bool accepted, const Craps::PlayerId& playerId,
                       Craps::BetId betId = 0, std::size_t tag = 0);
     void onTextResult(bool accepted, const std::string& text);
+    void onTextActionResult(const std::string& text);
     void onErrorAcknowledged();
     /// @}
 

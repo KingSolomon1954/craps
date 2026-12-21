@@ -72,7 +72,8 @@ CrapsReaders::readProgressiveBets(
         info.number    = e.bet.number();
         info.wager     = e.wager;
         info.count     = e.bet.count();
-        info.removable = e.bet.canRemove(point);
+        info.removable = !e.rolled || e.bet.canRemove(point);
+        info.hits.assign(e.bet.hits().begin(), e.bet.hits().end());
         if (const auto now = e.bet.centiNow())
         {
             info.paying   = true;
@@ -115,8 +116,43 @@ CrapsReaders::readProgressiveCheck(
         return "Betting is closed.";
 
     const auto& rules = Gbl::pTable->getTableRules().progressive;
+
+    // The same bet again, before it has been rolled, replaces its wager
+    if (const auto* have = p->getProgressiveBets().find(kind, number);
+        have != nullptr && !have->rolled)
+    {
+        return {};
+    }
     return p->getProgressiveBets().checkPlace(
         kind, number, rules.wager.minimum, Gbl::pTable->getPoint(), rules);
+}
+
+//----------------------------------------------------------------
+//
+// What the wager prompt starts with: the wager of the bet as it is, if it
+// can still be changed, otherwise the last fill. 0 if there is neither.
+//
+Gen::Money
+CrapsReaders::readProgressivePrefill(
+    const Craps::PlayerId& playerId,
+    Craps::ProgressiveKind kind,
+    unsigned number)
+{
+    Gen::ErrorPass ep;
+    if (Craps::Player* p = Gbl::pPlayerMgr->getPlayer(playerId, ep))
+    {
+        if (const auto* have = p->getProgressiveBets().find(kind, number);
+            have != nullptr && !have->rolled)
+        {
+            return have->wager;
+        }
+    }
+
+    LastFill::LastFillEntry lfe;
+    lfe.progressive = kind;
+    lfe.pivot       = number;
+    return Gbl::pPlayerMgr->userPrefs().lastFill().getLastFill(lfe) ==
+           Gen::ReturnCode::Success ? lfe.amount : 0;
 }
 
 //----------------------------------------------------------------

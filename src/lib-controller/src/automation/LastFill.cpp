@@ -109,7 +109,8 @@ LastFill::findEntry(const LastFillEntry& lfe)
         [&](const LastFillEntry& existing) {
             return existing.betName   == lfe.betName
                 && existing.pivot     == lfe.pivot
-                && existing.isOddsBet == lfe.isOddsBet;
+                && existing.isOddsBet == lfe.isOddsBet
+                && existing.progressive == lfe.progressive;
         });
 }
 
@@ -124,7 +125,8 @@ LastFill::findEntry(const LastFillEntry& lfe) const
         [&](const LastFillEntry& existing) {
             return existing.betName   == lfe.betName
                 && existing.pivot     == lfe.pivot
-                && existing.isOddsBet == lfe.isOddsBet;
+                && existing.isOddsBet == lfe.isOddsBet
+                && existing.progressive == lfe.progressive;
         });
 }
 

@@ -56,6 +56,8 @@ public:
                         Craps::BetId betId,
                         std::size_t tag);
     virtual void onText(bool accepted, const std::string& text);
+    /// The text prompt's action key was pressed (see DialogTextInput)
+    virtual void onTextAction(const std::string& text);
 
     /// The answer of DialogQuickBetsSetAdd: an entry's index, or
     /// DialogQuickBetsSetAdd::NewEntry.
@@ -126,7 +128,8 @@ protected:
                  std::size_t maxChars,
                  DialogTextInput::Validator validator,
                  std::vector<std::string> notes = {},
-                 bool dotCancels = false);
+                 bool dotCancels = false,
+                 char actionKey = 0);
 
     /// For an Operation that pushes a dialog of its own: wait for its
     /// answer in onPick() or onQuickBetsChoice().

@@ -156,14 +156,17 @@ EditQuickBetsOperation::onErrorAcknowledged()
 void
 SaveToQuickBetsOperation::start()
 {
-    const auto& cb = CarrierBet::instance();
-    spec_.betName = cb.getBetName();
-    spec_.isOdds  = cb.isOddsBet();
-    spec_.pivot   = cb.getPivot();
-    spec_.amount  = spec_.isOdds ? cb.getOddsAmount() : cb.getContractAmount();
-    if (spec_.isOdds && Ctrl::isPlanOddsBet(spec_.betName))
+    if (!preset_)
     {
-        spec_.pivot = 0;          // Line odds sit on the line bet
+        const auto& cb = CarrierBet::instance();
+        spec_.betName = cb.getBetName();
+        spec_.isOdds  = cb.isOddsBet();
+        spec_.pivot   = cb.getPivot();
+        spec_.amount  = spec_.isOdds ? cb.getOddsAmount() : cb.getContractAmount();
+        if (spec_.isOdds && Ctrl::isPlanOddsBet(spec_.betName))
+        {
+            spec_.pivot = 0;          // Line odds sit on the line bet
+        }
     }
 
     if (const auto why = Ctrl::QuickBets::checkSpec(spec_); !why.empty())
@@ -174,10 +177,18 @@ SaveToQuickBetsOperation::start()
     }
 
     // "Place bet 8 $30": what the person is about to save
-    std::string betText = EnumBetName::toString(spec_.betName) + " bet";
-    if (spec_.pivot != 0) betText += " " + std::to_string(spec_.pivot);
-    if (spec_.isOdds)     betText += " odds";
-    betText += " " + Gen::MoneyUtils::toString(spec_.amount);
+    std::string betText;
+    if (spec_.isProgressive())
+    {
+        betText = Ctrl::describe(spec_);           // "Place Run 6 $20"
+    }
+    else
+    {
+        betText = EnumBetName::toString(spec_.betName) + " bet";
+        if (spec_.pivot != 0) betText += " " + std::to_string(spec_.pivot);
+        if (spec_.isOdds)     betText += " odds";
+        betText += " " + Gen::MoneyUtils::toString(spec_.amount);
+    }
 
     std::vector<DialogQuickBetsSetAdd::Entry> entries;
     for (const auto& plan : Ctrl::CrapsReaders::readQuickBets())

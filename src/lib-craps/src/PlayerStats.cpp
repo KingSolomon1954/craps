@@ -71,6 +71,15 @@ PlayerStats::recordKeep(const CrapsBet& bet)
 //-----------------------------------------------------------------
 
 void
+PlayerStats::recordProgressive(bool win, const std::string& key,
+                           Gen::Money wager, Gen::Money amount)
+{
+    betStats.recordProgressive(win, key, wager, amount);
+}
+
+//-----------------------------------------------------------------
+
+void
 PlayerStats::reset()
 {
     betStats.reset();

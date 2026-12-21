@@ -7,6 +7,7 @@
 #pragma once
 
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <string>
 #include <vector>
@@ -21,9 +22,19 @@ struct BetSpec
     bool       isOdds  = false;    ///< Amount is for the odds on the bet
     Gen::Money amount  = 0;
 
+    /// A progressive bet, which has no BetName. Then pivot is its number,
+    /// 0 if it has none, and betName is Invalid.
+    Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
+
+    bool isProgressive() const
+    {
+        return progressive != Craps::ProgressiveKind::Invalid;
+    }
+
     bool sameSpot(const BetSpec& o) const
     {
-        return betName == o.betName && pivot == o.pivot && isOdds == o.isOdds;
+        return betName == o.betName && pivot == o.pivot &&
+               isOdds == o.isOdds && progressive == o.progressive;
     }
 };
 

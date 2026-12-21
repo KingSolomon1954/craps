@@ -197,3 +197,80 @@ TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:a second application is its own 
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+namespace {
+
+BetSpec
+progSpec(Craps::ProgressiveKind kind, unsigned number, Gen::Money amount)
+{
+    BetSpec s;
+    s.progressive = kind;
+    s.pivot       = number;
+    s.amount      = amount;
+    return s;
+}
+
+} // namespace
+
+TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:places progressive bets with the others")
+{
+    using Craps::ProgressiveKind;
+    LastFill lf;
+
+    const auto r = apply({progSpec(ProgressiveKind::PassLineRun, 0, 10),
+                          spec(BetName::Field, 0, 100),
+                          progSpec(ProgressiveKind::PlaceRun, 6, 20)}, &lf);
+
+    CHECK(r.count(Status::Placed) == 3);
+    CHECK(player->getNumProgressiveBets() == 2);
+    CHECK(player->getNumBetsOnTable() == 3);
+    CHECK(player->getBalance() == balance - 130);
+    CHECK(undo.depth(player->getPlayerId()) == 1);
+
+    // Remembered like any other bet
+    LastFill::LastFillEntry lfe;
+    lfe.progressive = ProgressiveKind::PlaceRun;
+    lfe.pivot       = 6;
+    REQUIRE(lf.getLastFill(lfe) == Gen::ReturnCode::Success);
+    CHECK(lfe.amount == 20);
+
+    std::string what;
+    Gen::ErrorPass ep;
+    REQUIRE(undo.undo(player->getPlayerId(), what, ep) == Gen::ReturnCode::Success);
+    CHECK(player->getNumBetsOnTable() == 0);
+    CHECK(player->getBalance() == balance);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:a progressive bet already there gets the new wager")
+{
+    using Craps::ProgressiveKind;
+    REQUIRE(player->makeProgressiveBet(ProgressiveKind::NaturalRun, 0, 10));
+
+    SUBCASE("the same wager is already in place")
+    {
+        const auto r = apply({progSpec(ProgressiveKind::NaturalRun, 0, 10)});
+        CHECK(r.count(Status::AlreadyInPlace) == 1);
+    }
+    SUBCASE("a different wager replaces it, and undo puts it back")
+    {
+        const auto r = apply({progSpec(ProgressiveKind::NaturalRun, 0, 25)});
+        CHECK(r.count(Status::Changed) == 1);
+        CHECK(player->getNumProgressiveBets() == 1);
+        CHECK(player->getProgressiveAmountOnTable() == 25);
+
+        std::string what;
+        Gen::ErrorPass ep;
+        REQUIRE(undo.undo(player->getPlayerId(), what, ep) == Gen::ReturnCode::Success);
+        CHECK(player->getProgressiveAmountOnTable() == 10);
+    }
+    SUBCASE("one that cannot be placed is skipped with the reason")
+    {
+        const auto r = apply({progSpec(ProgressiveKind::FieldRun, 0, 1)});
+        CHECK(r.count(Status::Skipped) == 1);
+        CHECK_FALSE(r.skippedDetail().empty());
+    }
+}

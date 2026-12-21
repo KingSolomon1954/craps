@@ -91,6 +91,9 @@ bool OperationManager::applyQuickBets()
 bool OperationManager::quickBetsSetOrAdd()
     { return begin(std::make_unique<SaveToQuickBetsOperation>()); }
 
+bool OperationManager::quickBetsSaveBet(const Ctrl::BetSpec& spec)
+    { return begin(std::make_unique<SaveToQuickBetsOperation>(spec)); }
+
 bool OperationManager::manageQuickBets()
     { return begin(std::make_unique<ManageQuickBetsOperation>()); }
 
@@ -202,6 +205,17 @@ OperationManager::onTextResult(bool accepted, const std::string& text)
     if (current_ && stage_ == Stage::AwaitingText)
     {
         current_->onText(accepted, text);
+    }
+}
+
+//----------------------------------------------------------------
+
+void
+OperationManager::onTextActionResult(const std::string& text)
+{
+    if (current_ && stage_ == Stage::AwaitingText)
+    {
+        current_->onTextAction(text);
     }
 }
 

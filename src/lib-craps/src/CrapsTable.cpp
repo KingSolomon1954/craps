@@ -1438,16 +1438,31 @@ CrapsTable::collectPlacementCommission(CrapsBet& bet, Gen::Money amount)
 //----------------------------------------------------------------
 
 void
-CrapsTable::settleProgressiveWithHouse(const ProgressiveOutcome& outcome)
+CrapsTable::settleProgressiveWithHouse(const ProgressiveOutcome& outcome,
+                                       bool duringRoll)
 {
     using Result = ProgressiveSettlement::Result;
     switch (outcome.settlement.result)
     {
     case Result::Lose:
         houseBank_.deposit(outcome.wager);
+        currentStats_.recordProgressive(false, outcome.statsKey(),
+                                        outcome.wager, outcome.wager);
+        if (duringRoll)
+        {
+            lastRollStats_.amountWin += outcome.wager;   // The house's
+            lastRollStats_.numBetsWin++;
+        }
         break;
     case Result::Win:
         houseBank_.withdraw(outcome.won);
+        currentStats_.recordProgressive(true, outcome.statsKey(),
+                                        outcome.wager, outcome.won);
+        if (duringRoll)
+        {
+            lastRollStats_.amountLose += outcome.won;    // The house's
+            lastRollStats_.numBetsLose++;
+        }
         break;
     case Result::Return:
         return;      // Nothing changes hands
@@ -1461,13 +1476,32 @@ CrapsTable::settleProgressiveWithHouse(const ProgressiveOutcome& outcome)
 // the point as it was before that roll.
 //
 void
+CrapsTable::progressiveBetsChanged() const
+{
+    sendEventTableBetsChanged();
+}
+
+//----------------------------------------------------------------
+
+void
 CrapsTable::settleProgressiveBets()
 {
     const ProgressiveRoll roll{dice_.value(), dice_.d1() == dice_.d2(), point_};
+    bool decided = false;
     for (auto p : players_)
     {
         for (const auto& outcome : p->settleProgressive(roll))
+        {
             settleProgressiveWithHouse(outcome);
+            decided = true;
+        }
+    }
+    if (decided)
+    {
+        // resolveBets() has sent these already, without these results
+        sendEventTableLastRollStatsChanged();
+        sendEventTableSessionStatsChanged();
+        sendEventTableBetsChanged();
     }
 }
 
@@ -1515,6 +1549,8 @@ CrapsTable::getNumBetsOnTable() const
         auto& bets = tableBets_[i];
         num += bets.size();
     }
+    for (const auto* p : players_)       // Progressive bets are on the table too
+        num += p->getNumProgressiveBets();
     return num;
 }
 
@@ -1535,6 +1571,8 @@ CrapsTable::getAmountOnTable() const
             amount += b->contractAmount() + b->oddsAmount();
         }
     }
+    for (const auto* p : players_)
+        amount += p->getProgressiveAmountOnTable();
     return amount;
 }
 

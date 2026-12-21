@@ -42,7 +42,7 @@ struct ProgressiveRules
     struct WagerLimit
     {
         Gen::Money minimum   = 5;
-        Gen::Money maximum   = 1000;
+        Gen::Money maximum   = 99;
         Gen::Money increment = 1;
     };
 

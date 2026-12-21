@@ -54,6 +54,7 @@ public:
         unsigned                number    = 0;
         Gen::Money              wager     = 0;
         unsigned                count     = 0;      ///< Hits or clicks so far
+        std::vector<unsigned>   hits;               ///< The numbers that counted, in order
         bool                    removable = false;  ///< Allowed now
         bool                    paying    = false;  ///< Has reached a tier
         unsigned                centiNow  = 0;      ///< Hundredths paid now
@@ -70,6 +71,12 @@ public:
         Gen::ErrorPass& ep);
     /// The point on the active table, 0 on a come-out roll
     static unsigned readProgressivePoint();
+    /// Where the wager prompt starts: the bet's own wager if it can still be
+    /// changed, else the last fill, else 0
+    static Gen::Money readProgressivePrefill(
+        const Craps::PlayerId& playerId,
+        Craps::ProgressiveKind kind,
+        unsigned number);
     /// Why the bet cannot be placed now, or empty if it can. The wager is
     /// not checked, because it is not known yet.
     static std::string readProgressiveCheck(

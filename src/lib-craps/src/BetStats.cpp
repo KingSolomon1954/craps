@@ -137,6 +137,34 @@ BetStats::recordOutcome(bool win, const CrapsBet& bet, Gen::Money amount,
         !rollKey.empty())
         add(rollKey);
 
+    recordTotals(win, amtBet, amount);
+}
+
+/*-----------------------------------------------------------*//**
+
+Record a decided progressive bet.
+
+*/
+void
+BetStats::recordProgressive(bool win, const std::string& key,
+                            Gen::Money wager, Gen::Money amount)
+{
+    recordCommon(wager);
+    BetStat& s = win ? byBet[key].wins : byBet[key].losses;
+    s.count++;
+    s.amountBet += wager;
+    s.amount    += amount;
+    recordTotals(win, wager, amount);
+}
+
+/*-----------------------------------------------------------*//**
+
+The all-bets totals, common to every kind of decided bet.
+
+*/
+void
+BetStats::recordTotals(bool win, Gen::Money amtBet, Gen::Money amount)
+{
     totNumBetsAllBets++;
     totAmtAllBets += amtBet;
 

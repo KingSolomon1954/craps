@@ -217,3 +217,95 @@ TEST_CASE("ProgressiveRules: winnings round down to the dollar")
     CHECK(ProgressiveRules::winFor(5, 10)    == 0);    // 0.5 -> 0
     CHECK(ProgressiveRules::winFor(1000, 1000000) == 10000000);
 }
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveBets: a bet is free to change until it is rolled")
+{
+    const ProgressiveRules rules;
+    ProgressiveBets bets;
+    const auto p = bets.place(Kind::PassLineRun, 0, 10, 0, rules);
+    REQUIRE(p.ok());
+    CHECK_FALSE(bets.find(p.id)->rolled);
+
+    SUBCASE("its wager can be replaced, up or down")
+    {
+        CHECK(bets.checkChange(p.id, 15, rules).empty());
+        CHECK(bets.change(p.id, 15, rules).empty());
+        CHECK(bets.find(p.id)->wager == 15);
+        CHECK(bets.change(p.id, 5, rules).empty());
+        CHECK(bets.find(p.id)->wager == 5);
+        CHECK(bets.totalWagered() == 5);
+    }
+    SUBCASE("the new wager has to be allowed")
+    {
+        CHECK_FALSE(bets.checkChange(p.id, 5000, rules).empty());
+        CHECK_FALSE(bets.checkChange(p.id, 4, rules).empty());
+        CHECK_FALSE(bets.checkChange(p.id, 0, rules).empty());
+        CHECK_FALSE(bets.checkChange(99, 5, rules).empty());
+        CHECK(bets.find(p.id)->wager == 10);
+    }
+    SUBCASE("it comes back whole even where a rolled one would be locked")
+    {
+        const auto r = bets.remove(p.id, 6, rules);   // point on, never rolled
+        REQUIRE(r.ok());
+        CHECK(r.outcome.settlement.result == Result::Return);
+        CHECK(r.outcome.returned == 10);
+    }
+    SUBCASE("a roll fixes it")
+    {
+        CHECK(bets.roll(roll(3, 3, 0), rules).empty());   // point 6
+        CHECK(bets.find(p.id)->rolled);
+        CHECK_FALSE(bets.checkChange(p.id, 15, rules).empty());
+        CHECK_FALSE(bets.change(p.id, 15, rules).empty());
+        CHECK(bets.find(p.id)->wager == 10);
+        CHECK_FALSE(bets.checkPlace(Kind::PassLineRun, 0, 10, 0, rules).empty());
+    }
+    SUBCASE("undo can put a wager back")
+    {
+        REQUIRE(bets.change(p.id, 15, rules).empty());
+        CHECK(bets.setWager(p.id, 10));
+        CHECK(bets.find(p.id)->wager == 10);
+        CHECK_FALSE(bets.setWager(99, 10));
+    }
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveOutcome: statistics name")
+{
+    const ProgressiveRules rules;
+    ProgressiveBets bets;
+    const auto a = bets.place(Kind::PassLineRun, 0, 10, 0, rules);
+    const auto b = bets.place(Kind::PlaceRun, 6, 10, 0, rules);
+    REQUIRE(a.ok());
+    REQUIRE(b.ok());
+    CHECK(bets.remove(a.id, 0, rules).outcome.statsKey() == "PassLineRun");
+    CHECK(bets.remove(b.id, 0, rules).outcome.statsKey() == "PlaceRun6");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveBets: a bet that reaches a tier and goes on is reported")
+{
+    const ProgressiveRules rules;
+    ProgressiveBets bets;
+    const auto p = bets.place(Kind::PassLineRun, 0, 10, 0, rules);
+    REQUIRE(p.ok());
+
+    std::vector<ProgressiveTierHit> hits;
+    // Points 6, 5 and 8 made are the three counts of the lowest tier
+    CHECK(bets.roll(roll(3, 3, 0), rules, &hits).empty());   // point 6
+    CHECK(hits.empty());
+    CHECK(bets.roll(roll(2, 4, 6), rules, &hits).empty());   // made, 1
+    CHECK(bets.roll(roll(2, 3, 0), rules, &hits).empty());   // point 5
+    CHECK(bets.roll(roll(1, 4, 5), rules, &hits).empty());   // made, 2
+    CHECK(bets.roll(roll(4, 4, 0), rules, &hits).empty());   // point 8
+    CHECK(hits.empty());
+    CHECK(bets.roll(roll(3, 5, 8), rules, &hits).empty());   // made, 3
+    REQUIRE(hits.size() == 1);
+    CHECK(hits[0].kind  == Kind::PassLineRun);
+    CHECK(hits[0].tier  == 1);
+    CHECK(hits[0].count == 3);
+    CHECK(hits[0].centi == 470);
+}

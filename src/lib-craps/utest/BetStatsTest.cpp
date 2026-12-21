@@ -392,3 +392,31 @@ TEST_CASE("BetStats:rollActivity yaml names and round trip")
     CHECK(b.amtBetsOneRoll.max    == 90);
     CHECK(b.amtBetsLoseOneRoll.total == 225);
 }
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetStats: a decided progressive bet is counted")
+{
+    BetStats s;
+    s.recordProgressive(false, "PassLineRun", 10, 10);
+    s.recordProgressive(true,  "PassLineRun", 10, 47);
+    s.recordProgressive(true,  "PlaceRun6",    5, 12);
+
+    CHECK(s.totNumBetsAllBets == 3);
+    CHECK(s.totNumLoseAllBets == 1);
+    CHECK(s.totNumWinsAllBets == 2);
+    CHECK(s.totAmtAllBets     == 25);
+    CHECK(s.totAmtLoseAllBets == 10);
+    CHECK(s.totAmtWinsAllBets == 59);
+    CHECK(s.maxAmtWinOneBet   == 47);
+    CHECK(s.byBet.at("PassLineRun").wins.count   == 1);
+    CHECK(s.byBet.at("PassLineRun").wins.amount  == 47);
+    CHECK(s.byBet.at("PassLineRun").losses.count == 1);
+    CHECK(s.byBet.at("PlaceRun6").wins.amountBet == 5);
+
+    // Kept with the others when saved and read back
+    BetStats back;
+    back.fromYAML(s.toYAML());
+    CHECK(back.byBet.at("PassLineRun").wins.amount == 47);
+    CHECK(back.totAmtWinsAllBets == 59);
+}

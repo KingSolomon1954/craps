@@ -33,9 +33,9 @@ public:
         attr_t      attr = 0;
     };
 
-    static constexpr int ListRows = 19;
-    static constexpr int WinRows  = 3 + 1 + ListRows + 3;  // title, list, footer
-    static constexpr int WinCols  = 78;
+    static constexpr int WinRows   = 36;
+    static constexpr int WinCols   = 90;
+    static constexpr int ListRows  = WinRows - 6;     // Payouts page: title, footer
     static constexpr int InnerCols = WinCols - 4;
 
     /// @name Lifecycle
@@ -64,8 +64,10 @@ public:
 private:
     DialogProgressiveBets();
 
-    std::vector<Row> myBetsRows() const;
     std::vector<Row> payoutRows() const;
+    void drawMyBets();
+    void drawPayouts();
+    void drawFooter();
     void drawBorders();
     void drawRows(const std::vector<Row>& rows);
     void scrollBy(int delta);
@@ -75,6 +77,7 @@ private:
     WindowSize     winSize_{WinRows, WinCols};
     Page           page_ = Page::MyBets;
     std::size_t    top_  = 0;       // First row shown
+    bool           fromMyBets_ = false;  // Payouts was opened from My Bets
     std::size_t    numRows_ = 0;    // Rows on the page, as of the last draw
 };
 
@@ -86,8 +89,12 @@ private:
 
 @li View only: nothing here changes a bet or rolls the dice. Bets are
     placed and taken down from MenuProgressive.
-@li MyBets lists each of the player's progressive bets with its wager,
-    count, what it pays now, the next tier and whether it can come down.
+@li MyBets draws every progressive bet whether or not the player has it:
+    a row of boxes for each Run and Ratchet, one box for the amount and one
+    for each count up to the cap, and a table with a column for each count
+    for the bets that take a number. Counts that pay nothing are part of
+    the amount box. The rolls that counted fill the boxes in order, and the
+    tiers reached are in bold.
 @li Payouts lists every progressive bet and its ladder, as this table
     has set them.
 @li Up/Down, Page Up/Page Down, Home, End scroll a long page.

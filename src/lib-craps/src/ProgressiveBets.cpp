@@ -13,6 +13,16 @@ using Result = ProgressiveSettlement::Result;
 //----------------------------------------------------------------
 
 std::string
+ProgressiveOutcome::statsKey() const
+{
+    std::string s = EnumProgressiveKind::toString(kind);
+    if (number != 0) s += std::to_string(number);
+    return s;
+}
+
+//----------------------------------------------------------------
+
+std::string
 ProgressiveBets::checkPlace(ProgressiveKind kind, unsigned number,
                             Gen::Money wager, unsigned point,
                             const ProgressiveRules& rules) const
@@ -24,8 +34,11 @@ ProgressiveBets::checkPlace(ProgressiveKind kind, unsigned number,
         return name + " needs a valid number.";
     if (!EnumProgressiveKind::canPlace(kind, point))
         return name + " can be placed only on a come-out roll.";
-    if (find(kind, number) != nullptr)
-        return "You already have that " + name + " bet.";
+    if (const auto* e = find(kind, number))
+        return e->rolled
+            ? "You already have that " + name + " bet and it has been "
+              "rolled. It cannot be changed until it is over."
+            : "You already have that " + name + " bet.";
     if (rules.ladderFor(kind, number).empty())
         return name + " is not offered at this table.";
     return rules.checkWager(wager);
@@ -93,6 +106,13 @@ ProgressiveBets::remove(unsigned id, unsigned point,
         r.error = "No such progressive bet.";
         return r;
     }
+    if (!it->rolled)
+    {
+        // Nothing has happened to it yet, so it comes back whole
+        r.outcome = outcomeFor(*it, {Result::Return, 0, false, 0}, rules);
+        entries_.erase(it);
+        return r;
+    }
     if (!it->bet.canRemove(point))
     {
         r.error = EnumProgressiveKind::displayName(it->bet.kind()) +
@@ -108,11 +128,13 @@ ProgressiveBets::remove(unsigned id, unsigned point,
 //----------------------------------------------------------------
 
 std::vector<ProgressiveOutcome>
-ProgressiveBets::roll(const ProgressiveRoll& roll, const ProgressiveRules& rules)
+ProgressiveBets::roll(const ProgressiveRoll& roll, const ProgressiveRules& rules,
+                      std::vector<ProgressiveTierHit>* hits)
 {
     std::vector<ProgressiveOutcome> done;
     for (auto it = entries_.begin(); it != entries_.end(); )
     {
+        it->rolled = true;
         const ProgressiveStep step = it->bet.step(roll);
         if (step.settled)
         {
@@ -121,10 +143,65 @@ ProgressiveBets::roll(const ProgressiveRoll& roll, const ProgressiveRules& rules
         }
         else
         {
+            if (hits != nullptr && step.counted)
+            {
+                const auto& tiers = it->bet.ladder().tiers();
+                for (std::size_t i = 0; i < tiers.size(); ++i)
+                {
+                    if (tiers[i].count == it->bet.count())
+                    {
+                        hits->push_back({it->bet.kind(), it->bet.number(),
+                                         static_cast<unsigned>(i + 1),
+                                         tiers[i].count, tiers[i].centi});
+                    }
+                }
+            }
             ++it;
         }
     }
     return done;
+}
+
+//----------------------------------------------------------------
+
+std::string
+ProgressiveBets::checkChange(unsigned id, Gen::Money newWager,
+                             const ProgressiveRules& rules) const
+{
+    const ProgressiveEntry* e = find(id);
+    if (e == nullptr) return "No such progressive bet.";
+    const std::string name = EnumProgressiveKind::displayName(e->bet.kind());
+    if (e->rolled)
+        return "Your " + name + " bet has been rolled. It cannot be "
+               "changed until it is over.";
+    return rules.checkWager(newWager);
+}
+
+//----------------------------------------------------------------
+
+std::string
+ProgressiveBets::change(unsigned id, Gen::Money newWager,
+                        const ProgressiveRules& rules)
+{
+    std::string why = checkChange(id, newWager, rules);
+    if (!why.empty()) return why;
+    return setWager(id, newWager) ? std::string{} : "No such progressive bet.";
+}
+
+//----------------------------------------------------------------
+
+bool
+ProgressiveBets::setWager(unsigned id, Gen::Money wager)
+{
+    for (auto& e : entries_)
+    {
+        if (e.id == id)
+        {
+            e.wager = wager;
+            return true;
+        }
+    }
+    return false;
 }
 
 //----------------------------------------------------------------

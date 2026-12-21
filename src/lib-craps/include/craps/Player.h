@@ -86,6 +86,10 @@ public:
     /// the player. Returns the bets that ended so the table can settle with
     /// the house.
     std::vector<ProgressiveOutcome> settleProgressive(const ProgressiveRoll& roll);
+    /// Undo support: puts the wager of a bet back as it was. A bet that has
+    /// not been through a roll only. Betting must be open.
+    Gen::ReturnCode restoreProgressiveWager(unsigned id, Gen::Money wager,
+                                            Gen::ErrorPass& ep);
 
     Gen::ReturnCode restoreBet(BetPtr pBet, Gen::ErrorPass& ep);
     // Flags of a bet; see CrapsTable::setBetFlags(). Money is not involved.
@@ -182,6 +186,10 @@ private:
                               Gen::Money      amountLose) const;
     void sendEventPlayerBetsChanged()                     const;
     void sendProgressiveMessage(const Ctrl::GameMessage& message) const;
+    zeus::expected<unsigned, Gen::ErrorPass> changeProgressiveBet(
+        unsigned id, Gen::Money newWager);
+    void recordProgressiveStats(const ProgressiveOutcome& outcome,
+                                bool duringRoll);
     void sendEventPlayerSessionStatsChanged()             const;
     void sendEventPlayerLastRollStatsChanged()            const;
     void sendEventPlayerBalanceChanged()                  const;

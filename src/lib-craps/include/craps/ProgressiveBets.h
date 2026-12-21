@@ -20,9 +20,20 @@ struct ProgressiveEntry
     unsigned    id = 0;
     Gen::Money  wager = 0;
     ProgressiveBet bet;
+    bool        rolled = false;   ///< The bet has been through a roll
 };
 
 /// What happened to one entry when it left the table
+/// A bet that is still alive reached one of its payout tiers on a roll
+struct ProgressiveTierHit
+{
+    ProgressiveKind kind   = ProgressiveKind::PassLineRun;
+    unsigned        number = 0;
+    unsigned        tier   = 0;    ///< 1 for the lowest tier
+    unsigned        count  = 0;
+    unsigned        centi  = 0;    ///< What the tier pays, in hundredths
+};
+
 struct ProgressiveOutcome
 {
     unsigned        id = 0;
@@ -32,6 +43,9 @@ struct ProgressiveOutcome
     ProgressiveSettlement settlement;
     Gen::Money      won = 0;       ///< Profit paid by the house (Win only)
     Gen::Money      returned = 0;  ///< Money going back to the player
+
+    /// How the statistics name this bet: "PassLineRun", "PlaceRun6"
+    std::string statsKey() const;
 };
 
 /*-----------------------------------------------------------*//**
@@ -49,7 +63,10 @@ and CrapsTable calls roll(). One bet of each kind and number at a time.
 @li roll() gives the roll, with the point before it, to every bet and
     returns the ones that ended.
 @li remove() takes a bet off. It fails when the bet is locked, which
-    ProgressiveBet::canRemove() decides.
+    ProgressiveBet::canRemove() decides. A bet that has not been through a
+    roll is never locked and comes back whole.
+@li change() replaces the wager of a bet that has not been through a roll.
+    After its first roll a bet is fixed until it is over.
 @li A bet's money (wager plus winnings) is in the outcome, never kept here.
 
 */
@@ -78,8 +95,20 @@ public:
     Placed  place(ProgressiveKind kind, unsigned number, Gen::Money wager,
                   unsigned point, const ProgressiveRules& rules);
     Removed remove(unsigned id, unsigned point, const ProgressiveRules& rules);
+
+    /// Empty if the wager of the bet can be replaced with newWager now.
+    /// A change is a replacement, as with every other bet.
+    std::string checkChange(unsigned id, Gen::Money newWager,
+                            const ProgressiveRules& rules) const;
+    std::string change(unsigned id, Gen::Money newWager,
+                       const ProgressiveRules& rules);
+    /// Puts a wager back as it was, for undo. No rules are applied.
+    bool        setWager(unsigned id, Gen::Money wager);
+    /// hits, if given, gets each bet that is still alive and reached a tier
     std::vector<ProgressiveOutcome> roll(const ProgressiveRoll& roll,
-                                         const ProgressiveRules& rules);
+                                         const ProgressiveRules& rules,
+                                         std::vector<ProgressiveTierHit>* hits
+                                             = nullptr);
 
     /// Takes every bet off and returns the wagers. For leaving the table.
     Gen::Money clear();

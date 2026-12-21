@@ -29,6 +29,7 @@ public:
     void onPick(bool accepted, const Craps::PlayerId& playerId,
                 Craps::BetId betId, std::size_t tag) override;
     void onText(bool accepted, const std::string& text) override;
+    void onTextAction(const std::string& text) override;
     void onRspMakeProgressiveBet(
         const Ctrl::RspMakeProgressiveBet& rsp) override;
 

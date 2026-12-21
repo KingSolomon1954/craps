@@ -14,7 +14,7 @@ TEST_CASE("ProgressiveRules: defaults")
 {
     const TableRules rules;
     CHECK(rules.progressive.wager.minimum   == 5);
-    CHECK(rules.progressive.wager.maximum   == 1000);
+    CHECK(rules.progressive.wager.maximum   == 99);
     CHECK(rules.progressive.wager.increment == 1);
     CHECK_FALSE(rules.progressive.placeRunComeOut);
     CHECK_FALSE(rules.progressive.dontPlaceRunComeOut);

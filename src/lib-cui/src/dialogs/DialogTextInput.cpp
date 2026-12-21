@@ -46,8 +46,10 @@ DialogTextInput::configure(std::string_view title,
                            std::size_t      maxChars,
                            Validator        validator,
                            std::vector<std::string> notes,
-                           bool             dotCancels)
+                           bool             dotCancels,
+                           char             actionKey)
 {
+    actionKey_ = actionKey;
     title_     = title;
     prompt_    = prompt;
     maxChars_  = maxChars;
@@ -226,6 +228,7 @@ DialogTextInput::handleKey(int ch)
         if (dotCancels_) { doCancel(); return true; }
         [[fallthrough]];
     default:
+        if (actionKey_ != 0 && ch == actionKey_) { doAction(); return true; }
         if (lineInput_.handleKey(ch))
         {
             message_.clear();
@@ -238,6 +241,32 @@ DialogTextInput::handleKey(int ch)
         }
         return false;
     }
+}
+
+//----------------------------------------------------------------
+
+void
+DialogTextInput::doAction()
+{
+    if (validator_)
+    {
+        message_ = validator_(lineInput_.value());
+        if (!message_.empty())
+        {
+            beep();
+            werase(pWin_);
+            drawFrame();
+            drawInput();
+            CuiUtils::transfer(pWin_);
+            doupdate();
+            return;
+        }
+    }
+
+    const std::string text = lineInput_.value();
+    setOperationResult(OperationResult::Success);
+    SurfaceManager::instance().popSurface();
+    OperationManager::instance().onTextActionResult(text);
 }
 
 //----------------------------------------------------------------

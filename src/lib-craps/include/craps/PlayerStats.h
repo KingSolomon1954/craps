@@ -30,6 +30,8 @@ public:
     void recordLose(const CrapsBet& bet, Gen::Money amtLose, unsigned roll = 0);
     void recordWin (const DecisionRecord& dr);
     void recordLose(const DecisionRecord& dr);
+    void recordProgressive(bool win, const std::string& key,
+                           Gen::Money wager, Gen::Money amount);
     void recordKeep(const CrapsBet& bet);
     void merge     (const PlayerStats& session);
     void reset();

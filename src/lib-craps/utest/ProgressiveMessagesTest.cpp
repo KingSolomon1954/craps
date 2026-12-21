@@ -122,3 +122,22 @@ TEST_CASE("ProgressiveMessages: ladder text")
               ProgressiveLadder::standard(Kind::NaturalRun, 0)) ==
           "1:1 2:4.6 3:21 4:96");
 }
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveMessages: changed")
+{
+    const auto m = ProgressiveMessages::changed("id1", "Alice",
+                                                Kind::PassLineRun, 0, 5, 10);
+    CHECK(m.category == Ctrl::MessageCategory::Bet);
+    CHECK(m.text() == "Alice changes PassLine Run from $5 to $10");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveMessages: tier reached")
+{
+    const ProgressiveTierHit hit{Kind::PointRatchet, 0, 1, 3, 470};
+    const auto m = ProgressiveMessages::tierReached("id1", "Alice", hit);
+    CHECK(m.text() == "Alice Point Ratchet bet achieved a tier 1 payout (4.7 to 1)");
+}

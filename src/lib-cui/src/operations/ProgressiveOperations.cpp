@@ -6,6 +6,7 @@
 
 #include <cui/operations/ProgressiveOperations.h>
 #include <cui/core/CuiSender.h>
+#include <cui/managers/OperationManager.h>
 #include <controller/core/CrapsReaders.h>
 #include <craps/ProgressiveMessages.h>
 #include <gen/Logger.h>
@@ -120,8 +121,18 @@ MakeProgressiveBetOperation::askWager()
         "Wager (" + Gen::MoneyUtils::toStringNoCommas(w.minimum) + " to " +
         Gen::MoneyUtils::toStringNoCommas(w.maximum) + "): ";
 
+    // Starts with the bet's own wager if it can still change, else the
+    // last one used
+    const Gen::Money prefill = Ctrl::CrapsReaders::readProgressivePrefill(
+        playerId_, kind_, number_);
+
+    // The key first, then a blank line, then how to read the payouts
+    std::vector<std::string> notes = {"[q] Save to QuickBets", ""};
+    for (auto& line : PM::ladderHelp(rules_.ladderFor(kind_, number_)))
+        notes.push_back(std::move(line));
+
     const Craps::ProgressiveRules rules = rules_;
-    askText(title, prompt, "", 7,
+    askText(title, prompt, prefill == 0 ? "" : std::to_string(prefill), 7,
         [rules](const std::string& text) -> std::string
         {
             if (text.empty() ||
@@ -131,8 +142,26 @@ MakeProgressiveBetOperation::askWager()
             return rules.checkWager(
                 static_cast<Gen::Money>(std::stoul(text)));
         },
-        PM::ladderHelp(rules_.ladderFor(kind_, number_)),
-        true);     // '.' cancels, as in the other amount entry
+        std::move(notes),
+        true,      // '.' cancels, as in the other amount entry
+        'q');      // saves the bet to QuickBets, as in the bet amount dialog
+}
+
+//----------------------------------------------------------------
+//
+// [q]: save this bet to QuickBets. It is not placed; this operation is done
+// and the save runs as an operation of its own.
+//
+void
+MakeProgressiveBetOperation::onTextAction(const std::string& text)
+{
+    Ctrl::BetSpec spec;
+    spec.progressive = kind_;
+    spec.pivot       = number_;
+    spec.amount      = static_cast<Gen::Money>(std::stoul(text));
+
+    finish();
+    OperationManager::instance().quickBetsSaveBet(spec);
 }
 
 //----------------------------------------------------------------

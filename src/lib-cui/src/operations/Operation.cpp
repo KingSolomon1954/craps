@@ -30,6 +30,15 @@ Operation::onPick(bool, const Craps::PlayerId&, Craps::BetId, std::size_t)
 //----------------------------------------------------------------
 
 void
+Operation::onTextAction(const std::string&)
+{
+    LOG_WARN("Operation::onTextAction(): unexpected text action");
+    finish();
+}
+
+//----------------------------------------------------------------
+
+void
 Operation::onText(bool, const std::string&)
 {
     LOG_WARN("Operation::onText(): unexpected text result");
@@ -168,12 +177,14 @@ Operation::askText(const std::string& title,
                    std::size_t maxChars,
                    DialogTextInput::Validator validator,
                    std::vector<std::string> notes,
-                   bool dotCancels)
+                   bool dotCancels,
+                   char actionKey)
 {
     OperationManager::instance().stage_ = OperationManager::Stage::AwaitingText;
     DialogTextInput::instance().configure(title, prompt, initial, maxChars,
                                           std::move(validator),
-                                          std::move(notes), dotCancels);
+                                          std::move(notes), dotCancels,
+                                          actionKey);
     SurfaceManager::instance().pushSurface(&DialogTextInput::instance());
 }
 

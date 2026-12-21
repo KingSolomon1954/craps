@@ -213,7 +213,11 @@ private:
     void collectPlacementCommission(CrapsBet& bet, Gen::Money amount);
     void refundPlacementCommission(CrapsBet& bet);
     // Progressive bets. The house takes losing wagers and pays winnings.
-    void settleProgressiveWithHouse(const ProgressiveOutcome& outcome);
+    /// Players' progressive bets changed: tells the displays
+    void progressiveBetsChanged() const;
+    // duringRoll: decided by a roll, not taken down by the player.
+    void settleProgressiveWithHouse(const ProgressiveOutcome& outcome,
+                                    bool duringRoll = true);
     void settleProgressiveBets();
 
     bool betAllowed(CrapsBet& bet, Gen::ErrorPass& ep) const;

@@ -48,6 +48,15 @@ Ctrl::GameMessage placed(const PlayerId& id, const std::string& name,
                          ProgressiveKind kind, unsigned number,
                          Gen::Money wager);
 
+/// "Alice changes PassLine Run from $5 to $10"
+Ctrl::GameMessage changed(const PlayerId& id, const std::string& name,
+                          ProgressiveKind kind, unsigned number,
+                          Gen::Money from, Gen::Money to);
+
+/// "Alice's Point Ratchet bet achieved a tier 1 payout (4.7 to 1)"
+Ctrl::GameMessage tierReached(const PlayerId& id, const std::string& name,
+                              const ProgressiveTierHit& hit);
+
 /// A bet that ended, by a roll or because the player took it down.
 ///   wins:   "Alice wins $47 on PassLine Run, count 3"
 ///   loses:  "Alice loses $10 on PassLine Run, count 2"

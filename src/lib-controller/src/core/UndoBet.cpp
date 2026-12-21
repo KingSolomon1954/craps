@@ -8,6 +8,7 @@
 #include <controller/core/UndoBet.h>
 #include <craps/EnumBetName.h>
 #include <craps/Player.h>
+#include <craps/ProgressiveMessages.h>
 #include <gen/MoneyUtils.h>
 
 using namespace Ctrl;
@@ -138,6 +139,100 @@ std::string
 UndoBetFlagsChanged::describe() const
 {
     return "Put back the flags of your " + BetFlags::betLabel(*pBet_) + " bet";
+}
+
+//----------------------------------------------------------------
+
+UndoProgressiveAdded::UndoProgressiveAdded(Craps::Player& player,
+        Craps::ProgressiveKind kind, unsigned number, Gen::Money wager)
+    : player_(player), kind_(kind), number_(number), wager_(wager)
+{
+}
+
+Gen::ReturnCode
+UndoProgressiveAdded::undo(Gen::ErrorPass& ep)
+{
+    const auto* e = player_.getProgressiveBets().find(kind_, number_);
+    if (e == nullptr)
+    {
+        EP_SET(ep, Gen::ErrorPass::ErrorName::NotFoundError,
+               Gen::ErrorPass::ErrorType::ProcessingError,
+               Gen::ErrorPass::Severity::Indeterminate,
+               "That progressive bet is no longer on the table.");
+        return Gen::ReturnCode::Fail;
+    }
+    auto result = player_.removeProgressiveBet(e->id);
+    if (!result)
+    {
+        ep = std::move(result).error();
+        return Gen::ReturnCode::Fail;
+    }
+    return Gen::ReturnCode::Success;
+}
+
+std::string
+UndoProgressiveAdded::describe() const
+{
+    return "Took down your " + Gen::MoneyUtils::toString(wager_) + " " +
+           Craps::ProgressiveMessages::label(kind_, number_) + " bet";
+}
+
+//----------------------------------------------------------------
+
+UndoProgressiveModified::UndoProgressiveModified(Craps::Player& player,
+        Craps::ProgressiveKind kind, unsigned number, Gen::Money previousWager)
+    : player_(player), kind_(kind), number_(number)
+    , previousWager_(previousWager)
+{
+}
+
+Gen::ReturnCode
+UndoProgressiveModified::undo(Gen::ErrorPass& ep)
+{
+    const auto* e = player_.getProgressiveBets().find(kind_, number_);
+    if (e == nullptr)
+    {
+        EP_SET(ep, Gen::ErrorPass::ErrorName::NotFoundError,
+               Gen::ErrorPass::ErrorType::ProcessingError,
+               Gen::ErrorPass::Severity::Indeterminate,
+               "That progressive bet is no longer on the table.");
+        return Gen::ReturnCode::Fail;
+    }
+    return player_.restoreProgressiveWager(e->id, previousWager_, ep);
+}
+
+std::string
+UndoProgressiveModified::describe() const
+{
+    return "Changed your " + Craps::ProgressiveMessages::label(kind_, number_) +
+           " bet back to " + Gen::MoneyUtils::toString(previousWager_);
+}
+
+//----------------------------------------------------------------
+
+UndoProgressiveRemoved::UndoProgressiveRemoved(Craps::Player& player,
+        Craps::ProgressiveKind kind, unsigned number, Gen::Money wager)
+    : player_(player), kind_(kind), number_(number), wager_(wager)
+{
+}
+
+Gen::ReturnCode
+UndoProgressiveRemoved::undo(Gen::ErrorPass& ep)
+{
+    auto result = player_.makeProgressiveBet(kind_, number_, wager_);
+    if (!result)
+    {
+        ep = std::move(result).error();
+        return Gen::ReturnCode::Fail;
+    }
+    return Gen::ReturnCode::Success;
+}
+
+std::string
+UndoProgressiveRemoved::describe() const
+{
+    return "Put back your " + Gen::MoneyUtils::toString(wager_) + " " +
+           Craps::ProgressiveMessages::label(kind_, number_) + " bet";
 }
 
 //----------------------------------------------------------------

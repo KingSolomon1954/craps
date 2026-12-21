@@ -387,7 +387,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslGameMessage& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslGameMessage)");
-    WindowMessageArea::instance().post(ev.message);
+    GameNarrator::instance().onGameMessage(ev.message);
     SurfaceManager::instance().draw();
 }
 

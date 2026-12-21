@@ -10,8 +10,28 @@
 #include <algorithm>
 #include <cctype>
 #include <exception>
+#include <stdexcept>
 
 using namespace Ctrl;
+
+//----------------------------------------------------------------
+
+namespace {
+
+/// An ordinary bet that exists, or a progressive bet with a valid number
+bool
+usableKind(const BetSpec& s)
+{
+    using namespace Craps;
+    if (s.isProgressive())
+    {
+        return s.progressive != ProgressiveKind::Count &&
+               EnumProgressiveKind::validNumber(s.progressive, s.pivot);
+    }
+    return s.betName != BetName::Invalid && s.betName != BetName::Count;
+}
+
+} // namespace
 
 //----------------------------------------------------------------
 
@@ -21,8 +41,7 @@ QuickBets::tidy(BetPlan plan)
     std::vector<BetSpec> kept;
     for (const auto& s : plan.specs)
     {
-        if (s.betName == BetName::Invalid || s.betName == BetName::Count ||
-            s.amount == 0 ||
+        if (!usableKind(s) || s.amount == 0 ||
             (s.isOdds && !isPlanOddsBet(s.betName)))
         {
             continue;
@@ -104,9 +123,13 @@ QuickBets::checkName(const std::string& name)
 std::string
 QuickBets::checkSpec(const BetSpec& spec)
 {
-    if (spec.betName == BetName::Invalid || spec.betName == BetName::Count)
+    if (!usableKind(spec))
     {
         return "That is not a bet.";
+    }
+    if (spec.isProgressive() && spec.isOdds)
+    {
+        return "A progressive bet has no odds.";
     }
     if (spec.amount == 0)
     {
@@ -326,7 +349,10 @@ QuickBets::toYAML() const
         for (const auto& s : p.specs)
         {
             YAML::Node b;
-            b["betName"] = EnumBetName::toString(s.betName);
+            if (s.isProgressive())
+                b["progressive"] = Craps::EnumProgressiveKind::toString(s.progressive);
+            else
+                b["betName"] = EnumBetName::toString(s.betName);
             b["pivot"]   = s.pivot;
             if (s.isOdds)
             {
@@ -370,7 +396,18 @@ QuickBets::fromYAML(const YAML::Node& node)
             for (const auto& b : n["bets"])
             {
                 BetSpec s;
-                s.betName = EnumBetName::fromString(b["betName"].as<std::string>());
+                if (b["progressive"])
+                {
+                    s.progressive = Craps::EnumProgressiveKind::fromString(
+                        b["progressive"].as<std::string>());
+                    if (s.progressive == Craps::ProgressiveKind::Invalid)
+                        throw std::runtime_error("unknown progressive bet");
+                }
+                else
+                {
+                    s.betName = EnumBetName::fromString(
+                        b["betName"].as<std::string>());
+                }
                 s.pivot   = b["pivot"]  ? b["pivot"].as<unsigned>()  : 0u;
                 s.isOdds  = b["isOddsBet"] ? b["isOddsBet"].as<bool>()     : false;
                 s.amount  = b["amount"].as<Gen::Money>();
