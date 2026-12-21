@@ -68,6 +68,8 @@ public:
     virtual void onRspMakeBet(const Ctrl::RspMakeBet& rsp);
     virtual void onRspOddsBet(const Ctrl::RspOddsBet& rsp);
     virtual void onRspRemoveBet(const Ctrl::RspRemoveBet& rsp);
+    virtual void onRspMakeProgressiveBet(const Ctrl::RspMakeProgressiveBet& rsp);
+    virtual void onRspRemoveProgressiveBet(const Ctrl::RspRemoveProgressiveBet& rsp);
     virtual void onRspUndoBet(const Ctrl::RspUndoBet& rsp);
     virtual void onRspSetBetFlags(const Ctrl::RspSetBetFlags& rsp);
     virtual void onRspApplyQuickBets(const Ctrl::RspApplyQuickBets& rsp);
@@ -122,7 +124,9 @@ protected:
                  const std::string& prompt,
                  const std::string& initial,
                  std::size_t maxChars,
-                 DialogTextInput::Validator validator);
+                 DialogTextInput::Validator validator,
+                 std::vector<std::string> notes = {},
+                 bool dotCancels = false);
 
     /// For an Operation that pushes a dialog of its own: wait for its
     /// answer in onPick() or onQuickBetsChoice().

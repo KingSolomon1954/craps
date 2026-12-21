@@ -110,6 +110,8 @@ WorkOrderDispatcher::passesThrough(const WorkOrderEvent& woe)
                    std::is_same_v<T, Ctrl::RspMakeBet>        ||
                    std::is_same_v<T, Ctrl::RspOddsBet>        ||
                    std::is_same_v<T, Ctrl::RspRemoveBet>      ||
+                   std::is_same_v<T, Ctrl::RspMakeProgressiveBet>   ||
+                   std::is_same_v<T, Ctrl::RspRemoveProgressiveBet> ||
                    std::is_same_v<T, Ctrl::RspUndoBet>        ||
                    std::is_same_v<T, Ctrl::RspApplyQuickBets> ||
                    std::is_same_v<T, Ctrl::RspEditQuickBets>  ||
@@ -570,6 +572,24 @@ WorkOrderDispatcher::process(const Ctrl::UslAutoOddsApplied& ev)
     GameNarrator::instance().onAutoOddsApplied(ev);
     SurfaceManager::instance().draw();
     OperationManager::instance().onAutoOddsApplied(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::RspMakeProgressiveBet& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(RspMakeProgressiveBet)");
+    OperationManager::instance().onRspMakeProgressiveBet(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::RspRemoveProgressiveBet& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(RspRemoveProgressiveBet)");
+    OperationManager::instance().onRspRemoveProgressiveBet(ev);
 }
 
 //----------------------------------------------------------------

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <craps/Player.h>
+#include <craps/ProgressiveMessages.h>
 #include <craps/CrapsTable.h>
 #include <craps/DecisionRecord.h>
 #include <controller/core/GameEvents.h>
@@ -356,6 +357,8 @@ Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
     wallet_.withdraw(wager);
     sendEventPlayerBalanceChanged();
     sendEventPlayerBetsChanged();
+    sendProgressiveMessage(ProgressiveMessages::placed(
+        playerId_, playerName_, kind, number, wager));
     return placed.id;
 }
 
@@ -400,6 +403,8 @@ Player::removeProgressiveBet(unsigned id)
     wallet_.deposit(removed.outcome.returned);
     sendEventPlayerBalanceChanged();
     sendEventPlayerBetsChanged();
+    sendProgressiveMessage(ProgressiveMessages::ended(
+        playerId_, playerName_, removed.outcome, true));
     return removed.outcome;
 }
 
@@ -412,13 +417,27 @@ Player::settleProgressive(const ProgressiveRoll& roll)
 
     auto done = progressive_.roll(roll, pTable_->getTableRules().progressive);
     for (const auto& o : done)
+    {
         wallet_.deposit(o.returned);
+        sendProgressiveMessage(ProgressiveMessages::ended(
+            playerId_, playerName_, o, false));
+    }
     if (!done.empty())
     {
         sendEventPlayerBalanceChanged();
         sendEventPlayerBetsChanged();
     }
     return done;
+}
+
+//----------------------------------------------------------------
+
+void
+Player::sendProgressiveMessage(const Ctrl::GameMessage& message) const
+{
+    Ctrl::UslGameMessage ev;
+    ev.message = message;
+    Gen::EventManager::instance().publish(ev);
 }
 
 //----------------------------------------------------------------

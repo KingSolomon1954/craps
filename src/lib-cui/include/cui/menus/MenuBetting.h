@@ -35,7 +35,7 @@ public:
     
 private:
     WindowPosition winPos_{};
-    WindowSize     winSize_ = {27, 25};  // rows, cols
+    WindowSize     winSize_ = {28, 25};  // rows, cols
     BetName        betName_ = BetName::Invalid;
 
 private:    
@@ -47,6 +47,7 @@ private:
     void doGetAmount();
     void doGetPivot();
     void doOddsBets();
+    void doProgressive();
     void doBetFlags();
     void doRemoveBets();
     void doUndoLastBet();

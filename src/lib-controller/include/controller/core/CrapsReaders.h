@@ -23,6 +23,7 @@
 #include <controller/automation/BetSpec.h>
 #include <controller/automation/LastFill.h>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveBets.h>
 #include <craps/CrapsTypes.h>
 #include <craps/TableRules.h>
 #include <craps/SessionHistory.h>
@@ -44,6 +45,28 @@ class CrapsReaders
 {
 public:
     CrapsReaders() = delete;  // Pure static class, no instantiation
+
+    // Progressive bets
+    struct ProgressiveBetInfo
+    {
+        unsigned                id        = 0;
+        Craps::ProgressiveKind  kind      = Craps::ProgressiveKind::Invalid;
+        unsigned                number    = 0;
+        Gen::Money              wager     = 0;
+        unsigned                count     = 0;      ///< Hits or clicks so far
+        bool                    removable = false;  ///< Allowed now
+    };
+    /// The player's progressive bets, oldest first
+    static Gen::ReturnCode readProgressiveBets(
+        const Craps::PlayerId& playerId,
+        std::vector<ProgressiveBetInfo>& bets,
+        Gen::ErrorPass& ep);
+    /// Why the bet cannot be placed now, or empty if it can. The wager is
+    /// not checked, because it is not known yet.
+    static std::string readProgressiveCheck(
+        const Craps::PlayerId& playerId,
+        Craps::ProgressiveKind kind,
+        unsigned number);
 
     // Player related
     static Gen::ReturnCode readPlayerHaveBet(

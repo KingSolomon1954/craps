@@ -23,6 +23,7 @@ add_library(craps STATIC
     src/ProgressiveBets.cpp
     src/ProgressiveKind.cpp
     src/ProgressiveLadder.cpp
+    src/ProgressiveMessages.cpp
     src/ProgressiveRules.cpp
     src/Repeaters.cpp
     src/RollStats.cpp

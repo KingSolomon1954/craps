@@ -88,6 +88,8 @@ public:
     bool playerOperation(PlayerOp op);  // Player menu operations
     void makeBet();                     // Make a bet, or put odds on one
     bool removeBets();                  // Pick one of your bets to take down
+    bool makeProgressiveBet(Craps::ProgressiveKind kind); // Place a progressive bet
+    bool removeProgressiveBets();       // Pick a progressive bet to take down
     bool undoLastBet();                 // Take back your latest bet change
     bool betFlags(Ctrl::BetFlags::Scope scope); // Turn bets off or on
     bool applyQuickBets();              // Pick a QuickBets entry and apply it
@@ -110,6 +112,8 @@ public:
     void onRspMakeBet(const Ctrl::RspMakeBet& response);
     void onRspOddsBet(const Ctrl::RspOddsBet& response);
     void onRspRemoveBet(const Ctrl::RspRemoveBet& response);
+    void onRspMakeProgressiveBet(const Ctrl::RspMakeProgressiveBet& response);
+    void onRspRemoveProgressiveBet(const Ctrl::RspRemoveProgressiveBet& response);
     void onRspUndoBet(const Ctrl::RspUndoBet& response);
     void onRspSetBetFlags(const Ctrl::RspSetBetFlags& response);
     void onRspApplyQuickBets(const Ctrl::RspApplyQuickBets& response);

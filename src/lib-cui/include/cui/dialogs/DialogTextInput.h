@@ -11,6 +11,7 @@
 #include <functional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 //----------------------------------------------------------------
 
@@ -43,7 +44,9 @@ public:
                    std::string_view prompt,
                    std::string_view initial,
                    std::size_t      maxChars,
-                   Validator        validator);
+                   Validator        validator,
+                   std::vector<std::string> notes = {},
+                   bool             dotCancels = false);
     /// @}
 
     /// @name Observers
@@ -57,6 +60,7 @@ private:
     DialogTextInput();
 
     void calcSize();
+    std::string hint() const;
     void drawFrame();
     void drawInput();
     void doEnter();
@@ -69,6 +73,8 @@ private:
     std::string     title_;
     std::string     prompt_;
     std::string     message_;                // Why the text was refused
+    std::vector<std::string> notes_;         // Help lines below the hint
+    bool            dotCancels_ = false;     // '.' cancels, as Esc does
     std::size_t     maxChars_ = 16;
     Validator       validator_;
     LineInput       lineInput_{16, LineInput::Charset::PlayerName};
@@ -89,7 +95,7 @@ DialogTextInput::instance().configure(
 SurfaceManager::instance().pushSurface(&DialogTextInput::instance());
 @endcode
 
-Enter accepts and Esc cancels. Enter with text the validator refuses
+Enter accepts and Esc cancels. With dotCancels, '.' cancels too, for amounts, where '.' is never part of the text. Enter with text the validator refuses
 keeps the dialog open and shows the reason. The dialog pops itself and
 reports to OperationManager::onTextResult().
 

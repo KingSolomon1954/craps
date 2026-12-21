@@ -8,6 +8,7 @@
 #include <cui/menus/MenuBetFlags.h>
 #include <cui/menus/MenuPivot.h>
 #include <cui/menus/MenuOddsBet.h>
+#include <cui/menus/MenuProgressive.h>
 #include <cui/dialogs/DialogBetAmount.h>
 #include <cui/dialogs/DialogDeepRollHistory.h>
 #include <cui/dialogs/DialogMessage.h>
@@ -69,14 +70,15 @@ MenuBetting::instance()
 // 16 │ [1] Any 7/11          │
 // 17 │ [n] Horn Bet          │
 // 18 │ [w] World Bet         │
-// 19 │ [g] Bet Flags         │
-// 20 │ [q] QuickBets         │
-// 21 │ [x] Remove Bets       │
-// 22 │ [u] Undo Last         │
-// 23 │ [r] Roll Dice         │
-// 24 │ [R] Roll History      │
-// 25 │ [. or esc] Back       │
-// 26 └───────────────────────┘
+// 19 │ [v] Progressive Bets  │
+// 20 │ [g] Bet Flags         │
+// 21 │ [q] QuickBets         │
+// 22 │ [x] Remove Bets       │
+// 23 │ [u] Undo Last         │
+// 24 │ [r] Roll Dice         │
+// 25 │ [R] Roll History      │
+// 26 │ [. or esc] Back       │
+// 27 └───────────────────────┘
 //
 void
 MenuBetting::fillWindow()
@@ -106,13 +108,14 @@ MenuBetting::fillWindow()
     mvwaddstr(pWin_, 16, 2, "[1] Any 7/11");
     mvwaddstr(pWin_, 17, 2, "[n] Horn Bet");
     mvwaddstr(pWin_, 18, 2, "[w] World Bet");
-    mvwaddstr(pWin_, 19, 2, "[g] Bet Flags");
-    mvwaddstr(pWin_, 20, 2, "[q] QuickBets");
-    mvwaddstr(pWin_, 21, 2, "[x] Remove Bets");
-    mvwaddstr(pWin_, 22, 2, "[u] Undo Last");
-    mvwaddstr(pWin_, 23, 2, "[r] Roll Dice");
-    mvwaddstr(pWin_, 24, 2, "[R] Roll History");
-    mvwaddstr(pWin_, 25, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 19, 2, "[v] Progressive Bets");
+    mvwaddstr(pWin_, 20, 2, "[g] Bet Flags");
+    mvwaddstr(pWin_, 21, 2, "[q] QuickBets");
+    mvwaddstr(pWin_, 22, 2, "[x] Remove Bets");
+    mvwaddstr(pWin_, 23, 2, "[u] Undo Last");
+    mvwaddstr(pWin_, 24, 2, "[r] Roll Dice");
+    mvwaddstr(pWin_, 25, 2, "[R] Roll History");
+    mvwaddstr(pWin_, 26, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -188,6 +191,7 @@ MenuBetting::handleKey(int ch)
     case 'n': doBets(BetName::Horn);     break;
     case 'w': doBets(BetName::World);    break;
     case 'o': doOddsBets();              break;
+    case 'v': doProgressive();           break;
     case 'g': doBetFlags();              break;
     case 'x': doRemoveBets();            break;
     case 'u': doUndoLastBet();           break;
@@ -303,6 +307,14 @@ MenuBetting::doOddsBets()
 {
     populateCarrier();
     activateMenuOddsBet();
+}
+
+//----------------------------------------------------------------
+
+void
+MenuBetting::doProgressive()
+{
+    SurfaceManager::instance().pushSurface(&MenuProgressive::instance());
 }
 
 //----------------------------------------------------------------

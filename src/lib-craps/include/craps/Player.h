@@ -28,6 +28,7 @@ namespace Gen {
 
 namespace Ctrl {
     struct UslDiceRollValue;
+    struct GameMessage;
 }
 
 namespace Craps {
@@ -180,6 +181,7 @@ private:
                               Gen::Money      amountWin,
                               Gen::Money      amountLose) const;
     void sendEventPlayerBetsChanged()                     const;
+    void sendProgressiveMessage(const Ctrl::GameMessage& message) const;
     void sendEventPlayerSessionStatsChanged()             const;
     void sendEventPlayerLastRollStatsChanged()            const;
     void sendEventPlayerBalanceChanged()                  const;

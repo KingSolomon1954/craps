@@ -36,6 +36,7 @@ add_library(cui STATIC
     src/managers/SurfaceManager.cpp
     src/menus/MenuBetFlags.cpp
     src/menus/MenuBetting.cpp
+    src/menus/MenuProgressive.cpp
     src/menus/MenuControl.cpp
     src/menus/MenuHelp.cpp
     src/menus/MenuConfigure.cpp
@@ -48,6 +49,7 @@ add_library(cui STATIC
     src/operations/AutoOddsOperations.cpp
     src/operations/BetFlagsOperation.cpp
     src/operations/BetOperations.cpp
+    src/operations/ProgressiveOperations.cpp
     src/operations/Operation.cpp
     src/operations/PlayerOperations.cpp
     src/operations/QuickBetsOperations.cpp

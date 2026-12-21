@@ -50,6 +50,57 @@ CrapsReaders::readPlayerHaveBet(
 //----------------------------------------------------------------
 
 Gen::ReturnCode
+CrapsReaders::readProgressiveBets(
+    const Craps::PlayerId& playerId,
+    std::vector<ProgressiveBetInfo>& bets,
+    Gen::ErrorPass& ep)
+{
+    Craps::Player* p = Gbl::pPlayerMgr->getPlayer(playerId, ep);
+    if (p == nullptr)
+    {
+        ep.prepend(diagPrefix("progressiveBets", "retrieve progressive bets"));
+        return Gen::ReturnCode::Fail;
+    }
+
+    const unsigned point = Gbl::pTable->getPoint();
+    bets.clear();
+    for (const auto& e : p->getProgressiveBets().entries())
+    {
+        ProgressiveBetInfo info;
+        info.id        = e.id;
+        info.kind      = e.bet.kind();
+        info.number    = e.bet.number();
+        info.wager     = e.wager;
+        info.count     = e.bet.count();
+        info.removable = e.bet.canRemove(point);
+        bets.push_back(info);
+    }
+    return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
+
+std::string
+CrapsReaders::readProgressiveCheck(
+    const Craps::PlayerId& playerId,
+    Craps::ProgressiveKind kind,
+    unsigned number)
+{
+    Gen::ErrorPass ep;
+    Craps::Player* p = Gbl::pPlayerMgr->getPlayer(playerId, ep);
+    if (p == nullptr)
+        return "No such player.";
+    if (!Gbl::pTable->isBettingOpen())
+        return "Betting is closed.";
+
+    const auto& rules = Gbl::pTable->getTableRules().progressive;
+    return p->getProgressiveBets().checkPlace(
+        kind, number, rules.wager.minimum, Gbl::pTable->getPoint(), rules);
+}
+
+//----------------------------------------------------------------
+
+Gen::ReturnCode
 CrapsReaders::readPlayerGetBets(
     const Craps::PlayerId& playerId,
     Craps::BetIds& betIds,

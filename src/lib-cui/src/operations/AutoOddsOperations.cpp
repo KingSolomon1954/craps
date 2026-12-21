@@ -183,7 +183,8 @@ ConfigureAutoOddsOperation::askMultiple()
                 (point_ == 0 ? ", all points" : " " + std::to_string(point_)),
             "Amount like 50, or 3x the bet (0 clears): ",
             current.isSet() ? current.toString() : std::string(),
-            10, std::move(validator));
+            10, std::move(validator), {},
+            true);     // '.' cancels, as in the other amount entry
 }
 
 //----------------------------------------------------------------

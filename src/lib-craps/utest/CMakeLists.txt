@@ -17,6 +17,7 @@ add_executable(craps-ut
     ProgressiveBetTest.cpp
     ProgressiveBetsTest.cpp
     ProgressiveLadderTest.cpp
+    ProgressiveMessagesTest.cpp
     ProgressiveOddsTest.cpp
     ProgressiveRulesTest.cpp
     ProgressiveTableTest.cpp

@@ -15,7 +15,8 @@
 using namespace Cui;
 
 namespace {
-constexpr const char* Hint = "[enter] OK   [esc] Cancel";
+constexpr const char* Hint    = "[enter] OK   [esc] Cancel";
+constexpr const char* HintDot = "[enter] OK   [. or esc] Cancel";
 } // namespace
 
 //----------------------------------------------------------------
@@ -43,12 +44,16 @@ DialogTextInput::configure(std::string_view title,
                            std::string_view prompt,
                            std::string_view initial,
                            std::size_t      maxChars,
-                           Validator        validator)
+                           Validator        validator,
+                           std::vector<std::string> notes,
+                           bool             dotCancels)
 {
     title_     = title;
     prompt_    = prompt;
     maxChars_  = maxChars;
     validator_ = std::move(validator);
+    notes_     = std::move(notes);
+    dotCancels_ = dotCancels;
     message_.clear();
 
     lineInput_ = LineInput(maxChars_, LineInput::Charset::PlayerName);
@@ -81,6 +86,14 @@ DialogTextInput::onDetach()
 
 //----------------------------------------------------------------
 
+std::string
+DialogTextInput::hint() const
+{
+    return dotCancels_ ? HintDot : Hint;
+}
+
+//----------------------------------------------------------------
+
 void
 DialogTextInput::calcSize()
 {
@@ -90,12 +103,16 @@ DialogTextInput::calcSize()
     inputRow_ = 3;
     inputCol_ = 2 + static_cast<int>(prompt_.size());
 
-    const std::size_t inner = std::max<std::size_t>(
+    std::size_t inner = std::max<std::size_t>(
         { title_.size(),
           prompt_.size() + maxChars_,
-          std::string(Hint).size() });
+          hint().size() });
+    for (const auto& n : notes_)
+        inner = std::max(inner, n.size());
 
-    winSize_.rows = rows_;
+    // Notes go below a separator: one row for it, one for each note
+    winSize_.rows = rows_ + (notes_.empty() ? 0
+                                            : 1 + static_cast<int>(notes_.size()));
     winSize_.cols = static_cast<int>(inner) + blankCols + borderCols;
 }
 
@@ -130,7 +147,9 @@ DialogTextInput::setLocation(WindowPosition pos)
 // 3   │ Name: Nathan______         │
 // 4   │ A name can be at most 16.  │
 // 5   │ [enter] OK   [esc] Cancel  │
-// 6   └────────────────────────────┘
+// 6   ├────────────────────────────┤   Only with notes:
+// 7   │ A help line                │   one row for each
+// 8   └────────────────────────────┘
 //
 void
 DialogTextInput::drawFrame()
@@ -142,7 +161,16 @@ DialogTextInput::drawFrame()
 
     mvwaddstr(pWin_, 1, 2, title_.c_str());
     mvwaddstr(pWin_, inputRow_, 2, prompt_.c_str());
-    mvwaddstr(pWin_, 5, 2, Hint);
+    mvwaddstr(pWin_, 5, 2, hint().c_str());
+
+    if (!notes_.empty())
+    {
+        mvwhline(pWin_, 6, 1, ACS_HLINE, winSize_.cols - 2);
+        mvwaddch(pWin_, 6, 0, ACS_LTEE);
+        mvwaddch(pWin_, 6, winSize_.cols - 1, ACS_RTEE);
+        for (std::size_t i = 0; i < notes_.size(); ++i)
+            mvwaddstr(pWin_, 7 + static_cast<int>(i), 2, notes_[i].c_str());
+    }
 
     if (!message_.empty())
     {
@@ -194,6 +222,9 @@ DialogTextInput::handleKey(int ch)
     case '\n':
     case KEY_ENTER: doEnter();  return true;
     case 27:        doCancel(); return true;
+    case '.':
+        if (dotCancels_) { doCancel(); return true; }
+        [[fallthrough]];
     default:
         if (lineInput_.handleKey(ch))
         {

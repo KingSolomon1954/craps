@@ -46,6 +46,8 @@ private:
     void onAutoRollTimer             (const Ctrl::UslAutoRollTimer& ev)             const;
     void onBetMade                   (const Ctrl::UslBetMade& ev)                   const;
     void onRspRemoveBet              (const Ctrl::RspRemoveBet& ev)                 const;
+    void onRspMakeProgressiveBet     (const Ctrl::RspMakeProgressiveBet& ev)        const;
+    void onRspRemoveProgressiveBet   (const Ctrl::RspRemoveProgressiveBet& ev)      const;
     void onRspUndoBet                (const Ctrl::RspUndoBet& ev)                   const;
     void onRspSetBetFlags            (const Ctrl::RspSetBetFlags& ev)               const;
     void onRspApplyQuickBets         (const Ctrl::RspApplyQuickBets& ev)            const;

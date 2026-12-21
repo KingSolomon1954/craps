@@ -103,6 +103,42 @@ CuiSender::reqRemoveBet(const Craps::PlayerId& playerId,
 //----------------------------------------------------------------
 
 Ctrl::CorrelationId
+CuiSender::reqMakeProgressiveBet(const Craps::PlayerId& playerId,
+                                 Craps::ProgressiveKind kind,
+                                 unsigned number,
+                                 Gen::Money wager)
+{
+    LOG_TRACE("CuiSender::reqMakeProgressiveBet()");
+
+    Ctrl::ReqMakeProgressiveBet ev;
+    ev.playerId = playerId;
+    ev.kind     = kind;
+    ev.number   = number;
+    ev.wager    = wager;
+    const auto correlationId = ev.correlationId;
+    Gen::EventManager::instance().publish(ev);
+    return correlationId;
+}
+
+//----------------------------------------------------------------
+
+Ctrl::CorrelationId
+CuiSender::reqRemoveProgressiveBet(const Craps::PlayerId& playerId,
+                                   unsigned progressiveId)
+{
+    LOG_TRACE("CuiSender::reqRemoveProgressiveBet()");
+
+    Ctrl::ReqRemoveProgressiveBet ev;
+    ev.playerId      = playerId;
+    ev.progressiveId = progressiveId;
+    const auto correlationId = ev.correlationId;
+    Gen::EventManager::instance().publish(ev);
+    return correlationId;
+}
+
+//----------------------------------------------------------------
+
+Ctrl::CorrelationId
 CuiSender::reqUndoBet(const Craps::PlayerId& playerId)
 {
     LOG_TRACE("CuiSender::reqUndoBet()");

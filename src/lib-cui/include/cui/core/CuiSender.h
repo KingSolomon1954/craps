@@ -54,6 +54,13 @@ public:
                                    Craps::BetId betId,
                                    Gen::Money oddsAmount,
                                    bool undoJoinsPrevious = false);
+    /// Progressive bets. number is 0 for the kinds that take none.
+    Ctrl::CorrelationId reqMakeProgressiveBet(const Craps::PlayerId& playerId,
+                                              Craps::ProgressiveKind kind,
+                                              unsigned number,
+                                              Gen::Money wager);
+    Ctrl::CorrelationId reqRemoveProgressiveBet(const Craps::PlayerId& playerId,
+                                                unsigned progressiveId);
     Ctrl::CorrelationId reqUndoBet(const Craps::PlayerId& playerId);
     Ctrl::CorrelationId reqSetBetFlags(const Craps::PlayerId& playerId,
                                        Ctrl::BetFlags::Scope scope,
