@@ -53,6 +53,16 @@ ProgressiveLadder::cap() const
 
 //----------------------------------------------------------------
 
+std::optional<ProgressiveTier>
+ProgressiveLadder::nextTier(unsigned count) const
+{
+    for (const auto& t : tiers_)
+        if (t.count > count) return t;
+    return std::nullopt;
+}
+
+//----------------------------------------------------------------
+
 std::optional<unsigned>
 ProgressiveLadder::centiFor(unsigned count, bool royalEarned) const
 {

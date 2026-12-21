@@ -52,6 +52,9 @@ public:
     unsigned minCount() const;   ///< Lowest tier. 0 if empty
     unsigned cap()      const;   ///< Highest tier. 0 if empty
 
+    /// The lowest tier above count, if any. For "next tier" displays
+    std::optional<ProgressiveTier> nextTier(unsigned count) const;
+
     /// Hundredths paid for a bet that ended with count. No value when count
     /// is below the lowest tier: the wager is lost.
     std::optional<unsigned> centiFor(unsigned count, bool royalEarned) const;

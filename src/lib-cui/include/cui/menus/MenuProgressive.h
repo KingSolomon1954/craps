@@ -35,13 +35,14 @@ public:
 
 private:
     WindowPosition   winPos_{};
-    const WindowSize winSize_ = {19, 26};  // rows, cols
+    const WindowSize winSize_ = {20, 26};  // rows, cols
 
 private:
     MenuProgressive();  // Private ctor
     void fillWindow();
     void doBet(Craps::ProgressiveKind kind);
     void doRemove();
+    void doShowPayouts();
     void back();
 };
 

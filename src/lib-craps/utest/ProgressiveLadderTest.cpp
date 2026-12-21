@@ -120,3 +120,20 @@ TEST_CASE("ProgressiveLadder: problems")
     CHECK_FALSE(ProgressiveLadder({{3, 500}}, 100).problems().empty());
     CHECK(ProgressiveLadder({{3, 100}, {4, 200}}, 300).problems().empty());
 }
+
+//----------------------------------------------------------------
+
+TEST_CASE("ProgressiveLadder: next tier")
+{
+    const auto ladder = ProgressiveLadder::standard(Kind::PassLineRun, 0);  // 3 to 6
+
+    REQUIRE(ladder.nextTier(0));
+    CHECK(ladder.nextTier(0)->count == 3);
+    CHECK(ladder.nextTier(2)->count == 3);
+    REQUIRE(ladder.nextTier(3));
+    CHECK(ladder.nextTier(3)->count == 4);
+    CHECK(ladder.nextTier(3)->centi == 1100);
+    CHECK(ladder.nextTier(5)->count == 6);
+    CHECK_FALSE(ladder.nextTier(6));
+    CHECK_FALSE(ProgressiveLadder().nextTier(0));
+}

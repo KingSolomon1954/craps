@@ -73,9 +73,30 @@ CrapsReaders::readProgressiveBets(
         info.wager     = e.wager;
         info.count     = e.bet.count();
         info.removable = e.bet.canRemove(point);
+        if (const auto now = e.bet.centiNow())
+        {
+            info.paying   = true;
+            info.centiNow = *now;
+        }
+        if (const auto next = e.bet.ladder().nextTier(e.bet.count()))
+        {
+            info.hasNext   = true;
+            info.nextCount = next->count;
+            info.nextCenti = next->centi;
+        }
+        info.royalCenti  = e.bet.ladder().royalCenti();
+        info.royalAlive  = info.royalCenti != 0 && e.bet.royalAlive();
         bets.push_back(info);
     }
     return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
+
+unsigned
+CrapsReaders::readProgressivePoint()
+{
+    return Gbl::pTable->getPoint();
 }
 
 //----------------------------------------------------------------

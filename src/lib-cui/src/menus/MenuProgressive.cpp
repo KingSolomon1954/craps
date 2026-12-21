@@ -6,6 +6,7 @@
 
 #include <cui/menus/MenuProgressive.h>
 #include <cui/core/CuiUtils.h>
+#include <cui/dialogs/DialogProgressiveBets.h>
 #include <cui/managers/OperationManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <gen/Logger.h>
@@ -54,9 +55,10 @@ MenuProgressive::instance()
 // 13 │ [o] Point Ratchet     │
 // 14 │ [g] Edge Ratchet      │
 // 15 │ [b] Rainbow Ratchet   │
-// 16 │ [x] Remove Bets       │
-// 17 │ [. or esc] Back       │
-// 18 └───────────────────────┘
+// 16 │ [s] Show Payouts      │
+// 17 │ [x] Remove Bets       │
+// 18 │ [. or esc] Back       │
+// 19 └───────────────────────┘
 //
 void
 MenuProgressive::fillWindow()
@@ -83,8 +85,9 @@ MenuProgressive::fillWindow()
     mvwaddstr(pWin_, 13, 2, "[o] Point Ratchet");
     mvwaddstr(pWin_, 14, 2, "[g] Edge Ratchet");
     mvwaddstr(pWin_, 15, 2, "[b] Rainbow Ratchet");
-    mvwaddstr(pWin_, 16, 2, "[x] Remove Bets");
-    mvwaddstr(pWin_, 17, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 16, 2, "[s] Show Payouts");
+    mvwaddstr(pWin_, 17, 2, "[x] Remove Bets");
+    mvwaddstr(pWin_, 18, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -142,6 +145,7 @@ MenuProgressive::handleKey(int ch)
     case 'o': doBet(ProgressiveKind::PointRatchet);   break;
     case 'g': doBet(ProgressiveKind::EdgeRatchet);    break;
     case 'b': doBet(ProgressiveKind::RainbowRatchet); break;
+    case 's': doShowPayouts();                        break;
     case 'x': doRemove();                             break;
     case '.':
     case  27: back();                                 break;
@@ -164,6 +168,15 @@ void
 MenuProgressive::doRemove()
 {
     (void) OperationManager::instance().removeProgressiveBets();
+}
+
+//----------------------------------------------------------------
+
+void
+MenuProgressive::doShowPayouts()
+{
+    DialogProgressiveBets::instance().show(
+        DialogProgressiveBets::Page::Payouts);
 }
 
 //----------------------------------------------------------------

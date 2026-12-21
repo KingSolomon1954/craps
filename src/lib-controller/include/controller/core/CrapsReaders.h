@@ -55,12 +55,21 @@ public:
         Gen::Money              wager     = 0;
         unsigned                count     = 0;      ///< Hits or clicks so far
         bool                    removable = false;  ///< Allowed now
+        bool                    paying    = false;  ///< Has reached a tier
+        unsigned                centiNow  = 0;      ///< Hundredths paid now
+        bool                    hasNext   = false;  ///< A higher tier exists
+        unsigned                nextCount = 0;
+        unsigned                nextCenti = 0;
+        bool                    royalAlive = false; ///< Royal still possible
+        unsigned                royalCenti = 0;     ///< 0 if the bet has none
     };
     /// The player's progressive bets, oldest first
     static Gen::ReturnCode readProgressiveBets(
         const Craps::PlayerId& playerId,
         std::vector<ProgressiveBetInfo>& bets,
         Gen::ErrorPass& ep);
+    /// The point on the active table, 0 on a come-out roll
+    static unsigned readProgressivePoint();
     /// Why the bet cannot be placed now, or empty if it can. The wager is
     /// not checked, because it is not known yet.
     static std::string readProgressiveCheck(
