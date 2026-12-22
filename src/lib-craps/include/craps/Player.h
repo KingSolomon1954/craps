@@ -186,6 +186,7 @@ private:
                               Gen::Money      amountLose) const;
     void sendEventPlayerBetsChanged()                     const;
     void sendProgressiveMessage(const Ctrl::GameMessage& message) const;
+    void sendProgressiveResolved(const ProgressiveOutcome& o) const;
     zeus::expected<unsigned, Gen::ErrorPass> changeProgressiveBet(
         unsigned id, Gen::Money newWager);
     void recordProgressiveStats(const ProgressiveOutcome& outcome,

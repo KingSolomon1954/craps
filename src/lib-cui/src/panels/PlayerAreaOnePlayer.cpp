@@ -10,7 +10,9 @@
 #include <gen/ErrorPass.h>
 #include <gen/Logger.h>
 #include <gen/MoneyUtils.h>
+#include <algorithm>
 #include <cassert>
+#include <string>
 
 using namespace Cui;
 
@@ -118,6 +120,7 @@ PlayerAreaOnePlayer::drawInternalBorders()
     mvwvline(pWin_, 0, L::col8_9,  0, L::rowsNumbers);
     mvwvline(pWin_, 0, L::col9_10, 0, L::rowsNumbers);
     mvwvline(pWin_, L::lineBetsBorderTopRow + 1, L::colComeDont2, 0, L::rowsLineBets);
+    mvwvline(pWin_, L::fieldBorderTopRow + 1, L::colProgressive, 0, L::rowsField);
     
     // Junctions
     mvwaddch(pWin_, L::lineBetsBorderTopRow, L::col4_5,       ACS_BTEE);
@@ -127,6 +130,8 @@ PlayerAreaOnePlayer::drawInternalBorders()
     mvwaddch(pWin_, L::lineBetsBorderTopRow, L::col9_10,      ACS_BTEE);
     mvwaddch(pWin_, L::lineBetsBorderTopRow, L::colComeDont2, ACS_TTEE);
     mvwaddch(pWin_, L::fieldBorderTopRow,    L::colComeDont2, ACS_BTEE);
+    mvwaddch(pWin_, L::fieldBorderTopRow,    L::colProgressive, ACS_TTEE);
+    mvwaddch(pWin_, L::crapsBorderTopRow,    L::colProgressive, ACS_BTEE);
 }
 
 //----------------------------------------------------------------
@@ -136,6 +141,7 @@ PlayerAreaOnePlayer::drawStaticContent()
 {
     drawName();
     drawLabels();
+    drawProgressive();
 
     // A full redraw erased the window. Put back the amounts that exist.
     for (const auto& b : bets_)
@@ -158,6 +164,55 @@ PlayerAreaOnePlayer::drawName()
     mvwaddstr(pWin_, Layout::fieldNumbersRow, 1,
               players_[playerIndex_].name.c_str());
     wattroff(pWin_, COLOR_PAIR(players_[playerIndex_].colorPair));
+}
+
+//----------------------------------------------------------------
+
+unsigned
+PlayerAreaOnePlayer::progressiveCount() const
+{
+    if (players_.empty()) return 0;
+
+    Gen::ErrorPass ep;
+    std::vector<Ctrl::CrapsReaders::ProgressiveBetInfo> bets;
+    if (Ctrl::CrapsReaders::readProgressiveBets(
+            players_[playerIndex_].playerId, bets, ep) !=
+        Gen::ReturnCode::Success)
+        return 0;
+    return static_cast<unsigned>(bets.size());
+}
+
+//----------------------------------------------------------------
+//
+// The box at the right of the Field area: how many progressive bets the
+// player has. The bets themselves are in the Progressive Bets window.
+//
+//   Progressive Bets
+//      3 bets
+//
+void
+PlayerAreaOnePlayer::drawProgressive()
+{
+    using L = Layout;
+
+    auto centered = [&](int row, const std::string& text, attr_t attrs)
+    {
+        const int room = L::progressiveWidth - 1;     // Inside the side
+        const int pad  = (room - static_cast<int>(text.size())) / 2;
+        wattron(pWin_, attrs);
+        mvwaddstr(pWin_, row, L::colProgressive + 1 + std::max(pad, 0),
+                  text.c_str());
+        wattroff(pWin_, attrs);
+    };
+
+    const unsigned n = progressiveCount();
+    centered(L::fieldLabelRow, "Progressive Bets", A_NORMAL);
+
+    const std::string count = std::to_string(n) + (n == 1 ? " bet" : " bets");
+    attr_t attrs = A_NORMAL;
+    if (n > 0 && !players_.empty())
+        attrs = A_BOLD | COLOR_PAIR(players_[playerIndex_].colorPair);
+    centered(L::fieldNumbersRow, count, attrs);
 }
 
 //----------------------------------------------------------------

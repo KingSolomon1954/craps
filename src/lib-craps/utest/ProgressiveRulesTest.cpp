@@ -48,7 +48,7 @@ TEST_CASE("ProgressiveRules: a table with no progressive key keeps the defaults"
 TEST_CASE("ProgressiveRules: YAML round trip")
 {
     TableRules source;
-    source.progressive.wager = {25, 500, 25};
+    source.progressive.wager = {25, 75, 25};
     source.progressive.hardwayRunComeOut = false;
     source.progressive.placeRunComeOut = true;
     source.progressive.ladders["NaturalRun"] =
@@ -60,7 +60,7 @@ TEST_CASE("ProgressiveRules: YAML round trip")
     restored.fromYAML(source.toYAML());
 
     CHECK(restored.progressive.wager.minimum   == 25);
-    CHECK(restored.progressive.wager.maximum   == 500);
+    CHECK(restored.progressive.wager.maximum   == 75);
     CHECK(restored.progressive.wager.increment == 25);
     CHECK_FALSE(restored.progressive.hardwayRunComeOut);
     CHECK(restored.progressive.placeRunComeOut);
@@ -75,6 +75,16 @@ TEST_CASE("ProgressiveRules: YAML round trip")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("ProgressiveRules: a maximum over the limit is cut to it")
+{
+    YAML::Node n;
+    n["minimum"] = 5;
+    n["maximum"] = 1000;
+    ProgressiveRules rules;
+    rules.fromYAML(n);
+    CHECK(rules.wager.maximum == ProgressiveRules::MaxWager);
+}
 
 TEST_CASE("ProgressiveRules: bad YAML is refused")
 {

@@ -39,10 +39,13 @@ standard ladders at a 1.5% house edge.
 */
 struct ProgressiveRules
 {
+    /// The wager field of the status window is two digits wide
+    static constexpr Gen::Money MaxWager = 99;
+
     struct WagerLimit
     {
         Gen::Money minimum   = 5;
-        Gen::Money maximum   = 99;
+        Gen::Money maximum   = MaxWager;
         Gen::Money increment = 1;
     };
 

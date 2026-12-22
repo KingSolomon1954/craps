@@ -81,6 +81,12 @@ These are stated once. Each bet below lists only what is different.
   amount. The amount field is two digits, which is why the default maximum
   wager is $99; a wager over $99 shows as `99+`. `p` shows what every bet
   pays at this table.
+- **Player area.** In the one-player view the right of the Field area is a
+  small box, "Progressive Bets" over the player's count ("0 bets", "1 bet",
+  "3 bets"). The count is read each time the window is drawn.
+- **Wager limit.** The status window's amount field is two digits, so the
+  wager maximum is held to $99. A table file that says more is cut to $99
+  when it is read.
 - **Results.** A decided progressive bet counts as a bet won or lost in the
   player's and the table's statistics and in the last roll totals, like any
   other bet. A win counts the profit and a loss counts the wager. The

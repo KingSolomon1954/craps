@@ -555,6 +555,7 @@ Player::settleProgressive(const ProgressiveRoll& roll)
     {
         wallet_.deposit(o.returned);
         recordProgressiveStats(o, true);
+        sendProgressiveResolved(o);
         sendProgressiveMessage(ProgressiveMessages::ended(
             playerId_, playerName_, o, false));
     }
@@ -564,6 +565,27 @@ Player::settleProgressive(const ProgressiveRoll& roll)
         sendEventPlayerBetsChanged();
     }
     return done;
+}
+
+//----------------------------------------------------------------
+
+//
+// Tell the screens what a progressive bet won or lost on this roll, so
+// the roll's totals add up. A returned bet decided nothing.
+//
+void
+Player::sendProgressiveResolved(const ProgressiveOutcome& o) const
+{
+    using Result = ProgressiveSettlement::Result;
+    if (o.settlement.result != Result::Win &&
+        o.settlement.result != Result::Lose) return;
+
+    Ctrl::UslBetResolved ev;
+    ev.playerId    = playerId_;
+    ev.progressive = true;
+    if (o.settlement.result == Result::Win) ev.amountWin  = o.won;
+    else                                    ev.amountLose = o.wager;
+    Gen::EventManager::instance().publish(ev);
 }
 
 //----------------------------------------------------------------

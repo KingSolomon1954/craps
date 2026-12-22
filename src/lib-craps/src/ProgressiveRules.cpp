@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <craps/ProgressiveRules.h>
+#include <algorithm>
 #include <cctype>
 #include <cstdint>
 #include <stdexcept>
@@ -121,6 +122,8 @@ ProgressiveRules::fromYAML(const YAML::Node& node)
 
     if (node["minimum"])   wager.minimum   = node["minimum"].as<Gen::Money>();
     if (node["maximum"])   wager.maximum   = node["maximum"].as<Gen::Money>();
+    // A table file from before the limit may say more
+    wager.maximum = std::min(wager.maximum, MaxWager);
     if (node["increment"]) wager.increment = node["increment"].as<Gen::Money>();
 
     if (const auto comeOut = node["worksOnComeOut"])

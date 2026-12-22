@@ -365,6 +365,7 @@ struct UslBetResolved : public GameEvent
     Gen::Money      amountLose     = 0;                ///< Amount lost
     Gen::Money      returnToPlayer = 0;                ///< Due to "Off"
     Gen::Money      commission     = 0;                ///< Deducted Buy/Lay
+    bool            progressive    = false;            ///< A progressive bet; betId is not a BetId
 
     UslBetResolved()
         : GameEvent{EventSource::Model, EventType::UslBetResolved}

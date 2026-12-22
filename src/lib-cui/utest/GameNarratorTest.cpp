@@ -170,6 +170,21 @@ TEST_CASE("Narrator: a progressive message waits for the table's lines")
     CHECK(f.line(1) == "Alice PassLine Run bet achieved a tier 1 payout");
 }
 
+TEST_CASE("Narrator: progressive results are in the player's totals")
+{
+    Fixture f;
+    f.narrator.onBettingClosed();
+    f.narrator.onBetResolved(resolved("Alice", 280, 0));
+    auto w = resolved("Alice", 14, 0);   w.progressive = true;
+    auto l = resolved("Alice", 0, 35);   l.progressive = true;
+    f.narrator.onBetResolved(w);
+    f.narrator.onBetResolved(l);
+    f.narrator.onPlayerLastRollStats("Alice", stats(9, 7));
+    f.narrator.onBettingOpened();
+    REQUIRE(f.out.size() == 1);
+    CHECK(f.line(0) == "Alice won $294, lost $35");
+}
+
 TEST_CASE("Narrator: a progressive message outside a roll is posted at once")
 {
     Fixture f;

@@ -207,7 +207,9 @@ GameNarrator::resultFor(const Craps::PlayerId& id)
 void
 GameNarrator::onBetResolved(const Ctrl::UslBetResolved& ev)
 {
-    if (ev.amountWin > 0 && ev.amountLose == 0)       outcomes_[ev.betId] = Outcome::Won;
+    // A progressive bet has no BetId, and is never taken by the table
+    if (ev.progressive) {}
+    else if (ev.amountWin > 0 && ev.amountLose == 0)  outcomes_[ev.betId] = Outcome::Won;
     else if (ev.amountLose > 0 && ev.amountWin == 0)  outcomes_[ev.betId] = Outcome::Lost;
 
     auto& r = resultFor(ev.playerId);
