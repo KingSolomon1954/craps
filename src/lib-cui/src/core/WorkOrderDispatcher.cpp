@@ -473,6 +473,8 @@ WorkOrderDispatcher::process(const Ctrl::UslPlayerBetsChanged& ev)
 
     WindowPlayerBrief::instance().onPlayerBetsChanged(
         ev.playerId, ev.numBetsOnTable, ev.amountOnTable);
+    WindowPlayerArea::instance().onPlayerBetsChanged(ev.playerId);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------

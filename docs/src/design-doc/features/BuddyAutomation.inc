@@ -98,6 +98,23 @@ Controller classes. The Model has no changes.
 Everything but the timer's one publish runs on the event thread, so no lock
 is needed on a buddy's preferences.
 
+Buddy Automation Progressive Bets
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A plan may hold progressive bets. In the YAML such a bet has a
+``progressive`` key with the kind in place of ``betName``, and ``pivot`` holds
+its number if it takes one::
+
+    - { progressive: PassLineRun, amount: 1u }
+    - { progressive: PlaceRun, pivot: 6, amount: 10 }
+
+A unit is the progressive wager minimum ($5 unless the table says otherwise),
+and the amount is held to the maximum. ``BuddyContext::progressiveLimitsFor``
+supplies the limits, which ``BuddyRunner`` reads from the table's progressive
+rules. The decision carries the bet as a ``BetSpec`` with ``progressive`` set,
+and ``BetExecutor`` places it as it does for the user. A bet the table refuses
+(PassLine Run after the come-out, say) is skipped like any other.
+
 Buddy Automation Betting
 ^^^^^^^^^^^^^^^^^^^^^^^^
 

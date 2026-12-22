@@ -100,6 +100,36 @@ TEST_CASE("Strategy: round trip")
 
 //----------------------------------------------------------------
 
+TEST_CASE("Strategy: a plan can hold progressive bets")
+{
+    const char* text = R"(
+playing: true
+plans:
+  - name: Runs
+    bets:
+      - { betName: PassLine, amount: 5u }
+      - { progressive: PassLineRun, amount: 1u }
+      - { progressive: PlaceRun, pivot: 6, amount: 10 }
+rules:
+  - { trigger: ComeOut, action: { plan: Runs } }
+)";
+    Strategy a;
+    a.fromYAML(YAML::Load(text));
+    REQUIRE(a.plans.size() == 1);
+    REQUIRE(a.plans[0].bets.size() == 3);
+    CHECK_FALSE(a.plans[0].bets[0].isProgressive());
+    CHECK(a.plans[0].bets[1].progressive == Craps::ProgressiveKind::PassLineRun);
+    CHECK(a.plans[0].bets[2].progressive == Craps::ProgressiveKind::PlaceRun);
+    CHECK(a.plans[0].bets[2].pivot == 6);
+
+    Strategy b;
+    b.fromYAML(YAML::Load(YAML::Dump(a.toYAML())));
+    CHECK(YAML::Dump(a.toYAML()) == YAML::Dump(b.toYAML()));
+    CHECK(b.plans[0].bets[1].progressive == Craps::ProgressiveKind::PassLineRun);
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("Strategy: forgiving")
 {
     Strategy s;

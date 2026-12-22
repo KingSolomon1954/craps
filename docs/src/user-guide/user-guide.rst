@@ -140,6 +140,8 @@ you. When you are the shooter, you always roll the dice yourself.
 
 .. include:: QuickBets.inc
 
+.. include:: ProgressiveBets.inc
+
 .. include:: AutoOdds.inc
 
 .. include:: BetFlags.inc

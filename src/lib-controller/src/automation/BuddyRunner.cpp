@@ -136,6 +136,16 @@ BuddyRunner::runBuddy(Craps::Player& buddy)
         return table.getBetAmountLimits(name, pivot, isOdds, contract);
     };
 
+    ctx.progressiveLimitsFor = [&table](Craps::ProgressiveKind, unsigned)
+    {
+        const auto& w = table.getTableRules().progressive.wager;
+        Craps::BetAmountLimits l;
+        l.minimum   = w.minimum;
+        l.maximum   = w.maximum;
+        l.increment = w.increment;
+        return l;
+    };
+
     const BuddyDecision d = decide(prefs->automation(), prefs->autoOdds(), ctx, rng_);
 
     if (d.stopBetting)

@@ -33,6 +33,10 @@ struct BuddyContext
 
     /// The table's limits for a bet. Needed to turn units into dollars.
     std::function<Craps::BetAmountLimits(BetName, unsigned pivot, bool isOdds)> limitsFor;
+
+    /// The wager limits of a progressive bet (kind, number or 0)
+    std::function<Craps::BetAmountLimits(Craps::ProgressiveKind, unsigned number)>
+        progressiveLimitsFor;
 };
 
 /// What the brain decided

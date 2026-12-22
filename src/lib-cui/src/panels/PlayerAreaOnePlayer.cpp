@@ -169,7 +169,7 @@ PlayerAreaOnePlayer::drawName()
 //----------------------------------------------------------------
 
 unsigned
-PlayerAreaOnePlayer::progressiveCount() const
+PlayerAreaOnePlayer::readProgressiveCount() const
 {
     if (players_.empty()) return 0;
 
@@ -205,7 +205,7 @@ PlayerAreaOnePlayer::drawProgressive()
         wattroff(pWin_, attrs);
     };
 
-    const unsigned n = progressiveCount();
+    const unsigned n = progressiveCount_;
     centered(L::fieldLabelRow, "Progressive Bets", A_NORMAL);
 
     const std::string count = std::to_string(n) + (n == 1 ? " bet" : " bets");
@@ -285,6 +285,7 @@ void
 PlayerAreaOnePlayer::refreshAllBets()
 {
     clearBets();  // First set all bet amounts to zero
+    refreshProgressiveCount();
 
     Gen::ErrorPass ep;
     std::vector<Craps::BetId> betIds;
@@ -642,6 +643,20 @@ PlayerAreaOnePlayer::onBetRemoved(const Craps::PlayerId& playerId,
 {
     (void)playerId;
     clearBetId(betId);
+}
+
+//----------------------------------------------------------------
+//
+// Progressive bets have no events of their own. The count is learned when
+// the Model says the player's bets changed, and that event is held until
+// the dice have landed.
+//
+void
+PlayerAreaOnePlayer::onPlayerBetsChanged(const Craps::PlayerId& playerId)
+{
+    if (players_.empty()) return;
+    if (playerId != players_[playerIndex_].playerId) return;
+    refreshProgressiveCount();
 }
 
 //----------------------------------------------------------------
