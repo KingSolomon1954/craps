@@ -110,6 +110,46 @@ TEST_CASE("RollStats:field lose yaml is not the field wins")
 
 //----------------------------------------------------------------
 
+TEST_CASE("RollStats:one roll bet runs round trip and merge")
+{
+    RollStats a;
+    a.anyCrapsBet.wins.bump();
+    a.anyCrapsBet.wins.bump();
+    a.worldBet.lose.bump();
+    RollStats b;
+    b.fromYAML(a.toYAML());
+    CHECK(b.anyCrapsBet.wins.count()   == 2);
+    CHECK(b.anyCrapsBet.wins.longest() == 2);
+    CHECK(b.worldBet.lose.count()      == 1);
+    CHECK(b.anySevenBet.wins.count()   == 0);
+
+    RollStats all;
+    all.merge(a);
+    all.merge(b);
+    CHECK(all.anyCrapsBet.wins.count()   == 4);
+    CHECK(all.anyCrapsBet.wins.longest() == 2);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("RollStats:file without one roll bet runs still loads")
+{
+    RollStats a;
+    a.anyCrapsBet.wins.bump();
+    YAML::Node node = a.toYAML();
+    for (const char* key : {"anyCrapsBet", "anySevenBet", "any711Bet",
+                            "bookEndsBet", "worldBet"})
+    {
+        node.remove(key);
+    }
+    RollStats b;
+    b.anyCrapsBet.wins.bump();      // must be cleared by the load
+    CHECK_NOTHROW(b.fromYAML(node));
+    CHECK(b.anyCrapsBet.wins.count() == 0);
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("RollStats:fromYAML requires every key")
 {
     // No tolerance for files in an older format during development.

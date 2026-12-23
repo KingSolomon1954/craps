@@ -21,6 +21,9 @@ the Unreleased text as its notes and leaves this file alone.
 - A Progressive page in the table and player statistics, and a Progressive
   row in the Bets ledger. The table's Bank/Sessions tab is now just Bank to
   make room.
+- The Props/Hard statistics page shows the most wins and losses in a row for
+  every one roll bet, not only the Field. Runs start counting from this
+  version, so older saved statistics show a dash until the runs build up.
 
 ## 1.0.0 (2026-12-18)
 

@@ -1348,3 +1348,32 @@ TEST_CASE("TableStats:diceroll:eight")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("TableStats:one roll bet runs")
+{
+    TableStats ts;
+    Dice dice;
+    // 3 wins Any Craps, World, C&E/Horn. 7 wins Any Seven, Any 7 or 11,
+    // World. 8 wins none of them.
+    dice.set(1,2);  ts.recordDiceRoll(0, dice);   // 3
+    dice.set(1,1);  ts.recordDiceRoll(0, dice);   // 2
+    dice.set(3,4);  ts.recordDiceRoll(0, dice);   // 7
+    dice.set(4,4);  ts.recordDiceRoll(4, dice);   // 8
+    dice.set(1,2);  ts.recordDiceRoll(4, dice);   // 3
+
+    const auto& rs = ts.rollStats;
+    CHECK(rs.anyCrapsBet.wins.count()    == 3);
+    CHECK(rs.anyCrapsBet.wins.longest()  == 2);
+    CHECK(rs.anyCrapsBet.lose.count()    == 2);
+    CHECK(rs.anyCrapsBet.lose.longest()  == 2);
+    CHECK(rs.anySevenBet.wins.count()    == 1);
+    CHECK(rs.anySevenBet.lose.longest()  == 2);
+    CHECK(rs.any711Bet.wins.count()      == 1);
+    CHECK(rs.bookEndsBet.wins.longest()  == 2);
+    CHECK(rs.worldBet.wins.longest()     == 3);
+    CHECK(rs.worldBet.lose.count()       == 1);
+}
+
+//----------------------------------------------------------------

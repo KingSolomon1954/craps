@@ -1055,14 +1055,16 @@ StatsReports::playerLineBets(const Ctrl::PlayerStatsSnapshot& snap,
 namespace {
 
 // Props and hardways: one grid for both kinds of subject.
-constexpr int PhWinsEnd = 16;
-constexpr int PhLossEnd = 26;
-constexpr int PhPctEnd  = 35;
-constexpr int PhC4End   = 46;
-constexpr int PhC5End   = 57;
-constexpr int PhC6End   = 67;
-constexpr int PhC7End   = 77;
-constexpr int PhOnCol   = 63;   // "Wins on" text of the one roll bets
+// Wins has room for a five digit count with commas after the longest label,
+// "Any 7 or 11".
+constexpr int PhWinsEnd = 18;
+constexpr int PhLossEnd = 28;
+constexpr int PhPctEnd  = 37;
+constexpr int PhC4End   = 48;
+constexpr int PhC5End   = 59;
+constexpr int PhC6End   = 69;
+constexpr int PhC7End   = 79;
+constexpr int PhOnCol   = 65;   // "Wins on" text of the one roll bets
 
 struct PropBet
 {
@@ -1194,15 +1196,40 @@ StatsReports::tablePropsHard(const Ctrl::TableStatsSnapshot& snap,
     for (const auto& b : PropBets)
     {
         const auto wl = rs.simulatedCounts(b.name);
-        const bool field = (b.name == BetName::Field);
+        const Craps::Counter* winRun  = nullptr;
+        const Craps::Counter* loseRun = nullptr;
+        switch (b.name)
+        {
+        case BetName::Field:
+            winRun = &rs.fieldBetWins;       loseRun = &rs.fieldBetLose;
+            break;
+        case BetName::AnyCraps:
+            winRun = &rs.anyCrapsBet.wins;   loseRun = &rs.anyCrapsBet.lose;
+            break;
+        case BetName::AnySeven:
+            winRun = &rs.anySevenBet.wins;   loseRun = &rs.anySevenBet.lose;
+            break;
+        case BetName::Any711:
+            winRun = &rs.any711Bet.wins;     loseRun = &rs.any711Bet.lose;
+            break;
+        case BetName::CandE:
+        case BetName::Horn:
+            winRun = &rs.bookEndsBet.wins;   loseRun = &rs.bookEndsBet.lose;
+            break;
+        case BetName::World:
+            winRun = &rs.worldBet.wins;      loseRun = &rs.worldBet.lose;
+            break;
+        default:
+            break;
+        }
         out.cells({{b.label, 2, false, StatsStyle::Plain},
                    phCell(F::countOrDash(wl.wins),   PhWinsEnd),
                    phCell(F::countOrDash(wl.losses), PhLossEnd),
                    phCell(phPct(wl.wins, wl.losses), PhPctEnd),
-                   phCell(field ? F::countOrDash(rs.fieldBetWins.longest())
-                                : std::string(), PhC4End),
-                   phCell(field ? F::countOrDash(rs.fieldBetLose.longest())
-                                : std::string(), PhC5End),
+                   phCell(winRun ? F::countOrDash(winRun->longest())
+                                 : std::string(), PhC4End),
+                   phCell(loseRun ? F::countOrDash(loseRun->longest())
+                                  : std::string(), PhC5End),
                    {phWinsOn(b), PhOnCol, false, StatsStyle::Dim}});
     }
 

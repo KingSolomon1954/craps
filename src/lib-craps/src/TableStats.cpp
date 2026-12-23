@@ -34,6 +34,7 @@ TableStats::recordDiceRoll(unsigned point, const Dice& dice)
     countShooterRolls(point, roll);
     countFieldBetWins(roll);
     countFieldBetLose(roll);
+    countOneRollBets (roll);
     countHardwayWins (point, d1, d2);
     countHardwayLose (point, d1, d2);
 
@@ -204,6 +205,27 @@ TableStats::countFieldBetLose(unsigned roll)
     {
         rollStats.fieldBetLose.bump(); rollStats.fieldBetWins.disarm();
     }
+}
+
+//-----------------------------------------------------------------
+//
+// The one roll bets other than the Field: each roll either wins or
+// loses every one of them, which extends one run and ends the other.
+//
+void
+TableStats::countOneRollBets(unsigned roll)
+{
+    const auto tally = [](PointCounts& pc, bool win)
+    {
+        if (win) { pc.wins.bump(); pc.lose.disarm(); }
+        else     { pc.lose.bump(); pc.wins.disarm(); }
+    };
+
+    tally(rollStats.anyCrapsBet, CrapsNums.contains(roll));
+    tally(rollStats.anySevenBet, roll == 7);
+    tally(rollStats.any711Bet,   NaturalNums.contains(roll));
+    tally(rollStats.bookEndsBet, BookEnds.contains(roll));
+    tally(rollStats.worldBet,    WorldNums.contains(roll));
 }
 
 //-----------------------------------------------------------------

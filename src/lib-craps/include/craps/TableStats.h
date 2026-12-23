@@ -66,6 +66,7 @@ private:
     void countShooterRolls    (unsigned point, unsigned roll);
     void countFieldBetWins    (unsigned roll);
     void countFieldBetLose    (unsigned roll);
+    void countOneRollBets     (unsigned roll);
     void countHardwayWins     (unsigned point, unsigned d1, unsigned d2);
     void countHardwayLose     (unsigned point, unsigned d1, unsigned d2);
     void countPassLinePntWins (unsigned roll);
