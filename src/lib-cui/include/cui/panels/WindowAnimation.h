@@ -36,6 +36,11 @@ public:
     void onDiceNewValue(int d1, int d2, int rollCount);
     void onNewShooter(const Craps::PlayerId& id);
     void onTableSwitched();   // Back to the no-roll-yet display
+
+    // The point, as the roll's results are shown. 0 is a come-out roll.
+    void onPointEstablished(unsigned point);
+    void onSevenOut();
+    void onPassLineWinner();
     void onRosterChanged();   // Shooter may have a new name or have left
 
     /// The countdown to a buddy shooter's roll. See UslAutoRollTimer.
@@ -99,6 +104,7 @@ private:
     std::string     shooter_;
     Craps::PlayerId shooterPlayerId_;
     PlayerColor     shooterPlayerColor_;
+    unsigned        point_ = 0;       // 0: the next roll is a come-out roll
     
     std::string     prevShooter_;
     Craps::PlayerId prevShooterPlayerId_;
@@ -129,6 +135,7 @@ private:
     void drawShowingShooter();
     void drawAnimationShooter();
     void drawShooter(std::string_view name, PlayerColor pc);
+    void drawComingOut();
     void drawZeroRoll();
     void drawAnimation();
     void drawShowingRoll();

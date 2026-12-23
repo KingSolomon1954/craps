@@ -259,6 +259,7 @@ WorkOrderDispatcher::process(const Ctrl::UslPointEstablished& ev)
     GameNarrator::instance().onPointEstablished(ev.point);
 
     WindowTitleBar::instance().onPointEstablished   (ev.point);
+    WindowAnimation::instance().onPointEstablished  (ev.point);
     WindowRollHistory::instance().onPointEstablished(ev.point);
     SurfaceManager::instance().draw();
 }
@@ -272,6 +273,7 @@ WorkOrderDispatcher::process(const Ctrl::UslSevenOut& ev)
     GameNarrator::instance().onSevenOut();
 
     WindowTitleBar::instance().onSevenOut();
+    WindowAnimation::instance().onSevenOut();
     WindowRollHistory::instance().onSevenOut();
     SurfaceManager::instance().draw();
 }
@@ -285,6 +287,7 @@ WorkOrderDispatcher::process(const Ctrl::UslPassLineWinner& ev)
     GameNarrator::instance().onPassLineWinner();
 
     WindowTitleBar::instance().onPassLineWinner();
+    WindowAnimation::instance().onPassLineWinner();
     WindowRollHistory::instance().onPassLineWinner();
     SurfaceManager::instance().draw();
 }

@@ -43,7 +43,13 @@ Ratchet is a row of boxes, with the wager first and then a box for each
 count. The numbers that counted are filled in as they happen, and the tiers
 that pay are in color. A note beside the name says how many counts are left
 to the next tier. The bets that take a number are in tables, with a filled
-circle for each count reached. Press ``p`` there for the payouts.
+circle for each count reached. Press ``p`` there for the payouts. Here's a
+sample screen:
+
+.. figure:: /images/pub/SampleScreenShot-ProgressiveBets.png
+   :alt: Progressive Bets
+
+   **Figure:** Progressive Bets Status Display
 
 The player area shows how many progressive bets the player has.
 

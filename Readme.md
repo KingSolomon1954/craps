@@ -55,6 +55,9 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 - Automatic Odds: take or lay your odds behind line bets for you
 - Bet Flags: mark bets to stay up, come down, or work only on the next roll
 - Undo your bets while betting is open
+- Progressive bets: thirteen small bets that pay more as a streak builds,
+  such as points made in a row or hits on a number, with a window that
+  tracks every tier as it is reached
 
 **Know How You Are Doing**
 - Win and loss records for the current session and across all sessions,
