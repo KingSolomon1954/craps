@@ -395,6 +395,38 @@ TEST_CASE("BetStats:rollActivity yaml names and round trip")
 
 //----------------------------------------------------------------
 
+TEST_CASE("BetStats: progressive tallies")
+{
+    BetStats s;
+    s.recordProgressive(false, "PassLineRun", 10, 10);
+    s.recordProgressive(true,  "PassLineRun", 10, 47);
+    s.recordProgressive(true,  "PlaceRun6",    5, 12);
+    s.recordProgressive(false, "PlaceRun8",    5,  5);
+    s.recordProgressive(true,  "DontPlaceRun6", 5, 3);
+
+    using K = ProgressiveKind;
+    CHECK(s.tallyProgressive(K::PassLineRun).wins.count   == 1);
+    CHECK(s.tallyProgressive(K::PassLineRun).losses.count == 1);
+    CHECK(s.tallyProgressive(K::PassLineRun).wins.amount  == 47);
+
+    // Place Run is the sum of its numbers, and no other kind's
+    const auto place = s.tallyProgressive(K::PlaceRun);
+    CHECK(place.wins.count   == 1);
+    CHECK(place.losses.count == 1);
+    CHECK(s.tallyProgressive(K::PlaceRun, 6).wins.count   == 1);
+    CHECK(s.tallyProgressive(K::PlaceRun, 8).losses.count == 1);
+    CHECK(s.tallyProgressive(K::PlaceRun, 8).wins.count   == 0);
+    CHECK(s.tallyProgressive(K::DontPlaceRun).wins.count  == 1);
+    CHECK(s.tallyProgressive(K::FieldRun).wins.count      == 0);
+
+    const auto all = s.tallyAllProgressive();
+    CHECK(all.wins.count   == 3);
+    CHECK(all.losses.count == 2);
+
+    // Ordinary bets are not progressive bets
+    CHECK(s.tally(BetName::PassLine).wins.count == 0);
+}
+
 TEST_CASE("BetStats: a decided progressive bet is counted")
 {
     BetStats s;

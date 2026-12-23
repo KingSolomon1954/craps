@@ -1067,7 +1067,7 @@ TEST_CASE("Table bets ledger has a row for every kind of bet")
     for (const char* label : {"Pass Line", "Come", "Don't Pass", "Don't Come",
                               "Place", "Buy", "Lay", "Hardway", "Field",
                               "Any Craps", "Any Seven", "Any 7 or 11",
-                              "C & E", "Horn", "World", "All Bets"})
+                              "C & E", "Horn", "World", "Progressive", "All Bets"})
         CHECK_MESSAGE(out.row(label).size() == 11, label);
     CHECK(out.size() <= 30);
 }
@@ -1115,6 +1115,78 @@ TEST_CASE("Bets ledger shows dashes for a bet never decided")
     const auto lay = out.row("Lay");
     for (std::size_t i = 1; i < lay.size(); i++)
         CHECK_MESSAGE(lay[i] == std::string(F::Dash), i);
+}
+
+TEST_CASE("Progressive page has a row for every kind and a grid by number")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    auto& bs = s.alltime.betStats;
+    bs.recordProgressive(true,  "PassLineRun", 10, 47);
+    bs.recordProgressive(false, "PassLineRun", 10, 10);
+    bs.recordProgressive(true,  "PlaceRun6",    5, 12);
+    bs.recordProgressive(false, "PlaceRun8",    5,  5);
+    bs.recordProgressive(false, "HardwayRun8",  5,  5);
+
+    auto out = StatsReports::playerProgressive(s, StatsView::AllTime);
+
+    const auto pl = out.row("PassLine Run");
+    REQUIRE(pl.size() == 7);
+    CHECK(pl[1] == "2");                         // Bets
+    CHECK(pl[2] == "1");                         // Won
+    CHECK(pl[3] == "1");                         // Lost
+    CHECK(pl[6] == F::signedMoney(37));          // Net
+
+    const auto all = out.row("All Progressive");
+    CHECK(all[1] == "5");
+    CHECK(all[6] == F::signedMoney(47 - 10 + 12 - 5 - 5));
+
+    // Place Run adds up its numbers
+    const auto place = out.row("Place Run");
+    CHECK(place[1] == "2");
+    CHECK(place[6] == F::signedMoney(7));
+
+    // The grid: 6 is 1-0 for Place Run, and 8 is 0-1 for both Place and Hardway
+    const auto six = out.row("6");
+    REQUIRE(six.size() == 9);
+    CHECK(six[1] == "1-0");
+    CHECK(six[2] == F::signedMoney(12));
+    const auto eight = out.row("8");
+    CHECK(eight[1] == "0-1");
+    CHECK(eight[5] == "0-1");                    // Hardway Run
+    // Nobody can have a Hardway Run on the 5
+    const auto five = out.row("5");
+    CHECK(five[5] == std::string(F::Dash));
+    CHECK(out.size() <= 30);
+}
+
+TEST_CASE("Progressive page is the same for a table")
+{
+    Ctrl::TableStatsSnapshot s;
+    s.alltime.betStats.recordProgressive(true, "FieldRun", 5, 9);
+    auto out = StatsReports::tableProgressive(s, StatsView::AllTime);
+    CHECK(out.row("Field Run")[1] == "1");
+    CHECK(out.row("All Progressive")[6] == F::signedMoney(9));
+}
+
+TEST_CASE("Bets ledger counts progressive bets in its own row")
+{
+    Ctrl::PlayerStatsSnapshot s;
+    fillBets(s.alltime.betStats);
+    const auto before = StatsReports::playerBets(s, StatsView::AllTime)
+                            .row("All Bets");
+    s.alltime.betStats.recordProgressive(true, "FieldRun", 5, 9);
+    auto out = StatsReports::playerBets(s, StatsView::AllTime);
+
+    const auto prog = out.row("Progressive");
+    CHECK(prog[BlBets] == "1");
+    CHECK(prog[BlNet]  == F::signedMoney(9));
+    CHECK(prog[BlRolls] == std::string(F::Dash));
+
+    // All Bets includes it, and its average rolls are for the other bets
+    const auto all = out.row("All Bets");
+    CHECK(all[BlBets]  == "7");
+    CHECK(all[BlRolls] == before[BlRolls]);
+    CHECK(out.size() <= 30);
 }
 
 TEST_CASE("Bets ledger biggest and most in one roll")

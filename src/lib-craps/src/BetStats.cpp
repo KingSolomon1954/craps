@@ -645,6 +645,44 @@ BetStats::tallyRollOutcome(BetName name, RollOutcome kind) const
 //-----------------------------------------------------------------
 
 BetOutcomeStats
+BetStats::tallyProgressive(ProgressiveKind kind, unsigned number) const
+{
+    BetOutcomeStats result;
+    const std::string base = EnumProgressiveKind::toString(kind);
+
+    if (number != 0)
+    {
+        if (const auto it = byBet.find(base + std::to_string(number));
+            it != byBet.end())
+            result.merge(it->second);
+        return result;
+    }
+
+    // The bet as recorded without a number, then one entry for each number
+    if (const auto it = byBet.find(base); it != byBet.end())
+        result.merge(it->second);
+    if (EnumProgressiveKind::needsNumber(kind))
+        for (unsigned n = 4; n <= 10; ++n)
+            if (const auto it = byBet.find(base + std::to_string(n));
+                it != byBet.end())
+                result.merge(it->second);
+    return result;
+}
+
+//-----------------------------------------------------------------
+
+BetOutcomeStats
+BetStats::tallyAllProgressive() const
+{
+    BetOutcomeStats result;
+    for (const auto kind : EnumProgressiveKind::enumerators)
+        result.merge(tallyProgressive(kind));
+    return result;
+}
+
+//-----------------------------------------------------------------
+
+BetOutcomeStats
 BetStats::tallyDoSide(BetScope scope) const
 {
     BetOutcomeStats result = tally(BetName::PassLine, scope);

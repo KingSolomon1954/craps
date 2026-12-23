@@ -165,6 +165,12 @@ ScreenStats::buildLines() const
             ? StatsReports::tableBets (tableSnap_,  nav_.view())
             : StatsReports::playerBets(playerSnap_, nav_.view());
     }
+    if (page == "Progressive")
+    {
+        return (nav_.kind() == StatsKind::Table)
+            ? StatsReports::tableProgressive (tableSnap_,  nav_.view())
+            : StatsReports::playerProgressive(playerSnap_, nav_.view());
+    }
     if (page == "Proposition And Hardways")
     {
         return (nav_.kind() == StatsKind::Table)

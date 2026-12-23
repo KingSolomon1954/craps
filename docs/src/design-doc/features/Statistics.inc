@@ -27,9 +27,10 @@ Statistics Behavior
   the table screen. Help and Quit work from any statistics screen.
 * A line of tabs under the title names the screens, with the current one
   highlighted. The labels are short: Overview, Dice, Streaks, Repeaters,
-  Line Bets, Props/Hard, Bets, Bank/Sessions and History.
+  Line Bets, Props/Hard, Bets, Prog, Bank and History. A player has no
+  Dice, Streaks or History screens, and its Progressive tab is spelled out.
 * ``Left`` and ``Right`` move to the previous and next screen of the subject.
-  The screen's name and position, such as ``Dice (screen 2 of 9)``, are
+  The screen's name and position, such as ``Dice (screen 2 of 10)``, are
   shown at the top of the screen.
 * ``Tab`` switches between **Session** and **All-Time**. The choice stays
   while moving between screens and subjects. The session view reads the

@@ -18,6 +18,9 @@ the Unreleased text as its notes and leaves this file alone.
   has in the player area. They work with Undo, Last Fill and QuickBets.
 - Buddies can place progressive bets from their plans.
 - The message area names each progressive tier a bet reaches.
+- A Progressive page in the table and player statistics, and a Progressive
+  row in the Bets ledger. The table's Bank/Sessions tab is now just Bank to
+  make room.
 
 ## 1.0.0 (2026-12-18)
 

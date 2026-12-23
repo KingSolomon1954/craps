@@ -1406,10 +1406,38 @@ betsLedger(const Craps::BetStats& bs, bool noteNotInPlay)
                         diff(o.wins.amount, o.losses.amount), oddsNet, dist,
                         false));
     }
-    out.cells(blRow("All Bets", bs.totNumWinsAllBets, bs.totNumLoseAllBets,
-                    bs.totAmtAllBets,
-                    diff(bs.totAmtWinsAllBets, bs.totAmtLoseAllBets),
-                    oddsNetTot, distTot, true));
+    // Progressive bets have no odds and no distance, so they get a row of
+    // their own, and the average rolls are taken over the other bets only.
+    const auto prog = bs.tallyAllProgressive();
+    {
+        auto row = blRow("Progressive", prog.wins.count, prog.losses.count,
+                         prog.wins.amountBet + prog.losses.amountBet,
+                         diff(prog.wins.amount, prog.losses.amount), 0,
+                         Distance{}, false);
+        for (std::size_t i = 7; i < row.size(); ++i)
+        {
+            row[i].text  = F::Dash;
+            row[i].style = StatsStyle::Dim;
+        }
+        out.cells(row);
+    }
+
+    auto total = blRow("All Bets", bs.totNumWinsAllBets, bs.totNumLoseAllBets,
+                       bs.totAmtAllBets,
+                       diff(bs.totAmtWinsAllBets, bs.totAmtLoseAllBets),
+                       oddsNetTot, distTot, true);
+    {
+        const unsigned long long wonRest  = bs.totNumWinsAllBets - prog.wins.count;
+        const unsigned long long lostRest = bs.totNumLoseAllBets - prog.losses.count;
+        const unsigned long long rest     = wonRest + lostRest;
+        total[8].text = rest  == 0 ? std::string(F::Dash)
+                                   : blRolls(distTot.won + distTot.lost, rest);
+        total[9].text = wonRest  == 0 ? std::string(F::Dash)
+                                      : blRolls(distTot.won, wonRest);
+        total[10].text = lostRest == 0 ? std::string(F::Dash)
+                                       : blRolls(distTot.lost, lostRest);
+    }
+    out.cells(total);
 
     out.blank().heading("Biggest");
     out.pairs("Bet",  F::moneyOrDash(bs.maxAmtBetOneBet),
@@ -1431,7 +1459,7 @@ betsLedger(const Craps::BetStats& bs, bool noteNotInPlay)
     out.pairs("Bets that stayed up", F::countOrDash(bs.numBetsKeepOneRoll.max),
               "Money that stayed up", F::moneyOrDash(bs.amtBetsKeepOneRoll.max));
 
-    out.blank();
+    // No blank line: the page is full with the Progressive row
     for (const auto& line : F::wrap(
              "Bets is the number decided. Wagered includes odds. Odds Net is "
              "the part of Net that came from odds. AvgRolls is how long a "
@@ -1460,6 +1488,140 @@ StatsReports::playerBets(const Ctrl::PlayerStatsSnapshot& snap, StatsView view)
     const bool session = (view == StatsView::Session);
     return betsLedger((session ? snap.session : snap.alltime).betStats,
                       session && snap.fromFile);
+}
+
+//----------------------------------------------------------------
+
+namespace {
+
+// The progressive bets page: a row for every kind, then a grid of the bets
+// that take a number.
+constexpr int PgWlEnd[4]  = {18, 40, 62, 84};   // Won-Lost of each group
+constexpr int PgNetEnd[4] = {28, 50, 72, 94};   // Net of each group
+
+// The kinds list. The names run to 15 characters and the counts to five
+// digits, with room between.
+constexpr int PgListEnd[6] = {25, 33, 41, 50, 61, 72};  // Bets .. Net
+
+std::string
+wonLost(const Craps::BetOutcomeStats& o)
+{
+    if (o.wins.count + o.losses.count == 0) return std::string(F::Dash);
+    return std::to_string(o.wins.count) + "-" + std::to_string(o.losses.count);
+}
+
+StatsLines
+progressiveLedger(const Craps::BetStats& bs, bool noteNotInPlay,
+                  bool forTable)
+{
+    using Craps::ProgressiveKind;
+    namespace EPK = Craps::EnumProgressiveKind;
+
+    StatsLines out;
+    if (noteNotInPlay)
+        out.note(NotInPlay).blank();
+
+    // Put a ledger row's numbers in this page's columns
+    auto fit = [](Row row)
+    {
+        row.resize(7);
+        for (std::size_t i = 1; i < row.size(); ++i) row[i].col = PgListEnd[i - 1];
+        return row;
+    };
+
+    out.cells({{"Bet", 2, false, StatsStyle::Dim},
+               {"Bets",      PgListEnd[0], true, StatsStyle::Dim},
+               {"Won",       PgListEnd[1], true, StatsStyle::Dim},
+               {"Lost",      PgListEnd[2], true, StatsStyle::Dim},
+               {"Win %",     PgListEnd[3], true, StatsStyle::Dim},
+               {"Wagered",   PgListEnd[4], true, StatsStyle::Dim},
+               {"Net",       PgListEnd[5], true, StatsStyle::Dim}});
+
+    for (const auto kind : EPK::enumerators)
+    {
+        const auto o = bs.tallyProgressive(kind);
+        auto row = blRow(EPK::displayName(kind), o.wins.count, o.losses.count,
+                         o.wins.amountBet + o.losses.amountBet,
+                         diff(o.wins.amount, o.losses.amount), 0, Distance{},
+                         false);
+        out.cells(fit(row));
+    }
+    const auto all = bs.tallyAllProgressive();
+    auto total = blRow("All Progressive", all.wins.count, all.losses.count,
+                       all.wins.amountBet + all.losses.amountBet,
+                       diff(all.wins.amount, all.losses.amount), 0, Distance{},
+                       true);
+    out.cells(fit(total));
+
+    // The bets that take a number
+    constexpr ProgressiveKind Numbered[4] = {
+        ProgressiveKind::PlaceRun,   ProgressiveKind::DontPlaceRun,
+        ProgressiveKind::HardwayRun, ProgressiveKind::EasywayRun};
+
+    out.blank().heading("By Number  (won-lost, net)");
+    Row titles;
+    Row heads{{"Num", 2, false, StatsStyle::Dim}};
+    for (int g = 0; g < 4; ++g)
+    {
+        titles.push_back({EPK::displayName(Numbered[g]), PgNetEnd[g], true,
+                          StatsStyle::Bold});
+        heads.push_back({"W-L", PgWlEnd[g],  true, StatsStyle::Dim});
+        heads.push_back({"Net", PgNetEnd[g], true, StatsStyle::Dim});
+    }
+    out.cells(titles);
+    out.cells(heads);
+    for (unsigned n : PointNumbers)
+    {
+        Row row{{std::to_string(n), 2, false, StatsStyle::Plain}};
+        for (int g = 0; g < 4; ++g)
+        {
+            const bool valid = EPK::validNumber(Numbered[g], n);
+            const auto o = valid ? bs.tallyProgressive(Numbered[g], n)
+                                 : Craps::BetOutcomeStats{};
+            const bool none = (o.wins.count + o.losses.count == 0);
+            const long long net = diff(o.wins.amount, o.losses.amount);
+            row.push_back({wonLost(o), PgWlEnd[g], true, StatsStyle::Plain});
+            row.push_back({none ? std::string(F::Dash) : F::signedMoney(net),
+                           PgNetEnd[g], true,
+                           none ? StatsStyle::Dim : resultStyle(net)});
+        }
+        out.cells(row);
+    }
+
+    out.blank();
+    for (const auto& line : F::wrap(
+             std::string("Bets is the number decided. Wagered is the money put on "
+             "them. A win pays the profit and a loss costs the wager. ") +
+             (forTable
+                 ? "Net is the result for the players, so a minus is money the "
+                   "table kept. "
+                 : "Net is this player's result. ") +
+             "The other pages leave progressive bets out; the Bets page has "
+             "them in one row.", 94))
+        out.cells({{line, 2, false, StatsStyle::Dim}});
+    return out;
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::tableProgressive(const Ctrl::TableStatsSnapshot& snap, StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    return progressiveLedger((session ? snap.session : snap.alltime).betStats,
+                             session && snap.fromFile, true);
+}
+
+//----------------------------------------------------------------
+
+StatsLines
+StatsReports::playerProgressive(const Ctrl::PlayerStatsSnapshot& snap, StatsView view)
+{
+    const bool session = (view == StatsView::Session);
+    return progressiveLedger((session ? snap.session : snap.alltime).betStats,
+                             session && snap.fromFile, false);
 }
 
 //----------------------------------------------------------------

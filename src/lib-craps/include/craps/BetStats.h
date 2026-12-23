@@ -11,6 +11,7 @@
 #include <map>
 #include <craps/CrapsBet.h>
 #include <craps/DecisionRecord.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
 
@@ -157,6 +158,11 @@ public:
     HardwayLosses   tallyHardwayLosses(unsigned point) const;
     BetOutcomeStats tallyRollOutcome(BetName name, RollOutcome kind) const;
     static RollOutcome classifyRoll(BetName name, unsigned roll);
+    /// A progressive bet's results. number 0 adds up every number of a kind
+    /// that takes one.
+    BetOutcomeStats tallyProgressive(ProgressiveKind kind, unsigned number = 0) const;
+    /// Every progressive bet
+    BetOutcomeStats tallyAllProgressive() const;
     BetOutcomeStats tallyDoSide  (BetScope scope = BetScope::All) const;
     BetOutcomeStats tallyDontSide(BetScope scope = BetScope::All) const;
     void reset();
