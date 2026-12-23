@@ -8,6 +8,7 @@
 #include <cui/managers/ColorManager.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/core/CuiUtils.h>
+#include <cui/core/ShownRolls.h>
 #include <gen/Logger.h>
 #include <cstdio>
 
@@ -70,7 +71,7 @@ DialogDeepRollHistory::setLocation(WindowPosition pos)
 //   10(6,5)
 //
 std::string
-DialogDeepRollHistory::cellText(const RollEntry& r)
+DialogDeepRollHistory::cellText(const Craps::RollRecord& r)
 {
     char buf[32];
     std::snprintf(buf, sizeof buf, "%u(%u,%u)", r.d1 + r.d2, r.d1, r.d2);
@@ -151,7 +152,7 @@ DialogDeepRollHistory::drawBorders()
 void
 DialogDeepRollHistory::drawGrid()
 {
-    const auto& rolls = RollLog::instance().rolls();
+    const auto rolls = ShownRolls::instance().rolls();
 
     if (rolls.empty())
     {
@@ -170,7 +171,7 @@ DialogDeepRollHistory::drawGrid()
             const std::size_t i = indexAt(row, col);
             if (i >= rolls.size()) return;            // Rest of the grid is empty
 
-            const RollEntry& r = rolls[i];
+            const Craps::RollRecord& r = rolls[i];
             attr_t attrs = 0;
             if (r.sevenOut)
                 attrs = A_BOLD | COLOR_PAIR(colors.pair(Color::SevenOut));

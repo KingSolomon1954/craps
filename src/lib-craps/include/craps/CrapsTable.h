@@ -11,8 +11,10 @@
 #include <craps/CrapsTypes.h>
 #include <craps/DecisionRecord.h>
 #include <craps/RecordWatch.h>
+#include <craps/RollRecorder.h>
 #include <craps/Dice.h>
 #include <craps/LastRollStats.h>
+#include <craps/PointRecorder.h>
 #include <craps/ProgressiveBets.h>
 #include <craps/TableConfig.h>
 #include <craps/TableRules.h>
@@ -109,6 +111,8 @@ public:
     const TableId&          getTableId()                const;
     const std::string&      getTableName()              const;
     const RecentRolls&      getRecentRolls()            const;
+    const RollRecorder&     getRollRecorder()           const;
+    const PointRecorder&    getPointRecorder()          const;
     const TableStats&       getCurrentStats()           const;
     const TableStats&       getAlltimeStats()           const;
     const Bank&             getBank()                   const;
@@ -180,6 +184,8 @@ private:
     RecordWatch recordWatch_;
     LastRollStats lastRollStats_;
     RecentRolls recentRolls_;  // Front element is oldest roll
+    RollRecorder  rollRecorder_;   // Newest first, with roll numbers
+    PointRecorder pointRecorder_;  // Finished point cycles, newest first
 
     TableRules rules_;
 

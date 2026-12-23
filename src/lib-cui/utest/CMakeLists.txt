@@ -7,7 +7,7 @@
 add_executable(cui-ut
     utest-cui-main.cpp
     LineInputTest.cpp
-    RollLogTest.cpp
+    DeepHistoryDialogsTest.cpp
     MessageLogTest.cpp
     GameNarratorTest.cpp
     HelpTextTest.cpp

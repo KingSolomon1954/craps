@@ -9,7 +9,7 @@
 #include <cui/bases/PanelBase.h>
 #include <cui/layouts/LayoutCrapsScreen.h>
 #include <controller/configuration/RollHistoryFormat.h>
-#include <cui/core/RollLog.h>
+#include <craps/RollRecorder.h>
 
 namespace Cui
 {
@@ -26,10 +26,6 @@ public:
     /// @name Modifiers
     /// @{
     void draw() override;
-    void onDiceNewValue(unsigned d1, unsigned d2, unsigned rollCount);
-    void onSevenOut();
-    void onPassLineWinner();
-    void onPointEstablished(unsigned point);
     /// @}
 
     /// @name Observers
@@ -51,7 +47,7 @@ private:
         static constexpr int rollHistWidth    = rollHistRightCol - rollHistLeftCol + 1;
     };
 
-    using Roll = RollEntry;   // Kept in RollLog, shared with Deep Roll History
+    using Roll = Craps::RollRecord;   // Kept by the table, shared with Deep Roll History
 
     using Format = Ctrl::RollHistoryFormat;   // From Control, Configure menu
 

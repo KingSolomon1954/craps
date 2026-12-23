@@ -34,7 +34,7 @@ public:
     
 private:
     WindowPosition winPos_{};
-    WindowSize     winSize_ = {11, 30};  // rows, cols
+    WindowSize     winSize_ = {12, 30};  // rows, cols
 
 private:
     MenuNavBarViews();  // Private ctor
@@ -42,6 +42,7 @@ private:
     void allPlayers();
     void showProgressive();
     void showDeepRollHistory();
+    void showDeepPointHistory();
     void onePlayer();
     void nextPlayer();
     void prevPlayer();

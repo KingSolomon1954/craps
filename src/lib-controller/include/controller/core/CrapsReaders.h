@@ -23,13 +23,16 @@
 #include <controller/automation/BetSpec.h>
 #include <controller/automation/LastFill.h>
 #include <craps/EnumBetName.h>
+#include <craps/PointRecorder.h>
 #include <craps/ProgressiveBets.h>
+#include <craps/RollRecorder.h>
 #include <craps/CrapsTypes.h>
 #include <craps/TableRules.h>
 #include <craps/SessionHistory.h>
 #include <gen/ErrorPass.h>
 #include <gen/MoneyUtils.h>
 #include <gen/ReturnCode.h>
+#include <deque>
 
 namespace Craps {
     class BankStats;       // fwd
@@ -45,6 +48,15 @@ class CrapsReaders
 {
 public:
     CrapsReaders() = delete;  // Pure static class, no instantiation
+
+    // The active table's recent rolls and point cycles. Each table keeps
+    // its own. A viewer still showing an earlier roll (the dice are in the
+    // air) passes the number of the last roll it has shown, and gets only
+    // what was known by then. Newest first.
+    static std::deque<Craps::RollRecord>  readRollRecords (unsigned upToRoll);
+    static std::deque<Craps::PointRecord> readPointRecords(unsigned upToRoll);
+    /// Number of the newest roll on the active table, 0 if none
+    static unsigned readNewestRoll();
 
     // Progressive bets
     struct ProgressiveBetInfo

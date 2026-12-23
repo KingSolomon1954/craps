@@ -840,6 +840,9 @@ void
 CrapsTable::throwDice()
 {
     if (isTestRoll_) dice_ = testRollDice_; else dice_.roll();
+    // Recorded before the events go out, so a listener that asks finds it
+    rollRecorder_.add(dice_.rollCount(), dice_.d1(), dice_.d2());
+    pointRecorder_.onRoll();
     sendEventDiceThrowStart();
     sendEventDiceNewValue();
 }
@@ -856,6 +859,8 @@ CrapsTable::advanceState()
         if (PointNums.contains(dice_.value()))
         {
             point_ = dice_.value();
+            rollRecorder_.markPoint();
+            pointRecorder_.onPointEstablished(point_);
             Ctrl::UslPointEstablished ev; ev.point = point_;
             Gen::EventManager::instance().publish(ev);
         }
@@ -863,12 +868,16 @@ CrapsTable::advanceState()
     else if (dice_.value() == 7)
     {
         point_ = 0;
+        rollRecorder_.markSevenOut();
+        pointRecorder_.onSevenOut(dice_.rollCount());
         Gen::EventManager::instance().publish(Ctrl::UslSevenOut{});
         advanceShooter();
     }
     else if (point_ == dice_.value())
     {
         point_ = 0;
+        rollRecorder_.markPassLineWinner();
+        pointRecorder_.onPassLineWinner(dice_.rollCount());
         Gen::EventManager::instance().publish(Ctrl::UslPassLineWinner{});
     }
 }
@@ -1290,6 +1299,8 @@ void
 CrapsTable::resetStats()
 {
     recentRolls_.clear();
+    rollRecorder_.clear();
+    pointRecorder_.clear();
     currentStats_.reset();
     recordWatch_.reset();
     houseBank_.resetStats();
@@ -1533,6 +1544,22 @@ const RecentRolls&
 CrapsTable::getRecentRolls() const
 {
     return recentRolls_;
+}
+
+//----------------------------------------------------------------
+
+const RollRecorder&
+CrapsTable::getRollRecorder() const
+{
+    return rollRecorder_;
+}
+
+//----------------------------------------------------------------
+
+const PointRecorder&
+CrapsTable::getPointRecorder() const
+{
+    return pointRecorder_;
 }
 
 //----------------------------------------------------------------

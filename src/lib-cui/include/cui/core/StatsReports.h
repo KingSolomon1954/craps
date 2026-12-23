@@ -6,7 +6,7 @@
 #pragma once
 
 #include <cui/core/StatsLines.h>
-#include <cui/core/RollLog.h>
+#include <craps/RollRecorder.h>
 #include <cui/core/StatsNavigator.h>
 #include <controller/core/StatsSnapshot.h>
 #include <deque>
@@ -29,9 +29,9 @@ StatsLines tableProgressive(const Ctrl::TableStatsSnapshot& snap, StatsView view
 /// says where it ended up in StatsLines::scrollPos().
 StatsLines tableBank      (const Ctrl::TableStatsSnapshot&  snap, StatsView view, int scroll = 0);
 StatsLines tableRepeaters(const Ctrl::TableStatsSnapshot&  snap, StatsView view);
-/// The recent rolls, newest first, as RollLog keeps them. It is the log of the
+/// The recent rolls, newest first, as the table keeps them. It is the log of the
 /// table in play, so a table not in play, or the All-Time view, gets a note.
-StatsLines rollHistory   (const std::deque<RollEntry>& rolls,
+StatsLines rollHistory   (const std::deque<Craps::RollRecord>& rolls,
                           bool tableInPlay, StatsView view);
 
 StatsLines playerOverview(const Ctrl::PlayerStatsSnapshot& snap, StatsView view);

@@ -17,6 +17,8 @@ the Unreleased text as its notes and leaves this file alone.
   the new Progressive Bets window (View menu), and see how many a player
   has in the player area. They work with Undo, Last Fill and QuickBets.
 - Buddies can place progressive bets from their plans.
+- Deep Point History (View menu, `t`): the point, span and result of the last
+  20 point cycles, colored as the point winner and the seven out.
 - The message area names each progressive tier a bet reaches.
 - A Progressive page in the table and player statistics, and a Progressive
   row in the Bets ledger. The table's Bank/Sessions tab is now just Bank to

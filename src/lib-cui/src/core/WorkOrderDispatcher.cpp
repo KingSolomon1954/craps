@@ -5,7 +5,7 @@
 //----------------------------------------------------------------
 
 #include <cui/core/WorkOrderDispatcher.h>
-#include <cui/core/RollLog.h>
+#include <cui/core/ShownRolls.h>
 #include <cui/core/GameNarrator.h>
 #include <cui/managers/ColorManager.h>
 #include <cui/managers/SurfaceManager.h>
@@ -233,8 +233,8 @@ WorkOrderDispatcher::process(const Ctrl::UslDiceNewValue& ev)
 
     holdOrRun([ev]
     {
-        WindowRollHistory::instance().onDiceNewValue(ev.d1, ev.d2, ev.rollCount);
-        WindowTitleBar::instance().onDiceNewValue   (ev.d1, ev.d2, ev.rollCount);
+        ShownRolls::instance().onRollShown(ev.rollCount);
+        WindowTitleBar::instance().onDiceNewValue(ev.d1, ev.d2, ev.rollCount);
     });
 }
 
@@ -260,7 +260,6 @@ WorkOrderDispatcher::process(const Ctrl::UslPointEstablished& ev)
 
     WindowTitleBar::instance().onPointEstablished   (ev.point);
     WindowAnimation::instance().onPointEstablished  (ev.point);
-    WindowRollHistory::instance().onPointEstablished(ev.point);
     SurfaceManager::instance().draw();
 }
 
@@ -274,7 +273,6 @@ WorkOrderDispatcher::process(const Ctrl::UslSevenOut& ev)
 
     WindowTitleBar::instance().onSevenOut();
     WindowAnimation::instance().onSevenOut();
-    WindowRollHistory::instance().onSevenOut();
     SurfaceManager::instance().draw();
 }
 
@@ -288,7 +286,6 @@ WorkOrderDispatcher::process(const Ctrl::UslPassLineWinner& ev)
 
     WindowTitleBar::instance().onPassLineWinner();
     WindowAnimation::instance().onPassLineWinner();
-    WindowRollHistory::instance().onPassLineWinner();
     SurfaceManager::instance().draw();
 }
 
@@ -673,9 +670,10 @@ WorkOrderDispatcher::process(const Ctrl::UslTableSwitched& ev)
     LOG_TRACE("WorkOrderDispatcher::process(UslTableSwitched)");
     (void) ev;
     // A different table: its name, rules, rolls and point. The roll
-    // list and the title bar start over. The house numbers and the
-    // players' bets arrive as the table's snapshot events that follow.
-    RollLog::instance().clear();
+    // history shows that table's own rolls, all of them already seen.
+    // The house numbers and the players' bets arrive as the table's
+    // snapshot events that follow.
+    ShownRolls::instance().onTableSwitched();
     WindowTitleBar::instance().onTableSwitched();
     WindowAnimation::instance().onTableSwitched();
     refreshRoster();

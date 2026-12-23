@@ -445,21 +445,21 @@ namespace {
 // The roll grid: newest first, down a column and then across.
 constexpr std::size_t GridRows = 15;
 constexpr std::size_t GridCols = 8;
-static_assert(GridRows * GridCols == RollLog::Capacity);
+static_assert(GridRows * GridCols == Craps::RollRecorder::Capacity);
 
 // Chi-square limit for 10 degrees of freedom (11 totals) at 95%.
 constexpr double ChiSquareLimit = 18.307;
 constexpr std::size_t FewestRollsToJudge = 30;
 
 std::string
-rollText(const RollEntry& r)
+rollText(const Craps::RollRecord& r)
 {
     return std::to_string(r.d1 + r.d2) + "(" + std::to_string(r.d1) + "," +
            std::to_string(r.d2) + ")";
 }
 
 StatsStyle
-rollStyle(const RollEntry& r)
+rollStyle(const Craps::RollRecord& r)
 {
     if (r.sevenOut)       return StatsStyle::RollSevenOut;
     if (r.passLineWinner) return StatsStyle::RollPassWin;
@@ -490,7 +490,7 @@ numbersWith(const std::array<unsigned, 13>& counts, unsigned target)
 //----------------------------------------------------------------
 
 StatsLines
-StatsReports::rollHistory(const std::deque<RollEntry>& rolls,
+StatsReports::rollHistory(const std::deque<Craps::RollRecord>& rolls,
                           bool tableInPlay, StatsView view)
 {
     StatsLines out;
@@ -512,7 +512,7 @@ StatsReports::rollHistory(const std::deque<RollEntry>& rolls,
         return out;
     }
 
-    const std::size_t shown = std::min(rolls.size(), RollLog::Capacity);
+    const std::size_t shown = std::min(rolls.size(), Craps::RollRecorder::Capacity);
 
     // Counts of each total, and when each was last seen.
     std::array<unsigned, 13> counts{};
@@ -521,7 +521,7 @@ StatsReports::rollHistory(const std::deque<RollEntry>& rolls,
     unsigned sevenOuts = 0, passWins = 0, points = 0;
     for (std::size_t i = 0; i < shown; i++)
     {
-        const RollEntry& r = rolls[i];
+        const Craps::RollRecord& r = rolls[i];
         const unsigned n = r.d1 + r.d2;
         if (n < 2 || n > 12) continue;
         counts[n]++;

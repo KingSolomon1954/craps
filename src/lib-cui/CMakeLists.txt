@@ -23,6 +23,7 @@ add_library(cui STATIC
     src/dialogs/DialogBetAmount.cpp
     src/dialogs/DialogConfirm.cpp
     src/dialogs/DialogDeepRollHistory.cpp
+    src/dialogs/DialogDeepPointHistory.cpp
     src/dialogs/DialogProgressiveBets.cpp
     src/dialogs/DialogError.cpp
     src/dialogs/DialogMessage.cpp
