@@ -7,9 +7,11 @@
 #pragma once
 
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/Logger.h>
 #include <yaml-cpp/yaml.h>
 #include <exception>
+#include <stdexcept>
 #include <string>
 
 namespace Ctrl {
@@ -23,7 +25,10 @@ betEntriesToYAML(const Container& entries)
     for (const auto& e : entries)
     {
         YAML::Node n;
-        n["betName"]   = EnumBetName::toString(e.betName);
+        if (e.progressive != Craps::ProgressiveKind::Invalid)
+            n["progressive"] = Craps::EnumProgressiveKind::toString(e.progressive);
+        else
+            n["betName"]   = EnumBetName::toString(e.betName);
         n["pivot"]     = e.pivot;
         n["isOddsBet"] = e.isOddsBet;
         n["amount"]    = e.amount;
@@ -55,7 +60,17 @@ betEntriesFromYAML(const YAML::Node& node, const std::string& who, AddFn add)
         try
         {
             Entry e;
-            e.betName   = EnumBetName::fromString(n["betName"].as<std::string>());
+            if (n["progressive"])
+            {
+                e.progressive = Craps::EnumProgressiveKind::fromString(
+                    n["progressive"].as<std::string>());
+                if (e.progressive == Craps::ProgressiveKind::Invalid)
+                    throw std::runtime_error("unknown progressive bet");
+            }
+            else
+            {
+                e.betName = EnumBetName::fromString(n["betName"].as<std::string>());
+            }
             e.pivot     = n["pivot"].as<size_t>();
             e.isOddsBet = n["isOddsBet"].as<bool>();
             e.amount    = n["amount"].as<Gen::Money>();
@@ -83,6 +98,9 @@ there is one place that knows how such a list looks in a player file:
   isOddsBet: false
   amount: 50
 @endcode
+
+A progressive bet has "progressive: PassLineRun" in place of the betName, and
+the pivot is its number, 0 if it has none.
 
 */
 

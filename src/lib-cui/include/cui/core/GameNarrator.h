@@ -92,6 +92,7 @@ public:
     void onTableSwitched ();
     void onUserPlayerSwitched(const Craps::PlayerId& toId);
     void onAutoOddsApplied(const Ctrl::UslAutoOddsApplied& ev);
+    void onGameMessage   (const Ctrl::GameMessage& m);  ///< From the Model
 
     /// Program startup, in order: welcome (@p appInfo is
     /// BuildInfo::shortInfo()), a reminder to rename an "unnamed"
@@ -142,6 +143,7 @@ private:
     std::map<Craps::BetId, unsigned> pivots_;      // last pivot seen per bet
     std::map<Craps::BetId, Outcome>  outcomes_;    // this roll's decisions
     std::vector<Ctrl::GameMessage> tableLines_;    // point, seven out, ...
+    std::vector<Ctrl::GameMessage> progressiveLines_;  // progressive results
     std::vector<Ctrl::GameMessage> shooterLines_;
     std::vector<Ctrl::GameMessage> recordLines_;   // streaks and records
     std::map<Craps::BetId, Gen::Money> odds_;      // last odds seen per bet

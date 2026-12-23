@@ -30,6 +30,15 @@ Operation::onPick(bool, const Craps::PlayerId&, Craps::BetId, std::size_t)
 //----------------------------------------------------------------
 
 void
+Operation::onTextAction(const std::string&)
+{
+    LOG_WARN("Operation::onTextAction(): unexpected text action");
+    finish();
+}
+
+//----------------------------------------------------------------
+
+void
 Operation::onText(bool, const std::string&)
 {
     LOG_WARN("Operation::onText(): unexpected text result");
@@ -67,6 +76,8 @@ Operation::name(const Ctrl::Type&)                                       \
 UNEXPECTED_RESPONSE(RspMakeBet,     onRspMakeBet)
 UNEXPECTED_RESPONSE(RspOddsBet,     onRspOddsBet)
 UNEXPECTED_RESPONSE(RspRemoveBet,   onRspRemoveBet)
+UNEXPECTED_RESPONSE(RspMakeProgressiveBet,   onRspMakeProgressiveBet)
+UNEXPECTED_RESPONSE(RspRemoveProgressiveBet, onRspRemoveProgressiveBet)
 UNEXPECTED_RESPONSE(RspUndoBet,     onRspUndoBet)
 UNEXPECTED_RESPONSE(RspSetBetFlags, onRspSetBetFlags)
 UNEXPECTED_RESPONSE(RspApplyQuickBets, onRspApplyQuickBets)
@@ -164,11 +175,16 @@ Operation::askText(const std::string& title,
                    const std::string& prompt,
                    const std::string& initial,
                    std::size_t maxChars,
-                   DialogTextInput::Validator validator)
+                   DialogTextInput::Validator validator,
+                   std::vector<std::string> notes,
+                   bool dotCancels,
+                   char actionKey)
 {
     OperationManager::instance().stage_ = OperationManager::Stage::AwaitingText;
     DialogTextInput::instance().configure(title, prompt, initial, maxChars,
-                                          std::move(validator));
+                                          std::move(validator),
+                                          std::move(notes), dotCancels,
+                                          actionKey);
     SurfaceManager::instance().pushSurface(&DialogTextInput::instance());
 }
 

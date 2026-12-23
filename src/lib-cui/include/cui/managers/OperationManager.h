@@ -88,10 +88,13 @@ public:
     bool playerOperation(PlayerOp op);  // Player menu operations
     void makeBet();                     // Make a bet, or put odds on one
     bool removeBets();                  // Pick one of your bets to take down
+    bool makeProgressiveBet(Craps::ProgressiveKind kind); // Place a progressive bet
+    bool removeProgressiveBets();       // Pick a progressive bet to take down
     bool undoLastBet();                 // Take back your latest bet change
     bool betFlags(Ctrl::BetFlags::Scope scope); // Turn bets off or on
     bool applyQuickBets();              // Pick a QuickBets entry and apply it
     bool quickBetsSetOrAdd();           // Save the bet being entered
+    bool quickBetsSaveBet(const Ctrl::BetSpec& spec);   // Save this bet
     bool manageQuickBets();             // Rename, change, trim, delete entries
     bool manageAutoOdds();              // Turn on or off, set, clear AutoOdds
     bool autoOddsSetOrUnset();          // AutoOdds for the odds being entered
@@ -110,6 +113,8 @@ public:
     void onRspMakeBet(const Ctrl::RspMakeBet& response);
     void onRspOddsBet(const Ctrl::RspOddsBet& response);
     void onRspRemoveBet(const Ctrl::RspRemoveBet& response);
+    void onRspMakeProgressiveBet(const Ctrl::RspMakeProgressiveBet& response);
+    void onRspRemoveProgressiveBet(const Ctrl::RspRemoveProgressiveBet& response);
     void onRspUndoBet(const Ctrl::RspUndoBet& response);
     void onRspSetBetFlags(const Ctrl::RspSetBetFlags& response);
     void onRspApplyQuickBets(const Ctrl::RspApplyQuickBets& response);
@@ -125,6 +130,7 @@ public:
     void onPickResult(bool accepted, const Craps::PlayerId& playerId,
                       Craps::BetId betId = 0, std::size_t tag = 0);
     void onTextResult(bool accepted, const std::string& text);
+    void onTextActionResult(const std::string& text);
     void onErrorAcknowledged();
     /// @}
 

@@ -34,12 +34,14 @@ public:
     
 private:
     WindowPosition winPos_{};
-    WindowSize     winSize_ = {9, 23};  // rows, cols
+    WindowSize     winSize_ = {11, 30};  // rows, cols
 
 private:
     MenuNavBarViews();  // Private ctor
     void fillWindow();
     void allPlayers();
+    void showProgressive();
+    void showDeepRollHistory();
     void onePlayer();
     void nextPlayer();
     void prevPlayer();

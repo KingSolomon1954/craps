@@ -12,6 +12,7 @@
 #include <cui/operations/BetFlagsOperation.h>
 #include <cui/operations/BetOperations.h>
 #include <cui/operations/PlayerOperations.h>
+#include <cui/operations/ProgressiveOperations.h>
 #include <cui/operations/QuickBetsOperations.h>
 #include <cui/operations/QuitOperation.h>
 #include <cui/operations/SettingsOperations.h>
@@ -72,6 +73,12 @@ OperationManager::makeBet()
 bool OperationManager::removeBets()
     { return begin(std::make_unique<RemoveBetOperation>()); }
 
+bool OperationManager::makeProgressiveBet(Craps::ProgressiveKind kind)
+    { return begin(std::make_unique<MakeProgressiveBetOperation>(kind)); }
+
+bool OperationManager::removeProgressiveBets()
+    { return begin(std::make_unique<RemoveProgressiveBetOperation>()); }
+
 bool OperationManager::undoLastBet()
     { return begin(std::make_unique<UndoBetOperation>()); }
 
@@ -83,6 +90,9 @@ bool OperationManager::applyQuickBets()
 
 bool OperationManager::quickBetsSetOrAdd()
     { return begin(std::make_unique<SaveToQuickBetsOperation>()); }
+
+bool OperationManager::quickBetsSaveBet(const Ctrl::BetSpec& spec)
+    { return begin(std::make_unique<SaveToQuickBetsOperation>(spec)); }
 
 bool OperationManager::manageQuickBets()
     { return begin(std::make_unique<ManageQuickBetsOperation>()); }
@@ -201,6 +211,17 @@ OperationManager::onTextResult(bool accepted, const std::string& text)
 //----------------------------------------------------------------
 
 void
+OperationManager::onTextActionResult(const std::string& text)
+{
+    if (current_ && stage_ == Stage::AwaitingText)
+    {
+        current_->onTextAction(text);
+    }
+}
+
+//----------------------------------------------------------------
+
+void
 OperationManager::onConfirmationResult(SurfaceBase::OperationResult result)
 {
     if (current_ && stage_ == Stage::AwaitingConfirmation)
@@ -235,6 +256,12 @@ void OperationManager::onRspOddsBet(const Ctrl::RspOddsBet& ev)
 
 void OperationManager::onRspRemoveBet(const Ctrl::RspRemoveBet& ev)
     { route("RspRemoveBet", ev, &Operation::onRspRemoveBet); }
+
+void OperationManager::onRspMakeProgressiveBet(const Ctrl::RspMakeProgressiveBet& ev)
+    { route("RspMakeProgressiveBet", ev, &Operation::onRspMakeProgressiveBet); }
+
+void OperationManager::onRspRemoveProgressiveBet(const Ctrl::RspRemoveProgressiveBet& ev)
+    { route("RspRemoveProgressiveBet", ev, &Operation::onRspRemoveProgressiveBet); }
 
 void OperationManager::onRspUndoBet(const Ctrl::RspUndoBet& ev)
     { route("RspUndoBet", ev, &Operation::onRspUndoBet); }

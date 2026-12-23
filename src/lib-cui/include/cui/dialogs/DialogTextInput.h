@@ -11,6 +11,7 @@
 #include <functional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 //----------------------------------------------------------------
 
@@ -43,7 +44,10 @@ public:
                    std::string_view prompt,
                    std::string_view initial,
                    std::size_t      maxChars,
-                   Validator        validator);
+                   Validator        validator,
+                   std::vector<std::string> notes = {},
+                   bool             dotCancels = false,
+                   char             actionKey  = 0);
     /// @}
 
     /// @name Observers
@@ -57,10 +61,12 @@ private:
     DialogTextInput();
 
     void calcSize();
+    std::string hint() const;
     void drawFrame();
     void drawInput();
     void doEnter();
     void doCancel();
+    void doAction();
 
 private:
     WindowPosition  winPos_{};
@@ -69,6 +75,9 @@ private:
     std::string     title_;
     std::string     prompt_;
     std::string     message_;                // Why the text was refused
+    std::vector<std::string> notes_;         // Help lines below the hint
+    bool            dotCancels_ = false;     // '.' cancels, as Esc does
+    char            actionKey_  = 0;         // 0, or a key that acts on the text
     std::size_t     maxChars_ = 16;
     Validator       validator_;
     LineInput       lineInput_{16, LineInput::Charset::PlayerName};
@@ -89,7 +98,7 @@ DialogTextInput::instance().configure(
 SurfaceManager::instance().pushSurface(&DialogTextInput::instance());
 @endcode
 
-Enter accepts and Esc cancels. Enter with text the validator refuses
+Enter accepts and Esc cancels. With dotCancels, '.' cancels too, for amounts, where '.' is never part of the text. With an actionKey, that key acts on the text as typed (it has to pass the validator, as for Enter) and the dialog reports it to OperationManager::onTextActionResult(). The key is never part of the text, so use it only where the text cannot hold it, as in an amount. Enter with text the validator refuses
 keeps the dialog open and shows the reason. The dialog pops itself and
 reports to OperationManager::onTextResult().
 

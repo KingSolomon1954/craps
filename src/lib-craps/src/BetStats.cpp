@@ -137,6 +137,34 @@ BetStats::recordOutcome(bool win, const CrapsBet& bet, Gen::Money amount,
         !rollKey.empty())
         add(rollKey);
 
+    recordTotals(win, amtBet, amount);
+}
+
+/*-----------------------------------------------------------*//**
+
+Record a decided progressive bet.
+
+*/
+void
+BetStats::recordProgressive(bool win, const std::string& key,
+                            Gen::Money wager, Gen::Money amount)
+{
+    recordCommon(wager);
+    BetStat& s = win ? byBet[key].wins : byBet[key].losses;
+    s.count++;
+    s.amountBet += wager;
+    s.amount    += amount;
+    recordTotals(win, wager, amount);
+}
+
+/*-----------------------------------------------------------*//**
+
+The all-bets totals, common to every kind of decided bet.
+
+*/
+void
+BetStats::recordTotals(bool win, Gen::Money amtBet, Gen::Money amount)
+{
     totNumBetsAllBets++;
     totAmtAllBets += amtBet;
 
@@ -611,6 +639,44 @@ BetStats::tallyRollOutcome(BetName name, RollOutcome kind) const
     for (unsigned roll = 2; roll <= 12; ++roll)
         if (classifyRoll(name, roll) == kind)
             result.merge(tallyRoll(name, roll));
+    return result;
+}
+
+//-----------------------------------------------------------------
+
+BetOutcomeStats
+BetStats::tallyProgressive(ProgressiveKind kind, unsigned number) const
+{
+    BetOutcomeStats result;
+    const std::string base = EnumProgressiveKind::toString(kind);
+
+    if (number != 0)
+    {
+        if (const auto it = byBet.find(base + std::to_string(number));
+            it != byBet.end())
+            result.merge(it->second);
+        return result;
+    }
+
+    // The bet as recorded without a number, then one entry for each number
+    if (const auto it = byBet.find(base); it != byBet.end())
+        result.merge(it->second);
+    if (EnumProgressiveKind::needsNumber(kind))
+        for (unsigned n = 4; n <= 10; ++n)
+            if (const auto it = byBet.find(base + std::to_string(n));
+                it != byBet.end())
+                result.merge(it->second);
+    return result;
+}
+
+//-----------------------------------------------------------------
+
+BetOutcomeStats
+BetStats::tallyAllProgressive() const
+{
+    BetOutcomeStats result;
+    for (const auto kind : EnumProgressiveKind::enumerators)
+        result.merge(tallyProgressive(kind));
     return result;
 }
 

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/automation/BuddyBrain.h>
+#include <craps/ProgressiveMessages.h>
 
 using namespace Ctrl;
 
@@ -105,15 +106,27 @@ Ctrl::decide(const Strategy& strategy, AutoOdds& autoOdds,
             for (const UnitBet& b : plan->bets)
             {
                 Craps::BetAmountLimits lim;
-                if (ctx.limitsFor) lim = ctx.limitsFor(b.betName, b.pivot, b.isOdds);
+                if (b.isProgressive())
+                {
+                    if (ctx.progressiveLimitsFor)
+                        lim = ctx.progressiveLimitsFor(b.progressive, b.pivot);
+                }
+                else if (ctx.limitsFor)
+                {
+                    lim = ctx.limitsFor(b.betName, b.pivot, b.isOdds);
+                }
                 BetSpec s;
-                s.betName = b.betName;
-                s.pivot   = b.pivot;
-                s.isOdds  = b.isOdds;
-                s.amount  = resolveAmount(b, lim);
+                s.betName     = b.betName;
+                s.progressive = b.progressive;
+                s.pivot       = b.pivot;
+                s.isOdds      = b.isOdds;
+                s.amount      = resolveAmount(b, lim);
                 if (s.amount == 0)
                 {
-                    d.notes.push_back("skips " + EnumBetName::toString(b.betName) +
+                    const std::string what = b.isProgressive()
+                        ? Craps::ProgressiveMessages::label(b.progressive, b.pivot)
+                        : EnumBetName::toString(b.betName);
+                    d.notes.push_back("skips " + what +
                                       ": " + b.amountText() + " is below the table minimum.");
                     continue;
                 }

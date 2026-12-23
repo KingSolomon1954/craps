@@ -246,7 +246,16 @@ RemoveBetOperation::showNothingToRemove(const Tally& tally)
     }
     else
     {
-        showNotice("No bets to remove", "You have no bets on the table.");
+        Gen::ErrorPass ep;
+        std::vector<Ctrl::CrapsReaders::ProgressiveBetInfo> progressive;
+        (void) Ctrl::CrapsReaders::readProgressiveBets(playerId_, progressive, ep);
+        const bool hasProgressive = !progressive.empty();
+        showNotice("No bets to remove",
+                   hasProgressive
+                       ? "You have no bets on the table, other than "
+                         "progressive bets. Take those down from the "
+                         "Progressive menu."
+                       : "You have no bets on the table.");
     }
 }
 

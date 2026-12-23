@@ -47,6 +47,7 @@ private:
     void doGetAmount();
     void doGetPivot();
     void doOddsBets();
+    void doProgressive();
     void doBetFlags();
     void doRemoveBets();
     void doUndoLastBet();

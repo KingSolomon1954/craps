@@ -110,6 +110,8 @@ WorkOrderDispatcher::passesThrough(const WorkOrderEvent& woe)
                    std::is_same_v<T, Ctrl::RspMakeBet>        ||
                    std::is_same_v<T, Ctrl::RspOddsBet>        ||
                    std::is_same_v<T, Ctrl::RspRemoveBet>      ||
+                   std::is_same_v<T, Ctrl::RspMakeProgressiveBet>   ||
+                   std::is_same_v<T, Ctrl::RspRemoveProgressiveBet> ||
                    std::is_same_v<T, Ctrl::RspUndoBet>        ||
                    std::is_same_v<T, Ctrl::RspApplyQuickBets> ||
                    std::is_same_v<T, Ctrl::RspEditQuickBets>  ||
@@ -257,6 +259,7 @@ WorkOrderDispatcher::process(const Ctrl::UslPointEstablished& ev)
     GameNarrator::instance().onPointEstablished(ev.point);
 
     WindowTitleBar::instance().onPointEstablished   (ev.point);
+    WindowAnimation::instance().onPointEstablished  (ev.point);
     WindowRollHistory::instance().onPointEstablished(ev.point);
     SurfaceManager::instance().draw();
 }
@@ -270,6 +273,7 @@ WorkOrderDispatcher::process(const Ctrl::UslSevenOut& ev)
     GameNarrator::instance().onSevenOut();
 
     WindowTitleBar::instance().onSevenOut();
+    WindowAnimation::instance().onSevenOut();
     WindowRollHistory::instance().onSevenOut();
     SurfaceManager::instance().draw();
 }
@@ -283,6 +287,7 @@ WorkOrderDispatcher::process(const Ctrl::UslPassLineWinner& ev)
     GameNarrator::instance().onPassLineWinner();
 
     WindowTitleBar::instance().onPassLineWinner();
+    WindowAnimation::instance().onPassLineWinner();
     WindowRollHistory::instance().onPassLineWinner();
     SurfaceManager::instance().draw();
 }
@@ -385,7 +390,7 @@ void
 WorkOrderDispatcher::process(const Ctrl::UslGameMessage& ev)
 {
     LOG_TRACE("WorkOrderDispatcher::process(UslGameMessage)");
-    WindowMessageArea::instance().post(ev.message);
+    GameNarrator::instance().onGameMessage(ev.message);
     SurfaceManager::instance().draw();
 }
 
@@ -471,6 +476,8 @@ WorkOrderDispatcher::process(const Ctrl::UslPlayerBetsChanged& ev)
 
     WindowPlayerBrief::instance().onPlayerBetsChanged(
         ev.playerId, ev.numBetsOnTable, ev.amountOnTable);
+    WindowPlayerArea::instance().onPlayerBetsChanged(ev.playerId);
+    SurfaceManager::instance().draw();
 }
 
 //----------------------------------------------------------------
@@ -570,6 +577,24 @@ WorkOrderDispatcher::process(const Ctrl::UslAutoOddsApplied& ev)
     GameNarrator::instance().onAutoOddsApplied(ev);
     SurfaceManager::instance().draw();
     OperationManager::instance().onAutoOddsApplied(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::RspMakeProgressiveBet& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(RspMakeProgressiveBet)");
+    OperationManager::instance().onRspMakeProgressiveBet(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+WorkOrderDispatcher::process(const Ctrl::RspRemoveProgressiveBet& ev)
+{
+    LOG_TRACE("WorkOrderDispatcher::process(RspRemoveProgressiveBet)");
+    OperationManager::instance().onRspRemoveProgressiveBet(ev);
 }
 
 //----------------------------------------------------------------

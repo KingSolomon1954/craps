@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/automation/BetSpec.h>
+#include <craps/ProgressiveMessages.h>
 
 using namespace Ctrl;
 
@@ -13,6 +14,11 @@ using namespace Ctrl;
 std::string
 Ctrl::describe(const BetSpec& spec)
 {
+    if (spec.isProgressive())
+    {
+        return Craps::ProgressiveMessages::label(spec.progressive, spec.pivot) +
+               " " + Gen::MoneyUtils::toString(spec.amount);
+    }
     std::string s = EnumBetName::toString(spec.betName);
     if (spec.pivot != 0)
     {

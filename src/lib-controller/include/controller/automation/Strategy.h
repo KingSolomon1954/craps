@@ -8,6 +8,7 @@
 
 #include <controller/automation/BetSpec.h>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
 #include <optional>
@@ -26,10 +27,17 @@ struct UnitBet
     BetName    betName = BetName::Invalid;
     unsigned   pivot   = 0;
     bool       isOdds  = false;
+    /// A progressive bet, which has no BetName. Then pivot is its number
+    /// (0 if it has none), and betName is Invalid.
+    Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
     unsigned   units   = 0;
     Gen::Money dollars = 0;
 
     bool inUnits() const { return units != 0; }
+    bool isProgressive() const
+    {
+        return progressive != Craps::ProgressiveKind::Invalid;
+    }
 
     /// "5u" or "25"
     std::string amountText() const;

@@ -22,50 +22,91 @@ These are stated once. Each bet below lists only what is different.
 
 - **Payouts** are written "X to 1". The player keeps the wager and wins X
   times it.
-- **Placing.** A bet may be placed at any time. Counting starts when the bet
-  is placed, and anything that happened earlier is forfeited. For Natural,
-  Craps, Place, Don't Place, Hardway, Easy and Field Runs, a bet placed in the
-  middle of a point cycle has the same odds as one placed at its start,
+- **Placing.** Counting starts when the bet is placed, and anything that
+  happened earlier is forfeited. Natural, Craps, Place, DontPlace, Hardway,
+  Easyway, Field and DontField Runs may be placed at any time. A bet placed in
+  the middle of a point cycle has the same odds as one placed at its start,
   because every roll is independent.
-  **PassLine Run, DontPass Run and the Ratchets are different.** Their odds
-  depend on which point is on, and a player who can see the point can pick
-  only the favorable ones (see "Placement and removal check"). If one is
-  placed while a point is on, it waits for the next point to be established
-  and counts from there. While it waits it can be removed and the wager is
-  returned.
+  **PassLine Run, DontPass Run and the Ratchets can be placed only on a
+  come-out roll, and are rejected at any other time.** Their odds depend on
+  which point is on, and a player who can see the point can pick only the
+  favorable ones (see "Placement and removal check"). Placed on a come-out,
+  the bet is on the table at once, like any other bet. The come-out rolls do
+  nothing to it, and it starts counting with the first point established
+  after that.
 - **Working on the come-out.** A Run that tracks an ordinary bet follows that
-  bet's table rule for the come-out roll. Place, Don't Place, Hardway and Easy
-  Runs are off on the come-out by default: a come-out 7 does not end them and
-  a come-out roll of the number does not count. A table can turn them on. Field
+  bet's rule for the come-out roll, so the defaults match the ordinary bets:
+  Place Run and DontPlace Run are off on the come-out (a come-out 7 does not
+  end them and a come-out roll of the number does not count), and Hardway Run
+  and Easyway Run are on, as hardways are. A table can change any of the four. Field
   Run, like the Field bet, always works. Natural Run and Craps Run only count
   come-out rolls, by definition. The chances do not depend on this setting,
   since every counted roll has the same odds either way. It only changes how
   long a bet lasts.
 - **Come-out rolls are no action** for PassLine Runs, DontPass Runs and the
   Ratchets. A natural, a craps, or a 12 does not win, lose or push the
-  progressive wager. The bet stays up until a point is established. That
+  progressive wager. The bet stays on the table, and counting begins when a
+  point is established. That
   keeps these bets from hiding a Pass Line bet inside them, and it makes the
   tiers mean what they say.
 - **One at a time.** A player may hold one of each kind of progressive bet,
   and for bets on a number, one of each kind per number. A bet and its
-  opposite (for example Place Run and Don't Place Run) are independent and
+  opposite (for example Place Run and DontPlace Run) are independent and
   may be up at the same time.
-- **Fixed amount.** A progressive bet cannot be increased, reduced, or turned
-  off and back on.
+- **Changing a bet.** Until a bet has been through its first roll, it is as
+  free to change as any other bet. Making the same bet again replaces its
+  wager with the new one, up or down (the new wager must be one the table
+  allows), the player may take it down and get the wager back whole whatever
+  its kind, and each of those can be undone. From its first roll, whatever
+  the roll did to it, the bet is fixed until it ends.
+- **On the table.** Progressive bets count with the player's and the table's
+  bets on the table, in number and in amount. A message tells the player when
+  a bet that goes on reaches a payout tier.
+- **Last fill and QuickBets.** The wager prompt starts with the wager of the
+  bet as it is, if the bet can still be changed, otherwise with the last
+  wager used for that bet and number. Progressive bets can be saved in
+  QuickBets entries along with ordinary ones, with `q` in the wager prompt
+  (the bet is saved, not placed), and applying an entry places them last. In
+  the player's file they are written with a `progressive:` key in place of
+  `betName`. A QuickBets entry or a last fill saved by this version can be
+  read by an older one, which skips the progressive lines.
+- **The status window** (View, `v`) shows every progressive bet, the player's
+  or not. A Run or Ratchet is a row of boxes: the amount, then a box for each
+  count up to the top tier. Counts below the lowest tier pay nothing but have
+  to be got through, so they share the amount box. The numbers that counted
+  fill the boxes in order, and a tier reached is in bold. The bets that take a
+  number (Place, DontPlace, Hardway and Easyway Run) are a table with a row
+  for each number and a column for each count; a filled circle is a count
+  reached, and the counts that pay nothing are dimmed. `$--` is an empty
+  amount. The amount field is two digits, which is why the default maximum
+  wager is $99; a wager over $99 shows as `99+`. `p` shows what every bet
+  pays at this table.
+- **Player area.** In the one-player view the right of the Field area is a
+  small box, "Progressive Bets" over the player's count ("0 bets", "1 bet",
+  "3 bets"). The count is read each time the window is drawn.
+- **Wager limit.** The status window's amount field is two digits, so the
+  wager maximum is held to $99. A table file that says more is cut to $99
+  when it is read.
+- **Results.** A decided progressive bet counts as a bet won or lost in the
+  player's and the table's statistics and in the last roll totals, like any
+  other bet. A win counts the profit and a loss counts the wager. The
+  statistics name the bets "PassLineRun", "PlaceRun6" and so on. A bet the
+  player took down with no tier reached is not a decision.
 - **Removal.** The player may remove a bet between rolls. Below the lowest
   tier, the wager is returned. At or above it, the tier achieved is paid
   (holding is never worse than removing there, so this is for convenience).
   **Exception:** once the point is on, a PassLine Run, DontPass Run or
   Ratchet that is below its lowest tier cannot be removed until the next
-  come-out roll (a Ratchet's cycle ends before that). See "Placement and
-  removal check".
+  come-out roll (a Ratchet's cycle ends before that). A removal that is
+  refused says why. See "Placement and removal check".
 - **Cap.** Each bet has a top tier. Reaching it pays the bet at once and it
   comes off the table.
 - **Table rules** set, for each bet: the minimum and maximum wager, the tiers
   offered, the payout of each tier, and a maximum win. A table may offer
   fewer tiers than the ones listed here.
-- **Saved with the player.** A progressive bet outlives a single roll, so its
-  count and wager are saved with the player.
+- **Not saved.** Like every other bet, progressive bets are not saved between
+  games. Nothing about them goes into a player's saved files, so the file
+  formats do not change.
 
 ### Run Bets
 
@@ -80,8 +121,8 @@ need a Pass Line or Don't Pass bet.
   the bet and paying the highest tier.
 - The come-out roll after each point is made or a seven-out is no action, as
   above.
-- If the bet is placed while a point is on, it waits and starts counting with
-  the next point.
+- The bet is placed on a come-out roll and starts counting with the first
+  point established after that.
 - **Tiers.** PassLine Run: 3 to 6 points, capped at 6. DontPass Run: 3 to 10
   points, capped at 10. A DontPass point is won much more often than a
   PassLine point, so its ladder is longer.
@@ -93,8 +134,9 @@ need a Pass Line or Don't Pass bet.
 #### 2. Natural Run and Craps Run
 
 Count consecutive come-out rolls of a kind. They are placed at any time, but
-only count come-out rolls, so a bet placed in the middle of a point cycle
-waits for the next come-out.
+only count come-out rolls, so a bet placed in the middle of a point cycle is
+on the table but unaffected until the next come-out roll, its first chance to
+count.
 
 - **Natural Run** adds 1 for each come-out roll of 7 or 11. Any other
   come-out roll (2, 3, 12 or a point number) ends the run.
@@ -106,42 +148,43 @@ waits for the next come-out.
 - **Tiers.** Natural Run: 1 to 4, capped at 4. Craps Run: 1 to 3, capped at 3.
   Tier 1 pays even money, 1 to 1.
 
-#### 3. Place Run and Don't Place Run
+#### 3. Place Run and DontPlace Run
 
 The player picks 4, 5, 6, 8, 9 or 10. Both are placed at any time. Whether
 they work on the come-out follows the table's rule for the ordinary bet
-(Place bets are off by default).
+(Place bets are off on the come-out by default, so these are too; DontPlace
+follows Place).
 
 - **Place Run** adds 1 each time the chosen number is rolled. A 7 ends it
   (a come-out 7 only if the bet works on the come-out).
-- **Don't Place Run** adds 1 for each roll of one of the other five point
+- **DontPlace Run** adds 1 for each roll of one of the other five point
   numbers. Repeats count. A 7 or the chosen number ends it.
 - Other numbers have no effect.
-- **Tiers.** Place Run: 1 to 4 hits, capped at 4, paid per number. Don't Place
+- **Tiers.** Place Run: 1 to 4 hits, capped at 4, paid per number. DontPlace
   Run: 6 to 9 hits, capped at 9, paid per number.
 
-#### 4. Hardway Run and Easy Run
+#### 4. Hardway Run and Easyway Run
 
 The player picks 4, 6, 8 or 10. Both are placed at any time. Whether they
 work on the come-out follows the table's rule for the ordinary Hardway bet
-(off by default).
+(hardways are on by default, so these are too; Easyway follows Hardway).
 
 - **Hardway Run** adds 1 each time the chosen number is rolled the hard way.
   A 7, or the chosen number rolled the easy way, ends it.
-- **Easy Run** adds 1 each time the chosen number is rolled the easy way. A
+- **Easyway Run** adds 1 each time the chosen number is rolled the easy way. A
   7, or the chosen number rolled the hard way, ends it.
-- **Tiers.** Hardway Run: 1 to 3 hits, capped at 3. Easy Run: 1 to 4 hits,
+- **Tiers.** Hardway Run: 1 to 3 hits, capped at 3. Easyway Run: 1 to 4 hits,
   capped at 4. Both are paid for 4 and 10 and for 6 and 8 separately.
 
-#### 5. Field Run and Don't Field Run
+#### 5. Field Run and DontField Run
 
 Placed at any time.
 
 - **Field Run** counts consecutive Field wins (2, 3, 4, 9, 10, 11, 12). The
   first roll that is not a Field win ends it.
-- **Don't Field Run** counts consecutive rolls of 5, 6, 7 or 8. The first
+- **DontField Run** counts consecutive rolls of 5, 6, 7 or 8. The first
   Field win ends it.
-- **Tiers.** Field Run: 3 to 7 wins, capped at 7. Don't Field Run: 3 to 10,
+- **Tiers.** Field Run: 3 to 7 wins, capped at 7. DontField Run: 3 to 10,
   capped at 10, since a Field loss is more likely than a win.
 
 ### Ratchet Bets
@@ -167,8 +210,9 @@ The Rainbow collection is the Point and Edge collections together.
 - A seven-out also ends the cycle.
 - When the cycle ends, the highest tier is paid. The bet then comes off the
   table.
-- **Placing.** The come-out roll is no action. The bet waits for a point. If
-  it is placed while a point is on, it waits for the next point.
+- **Placing.** Only on a come-out roll. The come-out roll is no action, and
+  the bet stays on the table and starts counting at the first point
+  established.
 - **Royal Cluster.** If every click was gained without any number of the
   collection being rolled twice, and the point was made last, the Royal
   Cluster payout replaces the top tier.
@@ -207,8 +251,8 @@ reseeds. That needs the pool saved with the table.
 
 Worked out for fair dice. Since come-out rolls are no action, every number
 here is the chance of reaching at least that tier, counted from the moment a
-point is established (or the bet placed, for bets that do not wait for a point). "1 in N" is the chance of the
-top tier or bonus.
+point is established (or the bet placed, for bets that count from the moment they are placed).
+"1 in N" is the chance of the top tier or bonus.
 
 | Bet | Tier chances |
 |---|---|
@@ -217,7 +261,7 @@ top tier or bonus.
 | Natural Run | 1: 22.2%, 2: 4.94%, 3: 1.10%, 4: 0.24% |
 | Craps Run | 1: 8.57%, 2: 0.74%, 3: 0.063% (1 in 1,588) |
 | Field Run | 3: 8.78%, 4: 3.90%, 5: 1.73%, 6: 0.77%, 7: 0.34% |
-| Don't Field Run | 3: 17.2%, 4: 9.5%, 5: 5.3%, 6: 2.9%, 7: 1.6%, 8: 0.91%, 9: 0.50%, 10: 0.28% |
+| DontField Run | 3: 17.2%, 4: 9.5%, 5: 5.3%, 6: 2.9%, 7: 1.6%, 8: 0.91%, 9: 0.50%, 10: 0.28% |
 | Rainbow Ratchet | 5 clicks 14.1%, 6: 7.3%, 7: 3.2%, 8: 1.1%, 9: 0.26%, 10: 0.032% (1 in 3,144). Royal Cluster 1 in 699,680 |
 | Point Ratchet | 3: 29.1%, 4: 14.2%, 5: 5.2%, 6: 1.0% (1 in 100). Royal Cluster 1 in 1,688 |
 | Edge Ratchet | 2: 21.7%, 3: 5.9%, 4: 1.1%, 5: 0.11% (1 in 922). Royal Cluster 1 in 2,795 |
@@ -230,7 +274,7 @@ top tier or bonus.
 | 5, 9 | 40.0% | 16.0% | 6.4% | 2.6% |
 | 4, 10 | 33.3% | 11.1% | 3.7% | 1.2% |
 
-**Don't Place Run** (rolls of the other point numbers before a 7 or the
+**DontPlace Run** (rolls of the other point numbers before a 7 or the
 chosen number)
 
 | Number | 6 hits | 7 hits | 8 hits | 9 hits |
@@ -239,9 +283,9 @@ chosen number)
 | 5, 9 | 8.8% | 5.9% | 3.9% | 2.6% |
 | 4, 10 | 11.8% | 8.2% | 5.8% | 4.0% |
 
-**Hardway Run and Easy Run**
+**Hardway Run and Easyway Run**
 
-| Number | Hardway: 1 hit | 2 hits | 3 hits | Easy: 1 hit | 2 hits | 3 hits | 4 hits |
+| Number | Hardway: 1 hit | 2 hits | 3 hits | Easyway: 1 hit | 2 hits | 3 hits | 4 hits |
 |---|---|---|---|---|---|---|---|
 | 6, 8 | 9.1% | 0.83% | 0.075% | 36.4% | 13.2% | 4.8% | 1.7% |
 | 4, 10 | 11.1% | 1.23% | 0.14% | 22.2% | 4.9% | 1.1% | 0.24% |
@@ -263,14 +307,14 @@ carry most of the return. A table can scale or replace any ladder.
 | PassLine Run | 3 pts: 4.7, 4 pts: 11, 5 pts: 29, 6 pts: 74; Royal Run: 710 |
 | DontPass Run | 3: 0.7, 4: 1.3, 5: 2.4, 6: 4.1, 7: 7, 8: 12, 9: 20, 10: 35; Royal Run (least paid once earned): 150 |
 
-**Natural Run, Craps Run, Field Run, Don't Field Run**
+**Natural Run, Craps Run, Field Run, DontField Run**
 
 | Bet | Tier payouts (to 1) |
 |---|---|
 | Natural Run | 1: 1, 2: 4.6, 3: 21, 4: 96 |
 | Craps Run | 1: 1, 2: 58, 3: 685 |
 | Field Run | 3: 3.1, 4: 7, 5: 16, 6: 38, 7: 81 |
-| Don't Field Run | 3: 1, 4: 2, 5: 3.7, 6: 6.8, 7: 12, 8: 23, 9: 40, 10: 74 |
+| DontField Run | 3: 1, 4: 2, 5: 3.7, 6: 6.8, 7: 12, 8: 23, 9: 40, 10: 74 |
 
 Natural Run and Craps Run tier 1 is fixed at 1 to 1, as specified; the other tiers carry the rest of the return.
 
@@ -282,7 +326,7 @@ Natural Run and Craps Run tier 1 is fixed at 1 to 1, as specified; the other tie
 | 5, 9 | 0.36 | 1.3 | 3.6 | 9.2 |
 | 4, 10 | 0.51 | 2 | 6.3 | 19 |
 
-**Don't Place Run** (hits)
+**DontPlace Run** (hits)
 
 | Number | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|
@@ -290,9 +334,9 @@ Natural Run and Craps Run tier 1 is fixed at 1 to 1, as specified; the other tie
 | 5, 9 | 4.9 | 7.3 | 11 | 18 |
 | 4, 10 | 3.4 | 5.2 | 7.8 | 12 |
 
-**Hardway Run** (hard hits) and **Easy Run** (easy hits)
+**Hardway Run** (hard hits) and **Easyway Run** (easy hits)
 
-| Number | Hardway 1 | 2 | 3 | Easy 1 | 2 | 3 | 4 |
+| Number | Hardway 1 | 2 | 3 | Easyway 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|---|---|
 | 6, 8 | 3.3 | 39.3 | 434 | 0.45 | 1.7 | 4.8 | 13 |
 | 4, 10 | 2.6 | 25 | 250 | 0.85 | 4.8 | 22 | 100 |
@@ -324,7 +368,7 @@ because the player can always remove the bet at once. A value above 1.0 is a
 player edge.
 
 Bets whose odds do not depend on the point (Natural, Craps, Place, Don't
-Place, Hardway, Easy, Field and Don't Field Runs) are safe as written: their
+Place, Hardway, Easyway, Field and DontField Runs) are safe as written: their
 value is exactly 1.0, so the best a perfect player can do is not to play.
 
 **PassLine Run, DontPass Run and the Ratchets are not safe as first
@@ -335,7 +379,7 @@ ones:
 | Bet | Return expected if held to the end, by point (4/10, 5/9, 6/8) | Best-play edge if placed on the come-out but removable anytime | Best-play edge if placed with the point known |
 |---|---|---|---|
 | PassLine Run | 82%, 97%, 109% | 3.9% | 9.3% |
-| DontPass Run | 111%, 99%, 90% | 2.8% | 11.0% |
+| DontPass Run | 112%, 99%, 89% | 3.1% | 12.5% |
 | Rainbow Ratchet | 131%, 100%, 78% | 7.8% | 31.1% |
 | Point Ratchet | 114%, 100%, 88% | 3.6% | 14.3% |
 | Edge Ratchet | 105%, 100%, 93% | 1.3% | 5.1% |
@@ -349,14 +393,20 @@ the middle column.
 **The rules above close both holes**, and the check confirms it: with them,
 the value of every bet is exactly 1.0, so there is no way to beat the house.
 
-1. These bets start counting at the next point established, so a player never
-   chooses to start on a known point.
+1. These bets can be placed only on a come-out roll, and they start counting
+   at the next point established, so a player never chooses to start on a
+   known point.
 2. Once the point is on, they cannot be removed below the lowest tier. They
-   can be removed on the come-out roll, and while waiting for a point.
+   can be removed on any come-out roll, including before the first point is
+   established.
 
 A per-point payout ladder would be an alternative that also allows starting
 on a known point, but it needs a ladder for each point group and does not
 cover PassLine Run and DontPass Run, whose later points are unknown.
+
+The check is a unit test (see Implementation notes). It exercises the same
+engine the game uses, so a change to a ladder or a rule that opens a hole fails
+the build.
 
 
 ### Names
@@ -368,7 +418,12 @@ cover PassLine Run and DontPass Run, whose later points are unknown.
 | Royal Cluster | Ratchet bonus: no number rolled twice |
 | Jackpot | the Rainbow Ratchet's Royal Cluster |
 | Natural Run, Craps Run | 7/11 and 2/3 on come-out rolls (formerly Comeout and No-Comeout) |
-| Don't Place Run, Easy Run, Don't Field Run | formerly No-Place, No-Hardway, No-Field |
+| DontPlace Run, Easyway Run, DontField Run | formerly No-Place, No-Hardway, No-Field |
+
+Names are written without spaces or apostrophes, in the menu, the windows, the
+documentation, the YAML and the code: PassLine Run, DontPass Run, Natural Run,
+Craps Run, Field Run, DontField Run, Place Run, DontPlace Run, Hardway Run,
+Easyway Run, Point Ratchet, Edge Ratchet and Rainbow Ratchet.
 
 ### Implementation notes
 
@@ -380,8 +435,46 @@ cover PassLine Run and DontPass Run, whose later points are unknown.
   `formatVersion` change.
 - The payout tables, and the placement and removal check, were produced by a
   short exact calculation over the states of each bet (hits so far, point on,
-  numbers clicked). The same calculation should become a unit test, to run
-  whenever a ladder or a rule changes: every bet's best-play value must be 1.0.
-- Table rules also need the come-out setting for Place, Don't Place, Hardway
-  and Easy Runs, and the Royal multiple.
+  numbers clicked). The same calculation is a unit test that drives the real
+  engine through every roll, and runs whenever a ladder or a rule changes:
+  every bet's best-play value must be 1.0, and every ladder must return its
+  1.5% house edge to a player who holds to the end, within 0.03%.
+- Payouts are stored as hundredths of a wager ("4.7 to 1" is 470), so tier
+  payouts are exact and the engine uses no floating point to settle a bet.
+- The engine is a pure state machine in lib-craps. It knows the wager only as
+  a number it hands back, and takes the dice, the point before the roll and
+  whether the Place, DontPlace, Hardway and Easyway Runs work on the come-out.
+  The table, bank and player code settle the money.
+- Table rules take an optional `progressive:` key. Every field is optional and
+  a table without the key gets the defaults shown:
+
+  ```yaml
+  progressive:
+    minimum: 5           # wager limits for every progressive bet
+    maximum: 99
+    increment: 1
+    worksOnComeOut:      # count come-out rolls? (defaults shown)
+      PlaceRun: false
+      DontPlaceRun: false
+      HardwayRun: true
+      EasywayRun: true
+    ladders:             # replaces the standard ladder (default: none)
+      NaturalRun:        # or a kind and number, "PlaceRun6", for that number
+        tiers:
+          - { count: 1, centi: 100 }   # hundredths of the wager: 100 = 1 to 1
+          - { count: 4, centi: 9600 }
+        royal: 0         # Royal Run, Royal Cluster or Jackpot, if the bet has one
+  ```
+
+- Winnings are paid in whole dollars, rounded down, so rounding never favors
+  the player. It does favor the house on small wagers. Measured over every
+  bet and number with the standard ladders, the house edge for a player who
+  holds to the end is at least 1.5% at every wager, and at most about 6% at
+  $5, 4% at $7 to $10 and 3% at $15. The Place, Hardway and Easyway Runs
+  (small low tiers) are the ones that suffer; the Runs with big first tiers
+  stay near 1.5%. Rounding to the nearest dollar instead would let a player
+  who picks his wager size beat the house (by up to 9% at $1), so it is not
+  used. That is also why the default minimum is $5 and not $1: at $1 the
+  house edge ranges up to 23%. A table may raise the minimum to cut the edge
+  further, or lower it knowing what it costs.
 - A release that adds these bets would be a minor version.

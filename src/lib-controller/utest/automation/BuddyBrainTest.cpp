@@ -86,6 +86,38 @@ TEST_CASE("resolveAmount: units, dollars, limits")
 
 //----------------------------------------------------------------
 
+TEST_CASE("decide: a plan can place a progressive bet")
+{
+    UnitBet run;
+    run.progressive = Craps::ProgressiveKind::PassLineRun;
+    run.units       = 2;
+    UnitBet place;
+    place.progressive = Craps::ProgressiveKind::PlaceRun;
+    place.pivot       = 6;
+    place.dollars     = 500;                   // held to the maximum
+    UnitPlan plan{"P", {run, place}};
+    Strategy s = oneRule(Trigger::ComeOut, plan);
+
+    BuddyContext c = context(Trigger::ComeOut);
+    c.progressiveLimitsFor = [](Craps::ProgressiveKind, unsigned)
+    {
+        Craps::BetAmountLimits l;
+        l.minimum = 5; l.maximum = 99; l.increment = 1;
+        return l;
+    };
+    AutoOdds ao;
+    BuddyRng rng(1);
+    auto d = decide(s, ao, c, rng);
+    REQUIRE(d.specs.size() == 2);
+    CHECK(d.specs[0].isProgressive());
+    CHECK(d.specs[0].progressive == Craps::ProgressiveKind::PassLineRun);
+    CHECK(d.specs[0].amount == 10);            // 2 units of the $5 minimum
+    CHECK(d.specs[1].pivot == 6);
+    CHECK(d.specs[1].amount == 99);
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("decide: not playing does nothing")
 {
     UnitPlan plan{"P", {unitBet(BetName::PassLine, 1)}};

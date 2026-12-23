@@ -82,19 +82,19 @@ TEST_CASE("StatsNavigator pages wrap and match the kind")
 {
     StatsNavigator nav;
     nav.open(StatsKind::Table, subjects(1), 0);
-    CHECK(nav.numPages() == 9);
+    CHECK(nav.numPages() == 10);
 
     nav.prevPage();
-    CHECK(nav.pageIndex() == 8);
+    CHECK(nav.pageIndex() == 9);
     CHECK(nav.page().name == "Roll History");
     nav.nextPage();
     CHECK(nav.pageIndex() == 0);
     CHECK(nav.page().name == "Overview");
 
     nav.open(StatsKind::Player, subjects(1), 0);
-    CHECK(nav.numPages() == 6);
+    CHECK(nav.numPages() == 7);
     nav.prevPage();
-    CHECK(nav.pageIndex() == 5);
+    CHECK(nav.pageIndex() == 6);
 }
 
 TEST_CASE("StatsNavigator toggleView alternates and survives open")

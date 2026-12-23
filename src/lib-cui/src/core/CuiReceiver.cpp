@@ -32,6 +32,18 @@ CuiReceiver::CuiReceiver()
             this->onRspMakeBet(ev);
         });
 
+    Gen::EventManager::instance().subscribe<Ctrl::RspMakeProgressiveBet>(
+        [this](const Ctrl::RspMakeProgressiveBet& ev)
+        {
+            this->onRspMakeProgressiveBet(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::RspRemoveProgressiveBet>(
+        [this](const Ctrl::RspRemoveProgressiveBet& ev)
+        {
+            this->onRspRemoveProgressiveBet(ev);
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::RspOddsBet>(
         [this](const Ctrl::RspOddsBet& ev)
         {
@@ -494,6 +506,27 @@ void
 CuiReceiver::onAutoOddsApplied(const Ctrl::UslAutoOddsApplied& ev) const
 {
     LOG_TRACE("CuiReceiver::onAutoOddsApplied()");
+    WorkOrderEvent wo{.event = ev};
+    CuiThread::instance().enqueueWork(std::move(wo));
+}
+
+//----------------------------------------------------------------
+
+void
+CuiReceiver::onRspMakeProgressiveBet(const Ctrl::RspMakeProgressiveBet& ev) const
+{
+    LOG_TRACE("CuiReceiver::onRspMakeProgressiveBet()");
+    WorkOrderEvent wo{.event = ev};
+    CuiThread::instance().enqueueWork(std::move(wo));
+}
+
+//----------------------------------------------------------------
+
+void
+CuiReceiver::onRspRemoveProgressiveBet(
+    const Ctrl::RspRemoveProgressiveBet& ev) const
+{
+    LOG_TRACE("CuiReceiver::onRspRemoveProgressiveBet()");
     WorkOrderEvent wo{.event = ev};
     CuiThread::instance().enqueueWork(std::move(wo));
 }

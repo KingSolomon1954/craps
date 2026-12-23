@@ -14,6 +14,13 @@ add_executable(craps-ut
     CrapsTableTest.cpp
     EnumBetNameTest.cpp
     PlayerTest.cpp
+    ProgressiveBetTest.cpp
+    ProgressiveBetsTest.cpp
+    ProgressiveLadderTest.cpp
+    ProgressiveMessagesTest.cpp
+    ProgressiveOddsTest.cpp
+    ProgressiveRulesTest.cpp
+    ProgressiveTableTest.cpp
     RepeatersTest.cpp
     RollStatsTest.cpp
     SessionHistoryTest.cpp

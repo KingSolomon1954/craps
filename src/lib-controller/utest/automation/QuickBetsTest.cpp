@@ -408,3 +408,67 @@ TEST_CASE("QuickBets:removeBet and removeEntry")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("QuickBets:progressive bets")
+{
+    using Craps::ProgressiveKind;
+    BetSpec pr;
+    pr.progressive = ProgressiveKind::PlaceRun;
+    pr.pivot       = 6;
+    pr.amount      = 20;
+    BetSpec nr;
+    nr.progressive = ProgressiveKind::NaturalRun;
+    nr.amount      = 10;
+
+    SUBCASE("a plan can hold them with ordinary bets")
+    {
+        QuickBets q;
+        REQUIRE(q.set(plan("Mix", {spec(BetName::Field, 0, 5), pr, nr})));
+        REQUIRE(q.plans()[0].specs.size() == 3);
+        CHECK(q.plans()[0].specs[1].isProgressive());
+        CHECK(Ctrl::describe(q.plans()[0].specs[1]) == "Place Run 6 $20");
+        CHECK(Ctrl::describe(q.plans()[0].specs[2]) == "Natural Run $10");
+    }
+    SUBCASE("a bad number or odds on one is refused")
+    {
+        BetSpec bad = pr;
+        bad.pivot = 7;
+        CHECK_FALSE(QuickBets::checkSpec(bad).empty());
+        bad = nr;
+        bad.isOdds = true;
+        CHECK_FALSE(QuickBets::checkSpec(bad).empty());
+        CHECK(QuickBets::checkSpec(pr).empty());
+    }
+    SUBCASE("the same progressive bet again replaces its amount")
+    {
+        QuickBets q;
+        REQUIRE(q.create("Mix", pr).empty());
+        BetSpec more = pr;
+        more.amount = 40;
+        bool replaced = false;
+        CHECK(q.addBet("Mix", more, replaced).empty());
+        CHECK(replaced);
+        REQUIRE(q.plans()[0].specs.size() == 1);
+        CHECK(q.plans()[0].specs[0].amount == 40u);
+
+        // Not the same as the ordinary bet with that pivot
+        CHECK(q.addBet("Mix", spec(BetName::Place, 6, 24), replaced).empty());
+        CHECK_FALSE(replaced);
+        CHECK(q.plans()[0].specs.size() == 2);
+    }
+    SUBCASE("YAML round trip")
+    {
+        QuickBets src;
+        REQUIRE(src.set(plan("Mix", {spec(BetName::Field, 0, 5), pr, nr})));
+        QuickBets dst;
+        dst.fromYAML(src.toYAML());
+        REQUIRE(dst.plans().size() == 1);
+        REQUIRE(dst.plans()[0].specs.size() == 3);
+        CHECK(dst.plans()[0].specs[1].progressive == ProgressiveKind::PlaceRun);
+        CHECK(dst.plans()[0].specs[1].pivot == 6u);
+        CHECK(dst.plans()[0].specs[2].progressive == ProgressiveKind::NaturalRun);
+        CHECK(dst.plans()[0].specs[0].betName == BetName::Field);
+    }
+}

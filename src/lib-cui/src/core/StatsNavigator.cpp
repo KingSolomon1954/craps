@@ -22,7 +22,8 @@ StatsNavigator::pages(StatsKind kind)
         {"Line Bets",                "Line Bets"},
         {"Proposition And Hardways", "Props/Hard"},
         {"Bets",                     "Bets"},
-        {"Bank And Sessions",        "Bank/Sessions"},
+        {"Progressive",              "Prog"},
+        {"Bank And Sessions",        "Bank"},
         {"Roll History",             "History"},
     };
     static const std::vector<StatsPageInfo> playerPages = {
@@ -30,6 +31,7 @@ StatsNavigator::pages(StatsKind kind)
         {"Line Bets",                "Line Bets"},
         {"Proposition And Hardways", "Props/Hard"},
         {"Bets",                     "Bets"},
+        {"Progressive",              "Progressive"},
         {"Repeaters",                "Repeaters"},
         {"Bank And Sessions",        "Bank/Sessions"},
     };

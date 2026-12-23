@@ -231,6 +231,14 @@ WindowPlayerArea::onBetRemoved(const Craps::PlayerId& playerId,
 //----------------------------------------------------------------
 
 void
+WindowPlayerArea::onPlayerBetsChanged(const Craps::PlayerId& playerId)
+{
+    onePlayerView_.onPlayerBetsChanged(playerId);
+}
+
+//----------------------------------------------------------------
+
+void
 WindowPlayerArea::onResolveBetsEnd()
 {
     allPlayersView_.onResolveBetsEnd();

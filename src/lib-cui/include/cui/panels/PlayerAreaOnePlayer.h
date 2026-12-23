@@ -60,6 +60,9 @@ public:
     void onResolveBetsEnd();
     void onBetRemoved(const Craps::PlayerId& playerId, Craps::BetId betId);
 
+    /// The player's progressive bets changed. Learn the count again.
+    void onPlayerBetsChanged(const Craps::PlayerId& playerId);
+
     void rebuild();
     void onPlayerJoinedTable(const Craps::PlayerId& playerId);
     void onPlayerLeftTable  (const Craps::PlayerId& playerId);
@@ -93,6 +96,10 @@ private:
         static constexpr int fieldLabelRow   = 13;   // "Field"
         static constexpr int fieldNumbersRow = 14;   // name + 2 3 4 9 ...
         static constexpr int fieldBetRow     = 15;
+
+        // The Progressive Bets box takes the right of the Field area
+        static constexpr int colProgressive = 48;   // its left side
+        static constexpr int progressiveWidth = 19; // inside, to the border
 
         static constexpr int betLabelWidth  = 8;
         static constexpr int betAmountWidth = 8;
@@ -229,6 +236,9 @@ private:
     int winHeight_   = 0;
     int winWidth_    = 0;
     int playerIndex_ = 0;
+    // Learned when the events are shown, not each time the window is drawn,
+    // so a roll's results are not given away before the dice land.
+    unsigned progressiveCount_ = 0;
     std::vector<Player> players_;
 
 private:
@@ -237,6 +247,9 @@ private:
     std::size_t removePlayer(const Craps::PlayerId& id);
     void drawName();
     void drawLabels();
+    void drawProgressive();
+    unsigned readProgressiveCount() const;
+    void refreshProgressiveCount() { progressiveCount_ = readProgressiveCount(); }
     void drawBets();
     void drawOneBet(const Bet& b);
     BetLook& lookOf(const Bet& b) { return looks_[&b - bets_.data()]; }

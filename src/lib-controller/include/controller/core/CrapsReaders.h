@@ -23,6 +23,7 @@
 #include <controller/automation/BetSpec.h>
 #include <controller/automation/LastFill.h>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveBets.h>
 #include <craps/CrapsTypes.h>
 #include <craps/TableRules.h>
 #include <craps/SessionHistory.h>
@@ -44,6 +45,44 @@ class CrapsReaders
 {
 public:
     CrapsReaders() = delete;  // Pure static class, no instantiation
+
+    // Progressive bets
+    struct ProgressiveBetInfo
+    {
+        unsigned                id        = 0;
+        Craps::ProgressiveKind  kind      = Craps::ProgressiveKind::Invalid;
+        unsigned                number    = 0;
+        Gen::Money              wager     = 0;
+        unsigned                count     = 0;      ///< Hits or clicks so far
+        std::vector<unsigned>   hits;               ///< The numbers that counted, in order
+        bool                    removable = false;  ///< Allowed now
+        bool                    paying    = false;  ///< Has reached a tier
+        unsigned                centiNow  = 0;      ///< Hundredths paid now
+        bool                    hasNext   = false;  ///< A higher tier exists
+        unsigned                nextCount = 0;
+        unsigned                nextCenti = 0;
+        bool                    royalAlive = false; ///< Royal still possible
+        unsigned                royalCenti = 0;     ///< 0 if the bet has none
+    };
+    /// The player's progressive bets, oldest first
+    static Gen::ReturnCode readProgressiveBets(
+        const Craps::PlayerId& playerId,
+        std::vector<ProgressiveBetInfo>& bets,
+        Gen::ErrorPass& ep);
+    /// The point on the active table, 0 on a come-out roll
+    static unsigned readProgressivePoint();
+    /// Where the wager prompt starts: the bet's own wager if it can still be
+    /// changed, else the last fill, else 0
+    static Gen::Money readProgressivePrefill(
+        const Craps::PlayerId& playerId,
+        Craps::ProgressiveKind kind,
+        unsigned number);
+    /// Why the bet cannot be placed now, or empty if it can. The wager is
+    /// not checked, because it is not known yet.
+    static std::string readProgressiveCheck(
+        const Craps::PlayerId& playerId,
+        Craps::ProgressiveKind kind,
+        unsigned number);
 
     // Player related
     static Gen::ReturnCode readPlayerHaveBet(

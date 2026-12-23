@@ -202,6 +202,31 @@ WindowAnimation::onTableSwitched()
     Gen::TimerManager::instance().cancelTimer(timerId_);
     lastRoll_ = DiceRoll{};
     state_    = AnimationState::ZeroRoll;
+    point_    = 0;
+}
+
+//----------------------------------------------------------------
+
+void
+WindowAnimation::onPointEstablished(unsigned point)
+{
+    point_ = point;
+}
+
+//----------------------------------------------------------------
+
+void
+WindowAnimation::onSevenOut()
+{
+    point_ = 0;
+}
+
+//----------------------------------------------------------------
+
+void
+WindowAnimation::onPassLineWinner()
+{
+    point_ = 0;
 }
 
 //----------------------------------------------------------------
@@ -365,7 +390,32 @@ WindowAnimation::drawZeroRoll()
     // Initial state. There's no dice to show.
     drawShowingShooter();
     drawBanner();
+    drawComingOut();
     drawCountdown();
+}
+
+//----------------------------------------------------------------
+//
+// "Coming Out" in the middle of the space above the dice, one blank row above
+// the countdown, while the next
+// roll is a come-out roll. It is not drawn while the dice are rolling, and
+// it follows the point as the roll's results are shown, so it does not
+// give the roll away.
+//
+void
+WindowAnimation::drawComingOut()
+{
+    if (point_ != 0) return;
+
+    const std::string text = "Coming Out";
+    const int row = std::max(0, LandingY / 2 - 2);
+    const int col = std::max(0, (Layout::animationWidth -
+                                 static_cast<int>(text.size())) / 2);
+    const attr_t attrs = A_BOLD |
+        COLOR_PAIR(ColorManager::instance().pair(Color::Point));
+    wattron(pWin_, attrs);
+    mvwaddstr(pWin_, row, col, text.c_str());
+    wattroff(pWin_, attrs);
 }
 
 //----------------------------------------------------------------
@@ -442,6 +492,7 @@ WindowAnimation::drawShowingRoll()
 {
     drawShowingShooter();
     drawBanner();
+    drawComingOut();
     drawCountdown();
     drawDie(LandingY, Die1X, lastRoll_.d1);
     drawDie(LandingY, Die2X, lastRoll_.d2);

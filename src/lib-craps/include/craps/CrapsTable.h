@@ -13,6 +13,7 @@
 #include <craps/RecordWatch.h>
 #include <craps/Dice.h>
 #include <craps/LastRollStats.h>
+#include <craps/ProgressiveBets.h>
 #include <craps/TableConfig.h>
 #include <craps/TableRules.h>
 #include <craps/TableStats.h>
@@ -211,6 +212,13 @@ private:
     Gen::Money placementCommission(const CrapsBet& bet, Gen::Money contractAmount) const;
     void collectPlacementCommission(CrapsBet& bet, Gen::Money amount);
     void refundPlacementCommission(CrapsBet& bet);
+    // Progressive bets. The house takes losing wagers and pays winnings.
+    /// Players' progressive bets changed: tells the displays
+    void progressiveBetsChanged() const;
+    // duringRoll: decided by a roll, not taken down by the player.
+    void settleProgressiveWithHouse(const ProgressiveOutcome& outcome,
+                                    bool duringRoll = true);
+    void settleProgressiveBets();
 
     bool betAllowed(CrapsBet& bet, Gen::ErrorPass& ep) const;
     void throwDice();

@@ -6,6 +6,8 @@
 
 #include <cui/menus/MenuNavBarViews.h>
 #include <cui/menus/MenuBetting.h>
+#include <cui/dialogs/DialogDeepRollHistory.h>
+#include <cui/dialogs/DialogProgressiveBets.h>
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/managers/SurfaceManager.h>
 #include <cui/core/CuiUtils.h>
@@ -40,15 +42,17 @@ MenuNavBarViews::instance()
 // Later, multiple calls to draw() just transfers the already
 // filled window.
 //
-// 0  ┌─────────────────────┐
-// 1  │ View Menu           │
-// 2  ├─────────────────────┤
-// 3  │ [a] All Players     │
-// 4  │ [o] One Player      │
-// 4  │ [n] Next Player     │
-// 5  │ [p] Previous Player │
-// 6  │ [. or esc] Back     │
-// 7  └─────────────────────┘
+// 0   ┌───────────────────────────┐
+// 1   │ View Menu                 │
+// 2   ├───────────────────────────┤
+// 3   │ [a] All Players           │
+// 4   │ [o] One Player            │
+// 5   │ [n] Next Player           │
+// 6   │ [p] Previous Player       │
+// 7   │ [v] Show Progressive Bets │
+// 8   │ [d] Deep Roll History     │
+// 9   │ [. or esc] Back           │
+// 10  └───────────────────────────┘
 //
 void
 MenuNavBarViews::fillWindow()
@@ -68,7 +72,9 @@ MenuNavBarViews::fillWindow()
     mvwaddstr(pWin_, 4, 2, "[o] One Player");
     mvwaddstr(pWin_, 5, 2, "[n] Next Player");
     mvwaddstr(pWin_, 6, 2, "[p] Previous Player");
-    mvwaddstr(pWin_, 7, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 7, 2, "[v] Show Progressive Bets");
+    mvwaddstr(pWin_, 8, 2, "[d] Deep Roll History");
+    mvwaddstr(pWin_, 9, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -127,6 +133,8 @@ MenuNavBarViews::handleKey(int ch)
     case 'o': onePlayer();     break;
     case 'n': nextPlayer();    break;
     case 'p': prevPlayer();    break;
+    case 'v': showProgressive();      break;
+    case 'd': showDeepRollHistory();  break;
     case '.':
     case 27 : back();          break;
     default : handled = false; break;
@@ -168,6 +176,28 @@ MenuNavBarViews::prevPlayer()
 {
     WindowPlayerArea::instance().prevPlayer();
     SurfaceManager::instance().popSurface();
+}
+
+//----------------------------------------------------------------
+
+// The dialogs open over the table. The View menu closes first, so that
+// closing the dialog goes back to the table.
+//
+void
+MenuNavBarViews::showProgressive()
+{
+    SurfaceManager::instance().popSurface();
+    DialogProgressiveBets::instance().show(
+        DialogProgressiveBets::Page::MyBets);
+}
+
+//----------------------------------------------------------------
+
+void
+MenuNavBarViews::showDeepRollHistory()
+{
+    SurfaceManager::instance().popSurface();
+    DialogDeepRollHistory::instance().show();
 }
 
 //----------------------------------------------------------------

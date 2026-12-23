@@ -48,6 +48,18 @@ EventHandler::EventHandler()
             this->onReqRemoveBet(ev);
         });
 
+    Gen::EventManager::instance().subscribe<Ctrl::ReqMakeProgressiveBet>(
+        [this](const Ctrl::ReqMakeProgressiveBet& ev)
+        {
+            this->onReqMakeProgressiveBet(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqRemoveProgressiveBet>(
+        [this](const Ctrl::ReqRemoveProgressiveBet& ev)
+        {
+            this->onReqRemoveProgressiveBet(ev);
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::ReqApplyQuickBets>(
         [this](const Ctrl::ReqApplyQuickBets& ev)
         {
@@ -365,6 +377,116 @@ EventHandler::onReqRemoveBet(const Ctrl::ReqRemoveBet& ev) const
                     std::make_unique<UndoBetRemoved>(betPtr),
                     ev.undoJoinsPrevious);
             }
+        }
+    }
+    Gen::EventManager::instance().publish(rsp);
+}
+
+//----------------------------------------------------------------
+//
+// Progressive bets. A bet that has not been through a roll can be changed,
+// and so its changes are undoable. After its first roll it is fixed.
+//
+void
+EventHandler::onReqMakeProgressiveBet(
+    const Ctrl::ReqMakeProgressiveBet& ev) const
+{
+    const std::string fname("EventHandler::onReqMakeProgressiveBet(): ");
+    LOG_TRACE("Entered " + fname);
+
+    Ctrl::RspMakeProgressiveBet rsp;
+    rsp.correlationId = ev.correlationId;
+    rsp.playerId      = ev.playerId;
+
+    Gen::ErrorPass ep;
+    Craps::Player* pPlayer = Gbl::pPlayerMgr->getPlayer(ev.playerId, ep);
+    if (pPlayer == nullptr)
+    {
+        ep.prepend(fname);
+        LOG_ERROR(fname + " Error" + ep.fullDesc());
+        rsp.error = std::move(ep);
+    }
+    else
+    {
+        // The same bet again, before it was rolled, replaces its wager
+        const auto* have = pPlayer->getProgressiveBets().find(ev.kind, ev.number);
+        const bool adds = have != nullptr && !have->rolled;
+        const Gen::Money before = adds ? have->wager : 0;
+
+        auto result = pPlayer->makeProgressiveBet(ev.kind, ev.number, ev.wager);
+        if (!result)
+        {
+            rsp.error = std::move(result).error();
+        }
+        else
+        {
+            rsp.accepted      = true;
+            rsp.progressiveId = result.value();
+            if (PlayerPrefs* prefs = Gbl::pPlayerMgr->getPrefs(ev.playerId))
+            {
+                LastFill::LastFillEntry lfe;
+                lfe.progressive = ev.kind;
+                lfe.pivot       = ev.number;
+                lfe.amount      = ev.wager;
+                prefs->lastFill().setLastFill(lfe);
+            }
+            if (adds && before == ev.wager)
+                ;       // Nothing changed, nothing to undo
+            else if (adds)
+                UndoManager::instance().push(ev.playerId,
+                    std::make_unique<UndoProgressiveModified>(
+                        *pPlayer, ev.kind, ev.number, before));
+            else
+                UndoManager::instance().push(ev.playerId,
+                    std::make_unique<UndoProgressiveAdded>(
+                        *pPlayer, ev.kind, ev.number, ev.wager));
+        }
+    }
+    Gen::EventManager::instance().publish(rsp);
+}
+
+//----------------------------------------------------------------
+
+void
+EventHandler::onReqRemoveProgressiveBet(
+    const Ctrl::ReqRemoveProgressiveBet& ev) const
+{
+    const std::string fname("EventHandler::onReqRemoveProgressiveBet(): ");
+    LOG_TRACE("Entered " + fname);
+
+    Ctrl::RspRemoveProgressiveBet rsp;
+    rsp.correlationId = ev.correlationId;
+    rsp.playerId      = ev.playerId;
+    rsp.progressiveId = ev.progressiveId;
+
+    Gen::ErrorPass ep;
+    Craps::Player* pPlayer = Gbl::pPlayerMgr->getPlayer(ev.playerId, ep);
+    if (pPlayer == nullptr)
+    {
+        ep.prepend(fname);
+        LOG_ERROR(fname + " Error" + ep.fullDesc());
+        rsp.error = std::move(ep);
+    }
+    else
+    {
+        // Only a bet that has not been rolled can be put back
+        const auto* have = pPlayer->getProgressiveBets().find(ev.progressiveId);
+        const bool undoable = have != nullptr && !have->rolled;
+
+        auto result = pPlayer->removeProgressiveBet(ev.progressiveId);
+        if (!result)
+        {
+            rsp.error = std::move(result).error();
+        }
+        else
+        {
+            rsp.accepted = true;
+            rsp.returned = result.value().returned;
+            if (undoable)
+                UndoManager::instance().push(ev.playerId,
+                    std::make_unique<UndoProgressiveRemoved>(
+                        *pPlayer, result.value().kind, result.value().number,
+                        result.value().wager));
         }
     }
     Gen::EventManager::instance().publish(rsp);

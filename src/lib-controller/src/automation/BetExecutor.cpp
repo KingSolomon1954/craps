@@ -9,6 +9,7 @@
 #include <controller/core/UndoBet.h>
 #include <controller/core/UndoManager.h>
 #include <craps/Player.h>
+#include <craps/ProgressiveMessages.h>
 #include <algorithm>
 #include <memory>
 
@@ -77,10 +78,13 @@ BetExecutor::apply(Craps::Player& player,
     UndoManager& undo = UndoManager::instance();
     const Craps::PlayerId playerId = player.getPlayerId();
 
-    // Contract bets first so that odds have something to sit on
+    // Contract bets first so that odds have something to sit on. Progressive
+    // bets come last.
     std::vector<BetSpec> ordered(specs);
     std::stable_partition(ordered.begin(), ordered.end(),
-        [](const BetSpec& s) { return !s.isOdds; });
+        [](const BetSpec& s) { return !s.isOdds && !s.isProgressive(); });
+    std::stable_partition(ordered.begin(), ordered.end(),
+        [](const BetSpec& s) { return !s.isProgressive(); });
 
     bool pushedAny = false;     // Later changes join the first one's step
 
@@ -95,6 +99,16 @@ BetExecutor::apply(Craps::Player& player,
         lastFill->setLastFill(lfe);
     };
 
+    auto rememberProgressive = [&](const BetSpec& spec)
+    {
+        if (lastFill == nullptr) return;
+        LastFill::LastFillEntry lfe;
+        lfe.progressive = spec.progressive;
+        lfe.pivot       = spec.pivot;
+        lfe.amount      = spec.amount;
+        lastFill->setLastFill(lfe);
+    };
+
     auto record = [&](std::unique_ptr<UndoBet> step)
     {
         undo.push(playerId, std::move(step), pushedAny);
@@ -106,14 +120,47 @@ BetExecutor::apply(Craps::Player& player,
         Outcome out;
         out.spec = spec;
 
-        if (spec.betName == BetName::Invalid || spec.amount == 0)
+        if ((spec.betName == BetName::Invalid && !spec.isProgressive()) ||
+            spec.amount == 0)
         {
             out.reason = "Not a usable bet.";
             result.outcomes.push_back(std::move(out));
             continue;
         }
 
-        if (!spec.isOdds)
+        if (spec.isProgressive())
+        {
+            // A bet not yet rolled has its wager replaced, as with any bet
+            const auto* have =
+                player.getProgressiveBets().find(spec.progressive, spec.pivot);
+            const bool replaces = have != nullptr && !have->rolled;
+            const Gen::Money before = replaces ? have->wager : 0;
+
+            if (replaces && before == spec.amount)
+            {
+                out.status = Status::AlreadyInPlace;
+            }
+            else if (auto r = player.makeProgressiveBet(
+                         spec.progressive, spec.pivot, spec.amount); !r)
+            {
+                out.reason = r.error().description();
+            }
+            else if (replaces)
+            {
+                out.status = Status::Changed;
+                record(std::make_unique<UndoProgressiveModified>(
+                    player, spec.progressive, spec.pivot, before));
+                rememberProgressive(spec);
+            }
+            else
+            {
+                out.status = Status::Placed;
+                record(std::make_unique<UndoProgressiveAdded>(
+                    player, spec.progressive, spec.pivot, spec.amount));
+                rememberProgressive(spec);
+            }
+        }
+        else if (!spec.isOdds)
         {
             // Remember how an existing bet was before it changes
             std::unique_ptr<UndoBet> undoChange;

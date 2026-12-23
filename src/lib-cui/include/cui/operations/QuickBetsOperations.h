@@ -57,9 +57,16 @@ protected:
 /// to. A new entry asks for a name.  Afterwards the player is back at
 /// DialogBetAmount, with a notice saying what happened, so the bet can
 /// still be placed.
+///
+/// With a BetSpec given, that bet is saved instead of the one in
+/// CarrierBet. A progressive bet is saved this way.
 class SaveToQuickBetsOperation : public EditQuickBetsOperation
 {
 public:
+    SaveToQuickBetsOperation() = default;
+    explicit SaveToQuickBetsOperation(const Ctrl::BetSpec& spec)
+        : spec_(spec), preset_(true) {}
+
     void start() override;
     void onQuickBetsChoice(bool accepted, std::size_t index) override;
     void onText(bool accepted, const std::string& text) override;
@@ -70,6 +77,7 @@ private:
     void send(Ctrl::ReqEditQuickBets::Action action, const std::string& name);
 
     Ctrl::BetSpec            spec_;     // The bet being saved
+    bool                     preset_ = false;   // spec_ was given
     std::vector<std::string> names_;    // The entries the dialog offered
 };
 

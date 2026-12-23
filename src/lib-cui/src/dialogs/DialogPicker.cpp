@@ -52,6 +52,18 @@ DialogPicker::hint() const
         return ShowHint;
     }
 
+    if (hasKeys())
+    {
+        std::string keys;
+        for (const auto& item : items_)
+        {
+            if (item.key == 0) continue;
+            if (!keys.empty()) keys += ' ';
+            keys += item.key;
+        }
+        return "Up/Down, Enter or " + keys + ". [. or esc] Back";
+    }
+
     const std::size_t keys = std::min(items_.size(), MaxKeys);
     std::string letters(1, 'a');
     if (keys > 1)
@@ -60,6 +72,15 @@ DialogPicker::hint() const
         letters += static_cast<char>('a' + keys - 1);
     }
     return "Up/Down, Enter or " + letters + ". [. or esc] Back";
+}
+
+//----------------------------------------------------------------
+
+bool
+DialogPicker::hasKeys() const
+{
+    return std::any_of(items_.begin(), items_.end(),
+                       [](const Item& i) { return i.key != 0; });
 }
 
 //----------------------------------------------------------------
@@ -204,9 +225,14 @@ DialogPicker::drawItems()
         std::string text;
         if (mode_ == Mode::Pick)
         {
-            text = (idx < MaxKeys)
-                 ? "[" + std::string(1, static_cast<char>('a' + idx)) + "] "
-                 : "    ";
+            if (hasKeys())
+                text = item.key != 0
+                     ? "[" + std::string(1, item.key) + "] "
+                     : "    ";
+            else
+                text = (idx < MaxKeys)
+                     ? "[" + std::string(1, static_cast<char>('a' + idx)) + "] "
+                     : "    ";
         }
         std::string name = item.text;
         name.resize(textWidth_, ' ');
@@ -290,6 +316,18 @@ DialogPicker::handleKey(int ch)
         closeWithoutChoice();
         return true;
     default:
+        if (mode_ == Mode::Pick && hasKeys())
+        {
+            for (std::size_t i = 0; i < items_.size(); ++i)
+            {
+                if (items_[i].key != 0 && items_[i].key == ch)
+                {
+                    choose(i);
+                    return true;
+                }
+            }
+            return false;
+        }
         if (mode_ == Mode::Pick && std::isalpha(ch) && ch < 128)
         {
             const std::size_t idx =

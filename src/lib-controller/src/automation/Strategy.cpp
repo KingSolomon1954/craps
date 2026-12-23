@@ -145,7 +145,10 @@ Strategy::toYAML() const
         for (const auto& b : p.bets)
         {
             YAML::Node bn(YAML::NodeType::Map);
-            bn["betName"] = EnumBetName::toString(b.betName);
+            if (b.isProgressive())
+                bn["progressive"] = Craps::EnumProgressiveKind::toString(b.progressive);
+            else
+                bn["betName"] = EnumBetName::toString(b.betName);
             if (b.pivot != 0) bn["pivot"] = b.pivot;
             if (b.isOdds)     bn["isOddsBet"] = true;
             bn["amount"] = b.amountText();
@@ -230,10 +233,22 @@ Strategy::fromYAML(const YAML::Node& node)
                 for (const auto& bn : bets)
                 {
                     UnitBet b;
-                    b.betName = EnumBetName::fromString(bn["betName"].as<std::string>());
-                    if (b.betName == BetName::Invalid)
+                    if (bn["progressive"])
                     {
-                        throw std::runtime_error("bad bet name");
+                        b.progressive = Craps::EnumProgressiveKind::fromString(
+                            bn["progressive"].as<std::string>());
+                        if (b.progressive == Craps::ProgressiveKind::Invalid)
+                        {
+                            throw std::runtime_error("bad progressive bet name");
+                        }
+                    }
+                    else
+                    {
+                        b.betName = EnumBetName::fromString(bn["betName"].as<std::string>());
+                        if (b.betName == BetName::Invalid)
+                        {
+                            throw std::runtime_error("bad bet name");
+                        }
                     }
                     if (bn["pivot"])  b.pivot  = bn["pivot"].as<unsigned>();
                     if (bn["isOddsBet"]) b.isOdds = bn["isOddsBet"].as<bool>();

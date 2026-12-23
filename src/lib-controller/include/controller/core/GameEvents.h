@@ -15,6 +15,7 @@
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
 #include <craps/LastRollStats.h>
+#include <craps/ProgressiveKind.h>
 #include <craps/RecordWatch.h>
 #include <gen/MoneyUtils.h>
 #include <gen/ErrorPass.h>
@@ -39,6 +40,8 @@ enum class EventType
     ReqMakeBet,
     ReqOddsBet,
     ReqRemoveBet,
+    ReqMakeProgressiveBet,
+    ReqRemoveProgressiveBet,
     ReqUndoBet,
     ReqApplyQuickBets,
     ReqEditQuickBets,
@@ -61,6 +64,8 @@ enum class EventType
     RspMakeBet,
     RspOddsBet,
     RspRemoveBet,
+    RspMakeProgressiveBet,
+    RspRemoveProgressiveBet,
     RspUndoBet,
     RspApplyQuickBets,
     RspEditQuickBets,
@@ -360,6 +365,7 @@ struct UslBetResolved : public GameEvent
     Gen::Money      amountLose     = 0;                ///< Amount lost
     Gen::Money      returnToPlayer = 0;                ///< Due to "Off"
     Gen::Money      commission     = 0;                ///< Deducted Buy/Lay
+    bool            progressive    = false;            ///< A progressive bet; betId is not a BetId
 
     UslBetResolved()
         : GameEvent{EventSource::Model, EventType::UslBetResolved}
@@ -866,6 +872,71 @@ struct RspRemoveBet : public GameEvent
 
     RspRemoveBet()
         : GameEvent{EventSource::Controller, EventType::RspRemoveBet}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// @brief Player wants to place a progressive bet
+///
+/// Progressive bets are not ordinary bets: no BetName, no undo. A player
+/// has at most one of each kind and number.
+struct ReqMakeProgressiveBet : public GameEvent
+{
+    Craps::PlayerId             playerId;
+    Craps::ProgressiveKind      kind   = Craps::ProgressiveKind::Invalid;
+    unsigned                    number = 0;   ///< 0 for kinds that take none
+    Gen::Money                  wager  = 0;
+
+    ReqMakeProgressiveBet()
+        : GameEvent{EventSource::View, EventType::ReqMakeProgressiveBet}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// Answer to ReqMakeProgressiveBet
+struct RspMakeProgressiveBet : public GameEvent
+{
+    bool                   accepted = false;
+    Craps::PlayerId        playerId;
+    unsigned               progressiveId = 0;
+    Gen::ErrorPass         error;
+
+    RspMakeProgressiveBet()
+        : GameEvent{EventSource::Controller, EventType::RspMakeProgressiveBet}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// @brief Player takes a progressive bet off the table
+///
+/// The wager comes back, with the winnings so far if the bet has reached
+/// its lowest tier. A bet that is locked until the next come-out is refused.
+struct ReqRemoveProgressiveBet : public GameEvent
+{
+    Craps::PlayerId playerId;
+    unsigned        progressiveId = 0;
+
+    ReqRemoveProgressiveBet()
+        : GameEvent{EventSource::View, EventType::ReqRemoveProgressiveBet}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// Answer to ReqRemoveProgressiveBet
+struct RspRemoveProgressiveBet : public GameEvent
+{
+    bool            accepted = false;
+    Craps::PlayerId playerId;
+    unsigned        progressiveId = 0;
+    Gen::Money      returned = 0;     ///< Wager and winnings back to the player
+    Gen::ErrorPass  error;
+
+    RspRemoveProgressiveBet()
+        : GameEvent{EventSource::Controller, EventType::RspRemoveProgressiveBet}
     {}
 };
 

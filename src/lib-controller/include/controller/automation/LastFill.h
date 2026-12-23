@@ -8,6 +8,7 @@
 
 #include <vector>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <gen/ReturnCode.h>
 #include <yaml-cpp/yaml.h>
@@ -23,6 +24,9 @@ public:
         size_t     pivot      = 0;
         bool       isOddsBet  = false;
         Gen::Money amount     = 0;
+        /// Set for a progressive bet, which has no BetName. pivot is then
+        /// its number.
+        Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
     };
     using LastFills = std::vector<LastFillEntry>;
     

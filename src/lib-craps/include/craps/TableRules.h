@@ -8,6 +8,7 @@
 
 #include <array>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveRules.h>
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
 
@@ -124,6 +125,9 @@ struct TableRules
     // Aggregate rules are per bet type: C&E, Horn, and World need not share
     // the same total-wager basis or component/potential-win limits.
     std::array<AggregateLimit, EnumBetName::enumerators.size()> aggregateLimits{};
+
+    // Progressive bets. Optional "progressive" key in the YAML.
+    ProgressiveRules progressive{};
 
     TableRules();
 

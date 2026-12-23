@@ -33,6 +33,8 @@ public:
         std::string     description; ///< Shown after a vertical bar; clipped
         Craps::BetId    betId = 0;   ///< Set when the list is bets, not players
         std::size_t     tag   = 0;   ///< Caller's own meaning, handed back
+        char            key   = 0;   ///< Own hot key, such as a number. If any
+                                     ///< item has one, letters are not used
     };
 
     /// @name Lifecycle
@@ -68,6 +70,7 @@ private:
     DialogPicker();
 
     std::string hint() const;
+    bool hasKeys() const;
     void calcSize();
     void drawFrame();
     void drawItems();

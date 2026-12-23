@@ -84,6 +84,8 @@ using GameEvent = std::variant<
     Ctrl::RspMakeBet,
     Ctrl::RspOddsBet,
     Ctrl::RspRemoveBet,
+    Ctrl::RspMakeProgressiveBet,
+    Ctrl::RspRemoveProgressiveBet,
     Ctrl::RspUndoBet,
     Ctrl::RspApplyQuickBets,
     Ctrl::RspEditQuickBets,

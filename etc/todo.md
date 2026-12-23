@@ -12,8 +12,13 @@
 
 ### Design Doc has unfinished sections at the end
 
+### Update screen shots in Readme, show Progressive Bet box
+
 ## Done
 
+(Done) Added Comeout indicator to Animation window\
+(Done) Added Progressive Bets feature\
+(Done) Added animated GIF to Readme.me\
 (Done) Addressed the TODOs in the code base\
 (Done) Updated Readme.md, updated sample screen shots\
 (Done) Added stats display for average distance for a bet's decision\

@@ -11,6 +11,7 @@
 #include <map>
 #include <craps/CrapsBet.h>
 #include <craps/DecisionRecord.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
 
@@ -139,6 +140,12 @@ public:
     void recordLose(const DecisionRecord& dr);
     void recordKeep(const CrapsBet& bet);
     void recordCommon(Gen::Money amtBet);
+    /// A progressive bet that was decided. Not a CrapsBet, so it is keyed
+    /// by name, e.g. "PassLineRun" or "PlaceRun6". amount is the profit
+    /// for a win and the wager for a loss.
+    void recordProgressive(bool win, const std::string& key,
+                           Gen::Money wager, Gen::Money amount);
+    void recordTotals(bool win, Gen::Money amtBet, Gen::Money amount);
     void recordOutcome(bool win, const CrapsBet& bet, Gen::Money amount,
                        unsigned roll, Gen::Money oddsAmt);
     void resetRollCounts();
@@ -151,6 +158,11 @@ public:
     HardwayLosses   tallyHardwayLosses(unsigned point) const;
     BetOutcomeStats tallyRollOutcome(BetName name, RollOutcome kind) const;
     static RollOutcome classifyRoll(BetName name, unsigned roll);
+    /// A progressive bet's results. number 0 adds up every number of a kind
+    /// that takes one.
+    BetOutcomeStats tallyProgressive(ProgressiveKind kind, unsigned number = 0) const;
+    /// Every progressive bet
+    BetOutcomeStats tallyAllProgressive() const;
     BetOutcomeStats tallyDoSide  (BetScope scope = BetScope::All) const;
     BetOutcomeStats tallyDontSide(BetScope scope = BetScope::All) const;
     void reset();

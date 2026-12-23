@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <craps/Player.h>
+#include <craps/ProgressiveMessages.h>
 #include <craps/CrapsTable.h>
 #include <craps/DecisionRecord.h>
 #include <controller/core/GameEvents.h>
@@ -220,6 +221,13 @@ Player::leaveTable()
         it = bets_.erase(it); // returns next valid iterator
     }
 
+    // Progressive wagers are on the table too; they come back as well
+    if (const Gen::Money progressiveWagers = progressive_.clear();
+        progressiveWagers > 0)
+    {
+        wallet_.deposit(progressiveWagers);
+    }
+
     auto result = pTable_->removePlayer(*this);
     if (!result)
     {
@@ -227,6 +235,7 @@ Player::leaveTable()
         return zeus::unexpected<Gen::ErrorPass>(std::move(result).error());
     }
 
+    pTable_->progressiveBetsChanged();   // Our progressive bets are gone
     pTable_ = nullptr;  // No longer at a table; bets are refused until we join
     return {};
 }
@@ -310,6 +319,307 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
     pBet->logBet(fname + "() Accepted");
 
     return pBet;
+}
+
+//----------------------------------------------------------------
+//
+// Makes a progressive bet. Not saved between sessions, like any bet.
+//
+zeus::expected<unsigned, Gen::ErrorPass>
+Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
+                           Gen::Money wager)
+{
+    Gen::ErrorPass ep;
+    const std::string prefix = "Unable to make progressive bet for player " +
+                               playerName_ + ". ";
+    if (fifNoTable(ep))
+    {
+        ep.prepend(prefix);
+        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+    }
+
+    // The same bet again, before it has been rolled, replaces its wager
+    if (const auto* have = progressive_.find(kind, number);
+        have != nullptr && !have->rolled)
+    {
+        return changeProgressiveBet(have->id, wager);
+    }
+
+    std::string why;
+    if (!pTable_->isBettingOpen())
+        why = "Betting is closed.";
+    else
+        why = progressive_.checkPlace(kind, number, wager, pTable_->getPoint(),
+                                      pTable_->getTableRules().progressive);
+    if (why.empty() && wallet_.getBalance() < wager)
+        why = "Insufficient funds.";
+    if (!why.empty())
+    {
+        EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
+               Es::Indeterminate, prefix + why);
+        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+    }
+
+    const auto placed = progressive_.place(kind, number, wager,
+        pTable_->getPoint(), pTable_->getTableRules().progressive);
+    wallet_.withdraw(wager);
+    sendEventPlayerBalanceChanged();
+    sendEventPlayerBetsChanged();
+    pTable_->progressiveBetsChanged();
+    sendProgressiveMessage(ProgressiveMessages::placed(
+        playerId_, playerName_, kind, number, wager));
+    return placed.id;
+}
+
+//----------------------------------------------------------------
+//
+// Replaces the wager of a progressive bet that has not been through a roll.
+// A change is a replacement, as with every other bet.
+//
+zeus::expected<unsigned, Gen::ErrorPass>
+Player::changeProgressiveBet(unsigned id, Gen::Money newWager)
+{
+    Gen::ErrorPass ep;
+    const std::string prefix = "Unable to change progressive bet for player " +
+                               playerName_ + ". ";
+    const auto& rules = pTable_->getTableRules().progressive;
+    const auto* e = progressive_.find(id);
+
+    std::string why;
+    if (!pTable_->isBettingOpen())
+        why = "Betting is closed.";
+    else
+        why = progressive_.checkChange(id, newWager, rules);
+    if (why.empty() && newWager > e->wager &&
+        wallet_.getBalance() < newWager - e->wager)
+        why = "Insufficient funds.";
+    if (!why.empty())
+    {
+        EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
+               Es::Indeterminate, prefix + why);
+        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+    }
+
+    const Gen::Money before = e->wager;
+    if (newWager == before) return id;          // Nothing to change
+
+    (void) progressive_.change(id, newWager, rules);
+    if (newWager > before) wallet_.withdraw(newWager - before);
+    else                   wallet_.deposit(before - newWager);
+    sendEventPlayerBalanceChanged();
+    sendEventPlayerBetsChanged();
+    pTable_->progressiveBetsChanged();
+    sendProgressiveMessage(ProgressiveMessages::changed(
+        playerId_, playerName_, e->bet.kind(), e->bet.number(), before,
+        newWager));
+    return id;
+}
+
+//----------------------------------------------------------------
+//
+// Puts the wager of an unrolled bet back as it was. For undo, so the
+// table's rules for a wager are not applied again.
+//
+Gen::ReturnCode
+Player::restoreProgressiveWager(unsigned id, Gen::Money wager,
+                                Gen::ErrorPass& ep)
+{
+    const std::string prefix = "Unable to restore progressive bet for player " +
+                               playerName_ + ". ";
+    std::string why;
+    const auto* e = progressive_.find(id);
+    if (fifNoTable(ep))
+    {
+        ep.prepend(prefix);
+        return Gen::ReturnCode::Fail;
+    }
+    if (!pTable_->isBettingOpen())  why = "Betting is closed.";
+    else if (e == nullptr)          why = "The bet is no longer on the table.";
+    else if (e->rolled)             why = "The bet has been rolled.";
+    else if (wager > e->wager &&
+             wallet_.getBalance() < wager - e->wager)
+                                    why = "Insufficient funds.";
+    if (!why.empty())
+    {
+        EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
+               Es::Indeterminate, prefix + why);
+        return Gen::ReturnCode::Fail;
+    }
+
+    const Gen::Money before = e->wager;
+    (void) progressive_.setWager(id, wager);
+    if (wager < before) wallet_.deposit(before - wager);
+    else                wallet_.withdraw(wager - before);
+    sendEventPlayerBalanceChanged();
+    sendEventPlayerBetsChanged();
+    pTable_->progressiveBetsChanged();
+    return Gen::ReturnCode::Success;
+}
+
+//----------------------------------------------------------------
+//
+// Statistics for a decided progressive bet. A bet taken down by the
+// player is not part of the last roll.
+//
+void
+Player::recordProgressiveStats(const ProgressiveOutcome& o, bool duringRoll)
+{
+    using Result = ProgressiveSettlement::Result;
+    switch (o.settlement.result)
+    {
+    case Result::Lose:
+        currentStats_.recordProgressive(false, o.statsKey(), o.wager, o.wager);
+        if (duringRoll)
+        {
+            lastRollStats_.amountLose += o.wager;
+            lastRollStats_.numBetsLose++;
+        }
+        break;
+    case Result::Win:
+        currentStats_.recordProgressive(true, o.statsKey(), o.wager, o.won);
+        if (duringRoll)
+        {
+            lastRollStats_.amountWin += o.won;
+            lastRollStats_.numBetsWin++;
+        }
+        break;
+    case Result::Return:
+        return;      // No decision
+    }
+    sendEventPlayerSessionStatsChanged();
+    if (duringRoll) sendEventPlayerLastRollStatsChanged();   // Sent already, without this
+}
+
+//----------------------------------------------------------------
+//
+// Takes a progressive bet off the table, if its kind allows that now.
+// The wager comes back, with the winnings so far if it has a tier.
+//
+zeus::expected<ProgressiveOutcome, Gen::ErrorPass>
+Player::removeProgressiveBet(unsigned id)
+{
+    Gen::ErrorPass ep;
+    const std::string prefix = "Unable to remove progressive bet for player " +
+                               playerName_ + ". ";
+    if (fifNoTable(ep))
+    {
+        ep.prepend(prefix);
+        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+    }
+
+    std::string why;
+    ProgressiveBets::Removed removed;
+    if (!pTable_->isBettingOpen())
+    {
+        why = "Betting is closed.";
+    }
+    else
+    {
+        removed = progressive_.remove(id, pTable_->getPoint(),
+                                      pTable_->getTableRules().progressive);
+        why = removed.error;
+    }
+    if (!why.empty())
+    {
+        EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
+               Es::Indeterminate, prefix + why);
+        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+    }
+
+    // Winnings come from the house, which the table settles with
+    pTable_->settleProgressiveWithHouse(removed.outcome, false);
+    wallet_.deposit(removed.outcome.returned);
+    recordProgressiveStats(removed.outcome, false);
+    sendEventPlayerBalanceChanged();
+    sendEventPlayerBetsChanged();
+    pTable_->progressiveBetsChanged();
+    sendProgressiveMessage(ProgressiveMessages::ended(
+        playerId_, playerName_, removed.outcome, true));
+    return removed.outcome;
+}
+
+//----------------------------------------------------------------
+
+std::vector<ProgressiveOutcome>
+Player::settleProgressive(const ProgressiveRoll& roll)
+{
+    if (pTable_ == nullptr || progressive_.count() == 0) return {};
+
+    std::vector<ProgressiveTierHit> hits;
+    auto done = progressive_.roll(roll, pTable_->getTableRules().progressive,
+                                  &hits);
+    for (const auto& h : hits)
+        sendProgressiveMessage(
+            ProgressiveMessages::tierReached(playerId_, playerName_, h));
+    for (const auto& o : done)
+    {
+        wallet_.deposit(o.returned);
+        recordProgressiveStats(o, true);
+        sendProgressiveResolved(o);
+        sendProgressiveMessage(ProgressiveMessages::ended(
+            playerId_, playerName_, o, false));
+    }
+    if (!done.empty())
+    {
+        sendEventPlayerBalanceChanged();
+        sendEventPlayerBetsChanged();
+    }
+    return done;
+}
+
+//----------------------------------------------------------------
+
+//
+// Tell the screens what a progressive bet won or lost on this roll, so
+// the roll's totals add up. A returned bet decided nothing.
+//
+void
+Player::sendProgressiveResolved(const ProgressiveOutcome& o) const
+{
+    using Result = ProgressiveSettlement::Result;
+    if (o.settlement.result != Result::Win &&
+        o.settlement.result != Result::Lose) return;
+
+    Ctrl::UslBetResolved ev;
+    ev.playerId    = playerId_;
+    ev.progressive = true;
+    if (o.settlement.result == Result::Win) ev.amountWin  = o.won;
+    else                                    ev.amountLose = o.wager;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
+void
+Player::sendProgressiveMessage(const Ctrl::GameMessage& message) const
+{
+    Ctrl::UslGameMessage ev;
+    ev.message = message;
+    Gen::EventManager::instance().publish(ev);
+}
+
+//----------------------------------------------------------------
+
+const ProgressiveBets&
+Player::getProgressiveBets() const
+{
+    return progressive_;
+}
+
+//----------------------------------------------------------------
+
+Gen::Money
+Player::getProgressiveAmountOnTable() const
+{
+    return progressive_.totalWagered();
+}
+
+//----------------------------------------------------------------
+
+unsigned
+Player::getNumProgressiveBets() const
+{
+    return progressive_.count();
 }
 
 //----------------------------------------------------------------
@@ -1226,17 +1536,17 @@ Player::getAmountOnTable() const
     {
         amount += b->contractAmount() + b->oddsAmount();
     }
-    return amount;
+    return amount + progressive_.totalWagered();     // Progressive bets too
 }
 
 //----------------------------------------------------------------
 //
-// Returns number of bets currently on the table.
+// Returns number of bets currently on the table, progressive ones included.
 //
 unsigned
 Player::getNumBetsOnTable() const
 {
-    return bets_.size();
+    return bets_.size() + progressive_.count();
 }
 
 //----------------------------------------------------------------

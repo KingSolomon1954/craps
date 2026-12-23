@@ -204,3 +204,45 @@ TEST_CASE("LastFill:clear")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+TEST_CASE("LastFill:progressive bets")
+{
+    LastFill::LastFillEntry pr;
+    pr.progressive = Craps::ProgressiveKind::PlaceRun;
+    pr.pivot       = 6;
+    pr.amount      = 20;
+
+    LastFill lf;
+    lf.setLastFill(makeEntry(BetName::Place, 6, false, 24));
+    lf.setLastFill(pr);
+
+    SUBCASE("kept apart from the ordinary bet with the same pivot")
+    {
+        REQUIRE(lf.getLastFills().size() == 2);
+        LastFill::LastFillEntry q;
+        q.progressive = Craps::ProgressiveKind::PlaceRun;
+        q.pivot       = 6;
+        REQUIRE(lf.getLastFill(q) == Gen::ReturnCode::Success);
+        CHECK(q.amount == 20);
+        LastFill::LastFillEntry o = makeEntry(BetName::Place, 6, false, 0);
+        REQUIRE(lf.getLastFill(o) == Gen::ReturnCode::Success);
+        CHECK(o.amount == 24);
+    }
+    SUBCASE("YAML round trip")
+    {
+        const YAML::Node node = lf.toYAML();
+        CHECK(node[1]["progressive"].as<std::string>() == "PlaceRun");
+        CHECK_FALSE(node[1]["betName"].IsDefined());
+
+        LastFill back;
+        back.fromYAML(node);
+        REQUIRE(back.getLastFills().size() == 2);
+        CHECK(back.getLastFills()[1].progressive ==
+              Craps::ProgressiveKind::PlaceRun);
+        CHECK(back.getLastFills()[1].pivot == 6u);
+        CHECK(back.getLastFills()[1].amount == 20);
+        CHECK(back.getLastFills()[0].betName == BetName::Place);
+    }
+}

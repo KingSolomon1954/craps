@@ -11,6 +11,17 @@ the Unreleased text as its notes and leaves this file alone.
 
 ## Unreleased
 
+### Added
+- Progressive bets: thirteen small bets that pay more as a streak builds,
+  the Runs and the Ratchets. Place them from the Betting menu, watch them in
+  the new Progressive Bets window (View menu), and see how many a player
+  has in the player area. They work with Undo, Last Fill and QuickBets.
+- Buddies can place progressive bets from their plans.
+- The message area names each progressive tier a bet reaches.
+- A Progressive page in the table and player statistics, and a Progressive
+  row in the Bets ledger. The table's Bank/Sessions tab is now just Bank to
+  make room.
+
 ## 1.0.0 (2026-12-18)
 
 ### Added

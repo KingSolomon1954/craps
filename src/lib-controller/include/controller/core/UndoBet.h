@@ -8,10 +8,13 @@
 
 #include <craps/CrapsTypes.h>
 #include <craps/CrapsBet.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/ErrorPass.h>
 #include <memory>
 #include <string>
 #include <vector>
+
+namespace Craps { class Player; }
 
 namespace Ctrl {
 
@@ -94,6 +97,60 @@ private:
 };
 
 //----------------------------------------------------------------
+//
+// Progressive bets can be changed only before they are rolled, so the
+// changes are as simple as these. They find the bet by kind and number,
+// since taking a bet down and putting it back gives it a new id.
+
+/// A progressive bet was made. Undo takes it down.
+class UndoProgressiveAdded : public UndoBet
+{
+public:
+    UndoProgressiveAdded(Craps::Player& player, Craps::ProgressiveKind kind,
+                         unsigned number, Gen::Money wager);
+    Gen::ReturnCode undo(Gen::ErrorPass& ep) override;
+    std::string describe() const override;
+
+private:
+    Craps::Player&          player_;
+    Craps::ProgressiveKind  kind_;
+    unsigned                number_;
+    Gen::Money              wager_;
+};
+
+/// The wager of a progressive bet was replaced. Undo puts the old one back.
+class UndoProgressiveModified : public UndoBet
+{
+public:
+    UndoProgressiveModified(Craps::Player& player, Craps::ProgressiveKind kind,
+                            unsigned number, Gen::Money previousWager);
+    Gen::ReturnCode undo(Gen::ErrorPass& ep) override;
+    std::string describe() const override;
+
+private:
+    Craps::Player&          player_;
+    Craps::ProgressiveKind  kind_;
+    unsigned                number_;
+    Gen::Money              previousWager_;
+};
+
+/// A progressive bet was taken down. Undo makes it again.
+class UndoProgressiveRemoved : public UndoBet
+{
+public:
+    UndoProgressiveRemoved(Craps::Player& player, Craps::ProgressiveKind kind,
+                           unsigned number, Gen::Money wager);
+    Gen::ReturnCode undo(Gen::ErrorPass& ep) override;
+    std::string describe() const override;
+
+private:
+    Craps::Player&          player_;
+    Craps::ProgressiveKind  kind_;
+    unsigned                number_;
+    Gen::Money              wager_;
+};
+
+//----------------------------------------------------------------
 ///
 /// @brief Several changes that are one step to the player
 ///
@@ -128,6 +185,8 @@ state. It only needs betting to be open and the money to be there.
 @li UndoBetModifiedAmount: contract or odds amount changed
 @li UndoBetRemoved:        a bet was taken down
 @li UndoBetFlagsChanged:   the flags of a bet changed
+@li UndoProgressiveAdded, UndoProgressiveModified, UndoProgressiveRemoved:
+    the same for progressive bets, which can change only before a roll
 @li UndoGroup:             several of these as one step
 
 See UndoManager for the stack, who owns it and when it is cleared.

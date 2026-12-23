@@ -76,6 +76,8 @@ private:
     void process(const Ctrl::RspMakeBet& ev);
     void process(const Ctrl::RspOddsBet& ev);
     void process(const Ctrl::RspRemoveBet& ev);
+    void process(const Ctrl::RspMakeProgressiveBet& ev);
+    void process(const Ctrl::RspRemoveProgressiveBet& ev);
     void process(const Ctrl::RspUndoBet& ev);
     void process(const Ctrl::RspApplyQuickBets& ev);
     void process(const Ctrl::RspEditQuickBets& ev);

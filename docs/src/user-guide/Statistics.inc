@@ -530,7 +530,7 @@ files without changing the game.
 Table screens
 ~~~~~~~~~~~~~
 
-A table has nine screens.
+A table has ten screens.
 
 **Overview**
    The headline numbers in three parts. Dice: rolls, hands (seven-outs),
@@ -584,7 +584,15 @@ A table has nine screens.
    bet, and the most bets and money on the table, won, lost and kept in a
    single roll. This counts the bets of every player at the table.
 
-**Bank/Sessions** (Bank And Sessions)
+**Progressive** (tab Prog)
+   The progressive bets. A row for each of the thirteen kinds and a total,
+   with bets decided, won and lost, the win percent, the amount wagered and
+   the net result. A win pays the profit and a loss costs the wager. Below
+   is a grid for the bets that take a number, Place Run, DontPlace Run,
+   Hardway Run and Easyway Run, with the won-lost count and net for each
+   number. The Bets page counts them in a row of their own.
+
+**Bank** (Bank And Sessions)
    The table's bank and its sessions. See "Bank statistics" and "Session
    history" above. The Session view shows the bank and what the table kept
    this session. The All-Time view adds the sessions block with the best and
@@ -606,7 +614,7 @@ A table has nine screens.
 Player screens
 ~~~~~~~~~~~~~~
 
-A player has six screens, using the same layouts where they match.
+A player has seven screens, using the same layouts where they match.
 
 **Overview**
    The player's net result and win rate, the amount wagered, won and lost,
@@ -624,6 +632,14 @@ A player has six screens, using the same layouts where they match.
 
 **Bets**
    The same ledger as the table's, for this player's bets only.
+
+**Progressive**
+   The progressive bets. A row for each of the thirteen kinds and a total,
+   with bets decided, won and lost, the win percent, the amount wagered and
+   the net result. A win pays the profit and a loss costs the wager. Below
+   is a grid for the bets that take a number, Place Run, DontPlace Run,
+   Hardway Run and Easyway Run, with the won-lost count and net for each
+   number. The Bets page counts them in a row of their own.
 
 **Repeaters**
    The player's own repeaters. See "Player repeaters" above. There is a block

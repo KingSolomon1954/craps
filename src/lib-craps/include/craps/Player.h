@@ -12,6 +12,7 @@
 #include <craps/EnumBetName.h>
 #include <craps/LastRollStats.h>
 #include <craps/PlayerStats.h>
+#include <craps/ProgressiveBets.h>
 #include <gen/ReturnCode.h>
 #include <gen/ErrorPass.h>
 #include <gen/MoneyUtils.h>
@@ -27,6 +28,7 @@ namespace Gen {
 
 namespace Ctrl {
     struct UslDiceRollValue;
+    struct GameMessage;
 }
 
 namespace Craps {
@@ -73,6 +75,22 @@ public:
         BetPtr pBet, Gen::Money oddsAmount);
     zeus::expected<void, Gen::ErrorPass> removeBet(const BetId& betId);
 
+    /// Progressive bets. Kept apart from the ordinary bets: they are not
+    /// BetNames, not in getBets(), and not in getNumBetsOnTable() or
+    /// getAmountOnTable(). See ProgressiveBets.
+    zeus::expected<unsigned, Gen::ErrorPass> makeProgressiveBet(
+        ProgressiveKind kind, unsigned number, Gen::Money wager);
+    zeus::expected<ProgressiveOutcome, Gen::ErrorPass> removeProgressiveBet(
+        unsigned id);
+    /// For CrapsTable: gives the roll to every progressive bet and pays
+    /// the player. Returns the bets that ended so the table can settle with
+    /// the house.
+    std::vector<ProgressiveOutcome> settleProgressive(const ProgressiveRoll& roll);
+    /// Undo support: puts the wager of a bet back as it was. A bet that has
+    /// not been through a roll only. Betting must be open.
+    Gen::ReturnCode restoreProgressiveWager(unsigned id, Gen::Money wager,
+                                            Gen::ErrorPass& ep);
+
     Gen::ReturnCode restoreBet(BetPtr pBet, Gen::ErrorPass& ep);
     // Flags of a bet; see CrapsTable::setBetFlags(). Money is not involved.
     Gen::ReturnCode setBetFlags(BetPtr pBet, FlagStanding standing,
@@ -103,6 +121,10 @@ public:
     Bets                 getBets()                                const;
     Bets                 getOddsBets()                            const;
 
+    const ProgressiveBets& getProgressiveBets()                   const;
+    Gen::Money           getProgressiveAmountOnTable()            const;
+    unsigned             getNumProgressiveBets()                  const;
+
     const LastRollStats& getLastRollStats()                       const;
     const PlayerStats&   getCurrentStats()                        const;
     const PlayerStats&   getAlltimeStats()                        const;
@@ -132,6 +154,7 @@ private:
     std::string       shortDescription_;
     std::string       fullDescription_;
     std::list<BetPtr> bets_;
+    ProgressiveBets   progressive_;
     CrapsTable*       pTable_ = nullptr;
     bool              sessionEnded_ = false; // endSession() ran; the next
                                              // joinTable() starts a new one
@@ -162,6 +185,12 @@ private:
                               Gen::Money      amountWin,
                               Gen::Money      amountLose) const;
     void sendEventPlayerBetsChanged()                     const;
+    void sendProgressiveMessage(const Ctrl::GameMessage& message) const;
+    void sendProgressiveResolved(const ProgressiveOutcome& o) const;
+    zeus::expected<unsigned, Gen::ErrorPass> changeProgressiveBet(
+        unsigned id, Gen::Money newWager);
+    void recordProgressiveStats(const ProgressiveOutcome& outcome,
+                                bool duringRoll);
     void sendEventPlayerSessionStatsChanged()             const;
     void sendEventPlayerLastRollStatsChanged()            const;
     void sendEventPlayerBalanceChanged()                  const;
