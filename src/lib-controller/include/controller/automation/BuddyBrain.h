@@ -27,6 +27,9 @@ struct BuddyContext
     Gen::Money balance     = 0;
     long       sessionNet  = 0;                    ///< Won minus lost this session
     unsigned   betsOnTable = 0;
+    /// Point cycles the table has finished, counted from some fixed start.
+    /// Only the difference matters: it times a sit out.
+    unsigned   cyclesEnded = 0;
 
     /// Bets that AutoOdds may put odds on
     std::vector<AutoOdds::Candidate> candidates;
@@ -46,15 +49,38 @@ struct BuddyDecision
     bool                     takeDown = false;   ///< Take the buddy's bets down
     bool                     stopBetting = false;///< Limit reached
     std::vector<std::string> notes;          ///< Sentences for the narrator
+    /// Sentences for the Message Area every time, e.g. a sit out starting
+    std::vector<std::string> announce;
 
     bool nothing() const { return specs.empty() && !takeDown && !stopBetting; }
 };
 
+/// What a buddy remembers from one decision to the next. Runtime only,
+/// never saved. The brain changes it as it decides; noteBetResult() feeds it.
+struct BuddyState
+{
+    std::vector<unsigned> ruleTurns;   ///< Per rule: times considered, for 'cycle'
+    unsigned lossRun    = 0;           ///< Losses in a row of the sitOut bet
+    bool     sittingOut = false;
+    unsigned sitUntil   = 0;           ///< Sitting out until cyclesEnded gets here
+};
+
 /// Decides what a buddy does. A pure function: nothing is read from or
-/// written to the game. Only odds (the AutoOdds handled list) and the
-/// random numbers change.
+/// written to the game. Only odds (the AutoOdds handled list), the state
+/// and the random numbers change.
+BuddyDecision decide(const Strategy& strategy, AutoOdds& autoOdds,
+                     const BuddyContext& ctx, BuddyRng& rng, BuddyState& state);
+
+/// The same, for a buddy that has no memory (rules with a 'cycle' then
+/// always bet, and a sit out never starts).
 BuddyDecision decide(const Strategy& strategy, AutoOdds& autoOdds,
                      const BuddyContext& ctx, BuddyRng& rng);
+
+/// A bet of the buddy's has been resolved. Counts the losses in a row
+/// that start a sit out. Ignored if the strategy has no sitOut or the
+/// bet is not the one it watches.
+void noteBetResult(const Strategy& strategy, BuddyState& state,
+                   BetName bet, bool won);
 
 /// Turns a plan bet into dollars with the table's limits. Units are
 /// multiples of the minimum, rounded down to the increment and held to
@@ -73,6 +99,13 @@ conditions hold; a chance is rolled last so that rules that do not apply
 use no random numbers. All applying rules contribute, and a later bet on
 the same spot replaces an earlier one. If a stop-win or stop-loss limit
 is reached nothing is bet and stopBetting is set.
+
+A rule with a cycle is considered only on its bet turns, counted from the
+times its trigger and conditions held. After that comes the chance.
+
+A strategy's sitOut ends the buddy's betting once its watched bet has lost
+'after' times in a row, until the table has finished 'cycles' more point
+cycles. Nothing is bet while sitting out, and the cycle counters wait.
 
 */
 

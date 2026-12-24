@@ -165,6 +165,80 @@ rules:
 
 //----------------------------------------------------------------
 
+TEST_CASE("Strategy: reads and saves a cycle and a sitOut")
+{
+    Strategy a;
+    a.fromYAML(YAML::Load(R"(
+playing: true
+plans:
+  - name: Line
+    bets: [ { betName: PassLine, amount: 5u } ]
+rules:
+  - { trigger: ComeOut, cycle: { bet: 3, sit: 2 }, action: { plan: Line } }
+  - { trigger: PointOn, action: { plan: Line } }
+sitOut: { bet: DontPass, after: 3, cycles: 2 }
+)"));
+    REQUIRE(a.rules.size() == 2);
+    REQUIRE(a.rules[0].cycle);
+    CHECK(a.rules[0].cycle->bet == 3);
+    CHECK(a.rules[0].cycle->sit == 2);
+    CHECK_FALSE(a.rules[1].cycle);
+    REQUIRE(a.sitOut);
+    CHECK(a.sitOut->bet    == BetName::DontPass);
+    CHECK(a.sitOut->after  == 3);
+    CHECK(a.sitOut->cycles == 2);
+
+    Strategy b;
+    b.fromYAML(YAML::Load(YAML::Dump(a.toYAML())));
+    CHECK(YAML::Dump(a.toYAML()) == YAML::Dump(b.toYAML()));
+    REQUIRE(b.rules[0].cycle);
+    CHECK(b.rules[0].cycle->sit == 2);
+    REQUIRE(b.sitOut);
+    CHECK(b.sitOut->bet == BetName::DontPass);
+
+    // Neither is written when not used
+    Strategy c;
+    c.fromYAML(YAML::Load(Sample));
+    const std::string text = YAML::Dump(c.toYAML());
+    CHECK(text.find("cycle")  == std::string::npos);
+    CHECK(text.find("sitOut") == std::string::npos);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Strategy: a bad cycle drops the rule and a bad sitOut is ignored")
+{
+    const char* head = R"(
+playing: true
+plans:
+  - name: Line
+    bets: [ { betName: PassLine, amount: 5u } ]
+rules:
+  - { trigger: ComeOut, cycle: { bet: 0, sit: 2 }, action: { plan: Line } }
+  - { trigger: ComeOut, cycle: { bet: 2 }, action: { plan: Line } }
+  - { trigger: ComeOut, cycle: { bet: 2, sit: 1 }, action: { plan: Line } }
+)";
+    Strategy s;
+    s.fromYAML(YAML::Load(head));
+    REQUIRE(s.rules.size() == 1);
+    CHECK(s.rules[0].cycle->bet == 2);
+
+    for (const char* bad : {"sitOut: { bet: Place, after: 3, cycles: 2 }",
+                            "sitOut: { bet: PassLine, after: 0, cycles: 2 }",
+                            "sitOut: { bet: PassLine, after: 3, cycles: 0 }",
+                            "sitOut: { bet: PassLine, after: 3 }",
+                            "sitOut: { bet: Nonsense, after: 3, cycles: 2 }",
+                            "sitOut: 5"})
+    {
+        Strategy t;
+        t.fromYAML(YAML::Load(std::string(head) + bad + "\n"));
+        CHECK_FALSE(t.sitOut);
+        CHECK(t.rules.size() == 1);        // The rest still loads
+    }
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("PlayerPrefs: Automation is saved only when used, and round trips")
 {
     PlayerPrefs p;

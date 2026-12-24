@@ -1293,6 +1293,7 @@ Prefs:
           - { betName: Place, pivot: 8, amount: 2u }
     rules:
       - { trigger: ComeOut, action: { plan: Line } }
-      - { trigger: PointOn, maxBets: 8, action: { plan: ComeBet } }
+      - { trigger: PointOn, maxBets: 8, cycle: { bet: 3, sit: 1 }, action: { plan: ComeBet } }
       - { trigger: PointOn, action: { plan: PlaceInside } }
       - { trigger: EveryRoll, action: { autoOdds: true } }
+    sitOut: { bet: PassLine, after: 2, cycles: 1 }

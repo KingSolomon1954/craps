@@ -84,6 +84,25 @@ EventHandler::EventHandler()
             this->onUslBettingOpened(ev);
         });
 
+    // What the buddies' sit outs need to see, in the order it happens
+    Gen::EventManager::instance().subscribe<Ctrl::UslBetResolved>(
+        [this](const Ctrl::UslBetResolved& ev)
+        {
+            this->buddyRunner_.onBetResolved(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::UslSevenOut>(
+        [this](const Ctrl::UslSevenOut&)
+        {
+            this->buddyRunner_.onPointCycleEnded();
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::UslPassLineWinner>(
+        [this](const Ctrl::UslPassLineWinner&)
+        {
+            this->buddyRunner_.onPointCycleEnded();
+        });
+
     Gen::EventManager::instance().subscribe<Ctrl::ReqSetBetFlags>(
         [this](const Ctrl::ReqSetBetFlags& ev)
         {
@@ -1123,6 +1142,7 @@ EventHandler::onReqSwitchTable(const Ctrl::ReqSwitchTable& ev) const
         usl.toTableId   = rsp.toTableId;
         Gen::EventManager::instance().publish(usl);
         Gbl::pTable->publishSnapshot();
+        buddyRunner_.onTableSwitched();     // Each table starts the buddies over
 
         // A new table, at rest. Its shooter may be a buddy.
         autoRoller_.onRollStarting();

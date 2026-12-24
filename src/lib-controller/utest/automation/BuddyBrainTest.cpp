@@ -355,3 +355,251 @@ TEST_CASE("BuddyRng: between and chance")
 }
 
 //----------------------------------------------------------------
+
+//----------------------------------------------------------------
+
+namespace {
+
+Strategy
+cycleRule(Trigger t, unsigned bet, unsigned sit)
+{
+    UnitPlan plan{"P", {unitBet(BetName::PassLine, 1)}};
+    Strategy s = oneRule(t, plan);
+    s.rules[0].cycle = RuleCycle{bet, sit};
+    return s;
+}
+
+std::string
+pattern(const Strategy& s, Trigger event, int n, BuddyState& st)
+{
+    AutoOdds ao;
+    BuddyRng rng(1);
+    std::string out;
+    for (int i = 0; i < n; ++i)
+    {
+        out += decide(s, ao, context(event), rng, st).nothing() ? '.' : 'B';
+    }
+    return out;
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a cycle bets some turns in a fixed pattern")
+{
+    BuddyState st;
+    CHECK(pattern(cycleRule(Trigger::ComeOut, 3, 2), Trigger::ComeOut, 10, st) ==
+          "BBB..BBB..");
+
+    BuddyState once;
+    CHECK(pattern(cycleRule(Trigger::ComeOut, 1, 2), Trigger::ComeOut, 7, once) ==
+          "B..B..B");
+
+    BuddyState nosit;   // A sit of 0 is always bet
+    CHECK(pattern(cycleRule(Trigger::ComeOut, 2, 0), Trigger::ComeOut, 4, nosit) ==
+          "BBBB");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a cycle counts only the turns its rule is considered")
+{
+    BuddyState st;
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 1);
+    // PointOn does not match the rule, so it is not a turn
+    CHECK(pattern(s, Trigger::PointOn, 3, st) == "...");
+    CHECK(pattern(s, Trigger::ComeOut, 4, st) == "B.B.");
+
+    // Nor does a turn the other conditions rule out
+    BuddyState st2;
+    s.rules[0].minBalance = 5000;
+    CHECK(pattern(s, Trigger::ComeOut, 3, st2) == "...");
+    s.rules[0].minBalance.reset();
+    CHECK(pattern(s, Trigger::ComeOut, 3, st2) == "B.B");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a buddy with no memory bets every turn")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 5);
+    AutoOdds ao;
+    BuddyRng rng(1);
+    for (int i = 0; i < 6; ++i)
+    {
+        CHECK_FALSE(decide(s, ao, context(Trigger::ComeOut), rng).nothing());
+    }
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a cycle and a chance together")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 1);
+    s.rules[0].chance = 0.0;                    // Never on a bet turn either
+    BuddyState st;
+    CHECK(pattern(s, Trigger::ComeOut, 6, st) == "......");
+
+    s.rules[0].chance = 50.0;
+    BuddyState st2;
+    AutoOdds ao;
+    BuddyRng rng(42);
+    int onSitTurns = 0;
+    int hits = 0;
+    for (int i = 0; i < 2000; ++i)
+    {
+        const bool sitTurn = (i % 2 == 1);
+        const bool bet = !decide(s, ao, context(Trigger::ComeOut), rng, st2).nothing();
+        if (sitTurn && bet) ++onSitTurns;
+        if (!sitTurn && bet) ++hits;
+    }
+    CHECK(onSitTurns == 0);
+    CHECK(hits > 400);
+    CHECK(hits < 600);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: losses in a row start a sit out that lasts some point cycles")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 0);   // Bets every come out
+    s.sitOut = SitOut{BetName::PassLine, 3, 2};
+    AutoOdds ao;
+    BuddyRng rng(1);
+    BuddyState st;
+    BuddyContext c = context(Trigger::ComeOut);
+    c.cyclesEnded = 10;
+
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::PassLine, false);
+    auto d = decide(s, ao, c, rng, st);
+    CHECK_FALSE(d.specs.empty());                     // Two is not three
+    CHECK(d.announce.empty());
+
+    noteBetResult(s, st, BetName::PassLine, false);   // The third
+    d = decide(s, ao, c, rng, st);
+    CHECK(d.specs.empty());
+    REQUIRE(d.announce.size() == 1);
+    CHECK(d.announce[0].find("sits out the next 2 point cycles") != std::string::npos);
+    CHECK(d.announce[0].find("3 Pass Line losses") != std::string::npos);
+    CHECK(st.sittingOut);
+
+    // One cycle done: still out, and nothing is announced again
+    c.cyclesEnded = 11;
+    d = decide(s, ao, c, rng, st);
+    CHECK(d.specs.empty());
+    CHECK(d.announce.empty());
+
+    // Two cycles done: back, and bets right away
+    c.cyclesEnded = 12;
+    d = decide(s, ao, c, rng, st);
+    CHECK_FALSE(d.specs.empty());
+    REQUIRE(d.announce.size() == 1);
+    CHECK(d.announce[0].find("back") != std::string::npos);
+    CHECK_FALSE(st.sittingOut);
+    CHECK(st.lossRun == 0);
+
+    // And it takes three new losses to do it again
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::PassLine, false);
+    CHECK_FALSE(decide(s, ao, c, rng, st).specs.empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a win, or another bet, does not count toward a sit out")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 0);
+    s.sitOut = SitOut{BetName::PassLine, 3, 1};
+    AutoOdds ao;
+    BuddyRng rng(1);
+    BuddyState st;
+    const BuddyContext c = context(Trigger::ComeOut);
+
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::PassLine, true);    // A win starts it over
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::PassLine, false);
+    noteBetResult(s, st, BetName::DontPass, false);   // Not the bet watched
+    noteBetResult(s, st, BetName::Field,    false);
+    CHECK(st.lossRun == 2);
+    CHECK_FALSE(decide(s, ao, c, rng, st).specs.empty());
+
+    Strategy none = cycleRule(Trigger::ComeOut, 1, 0);   // No sitOut at all
+    BuddyState st2;
+    for (int i = 0; i < 5; ++i) noteBetResult(none, st2, BetName::PassLine, false);
+    CHECK(st2.lossRun == 0);
+    CHECK_FALSE(decide(none, ao, c, rng, st2).specs.empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: Don't Pass losses can be the ones watched")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 0);
+    s.sitOut = SitOut{BetName::DontPass, 2, 1};
+    AutoOdds ao;
+    BuddyRng rng(1);
+    BuddyState st;
+    BuddyContext c = context(Trigger::ComeOut);
+
+    noteBetResult(s, st, BetName::PassLine, false);   // Ignored
+    noteBetResult(s, st, BetName::DontPass, false);
+    noteBetResult(s, st, BetName::DontPass, false);
+    auto d = decide(s, ao, c, rng, st);
+    CHECK(d.specs.empty());
+    REQUIRE(d.announce.size() == 1);
+    CHECK(d.announce[0].find("2 Don't Pass losses") != std::string::npos);
+    CHECK(d.announce[0].find("next point cycle after") != std::string::npos);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: while sitting out the cycle counters wait and results are ignored")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 1);
+    s.sitOut = SitOut{BetName::PassLine, 1, 2};
+    AutoOdds ao;
+    BuddyRng rng(1);
+    BuddyState st;
+    BuddyContext c = context(Trigger::ComeOut);
+
+    CHECK_FALSE(decide(s, ao, c, rng, st).specs.empty());   // Turn 0: bets
+    noteBetResult(s, st, BetName::PassLine, false);         // The loss
+    CHECK(decide(s, ao, c, rng, st).specs.empty());         // Starts the sit out
+    CHECK(st.ruleTurns[0] == 1);
+
+    noteBetResult(s, st, BetName::PassLine, false);         // Not counted
+    CHECK(st.lossRun == 0);
+    c.cyclesEnded = 1;
+    CHECK(decide(s, ao, c, rng, st).specs.empty());
+    CHECK(st.ruleTurns[0] == 1);                            // Still waiting
+
+    c.cyclesEnded = 2;                                      // Back, on turn 1
+    CHECK(decide(s, ao, c, rng, st).specs.empty());         // A sit turn of the cycle
+    CHECK(st.ruleTurns[0] == 2);
+    CHECK_FALSE(decide(s, ao, c, rng, st).specs.empty());   // Then a bet turn
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("decide: a stop limit comes before a sit out")
+{
+    Strategy s = cycleRule(Trigger::ComeOut, 1, 0);
+    s.sitOut = SitOut{BetName::PassLine, 1, 1};
+    s.limits.stopLoss = 100;
+    AutoOdds ao;
+    BuddyRng rng(1);
+    BuddyState st;
+    BuddyContext c = context(Trigger::ComeOut);
+    c.sessionNet = -150;
+    noteBetResult(s, st, BetName::PassLine, false);
+    auto d = decide(s, ao, c, rng, st);
+    CHECK(d.stopBetting);
+    CHECK(d.announce.empty());
+    CHECK_FALSE(st.sittingOut);
+}
+
+//----------------------------------------------------------------

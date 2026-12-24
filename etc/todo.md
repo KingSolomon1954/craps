@@ -16,6 +16,8 @@
 
 ## Done
 
+(Done) Buddies Arthur and Paige deliver with sit-outs\
+(Done) Added Buddy Automation sit-outs\
 (Done) Added Deep Point History feature\
 (Done) Refactored RollHistoryLog and PointRollLog into model\
 (Done) Remove unused gif. Rename screen shots\
