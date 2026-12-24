@@ -46,7 +46,7 @@ to the next tier. The bets that take a number are in tables, with a filled
 circle for each count reached. Press ``p`` there for the payouts. Here's a
 sample screen:
 
-.. figure:: /images/pub/SampleScreenShot-ProgressiveBets.png
+.. figure:: /images/pub/ScrnShotProgressiveBets.png
    :alt: Progressive Bets
 
    **Figure:** Progressive Bets Status Display
