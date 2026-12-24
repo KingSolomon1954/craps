@@ -9,6 +9,7 @@
 #include <cui/managers/ColorManager.h>
 #include <cui/core/CuiUtils.h>
 #include <cui/core/CuiStructs.h>
+#include <cui/core/ShownRolls.h>
 #include <controller/core/CrapsReaders.h>
 #include <gen/Logger.h>
 
@@ -96,7 +97,8 @@ WindowRollHistory::populate()
     int column = 1;
     const int rightColumn = 1 + static_cast<int>(CharLimit);
 
-    for (const auto& r : RollLog::instance().rolls())
+    const auto rolls = ShownRolls::instance().rolls();
+    for (const auto& r : rolls)
     {
         const std::string text = format(fmtConfig, r);
 
@@ -176,44 +178,6 @@ WindowRollHistory::format(Format fmt, const Roll& r) const
     case Format::DiceComma:  return val_s + "(" + d1_s + "," + d2_s + ") ";
     }
     return val_s + " ";
-}
-
-//----------------------------------------------------------------
-
-void
-WindowRollHistory::onDiceNewValue(unsigned d1, unsigned d2, unsigned rollCount)
-{
-    (void) rollCount;
-    
-    RollLog::instance().add(d1, d2);
-}
-
-//----------------------------------------------------------------
-
-void
-WindowRollHistory::onSevenOut()
-{
-    // Retro-actively mark the front element indicating seven out.
-    RollLog::instance().markSevenOut();
-}
-
-//----------------------------------------------------------------
-
-void
-WindowRollHistory::onPassLineWinner()
-{
-    // Retro-actively mark the front element indicating pass line winner.
-    RollLog::instance().markPassLineWinner();
-}
-
-//----------------------------------------------------------------
-
-void
-WindowRollHistory::onPointEstablished(unsigned point)
-{
-    // Retro-actively mark the front element indicating a point was set.
-    (void) point;
-    RollLog::instance().markPoint();
 }
 
 //----------------------------------------------------------------

@@ -94,6 +94,30 @@ CrapsReaders::readProgressiveBets(
 
 //----------------------------------------------------------------
 
+std::deque<Craps::RollRecord>
+CrapsReaders::readRollRecords(unsigned upToRoll)
+{
+    return Gbl::pTable->getRollRecorder().upTo(upToRoll);
+}
+
+//----------------------------------------------------------------
+
+std::deque<Craps::PointRecord>
+CrapsReaders::readPointRecords(unsigned upToRoll)
+{
+    return Gbl::pTable->getPointRecorder().upTo(upToRoll);
+}
+
+//----------------------------------------------------------------
+
+unsigned
+CrapsReaders::readNewestRoll()
+{
+    return Gbl::pTable->getRollRecorder().newest();
+}
+
+//----------------------------------------------------------------
+
 unsigned
 CrapsReaders::readProgressivePoint()
 {

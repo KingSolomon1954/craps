@@ -8,6 +8,7 @@
 #include <cui/core/CuiUtils.h>
 #include <cui/managers/ColorManager.h>
 #include <cui/core/StatsFormat.h>
+#include <cui/core/ShownRolls.h>
 #include <cui/core/StatsReports.h>
 #include <controller/core/CrapsReaders.h>
 #include <gen/ErrorPass.h>
@@ -147,10 +148,10 @@ ScreenStats::buildLines() const
     }
     if (page == "Roll History" && nav_.kind() == StatsKind::Table)
     {
-        // The roll log is the View's own, for the table in play.
+        // The rolls the table in play has made, as far as they were shown.
         const bool inPlay = nav_.hasSubject() && nav_.subject().atTable &&
                             !tableSnap_.fromFile;
-        return StatsReports::rollHistory(RollLog::instance().rolls(),
+        return StatsReports::rollHistory(ShownRolls::instance().rolls(),
                                          inPlay, nav_.view());
     }
     if (page == "Bank And Sessions")

@@ -7,6 +7,7 @@
 #include <cui/menus/MenuNavBarViews.h>
 #include <cui/menus/MenuBetting.h>
 #include <cui/dialogs/DialogDeepRollHistory.h>
+#include <cui/dialogs/DialogDeepPointHistory.h>
 #include <cui/dialogs/DialogProgressiveBets.h>
 #include <cui/panels/WindowPlayerArea.h>
 #include <cui/managers/SurfaceManager.h>
@@ -51,8 +52,9 @@ MenuNavBarViews::instance()
 // 6   │ [p] Previous Player       │
 // 7   │ [v] Show Progressive Bets │
 // 8   │ [d] Deep Roll History     │
-// 9   │ [. or esc] Back           │
-// 10  └───────────────────────────┘
+// 9   │ [t] Deep Point History    │
+// 10  │ [. or esc] Back           │
+// 11  └───────────────────────────┘
 //
 void
 MenuNavBarViews::fillWindow()
@@ -74,7 +76,8 @@ MenuNavBarViews::fillWindow()
     mvwaddstr(pWin_, 6, 2, "[p] Previous Player");
     mvwaddstr(pWin_, 7, 2, "[v] Show Progressive Bets");
     mvwaddstr(pWin_, 8, 2, "[d] Deep Roll History");
-    mvwaddstr(pWin_, 9, 2, "[. or esc] Back");
+    mvwaddstr(pWin_, 9, 2, "[t] Deep Point History");
+    mvwaddstr(pWin_, 10, 2, "[. or esc] Back");
 }
 
 //----------------------------------------------------------------
@@ -135,6 +138,7 @@ MenuNavBarViews::handleKey(int ch)
     case 'p': prevPlayer();    break;
     case 'v': showProgressive();      break;
     case 'd': showDeepRollHistory();  break;
+    case 't': showDeepPointHistory(); break;
     case '.':
     case 27 : back();          break;
     default : handled = false; break;
@@ -198,6 +202,15 @@ MenuNavBarViews::showDeepRollHistory()
 {
     SurfaceManager::instance().popSurface();
     DialogDeepRollHistory::instance().show();
+}
+
+//----------------------------------------------------------------
+
+void
+MenuNavBarViews::showDeepPointHistory()
+{
+    SurfaceManager::instance().popSurface();
+    DialogDeepPointHistory::instance().show();
 }
 
 //----------------------------------------------------------------

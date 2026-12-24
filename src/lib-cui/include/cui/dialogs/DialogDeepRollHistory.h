@@ -8,7 +8,7 @@
 
 #include <cui/bases/DialogBase.h>
 #include <cui/core/CuiStructs.h>
-#include <cui/core/RollLog.h>
+#include <craps/RollRecorder.h>
 #include <string>
 
 //----------------------------------------------------------------
@@ -21,7 +21,7 @@ public:
     /// The grid reads newest first down column 1, then column 2, ...
     static constexpr int GridRows = 20;
     static constexpr int GridCols = 6;
-    static_assert(GridRows * GridCols == RollLog::Capacity);
+    static_assert(GridRows * GridCols == Craps::RollRecorder::Capacity);
 
     /// @name Lifecycle
     /// @{
@@ -46,7 +46,7 @@ public:
     LocationRequest getLocationRequest() const override;
 
     /// Text of one cell, right justified, e.g. " 7(3,4)" and "10(6,5)".
-    static std::string cellText(const RollEntry& roll);
+    static std::string cellText(const Craps::RollRecord& roll);
     /// Roll index shown in grid position (row, col); newest is 0.
     static std::size_t indexAt(int row, int col);
     /// @}
@@ -73,7 +73,7 @@ private:
 
 @brief Popup listing the last 120 rolls, most detailed format only
 
-@li Reads RollLog; keeps nothing of its own.
+@li Reads the table's rolls through ShownRolls; keeps nothing of its own.
 @li Rolls keep the colors the roll history uses: seven out, pass line
     winner and point established.
 @li Does not depend on any menu. Whatever menu offers it calls show().

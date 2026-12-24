@@ -101,7 +101,7 @@ Decides what each piece of View work does.
 * ``SurfaceManager``: keys, redraws and surface changes
 * ``OperationManager``: responses to requests
 * ``WindowAnimation`` and the other panels: what it updates
-* ``RollLog``, ``ColorManager``
+* ``ShownRolls``, ``ColorManager``
 
 SurfaceManager CRC Card
 ^^^^^^^^^^^^^^^^^^^^^^^

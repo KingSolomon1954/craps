@@ -294,9 +294,11 @@ for any table or player, and the screens that show them.
   handling. It reads a snapshot when it opens and when the subject changes,
   not on each draw, because the game is paused and the statistics cannot
   change.
-* ``RollLog``, the View's memory of recent rolls with the flags that give
-  them their colors, is the source of the Roll History screen. It is not
-  part of a snapshot because the model keeps only the dice.
+* The table's ``RollRecorder``, its memory of recent rolls with the flags
+  that give them their colors, is the source of the Roll History screen. The
+  screen reads it through ``ShownRolls``, so it never shows a roll before
+  the dice have landed. It is not part of a snapshot because it is not
+  saved.
 * ``StatsNavigator``, which keeps the subject, the screen and Session or
   All-Time. It has no ncurses.
 * ``StatsReports`` builds the lines of each screen from a snapshot, as

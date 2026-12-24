@@ -121,6 +121,16 @@ public:
     Counter passLineLose;                  // Pass line decisions lost in a row
     Counter pointsMadeInHand;              // Points made by one shooter
 
+    // One roll bets: what each would have done on every roll, with the
+    // runs of wins and of losses in a row. The Field has its own pair
+    // above. C & E and Horn win on the same rolls and share bookEndsBet.
+    // Saved in a file as optional keys, so older files still load.
+    PointCounts anyCrapsBet;
+    PointCounts anySevenBet;
+    PointCounts any711Bet;
+    PointCounts bookEndsBet;
+    PointCounts worldBet;
+
     // Number of hits of a number before a 7, see Repeaters.
     Repeaters pointRepeaters{NonSevenNums};  // Any 7 ends a run
     Repeaters placeRepeaters{PointNums};     // Point-phase hits, seven-out ends

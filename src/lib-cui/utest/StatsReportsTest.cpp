@@ -416,11 +416,11 @@ TEST_CASE("Table dice of a table not in play has a note in the session view")
 
 namespace {
 
-RollEntry
+Craps::RollRecord
 roll(unsigned d1, unsigned d2, bool sevenOut = false, bool passWin = false,
      bool point = false)
 {
-    RollEntry r;
+    Craps::RollRecord r;
     r.d1 = d1;
     r.d2 = d2;
     r.sevenOut = sevenOut;
@@ -449,7 +449,7 @@ anyCellContains(const StatsLines& out, const std::string& part)
 }
 
 // Newest first: 7 2 7 4 12 7 10 3 7 7
-std::deque<RollEntry>
+std::deque<Craps::RollRecord>
 tenRolls()
 {
     return {roll(3, 4, true), roll(1, 1), roll(3, 4), roll(2, 2),
@@ -461,7 +461,7 @@ tenRolls()
 
 TEST_CASE("Roll history notes when there is nothing to show")
 {
-    std::deque<RollEntry> none;
+    std::deque<Craps::RollRecord> none;
 
     auto allTime = StatsReports::rollHistory(tenRolls(), true, StatsView::AllTime);
     REQUIRE(allTime.size() == 1);
@@ -500,7 +500,7 @@ TEST_CASE("Roll history grid cells and their colors")
 
 TEST_CASE("Roll history reads down a column then across")
 {
-    std::deque<RollEntry> rolls;
+    std::deque<Craps::RollRecord> rolls;
     for (unsigned i = 0; i < 20; i++) rolls.push_back(roll(1 + i % 6, 1));
 
     auto out = StatsReports::rollHistory(rolls, true, StatsView::Session);
@@ -568,7 +568,7 @@ TEST_CASE("Roll history says there are too few rolls to judge fairness")
 TEST_CASE("Roll history fair dice and unfair dice")
 {
     // Every way two dice can fall once: exactly as expected
-    std::deque<RollEntry> fair;
+    std::deque<Craps::RollRecord> fair;
     for (unsigned a = 1; a <= 6; a++)
         for (unsigned b = 1; b <= 6; b++) fair.push_back(roll(a, b));
 
@@ -577,14 +577,14 @@ TEST_CASE("Roll history fair dice and unfair dice")
     CHECK(anyCellContains(fairOut, "normal variation"));
 
     // Thirty-six sixes
-    std::deque<RollEntry> stuck(36, roll(6, 6));
+    std::deque<Craps::RollRecord> stuck(36, roll(6, 6));
     auto stuckOut = StatsReports::rollHistory(stuck, true, StatsView::Session);
     CHECK(anyCellContains(stuckOut, "unusual"));
 }
 
 TEST_CASE("Roll history fills at most the screen")
 {
-    std::deque<RollEntry> many(RollLog::Capacity, roll(3, 4));
+    std::deque<Craps::RollRecord> many(Craps::RollRecorder::Capacity, roll(3, 4));
     auto out = StatsReports::rollHistory(many, true, StatsView::Session);
     CHECK(out.size() <= 30);
     CHECK(after(out, "Rolls shown") == "120");

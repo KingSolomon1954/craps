@@ -38,7 +38,7 @@ Structure
        ``DialogQuickBetsSetAdd``, ``DialogTextInput``, ``DialogMessage``,
        ``DialogError``, ``DialogDeepRollHistory``
    * - Support
-     - ``RollLog``, ``LineInput``, and the ``Layout`` classes that fix the
+     - ``ShownRolls``, ``LineInput``, and the ``Layout`` classes that fix the
        size and place of every window
 
 Surfaces

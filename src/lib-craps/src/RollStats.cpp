@@ -180,6 +180,11 @@ RollStats::reset()
     dontComeLoseComeOut.reset();
     fieldBetWins.reset();
     fieldBetLose.reset();
+    anyCrapsBet.reset();
+    anySevenBet.reset();
+    any711Bet.reset();
+    bookEndsBet.reset();
+    worldBet.reset();
     sevenOuts.reset();
     shooterCounts.reset();
     twosOnComeOutRoll.reset();
@@ -233,6 +238,11 @@ RollStats::merge(const RollStats& session)
     dontComeLoseComeOut.merge(session.dontComeLoseComeOut);
     fieldBetWins.merge(session.fieldBetWins);
     fieldBetLose.merge(session.fieldBetLose);
+    anyCrapsBet.merge(session.anyCrapsBet);
+    anySevenBet.merge(session.anySevenBet);
+    any711Bet.merge(session.any711Bet);
+    bookEndsBet.merge(session.bookEndsBet);
+    worldBet.merge(session.worldBet);
     sevenOuts.merge(session.sevenOuts);
     shooterCounts.merge(session.shooterCounts);
     twosOnComeOutRoll.merge(session.twosOnComeOutRoll);
@@ -355,6 +365,11 @@ RollStats::singleCountsToYAML(YAML::Node& node) const
     node["dontComeLoseComeOut"]  = dontComeLoseComeOut.toYAML();
     node["fieldBetWins"]         = fieldBetWins.toYAML();
     node["fieldBetLose"]         = fieldBetLose.toYAML();
+    node["anyCrapsBet"]          = anyCrapsBet.toYAML();
+    node["anySevenBet"]          = anySevenBet.toYAML();
+    node["any711Bet"]            = any711Bet.toYAML();
+    node["bookEndsBet"]          = bookEndsBet.toYAML();
+    node["worldBet"]             = worldBet.toYAML();
     node["sevenOuts"]            = sevenOuts.toYAML();
     node["shooterCounts"]        = shooterCounts.toYAML();
     node["twosOnComeOutRoll"]    = twosOnComeOutRoll.toYAML();
@@ -380,6 +395,19 @@ RollStats::fromYAML(const YAML::Node& node)
     singleCountsFromYAML(node);
     pointRepeaters.fromYAML(node["pointRepeaters"]);
     placeRepeaters.fromYAML(node["placeRepeaters"]);
+
+    // Added after the first file format. A file without them loads with
+    // the one roll bet runs at zero.
+    const auto optional = [&](const char* key, PointCounts& pc)
+    {
+        if (node[key]) pc.fromYAML(node[key]);
+        else           pc.reset();
+    };
+    optional("anyCrapsBet", anyCrapsBet);
+    optional("anySevenBet", anySevenBet);
+    optional("any711Bet",   any711Bet);
+    optional("bookEndsBet", bookEndsBet);
+    optional("worldBet",    worldBet);
 }
 
 //-----------------------------------------------------------------

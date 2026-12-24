@@ -22,6 +22,7 @@ add_executable(craps-ut
     ProgressiveRulesTest.cpp
     ProgressiveTableTest.cpp
     RepeatersTest.cpp
+    RollRecorderTest.cpp
     RollStatsTest.cpp
     SessionHistoryTest.cpp
     TableRulesTest.cpp

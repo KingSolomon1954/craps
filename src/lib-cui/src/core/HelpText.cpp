@@ -57,7 +57,7 @@ HelpText::keys()
         "\n"
         "C Control   B Betting   V View   S Stats   H Help   Q Quit\n"
         "Capital letters open the menus along the bottom of the screen.\n"
-        "b shows the Betting Menu again. In View: v Progressive, d Deep Rolls.\n"
+        "b shows Betting again. View: v Progressive, d Deep Rolls, t Deep Points.\n"
         "Up/Down, Page Up/Page Down, Home, End scroll the Message Area.\n"
         "\n"
         "BETTING MENU\n"

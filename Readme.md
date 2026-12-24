@@ -71,17 +71,17 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 
 ## Screen Shot - One Player View
 <p align="center">
-  <img src="docs/src/images/pub/SampleScreenShot1.png" alt="Screen Shot 1">
+  <img src="docs/src/images/pub/ScrnShotFullTable.png" alt="Full Screen">
 </p>
 
 ## Screen Shot - Table Statistics Dice
 <p align="center">
-  <img src="docs/src/images/pub/SampleScreenShot2.png" alt="Screen Shot 2">
+  <img src="docs/src/images/pub/ScrnShotDiceStats.png" alt="Dice Stats">
 </p>
 
 ## Screen Shot - Table Statistics Bets
 <p align="center">
-  <img src="docs/src/images/pub/SampleScreenShot3.png" alt="Screen Shot 3">
+  <img src="docs/src/images/pub/ScrnShotTableStatsBets.png" alt="Bet Stats">
 </p>
 
 ## Game Play

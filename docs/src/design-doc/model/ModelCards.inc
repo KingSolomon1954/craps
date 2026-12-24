@@ -12,7 +12,7 @@ One table, and everything that happens at it.
 * **Run a roll:** throw the dice, have each bet decide, pay the winners and
   collect from the losers, and take finished bets off the table.
 * **Keep the table's state:** the point, the shooter, whether betting is
-  open, and the recent rolls.
+  open, and the recent rolls and point cycles, with what each roll meant.
 * **Keep the house bank** and its statistics.
 * **Keep statistics** for the current session and for all sessions, and
   close a session when the table is left.
@@ -28,6 +28,7 @@ One table, and everything that happens at it.
 * ``TableRules``, ``TableConfig``: what it was built with
 * ``Dice``, ``Bank``
 * ``TableStats``, ``BankStats``, ``LastRollStats``, ``SessionHistory``
+* ``RollRecorder``, ``PointRecorder``: the recent rolls and point cycles
 * ``Gen::EventManager``: where it publishes
 * ``TableManager`` (Controller): creates it, saves it and retires it
 
