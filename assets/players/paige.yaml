@@ -1283,6 +1283,11 @@ Prefs:
       - name: DontLine
         bets:
           - { betName: DontPass, amount: 2u }
+      - name: Rainbow
+        bets:
+          - { progressive: RainbowRatchet, amount: 1u }
     rules:
       - { trigger: ComeOut, action: { plan: DontLine } }
+      - { trigger: ComeOut, cycle: { bet: 3, sit: 1 }, action: { plan: Rainbow } }
       - { trigger: EveryRoll, action: { autoOdds: true } }
+    sitOut: { bet: DontPass, after: 2, cycles: 1 }

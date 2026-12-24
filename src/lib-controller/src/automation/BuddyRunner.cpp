@@ -70,6 +70,46 @@ BuddyRunner::beforeRoll()
 //----------------------------------------------------------------
 
 void
+BuddyRunner::onBetResolved(const Ctrl::UslBetResolved& ev)
+{
+    if (ev.progressive || Gbl::pPlayerMgr == nullptr)
+    {
+        return;
+    }
+    PlayerPrefs* prefs = Gbl::pPlayerMgr->getPrefs(ev.playerId);
+    if (prefs == nullptr || !prefs->automation().sitOut)
+    {
+        return;
+    }
+    const bool won  = ev.amountWin  > 0;
+    const bool lost = ev.amountLose > 0;
+    if (won || lost)        // A push is neither
+    {
+        noteBetResult(prefs->automation(), states_[ev.playerId], ev.betName, won);
+    }
+}
+
+//----------------------------------------------------------------
+
+void
+BuddyRunner::onPointCycleEnded()
+{
+    cyclesEnded_++;
+}
+
+//----------------------------------------------------------------
+
+void
+BuddyRunner::onTableSwitched()
+{
+    states_.clear();
+    stopped_.clear();
+    cyclesEnded_ = 0;
+}
+
+//----------------------------------------------------------------
+
+void
 BuddyRunner::runAll()
 {
     if (Gbl::pTable == nullptr || Gbl::pPlayerMgr == nullptr ||
@@ -122,6 +162,7 @@ BuddyRunner::runBuddy(Craps::Player& buddy)
     ctx.balance     = buddy.getBalance();
     ctx.sessionNet  = buddy.getSessionNet();
     ctx.betsOnTable = buddy.getNumBetsOnTable();
+    ctx.cyclesEnded = cyclesEnded_;
     if (prefs->autoOdds().enabled())
     {
         ctx.candidates = oddsCandidates(buddy);
@@ -146,7 +187,12 @@ BuddyRunner::runBuddy(Craps::Player& buddy)
         return l;
     };
 
-    const BuddyDecision d = decide(prefs->automation(), prefs->autoOdds(), ctx, rng_);
+    const BuddyDecision d = decide(prefs->automation(), prefs->autoOdds(), ctx, rng_,
+                                   states_[id]);
+    for (const auto& a : d.announce)
+    {
+        say(buddy, a);
+    }
 
     if (d.stopBetting)
     {

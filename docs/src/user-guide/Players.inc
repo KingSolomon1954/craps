@@ -141,10 +141,12 @@ the dice yourself.
 The buddies that come with the game:
 
 * **Arthur** likes plenty of bets. He bets five times the table minimum on
-  the Pass Line with full odds, a Come bet each roll once there is a
-  point, and the 6 and 8.
+  the Pass Line with full odds, a Come bet on three rolls out of four once
+  there is a point, and the 6 and 8. After losing his Pass Line bet twice
+  in a row he sits out the next point cycle.
 * **Paige** bets the Don't Pass line, twice the table minimum, with double
-  odds.
+  odds, and a Rainbow Ratchet on three come outs out of four. After losing
+  her Don't Pass bet twice in a row she sits out the next point cycle.
 * **Lenny** bets the Pass Line, the Field and the hardways on the come out.
 * **Winnifred** is a beginner. She bets the Pass Line with single odds and
   now and then Any Seven.

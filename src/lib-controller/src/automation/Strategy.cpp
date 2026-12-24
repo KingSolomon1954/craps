@@ -166,6 +166,14 @@ Strategy::toYAML() const
         YAML::Node rn(YAML::NodeType::Map);
         rn["trigger"] = triggerToString(r.trigger);
         if (r.chance != 100.0)            rn["chance"] = r.chance;
+        if (r.cycle)
+        {
+            YAML::Node cn(YAML::NodeType::Map);
+            cn["bet"] = r.cycle->bet;
+            cn["sit"] = r.cycle->sit;
+            cn.SetStyle(YAML::EmitterStyle::Flow);
+            rn["cycle"] = cn;
+        }
         if (r.shooter != ShooterIs::Any)  rn["shooter"] = shooterToString(r.shooter);
         if (r.minBalance) rn["minBalance"] = *r.minBalance;
         if (r.maxBalance) rn["maxBalance"] = *r.maxBalance;
@@ -187,6 +195,16 @@ Strategy::toYAML() const
     if (limits.stopWin)  lim["stopWin"]  = *limits.stopWin;
     if (limits.stopLoss) lim["stopLoss"] = *limits.stopLoss;
     node["limits"] = lim;
+
+    if (sitOut)
+    {
+        YAML::Node sn(YAML::NodeType::Map);
+        sn["bet"]    = EnumBetName::toString(sitOut->bet);
+        sn["after"]  = sitOut->after;
+        sn["cycles"] = sitOut->cycles;
+        sn.SetStyle(YAML::EmitterStyle::Flow);
+        node["sitOut"] = sn;
+    }
     return node;
 }
 
@@ -287,6 +305,17 @@ Strategy::fromYAML(const YAML::Node& node)
                         throw std::runtime_error("chance must be 0 to 100");
                     }
                 }
+                if (rn["cycle"])
+                {
+                    RuleCycle cy;
+                    cy.bet = rn["cycle"]["bet"].as<unsigned>();
+                    cy.sit = rn["cycle"]["sit"].as<unsigned>();
+                    if (cy.bet == 0)
+                    {
+                        throw std::runtime_error("cycle bet must be at least 1");
+                    }
+                    r.cycle = cy;
+                }
                 if (rn["shooter"])
                 {
                     auto sh = parseShooterIs(rn["shooter"].as<std::string>());
@@ -337,6 +366,32 @@ Strategy::fromYAML(const YAML::Node& node)
         {
             limits = StrategyLimits{};
             LOG_WARN("Automation: bad limits; ignoring them");
+        }
+    }
+
+    // Sit out
+    const YAML::Node so = node["sitOut"];
+    if (so.IsDefined() && !so.IsNull())
+    {
+        try
+        {
+            SitOut s;
+            s.bet    = EnumBetName::fromString(so["bet"].as<std::string>());
+            s.after  = so["after"].as<unsigned>();
+            s.cycles = so["cycles"].as<unsigned>();
+            if (s.bet != BetName::PassLine && s.bet != BetName::DontPass)
+            {
+                throw std::runtime_error("bet must be PassLine or DontPass");
+            }
+            if (s.after == 0 || s.cycles == 0)
+            {
+                throw std::runtime_error("after and cycles must be at least 1");
+            }
+            sitOut = s;
+        }
+        catch (const std::exception& ex)
+        {
+            LOG_WARN(std::string("Automation: ignoring sitOut: ") + ex.what());
         }
     }
 }

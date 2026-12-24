@@ -28,6 +28,12 @@ conditionsHold(const Rule& r, const BuddyContext& ctx)
     return true;
 }
 
+std::string
+lineBetLabel(BetName b)
+{
+    return b == BetName::DontPass ? "Don't Pass" : "Pass Line";
+}
+
 void
 addSpec(std::vector<BetSpec>& specs, const BetSpec& s)
 {
@@ -65,6 +71,29 @@ BuddyDecision
 Ctrl::decide(const Strategy& strategy, AutoOdds& autoOdds,
              const BuddyContext& ctx, BuddyRng& rng)
 {
+    BuddyState forgetful;
+    return decide(strategy, autoOdds, ctx, rng, forgetful);
+}
+
+//----------------------------------------------------------------
+
+void
+Ctrl::noteBetResult(const Strategy& strategy, BuddyState& state,
+                    BetName bet, bool won)
+{
+    if (!strategy.sitOut || state.sittingOut || bet != strategy.sitOut->bet)
+    {
+        return;
+    }
+    state.lossRun = won ? 0 : state.lossRun + 1;
+}
+
+//----------------------------------------------------------------
+
+BuddyDecision
+Ctrl::decide(const Strategy& strategy, AutoOdds& autoOdds,
+             const BuddyContext& ctx, BuddyRng& rng, BuddyState& state)
+{
     BuddyDecision d;
     if (!strategy.playing)
     {
@@ -86,11 +115,57 @@ Ctrl::decide(const Strategy& strategy, AutoOdds& autoOdds,
         return d;
     }
 
-    for (const Rule& r : strategy.rules)
+    if (strategy.sitOut)
     {
+        const SitOut& so = *strategy.sitOut;
+        if (state.sittingOut && ctx.cyclesEnded >= state.sitUntil)
+        {
+            state.sittingOut = false;
+            state.lossRun    = 0;
+            d.announce.push_back("is back at the table.");
+        }
+        else if (!state.sittingOut && state.lossRun >= so.after)
+        {
+            state.sittingOut = true;
+            state.sitUntil   = ctx.cyclesEnded + so.cycles;
+            d.announce.push_back(
+                std::string("sits out the next ") +
+                (so.cycles == 1 ? "point cycle"
+                                : std::to_string(so.cycles) + " point cycles") +
+                " after " + std::to_string(state.lossRun) + " " +
+                lineBetLabel(so.bet) + " losses in a row.");
+            state.lossRun = 0;
+        }
+        if (state.sittingOut)
+        {
+            return d;
+        }
+    }
+    else
+    {
+        state.sittingOut = false;
+    }
+
+    if (state.ruleTurns.size() < strategy.rules.size())
+    {
+        state.ruleTurns.resize(strategy.rules.size(), 0);
+    }
+
+    for (std::size_t i = 0; i < strategy.rules.size(); ++i)
+    {
+        const Rule& r = strategy.rules[i];
         if (!triggerMatches(r.trigger, ctx.event) || !conditionsHold(r, ctx))
         {
             continue;
+        }
+        if (r.cycle)
+        {
+            const unsigned turn   = state.ruleTurns[i]++;
+            const unsigned period = r.cycle->bet + r.cycle->sit;
+            if (turn % period >= r.cycle->bet)
+            {
+                continue;
+            }
         }
         if (!rng.chance(r.chance))
         {

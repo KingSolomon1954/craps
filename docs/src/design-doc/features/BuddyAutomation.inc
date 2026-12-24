@@ -80,6 +80,10 @@ Controller classes. The Model has no changes.
   to place, whether to take bets down, whether the buddy stops, and
   sentences for the narrator. It reads and writes nothing in the game. This
   is the unit tested part.
+* ``BuddyState`` is what one buddy remembers from one decision to the next:
+  how many times each ``cycle`` rule has been considered, its run of losses
+  and whether it is sitting out. ``BuddyRunner`` keeps one per buddy. It is
+  not saved and is forgotten on a table switch.
 * ``BuddyRng`` supplies the random numbers. It is separate from the dice, so
   how many buddies are at the table never changes a roll, and it can be
   seeded so a test or a game can be replayed.
@@ -163,8 +167,11 @@ entry. The user's AutoOdds can use it too.
 
 **Conditions.** All of a rule's conditions must hold:
 
+* ``cycle``: a fixed pattern of bet turns and sit turns. See Intermittent
+  Betting below.
 * ``chance``: a percentage, 0 to 100, drawn once when the rule is considered.
-  A chance of 0 or 100 uses no random number.
+  A chance of 0 or 100 uses no random number. With a ``cycle``, it is drawn
+  on the bet turns only.
 * ``shooter``: ``self``, ``other`` or ``any``.
 * ``minBalance`` and ``maxBalance``: the buddy's balance.
 * ``maxBets``: no more than n bets on the table.
@@ -200,6 +207,72 @@ most two buddies each bet gets a line, and with three or more the bets are
 counted into one line. A bet skipped for a minimum or a limit is only logged,
 because the person did not ask for it. The runner adds only what the bet
 events do not say, which is a stop-win or stop-loss.
+
+Buddy Automation Intermittent Betting
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A buddy that bets on every come out looks like a machine. Two features
+make play uneven, in a way a strategy states and a test can predict.
+``chance`` was already there: it is random, so "skip 2 of 5" written as
+``chance: 60`` gives runs and gaps. The two below are not random.
+
+**cycle: some turns, in a fixed pattern.** A rule may carry
+``cycle: { bet: b, sit: s }``. The rule counts the times it is considered,
+which are the times its trigger fired and its other conditions held. On
+each ``b`` turns it applies, then on ``s`` turns it does nothing, and so on.
+The first turn is a bet turn, so a buddy does not start by sitting.
+
+.. code-block:: yaml
+
+   rules:
+     # three come outs of every five
+     - { trigger: ComeOut, cycle: { bet: 3, sit: 2 }, action: { plan: Line } }
+     # one come out in three
+     - { trigger: ComeOut, cycle: { bet: 1, sit: 2 }, action: { plan: Hunch } }
+
+* ``bet`` is at least 1. ``sit`` may be 0, which always bets. A rule with
+  a bad ``cycle`` is dropped when the file is read, as for other bad rule
+  keys.
+* Each rule has its own count, so two rules with the same trigger do not
+  interfere. A turn that the trigger or a condition rules out is not
+  counted.
+* The counts are runtime only. They start over on a table switch and when
+  the program starts.
+
+**sitOut: cooling off after losses.** A strategy may carry::
+
+   sitOut: { bet: PassLine, after: 3, cycles: 2 }
+
+When the buddy's own ``bet`` (``PassLine`` or ``DontPass``) has lost ``after``
+times in a row, it bets nothing until the table has finished ``cycles`` point
+cycles, and then it resumes.
+
+* The losses are the buddy's own, not the table's. ``BuddyRunner`` sees
+  ``UslBetResolved`` for the buddy and passes it to ``noteBetResult()``. A
+  loss adds to the run and a win clears it. A push (a Don't Pass bar 12)
+  is neither. Odds and bets of other names are not looked at. Progressive
+  bets are not either.
+* A come out craps that loses a Pass Line bet counts as a loss. It is not a
+  point cycle.
+* A point cycle ends with a seven out or a pass line winner. The runner
+  counts ``UslSevenOut`` and ``UslPassLineWinner``. The sit out starts at the
+  next ``UslBettingOpened``, after every event of the roll that lost, so
+  the cycle that ended on that roll is not counted as one of the ``cycles``.
+  The buddy returns at the betting opened after the last of them, so it can
+  bet on the come out that follows.
+* While sitting out the buddy places nothing and its ``cycle`` counts wait.
+  Results that arrive are not counted, and the run starts at zero when it
+  returns.
+* The Message Area says so when it starts, "Arthur sits out the next 2
+  point cycles after 3 Pass Line losses in a row.", and when it ends,
+  "Arthur is back at the table." A stop-win or stop-loss comes first.
+* A strategy that watches ``DontPass`` is affected by the Don't Pass losses
+  only. ``sitOut`` is saved with the strategy, beside ``limits``. A bad
+  ``sitOut`` is logged and ignored, and the rest of the strategy loads.
+
+``decide()`` is given the ``BuddyState`` and changes it, so it stays the one
+place that makes the decision, and the tests drive it with a seeded generator
+and a made up number of finished cycles.
 
 Buddy Automation Rolling
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -323,10 +396,14 @@ table's limit of six.
    * - Arthur
      - High roller, lots of bets each roll
      - Pass Line 5 units on the come out. With a point, a Come bet 5 units
-       (up to 8 bets up) and Place 6 and 8 at 2 units. AutoOdds every roll.
+       (up to 8 bets up, three turns of every four) and Place 6 and 8 at 2
+       units. AutoOdds every roll. Sits out one point cycle after losing the
+       Pass Line twice in a row.
    * - Paige
      - Super hungry
-     - Don't Pass 2 units on the come out, with AutoOdds.
+     - Don't Pass 2 units on the come out, with AutoOdds, and a Rainbow
+       Ratchet 1 unit on three come outs of every four. Sits out one point
+       cycle after losing the Don't Pass twice in a row.
    * - Lenny
      - Throws dice hard
      - Pass Line, Field and the four hardways at 1 unit each on the come out.
@@ -406,7 +483,8 @@ Decisions:
 Deferred until there is a GUI, along with the personality behavior in the
 purpose above:
 
-* Win and loss streak counts as conditions.
+* Win and loss streak counts as conditions on a rule. (The ``sitOut`` of a
+  strategy covers the common case.)
 * Progressions, which change the unit after a win or loss (Martingale,
   Paroli, 1-3-2-6).
 * Press and regress of Place bets.

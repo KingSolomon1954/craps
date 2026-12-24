@@ -72,17 +72,37 @@ inline std::ostream& operator<<(std::ostream& os, ShooterIs s) { return os << sh
 std::optional<Trigger>   parseTrigger(const std::string& text);
 std::optional<ShooterIs> parseShooterIs(const std::string& text);
 
+/// A rule that applies on some of the times it is considered, in a fixed
+/// pattern: 'bet' times, then 'sit' times out, and again. {3, 2} is three
+/// of every five, {1, 2} is once in three. The first turn is a bet turn.
+struct RuleCycle
+{
+    unsigned bet = 1;      ///< At least 1
+    unsigned sit = 0;
+};
+
 /// Used with betting automation
 struct Rule
 {
     Trigger     trigger    = Trigger::EveryRoll;
     double      chance     = 100.0;            ///< Percent, 0 to 100
+    std::optional<RuleCycle> cycle;            ///< Only some of the turns
     ShooterIs   shooter    = ShooterIs::Any;
     std::optional<Gen::Money> minBalance;
     std::optional<Gen::Money> maxBalance;
     std::optional<unsigned>   maxBets;         ///< Skip when this many bets are up
     ActionKind  action     = ActionKind::Nothing;
     std::string plan;                          ///< For ActionKind::Plan
+};
+
+/// A buddy's cooling off. After 'after' losses in a row of its own bet
+/// 'bet' (PassLine or DontPass), it bets nothing until 'cycles' point
+/// cycles, as the table plays them, have finished.
+struct SitOut
+{
+    BetName  bet    = BetName::PassLine;
+    unsigned after  = 0;
+    unsigned cycles = 0;
 };
 
 /// When a buddy quits betting, measured by the session net
@@ -99,6 +119,7 @@ public:
     std::vector<UnitPlan> plans;
     std::vector<Rule>     rules;
     StrategyLimits        limits;
+    std::optional<SitOut> sitOut;
 
     const UnitPlan* findPlan(const std::string& name) const;
     bool empty() const { return rules.empty(); }
@@ -130,7 +151,9 @@ Automation:
   rules:
     - { trigger: ComeOut,   action: { plan: DontLine } }
     - { trigger: EveryRoll, chance: 50, shooter: other, action: { autoOdds: true } }
+    - { trigger: PointOn, cycle: { bet: 1, sit: 2 }, action: { plan: DontLine } }
   limits: { stopWin: 300, stopLoss: 200 }
+  sitOut: { bet: PassLine, after: 3, cycles: 2 }
 @endcode
 
 Amounts: "5u" is five units, a plain number is dollars. A rule action
