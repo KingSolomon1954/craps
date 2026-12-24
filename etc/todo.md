@@ -16,6 +16,9 @@
 
 ## Done
 
+(Done) Added Deep Point History feature\
+(Done) Refactored RollHistoryLog and PointRollLog into model\
+(Done) Remove unused gif. Rename screen shots\
 (Done) Added Comeout indicator to Animation window\
 (Done) Added Progressive Bets feature\
 (Done) Added animated GIF to Readme.me\
