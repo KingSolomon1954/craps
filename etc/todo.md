@@ -16,6 +16,7 @@
 
 ## Done
 
+(Done) Release build uses BLD_DESCRIBE for code coverage build\
 (Done) Buddies Arthur and Paige deliver with sit-outs\
 (Done) Added Buddy Automation sit-outs\
 (Done) Added Deep Point History feature\
