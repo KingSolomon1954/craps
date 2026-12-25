@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="ctu">
+<function-call call-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:137:1" call-funcname="amountText" call-argnr="1" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="263" col="53" call-argexpr="bet" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0" warning="true">
+  <path file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="277" col="17" info="Assuming that condition &apos;bet!=nullptr&apos; is not redundant"/>
+</function-call><function-call call-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:145:1" call-funcname="findBet" call-argnr="3" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="291" col="30" call-argexpr="0" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/><function-call call-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:238:1" call-funcname="runCells" call-argnr="2" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="292" col="32" call-argexpr="bet" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0" warning="true">
+  <path file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="309" col="42" info="Assuming that condition &apos;bet!=nullptr&apos; is not redundant"/>
+</function-call><function-call call-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:137:1" call-funcname="amountText" call-argnr="1" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="447" col="50" call-argexpr="bet" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0" warning="true">
+  <path file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="448" col="29" info="Assuming that condition &apos;bet!=nullptr&apos; is not redundant"/>
+</function-call>  </FileInfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:154:1" my-argnr="1" my-argname="ladder" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="156" col="26" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:238:1" my-argnr="1" my-argname="ladder" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="242" col="9" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:287:1" my-argnr="6" my-argname="rules" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="292" col="33" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:344:1" my-argnr="3" my-argname="numbers" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="348" col="23" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp:361:1" my-argnr="4" my-argname="kinds" file="/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp" line="369" col="19" value="0"/>
+  </FileInfo>
+  <hash>9411678951261734495</hash>
+</analyzerinfo>

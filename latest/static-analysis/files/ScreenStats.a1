@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <analyzerinfo>
   <FileInfo check="Uninitialized variables">
-    <unsafe-usage my-id="/work/src/lib-cui/src/screens/ScreenStats.cpp:343:1" my-argnr="1" my-argname="s" file="/work/src/lib-cui/src/screens/ScreenStats.cpp" line="346" col="28" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/screens/ScreenStats.cpp:350:1" my-argnr="1" my-argname="s" file="/work/src/lib-cui/src/screens/ScreenStats.cpp" line="353" col="28" value="0"/>
   </FileInfo>
-  <hash>1028927328571241299</hash>
+  <hash>9897468806247383882</hash>
 </analyzerinfo>

@@ -1,0 +1,13 @@
+<map id="Craps::PlayerStats" name="Craps::PlayerStats">
+<area shape="rect" id="Node000001" title="Track statistics about rolls and dice." alt="" coords="255,297,397,323"/>
+<area shape="rect" id="Node000002" href="$classCraps_1_1BetStats.html" title="Collection of statistics for a bet type." alt="" coords="97,161,219,187"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,195,215,233,260,271,301,295,298,300,256,276,211,237,175,199"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1NumBets.html" title="Statistics for the number of bet of a type." alt="" coords="5,5,132,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="64,45,59,90,63,114,72,136,86,149,103,159,101,164,83,154,68,139,57,116,54,90,59,44"/>
+<area shape="rect" id="Node000004" href="$structCraps_1_1AmtBets.html" title="Statistics for the dollar amount of bets of a type." alt="" coords="187,5,310,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="251,45,243,91,235,116,221,139,207,153,190,163,187,159,204,149,217,136,230,114,238,90,245,44"/>
+<area shape="rect" id="Node000005" href="$classCraps_1_1SessionHistory.html" title="Capture session summaries in a history file." alt="" coords="244,161,408,187"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="329,200,329,297,323,297,323,200"/>
+<area shape="rect" id="Node000006" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="433,161,566,187"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="492,200,471,239,456,258,438,275,414,290,388,300,386,295,412,285,435,271,452,255,467,236,487,198"/>
+</map>

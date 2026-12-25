@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:20:6" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="20" col="42" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:21:6" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="21" col="42" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:23:13" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="23" col="47" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-cui/src/operations/PlayerOperations.cpp:24:13" my-argnr="1" my-argname="p" file="/work/src/lib-cui/src/operations/PlayerOperations.cpp" line="24" col="47" value="0"/>
+  </FileInfo>
+  <hash>13603879660312135718</hash>
+</analyzerinfo>

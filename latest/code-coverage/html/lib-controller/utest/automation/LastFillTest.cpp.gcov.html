@@ -31,17 +31,17 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">93</td>
-            <td class="headerCovTableEntry">93</td>
+            <td class="headerCovTableEntry">125</td>
+            <td class="headerCovTableEntry">125</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntry">8</td>
-            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">9</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -78,14 +78,14 @@
 <a name="16"><span class="lineNum">      16 </span>            : namespace {</a>
 <a name="17"><span class="lineNum">      17 </span>            : </a>
 <a name="18"><span class="lineNum">      18 </span>            : LastFill::LastFillEntry</a>
-<a name="19"><span class="lineNum">      19 </span><span class="lineCov">         10 : makeEntry(BetName name, size_t pivot, bool isOddsBet, long long cents)</span></a>
+<a name="19"><span class="lineNum">      19 </span><span class="lineCov">         13 : makeEntry(BetName name, size_t pivot, bool isOddsBet, long long cents)</span></a>
 <a name="20"><span class="lineNum">      20 </span>            : {</a>
-<a name="21"><span class="lineNum">      21 </span><span class="lineCov">         10 :     LastFill::LastFillEntry e;</span></a>
-<a name="22"><span class="lineNum">      22 </span><span class="lineCov">         10 :     e.betName   = name;</span></a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">         10 :     e.pivot     = pivot;</span></a>
-<a name="24"><span class="lineNum">      24 </span><span class="lineCov">         10 :     e.isOddsBet = isOddsBet;</span></a>
-<a name="25"><span class="lineNum">      25 </span><span class="lineCov">         10 :     e.amount    = cents;</span></a>
-<a name="26"><span class="lineNum">      26 </span><span class="lineCov">         10 :     return e;</span></a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">         13 :     LastFill::LastFillEntry e;</span></a>
+<a name="22"><span class="lineNum">      22 </span><span class="lineCov">         13 :     e.betName   = name;</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">         13 :     e.pivot     = pivot;</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">         13 :     e.isOddsBet = isOddsBet;</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">         13 :     e.amount    = cents;</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">         13 :     return e;</span></a>
 <a name="27"><span class="lineNum">      27 </span>            : }</a>
 <a name="28"><span class="lineNum">      28 </span>            : </a>
 <a name="29"><span class="lineNum">      29 </span>            : } // namespace</a>
@@ -266,6 +266,48 @@
 <a name="204"><span class="lineNum">     204 </span><span class="lineCov">          1 : }</span></a>
 <a name="205"><span class="lineNum">     205 </span>            : </a>
 <a name="206"><span class="lineNum">     206 </span>            : //----------------------------------------------------------------</a>
+<a name="207"><span class="lineNum">     207 </span>            : </a>
+<a name="208"><span class="lineNum">     208 </span>            : //----------------------------------------------------------------</a>
+<a name="209"><span class="lineNum">     209 </span>            : </a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">          2 : TEST_CASE(&quot;LastFill:progressive bets&quot;)</span></a>
+<a name="211"><span class="lineNum">     211 </span>            : {</a>
+<a name="212"><span class="lineNum">     212 </span><span class="lineCov">          2 :     LastFill::LastFillEntry pr;</span></a>
+<a name="213"><span class="lineNum">     213 </span><span class="lineCov">          2 :     pr.progressive = Craps::ProgressiveKind::PlaceRun;</span></a>
+<a name="214"><span class="lineNum">     214 </span><span class="lineCov">          2 :     pr.pivot       = 6;</span></a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineCov">          2 :     pr.amount      = 20;</span></a>
+<a name="216"><span class="lineNum">     216 </span>            : </a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineCov">          2 :     LastFill lf;</span></a>
+<a name="218"><span class="lineNum">     218 </span><span class="lineCov">          2 :     lf.setLastFill(makeEntry(BetName::Place, 6, false, 24));</span></a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineCov">          2 :     lf.setLastFill(pr);</span></a>
+<a name="220"><span class="lineNum">     220 </span>            : </a>
+<a name="221"><span class="lineNum">     221 </span><span class="lineCov">          2 :     SUBCASE(&quot;kept apart from the ordinary bet with the same pivot&quot;)</span></a>
+<a name="222"><span class="lineNum">     222 </span>            :     {</a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineCov">          1 :         REQUIRE(lf.getLastFills().size() == 2);</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineCov">          1 :         LastFill::LastFillEntry q;</span></a>
+<a name="225"><span class="lineNum">     225 </span><span class="lineCov">          1 :         q.progressive = Craps::ProgressiveKind::PlaceRun;</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineCov">          1 :         q.pivot       = 6;</span></a>
+<a name="227"><span class="lineNum">     227 </span><span class="lineCov">          1 :         REQUIRE(lf.getLastFill(q) == Gen::ReturnCode::Success);</span></a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineCov">          1 :         CHECK(q.amount == 20);</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineCov">          1 :         LastFill::LastFillEntry o = makeEntry(BetName::Place, 6, false, 0);</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineCov">          1 :         REQUIRE(lf.getLastFill(o) == Gen::ReturnCode::Success);</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineCov">          1 :         CHECK(o.amount == 24);</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineCov">          2 :     }</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineCov">          2 :     SUBCASE(&quot;YAML round trip&quot;)</span></a>
+<a name="234"><span class="lineNum">     234 </span>            :     {</a>
+<a name="235"><span class="lineNum">     235 </span><span class="lineCov">          1 :         const YAML::Node node = lf.toYAML();</span></a>
+<a name="236"><span class="lineNum">     236 </span><span class="lineCov">          1 :         CHECK(node[1][&quot;progressive&quot;].as&lt;std::string&gt;() == &quot;PlaceRun&quot;);</span></a>
+<a name="237"><span class="lineNum">     237 </span><span class="lineCov">          1 :         CHECK_FALSE(node[1][&quot;betName&quot;].IsDefined());</span></a>
+<a name="238"><span class="lineNum">     238 </span>            : </a>
+<a name="239"><span class="lineNum">     239 </span><span class="lineCov">          1 :         LastFill back;</span></a>
+<a name="240"><span class="lineNum">     240 </span><span class="lineCov">          1 :         back.fromYAML(node);</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineCov">          1 :         REQUIRE(back.getLastFills().size() == 2);</span></a>
+<a name="242"><span class="lineNum">     242 </span><span class="lineCov">          1 :         CHECK(back.getLastFills()[1].progressive ==</span></a>
+<a name="243"><span class="lineNum">     243 </span>            :               Craps::ProgressiveKind::PlaceRun);</a>
+<a name="244"><span class="lineNum">     244 </span><span class="lineCov">          1 :         CHECK(back.getLastFills()[1].pivot == 6u);</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineCov">          1 :         CHECK(back.getLastFills()[1].amount == 20);</span></a>
+<a name="246"><span class="lineNum">     246 </span><span class="lineCov">          1 :         CHECK(back.getLastFills()[0].betName == BetName::Place);</span></a>
+<a name="247"><span class="lineNum">     247 </span><span class="lineCov">          3 :     }</span></a>
+<a name="248"><span class="lineNum">     248 </span><span class="lineCov">          2 : }</span></a>
 </pre>
       </td>
     </tr>

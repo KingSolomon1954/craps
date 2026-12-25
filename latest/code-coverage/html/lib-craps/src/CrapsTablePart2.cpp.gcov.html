@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">31</td>
@@ -269,26 +269,26 @@
 <a name="207"><span class="lineNum">     207 </span>            : //----------------------------------------------------------------</a>
 <a name="208"><span class="lineNum">     208 </span>            : </a>
 <a name="209"><span class="lineNum">     209 </span>            : bool</a>
-<a name="210"><span class="lineNum">     210 </span><span class="lineCov">     400280 : CrapsTable::fifBettingClosed(const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">     400283 : CrapsTable::fifBettingClosed(const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="211"><span class="lineNum">     211 </span>            : {</a>
 <a name="212"><span class="lineNum">     212 </span>            :     // fault if betting is closed and sets ep error diag</a>
-<a name="213"><span class="lineNum">     213 </span><span class="lineCov">     400280 :     if (!bettingOpen_)</span></a>
+<a name="213"><span class="lineNum">     213 </span><span class="lineCov">     400283 :     if (!bettingOpen_)</span></a>
 <a name="214"><span class="lineNum">     214 </span>            :     {</a>
 <a name="215"><span class="lineNum">     215 </span><span class="lineCov">          8 :         ep.setDescription(diagPrefix(1, bet) + &quot;Betting is closed at &quot;</span></a>
 <a name="216"><span class="lineNum">     216 </span><span class="lineCov">          4 :                           &quot;the moment - dice roll is underway.&quot;);</span></a>
 <a name="217"><span class="lineNum">     217 </span><span class="lineCov">          4 :         ep.setErrorName(Gen::ErrorPass::ErrorName::InvalidAccessError);</span></a>
 <a name="218"><span class="lineNum">     218 </span><span class="lineCov">          4 :         return true;</span></a>
 <a name="219"><span class="lineNum">     219 </span>            :     }</a>
-<a name="220"><span class="lineNum">     220 </span><span class="lineCov">     400276 :     return false;</span></a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineCov">     400279 :     return false;</span></a>
 <a name="221"><span class="lineNum">     221 </span>            : }</a>
 <a name="222"><span class="lineNum">     222 </span>            : </a>
 <a name="223"><span class="lineNum">     223 </span>            : //----------------------------------------------------------------</a>
 <a name="224"><span class="lineNum">     224 </span>            : </a>
 <a name="225"><span class="lineNum">     225 </span>            : bool</a>
-<a name="226"><span class="lineNum">     226 </span><span class="lineCov">     200187 : CrapsTable::fifMissingPlayer(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineCov">     200189 : CrapsTable::fifMissingPlayer(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="227"><span class="lineNum">     227 </span>            : {        </a>
 <a name="228"><span class="lineNum">     228 </span>            :     // fault if player is missing and sets ep error diag</a>
-<a name="229"><span class="lineNum">     229 </span><span class="lineCov">     200187 :     if (!havePlayer(&amp;bet.player()))</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineCov">     200189 :     if (!havePlayer(&amp;bet.player()))</span></a>
 <a name="230"><span class="lineNum">     230 </span>            :     {</a>
 <a name="231"><span class="lineNum">     231 </span><span class="lineCov">          3 :         ep.setDescription(diagPrefix(1, bet) + &quot;Player &quot; +</span></a>
 <a name="232"><span class="lineNum">     232 </span><span class="lineCov">          3 :                           bet.player().getName()         +</span></a>
@@ -296,44 +296,44 @@
 <a name="234"><span class="lineNum">     234 </span><span class="lineCov">          1 :         ep.setErrorName(Gen::ErrorPass::ErrorName::NotFoundError);</span></a>
 <a name="235"><span class="lineNum">     235 </span><span class="lineCov">          1 :         return true;</span></a>
 <a name="236"><span class="lineNum">     236 </span>            :     }</a>
-<a name="237"><span class="lineNum">     237 </span><span class="lineCov">     200186 :     return false;</span></a>
+<a name="237"><span class="lineNum">     237 </span><span class="lineCov">     200188 :     return false;</span></a>
 <a name="238"><span class="lineNum">     238 </span>            : }</a>
 <a name="239"><span class="lineNum">     239 </span>            : </a>
 <a name="240"><span class="lineNum">     240 </span>            : //----------------------------------------------------------------</a>
 <a name="241"><span class="lineNum">     241 </span>            : </a>
 <a name="242"><span class="lineNum">     242 </span>            : bool</a>
-<a name="243"><span class="lineNum">     243 </span><span class="lineCov">        155 : CrapsTable::fifMaxPlayers(Gen::ErrorPass&amp; ep) const</span></a>
+<a name="243"><span class="lineNum">     243 </span><span class="lineCov">        181 : CrapsTable::fifMaxPlayers(Gen::ErrorPass&amp; ep) const</span></a>
 <a name="244"><span class="lineNum">     244 </span>            : {</a>
-<a name="245"><span class="lineNum">     245 </span><span class="lineCov">        155 :     if (players_.size() == MaxPlayers)</span></a>
+<a name="245"><span class="lineNum">     245 </span><span class="lineCov">        181 :     if (players_.size() == MaxPlayers)</span></a>
 <a name="246"><span class="lineNum">     246 </span>            :     {</a>
 <a name="247"><span class="lineNum">     247 </span><span class="lineCov">         10 :         EP_SET(ep, En::OverflowError, Et::ProcessingError, Es::Indeterminate,</span></a>
 <a name="248"><span class="lineNum">     248 </span>            :                &quot;Maximum players already at table.&quot;);</a>
 <a name="249"><span class="lineNum">     249 </span><span class="lineCov">          2 :         return true;</span></a>
 <a name="250"><span class="lineNum">     250 </span>            :     }</a>
-<a name="251"><span class="lineNum">     251 </span><span class="lineCov">        153 :     return false;</span></a>
+<a name="251"><span class="lineNum">     251 </span><span class="lineCov">        179 :     return false;</span></a>
 <a name="252"><span class="lineNum">     252 </span>            : }</a>
 <a name="253"><span class="lineNum">     253 </span>            : </a>
 <a name="254"><span class="lineNum">     254 </span>            : //----------------------------------------------------------------</a>
 <a name="255"><span class="lineNum">     255 </span>            : </a>
 <a name="256"><span class="lineNum">     256 </span>            : bool</a>
-<a name="257"><span class="lineNum">     257 </span><span class="lineCov">        162 : CrapsTable::fifHavePlayer(const Player&amp; player, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="257"><span class="lineNum">     257 </span><span class="lineCov">        188 : CrapsTable::fifHavePlayer(const Player&amp; player, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="258"><span class="lineNum">     258 </span>            : {</a>
-<a name="259"><span class="lineNum">     259 </span><span class="lineCov">        162 :     if (havePlayer(&amp;player))</span></a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineCov">        188 :     if (havePlayer(&amp;player))</span></a>
 <a name="260"><span class="lineNum">     260 </span>            :     {</a>
 <a name="261"><span class="lineNum">     261 </span><span class="lineCov">         20 :         EP_SET(ep, En::ExistsError, Et::ProcessingError, Es::Indeterminate,</span></a>
 <a name="262"><span class="lineNum">     262 </span>            :                &quot;Player already at table.&quot;);</a>
 <a name="263"><span class="lineNum">     263 </span><span class="lineCov">          4 :         return true;</span></a>
 <a name="264"><span class="lineNum">     264 </span>            :     }</a>
-<a name="265"><span class="lineNum">     265 </span><span class="lineCov">        158 :     return false;</span></a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineCov">        184 :     return false;</span></a>
 <a name="266"><span class="lineNum">     266 </span>            : }</a>
 <a name="267"><span class="lineNum">     267 </span>            : </a>
 <a name="268"><span class="lineNum">     268 </span>            : //----------------------------------------------------------------</a>
 <a name="269"><span class="lineNum">     269 </span>            : </a>
 <a name="270"><span class="lineNum">     270 </span>            : bool</a>
-<a name="271"><span class="lineNum">     271 </span><span class="lineCov">     200186 : CrapsTable::fifHaveBet(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineCov">     200188 : CrapsTable::fifHaveBet(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="272"><span class="lineNum">     272 </span>            : {</a>
 <a name="273"><span class="lineNum">     273 </span>            :     // fault if already have bet and sets ep error diag</a>
-<a name="274"><span class="lineNum">     274 </span><span class="lineCov">     200186 :     if (haveBet(bet.betId()))</span></a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineCov">     200188 :     if (haveBet(bet.betId()))</span></a>
 <a name="275"><span class="lineNum">     275 </span>            :     {</a>
 <a name="276"><span class="lineNum">     276 </span><span class="lineCov">          3 :         ep.setDescription(diagPrefix(1, bet) + &quot;Player &quot; +</span></a>
 <a name="277"><span class="lineNum">     277 </span><span class="lineCov">          3 :                           bet.player().getName()         +</span></a>
@@ -341,47 +341,47 @@
 <a name="279"><span class="lineNum">     279 </span><span class="lineCov">          1 :         ep.setErrorName(Gen::ErrorPass::ErrorName::ExistsError);</span></a>
 <a name="280"><span class="lineNum">     280 </span><span class="lineCov">          1 :         return true;</span></a>
 <a name="281"><span class="lineNum">     281 </span>            :     }</a>
-<a name="282"><span class="lineNum">     282 </span><span class="lineCov">     200185 :     return false;</span></a>
+<a name="282"><span class="lineNum">     282 </span><span class="lineCov">     200187 :     return false;</span></a>
 <a name="283"><span class="lineNum">     283 </span>            : }</a>
 <a name="284"><span class="lineNum">     284 </span>            :         </a>
 <a name="285"><span class="lineNum">     285 </span>            : //----------------------------------------------------------------</a>
 <a name="286"><span class="lineNum">     286 </span>            : </a>
 <a name="287"><span class="lineNum">     287 </span>            : bool</a>
-<a name="288"><span class="lineNum">     288 </span><span class="lineCov">     400285 : CrapsTable::fifBetPtrNull(const BetPtr       pBet,</span></a>
+<a name="288"><span class="lineNum">     288 </span><span class="lineCov">     400288 : CrapsTable::fifBetPtrNull(const BetPtr       pBet,</span></a>
 <a name="289"><span class="lineNum">     289 </span>            :                           const std::string&amp; fName,</a>
 <a name="290"><span class="lineNum">     290 </span>            :                           Gen::ErrorPass&amp;    ep) const</a>
 <a name="291"><span class="lineNum">     291 </span>            : {</a>
 <a name="292"><span class="lineNum">     292 </span>            :     // fault if betPtr is null</a>
-<a name="293"><span class="lineNum">     293 </span><span class="lineCov">     400285 :     if (pBet == nullptr)</span></a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineCov">     400288 :     if (pBet == nullptr)</span></a>
 <a name="294"><span class="lineNum">     294 </span>            :     {</a>
 <a name="295"><span class="lineNum">     295 </span><span class="lineCov">          5 :         ep.setDescription(&quot;CrapsTable::&quot; + fName + &quot; pBet is nullptr.&quot;);</span></a>
 <a name="296"><span class="lineNum">     296 </span><span class="lineCov">          5 :         return true;</span></a>
 <a name="297"><span class="lineNum">     297 </span>            :     }</a>
-<a name="298"><span class="lineNum">     298 </span><span class="lineCov">     400280 :     return false;</span></a>
+<a name="298"><span class="lineNum">     298 </span><span class="lineCov">     400283 :     return false;</span></a>
 <a name="299"><span class="lineNum">     299 </span>            : }</a>
 <a name="300"><span class="lineNum">     300 </span>            :         </a>
 <a name="301"><span class="lineNum">     301 </span>            : //----------------------------------------------------------------</a>
 <a name="302"><span class="lineNum">     302 </span>            : </a>
 <a name="303"><span class="lineNum">     303 </span>            : bool</a>
-<a name="304"><span class="lineNum">     304 </span><span class="lineCov">     200085 : CrapsTable::fifMissingBet(const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="304"><span class="lineNum">     304 </span><span class="lineCov">     200086 : CrapsTable::fifMissingBet(const CrapsBet&amp; bet, size_t idx, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="305"><span class="lineNum">     305 </span>            : {</a>
 <a name="306"><span class="lineNum">     306 </span>            :     // fault if bet is not on the table and sets ep error diag</a>
-<a name="307"><span class="lineNum">     307 </span><span class="lineCov">     200085 :     if (!haveBet(bet.betId()))</span></a>
+<a name="307"><span class="lineNum">     307 </span><span class="lineCov">     200086 :     if (!haveBet(bet.betId()))</span></a>
 <a name="308"><span class="lineNum">     308 </span>            :     {</a>
 <a name="309"><span class="lineNum">     309 </span><span class="lineCov">          6 :         ep.setDescription(diagPrefix(idx, bet) +</span></a>
 <a name="310"><span class="lineNum">     310 </span><span class="lineCov">          3 :                           &quot;This bet is not on the table.&quot;);</span></a>
 <a name="311"><span class="lineNum">     311 </span><span class="lineCov">          3 :         ep.setErrorName(Gen::ErrorPass::ErrorName::NotFoundError);</span></a>
 <a name="312"><span class="lineNum">     312 </span><span class="lineCov">          3 :         return true;</span></a>
 <a name="313"><span class="lineNum">     313 </span>            :     }</a>
-<a name="314"><span class="lineNum">     314 </span><span class="lineCov">     200082 :     return false;</span></a>
+<a name="314"><span class="lineNum">     314 </span><span class="lineCov">     200083 :     return false;</span></a>
 <a name="315"><span class="lineNum">     315 </span>            : }</a>
 <a name="316"><span class="lineNum">     316 </span>            :         </a>
 <a name="317"><span class="lineNum">     317 </span>            : //----------------------------------------------------------------</a>
 <a name="318"><span class="lineNum">     318 </span>            : </a>
 <a name="319"><span class="lineNum">     319 </span>            : bool</a>
-<a name="320"><span class="lineNum">     320 </span><span class="lineCov">         21 : CrapsTable::fifBetMustRemain(BetPtr pBet, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="320"><span class="lineNum">     320 </span><span class="lineCov">         22 : CrapsTable::fifBetMustRemain(BetPtr pBet, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="321"><span class="lineNum">     321 </span>            : {</a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineCov">         21 :     if (!isBetRemovable(pBet))</span></a>
+<a name="322"><span class="lineNum">     322 </span><span class="lineCov">         22 :     if (!isBetRemovable(pBet))</span></a>
 <a name="323"><span class="lineNum">     323 </span>            :     {</a>
 <a name="324"><span class="lineNum">     324 </span><span class="lineCov">         12 :         EP_SET(ep, En::UnsetErrorName, Et::ProcessingError, Es::Indeterminate,</span></a>
 <a name="325"><span class="lineNum">     325 </span>            :                &quot;Unable to remove bet. PassLine|Come bets with points &quot;</a>
@@ -390,33 +390,33 @@
 <a name="328"><span class="lineNum">     328 </span><span class="lineCov">          3 :         ep.setErrorName(&quot;Betting Error&quot;);</span></a>
 <a name="329"><span class="lineNum">     329 </span><span class="lineCov">          3 :         return true;</span></a>
 <a name="330"><span class="lineNum">     330 </span>            :     }</a>
-<a name="331"><span class="lineNum">     331 </span><span class="lineCov">         18 :     return false;</span></a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineCov">         19 :     return false;</span></a>
 <a name="332"><span class="lineNum">     332 </span>            : }</a>
 <a name="333"><span class="lineNum">     333 </span>            :     </a>
 <a name="334"><span class="lineNum">     334 </span>            : //----------------------------------------------------------------</a>
 <a name="335"><span class="lineNum">     335 </span>            : </a>
 <a name="336"><span class="lineNum">     336 </span>            : bool</a>
-<a name="337"><span class="lineNum">     337 </span><span class="lineCov">     200205 : CrapsTable::fifZeroAmount(const CrapsBet&amp; bet,</span></a>
+<a name="337"><span class="lineNum">     337 </span><span class="lineCov">     200207 : CrapsTable::fifZeroAmount(const CrapsBet&amp; bet,</span></a>
 <a name="338"><span class="lineNum">     338 </span>            :                           Gen::Money amt,</a>
 <a name="339"><span class="lineNum">     339 </span>            :                           size_t idx,</a>
 <a name="340"><span class="lineNum">     340 </span>            :                           Gen::ErrorPass&amp; ep) const</a>
 <a name="341"><span class="lineNum">     341 </span>            : {</a>
-<a name="342"><span class="lineNum">     342 </span><span class="lineCov">     200205 :     if (amt == 0)</span></a>
+<a name="342"><span class="lineNum">     342 </span><span class="lineCov">     200207 :     if (amt == 0)</span></a>
 <a name="343"><span class="lineNum">     343 </span>            :     {</a>
 <a name="344"><span class="lineNum">     344 </span><span class="lineCov">          2 :         ep.setDescription(diagPrefix(idx, bet) + &quot;Bet cannot be $0.&quot;);</span></a>
 <a name="345"><span class="lineNum">     345 </span><span class="lineCov">          2 :         ep.setErrorName(Gen::ErrorPass::ErrorName::InvalidArgumentError);</span></a>
 <a name="346"><span class="lineNum">     346 </span><span class="lineCov">          2 :         return true;</span></a>
 <a name="347"><span class="lineNum">     347 </span>            :     }</a>
-<a name="348"><span class="lineNum">     348 </span><span class="lineCov">     200203 :     return false;</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">     200205 :     return false;</span></a>
 <a name="349"><span class="lineNum">     349 </span>            : }</a>
 <a name="350"><span class="lineNum">     350 </span>            : </a>
 <a name="351"><span class="lineNum">     351 </span>            : //----------------------------------------------------------------</a>
 <a name="352"><span class="lineNum">     352 </span>            : </a>
 <a name="353"><span class="lineNum">     353 </span>            : bool</a>
-<a name="354"><span class="lineNum">     354 </span><span class="lineCov">     200185 : CrapsTable::fifComeDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineCov">     200187 : CrapsTable::fifComeDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="355"><span class="lineNum">     355 </span>            : {</a>
 <a name="356"><span class="lineNum">     356 </span>            :     // fault if come/dontcome bet is disallowed and sets ep error diag</a>
-<a name="357"><span class="lineNum">     357 </span><span class="lineCov">     200185 :     if (bet.betName() == BetName::Come || bet.betName() == BetName::DontCome)</span></a>
+<a name="357"><span class="lineNum">     357 </span><span class="lineCov">     200187 :     if (bet.betName() == BetName::Come || bet.betName() == BetName::DontCome)</span></a>
 <a name="358"><span class="lineNum">     358 </span>            :     {</a>
 <a name="359"><span class="lineNum">     359 </span><span class="lineCov">     100014 :         if (point_ == 0)</span></a>
 <a name="360"><span class="lineNum">     360 </span>            :         {</a>
@@ -437,23 +437,23 @@
 <a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 :             return true;</span></a>
 <a name="376"><span class="lineNum">     376 </span>            :         }</a>
 <a name="377"><span class="lineNum">     377 </span>            :     }</a>
-<a name="378"><span class="lineNum">     378 </span><span class="lineCov">     200183 :     return false;</span></a>
+<a name="378"><span class="lineNum">     378 </span><span class="lineCov">     200185 :     return false;</span></a>
 <a name="379"><span class="lineNum">     379 </span>            : }</a>
 <a name="380"><span class="lineNum">     380 </span>            :     </a>
 <a name="381"><span class="lineNum">     381 </span>            : //----------------------------------------------------------------</a>
 <a name="382"><span class="lineNum">     382 </span>            : </a>
 <a name="383"><span class="lineNum">     383 </span>            : bool</a>
-<a name="384"><span class="lineNum">     384 </span><span class="lineCov">     200183 : CrapsTable::fifDontPassDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
+<a name="384"><span class="lineNum">     384 </span><span class="lineCov">     200185 : CrapsTable::fifDontPassDisallowed(const CrapsBet&amp; bet, Gen::ErrorPass&amp; ep) const</span></a>
 <a name="385"><span class="lineNum">     385 </span>            : {</a>
 <a name="386"><span class="lineNum">     386 </span>            :     // fault if DontPass is disallowed and sets ep error diag</a>
-<a name="387"><span class="lineNum">     387 </span><span class="lineCov">     200183 :     if (bet.betName() == BetName::DontPass &amp;&amp; point_ != 0)</span></a>
+<a name="387"><span class="lineNum">     387 </span><span class="lineCov">     200185 :     if (bet.betName() == BetName::DontPass &amp;&amp; point_ != 0)</span></a>
 <a name="388"><span class="lineNum">     388 </span>            :     {</a>
 <a name="389"><span class="lineNum">     389 </span><span class="lineCov">          4 :         ep.setDescription(diagPrefix(1, bet) + &quot;This bet is not allowed &quot;</span></a>
 <a name="390"><span class="lineNum">     390 </span><span class="lineCov">          2 :                           &quot;while there is already a point.&quot;);</span></a>
 <a name="391"><span class="lineNum">     391 </span><span class="lineCov">          2 :         ep.setErrorName(Gen::ErrorPass::ErrorName::IllegalStateError);</span></a>
 <a name="392"><span class="lineNum">     392 </span><span class="lineCov">          2 :         return true;</span></a>
 <a name="393"><span class="lineNum">     393 </span>            :     }</a>
-<a name="394"><span class="lineNum">     394 </span><span class="lineCov">     200181 :     return false;</span></a>
+<a name="394"><span class="lineNum">     394 </span><span class="lineCov">     200183 :     return false;</span></a>
 <a name="395"><span class="lineNum">     395 </span>            : }</a>
 <a name="396"><span class="lineNum">     396 </span>            : </a>
 <a name="397"><span class="lineNum">     397 </span>            : //----------------------------------------------------------------</a>
@@ -515,49 +515,49 @@
 <a name="453"><span class="lineNum">     453 </span>            : //----------------------------------------------------------------</a>
 <a name="454"><span class="lineNum">     454 </span>            : </a>
 <a name="455"><span class="lineNum">     455 </span>            : bool</a>
-<a name="456"><span class="lineNum">     456 </span><span class="lineCov">     200195 : CrapsTable::fifBadMinMaxLineBets(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
+<a name="456"><span class="lineNum">     456 </span><span class="lineCov">     200197 : CrapsTable::fifBadMinMaxLineBets(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
 <a name="457"><span class="lineNum">     457 </span>            :                                  size_t idx, Gen::ErrorPass&amp; ep) const</a>
 <a name="458"><span class="lineNum">     458 </span>            : {</a>
 <a name="459"><span class="lineNum">     459 </span>            :     // fault if exceeded limits and sets ep error diag</a>
-<a name="460"><span class="lineNum">     460 </span><span class="lineCov">     200195 :     if (!withinMinMaxLineBets(bet.betName(), amt, ep))</span></a>
+<a name="460"><span class="lineNum">     460 </span><span class="lineCov">     200197 :     if (!withinMinMaxLineBets(bet.betName(), amt, ep))</span></a>
 <a name="461"><span class="lineNum">     461 </span>            :     {</a>
 <a name="462"><span class="lineNum">     462 </span><span class="lineCov">          2 :         ep.prepend(diagPrefix(idx, bet));</span></a>
 <a name="463"><span class="lineNum">     463 </span><span class="lineCov">          2 :         ep.setErrorName(Gen::ErrorPass::ErrorName::RangeError);</span></a>
 <a name="464"><span class="lineNum">     464 </span><span class="lineCov">          2 :         return true;</span></a>
 <a name="465"><span class="lineNum">     465 </span>            :     }</a>
-<a name="466"><span class="lineNum">     466 </span><span class="lineCov">     200193 :     return false;</span></a>
+<a name="466"><span class="lineNum">     466 </span><span class="lineCov">     200195 :     return false;</span></a>
 <a name="467"><span class="lineNum">     467 </span>            : }</a>
 <a name="468"><span class="lineNum">     468 </span>            : </a>
 <a name="469"><span class="lineNum">     469 </span>            : //----------------------------------------------------------------</a>
 <a name="470"><span class="lineNum">     470 </span>            : </a>
 <a name="471"><span class="lineNum">     471 </span>            : bool</a>
-<a name="472"><span class="lineNum">     472 </span><span class="lineCov">     200193 : CrapsTable::fifBadMinMaxSideBets(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
+<a name="472"><span class="lineNum">     472 </span><span class="lineCov">     200195 : CrapsTable::fifBadMinMaxSideBets(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
 <a name="473"><span class="lineNum">     473 </span>            :                                  size_t idx, Gen::ErrorPass&amp; ep) const</a>
 <a name="474"><span class="lineNum">     474 </span>            : {</a>
 <a name="475"><span class="lineNum">     475 </span>            :     // fault if exceeded limits and sets ep error diag</a>
-<a name="476"><span class="lineNum">     476 </span><span class="lineCov">     200193 :     if (!withinMinMaxSideBets(bet.betName(), amt, ep))</span></a>
+<a name="476"><span class="lineNum">     476 </span><span class="lineCov">     200195 :     if (!withinMinMaxSideBets(bet.betName(), amt, ep))</span></a>
 <a name="477"><span class="lineNum">     477 </span>            :     {</a>
 <a name="478"><span class="lineNum">     478 </span><span class="lineCov">         10 :         ep.prepend(diagPrefix(idx, bet));</span></a>
 <a name="479"><span class="lineNum">     479 </span><span class="lineCov">         10 :         ep.setErrorName(Gen::ErrorPass::ErrorName::RangeError);</span></a>
 <a name="480"><span class="lineNum">     480 </span><span class="lineCov">         10 :         return true;</span></a>
 <a name="481"><span class="lineNum">     481 </span>            :     }</a>
-<a name="482"><span class="lineNum">     482 </span><span class="lineCov">     200183 :     return false;</span></a>
+<a name="482"><span class="lineNum">     482 </span><span class="lineCov">     200185 :     return false;</span></a>
 <a name="483"><span class="lineNum">     483 </span>            : }</a>
 <a name="484"><span class="lineNum">     484 </span>            : </a>
 <a name="485"><span class="lineNum">     485 </span>            : //----------------------------------------------------------------</a>
 <a name="486"><span class="lineNum">     486 </span>            : </a>
 <a name="487"><span class="lineNum">     487 </span>            : bool</a>
-<a name="488"><span class="lineNum">     488 </span><span class="lineCov">     200183 : CrapsTable::fifBadMultiples(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
+<a name="488"><span class="lineNum">     488 </span><span class="lineCov">     200185 : CrapsTable::fifBadMultiples(const CrapsBet&amp; bet, Gen::Money amt,</span></a>
 <a name="489"><span class="lineNum">     489 </span>            :                             size_t idx, Gen::ErrorPass&amp; ep) const</a>
 <a name="490"><span class="lineNum">     490 </span>            : {</a>
 <a name="491"><span class="lineNum">     491 </span>            :     // fault if not a proper multiple and sets ep error diag</a>
-<a name="492"><span class="lineNum">     492 </span><span class="lineCov">     200183 :     if (!goodMultiplesSideBets(bet.betName(), amt, ep))</span></a>
+<a name="492"><span class="lineNum">     492 </span><span class="lineCov">     200185 :     if (!goodMultiplesSideBets(bet.betName(), amt, ep))</span></a>
 <a name="493"><span class="lineNum">     493 </span>            :     {</a>
 <a name="494"><span class="lineNum">     494 </span><span class="lineNoCov">          0 :         ep.prepend(diagPrefix(idx, bet));</span></a>
 <a name="495"><span class="lineNum">     495 </span><span class="lineNoCov">          0 :         ep.setErrorName(&quot;Not a Multiple&quot;);</span></a>
 <a name="496"><span class="lineNum">     496 </span><span class="lineNoCov">          0 :         return true;</span></a>
 <a name="497"><span class="lineNum">     497 </span>            :     }</a>
-<a name="498"><span class="lineNum">     498 </span><span class="lineCov">     200183 :     return false;</span></a>
+<a name="498"><span class="lineNum">     498 </span><span class="lineCov">     200185 :     return false;</span></a>
 <a name="499"><span class="lineNum">     499 </span>            : }</a>
 <a name="500"><span class="lineNum">     500 </span>            : </a>
 <a name="501"><span class="lineNum">     501 </span>            : //----------------------------------------------------------------</a>
@@ -661,20 +661,20 @@
 <a name="599"><span class="lineNum">     599 </span>            : //----------------------------------------------------------------</a>
 <a name="600"><span class="lineNum">     600 </span>            : </a>
 <a name="601"><span class="lineNum">     601 </span>            : bool</a>
-<a name="602"><span class="lineNum">     602 </span><span class="lineCov">     200195 : CrapsTable::withinMinMaxLineBets(BetName betName,</span></a>
+<a name="602"><span class="lineNum">     602 </span><span class="lineCov">     200197 : CrapsTable::withinMinMaxLineBets(BetName betName,</span></a>
 <a name="603"><span class="lineNum">     603 </span>            :                                  Gen::Money amt,</a>
 <a name="604"><span class="lineNum">     604 </span>            :                                  Gen::ErrorPass&amp; ep) const</a>
 <a name="605"><span class="lineNum">     605 </span>            : {</a>
-<a name="606"><span class="lineNum">     606 </span><span class="lineCov">     200195 :     if (betName == BetName::PassLine ||</span></a>
-<a name="607"><span class="lineNum">     607 </span><span class="lineCov">        127 :         betName == BetName::Come     ||     </span></a>
-<a name="608"><span class="lineNum">     608 </span><span class="lineCov">        118 :         betName == BetName::DontPass ||</span></a>
-<a name="609"><span class="lineNum">     609 </span><span class="lineCov">        117 :         betName == BetName::DontCome ||</span></a>
-<a name="610"><span class="lineNum">     610 </span><span class="lineCov">         79 :         betName == BetName::Place    ||</span></a>
-<a name="611"><span class="lineNum">     611 </span><span class="lineCov">         70 :         betName == BetName::Buy      ||</span></a>
+<a name="606"><span class="lineNum">     606 </span><span class="lineCov">     200197 :     if (betName == BetName::PassLine ||</span></a>
+<a name="607"><span class="lineNum">     607 </span><span class="lineCov">        128 :         betName == BetName::Come     ||     </span></a>
+<a name="608"><span class="lineNum">     608 </span><span class="lineCov">        119 :         betName == BetName::DontPass ||</span></a>
+<a name="609"><span class="lineNum">     609 </span><span class="lineCov">        118 :         betName == BetName::DontCome ||</span></a>
+<a name="610"><span class="lineNum">     610 </span><span class="lineCov">         80 :         betName == BetName::Place    ||</span></a>
+<a name="611"><span class="lineNum">     611 </span><span class="lineCov">         71 :         betName == BetName::Buy      ||</span></a>
 <a name="612"><span class="lineNum">     612 </span>            :         betName == BetName::Lay)</a>
 <a name="613"><span class="lineNum">     613 </span>            :     {</a>
-<a name="614"><span class="lineNum">     614 </span><span class="lineCov">     200126 :         const auto&amp; limit = rules_.wagerLimit(betName);</span></a>
-<a name="615"><span class="lineNum">     615 </span><span class="lineCov">     200126 :         if (amt &lt; limit.minimum || amt &gt; limit.maximum)</span></a>
+<a name="614"><span class="lineNum">     614 </span><span class="lineCov">     200127 :         const auto&amp; limit = rules_.wagerLimit(betName);</span></a>
+<a name="615"><span class="lineNum">     615 </span><span class="lineCov">     200127 :         if (amt &lt; limit.minimum || amt &gt; limit.maximum)</span></a>
 <a name="616"><span class="lineNum">     616 </span>            :         {</a>
 <a name="617"><span class="lineNum">     617 </span><span class="lineCov">          6 :             ep.setDescription(diagLimits(amt) +</span></a>
 <a name="618"><span class="lineNum">     618 </span><span class="lineCov">          8 :                 &quot;(min:&quot; + std::to_string(limit.minimum) +</span></a>
@@ -682,22 +682,22 @@
 <a name="620"><span class="lineNum">     620 </span><span class="lineCov">          2 :             return false;</span></a>
 <a name="621"><span class="lineNum">     621 </span>            :         }</a>
 <a name="622"><span class="lineNum">     622 </span>            :     }</a>
-<a name="623"><span class="lineNum">     623 </span><span class="lineCov">     200193 :     return true;</span></a>
+<a name="623"><span class="lineNum">     623 </span><span class="lineCov">     200195 :     return true;</span></a>
 <a name="624"><span class="lineNum">     624 </span>            : }</a>
 <a name="625"><span class="lineNum">     625 </span>            : </a>
 <a name="626"><span class="lineNum">     626 </span>            : //----------------------------------------------------------------</a>
 <a name="627"><span class="lineNum">     627 </span>            : </a>
 <a name="628"><span class="lineNum">     628 </span>            : bool</a>
-<a name="629"><span class="lineNum">     629 </span><span class="lineCov">     200193 : CrapsTable::withinMinMaxSideBets(BetName betName,</span></a>
+<a name="629"><span class="lineNum">     629 </span><span class="lineCov">     200195 : CrapsTable::withinMinMaxSideBets(BetName betName,</span></a>
 <a name="630"><span class="lineNum">     630 </span>            :                                  Gen::Money amt,</a>
 <a name="631"><span class="lineNum">     631 </span>            :                                  Gen::ErrorPass&amp; ep) const</a>
 <a name="632"><span class="lineNum">     632 </span>            : {</a>
-<a name="633"><span class="lineNum">     633 </span><span class="lineCov">     200193 :     if (betName != BetName::Field &amp;&amp; betName != BetName::CandE &amp;&amp;</span></a>
-<a name="634"><span class="lineNum">     634 </span><span class="lineCov">     200149 :         betName != BetName::Horn &amp;&amp; betName != BetName::World)</span></a>
-<a name="635"><span class="lineNum">     635 </span><span class="lineCov">     200141 :         return true;</span></a>
+<a name="633"><span class="lineNum">     633 </span><span class="lineCov">     200195 :     if (betName != BetName::Field &amp;&amp; betName != BetName::CandE &amp;&amp;</span></a>
+<a name="634"><span class="lineNum">     634 </span><span class="lineCov">     200150 :         betName != BetName::Horn &amp;&amp; betName != BetName::World)</span></a>
+<a name="635"><span class="lineNum">     635 </span><span class="lineCov">     200142 :         return true;</span></a>
 <a name="636"><span class="lineNum">     636 </span>            : </a>
-<a name="637"><span class="lineNum">     637 </span><span class="lineCov">         52 :     const auto&amp; limit = rules_.wagerLimit(betName);</span></a>
-<a name="638"><span class="lineNum">     638 </span><span class="lineCov">         52 :     if (amt &lt; limit.minimum || amt &gt; limit.maximum)</span></a>
+<a name="637"><span class="lineNum">     637 </span><span class="lineCov">         53 :     const auto&amp; limit = rules_.wagerLimit(betName);</span></a>
+<a name="638"><span class="lineNum">     638 </span><span class="lineCov">         53 :     if (amt &lt; limit.minimum || amt &gt; limit.maximum)</span></a>
 <a name="639"><span class="lineNum">     639 </span>            :     {</a>
 <a name="640"><span class="lineNum">     640 </span><span class="lineCov">         12 :         ep.setDescription(diagLimits(amt) +</span></a>
 <a name="641"><span class="lineNum">     641 </span><span class="lineCov">         16 :             &quot;(min:&quot; + std::to_string(limit.minimum) +</span></a>
@@ -705,15 +705,15 @@
 <a name="643"><span class="lineNum">     643 </span><span class="lineCov">          4 :         return false;</span></a>
 <a name="644"><span class="lineNum">     644 </span>            :     }</a>
 <a name="645"><span class="lineNum">     645 </span>            : </a>
-<a name="646"><span class="lineNum">     646 </span><span class="lineCov">         48 :     unsigned components = 0;</span></a>
-<a name="647"><span class="lineNum">     647 </span><span class="lineCov">         48 :     switch (betName)</span></a>
+<a name="646"><span class="lineNum">     646 </span><span class="lineCov">         49 :     unsigned components = 0;</span></a>
+<a name="647"><span class="lineNum">     647 </span><span class="lineCov">         49 :     switch (betName)</span></a>
 <a name="648"><span class="lineNum">     648 </span>            :     {</a>
 <a name="649"><span class="lineNum">     649 </span><span class="lineCov">          8 :         case BetName::CandE: components = 2; break;</span></a>
 <a name="650"><span class="lineNum">     650 </span><span class="lineCov">          9 :         case BetName::Horn:  components = 4; break;</span></a>
 <a name="651"><span class="lineNum">     651 </span><span class="lineCov">          7 :         case BetName::World: components = 5; break;</span></a>
-<a name="652"><span class="lineNum">     652 </span><span class="lineCov">         24 :         default: break;</span></a>
+<a name="652"><span class="lineNum">     652 </span><span class="lineCov">         25 :         default: break;</span></a>
 <a name="653"><span class="lineNum">     653 </span>            :     }</a>
-<a name="654"><span class="lineNum">     654 </span><span class="lineCov">         48 :     if (components == 0) return true;</span></a>
+<a name="654"><span class="lineNum">     654 </span><span class="lineCov">         49 :     if (components == 0) return true;</span></a>
 <a name="655"><span class="lineNum">     655 </span>            : </a>
 <a name="656"><span class="lineNum">     656 </span><span class="lineCov">         24 :     const auto&amp; aggregate = rules_.aggregateLimit(betName);</span></a>
 <a name="657"><span class="lineNum">     657 </span><span class="lineCov">         24 :     if (amt % components != 0)</span></a>
@@ -758,12 +758,12 @@
 <a name="696"><span class="lineNum">     696 </span>            : //----------------------------------------------------------------</a>
 <a name="697"><span class="lineNum">     697 </span>            : </a>
 <a name="698"><span class="lineNum">     698 </span>            : bool</a>
-<a name="699"><span class="lineNum">     699 </span><span class="lineCov">     200183 : CrapsTable::goodMultiplesSideBets(BetName betName,</span></a>
+<a name="699"><span class="lineNum">     699 </span><span class="lineCov">     200185 : CrapsTable::goodMultiplesSideBets(BetName betName,</span></a>
 <a name="700"><span class="lineNum">     700 </span>            :                           Gen::Money amt,</a>
 <a name="701"><span class="lineNum">     701 </span>            :                           Gen::ErrorPass&amp; ep) const</a>
 <a name="702"><span class="lineNum">     702 </span>            : {</a>
-<a name="703"><span class="lineNum">     703 </span><span class="lineCov">     200183 :     const auto increment = rules_.wagerLimit(betName).increment;</span></a>
-<a name="704"><span class="lineNum">     704 </span><span class="lineCov">     200183 :     if (increment &gt; 1 &amp;&amp; (amt % increment != 0))</span></a>
+<a name="703"><span class="lineNum">     703 </span><span class="lineCov">     200185 :     const auto increment = rules_.wagerLimit(betName).increment;</span></a>
+<a name="704"><span class="lineNum">     704 </span><span class="lineCov">     200185 :     if (increment &gt; 1 &amp;&amp; (amt % increment != 0))</span></a>
 <a name="705"><span class="lineNum">     705 </span>            :     {</a>
 <a name="706"><span class="lineNum">     706 </span><span class="lineNoCov">          0 :         ep.setDescription(&quot;This bet must be a multiple of &quot; +</span></a>
 <a name="707"><span class="lineNum">     707 </span><span class="lineNoCov">          0 :                           std::to_string(increment) + &quot;. &quot; +</span></a>
@@ -772,7 +772,7 @@
 <a name="710"><span class="lineNum">     710 </span><span class="lineNoCov">          0 :                           std::to_string(increment) + &quot;.&quot;);</span></a>
 <a name="711"><span class="lineNum">     711 </span><span class="lineNoCov">          0 :         return false;</span></a>
 <a name="712"><span class="lineNum">     712 </span>            :     }</a>
-<a name="713"><span class="lineNum">     713 </span><span class="lineCov">     200183 :     return true;</span></a>
+<a name="713"><span class="lineNum">     713 </span><span class="lineCov">     200185 :     return true;</span></a>
 <a name="714"><span class="lineNum">     714 </span>            : }</a>
 <a name="715"><span class="lineNum">     715 </span>            : </a>
 <a name="716"><span class="lineNum">     716 </span>            : //----------------------------------------------------------------</a>

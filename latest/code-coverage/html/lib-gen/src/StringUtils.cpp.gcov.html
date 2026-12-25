@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">17</td>
@@ -185,11 +185,11 @@
 <a name="123"><span class="lineNum">     123 </span>            :     The substring to remove.</a>
 <a name="124"><span class="lineNum">     124 </span>            : */</a>
 <a name="125"><span class="lineNum">     125 </span>            : void</a>
-<a name="126"><span class="lineNum">     126 </span><span class="lineCov">         20 : StringUtils::trimEnd(std::string&amp; s1, const std::string&amp; s2)</span></a>
+<a name="126"><span class="lineNum">     126 </span><span class="lineCov">         21 : StringUtils::trimEnd(std::string&amp; s1, const std::string&amp; s2)</span></a>
 <a name="127"><span class="lineNum">     127 </span>            : {</a>
-<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         20 :     string::size_type endpos = s1.find_last_not_of(s2);</span></a>
-<a name="129"><span class="lineNum">     129 </span><span class="lineCov">         20 :     s1.erase(endpos + 1);</span></a>
-<a name="130"><span class="lineNum">     130 </span><span class="lineCov">         20 : }</span></a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         21 :     string::size_type endpos = s1.find_last_not_of(s2);</span></a>
+<a name="129"><span class="lineNum">     129 </span><span class="lineCov">         21 :     s1.erase(endpos + 1);</span></a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">         21 : }</span></a>
 <a name="131"><span class="lineNum">     131 </span>            : </a>
 <a name="132"><span class="lineNum">     132 </span>            : /*-----------------------------------------------------------*//**</a>
 <a name="133"><span class="lineNum">     133 </span>            : </a>
@@ -337,14 +337,14 @@
 <a name="275"><span class="lineNum">     275 </span>            :     content, otherwise false.</a>
 <a name="276"><span class="lineNum">     276 </span>            : */</a>
 <a name="277"><span class="lineNum">     277 </span>            : bool</a>
-<a name="278"><span class="lineNum">     278 </span><span class="lineCov">        925 : StringUtils::insensitivePredicate(</span></a>
+<a name="278"><span class="lineNum">     278 </span><span class="lineCov">       1096 : StringUtils::insensitivePredicate(</span></a>
 <a name="279"><span class="lineNum">     279 </span>            :     const std::string::value_type &amp;s1,</a>
 <a name="280"><span class="lineNum">     280 </span>            :     const std::string::value_type &amp;s2)</a>
 <a name="281"><span class="lineNum">     281 </span>            : {</a>
 <a name="282"><span class="lineNum">     282 </span>            :     // The ctype functions are undefined for a negative char, so go</a>
 <a name="283"><span class="lineNum">     283 </span>            :     // through unsigned char.</a>
-<a name="284"><span class="lineNum">     284 </span><span class="lineCov">        925 :     return std::toupper(static_cast&lt;unsigned char&gt;(s1)) ==</span></a>
-<a name="285"><span class="lineNum">     285 </span><span class="lineCov">        925 :            std::toupper(static_cast&lt;unsigned char&gt;(s2));</span></a>
+<a name="284"><span class="lineNum">     284 </span><span class="lineCov">       1096 :     return std::toupper(static_cast&lt;unsigned char&gt;(s1)) ==</span></a>
+<a name="285"><span class="lineNum">     285 </span><span class="lineCov">       1096 :            std::toupper(static_cast&lt;unsigned char&gt;(s2));</span></a>
 <a name="286"><span class="lineNum">     286 </span>            : }</a>
 <a name="287"><span class="lineNum">     287 </span>            : </a>
 <a name="288"><span class="lineNum">     288 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -362,13 +362,13 @@
 <a name="300"><span class="lineNum">     300 </span>            :     content, otherwise false.</a>
 <a name="301"><span class="lineNum">     301 </span>            : */</a>
 <a name="302"><span class="lineNum">     302 </span>            : bool</a>
-<a name="303"><span class="lineNum">     303 </span><span class="lineCov">        838 : StringUtils::insensitiveEquals(const std::string&amp; s1, const std::string&amp; s2)</span></a>
+<a name="303"><span class="lineNum">     303 </span><span class="lineCov">        912 : StringUtils::insensitiveEquals(const std::string&amp; s1, const std::string&amp; s2)</span></a>
 <a name="304"><span class="lineNum">     304 </span>            : {</a>
-<a name="305"><span class="lineNum">     305 </span><span class="lineCov">        838 :     return s1.size() == s2.size() &amp;&amp; std::equal(</span></a>
+<a name="305"><span class="lineNum">     305 </span><span class="lineCov">        912 :     return s1.size() == s2.size() &amp;&amp; std::equal(</span></a>
 <a name="306"><span class="lineNum">     306 </span>            :         s1.begin(),</a>
 <a name="307"><span class="lineNum">     307 </span>            :         s1.end(),</a>
 <a name="308"><span class="lineNum">     308 </span>            :         s2.begin(),</a>
-<a name="309"><span class="lineNum">     309 </span><span class="lineCov">        838 :         insensitivePredicate);</span></a>
+<a name="309"><span class="lineNum">     309 </span><span class="lineCov">        912 :         insensitivePredicate);</span></a>
 <a name="310"><span class="lineNum">     310 </span>            : }</a>
 <a name="311"><span class="lineNum">     311 </span>            : </a>
 <a name="312"><span class="lineNum">     312 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -404,15 +404,15 @@
 <a name="342"><span class="lineNum">     342 </span>            :     The converted string.</a>
 <a name="343"><span class="lineNum">     343 </span>            : */</a>
 <a name="344"><span class="lineNum">     344 </span>            : std::string</a>
-<a name="345"><span class="lineNum">     345 </span><span class="lineCov">        100 : StringUtils::toLower(const std::string&amp; s1)</span></a>
+<a name="345"><span class="lineNum">     345 </span><span class="lineCov">        166 : StringUtils::toLower(const std::string&amp; s1)</span></a>
 <a name="346"><span class="lineNum">     346 </span>            : {</a>
-<a name="347"><span class="lineNum">     347 </span><span class="lineCov">        100 :     std::string result;</span></a>
-<a name="348"><span class="lineNum">     348 </span><span class="lineCov">        100 :     result.reserve(s1.size());</span></a>
-<a name="349"><span class="lineNum">     349 </span><span class="lineCov">        734 :     for (unsigned char c : s1)</span></a>
+<a name="347"><span class="lineNum">     347 </span><span class="lineCov">        166 :     std::string result;</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">        166 :     result.reserve(s1.size());</span></a>
+<a name="349"><span class="lineNum">     349 </span><span class="lineCov">       1264 :     for (unsigned char c : s1)</span></a>
 <a name="350"><span class="lineNum">     350 </span>            :     {</a>
-<a name="351"><span class="lineNum">     351 </span><span class="lineCov">        634 :         result += static_cast&lt;char&gt;(std::tolower(c));</span></a>
+<a name="351"><span class="lineNum">     351 </span><span class="lineCov">       1098 :         result += static_cast&lt;char&gt;(std::tolower(c));</span></a>
 <a name="352"><span class="lineNum">     352 </span>            :     }</a>
-<a name="353"><span class="lineNum">     353 </span><span class="lineCov">        100 :     return result;</span></a>
+<a name="353"><span class="lineNum">     353 </span><span class="lineCov">        166 :     return result;</span></a>
 <a name="354"><span class="lineNum">     354 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="355"><span class="lineNum">     355 </span>            : </a>
 <a name="356"><span class="lineNum">     356 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -450,18 +450,18 @@
 <a name="388"><span class="lineNum">     388 </span>            :     The copy without white space.</a>
 <a name="389"><span class="lineNum">     389 </span>            : */</a>
 <a name="390"><span class="lineNum">     390 </span>            : std::string</a>
-<a name="391"><span class="lineNum">     391 </span><span class="lineCov">        123 : StringUtils::withoutWhitespace(const std::string&amp; s1)</span></a>
+<a name="391"><span class="lineNum">     391 </span><span class="lineCov">        141 : StringUtils::withoutWhitespace(const std::string&amp; s1)</span></a>
 <a name="392"><span class="lineNum">     392 </span>            : {</a>
-<a name="393"><span class="lineNum">     393 </span><span class="lineCov">        123 :     std::string result;</span></a>
-<a name="394"><span class="lineNum">     394 </span><span class="lineCov">        123 :     result.reserve(s1.size());</span></a>
-<a name="395"><span class="lineNum">     395 </span><span class="lineCov">        470 :     for (unsigned char c : s1)</span></a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineCov">        141 :     std::string result;</span></a>
+<a name="394"><span class="lineNum">     394 </span><span class="lineCov">        141 :     result.reserve(s1.size());</span></a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineCov">        524 :     for (unsigned char c : s1)</span></a>
 <a name="396"><span class="lineNum">     396 </span>            :     {</a>
-<a name="397"><span class="lineNum">     397 </span><span class="lineCov">        347 :         if (!std::isspace(c))</span></a>
+<a name="397"><span class="lineNum">     397 </span><span class="lineCov">        383 :         if (!std::isspace(c))</span></a>
 <a name="398"><span class="lineNum">     398 </span>            :         {</a>
-<a name="399"><span class="lineNum">     399 </span><span class="lineCov">        330 :             result += static_cast&lt;char&gt;(c);</span></a>
+<a name="399"><span class="lineNum">     399 </span><span class="lineCov">        366 :             result += static_cast&lt;char&gt;(c);</span></a>
 <a name="400"><span class="lineNum">     400 </span>            :         }</a>
 <a name="401"><span class="lineNum">     401 </span>            :     }</a>
-<a name="402"><span class="lineNum">     402 </span><span class="lineCov">        123 :     return result;</span></a>
+<a name="402"><span class="lineNum">     402 </span><span class="lineCov">        141 :     return result;</span></a>
 <a name="403"><span class="lineNum">     403 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="404"><span class="lineNum">     404 </span>            : </a>
 <a name="405"><span class="lineNum">     405 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -477,41 +477,41 @@
 <a name="415"><span class="lineNum">     415 </span>            :                      input line produces one empty output line.</a>
 <a name="416"><span class="lineNum">     416 </span>            : */</a>
 <a name="417"><span class="lineNum">     417 </span>            : void</a>
-<a name="418"><span class="lineNum">     418 </span><span class="lineCov">        128 : StringUtils::wrapLine(const std::string&amp; line,</span></a>
+<a name="418"><span class="lineNum">     418 </span><span class="lineCov">        134 : StringUtils::wrapLine(const std::string&amp; line,</span></a>
 <a name="419"><span class="lineNum">     419 </span>            :                       size_t maxWidth,</a>
 <a name="420"><span class="lineNum">     420 </span>            :                       std::vector&lt;std::string&gt;&amp; result)</a>
 <a name="421"><span class="lineNum">     421 </span>            : {</a>
-<a name="422"><span class="lineNum">     422 </span><span class="lineCov">        128 :     const auto first = line.find_first_not_of(&quot; \t&quot;);</span></a>
+<a name="422"><span class="lineNum">     422 </span><span class="lineCov">        134 :     const auto first = line.find_first_not_of(&quot; \t&quot;);</span></a>
 <a name="423"><span class="lineNum">     423 </span>            : </a>
-<a name="424"><span class="lineNum">     424 </span><span class="lineCov">        128 :     if (first == std::string::npos)</span></a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineCov">        134 :     if (first == std::string::npos)</span></a>
 <a name="425"><span class="lineNum">     425 </span>            :     {</a>
-<a name="426"><span class="lineNum">     426 </span><span class="lineCov">         47 :         result.emplace_back();</span></a>
-<a name="427"><span class="lineNum">     427 </span><span class="lineCov">         47 :         return;</span></a>
+<a name="426"><span class="lineNum">     426 </span><span class="lineCov">         49 :         result.emplace_back();</span></a>
+<a name="427"><span class="lineNum">     427 </span><span class="lineCov">         49 :         return;</span></a>
 <a name="428"><span class="lineNum">     428 </span>            :     }</a>
 <a name="429"><span class="lineNum">     429 </span>            : </a>
-<a name="430"><span class="lineNum">     430 </span><span class="lineCov">         81 :     const auto last = line.find_last_not_of(&quot; \t&quot;);</span></a>
-<a name="431"><span class="lineNum">     431 </span><span class="lineCov">         81 :     const std::string trimmed = line.substr(first, last - first + 1);</span></a>
+<a name="430"><span class="lineNum">     430 </span><span class="lineCov">         85 :     const auto last = line.find_last_not_of(&quot; \t&quot;);</span></a>
+<a name="431"><span class="lineNum">     431 </span><span class="lineCov">         85 :     const std::string trimmed = line.substr(first, last - first + 1);</span></a>
 <a name="432"><span class="lineNum">     432 </span>            : </a>
-<a name="433"><span class="lineNum">     433 </span><span class="lineCov">         81 :     size_t pos = 0;</span></a>
+<a name="433"><span class="lineNum">     433 </span><span class="lineCov">         85 :     size_t pos = 0;</span></a>
 <a name="434"><span class="lineNum">     434 </span>            : </a>
-<a name="435"><span class="lineNum">     435 </span><span class="lineCov">         94 :     while (pos &lt; trimmed.size())</span></a>
+<a name="435"><span class="lineNum">     435 </span><span class="lineCov">         98 :     while (pos &lt; trimmed.size())</span></a>
 <a name="436"><span class="lineNum">     436 </span>            :     {</a>
 <a name="437"><span class="lineNum">     437 </span>            :         // Skip whitespace before the next word.</a>
-<a name="438"><span class="lineNum">     438 </span><span class="lineCov">        214 :         while (pos &lt; trimmed.size() &amp;&amp;</span></a>
-<a name="439"><span class="lineNum">     439 </span><span class="lineCov">        107 :                (trimmed[pos] == ' ' || trimmed[pos] == '\t'))</span></a>
+<a name="438"><span class="lineNum">     438 </span><span class="lineCov">        222 :         while (pos &lt; trimmed.size() &amp;&amp;</span></a>
+<a name="439"><span class="lineNum">     439 </span><span class="lineCov">        111 :                (trimmed[pos] == ' ' || trimmed[pos] == '\t'))</span></a>
 <a name="440"><span class="lineNum">     440 </span>            :         {</a>
 <a name="441"><span class="lineNum">     441 </span><span class="lineCov">         13 :             ++pos;</span></a>
 <a name="442"><span class="lineNum">     442 </span>            :         }</a>
 <a name="443"><span class="lineNum">     443 </span>            : </a>
-<a name="444"><span class="lineNum">     444 </span><span class="lineCov">         94 :         if (pos &gt;= trimmed.size())</span></a>
+<a name="444"><span class="lineNum">     444 </span><span class="lineCov">         98 :         if (pos &gt;= trimmed.size())</span></a>
 <a name="445"><span class="lineNum">     445 </span><span class="lineNoCov">          0 :             break;</span></a>
 <a name="446"><span class="lineNum">     446 </span>            : </a>
-<a name="447"><span class="lineNum">     447 </span><span class="lineCov">         94 :         const size_t remaining = trimmed.size() - pos;</span></a>
+<a name="447"><span class="lineNum">     447 </span><span class="lineCov">         98 :         const size_t remaining = trimmed.size() - pos;</span></a>
 <a name="448"><span class="lineNum">     448 </span>            : </a>
-<a name="449"><span class="lineNum">     449 </span><span class="lineCov">         94 :         if (remaining &lt;= maxWidth)</span></a>
+<a name="449"><span class="lineNum">     449 </span><span class="lineCov">         98 :         if (remaining &lt;= maxWidth)</span></a>
 <a name="450"><span class="lineNum">     450 </span>            :         {</a>
-<a name="451"><span class="lineNum">     451 </span><span class="lineCov">         81 :             result.push_back(trimmed.substr(pos));</span></a>
-<a name="452"><span class="lineNum">     452 </span><span class="lineCov">         81 :             break;</span></a>
+<a name="451"><span class="lineNum">     451 </span><span class="lineCov">         85 :             result.push_back(trimmed.substr(pos));</span></a>
+<a name="452"><span class="lineNum">     452 </span><span class="lineCov">         85 :             break;</span></a>
 <a name="453"><span class="lineNum">     453 </span>            :         }</a>
 <a name="454"><span class="lineNum">     454 </span>            : </a>
 <a name="455"><span class="lineNum">     455 </span>            :         // Search backwards for whitespace within the allowed width.</a>
@@ -536,7 +536,7 @@
 <a name="474"><span class="lineNum">     474 </span><span class="lineCov">         13 :             pos = breakPos;</span></a>
 <a name="475"><span class="lineNum">     475 </span>            :         }</a>
 <a name="476"><span class="lineNum">     476 </span>            :     }</a>
-<a name="477"><span class="lineNum">     477 </span><span class="lineCov">         81 : }</span></a>
+<a name="477"><span class="lineNum">     477 </span><span class="lineCov">         85 : }</span></a>
 <a name="478"><span class="lineNum">     478 </span>            : </a>
 <a name="479"><span class="lineNum">     479 </span>            : /*-----------------------------------------------------------*//**</a>
 <a name="480"><span class="lineNum">     480 </span>            : </a>
@@ -622,23 +622,23 @@
 <a name="560"><span class="lineNum">     560 </span>            : </a>
 <a name="561"><span class="lineNum">     561 </span><span class="lineCov">         11 :     size_t start = 0;</span></a>
 <a name="562"><span class="lineNum">     562 </span>            : </a>
-<a name="563"><span class="lineNum">     563 </span><span class="lineCov">        128 :     while (start &lt;= s.size())</span></a>
+<a name="563"><span class="lineNum">     563 </span><span class="lineCov">        134 :     while (start &lt;= s.size())</span></a>
 <a name="564"><span class="lineNum">     564 </span>            :     {</a>
-<a name="565"><span class="lineNum">     565 </span><span class="lineCov">        128 :         const size_t end = s.find_first_of(&quot;\r\n&quot;, start);</span></a>
+<a name="565"><span class="lineNum">     565 </span><span class="lineCov">        134 :         const size_t end = s.find_first_of(&quot;\r\n&quot;, start);</span></a>
 <a name="566"><span class="lineNum">     566 </span>            :         const size_t len = (end == std::string::npos)</a>
-<a name="567"><span class="lineNum">     567 </span><span class="lineCov">        128 :                          ? s.size() - start</span></a>
-<a name="568"><span class="lineNum">     568 </span><span class="lineCov">        128 :                          : end - start;</span></a>
+<a name="567"><span class="lineNum">     567 </span><span class="lineCov">        134 :                          ? s.size() - start</span></a>
+<a name="568"><span class="lineNum">     568 </span><span class="lineCov">        134 :                          : end - start;</span></a>
 <a name="569"><span class="lineNum">     569 </span>            : </a>
-<a name="570"><span class="lineNum">     570 </span><span class="lineCov">        128 :         wrapLine(s.substr(start, len), width, result);</span></a>
+<a name="570"><span class="lineNum">     570 </span><span class="lineCov">        134 :         wrapLine(s.substr(start, len), width, result);</span></a>
 <a name="571"><span class="lineNum">     571 </span>            : </a>
-<a name="572"><span class="lineNum">     572 </span><span class="lineCov">        128 :         if (end == std::string::npos)</span></a>
+<a name="572"><span class="lineNum">     572 </span><span class="lineCov">        134 :         if (end == std::string::npos)</span></a>
 <a name="573"><span class="lineNum">     573 </span><span class="lineCov">         11 :             break;</span></a>
 <a name="574"><span class="lineNum">     574 </span>            : </a>
 <a name="575"><span class="lineNum">     575 </span>            :         // Consume the line ending, treating CRLF as a single newline.</a>
-<a name="576"><span class="lineNum">     576 </span><span class="lineCov">        117 :         start = end + 1;</span></a>
+<a name="576"><span class="lineNum">     576 </span><span class="lineCov">        123 :         start = end + 1;</span></a>
 <a name="577"><span class="lineNum">     577 </span>            : </a>
-<a name="578"><span class="lineNum">     578 </span><span class="lineCov">        117 :         if (s[end] == '\r' &amp;&amp;</span></a>
-<a name="579"><span class="lineNum">     579 </span><span class="lineCov">        117 :             start &lt; s.size() &amp;&amp;</span></a>
+<a name="578"><span class="lineNum">     578 </span><span class="lineCov">        123 :         if (s[end] == '\r' &amp;&amp;</span></a>
+<a name="579"><span class="lineNum">     579 </span><span class="lineCov">        123 :             start &lt; s.size() &amp;&amp;</span></a>
 <a name="580"><span class="lineNum">     580 </span><span class="lineNoCov">          0 :             s[start] == '\n')</span></a>
 <a name="581"><span class="lineNum">     581 </span>            :         {</a>
 <a name="582"><span class="lineNum">     582 </span><span class="lineNoCov">          0 :             ++start;</span></a>

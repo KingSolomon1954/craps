@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -129,6 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af7b2e951f6fe87c5b90a389ef0597344" id="r_af7b2e951f6fe87c5b90a389ef0597344"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#af7b2e951f6fe87c5b90a389ef0597344">reqMakeBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84">BetName</a> betName, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> contractAmount, unsigned pivot)</td></tr>
 <tr class="memitem:ae15419bdcbe76bed08518e5b9f7c03e9" id="r_ae15419bdcbe76bed08518e5b9f7c03e9"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae15419bdcbe76bed08518e5b9f7c03e9">reqRemoveBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a4c85ae32d62a87e464aca9a0a6e19e42">Craps::BetId</a> betId, bool undoJoinsPrevious=false)</td></tr>
 <tr class="memitem:aa16c007b8d9da8496e248971e4854eb8" id="r_aa16c007b8d9da8496e248971e4854eb8"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa16c007b8d9da8496e248971e4854eb8">reqOddsBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a4c85ae32d62a87e464aca9a0a6e19e42">Craps::BetId</a> betId, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> oddsAmount, bool undoJoinsPrevious=false)</td></tr>
+<tr class="memitem:ad1a13561349b78606ae6a54c792b08c0" id="r_ad1a13561349b78606ae6a54c792b08c0"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad1a13561349b78606ae6a54c792b08c0">reqMakeProgressiveBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a> kind, unsigned number, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> wager)</td></tr>
+<tr class="memdesc:ad1a13561349b78606ae6a54c792b08c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Progressive bets. number is 0 for the kinds that take none.  <br /></td></tr>
+<tr class="memitem:a166383fa9c8a64aa43446622e83fca53" id="r_a166383fa9c8a64aa43446622e83fca53"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#a166383fa9c8a64aa43446622e83fca53">reqRemoveProgressiveBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, unsigned progressiveId)</td></tr>
 <tr class="memitem:a3a781c3e8cc30cf0dec7033747e8b1df" id="r_a3a781c3e8cc30cf0dec7033747e8b1df"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3a781c3e8cc30cf0dec7033747e8b1df">reqUndoBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId)</td></tr>
 <tr class="memitem:abdbd4e059a9e94940b5363bcd1613f99" id="r_abdbd4e059a9e94940b5363bcd1613f99"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#abdbd4e059a9e94940b5363bcd1613f99">reqSetBetFlags</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCtrl_1_1BetFlags.html#ab7b2fa4040714e6d801a4f078d986cb6">Ctrl::BetFlags::Scope</a> scope, <a class="el" href="namespaceCraps.html#a4c85ae32d62a87e464aca9a0a6e19e42">Craps::BetId</a> betId, <a class="el" href="namespaceCtrl_1_1BetFlags.html#a3286a15c9036eaadf2b45dbef95988df">Ctrl::BetFlags::Change</a> change)</td></tr>
 <tr class="memitem:a0c3a94617afe820b77279ab43529fa12" id="r_a0c3a94617afe820b77279ab43529fa12"><td class="memItemLeft"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0c3a94617afe820b77279ab43529fa12">reqApplyQuickBets</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, const std::string &amp;name)</td></tr>
@@ -312,6 +315,39 @@ Lifecycle</h2></td></tr>
 
 </div>
 </div>
+<a id="ad1a13561349b78606ae6a54c792b08c0" name="ad1a13561349b78606ae6a54c792b08c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1a13561349b78606ae6a54c792b08c0">&#9670;&#160;</a></span>reqMakeProgressiveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a> CuiSender::reqMakeProgressiveBet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>playerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>number</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>wager</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Progressive bets. number is 0 for the kinds that take none. </p>
+
+</div>
+</div>
 <a id="a69e56063746faf302a3fa3556474b1a1" name="a69e56063746faf302a3fa3556474b1a1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a69e56063746faf302a3fa3556474b1a1">&#9670;&#160;</a></span>reqManagePlayer()</h2>
 
@@ -417,6 +453,27 @@ Lifecycle</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>undoJoinsPrevious: part of the same undo step as the request before it, such as the 2nd and later removals of Remove All. </p>
+
+</div>
+</div>
+<a id="a166383fa9c8a64aa43446622e83fca53" name="a166383fa9c8a64aa43446622e83fca53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a166383fa9c8a64aa43446622e83fca53">&#9670;&#160;</a></span>reqRemoveProgressiveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceCtrl.html#a469de83a5b91f8ca630e556d9bcf9f46">Ctrl::CorrelationId</a> CuiSender::reqRemoveProgressiveBet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>playerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>progressiveId</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

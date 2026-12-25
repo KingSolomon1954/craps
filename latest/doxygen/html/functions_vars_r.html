@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -101,9 +101,11 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
 <li>reason&#160;:&#160;<a class="el" href="structCtrl_1_1BetExecutor_1_1Outcome.html#abae4e5f8384c7f9e6bd785375cc56be3">Ctrl::BetExecutor::Outcome</a></li>
 <li>remainingMs&#160;:&#160;<a class="el" href="structCtrl_1_1UslAutoRollTimer.html#af23bd1c60f6d96c12daa947975c013f8">Ctrl::UslAutoRollTimer</a></li>
+<li>removable&#160;:&#160;<a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html#ac7b7ec4ad2e5c96dc7b4578f26a1d0df">Ctrl::CrapsReaders::ProgressiveBetInfo</a></li>
 <li>removeBet&#160;:&#160;<a class="el" href="structCraps_1_1DecisionRecord.html#a68706c27fe80b72fd6ef48b96873bbe1">Craps::DecisionRecord</a></li>
+<li>result&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveSettlement.html#a93d97d25a4481e0976eb8e7b6472d323">Craps::ProgressiveSettlement</a></li>
 <li>ResumeFloor&#160;:&#160;<a class="el" href="classCtrl_1_1AutoRollClock.html#a43ac67a68a856801980ed61e6519314c">Ctrl::AutoRollClock</a></li>
-<li>returned&#160;:&#160;<a class="el" href="structCtrl_1_1RspRemoveBet.html#a636a796c91e64992c911667e0df6c364">Ctrl::RspRemoveBet</a></li>
+<li>returned&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveOutcome.html#aec42436fc4d7e335678f1011000e50b7">Craps::ProgressiveOutcome</a>, <a class="el" href="structCtrl_1_1RspRemoveBet.html#a636a796c91e64992c911667e0df6c364">Ctrl::RspRemoveBet</a>, <a class="el" href="structCtrl_1_1RspRemoveProgressiveBet.html#a786d5f502d0fadd29ef5c6f528dcb266">Ctrl::RspRemoveProgressiveBet</a></li>
 <li>returnToPlayer&#160;:&#160;<a class="el" href="structCraps_1_1DecisionRecord.html#a1b28c5f2d02f69e976b4fd1e06a35c21">Craps::DecisionRecord</a>, <a class="el" href="structCtrl_1_1UslBetResolved.html#a9edda42cb053854560556735309317e5">Ctrl::UslBetResolved</a></li>
 <li>right&#160;:&#160;<a class="el" href="structCui_1_1StatsLine.html#a1b37437530d2f1c9bd3b9c9033b47fc8">Cui::StatsLine</a></li>
 <li>rightBar&#160;:&#160;<a class="el" href="structCui_1_1StatsLine.html#a3c92ca5b63ee9db497e2115bfc90f622">Cui::StatsLine</a></li>
@@ -111,6 +113,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>roll&#160;:&#160;<a class="el" href="structCraps_1_1DecisionRecord.html#a9fd4b82feacf0f332f64be976d74f1b3">Craps::DecisionRecord</a></li>
 <li>rollCount&#160;:&#160;<a class="el" href="structCraps_1_1LastRollStats.html#a2926a1be3939f4d011998a34b279850b">Craps::LastRollStats</a>, <a class="el" href="structCtrl_1_1BuddyContext.html#a9ce4d277f8307374da7d33703da138cc">Ctrl::BuddyContext</a>, <a class="el" href="structCtrl_1_1UslDiceNewValue.html#a683e05b7fd3bfd6fa7dd3237ac3f8189">Ctrl::UslDiceNewValue</a>, <a class="el" href="structCtrl_1_1UslDiceThrowStart.html#a5eae80e00f460e1b16d6d7bdfe677b8f">Ctrl::UslDiceThrowStart</a></li>
 <li>rollDelay&#160;:&#160;<a class="el" href="structCtrl_1_1BuddyRollSettings.html#a7d71302088c12a6bd15f4bee68055546">Ctrl::BuddyRollSettings</a></li>
+<li>rolled&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveEntry.html#a4ab7973eea6b36cdfdf8ced71c00fa4d">Craps::ProgressiveEntry</a></li>
 <li>rollHistBorderBotRow&#160;:&#160;<a class="el" href="classCui_1_1LayoutCrapsScreen.html#a6d96d10397e44d668d599156b3f91d82">Cui::LayoutCrapsScreen</a></li>
 <li>rollHistBorderHeight&#160;:&#160;<a class="el" href="classCui_1_1LayoutCrapsScreen.html#a9c67c959f5b8258f9550dd2b20124956">Cui::LayoutCrapsScreen</a></li>
 <li>rollHistBorderLeftCol&#160;:&#160;<a class="el" href="classCui_1_1LayoutCrapsScreen.html#a44f80a7c067fb94b06d0eddbca4c03da">Cui::LayoutCrapsScreen</a></li>
@@ -127,7 +130,11 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>rowField&#160;:&#160;<a class="el" href="structCui_1_1LayoutOnePlayer.html#a1a10a52a66f41f2bd44c888ddc4ff63b">Cui::LayoutOnePlayer</a></li>
 <li>rowLineBets&#160;:&#160;<a class="el" href="structCui_1_1LayoutOnePlayer.html#ad78067c56524c0da65feb9ebb82faaa8">Cui::LayoutOnePlayer</a></li>
 <li>rows&#160;:&#160;<a class="el" href="structCui_1_1WindowRect.html#a380fb443e3379597e199ddfea231740b">Cui::WindowRect</a>, <a class="el" href="structCui_1_1WindowSize.html#a1f7e727dfc239799bec5f688848794a6">Cui::WindowSize</a></li>
+<li>royal&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveSettlement.html#a2834e3c4ccdb6b4258e4b1a6989298ae">Craps::ProgressiveSettlement</a></li>
+<li>royalAlive&#160;:&#160;<a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html#a1cfa75c438dcc4709457e25641174585">Ctrl::CrapsReaders::ProgressiveBetInfo</a></li>
+<li>royalCenti&#160;:&#160;<a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html#a084aaf7fb302adc9b0ba0a233e7b0ff9">Ctrl::CrapsReaders::ProgressiveBetInfo</a></li>
 <li>rules&#160;:&#160;<a class="el" href="classCtrl_1_1Strategy.html#a89557763402af8341269c3e02daf244f">Ctrl::Strategy</a></li>
+<li>ruleTurns&#160;:&#160;<a class="el" href="structCtrl_1_1BuddyState.html#a7e89234dcb031b9e884ba021cc6e0ee8">Ctrl::BuddyState</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

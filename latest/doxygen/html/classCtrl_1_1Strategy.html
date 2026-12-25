@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -135,6 +135,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0c35aa117f3e6b53775e7645bf6af315" id="r_a0c35aa117f3e6b53775e7645bf6af315"><td class="memItemLeft">std::vector&lt; <a class="el" href="structCtrl_1_1UnitPlan.html">UnitPlan</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0c35aa117f3e6b53775e7645bf6af315">plans</a></td></tr>
 <tr class="memitem:a89557763402af8341269c3e02daf244f" id="r_a89557763402af8341269c3e02daf244f"><td class="memItemLeft">std::vector&lt; <a class="el" href="structCtrl_1_1Rule.html">Rule</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a89557763402af8341269c3e02daf244f">rules</a></td></tr>
 <tr class="memitem:adab29f728f17a4ecf53637a7e40924b3" id="r_adab29f728f17a4ecf53637a7e40924b3"><td class="memItemLeft"><a class="el" href="structCtrl_1_1StrategyLimits.html">StrategyLimits</a>&#160;</td><td class="memItemRight"><a class="el" href="#adab29f728f17a4ecf53637a7e40924b3">limits</a></td></tr>
+<tr class="memitem:ae90cd55e3b05465be3d4bd94f874beea" id="r_ae90cd55e3b05465be3d4bd94f874beea"><td class="memItemLeft">std::optional&lt; <a class="el" href="structCtrl_1_1SitOut.html">SitOut</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae90cd55e3b05465be3d4bd94f874beea">sitOut</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A buddy's automatic betting rules, plain data. </p>
@@ -149,14 +150,19 @@ Public Attributes</h2></td></tr>
 <div class="line">  <a class="code hl_variable" href="#a89557763402af8341269c3e02daf244f">rules</a>:</div>
 <div class="line">    - { trigger: ComeOut,   action: { plan: DontLine } }</div>
 <div class="line">    - { trigger: <a class="code hl_enumvalue" href="namespaceCtrl.html#aae1a9b354698541dc84bf2a87abed639a79df694e1add0a4f250448f6df1ace99">EveryRoll</a>, chance: 50, shooter: other, action: { autoOdds: <span class="keyword">true</span> } }</div>
+<div class="line">    - { trigger: <a class="code hl_enumvalue" href="namespaceCtrl.html#aae1a9b354698541dc84bf2a87abed639a64504b75e4590fa3404d0e307e277379">PointOn</a>, cycle: { bet: 1, sit: 2 }, action: { plan: DontLine } }</div>
 <div class="line">  <a class="code hl_variable" href="#adab29f728f17a4ecf53637a7e40924b3">limits</a>: { stopWin: 300, stopLoss: 200 }</div>
-<div class="ttc" id="aclassCtrl_1_1Strategy_html_a0c35aa117f3e6b53775e7645bf6af315"><div class="ttname"><a href="#a0c35aa117f3e6b53775e7645bf6af315">Ctrl::Strategy::plans</a></div><div class="ttdeci">std::vector&lt; UnitPlan &gt; plans</div><div class="ttdef"><b>Definition</b> Strategy.h:91</div></div>
-<div class="ttc" id="aclassCtrl_1_1Strategy_html_a65ad04e9803986cf57aa2f1c69412297"><div class="ttname"><a href="#a65ad04e9803986cf57aa2f1c69412297">Ctrl::Strategy::playing</a></div><div class="ttdeci">bool playing</div><div class="ttdoc">Buddy bets by itself.</div><div class="ttdef"><b>Definition</b> Strategy.h:90</div></div>
-<div class="ttc" id="aclassCtrl_1_1Strategy_html_a89557763402af8341269c3e02daf244f"><div class="ttname"><a href="#a89557763402af8341269c3e02daf244f">Ctrl::Strategy::rules</a></div><div class="ttdeci">std::vector&lt; Rule &gt; rules</div><div class="ttdef"><b>Definition</b> Strategy.h:92</div></div>
-<div class="ttc" id="aclassCtrl_1_1Strategy_html_adab29f728f17a4ecf53637a7e40924b3"><div class="ttname"><a href="#adab29f728f17a4ecf53637a7e40924b3">Ctrl::Strategy::limits</a></div><div class="ttdeci">StrategyLimits limits</div><div class="ttdef"><b>Definition</b> Strategy.h:93</div></div>
+<div class="line">  <a class="code hl_variable" href="#ae90cd55e3b05465be3d4bd94f874beea">sitOut</a>: { bet: <a class="code hl_enumvalue" href="group__free.html#gga7182e663179cba6d21c5a6619ffc4c84a0094bd807d373137d31ff198a8e8b721">PassLine</a>, after: 3, cycles: 2 }</div>
+<div class="ttc" id="aclassCtrl_1_1Strategy_html_a0c35aa117f3e6b53775e7645bf6af315"><div class="ttname"><a href="#a0c35aa117f3e6b53775e7645bf6af315">Ctrl::Strategy::plans</a></div><div class="ttdeci">std::vector&lt; UnitPlan &gt; plans</div><div class="ttdef"><b>Definition</b> Strategy.h:119</div></div>
+<div class="ttc" id="aclassCtrl_1_1Strategy_html_a65ad04e9803986cf57aa2f1c69412297"><div class="ttname"><a href="#a65ad04e9803986cf57aa2f1c69412297">Ctrl::Strategy::playing</a></div><div class="ttdeci">bool playing</div><div class="ttdoc">Buddy bets by itself.</div><div class="ttdef"><b>Definition</b> Strategy.h:118</div></div>
+<div class="ttc" id="aclassCtrl_1_1Strategy_html_a89557763402af8341269c3e02daf244f"><div class="ttname"><a href="#a89557763402af8341269c3e02daf244f">Ctrl::Strategy::rules</a></div><div class="ttdeci">std::vector&lt; Rule &gt; rules</div><div class="ttdef"><b>Definition</b> Strategy.h:120</div></div>
+<div class="ttc" id="aclassCtrl_1_1Strategy_html_adab29f728f17a4ecf53637a7e40924b3"><div class="ttname"><a href="#adab29f728f17a4ecf53637a7e40924b3">Ctrl::Strategy::limits</a></div><div class="ttdeci">StrategyLimits limits</div><div class="ttdef"><b>Definition</b> Strategy.h:121</div></div>
+<div class="ttc" id="aclassCtrl_1_1Strategy_html_ae90cd55e3b05465be3d4bd94f874beea"><div class="ttname"><a href="#ae90cd55e3b05465be3d4bd94f874beea">Ctrl::Strategy::sitOut</a></div><div class="ttdeci">std::optional&lt; SitOut &gt; sitOut</div><div class="ttdef"><b>Definition</b> Strategy.h:122</div></div>
+<div class="ttc" id="agroup__free_html_gga7182e663179cba6d21c5a6619ffc4c84a0094bd807d373137d31ff198a8e8b721"><div class="ttname"><a href="group__free.html#gga7182e663179cba6d21c5a6619ffc4c84a0094bd807d373137d31ff198a8e8b721">BetName::PassLine</a></div><div class="ttdeci">@ PassLine</div><div class="ttdoc">Pass line bet.</div><div class="ttdef"><b>Definition</b> EnumBetName.h:22</div></div>
 <div class="ttc" id="agroup__free_html_gga7182e663179cba6d21c5a6619ffc4c84ab4e0be525a5132569f2ebbc3abc47c4a"><div class="ttname"><a href="group__free.html#gga7182e663179cba6d21c5a6619ffc4c84ab4e0be525a5132569f2ebbc3abc47c4a">BetName::Any711</a></div><div class="ttdeci">@ Any711</div><div class="ttdoc">Any 7 or 11 bet (naturals).</div><div class="ttdef"><b>Definition</b> EnumBetName.h:33</div></div>
 <div class="ttc" id="agroup__free_html_gga7182e663179cba6d21c5a6619ffc4c84ac50f72b6d79cf5cdaf28235c0f903371"><div class="ttname"><a href="group__free.html#gga7182e663179cba6d21c5a6619ffc4c84ac50f72b6d79cf5cdaf28235c0f903371">BetName::DontPass</a></div><div class="ttdeci">@ DontPass</div><div class="ttdoc">Dont Pass bet.</div><div class="ttdef"><b>Definition</b> EnumBetName.h:24</div></div>
-<div class="ttc" id="anamespaceCtrl_html_aae1a9b354698541dc84bf2a87abed639a79df694e1add0a4f250448f6df1ace99"><div class="ttname"><a href="namespaceCtrl.html#aae1a9b354698541dc84bf2a87abed639a79df694e1add0a4f250448f6df1ace99">Ctrl::Trigger::EveryRoll</a></div><div class="ttdeci">@ EveryRoll</div><div class="ttdef"><b>Definition</b> Strategy.h:50</div></div>
+<div class="ttc" id="anamespaceCtrl_html_aae1a9b354698541dc84bf2a87abed639a64504b75e4590fa3404d0e307e277379"><div class="ttname"><a href="namespaceCtrl.html#aae1a9b354698541dc84bf2a87abed639a64504b75e4590fa3404d0e307e277379">Ctrl::Trigger::PointOn</a></div><div class="ttdeci">@ PointOn</div><div class="ttdef"><b>Definition</b> Strategy.h:58</div></div>
+<div class="ttc" id="anamespaceCtrl_html_aae1a9b354698541dc84bf2a87abed639a79df694e1add0a4f250448f6df1ace99"><div class="ttname"><a href="namespaceCtrl.html#aae1a9b354698541dc84bf2a87abed639a79df694e1add0a4f250448f6df1ace99">Ctrl::Trigger::EveryRoll</a></div><div class="ttdeci">@ EveryRoll</div><div class="ttdef"><b>Definition</b> Strategy.h:58</div></div>
 </div><!-- fragment --><p>Amounts: "5u" is five units, a plain number is dollars. A rule action is plan (by name), autoOdds, takeDown, or nothing at all. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a28479ab5fc14518d3cb8196cabed6fb1" name="a28479ab5fc14518d3cb8196cabed6fb1"></a>
@@ -289,6 +295,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::vector&lt;<a class="el" href="structCtrl_1_1Rule.html">Rule</a>&gt; Ctrl::Strategy::rules</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae90cd55e3b05465be3d4bd94f874beea" name="ae90cd55e3b05465be3d4bd94f874beea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae90cd55e3b05465be3d4bd94f874beea">&#9670;&#160;</a></span>sitOut</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structCtrl_1_1SitOut.html">SitOut</a>&gt; Ctrl::Strategy::sitOut</td>
         </tr>
       </table>
 </div><div class="memdoc">

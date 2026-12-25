@@ -1,0 +1,5 @@
+<map id="Ctrl::UndoProgressiveAdded" name="Ctrl::UndoProgressiveAdded">
+<area shape="rect" id="Node000001" title="A progressive bet was made. Undo takes it down." alt="" coords="5,79,209,104"/>
+<area shape="rect" id="Node000002" href="$classCtrl_1_1UndoBet.html" title="One undoable change to a bet, and how to take it back." alt="" coords="53,5,162,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,44,110,79,105,79,105,44"/>
+</map>

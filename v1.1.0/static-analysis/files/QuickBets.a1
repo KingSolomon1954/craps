@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/QuickBets.cpp:23:1" my-argnr="1" my-argname="s" file="/work/src/lib-controller/src/automation/QuickBets.cpp" line="26" col="9" value="0"/>
+  </FileInfo>
+  <hash>16172768892291703191</hash>
+</analyzerinfo>

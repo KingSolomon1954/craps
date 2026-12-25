@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">29</td>
@@ -82,13 +82,13 @@
 <a name="20"><span class="lineNum">      20 </span>            : Initialized to empty, and timestamp set to epoch minimum.</a>
 <a name="21"><span class="lineNum">      21 </span>            : </a>
 <a name="22"><span class="lineNum">      22 </span>            : */</a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">    1000919 : ErrorPass::ErrorPass()</span></a>
-<a name="24"><span class="lineNum">      24 </span><span class="lineCov">    1000919 :     : severity_(Severity::UnsetSeverity)</span></a>
-<a name="25"><span class="lineNum">      25 </span><span class="lineCov">    1000919 :     , lineNum_(0)</span></a>
-<a name="26"><span class="lineNum">      26 </span><span class="lineCov">    1000919 :     , codeNum_(0)</span></a>
-<a name="27"><span class="lineNum">      27 </span><span class="lineCov">    1000919 :     , ts_(std::chrono::system_clock::time_point::min())</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">    1000997 : ErrorPass::ErrorPass()</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">    1000997 :     : severity_(Severity::UnsetSeverity)</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">    1000997 :     , lineNum_(0)</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">    1000997 :     , codeNum_(0)</span></a>
+<a name="27"><span class="lineNum">      27 </span><span class="lineCov">    1000997 :     , ts_(std::chrono::system_clock::time_point::min())</span></a>
 <a name="28"><span class="lineNum">      28 </span>            : {</a>
-<a name="29"><span class="lineNum">      29 </span><span class="lineCov">    1000919 : }</span></a>
+<a name="29"><span class="lineNum">      29 </span><span class="lineCov">    1000997 : }</span></a>
 <a name="30"><span class="lineNum">      30 </span>            : </a>
 <a name="31"><span class="lineNum">      31 </span>            : //----------------------------------------------------------------</a>
 <a name="32"><span class="lineNum">      32 </span>            : </a>
@@ -185,9 +185,9 @@
 <a name="123"><span class="lineNum">     123 </span>            : }</a>
 <a name="124"><span class="lineNum">     124 </span>            : </a>
 <a name="125"><span class="lineNum">     125 </span>            : const std::string&amp;</a>
-<a name="126"><span class="lineNum">     126 </span><span class="lineCov">         66 : ErrorPass::errorNameStr(const ErrorPass::ErrorName&amp; en)</span></a>
+<a name="126"><span class="lineNum">     126 </span><span class="lineCov">         75 : ErrorPass::errorNameStr(const ErrorPass::ErrorName&amp; en)</span></a>
 <a name="127"><span class="lineNum">     127 </span>            : {</a>
-<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         66 :     switch (en)</span></a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         75 :     switch (en)</span></a>
 <a name="129"><span class="lineNum">     129 </span>            :     {</a>
 <a name="130"><span class="lineNum">     130 </span><span class="lineNoCov">          0 :     case ErrorName::UnsetErrorName:            return UnsetErrorNameStr;</span></a>
 <a name="131"><span class="lineNum">     131 </span><span class="lineNoCov">          0 :     case ErrorName::CaughtException:           return CaughtExceptionStr;</span></a>
@@ -196,7 +196,7 @@
 <a name="134"><span class="lineNum">     134 </span><span class="lineCov">          6 :     case ErrorName::ExistsError:               return ExistsErrorStr;</span></a>
 <a name="135"><span class="lineNum">     135 </span><span class="lineCov">          4 :     case ErrorName::IllegalStateError:         return IllegalStateErrorStr;</span></a>
 <a name="136"><span class="lineNum">     136 </span><span class="lineNoCov">          0 :     case ErrorName::InputOutputError:          return InputOutputErrorStr;</span></a>
-<a name="137"><span class="lineNum">     137 </span><span class="lineCov">          7 :     case ErrorName::InvalidAccessError:        return InvalidAccessErrorStr;</span></a>
+<a name="137"><span class="lineNum">     137 </span><span class="lineCov">         16 :     case ErrorName::InvalidAccessError:        return InvalidAccessErrorStr;</span></a>
 <a name="138"><span class="lineNum">     138 </span><span class="lineCov">          9 :     case ErrorName::InvalidArgumentError:      return InvalidArgumentErrorStr;</span></a>
 <a name="139"><span class="lineNum">     139 </span><span class="lineNoCov">          0 :     case ErrorName::LengthError:               return LengthErrorStr;</span></a>
 <a name="140"><span class="lineNum">     140 </span><span class="lineCov">          1 :     case ErrorName::LogicError:                return LogicErrorStr;</span></a>
@@ -247,16 +247,16 @@
 <a name="185"><span class="lineNum">     185 </span>            : }</a>
 <a name="186"><span class="lineNum">     186 </span>            : </a>
 <a name="187"><span class="lineNum">     187 </span>            : const std::string&amp;</a>
-<a name="188"><span class="lineNum">     188 </span><span class="lineCov">         30 : ErrorPass::errorTypeStr(const ErrorPass::ErrorType&amp; et)</span></a>
+<a name="188"><span class="lineNum">     188 </span><span class="lineCov">         39 : ErrorPass::errorTypeStr(const ErrorPass::ErrorType&amp; et)</span></a>
 <a name="189"><span class="lineNum">     189 </span>            : {</a>
-<a name="190"><span class="lineNum">     190 </span><span class="lineCov">         30 :     switch (et)</span></a>
+<a name="190"><span class="lineNum">     190 </span><span class="lineCov">         39 :     switch (et)</span></a>
 <a name="191"><span class="lineNum">     191 </span>            :     {</a>
 <a name="192"><span class="lineNum">     192 </span><span class="lineNoCov">          0 :     case ErrorType::ErrorTypeNotSpecified: return ErrorTypeNotSpecifiedStr;</span></a>
 <a name="193"><span class="lineNum">     193 </span><span class="lineNoCov">          0 :     case ErrorType::CommunicationsError:   return CommunicationsErrorStr;</span></a>
 <a name="194"><span class="lineNum">     194 </span><span class="lineNoCov">          0 :     case ErrorType::ConfigurationError:    return ConfigurationErrorStr;</span></a>
 <a name="195"><span class="lineNum">     195 </span><span class="lineNoCov">          0 :     case ErrorType::EnvironmentalError:    return EnvironmentalErrorStr;</span></a>
 <a name="196"><span class="lineNum">     196 </span><span class="lineNoCov">          0 :     case ErrorType::EquipmentError:        return EquipmentErrorStr;</span></a>
-<a name="197"><span class="lineNum">     197 </span><span class="lineCov">         30 :     case ErrorType::ProcessingError:       return ProcessingErrorStr;</span></a>
+<a name="197"><span class="lineNum">     197 </span><span class="lineCov">         39 :     case ErrorType::ProcessingError:       return ProcessingErrorStr;</span></a>
 <a name="198"><span class="lineNum">     198 </span><span class="lineNoCov">          0 :     case ErrorType::ProgrammingError:      return ProgrammingErrorStr;</span></a>
 <a name="199"><span class="lineNum">     199 </span><span class="lineNoCov">          0 :     case ErrorType::QualityOfServiceError: return QualityOfServiceErrorStr;</span></a>
 <a name="200"><span class="lineNum">     200 </span>            :     }</a>
@@ -317,9 +317,9 @@
 <a name="255"><span class="lineNum">     255 </span>            : //----------------------------------------------------------------</a>
 <a name="256"><span class="lineNum">     256 </span>            : </a>
 <a name="257"><span class="lineNum">     257 </span>            : const std::string&amp;</a>
-<a name="258"><span class="lineNum">     258 </span><span class="lineCov">         34 : ErrorPass::description() const</span></a>
+<a name="258"><span class="lineNum">     258 </span><span class="lineCov">         35 : ErrorPass::description() const</span></a>
 <a name="259"><span class="lineNum">     259 </span>            : {</a>
-<a name="260"><span class="lineNum">     260 </span><span class="lineCov">         34 :     return description_;</span></a>
+<a name="260"><span class="lineNum">     260 </span><span class="lineCov">         35 :     return description_;</span></a>
 <a name="261"><span class="lineNum">     261 </span>            : }</a>
 <a name="262"><span class="lineNum">     262 </span>            : </a>
 <a name="263"><span class="lineNum">     263 </span>            : //----------------------------------------------------------------</a>
@@ -464,10 +464,10 @@
 <a name="402"><span class="lineNum">     402 </span>            : </a>
 <a name="403"><span class="lineNum">     403 </span>            : */</a>
 <a name="404"><span class="lineNum">     404 </span>            : void</a>
-<a name="405"><span class="lineNum">     405 </span><span class="lineCov">         30 : ErrorPass::pushTrace(const std::string&amp; funcName, const std::string&amp; fileName, unsigned lineNum)</span></a>
+<a name="405"><span class="lineNum">     405 </span><span class="lineCov">         39 : ErrorPass::pushTrace(const std::string&amp; funcName, const std::string&amp; fileName, unsigned lineNum)</span></a>
 <a name="406"><span class="lineNum">     406 </span>            : {</a>
-<a name="407"><span class="lineNum">     407 </span><span class="lineCov">         30 :     stackTrace_.push_back(fmt::format(&quot;{}() at {}:{}&quot;, funcName, fileName, lineNum));</span></a>
-<a name="408"><span class="lineNum">     408 </span><span class="lineCov">         30 : }</span></a>
+<a name="407"><span class="lineNum">     407 </span><span class="lineCov">         39 :     stackTrace_.push_back(fmt::format(&quot;{}() at {}:{}&quot;, funcName, fileName, lineNum));</span></a>
+<a name="408"><span class="lineNum">     408 </span><span class="lineCov">         39 : }</span></a>
 <a name="409"><span class="lineNum">     409 </span>            : </a>
 <a name="410"><span class="lineNum">     410 </span>            : //----------------------------------------------------------------</a>
 <a name="411"><span class="lineNum">     411 </span>            : </a>
@@ -496,7 +496,7 @@
 <a name="434"><span class="lineNum">     434 </span>            : //----------------------------------------------------------------</a>
 <a name="435"><span class="lineNum">     435 </span>            : </a>
 <a name="436"><span class="lineNum">     436 </span>            : void</a>
-<a name="437"><span class="lineNum">     437 </span><span class="lineCov">         30 : ErrorPass::set(ErrorPass::ErrorName errorName,</span></a>
+<a name="437"><span class="lineNum">     437 </span><span class="lineCov">         39 : ErrorPass::set(ErrorPass::ErrorName errorName,</span></a>
 <a name="438"><span class="lineNum">     438 </span>            :                ErrorPass::ErrorType errorType,</a>
 <a name="439"><span class="lineNum">     439 </span>            :                ErrorPass::Severity severity,</a>
 <a name="440"><span class="lineNum">     440 </span>            :                const std::string&amp; description,</a>
@@ -505,21 +505,21 @@
 <a name="443"><span class="lineNum">     443 </span>            :                unsigned lineNum)</a>
 <a name="444"><span class="lineNum">     444 </span>            : {</a>
 <a name="445"><span class="lineNum">     445 </span>            :     const std::string name =</a>
-<a name="446"><span class="lineNum">     446 </span><span class="lineCov">         30 :         errorName == ErrorPass::ErrorName::UnsetErrorName</span></a>
-<a name="447"><span class="lineNum">     447 </span><span class="lineCov">         30 :             ? std::string{}</span></a>
-<a name="448"><span class="lineNum">     448 </span><span class="lineCov">         30 :             : ErrorPass::errorNameStr(errorName);</span></a>
+<a name="446"><span class="lineNum">     446 </span><span class="lineCov">         39 :         errorName == ErrorPass::ErrorName::UnsetErrorName</span></a>
+<a name="447"><span class="lineNum">     447 </span><span class="lineCov">         39 :             ? std::string{}</span></a>
+<a name="448"><span class="lineNum">     448 </span><span class="lineCov">         39 :             : ErrorPass::errorNameStr(errorName);</span></a>
 <a name="449"><span class="lineNum">     449 </span>            :     const std::string type =</a>
-<a name="450"><span class="lineNum">     450 </span><span class="lineCov">         30 :         errorType == ErrorPass::ErrorType::ErrorTypeNotSpecified</span></a>
-<a name="451"><span class="lineNum">     451 </span><span class="lineCov">         30 :             ? std::string{}</span></a>
-<a name="452"><span class="lineNum">     452 </span><span class="lineCov">         30 :             : ErrorPass::errorTypeStr(errorType);</span></a>
+<a name="450"><span class="lineNum">     450 </span><span class="lineCov">         39 :         errorType == ErrorPass::ErrorType::ErrorTypeNotSpecified</span></a>
+<a name="451"><span class="lineNum">     451 </span><span class="lineCov">         39 :             ? std::string{}</span></a>
+<a name="452"><span class="lineNum">     452 </span><span class="lineCov">         39 :             : ErrorPass::errorTypeStr(errorType);</span></a>
 <a name="453"><span class="lineNum">     453 </span>            : </a>
-<a name="454"><span class="lineNum">     454 </span><span class="lineCov">         30 :     set(name, type, severity, description, funcName, fileName, lineNum);</span></a>
-<a name="455"><span class="lineNum">     455 </span><span class="lineCov">         30 : }</span></a>
+<a name="454"><span class="lineNum">     454 </span><span class="lineCov">         39 :     set(name, type, severity, description, funcName, fileName, lineNum);</span></a>
+<a name="455"><span class="lineNum">     455 </span><span class="lineCov">         39 : }</span></a>
 <a name="456"><span class="lineNum">     456 </span>            : </a>
 <a name="457"><span class="lineNum">     457 </span>            : //----------------------------------------------------------------</a>
 <a name="458"><span class="lineNum">     458 </span>            : </a>
 <a name="459"><span class="lineNum">     459 </span>            : void</a>
-<a name="460"><span class="lineNum">     460 </span><span class="lineCov">         30 : ErrorPass::set(const std::string&amp; errorName,</span></a>
+<a name="460"><span class="lineNum">     460 </span><span class="lineCov">         39 : ErrorPass::set(const std::string&amp; errorName,</span></a>
 <a name="461"><span class="lineNum">     461 </span>            :                const std::string&amp; errorType,</a>
 <a name="462"><span class="lineNum">     462 </span>            :                ErrorPass::Severity severity,</a>
 <a name="463"><span class="lineNum">     463 </span>            :                const std::string&amp; description,</a>
@@ -527,19 +527,19 @@
 <a name="465"><span class="lineNum">     465 </span>            :                const std::string&amp; fileName,</a>
 <a name="466"><span class="lineNum">     466 </span>            :                unsigned lineNum)</a>
 <a name="467"><span class="lineNum">     467 </span>            : {</a>
-<a name="468"><span class="lineNum">     468 </span><span class="lineCov">         30 :     errorName_   = errorName;</span></a>
-<a name="469"><span class="lineNum">     469 </span><span class="lineCov">         30 :     errorType_   = errorType;</span></a>
-<a name="470"><span class="lineNum">     470 </span><span class="lineCov">         30 :     severity_    = severity;</span></a>
-<a name="471"><span class="lineNum">     471 </span><span class="lineCov">         30 :     description_ = description;</span></a>
-<a name="472"><span class="lineNum">     472 </span><span class="lineCov">         30 :     funcName_    = funcName;</span></a>
-<a name="473"><span class="lineNum">     473 </span><span class="lineCov">         30 :     fileName_    = fileName;</span></a>
-<a name="474"><span class="lineNum">     474 </span><span class="lineCov">         30 :     lineNum_     = lineNum;</span></a>
-<a name="475"><span class="lineNum">     475 </span><span class="lineCov">         30 :     ts_          = std::chrono::system_clock::now();</span></a>
+<a name="468"><span class="lineNum">     468 </span><span class="lineCov">         39 :     errorName_   = errorName;</span></a>
+<a name="469"><span class="lineNum">     469 </span><span class="lineCov">         39 :     errorType_   = errorType;</span></a>
+<a name="470"><span class="lineNum">     470 </span><span class="lineCov">         39 :     severity_    = severity;</span></a>
+<a name="471"><span class="lineNum">     471 </span><span class="lineCov">         39 :     description_ = description;</span></a>
+<a name="472"><span class="lineNum">     472 </span><span class="lineCov">         39 :     funcName_    = funcName;</span></a>
+<a name="473"><span class="lineNum">     473 </span><span class="lineCov">         39 :     fileName_    = fileName;</span></a>
+<a name="474"><span class="lineNum">     474 </span><span class="lineCov">         39 :     lineNum_     = lineNum;</span></a>
+<a name="475"><span class="lineNum">     475 </span><span class="lineCov">         39 :     ts_          = std::chrono::system_clock::now();</span></a>
 <a name="476"><span class="lineNum">     476 </span>            : </a>
 <a name="477"><span class="lineNum">     477 </span>            :     // Seed initial point of failure into the stack trace</a>
-<a name="478"><span class="lineNum">     478 </span><span class="lineCov">         30 :     stackTrace_.clear();</span></a>
-<a name="479"><span class="lineNum">     479 </span><span class="lineCov">         30 :     pushTrace(funcName, fileName, lineNum);</span></a>
-<a name="480"><span class="lineNum">     480 </span><span class="lineCov">         30 : }</span></a>
+<a name="478"><span class="lineNum">     478 </span><span class="lineCov">         39 :     stackTrace_.clear();</span></a>
+<a name="479"><span class="lineNum">     479 </span><span class="lineCov">         39 :     pushTrace(funcName, fileName, lineNum);</span></a>
+<a name="480"><span class="lineNum">     480 </span><span class="lineCov">         39 : }</span></a>
 <a name="481"><span class="lineNum">     481 </span>            : </a>
 <a name="482"><span class="lineNum">     482 </span>            : //----------------------------------------------------------------</a>
 <a name="483"><span class="lineNum">     483 </span>            : </a>

@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - coverage.info - lib-craps/include/craps/ProgressiveBets.h</title>
+  <link rel="stylesheet" type="text/css" href="../../../gcov.css">
+</head>
+
+<body>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="title">LCOV - code coverage report</td></tr>
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+    <tr>
+      <td width="100%">
+        <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="35%" class="headerValue"><a href="../../../index.html">top level</a> - <a href="index.html">lib-craps/include/craps</a> - ProgressiveBets.h<span style="font-size: 80%;"> (source / <a href="ProgressiveBets.h.func-sort-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="15%"></td>
+            <td width="10%" class="headerCovTableHead">Hit</td>
+            <td width="10%" class="headerCovTableHead">Total</td>
+            <td width="15%" class="headerCovTableHead">Coverage</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">coverage.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntryHi">100.0 %</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Date:</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntryHi">100.0 %</td>
+          </tr>
+          <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+  </table>
+
+  <table cellpadding=0 cellspacing=0 border=0>
+    <tr>
+      <td><br></td>
+    </tr>
+    <tr>
+      <td>
+<pre class="sourceHeading">          Line data    Source code</pre>
+<pre class="source">
+<a name="1"><span class="lineNum">       1 </span>            : //----------------------------------------------------------------</a>
+<a name="2"><span class="lineNum">       2 </span>            : //</a>
+<a name="3"><span class="lineNum">       3 </span>            : // File: ProgressiveBets.h</a>
+<a name="4"><span class="lineNum">       4 </span>            : //</a>
+<a name="5"><span class="lineNum">       5 </span>            : //----------------------------------------------------------------</a>
+<a name="6"><span class="lineNum">       6 </span>            : </a>
+<a name="7"><span class="lineNum">       7 </span>            : #pragma once</a>
+<a name="8"><span class="lineNum">       8 </span>            : </a>
+<a name="9"><span class="lineNum">       9 </span>            : #include &lt;craps/ProgressiveBet.h&gt;</a>
+<a name="10"><span class="lineNum">      10 </span>            : #include &lt;craps/ProgressiveRules.h&gt;</a>
+<a name="11"><span class="lineNum">      11 </span>            : #include &lt;gen/MoneyUtils.h&gt;</a>
+<a name="12"><span class="lineNum">      12 </span>            : #include &lt;string&gt;</a>
+<a name="13"><span class="lineNum">      13 </span>            : #include &lt;vector&gt;</a>
+<a name="14"><span class="lineNum">      14 </span>            : </a>
+<a name="15"><span class="lineNum">      15 </span>            : namespace Craps {</a>
+<a name="16"><span class="lineNum">      16 </span>            : </a>
+<a name="17"><span class="lineNum">      17 </span>            : /// One progressive bet and the wager behind it</a>
+<a name="18"><span class="lineNum">      18 </span>            : struct ProgressiveEntry</a>
+<a name="19"><span class="lineNum">      19 </span>            : {</a>
+<a name="20"><span class="lineNum">      20 </span>            :     unsigned    id = 0;</a>
+<a name="21"><span class="lineNum">      21 </span>            :     Gen::Money  wager = 0;</a>
+<a name="22"><span class="lineNum">      22 </span>            :     ProgressiveBet bet;</a>
+<a name="23"><span class="lineNum">      23 </span>            :     bool        rolled = false;   ///&lt; The bet has been through a roll</a>
+<a name="24"><span class="lineNum">      24 </span>            : };</a>
+<a name="25"><span class="lineNum">      25 </span>            : </a>
+<a name="26"><span class="lineNum">      26 </span>            : /// What happened to one entry when it left the table</a>
+<a name="27"><span class="lineNum">      27 </span>            : /// A bet that is still alive reached one of its payout tiers on a roll</a>
+<a name="28"><span class="lineNum">      28 </span>            : struct ProgressiveTierHit</a>
+<a name="29"><span class="lineNum">      29 </span>            : {</a>
+<a name="30"><span class="lineNum">      30 </span>            :     ProgressiveKind kind   = ProgressiveKind::PassLineRun;</a>
+<a name="31"><span class="lineNum">      31 </span>            :     unsigned        number = 0;</a>
+<a name="32"><span class="lineNum">      32 </span>            :     unsigned        tier   = 0;    ///&lt; 1 for the lowest tier</a>
+<a name="33"><span class="lineNum">      33 </span>            :     unsigned        count  = 0;</a>
+<a name="34"><span class="lineNum">      34 </span>            :     unsigned        centi  = 0;    ///&lt; What the tier pays, in hundredths</a>
+<a name="35"><span class="lineNum">      35 </span>            : };</a>
+<a name="36"><span class="lineNum">      36 </span>            : </a>
+<a name="37"><span class="lineNum">      37 </span>            : struct ProgressiveOutcome</a>
+<a name="38"><span class="lineNum">      38 </span>            : {</a>
+<a name="39"><span class="lineNum">      39 </span>            :     unsigned        id = 0;</a>
+<a name="40"><span class="lineNum">      40 </span>            :     ProgressiveKind kind = ProgressiveKind::Invalid;</a>
+<a name="41"><span class="lineNum">      41 </span>            :     unsigned        number = 0;</a>
+<a name="42"><span class="lineNum">      42 </span>            :     Gen::Money      wager = 0;</a>
+<a name="43"><span class="lineNum">      43 </span>            :     ProgressiveSettlement settlement;</a>
+<a name="44"><span class="lineNum">      44 </span>            :     Gen::Money      won = 0;       ///&lt; Profit paid by the house (Win only)</a>
+<a name="45"><span class="lineNum">      45 </span>            :     Gen::Money      returned = 0;  ///&lt; Money going back to the player</a>
+<a name="46"><span class="lineNum">      46 </span>            : </a>
+<a name="47"><span class="lineNum">      47 </span>            :     /// How the statistics name this bet: &quot;PassLineRun&quot;, &quot;PlaceRun6&quot;</a>
+<a name="48"><span class="lineNum">      48 </span>            :     std::string statsKey() const;</a>
+<a name="49"><span class="lineNum">      49 </span>            : };</a>
+<a name="50"><span class="lineNum">      50 </span>            : </a>
+<a name="51"><span class="lineNum">      51 </span>            : /*-----------------------------------------------------------*//**</a>
+<a name="52"><span class="lineNum">      52 </span>            : </a>
+<a name="53"><span class="lineNum">      53 </span>            : @class ProgressiveBets</a>
+<a name="54"><span class="lineNum">      54 </span>            : </a>
+<a name="55"><span class="lineNum">      55 </span>            : @brief One player's progressive bets</a>
+<a name="56"><span class="lineNum">      56 </span>            : </a>
+<a name="57"><span class="lineNum">      57 </span>            : Pure bookkeeping, with no table, bank or events. Player moves the money</a>
+<a name="58"><span class="lineNum">      58 </span>            : and CrapsTable calls roll(). One bet of each kind and number at a time.</a>
+<a name="59"><span class="lineNum">      59 </span>            : </a>
+<a name="60"><span class="lineNum">      60 </span>            : @li place() applies the placement rules: the kind may be placed at the</a>
+<a name="61"><span class="lineNum">      61 </span>            :     point now on, the wager is within the table's limits, and the player</a>
+<a name="62"><span class="lineNum">      62 </span>            :     does not already have that bet.</a>
+<a name="63"><span class="lineNum">      63 </span>            : @li roll() gives the roll, with the point before it, to every bet and</a>
+<a name="64"><span class="lineNum">      64 </span>            :     returns the ones that ended.</a>
+<a name="65"><span class="lineNum">      65 </span>            : @li remove() takes a bet off. It fails when the bet is locked, which</a>
+<a name="66"><span class="lineNum">      66 </span>            :     ProgressiveBet::canRemove() decides. A bet that has not been through a</a>
+<a name="67"><span class="lineNum">      67 </span>            :     roll is never locked and comes back whole.</a>
+<a name="68"><span class="lineNum">      68 </span>            : @li change() replaces the wager of a bet that has not been through a roll.</a>
+<a name="69"><span class="lineNum">      69 </span>            :     After its first roll a bet is fixed until it is over.</a>
+<a name="70"><span class="lineNum">      70 </span>            : @li A bet's money (wager plus winnings) is in the outcome, never kept here.</a>
+<a name="71"><span class="lineNum">      71 </span>            : </a>
+<a name="72"><span class="lineNum">      72 </span>            : */</a>
+<a name="73"><span class="lineNum">      73 </span>            : class ProgressiveBets</a>
+<a name="74"><span class="lineNum">      74 </span>            : {</a>
+<a name="75"><span class="lineNum">      75 </span>            : public:</a>
+<a name="76"><span class="lineNum">      76 </span>            :     struct Placed</a>
+<a name="77"><span class="lineNum">      77 </span>            :     {</a>
+<a name="78"><span class="lineNum">      78 </span>            :         unsigned    id = 0;</a>
+<a name="79"><span class="lineNum">      79 </span>            :         std::string error;      ///&lt; Empty when placed</a>
+<a name="80"><span class="lineNum">      80 </span><span class="lineCov">         91 :         bool ok() const { return error.empty(); }</span></a>
+<a name="81"><span class="lineNum">      81 </span>            :     };</a>
+<a name="82"><span class="lineNum">      82 </span>            : </a>
+<a name="83"><span class="lineNum">      83 </span>            :     struct Removed</a>
+<a name="84"><span class="lineNum">      84 </span>            :     {</a>
+<a name="85"><span class="lineNum">      85 </span>            :         ProgressiveOutcome outcome;</a>
+<a name="86"><span class="lineNum">      86 </span>            :         std::string        error;   ///&lt; Empty when removed</a>
+<a name="87"><span class="lineNum">      87 </span><span class="lineCov">          4 :         bool ok() const { return error.empty(); }</span></a>
+<a name="88"><span class="lineNum">      88 </span>            :     };</a>
+<a name="89"><span class="lineNum">      89 </span>            : </a>
+<a name="90"><span class="lineNum">      90 </span>            :     /// Checks everything but the player's funds. Empty if allowed.</a>
+<a name="91"><span class="lineNum">      91 </span>            :     std::string checkPlace(ProgressiveKind kind, unsigned number,</a>
+<a name="92"><span class="lineNum">      92 </span>            :                            Gen::Money wager, unsigned point,</a>
+<a name="93"><span class="lineNum">      93 </span>            :                            const ProgressiveRules&amp; rules) const;</a>
+<a name="94"><span class="lineNum">      94 </span>            : </a>
+<a name="95"><span class="lineNum">      95 </span>            :     Placed  place(ProgressiveKind kind, unsigned number, Gen::Money wager,</a>
+<a name="96"><span class="lineNum">      96 </span>            :                   unsigned point, const ProgressiveRules&amp; rules);</a>
+<a name="97"><span class="lineNum">      97 </span>            :     Removed remove(unsigned id, unsigned point, const ProgressiveRules&amp; rules);</a>
+<a name="98"><span class="lineNum">      98 </span>            : </a>
+<a name="99"><span class="lineNum">      99 </span>            :     /// Empty if the wager of the bet can be replaced with newWager now.</a>
+<a name="100"><span class="lineNum">     100 </span>            :     /// A change is a replacement, as with every other bet.</a>
+<a name="101"><span class="lineNum">     101 </span>            :     std::string checkChange(unsigned id, Gen::Money newWager,</a>
+<a name="102"><span class="lineNum">     102 </span>            :                             const ProgressiveRules&amp; rules) const;</a>
+<a name="103"><span class="lineNum">     103 </span>            :     std::string change(unsigned id, Gen::Money newWager,</a>
+<a name="104"><span class="lineNum">     104 </span>            :                        const ProgressiveRules&amp; rules);</a>
+<a name="105"><span class="lineNum">     105 </span>            :     /// Puts a wager back as it was, for undo. No rules are applied.</a>
+<a name="106"><span class="lineNum">     106 </span>            :     bool        setWager(unsigned id, Gen::Money wager);</a>
+<a name="107"><span class="lineNum">     107 </span>            :     /// hits, if given, gets each bet that is still alive and reached a tier</a>
+<a name="108"><span class="lineNum">     108 </span>            :     std::vector&lt;ProgressiveOutcome&gt; roll(const ProgressiveRoll&amp; roll,</a>
+<a name="109"><span class="lineNum">     109 </span>            :                                          const ProgressiveRules&amp; rules,</a>
+<a name="110"><span class="lineNum">     110 </span>            :                                          std::vector&lt;ProgressiveTierHit&gt;* hits</a>
+<a name="111"><span class="lineNum">     111 </span>            :                                              = nullptr);</a>
+<a name="112"><span class="lineNum">     112 </span>            : </a>
+<a name="113"><span class="lineNum">     113 </span>            :     /// Takes every bet off and returns the wagers. For leaving the table.</a>
+<a name="114"><span class="lineNum">     114 </span>            :     Gen::Money clear();</a>
+<a name="115"><span class="lineNum">     115 </span>            : </a>
+<a name="116"><span class="lineNum">     116 </span>            :     const ProgressiveEntry* find(unsigned id) const;</a>
+<a name="117"><span class="lineNum">     117 </span>            :     const ProgressiveEntry* find(ProgressiveKind kind, unsigned number) const;</a>
+<a name="118"><span class="lineNum">     118 </span><span class="lineCov">          2 :     const std::vector&lt;ProgressiveEntry&gt;&amp; entries() const { return entries_; }</span></a>
+<a name="119"><span class="lineNum">     119 </span><span class="lineCov">    2601308 :     unsigned   count()        const { return static_cast&lt;unsigned&gt;(entries_.size()); }</span></a>
+<a name="120"><span class="lineNum">     120 </span>            :     Gen::Money totalWagered() const;</a>
+<a name="121"><span class="lineNum">     121 </span>            : </a>
+<a name="122"><span class="lineNum">     122 </span>            : private:</a>
+<a name="123"><span class="lineNum">     123 </span>            :     static ProgressiveOutcome outcomeFor(const ProgressiveEntry&amp; e,</a>
+<a name="124"><span class="lineNum">     124 </span>            :                                          const ProgressiveSettlement&amp; s,</a>
+<a name="125"><span class="lineNum">     125 </span>            :                                          const ProgressiveRules&amp; rules);</a>
+<a name="126"><span class="lineNum">     126 </span>            : </a>
+<a name="127"><span class="lineNum">     127 </span>            :     std::vector&lt;ProgressiveEntry&gt; entries_;</a>
+<a name="128"><span class="lineNum">     128 </span>            :     unsigned nextId_ = 1;</a>
+<a name="129"><span class="lineNum">     129 </span>            : };</a>
+<a name="130"><span class="lineNum">     130 </span>            : </a>
+<a name="131"><span class="lineNum">     131 </span>            : } // namespace Craps</a>
+<a name="132"><span class="lineNum">     132 </span>            : </a>
+<a name="133"><span class="lineNum">     133 </span>            : //----------------------------------------------------------------</a>
+</pre>
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+    <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 1.16</a></td></tr>
+  </table>
+  <br>
+
+</body>
+</html>

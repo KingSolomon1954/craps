@@ -57,6 +57,12 @@ Dice.a1:::/work/src/lib-craps/src/Dice.cpp
 EnumBetName.a1:::/work/src/lib-craps/src/EnumBetName.cpp
 Player.a1:::/work/src/lib-craps/src/Player.cpp
 PlayerStats.a1:::/work/src/lib-craps/src/PlayerStats.cpp
+ProgressiveBet.a1:::/work/src/lib-craps/src/ProgressiveBet.cpp
+ProgressiveBets.a1:::/work/src/lib-craps/src/ProgressiveBets.cpp
+ProgressiveKind.a1:::/work/src/lib-craps/src/ProgressiveKind.cpp
+ProgressiveLadder.a1:::/work/src/lib-craps/src/ProgressiveLadder.cpp
+ProgressiveMessages.a1:::/work/src/lib-craps/src/ProgressiveMessages.cpp
+ProgressiveRules.a1:::/work/src/lib-craps/src/ProgressiveRules.cpp
 RecordWatch.a1:::/work/src/lib-craps/src/RecordWatch.cpp
 Repeaters.a1:::/work/src/lib-craps/src/Repeaters.cpp
 RollStats.a1:::/work/src/lib-craps/src/RollStats.cpp
@@ -80,10 +86,12 @@ StatsReports.a1:::/work/src/lib-cui/src/core/StatsReports.cpp
 WorkOrderDispatcher.a1:::/work/src/lib-cui/src/core/WorkOrderDispatcher.cpp
 DialogBetAmount.a1:::/work/src/lib-cui/src/dialogs/DialogBetAmount.cpp
 DialogConfirm.a1:::/work/src/lib-cui/src/dialogs/DialogConfirm.cpp
+DialogDeepPointHistory.a1:::/work/src/lib-cui/src/dialogs/DialogDeepPointHistory.cpp
 DialogDeepRollHistory.a1:::/work/src/lib-cui/src/dialogs/DialogDeepRollHistory.cpp
 DialogError.a1:::/work/src/lib-cui/src/dialogs/DialogError.cpp
 DialogMessage.a1:::/work/src/lib-cui/src/dialogs/DialogMessage.cpp
 DialogPicker.a1:::/work/src/lib-cui/src/dialogs/DialogPicker.cpp
+DialogProgressiveBets.a1:::/work/src/lib-cui/src/dialogs/DialogProgressiveBets.cpp
 DialogQuickBetsSetAdd.a1:::/work/src/lib-cui/src/dialogs/DialogQuickBetsSetAdd.cpp
 DialogTextInput.a1:::/work/src/lib-cui/src/dialogs/DialogTextInput.cpp
 LayoutCrapsScreen.a1:::/work/src/lib-cui/src/layouts/LayoutCrapsScreen.cpp
@@ -101,6 +109,7 @@ MenuNavBarViews.a1:::/work/src/lib-cui/src/menus/MenuNavBarViews.cpp
 MenuOddsBet.a1:::/work/src/lib-cui/src/menus/MenuOddsBet.cpp
 MenuPivot.a1:::/work/src/lib-cui/src/menus/MenuPivot.cpp
 MenuPlayers.a1:::/work/src/lib-cui/src/menus/MenuPlayers.cpp
+MenuProgressive.a1:::/work/src/lib-cui/src/menus/MenuProgressive.cpp
 MenuStats.a1:::/work/src/lib-cui/src/menus/MenuStats.cpp
 MenuTable.a1:::/work/src/lib-cui/src/menus/MenuTable.cpp
 AutoOddsOperations.a1:::/work/src/lib-cui/src/operations/AutoOddsOperations.cpp
@@ -108,6 +117,7 @@ BetFlagsOperation.a1:::/work/src/lib-cui/src/operations/BetFlagsOperation.cpp
 BetOperations.a1:::/work/src/lib-cui/src/operations/BetOperations.cpp
 Operation.a1:::/work/src/lib-cui/src/operations/Operation.cpp
 PlayerOperations.a1:::/work/src/lib-cui/src/operations/PlayerOperations.cpp
+ProgressiveOperations.a1:::/work/src/lib-cui/src/operations/ProgressiveOperations.cpp
 QuickBetsOperations.a1:::/work/src/lib-cui/src/operations/QuickBetsOperations.cpp
 QuitOperation.a1:::/work/src/lib-cui/src/operations/QuitOperation.cpp
 SettingsOperations.a1:::/work/src/lib-cui/src/operations/SettingsOperations.cpp

@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:ProgressiveBetInfo" id="r_ProgressiveBetInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html">ProgressiveBetInfo</a></td></tr>
 <tr class="memitem:TableMinMaxRules" id="r_TableMinMaxRules"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCtrl_1_1CrapsReaders_1_1TableMinMaxRules.html">TableMinMaxRules</a></td></tr>
 <tr class="memitem:FlagBet" id="r_FlagBet"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCtrl_1_1CrapsReaders_1_1FlagBet.html">FlagBet</a></td></tr>
 <tr class="memitem:FlagLook" id="r_FlagLook"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCtrl_1_1CrapsReaders_1_1FlagLook.html">FlagLook</a></td></tr>
@@ -124,6 +125,16 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a841f8988d3ae564c3b4bc97cc00b817c" id="r_a841f8988d3ae564c3b4bc97cc00b817c"><td class="memItemLeft">static std::deque&lt; <a class="el" href="structCraps_1_1RollRecord.html">Craps::RollRecord</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a841f8988d3ae564c3b4bc97cc00b817c">readRollRecords</a> (unsigned upToRoll)</td></tr>
+<tr class="memitem:af5f076849ea6b68ec02eb9be63332fb7" id="r_af5f076849ea6b68ec02eb9be63332fb7"><td class="memItemLeft">static std::deque&lt; <a class="el" href="structCraps_1_1PointRecord.html">Craps::PointRecord</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af5f076849ea6b68ec02eb9be63332fb7">readPointRecords</a> (unsigned upToRoll)</td></tr>
+<tr class="memitem:a21595dbd0945a5375ebd1c8bf9a024a7" id="r_a21595dbd0945a5375ebd1c8bf9a024a7"><td class="memItemLeft">static unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a21595dbd0945a5375ebd1c8bf9a024a7">readNewestRoll</a> ()</td></tr>
+<tr class="memdesc:a21595dbd0945a5375ebd1c8bf9a024a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of the newest roll on the active table, 0 if none.  <br /></td></tr>
+<tr class="memitem:a02e05992c91f9af438a8f3dd5c22ed1c" id="r_a02e05992c91f9af438a8f3dd5c22ed1c"><td class="memItemLeft">static <a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a02e05992c91f9af438a8f3dd5c22ed1c">readProgressiveBets</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, std::vector&lt; <a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html">ProgressiveBetInfo</a> &gt; &amp;bets, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep)</td></tr>
+<tr class="memdesc:a02e05992c91f9af438a8f3dd5c22ed1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's progressive bets, oldest first.  <br /></td></tr>
+<tr class="memitem:aef756324bb3ee9ab9445339adb2e2644" id="r_aef756324bb3ee9ab9445339adb2e2644"><td class="memItemLeft">static unsigned&#160;</td><td class="memItemRight"><a class="el" href="#aef756324bb3ee9ab9445339adb2e2644">readProgressivePoint</a> ()</td></tr>
+<tr class="memdesc:aef756324bb3ee9ab9445339adb2e2644"><td class="mdescLeft">&#160;</td><td class="mdescRight">The point on the active table, 0 on a come-out roll.  <br /></td></tr>
+<tr class="memitem:a4bb0369bba3e49fc493738f8323b5d55" id="r_a4bb0369bba3e49fc493738f8323b5d55"><td class="memItemLeft">static <a class="el" href="classGen_1_1Money.html">Gen::Money</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4bb0369bba3e49fc493738f8323b5d55">readProgressivePrefill</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a> kind, unsigned number)</td></tr>
+<tr class="memitem:a16c214cd33df78a3574a15f83b20d1af" id="r_a16c214cd33df78a3574a15f83b20d1af"><td class="memItemLeft">static std::string&#160;</td><td class="memItemRight"><a class="el" href="#a16c214cd33df78a3574a15f83b20d1af">readProgressiveCheck</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a> kind, unsigned number)</td></tr>
 <tr class="memitem:acff01e9f4d5ca77895935e557c09ea3a" id="r_acff01e9f4d5ca77895935e557c09ea3a"><td class="memItemLeft">static <a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a>&#160;</td><td class="memItemRight"><a class="el" href="#acff01e9f4d5ca77895935e557c09ea3a">readPlayerHaveBet</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, const <a class="el" href="namespaceCraps.html#a4c85ae32d62a87e464aca9a0a6e19e42">Craps::BetId</a> &amp;betId, bool &amp;haveBet, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep)</td></tr>
 <tr class="memitem:a2a89ffcfa3537b45ba9fdaf568e96cc7" id="r_a2a89ffcfa3537b45ba9fdaf568e96cc7"><td class="memItemLeft">static <a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2a89ffcfa3537b45ba9fdaf568e96cc7">readPlayerGetBets</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a692ab7bd1716374daa403859aeb6b34b">Craps::BetIds</a> &amp;betIds, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep)</td></tr>
 <tr class="memitem:ab475d03659f618d08486b4f0017c17d3" id="r_ab475d03659f618d08486b4f0017c17d3"><td class="memItemLeft">static <a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab475d03659f618d08486b4f0017c17d3">readPlayerGetOddsBets</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a692ab7bd1716374daa403859aeb6b34b">Craps::BetIds</a> &amp;betIds, <a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;ep)</td></tr>
@@ -1002,6 +1013,33 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a21595dbd0945a5375ebd1c8bf9a024a7" name="a21595dbd0945a5375ebd1c8bf9a024a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21595dbd0945a5375ebd1c8bf9a024a7">&#9670;&#160;</a></span>readNewestRoll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned CrapsReaders::readNewestRoll </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of the newest roll on the active table, 0 if none. </p>
+
+</div>
+</div>
 <a id="a4783c44664126e301824d8dd9e911163" name="a4783c44664126e301824d8dd9e911163"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4783c44664126e301824d8dd9e911163">&#9670;&#160;</a></span>readPlayerAlltimeStats()</h2>
 
@@ -1567,6 +1605,164 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="af5f076849ea6b68ec02eb9be63332fb7" name="af5f076849ea6b68ec02eb9be63332fb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5f076849ea6b68ec02eb9be63332fb7">&#9670;&#160;</a></span>readPointRecords()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::deque&lt; <a class="el" href="structCraps_1_1PointRecord.html">Craps::PointRecord</a> &gt; CrapsReaders::readPointRecords </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>upToRoll</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a02e05992c91f9af438a8f3dd5c22ed1c" name="a02e05992c91f9af438a8f3dd5c22ed1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02e05992c91f9af438a8f3dd5c22ed1c">&#9670;&#160;</a></span>readProgressiveBets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceGen.html#a07398fc4efb326972c1462a5903a5114">Gen::ReturnCode</a> CrapsReaders::readProgressiveBets </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>playerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html">ProgressiveBetInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>bets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1ErrorPass.html">Gen::ErrorPass</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The player's progressive bets, oldest first. </p>
+
+</div>
+</div>
+<a id="a16c214cd33df78a3574a15f83b20d1af" name="a16c214cd33df78a3574a15f83b20d1af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16c214cd33df78a3574a15f83b20d1af">&#9670;&#160;</a></span>readProgressiveCheck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string CrapsReaders::readProgressiveCheck </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>playerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>number</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Why the bet cannot be placed now, or empty if it can. The wager is not checked, because it is not known yet. </p>
+
+</div>
+</div>
+<a id="aef756324bb3ee9ab9445339adb2e2644" name="aef756324bb3ee9ab9445339adb2e2644"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef756324bb3ee9ab9445339adb2e2644">&#9670;&#160;</a></span>readProgressivePoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned CrapsReaders::readProgressivePoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The point on the active table, 0 on a come-out roll. </p>
+
+</div>
+</div>
+<a id="a4bb0369bba3e49fc493738f8323b5d55" name="a4bb0369bba3e49fc493738f8323b5d55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb0369bba3e49fc493738f8323b5d55">&#9670;&#160;</a></span>readProgressivePrefill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classGen_1_1Money.html">Gen::Money</a> CrapsReaders::readProgressivePrefill </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>playerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>number</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Where the wager prompt starts: the bet's own wager if it can still be changed, else the last fill, else 0 </p>
+
+</div>
+</div>
 <a id="a87d93e3b718349faa4796744d120314a" name="a87d93e3b718349faa4796744d120314a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a87d93e3b718349faa4796744d120314a">&#9670;&#160;</a></span>readQuickBets()</h2>
 
@@ -1605,6 +1801,31 @@ Static Public Member Functions</h2></td></tr>
           <td class="memname"><a class="el" href="namespaceCtrl.html#a044334600efb410fde6f7e11e6ebdcad">RollHistoryFormat</a> CrapsReaders::readRollHistoryFormat </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a841f8988d3ae564c3b4bc97cc00b817c" name="a841f8988d3ae564c3b4bc97cc00b817c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a841f8988d3ae564c3b4bc97cc00b817c">&#9670;&#160;</a></span>readRollRecords()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::deque&lt; <a class="el" href="structCraps_1_1RollRecord.html">Craps::RollRecord</a> &gt; CrapsReaders::readRollRecords </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>upToRoll</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

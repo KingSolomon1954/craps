@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -129,33 +129,36 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_struct" href="structCui_1_1WindowPosition.html">WindowPosition</a> winPos_{};</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_struct" href="structCui_1_1WindowSize.html">WindowSize</a>     winSize_ = {9, 23};  <span class="comment">// rows, cols</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_struct" href="structCui_1_1WindowSize.html">WindowSize</a>     winSize_ = {12, 30};  <span class="comment">// rows, cols</span></div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    MenuNavBarViews();  <span class="comment">// Private ctor</span></div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">void</span> fillWindow();</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">void</span> allPlayers();</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">void</span> onePlayer();</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">void</span> nextPlayer();</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">void</span> prevPlayer();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> back();</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">void</span> showProgressive();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">void</span> showDeepRollHistory();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">void</span> showDeepPointHistory();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> onePlayer();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">void</span> nextPlayer();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">void</span> prevPlayer();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">void</span> back();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
 </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">/*-----------------------------------------------------------*/</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>} <span class="comment">// namespace Cui</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">//----------------------------------------------------------------</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">/*-----------------------------------------------------------*/</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>} <span class="comment">// namespace Cui</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">//----------------------------------------------------------------</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
 <div class="ttc" id="aCuiStructs_8h_html"><div class="ttname"><a href="CuiStructs_8h.html">CuiStructs.h</a></div></div>
 <div class="ttc" id="aMenuBase_8h_html"><div class="ttname"><a href="MenuBase_8h.html">MenuBase.h</a></div></div>
 <div class="ttc" id="aclassCui_1_1MenuBase_html_a1da36b222176a94c528772880e519921"><div class="ttname"><a href="classCui_1_1MenuBase.html#a1da36b222176a94c528772880e519921">Cui::MenuBase::MenuBase</a></div><div class="ttdeci">MenuBase(std::string surfaceName)</div><div class="ttdef"><b>Definition</b> MenuBase.h:19</div></div>
-<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a25f387ea34414dab0ea6017b51e280f4"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a25f387ea34414dab0ea6017b51e280f4">Cui::MenuNavBarViews::instance</a></div><div class="ttdeci">static MenuNavBarViews &amp; instance()</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:30</div></div>
-<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a39e08efc675a409d71c1b4b07636c7fc"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a39e08efc675a409d71c1b4b07636c7fc">Cui::MenuNavBarViews::draw</a></div><div class="ttdeci">void draw() override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:110</div></div>
-<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a3a23e0ed51200b6356888ae1c1f93f2d"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a3a23e0ed51200b6356888ae1c1f93f2d">Cui::MenuNavBarViews::setLocation</a></div><div class="ttdeci">void setLocation(WindowPosition pos) override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:101</div></div>
-<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_ab3fdb6c757d779992a2ae34d684d3113"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#ab3fdb6c757d779992a2ae34d684d3113">Cui::MenuNavBarViews::handleKey</a></div><div class="ttdeci">bool handleKey(int ch) override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:121</div></div>
-<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_aead670dd1834fc5e722076a0a0ff45b5"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#aead670dd1834fc5e722076a0a0ff45b5">Cui::MenuNavBarViews::getLocationRequest</a></div><div class="ttdeci">LocationRequest getLocationRequest() const override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:82</div></div>
+<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a25f387ea34414dab0ea6017b51e280f4"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a25f387ea34414dab0ea6017b51e280f4">Cui::MenuNavBarViews::instance</a></div><div class="ttdeci">static MenuNavBarViews &amp; instance()</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:33</div></div>
+<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a39e08efc675a409d71c1b4b07636c7fc"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a39e08efc675a409d71c1b4b07636c7fc">Cui::MenuNavBarViews::draw</a></div><div class="ttdeci">void draw() override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:119</div></div>
+<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_a3a23e0ed51200b6356888ae1c1f93f2d"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#a3a23e0ed51200b6356888ae1c1f93f2d">Cui::MenuNavBarViews::setLocation</a></div><div class="ttdeci">void setLocation(WindowPosition pos) override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:110</div></div>
+<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_ab3fdb6c757d779992a2ae34d684d3113"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#ab3fdb6c757d779992a2ae34d684d3113">Cui::MenuNavBarViews::handleKey</a></div><div class="ttdeci">bool handleKey(int ch) override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:130</div></div>
+<div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_aead670dd1834fc5e722076a0a0ff45b5"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#aead670dd1834fc5e722076a0a0ff45b5">Cui::MenuNavBarViews::getLocationRequest</a></div><div class="ttdeci">LocationRequest getLocationRequest() const override</div><div class="ttdef"><b>Definition</b> MenuNavBarViews.cpp:91</div></div>
 <div class="ttc" id="aclassCui_1_1MenuNavBarViews_html_af116435b700a60431b373e3a3d2b04d1"><div class="ttname"><a href="classCui_1_1MenuNavBarViews.html#af116435b700a60431b373e3a3d2b04d1">Cui::MenuNavBarViews::~MenuNavBarViews</a></div><div class="ttdeci">~MenuNavBarViews()=default</div></div>
 <div class="ttc" id="anamespaceCui_html"><div class="ttname"><a href="namespaceCui.html">Cui</a></div><div class="ttdoc">CUI Library (lib-cui).</div><div class="ttdef"><b>Definition</b> DialogBase.h:11</div></div>
 <div class="ttc" id="astructCui_1_1LocationRequest_html"><div class="ttname"><a href="structCui_1_1LocationRequest.html">Cui::LocationRequest</a></div><div class="ttdoc">Requesting a location to place a window.</div><div class="ttdef"><b>Definition</b> CuiStructs.h:59</div></div>

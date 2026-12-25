@@ -21,5 +21,6 @@ var searchData=
   ['buddyrollsettings_18',['BuddyRollSettings',['../structCtrl_1_1BuddyRollSettings.html',1,'Ctrl']]],
   ['buddyrollsoperation_19',['BuddyRollsOperation',['../classCui_1_1BuddyRollsOperation.html',1,'Cui']]],
   ['buddyrunner_20',['BuddyRunner',['../classCtrl_1_1BuddyRunner.html',1,'Ctrl']]],
-  ['buildinfo_21',['BuildInfo',['../classGen_1_1BuildInfo.html',1,'Gen']]]
+  ['buddystate_21',['BuddyState',['../structCtrl_1_1BuddyState.html',1,'Ctrl']]],
+  ['buildinfo_22',['BuildInfo',['../classGen_1_1BuildInfo.html',1,'Gen']]]
 ];

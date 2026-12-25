@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>readBuddyRollSettings()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a65c117a01981cadff1e4b032fbefd4c3">Ctrl::CrapsReaders</a></li>
 <li>readFlagBets()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#aacf2559a552ce637e83094e38e3768ae">Ctrl::CrapsReaders</a></li>
 <li>readHouseBalance()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a924889b6d4e60a568ebc762d5bf2d4ae">Ctrl::CrapsReaders</a></li>
+<li>readNewestRoll()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a21595dbd0945a5375ebd1c8bf9a024a7">Ctrl::CrapsReaders</a></li>
 <li>readPlayerAlltimeStats()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a4783c44664126e301824d8dd9e911163">Ctrl::CrapsReaders</a></li>
 <li>readPlayerAmountOnTable()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#ad5814f630268c4a46b8179f59689dd9f">Ctrl::CrapsReaders</a></li>
 <li>readPlayerBalance()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a2f79902c56774fa5d7a1aba2632c2785">Ctrl::CrapsReaders</a></li>
@@ -138,8 +139,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>readPlayerSessionHistory()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a406c01ec2528dc8bfc80c05a6379e96a">Ctrl::CrapsReaders</a></li>
 <li>readPlayerSessionNet()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#aa4f18422abebac191dad0984418b5021">Ctrl::CrapsReaders</a></li>
 <li>readPlayerStatsSnapshot()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a814295ee8fee6a5095fd6d038eefcf31">Ctrl::CrapsReaders</a></li>
+<li>readPointRecords()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#af5f076849ea6b68ec02eb9be63332fb7">Ctrl::CrapsReaders</a></li>
+<li>readProgressiveBets()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a02e05992c91f9af438a8f3dd5c22ed1c">Ctrl::CrapsReaders</a></li>
+<li>readProgressiveCheck()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a16c214cd33df78a3574a15f83b20d1af">Ctrl::CrapsReaders</a></li>
+<li>readProgressivePoint()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#aef756324bb3ee9ab9445339adb2e2644">Ctrl::CrapsReaders</a></li>
+<li>readProgressivePrefill()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a4bb0369bba3e49fc493738f8323b5d55">Ctrl::CrapsReaders</a></li>
 <li>readQuickBets()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a87d93e3b718349faa4796744d120314a">Ctrl::CrapsReaders</a></li>
 <li>readRollHistoryFormat()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a365ae1fd17b11ee4b048179452d2ba49">Ctrl::CrapsReaders</a></li>
+<li>readRollRecords()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a841f8988d3ae564c3b4bc97cc00b817c">Ctrl::CrapsReaders</a></li>
 <li>readStatsSnapshot()&#160;:&#160;<a class="el" href="classCtrl_1_1PlayerManager.html#a7614c4292258a4a234ce10c56ee40ce9">Ctrl::PlayerManager</a>, <a class="el" href="classCtrl_1_1TableManager.html#ab8313884ecb80b5a539e914a513f7e8f">Ctrl::TableManager</a></li>
 <li>readTableAlltimeStats()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#accbe033bdab2a626a04a51e27585fdfd">Ctrl::CrapsReaders</a></li>
 <li>readTableAlltimeStatsBank()&#160;:&#160;<a class="el" href="classCtrl_1_1CrapsReaders.html#a9c62eb1f255d720de1779d77a226a097">Ctrl::CrapsReaders</a></li>
@@ -171,7 +178,10 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>recordKeep()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#a738f12a3920a0ffea96ff11d80e40e9e">Craps::BetStats</a>, <a class="el" href="classCraps_1_1PlayerStats.html#a4b73c0d914e6180a8cc86819f2598c86">Craps::PlayerStats</a>, <a class="el" href="classCraps_1_1TableStats.html#a9697cece92701c635ffdb91e92644d2c">Craps::TableStats</a></li>
 <li>recordLose()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#a9e5098e70d7326203b493a9857ec0e4e">Craps::BetStats</a>, <a class="el" href="classCraps_1_1PlayerStats.html#af1afb734667ccfc84b357e64626e88fd">Craps::PlayerStats</a>, <a class="el" href="classCraps_1_1TableStats.html#a68455d3304db2a77217349e25a0efcd2">Craps::TableStats</a></li>
 <li>recordOutcome()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#a4c40969ca6b2eb197c688fb99e6d34de">Craps::BetStats</a></li>
+<li>recordProgressive()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#a0b8bc5e81d0bb6708fcb20e23fad9bab">Craps::BetStats</a>, <a class="el" href="classCraps_1_1PlayerStats.html#a5d6e81f1e8e583a9906d673ec50a9695">Craps::PlayerStats</a>, <a class="el" href="classCraps_1_1TableStats.html#a2997baff769b628c633bdabf83fa55f8">Craps::TableStats</a></li>
 <li>recordRepeaters()&#160;:&#160;<a class="el" href="classCraps_1_1Player.html#a8c41ef901500ccd4e961045b5780cfaf">Craps::Player</a></li>
+<li>records()&#160;:&#160;<a class="el" href="classCraps_1_1RollRecorder.html#ad12450663a7d9ef40b6a669bd3f94460">Craps::RollRecorder</a></li>
+<li>recordTotals()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#aafe557e0540ad2c1a70386181428aaf5">Craps::BetStats</a></li>
 <li>RecordWatch()&#160;:&#160;<a class="el" href="classCraps_1_1RecordWatch.html#a245b90f506e813a2374d6a3729e1e1bb">Craps::RecordWatch</a></li>
 <li>recordWin()&#160;:&#160;<a class="el" href="classCraps_1_1BetStats.html#ad21ba45fac526fbc7db84249f80ff24d">Craps::BetStats</a>, <a class="el" href="classCraps_1_1PlayerStats.html#a29be4a28a0f01e7e23baf1d0606e530f">Craps::PlayerStats</a>, <a class="el" href="classCraps_1_1TableStats.html#a946ea48fc09b47e2d57e1ce2c087093c">Craps::TableStats</a></li>
 <li>registerForShutdown()&#160;:&#160;<a class="el" href="classCui_1_1SurfaceManager.html#ac69964a889b188fee03e67050eb1df0e">Cui::SurfaceManager</a></li>
@@ -180,12 +190,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>releaseNcursesResources()&#160;:&#160;<a class="el" href="classCui_1_1SurfaceBase.html#a7d65d46280782e62314e3fbc10c39bf4">Cui::SurfaceBase</a></li>
 <li>reload()&#160;:&#160;<a class="el" href="classCui_1_1WindowPlayerBrief.html#a09d53031a2d86e8225da2e0a1be62791">Cui::WindowPlayerBrief</a></li>
 <li>remaining()&#160;:&#160;<a class="el" href="classCtrl_1_1AutoRollClock.html#ad22c1c9da544efa04468f617ea0cf486">Ctrl::AutoRollClock</a></li>
-<li>remove()&#160;:&#160;<a class="el" href="classCtrl_1_1PlayerManifest.html#afdc599a83d0081fae62069f9e7f8b3ee">Ctrl::PlayerManifest</a>, <a class="el" href="classCtrl_1_1QuickBets.html#a3321462c6404b078f79aa4ad148a1e6d">Ctrl::QuickBets</a></li>
+<li>remove()&#160;:&#160;<a class="el" href="classCraps_1_1ProgressiveBet.html#aa5d83aaa26a0a37d19aeae5707bb4135">Craps::ProgressiveBet</a>, <a class="el" href="classCraps_1_1ProgressiveBets.html#a502799e1bd15fd7f7c4d40a1db316ee7">Craps::ProgressiveBets</a>, <a class="el" href="classCtrl_1_1PlayerManifest.html#afdc599a83d0081fae62069f9e7f8b3ee">Ctrl::PlayerManifest</a>, <a class="el" href="classCtrl_1_1QuickBets.html#a3321462c6404b078f79aa4ad148a1e6d">Ctrl::QuickBets</a></li>
 <li>removeBet()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#aff92e35d35d68b739ae5fc3d2f73570f">Craps::CrapsTable</a>, <a class="el" href="classCraps_1_1Player.html#a5b4e1f2f7c147a2d6f72d01a77cb148d">Craps::Player</a>, <a class="el" href="classCtrl_1_1QuickBets.html#a6fdf694a27ed1c77d7ecc9254082c32e">Ctrl::QuickBets</a></li>
 <li>removeBetForce()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#a2262d517cb3020623ce4ad2c4302f572">Craps::CrapsTable</a></li>
 <li>removeBets()&#160;:&#160;<a class="el" href="classCui_1_1OperationManager.html#a8b892d27ae79fe14d8ed54325a4149c8">Cui::OperationManager</a></li>
 <li>removeEntry()&#160;:&#160;<a class="el" href="classCtrl_1_1QuickBets.html#a2a907a552141bc00c50a9337a9d9a0d9">Ctrl::QuickBets</a></li>
 <li>removePlayer()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#a249bcf71f5bf53adbeaa29edfba0246b">Craps::CrapsTable</a></li>
+<li>removeProgressiveBet()&#160;:&#160;<a class="el" href="classCraps_1_1Player.html#a3a4ff177db8a2f5454831286ad315cab">Craps::Player</a></li>
+<li>removeProgressiveBets()&#160;:&#160;<a class="el" href="classCui_1_1OperationManager.html#ade9dc73941440d96210a3764e5c47197">Cui::OperationManager</a></li>
 <li>rename()&#160;:&#160;<a class="el" href="classCraps_1_1Player.html#aa5e0e6041529245c62f622675d9c49e1">Craps::Player</a>, <a class="el" href="classCtrl_1_1PlayerManifest.html#ab0650aedbe92b0cf58f49015300105ba">Ctrl::PlayerManifest</a>, <a class="el" href="classCtrl_1_1QuickBets.html#a65956a1ba521073bd2c23bb5b334b967">Ctrl::QuickBets</a></li>
 <li>renamePlayer()&#160;:&#160;<a class="el" href="classCtrl_1_1PlayerManager.html#ad76ced9118dbc6cf61cebd74218ea716">Ctrl::PlayerManager</a></li>
 <li>Repeaters()&#160;:&#160;<a class="el" href="classCraps_1_1Repeaters.html#a4cb27bd1f519e1afa231c34b8cb79ab4">Craps::Repeaters</a></li>
@@ -202,6 +214,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>reqEditQuickBets()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#a92649a8e7534e900e0645edb8b355c10">Cui::CuiSender</a></li>
 <li>ReqMakeBet()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqMakeBet.html#ac1b88b6d84c6dc7640ee141b9e0004c7">Ctrl::ReqMakeBet</a></li>
 <li>reqMakeBet()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#af7b2e951f6fe87c5b90a389ef0597344">Cui::CuiSender</a></li>
+<li>ReqMakeProgressiveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqMakeProgressiveBet.html#a26af73965e26108faca39596c3f1711e">Ctrl::ReqMakeProgressiveBet</a></li>
+<li>reqMakeProgressiveBet()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#ad1a13561349b78606ae6a54c792b08c0">Cui::CuiSender</a></li>
 <li>ReqManagePlayer()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqManagePlayer.html#aa4ef91d14ba709ab6b62bd18b91f4aed">Ctrl::ReqManagePlayer</a></li>
 <li>reqManagePlayer()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#a69e56063746faf302a3fa3556474b1a1">Cui::CuiSender</a></li>
 <li>ReqOddsBet()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqOddsBet.html#ac564165b459a03ca04d0161d3b3b9205">Ctrl::ReqOddsBet</a></li>
@@ -210,6 +224,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>reqReadyForRoll()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#a21b20f87e9f4fff99027071f0b9a6e0a">Cui::CuiSender</a></li>
 <li>ReqRemoveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqRemoveBet.html#a2b6a295ea97aedefd0f44146735a81e8">Ctrl::ReqRemoveBet</a></li>
 <li>reqRemoveBet()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#ae15419bdcbe76bed08518e5b9f7c03e9">Cui::CuiSender</a></li>
+<li>ReqRemoveProgressiveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqRemoveProgressiveBet.html#a21ef8efe00c93e54779bb8c2ad669f8a">Ctrl::ReqRemoveProgressiveBet</a></li>
+<li>reqRemoveProgressiveBet()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#a166383fa9c8a64aa43446622e83fca53">Cui::CuiSender</a></li>
 <li>ReqRollDice()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqRollDice.html#ab63c0f5576200981ea4e0c2aae9f400d">Ctrl::ReqRollDice</a></li>
 <li>reqRollDice()&#160;:&#160;<a class="el" href="classCui_1_1CuiSender.html#a31fbbf14fd2844d6832f73a7da78c14c">Cui::CuiSender</a></li>
 <li>ReqSetAnimationSpeed()&#160;:&#160;<a class="el" href="structCtrl_1_1ReqSetAnimationSpeed.html#a5f4e0f844a45a7c8c049c466eaa74910">Ctrl::ReqSetAnimationSpeed</a></li>
@@ -243,24 +259,31 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>restoreAmounts()&#160;:&#160;<a class="el" href="classCraps_1_1Player.html#a827a03f6dc8d146d59ef0cd0fc891917">Craps::Player</a></li>
 <li>restoreBet()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#a11a196ea15114c893dd0f2bcd642d750">Craps::CrapsTable</a>, <a class="el" href="classCraps_1_1Player.html#ad6e7d3c576edb92c9dc562abe114fbaf">Craps::Player</a></li>
 <li>restoreBetAmounts()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#a08bfb7bb9e7281a6dba3809d6fbb5c8b">Craps::CrapsTable</a></li>
+<li>restoreProgressiveWager()&#160;:&#160;<a class="el" href="classCraps_1_1Player.html#a9e8648a6d606cc32a56a855b2bcba20a">Craps::Player</a></li>
+<li>resultText()&#160;:&#160;<a class="el" href="classCui_1_1DialogDeepPointHistory.html#a4c5b193a7e8db63b4d6cbb0fc59a29e5">Cui::DialogDeepPointHistory</a></li>
 <li>resume()&#160;:&#160;<a class="el" href="classCtrl_1_1AutoRollClock.html#ac4950d23f74ab6fe5095f6803582294b">Ctrl::AutoRollClock</a></li>
 <li>right()&#160;:&#160;<a class="el" href="structCui_1_1WindowRect.html#a49340e69ec726adb7976ab9add24c133">Cui::WindowRect</a></li>
 <li>rightBars()&#160;:&#160;<a class="el" href="classCui_1_1StatsLines.html#ad7462586a457ec392e5579bbac12d729">Cui::StatsLines</a></li>
-<li>roll()&#160;:&#160;<a class="el" href="classCraps_1_1Dice.html#a33aecf673e51d0da868a1ca0b9c0b753">Craps::Dice</a></li>
+<li>roll()&#160;:&#160;<a class="el" href="classCraps_1_1Dice.html#a33aecf673e51d0da868a1ca0b9c0b753">Craps::Dice</a>, <a class="el" href="classCraps_1_1ProgressiveBets.html#ac6731f1d56d7d686b7ac5086086ca761">Craps::ProgressiveBets</a></li>
 <li>rollCount()&#160;:&#160;<a class="el" href="classCraps_1_1Dice.html#a0212496b76b69ff2b31d6491b9af47af">Craps::Dice</a></li>
 <li>rollDice()&#160;:&#160;<a class="el" href="classCraps_1_1CrapsTable.html#acf4cd171f55f4e0da58d92692be931e3">Craps::CrapsTable</a></li>
 <li>rollHistoryFormat()&#160;:&#160;<a class="el" href="classCtrl_1_1ConfigManager.html#a683835757cce04370f011f31a3094b76">Ctrl::ConfigManager</a></li>
 <li>rollHistoryFormatToRemember()&#160;:&#160;<a class="el" href="classCtrl_1_1ConfigManager.html#a3d6ecfa55a5aa76a344f546951e7c3fe">Ctrl::ConfigManager</a></li>
-<li>rolls()&#160;:&#160;<a class="el" href="classCui_1_1RollLog.html#adefc744e37997960f1d1ac6e20cb531a">Cui::RollLog</a></li>
+<li>rolls()&#160;:&#160;<a class="el" href="classCui_1_1ShownRolls.html#a9116472f95bca0c1b65c79e7b332751a">Cui::ShownRolls</a></li>
 <li>row()&#160;:&#160;<a class="el" href="classCui_1_1StatsLines.html#a4d891ab6bcf173687a42906e767b8af0">Cui::StatsLines</a></li>
 <li>rows()&#160;:&#160;<a class="el" href="classCui_1_1StatsLines.html#a2acf3de5ebf40355f49b0c47ff6e9c17">Cui::StatsLines</a></li>
+<li>royalAlive()&#160;:&#160;<a class="el" href="classCraps_1_1ProgressiveBet.html#a8ac9b12a50c4bc0b00ba6b480b266b7f">Craps::ProgressiveBet</a></li>
+<li>royalCenti()&#160;:&#160;<a class="el" href="classCraps_1_1ProgressiveLadder.html#a11497b5aef5d80f311019e995460e6a2">Craps::ProgressiveLadder</a></li>
+<li>royalEarned()&#160;:&#160;<a class="el" href="classCraps_1_1ProgressiveBet.html#a86dcdb45b525f921621dce25893996c5">Craps::ProgressiveBet</a></li>
 <li>RspApplyQuickBets()&#160;:&#160;<a class="el" href="structCtrl_1_1RspApplyQuickBets.html#a1b7d1a1a0ed923a648ee736ad8bbcd73">Ctrl::RspApplyQuickBets</a></li>
 <li>RspEditAutoOdds()&#160;:&#160;<a class="el" href="structCtrl_1_1RspEditAutoOdds.html#a35f7e064b42ddb8e707ce8a2a0d3cea5">Ctrl::RspEditAutoOdds</a></li>
 <li>RspEditQuickBets()&#160;:&#160;<a class="el" href="structCtrl_1_1RspEditQuickBets.html#ac70e05b8d1104a7f26b57a79be429c1c">Ctrl::RspEditQuickBets</a></li>
 <li>RspMakeBet()&#160;:&#160;<a class="el" href="structCtrl_1_1RspMakeBet.html#a0071e2c65a4683076e37faf4c1047e54">Ctrl::RspMakeBet</a></li>
+<li>RspMakeProgressiveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1RspMakeProgressiveBet.html#acdb2c8c6f0ba83ce9fae3c76f13395b0">Ctrl::RspMakeProgressiveBet</a></li>
 <li>RspManagePlayer()&#160;:&#160;<a class="el" href="structCtrl_1_1RspManagePlayer.html#a53757655c51a163c595a0cd6f002e67e">Ctrl::RspManagePlayer</a></li>
 <li>RspOddsBet()&#160;:&#160;<a class="el" href="structCtrl_1_1RspOddsBet.html#a4cce89271a0f5ac62aa4a9b1deb579fc">Ctrl::RspOddsBet</a></li>
 <li>RspRemoveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1RspRemoveBet.html#ac5dc1b4bf8a548bd743d035c6c3166c3">Ctrl::RspRemoveBet</a></li>
+<li>RspRemoveProgressiveBet()&#160;:&#160;<a class="el" href="structCtrl_1_1RspRemoveProgressiveBet.html#a801fcd39340d4e7459db49c79c0489de">Ctrl::RspRemoveProgressiveBet</a></li>
 <li>RspSetBetFlags()&#160;:&#160;<a class="el" href="structCtrl_1_1RspSetBetFlags.html#ae242ce329c6d223141d94a448da776d0">Ctrl::RspSetBetFlags</a></li>
 <li>RspSwitchPlayer()&#160;:&#160;<a class="el" href="structCtrl_1_1RspSwitchPlayer.html#aa73f389134fe44917253f27f287ef9ce">Ctrl::RspSwitchPlayer</a></li>
 <li>RspSwitchTable()&#160;:&#160;<a class="el" href="structCtrl_1_1RspSwitchTable.html#a3df57c656ef13a1af6a89d73c8864521">Ctrl::RspSwitchTable</a></li>

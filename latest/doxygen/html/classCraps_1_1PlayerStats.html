@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -140,6 +140,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af1afb734667ccfc84b357e64626e88fd" id="r_af1afb734667ccfc84b357e64626e88fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af1afb734667ccfc84b357e64626e88fd">recordLose</a> (const <a class="el" href="classCraps_1_1CrapsBet.html">CrapsBet</a> &amp;bet, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amtLose, unsigned roll=0)</td></tr>
 <tr class="memitem:ae86b6fc7b9a6dad786e1f4a30141d80f" id="r_ae86b6fc7b9a6dad786e1f4a30141d80f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae86b6fc7b9a6dad786e1f4a30141d80f">recordWin</a> (const <a class="el" href="structCraps_1_1DecisionRecord.html">DecisionRecord</a> &amp;dr)</td></tr>
 <tr class="memitem:a48ac4cc6e435e01e16f9103eccf8c7ea" id="r_a48ac4cc6e435e01e16f9103eccf8c7ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a48ac4cc6e435e01e16f9103eccf8c7ea">recordLose</a> (const <a class="el" href="structCraps_1_1DecisionRecord.html">DecisionRecord</a> &amp;dr)</td></tr>
+<tr class="memitem:a5d6e81f1e8e583a9906d673ec50a9695" id="r_a5d6e81f1e8e583a9906d673ec50a9695"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d6e81f1e8e583a9906d673ec50a9695">recordProgressive</a> (bool win, const std::string &amp;key, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> wager, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amount)</td></tr>
 <tr class="memitem:a4b73c0d914e6180a8cc86819f2598c86" id="r_a4b73c0d914e6180a8cc86819f2598c86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b73c0d914e6180a8cc86819f2598c86">recordKeep</a> (const <a class="el" href="classCraps_1_1CrapsBet.html">CrapsBet</a> &amp;bet)</td></tr>
 <tr class="memitem:ae17fdb8719099651df356d04fb3f1b3a" id="r_ae17fdb8719099651df356d04fb3f1b3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae17fdb8719099651df356d04fb3f1b3a">merge</a> (const <a class="el" href="#a06a9fb1172cf86383dc0ad7fc84cc647">PlayerStats</a> &amp;session)</td></tr>
 <tr class="memitem:a6520dd9744fe6dc82215292c6a33c9ae" id="r_a6520dd9744fe6dc82215292c6a33c9ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6520dd9744fe6dc82215292c6a33c9ae">reset</a> ()</td></tr>
@@ -303,6 +304,37 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Record a losing bet from its decision record. </p>
+
+</div>
+</div>
+<a id="a5d6e81f1e8e583a9906d673ec50a9695" name="a5d6e81f1e8e583a9906d673ec50a9695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6e81f1e8e583a9906d673ec50a9695">&#9670;&#160;</a></span>recordProgressive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PlayerStats::recordProgressive </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>win</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>wager</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

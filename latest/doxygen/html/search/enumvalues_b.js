@@ -9,5 +9,6 @@ var searchData=
   ['messagewin_6',['MessageWin',['../namespaceCui.html#af8072f8108d9c65cfa74f7129ff4262aa72fe612bacba67a0a3704750d7a31c2e',1,'Cui']]],
   ['milestone_7',['Milestone',['../namespaceCtrl.html#acf9b33888bd51116e65a09db0bbb6e19ae9c626b8a8b62de7562dfbf51a576ae5',1,'Ctrl']]],
   ['minor_8',['Minor',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aa6fed0c378a4b4e8c1e7dc5c16dabb388',1,'Gen::ErrorPass']]],
-  ['model_9',['Model',['../namespaceCtrl.html#aba82d930285c670ac7c9f2feaa2759d8aa559b87068921eec05086ce5485e9784',1,'Ctrl']]]
+  ['model_9',['Model',['../namespaceCtrl.html#aba82d930285c670ac7c9f2feaa2759d8aa559b87068921eec05086ce5485e9784',1,'Ctrl']]],
+  ['mybets_10',['MyBets',['../classCui_1_1DialogProgressiveBets.html#a0bd66baf35b9a096b5cf29556a5c5d36a2e282fffc154813cc4398dc8a151d860',1,'Cui::DialogProgressiveBets']]]
 ];

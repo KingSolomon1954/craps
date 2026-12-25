@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">12</td>
@@ -73,23 +73,23 @@
 <a name="11"><span class="lineNum">      11 </span>            : //----------------------------------------------------------------</a>
 <a name="12"><span class="lineNum">      12 </span>            : </a>
 <a name="13"><span class="lineNum">      13 </span>            : StatsLines&amp;</a>
-<a name="14"><span class="lineNum">      14 </span><span class="lineCov">        226 : StatsLines::blank()</span></a>
+<a name="14"><span class="lineNum">      14 </span><span class="lineCov">        225 : StatsLines::blank()</span></a>
 <a name="15"><span class="lineNum">      15 </span>            : {</a>
-<a name="16"><span class="lineNum">      16 </span><span class="lineCov">        226 :     lines_.push_back(StatsLine{});</span></a>
-<a name="17"><span class="lineNum">      17 </span><span class="lineCov">        226 :     return *this;</span></a>
+<a name="16"><span class="lineNum">      16 </span><span class="lineCov">        225 :     lines_.push_back(StatsLine{});</span></a>
+<a name="17"><span class="lineNum">      17 </span><span class="lineCov">        225 :     return *this;</span></a>
 <a name="18"><span class="lineNum">      18 </span>            : }</a>
 <a name="19"><span class="lineNum">      19 </span>            : </a>
 <a name="20"><span class="lineNum">      20 </span>            : //----------------------------------------------------------------</a>
 <a name="21"><span class="lineNum">      21 </span>            : </a>
 <a name="22"><span class="lineNum">      22 </span>            : StatsLines&amp;</a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">        140 : StatsLines::heading(std::string text)</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">        146 : StatsLines::heading(std::string text)</span></a>
 <a name="24"><span class="lineNum">      24 </span>            : {</a>
-<a name="25"><span class="lineNum">      25 </span><span class="lineCov">        140 :     StatsLine l;</span></a>
-<a name="26"><span class="lineNum">      26 </span><span class="lineCov">        140 :     l.kind = StatsLine::Kind::Heading;</span></a>
-<a name="27"><span class="lineNum">      27 </span><span class="lineCov">        140 :     l.text = std::move(text);</span></a>
-<a name="28"><span class="lineNum">      28 </span><span class="lineCov">        140 :     lines_.push_back(std::move(l));</span></a>
-<a name="29"><span class="lineNum">      29 </span><span class="lineCov">        140 :     return *this;</span></a>
-<a name="30"><span class="lineNum">      30 </span><span class="lineCov">        140 : }</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">        146 :     StatsLine l;</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">        146 :     l.kind = StatsLine::Kind::Heading;</span></a>
+<a name="27"><span class="lineNum">      27 </span><span class="lineCov">        146 :     l.text = std::move(text);</span></a>
+<a name="28"><span class="lineNum">      28 </span><span class="lineCov">        146 :     lines_.push_back(std::move(l));</span></a>
+<a name="29"><span class="lineNum">      29 </span><span class="lineCov">        146 :     return *this;</span></a>
+<a name="30"><span class="lineNum">      30 </span><span class="lineCov">        146 : }</span></a>
 <a name="31"><span class="lineNum">      31 </span>            : </a>
 <a name="32"><span class="lineNum">      32 </span>            : //----------------------------------------------------------------</a>
 <a name="33"><span class="lineNum">      33 </span>            : </a>
@@ -118,30 +118,30 @@
 <a name="56"><span class="lineNum">      56 </span>            : //----------------------------------------------------------------</a>
 <a name="57"><span class="lineNum">      57 </span>            : </a>
 <a name="58"><span class="lineNum">      58 </span>            : StatsLines&amp;</a>
-<a name="59"><span class="lineNum">      59 </span><span class="lineCov">        568 : StatsLines::pairs(std::string label1, std::string value1,</span></a>
+<a name="59"><span class="lineNum">      59 </span><span class="lineCov">        580 : StatsLines::pairs(std::string label1, std::string value1,</span></a>
 <a name="60"><span class="lineNum">      60 </span>            :                   std::string label2, std::string value2,</a>
 <a name="61"><span class="lineNum">      61 </span>            :                   StatsStyle style1, StatsStyle style2)</a>
 <a name="62"><span class="lineNum">      62 </span>            : {</a>
-<a name="63"><span class="lineNum">      63 </span><span class="lineCov">        568 :     StatsLine l;</span></a>
-<a name="64"><span class="lineNum">      64 </span><span class="lineCov">        568 :     l.kind     = StatsLine::Kind::Pairs;</span></a>
-<a name="65"><span class="lineNum">      65 </span><span class="lineCov">       1136 :     l.left     = {std::move(label1), std::move(value1), style1};</span></a>
-<a name="66"><span class="lineNum">      66 </span><span class="lineCov">       1136 :     l.right    = {std::move(label2), std::move(value2), style2};</span></a>
-<a name="67"><span class="lineNum">      67 </span><span class="lineCov">        568 :     l.hasRight = true;</span></a>
-<a name="68"><span class="lineNum">      68 </span><span class="lineCov">        568 :     lines_.push_back(std::move(l));</span></a>
-<a name="69"><span class="lineNum">      69 </span><span class="lineCov">        568 :     return *this;</span></a>
-<a name="70"><span class="lineNum">      70 </span><span class="lineCov">       1704 : }</span></a>
+<a name="63"><span class="lineNum">      63 </span><span class="lineCov">        580 :     StatsLine l;</span></a>
+<a name="64"><span class="lineNum">      64 </span><span class="lineCov">        580 :     l.kind     = StatsLine::Kind::Pairs;</span></a>
+<a name="65"><span class="lineNum">      65 </span><span class="lineCov">       1160 :     l.left     = {std::move(label1), std::move(value1), style1};</span></a>
+<a name="66"><span class="lineNum">      66 </span><span class="lineCov">       1160 :     l.right    = {std::move(label2), std::move(value2), style2};</span></a>
+<a name="67"><span class="lineNum">      67 </span><span class="lineCov">        580 :     l.hasRight = true;</span></a>
+<a name="68"><span class="lineNum">      68 </span><span class="lineCov">        580 :     lines_.push_back(std::move(l));</span></a>
+<a name="69"><span class="lineNum">      69 </span><span class="lineCov">        580 :     return *this;</span></a>
+<a name="70"><span class="lineNum">      70 </span><span class="lineCov">       1740 : }</span></a>
 <a name="71"><span class="lineNum">      71 </span>            : </a>
 <a name="72"><span class="lineNum">      72 </span>            : //----------------------------------------------------------------</a>
 <a name="73"><span class="lineNum">      73 </span>            : </a>
 <a name="74"><span class="lineNum">      74 </span>            : StatsLines&amp;</a>
-<a name="75"><span class="lineNum">      75 </span><span class="lineCov">       1346 : StatsLines::cells(std::vector&lt;StatsCell&gt; cells)</span></a>
+<a name="75"><span class="lineNum">      75 </span><span class="lineCov">       1447 : StatsLines::cells(std::vector&lt;StatsCell&gt; cells)</span></a>
 <a name="76"><span class="lineNum">      76 </span>            : {</a>
-<a name="77"><span class="lineNum">      77 </span><span class="lineCov">       1346 :     StatsLine l;</span></a>
-<a name="78"><span class="lineNum">      78 </span><span class="lineCov">       1346 :     l.kind  = StatsLine::Kind::Cells;</span></a>
-<a name="79"><span class="lineNum">      79 </span><span class="lineCov">       1346 :     l.cells = std::move(cells);</span></a>
-<a name="80"><span class="lineNum">      80 </span><span class="lineCov">       1346 :     lines_.push_back(std::move(l));</span></a>
-<a name="81"><span class="lineNum">      81 </span><span class="lineCov">       1346 :     return *this;</span></a>
-<a name="82"><span class="lineNum">      82 </span><span class="lineCov">       1346 : }</span></a>
+<a name="77"><span class="lineNum">      77 </span><span class="lineCov">       1447 :     StatsLine l;</span></a>
+<a name="78"><span class="lineNum">      78 </span><span class="lineCov">       1447 :     l.kind  = StatsLine::Kind::Cells;</span></a>
+<a name="79"><span class="lineNum">      79 </span><span class="lineCov">       1447 :     l.cells = std::move(cells);</span></a>
+<a name="80"><span class="lineNum">      80 </span><span class="lineCov">       1447 :     lines_.push_back(std::move(l));</span></a>
+<a name="81"><span class="lineNum">      81 </span><span class="lineCov">       1447 :     return *this;</span></a>
+<a name="82"><span class="lineNum">      82 </span><span class="lineCov">       1447 : }</span></a>
 <a name="83"><span class="lineNum">      83 </span>            : </a>
 <a name="84"><span class="lineNum">      84 </span>            : //----------------------------------------------------------------</a>
 <a name="85"><span class="lineNum">      85 </span>            : </a>
@@ -195,16 +195,16 @@
 <a name="133"><span class="lineNum">     133 </span>            : //----------------------------------------------------------------</a>
 <a name="134"><span class="lineNum">     134 </span>            : </a>
 <a name="135"><span class="lineNum">     135 </span>            : std::vector&lt;std::string&gt;</a>
-<a name="136"><span class="lineNum">     136 </span><span class="lineCov">         52 : StatsLines::row(const std::string&amp; firstCell) const</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">         64 : StatsLines::row(const std::string&amp; firstCell) const</span></a>
 <a name="137"><span class="lineNum">     137 </span>            : {</a>
-<a name="138"><span class="lineNum">     138 </span><span class="lineCov">        539 :     for (const auto&amp; l : lines_)</span></a>
+<a name="138"><span class="lineNum">     138 </span><span class="lineCov">        723 :     for (const auto&amp; l : lines_)</span></a>
 <a name="139"><span class="lineNum">     139 </span>            :     {</a>
-<a name="140"><span class="lineNum">     140 </span><span class="lineCov">       1002 :         if (l.kind == StatsLine::Kind::Cells &amp;&amp; !l.cells.empty() &amp;&amp;</span></a>
-<a name="141"><span class="lineNum">     141 </span><span class="lineCov">        463 :             l.cells[0].text == firstCell)</span></a>
+<a name="140"><span class="lineNum">     140 </span><span class="lineCov">       1364 :         if (l.kind == StatsLine::Kind::Cells &amp;&amp; !l.cells.empty() &amp;&amp;</span></a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">        641 :             l.cells[0].text == firstCell)</span></a>
 <a name="142"><span class="lineNum">     142 </span>            :         {</a>
 <a name="143"><span class="lineNum">     143 </span><span class="lineNoCov">          0 :             std::vector&lt;std::string&gt; v;</span></a>
-<a name="144"><span class="lineNum">     144 </span><span class="lineCov">        488 :             for (const auto&amp; c : l.cells) v.push_back(c.text);</span></a>
-<a name="145"><span class="lineNum">     145 </span><span class="lineCov">         52 :             return v;</span></a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineCov">        606 :             for (const auto&amp; c : l.cells) v.push_back(c.text);</span></a>
+<a name="145"><span class="lineNum">     145 </span><span class="lineCov">         64 :             return v;</span></a>
 <a name="146"><span class="lineNum">     146 </span><span class="lineNoCov">          0 :         }</span></a>
 <a name="147"><span class="lineNum">     147 </span>            :     }</a>
 <a name="148"><span class="lineNum">     148 </span><span class="lineNoCov">          0 :     return {};</span></a>
@@ -234,9 +234,9 @@
 <a name="172"><span class="lineNum">     172 </span>            : std::string</a>
 <a name="173"><span class="lineNum">     173 </span><span class="lineCov">         98 : StatsLines::valueOf(const std::string&amp; label) const</span></a>
 <a name="174"><span class="lineNum">     174 </span>            : {</a>
-<a name="175"><span class="lineNum">     175 </span><span class="lineCov">       1129 :     for (const auto&amp; l : lines_)</span></a>
+<a name="175"><span class="lineNum">     175 </span><span class="lineCov">       1143 :     for (const auto&amp; l : lines_)</span></a>
 <a name="176"><span class="lineNum">     176 </span>            :     {</a>
-<a name="177"><span class="lineNum">     177 </span><span class="lineCov">       1127 :         if (l.kind != StatsLine::Kind::Pairs) continue;</span></a>
+<a name="177"><span class="lineNum">     177 </span><span class="lineCov">       1141 :         if (l.kind != StatsLine::Kind::Pairs) continue;</span></a>
 <a name="178"><span class="lineNum">     178 </span><span class="lineCov">        678 :         if (l.left.label == label) return l.left.value;</span></a>
 <a name="179"><span class="lineNum">     179 </span><span class="lineCov">        582 :         if (l.hasRight &amp;&amp; l.right.label == label) return l.right.value;</span></a>
 <a name="180"><span class="lineNum">     180 </span>            :     }</a>

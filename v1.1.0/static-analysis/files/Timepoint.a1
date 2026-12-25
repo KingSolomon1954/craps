@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-gen/src/Timepoint.cpp:194:1" my-argnr="1" my-argname="os" file="/work/src/lib-gen/src/Timepoint.cpp" line="196" col="12" value="0"/>
+    <unsafe-usage my-id="/work/src/lib-gen/src/Timepoint.cpp:194:1" my-argnr="2" my-argname="tp" file="/work/src/lib-gen/src/Timepoint.cpp" line="196" col="18" value="0"/>
+  </FileInfo>
+  <hash>17997059861362969134</hash>
+</analyzerinfo>

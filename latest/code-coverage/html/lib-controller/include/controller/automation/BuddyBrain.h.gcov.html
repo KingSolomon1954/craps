@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">1</td>
@@ -89,54 +89,91 @@
 <a name="27"><span class="lineNum">      27 </span>            :     Gen::Money balance     = 0;</a>
 <a name="28"><span class="lineNum">      28 </span>            :     long       sessionNet  = 0;                    ///&lt; Won minus lost this session</a>
 <a name="29"><span class="lineNum">      29 </span>            :     unsigned   betsOnTable = 0;</a>
-<a name="30"><span class="lineNum">      30 </span>            : </a>
-<a name="31"><span class="lineNum">      31 </span>            :     /// Bets that AutoOdds may put odds on</a>
-<a name="32"><span class="lineNum">      32 </span>            :     std::vector&lt;AutoOdds::Candidate&gt; candidates;</a>
+<a name="30"><span class="lineNum">      30 </span>            :     /// Point cycles the table has finished, counted from some fixed start.</a>
+<a name="31"><span class="lineNum">      31 </span>            :     /// Only the difference matters: it times a sit out.</a>
+<a name="32"><span class="lineNum">      32 </span>            :     unsigned   cyclesEnded = 0;</a>
 <a name="33"><span class="lineNum">      33 </span>            : </a>
-<a name="34"><span class="lineNum">      34 </span>            :     /// The table's limits for a bet. Needed to turn units into dollars.</a>
-<a name="35"><span class="lineNum">      35 </span>            :     std::function&lt;Craps::BetAmountLimits(BetName, unsigned pivot, bool isOdds)&gt; limitsFor;</a>
-<a name="36"><span class="lineNum">      36 </span>            : };</a>
-<a name="37"><span class="lineNum">      37 </span>            : </a>
-<a name="38"><span class="lineNum">      38 </span>            : /// What the brain decided</a>
-<a name="39"><span class="lineNum">      39 </span>            : struct BuddyDecision</a>
-<a name="40"><span class="lineNum">      40 </span>            : {</a>
-<a name="41"><span class="lineNum">      41 </span>            :     std::vector&lt;BetSpec&gt;     specs;          ///&lt; Bets to place, in order</a>
-<a name="42"><span class="lineNum">      42 </span>            :     bool                     takeDown = false;   ///&lt; Take the buddy's bets down</a>
-<a name="43"><span class="lineNum">      43 </span>            :     bool                     stopBetting = false;///&lt; Limit reached</a>
-<a name="44"><span class="lineNum">      44 </span>            :     std::vector&lt;std::string&gt; notes;          ///&lt; Sentences for the narrator</a>
-<a name="45"><span class="lineNum">      45 </span>            : </a>
-<a name="46"><span class="lineNum">      46 </span><span class="lineCov">       2065 :     bool nothing() const { return specs.empty() &amp;&amp; !takeDown &amp;&amp; !stopBetting; }</span></a>
-<a name="47"><span class="lineNum">      47 </span>            : };</a>
-<a name="48"><span class="lineNum">      48 </span>            : </a>
-<a name="49"><span class="lineNum">      49 </span>            : /// Decides what a buddy does. A pure function: nothing is read from or</a>
-<a name="50"><span class="lineNum">      50 </span>            : /// written to the game. Only odds (the AutoOdds handled list) and the</a>
-<a name="51"><span class="lineNum">      51 </span>            : /// random numbers change.</a>
-<a name="52"><span class="lineNum">      52 </span>            : BuddyDecision decide(const Strategy&amp; strategy, AutoOdds&amp; autoOdds,</a>
-<a name="53"><span class="lineNum">      53 </span>            :                      const BuddyContext&amp; ctx, BuddyRng&amp; rng);</a>
+<a name="34"><span class="lineNum">      34 </span>            :     /// Bets that AutoOdds may put odds on</a>
+<a name="35"><span class="lineNum">      35 </span>            :     std::vector&lt;AutoOdds::Candidate&gt; candidates;</a>
+<a name="36"><span class="lineNum">      36 </span>            : </a>
+<a name="37"><span class="lineNum">      37 </span>            :     /// The table's limits for a bet. Needed to turn units into dollars.</a>
+<a name="38"><span class="lineNum">      38 </span>            :     std::function&lt;Craps::BetAmountLimits(BetName, unsigned pivot, bool isOdds)&gt; limitsFor;</a>
+<a name="39"><span class="lineNum">      39 </span>            : </a>
+<a name="40"><span class="lineNum">      40 </span>            :     /// The wager limits of a progressive bet (kind, number or 0)</a>
+<a name="41"><span class="lineNum">      41 </span>            :     std::function&lt;Craps::BetAmountLimits(Craps::ProgressiveKind, unsigned number)&gt;</a>
+<a name="42"><span class="lineNum">      42 </span>            :         progressiveLimitsFor;</a>
+<a name="43"><span class="lineNum">      43 </span>            : };</a>
+<a name="44"><span class="lineNum">      44 </span>            : </a>
+<a name="45"><span class="lineNum">      45 </span>            : /// What the brain decided</a>
+<a name="46"><span class="lineNum">      46 </span>            : struct BuddyDecision</a>
+<a name="47"><span class="lineNum">      47 </span>            : {</a>
+<a name="48"><span class="lineNum">      48 </span>            :     std::vector&lt;BetSpec&gt;     specs;          ///&lt; Bets to place, in order</a>
+<a name="49"><span class="lineNum">      49 </span>            :     bool                     takeDown = false;   ///&lt; Take the buddy's bets down</a>
+<a name="50"><span class="lineNum">      50 </span>            :     bool                     stopBetting = false;///&lt; Limit reached</a>
+<a name="51"><span class="lineNum">      51 </span>            :     std::vector&lt;std::string&gt; notes;          ///&lt; Sentences for the narrator</a>
+<a name="52"><span class="lineNum">      52 </span>            :     /// Sentences for the Message Area every time, e.g. a sit out starting</a>
+<a name="53"><span class="lineNum">      53 </span>            :     std::vector&lt;std::string&gt; announce;</a>
 <a name="54"><span class="lineNum">      54 </span>            : </a>
-<a name="55"><span class="lineNum">      55 </span>            : /// Turns a plan bet into dollars with the table's limits. Units are</a>
-<a name="56"><span class="lineNum">      56 </span>            : /// multiples of the minimum, rounded down to the increment and held to</a>
-<a name="57"><span class="lineNum">      57 </span>            : /// the maximum. An amount below the minimum is not raised: returns 0.</a>
-<a name="58"><span class="lineNum">      58 </span>            : Gen::Money resolveAmount(const UnitBet&amp; bet, const Craps::BetAmountLimits&amp; limits);</a>
-<a name="59"><span class="lineNum">      59 </span>            : </a>
-<a name="60"><span class="lineNum">      60 </span>            : /*-----------------------------------------------------------*//**</a>
-<a name="61"><span class="lineNum">      61 </span>            : </a>
-<a name="62"><span class="lineNum">      62 </span>            : @file BuddyBrain.h</a>
-<a name="63"><span class="lineNum">      63 </span>            : </a>
-<a name="64"><span class="lineNum">      64 </span>            : @brief The buddy's betting decisions</a>
-<a name="65"><span class="lineNum">      65 </span>            : </a>
-<a name="66"><span class="lineNum">      66 </span>            : decide() goes through the strategy's rules in order. A rule applies when</a>
-<a name="67"><span class="lineNum">      67 </span>            : its trigger matches the event (EveryRoll matches every event) and its</a>
-<a name="68"><span class="lineNum">      68 </span>            : conditions hold; a chance is rolled last so that rules that do not apply</a>
-<a name="69"><span class="lineNum">      69 </span>            : use no random numbers. All applying rules contribute, and a later bet on</a>
-<a name="70"><span class="lineNum">      70 </span>            : the same spot replaces an earlier one. If a stop-win or stop-loss limit</a>
-<a name="71"><span class="lineNum">      71 </span>            : is reached nothing is bet and stopBetting is set.</a>
-<a name="72"><span class="lineNum">      72 </span>            : </a>
-<a name="73"><span class="lineNum">      73 </span>            : */</a>
-<a name="74"><span class="lineNum">      74 </span>            : </a>
-<a name="75"><span class="lineNum">      75 </span>            : } // namespace Ctrl</a>
-<a name="76"><span class="lineNum">      76 </span>            : </a>
-<a name="77"><span class="lineNum">      77 </span>            : //----------------------------------------------------------------</a>
+<a name="55"><span class="lineNum">      55 </span><span class="lineCov">       4111 :     bool nothing() const { return specs.empty() &amp;&amp; !takeDown &amp;&amp; !stopBetting; }</span></a>
+<a name="56"><span class="lineNum">      56 </span>            : };</a>
+<a name="57"><span class="lineNum">      57 </span>            : </a>
+<a name="58"><span class="lineNum">      58 </span>            : /// What a buddy remembers from one decision to the next. Runtime only,</a>
+<a name="59"><span class="lineNum">      59 </span>            : /// never saved. The brain changes it as it decides; noteBetResult() feeds it.</a>
+<a name="60"><span class="lineNum">      60 </span>            : struct BuddyState</a>
+<a name="61"><span class="lineNum">      61 </span>            : {</a>
+<a name="62"><span class="lineNum">      62 </span>            :     std::vector&lt;unsigned&gt; ruleTurns;   ///&lt; Per rule: times considered, for 'cycle'</a>
+<a name="63"><span class="lineNum">      63 </span>            :     unsigned lossRun    = 0;           ///&lt; Losses in a row of the sitOut bet</a>
+<a name="64"><span class="lineNum">      64 </span>            :     bool     sittingOut = false;</a>
+<a name="65"><span class="lineNum">      65 </span>            :     unsigned sitUntil   = 0;           ///&lt; Sitting out until cyclesEnded gets here</a>
+<a name="66"><span class="lineNum">      66 </span>            : };</a>
+<a name="67"><span class="lineNum">      67 </span>            : </a>
+<a name="68"><span class="lineNum">      68 </span>            : /// Decides what a buddy does. A pure function: nothing is read from or</a>
+<a name="69"><span class="lineNum">      69 </span>            : /// written to the game. Only odds (the AutoOdds handled list), the state</a>
+<a name="70"><span class="lineNum">      70 </span>            : /// and the random numbers change.</a>
+<a name="71"><span class="lineNum">      71 </span>            : BuddyDecision decide(const Strategy&amp; strategy, AutoOdds&amp; autoOdds,</a>
+<a name="72"><span class="lineNum">      72 </span>            :                      const BuddyContext&amp; ctx, BuddyRng&amp; rng, BuddyState&amp; state);</a>
+<a name="73"><span class="lineNum">      73 </span>            : </a>
+<a name="74"><span class="lineNum">      74 </span>            : /// The same, for a buddy that has no memory (rules with a 'cycle' then</a>
+<a name="75"><span class="lineNum">      75 </span>            : /// always bet, and a sit out never starts).</a>
+<a name="76"><span class="lineNum">      76 </span>            : BuddyDecision decide(const Strategy&amp; strategy, AutoOdds&amp; autoOdds,</a>
+<a name="77"><span class="lineNum">      77 </span>            :                      const BuddyContext&amp; ctx, BuddyRng&amp; rng);</a>
+<a name="78"><span class="lineNum">      78 </span>            : </a>
+<a name="79"><span class="lineNum">      79 </span>            : /// A bet of the buddy's has been resolved. Counts the losses in a row</a>
+<a name="80"><span class="lineNum">      80 </span>            : /// that start a sit out. Ignored if the strategy has no sitOut or the</a>
+<a name="81"><span class="lineNum">      81 </span>            : /// bet is not the one it watches.</a>
+<a name="82"><span class="lineNum">      82 </span>            : void noteBetResult(const Strategy&amp; strategy, BuddyState&amp; state,</a>
+<a name="83"><span class="lineNum">      83 </span>            :                    BetName bet, bool won);</a>
+<a name="84"><span class="lineNum">      84 </span>            : </a>
+<a name="85"><span class="lineNum">      85 </span>            : /// Turns a plan bet into dollars with the table's limits. Units are</a>
+<a name="86"><span class="lineNum">      86 </span>            : /// multiples of the minimum, rounded down to the increment and held to</a>
+<a name="87"><span class="lineNum">      87 </span>            : /// the maximum. An amount below the minimum is not raised: returns 0.</a>
+<a name="88"><span class="lineNum">      88 </span>            : Gen::Money resolveAmount(const UnitBet&amp; bet, const Craps::BetAmountLimits&amp; limits);</a>
+<a name="89"><span class="lineNum">      89 </span>            : </a>
+<a name="90"><span class="lineNum">      90 </span>            : /*-----------------------------------------------------------*//**</a>
+<a name="91"><span class="lineNum">      91 </span>            : </a>
+<a name="92"><span class="lineNum">      92 </span>            : @file BuddyBrain.h</a>
+<a name="93"><span class="lineNum">      93 </span>            : </a>
+<a name="94"><span class="lineNum">      94 </span>            : @brief The buddy's betting decisions</a>
+<a name="95"><span class="lineNum">      95 </span>            : </a>
+<a name="96"><span class="lineNum">      96 </span>            : decide() goes through the strategy's rules in order. A rule applies when</a>
+<a name="97"><span class="lineNum">      97 </span>            : its trigger matches the event (EveryRoll matches every event) and its</a>
+<a name="98"><span class="lineNum">      98 </span>            : conditions hold; a chance is rolled last so that rules that do not apply</a>
+<a name="99"><span class="lineNum">      99 </span>            : use no random numbers. All applying rules contribute, and a later bet on</a>
+<a name="100"><span class="lineNum">     100 </span>            : the same spot replaces an earlier one. If a stop-win or stop-loss limit</a>
+<a name="101"><span class="lineNum">     101 </span>            : is reached nothing is bet and stopBetting is set.</a>
+<a name="102"><span class="lineNum">     102 </span>            : </a>
+<a name="103"><span class="lineNum">     103 </span>            : A rule with a cycle is considered only on its bet turns, counted from the</a>
+<a name="104"><span class="lineNum">     104 </span>            : times its trigger and conditions held. After that comes the chance.</a>
+<a name="105"><span class="lineNum">     105 </span>            : </a>
+<a name="106"><span class="lineNum">     106 </span>            : A strategy's sitOut ends the buddy's betting once its watched bet has lost</a>
+<a name="107"><span class="lineNum">     107 </span>            : 'after' times in a row, until the table has finished 'cycles' more point</a>
+<a name="108"><span class="lineNum">     108 </span>            : cycles. Nothing is bet while sitting out, and the cycle counters wait.</a>
+<a name="109"><span class="lineNum">     109 </span>            : </a>
+<a name="110"><span class="lineNum">     110 </span>            : */</a>
+<a name="111"><span class="lineNum">     111 </span>            : </a>
+<a name="112"><span class="lineNum">     112 </span>            : } // namespace Ctrl</a>
+<a name="113"><span class="lineNum">     113 </span>            : </a>
+<a name="114"><span class="lineNum">     114 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

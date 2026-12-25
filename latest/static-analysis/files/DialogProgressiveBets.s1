@@ -1,0 +1,13 @@
+clip call:[resize,size] noreturn:[resize]
+amountText call:[to_string] noreturn:[to_string]
+findBet
+isPayingCount call:[tiers]
+padTo call:[resize,size,string] noreturn:[resize,string]
+boxWidth
+winnerAttr call:[COLOR_PAIR,instance,pair]
+drawBoxes call:[begin,c_str,edge,end,find,padTo,size,waddch,waddstr,wattroff,wattron,wmove] noreturn:[edge,waddch,wattroff]
+runCells call:[amountText,cap,empty,format,front,hitText,isPayingCount,move,push_back,size,string,tiers,winnerAttr] noreturn:[hitText,push_back,string]
+drawRun call:[boxWidth,c_str,drawBoxes,empty,findBet,format,label,ladderFor,minCount,mvwaddstr,nextTier,runCells,size,wattroff,wattron] noreturn:[mvwaddstr]
+drawPip call:[instance,mvwaddch,mvwaddwstr,useUnicodePips,wattroff,wattron] noreturn:[mvwaddch,mvwaddwstr,wattroff]
+tableCap call:[cap,ladderFor,max] noreturn:[max]
+drawNumberTable call:[amountText,back,c_str,cap,column,displayName,drawPip,empty,findBet,format,getcurx,isPayingCount,ladderFor,mvwaddch,mvwaddstr,push_back,rule,size,tableCap,to_string,verticals,waddch,wattroff,wattron,winnerAttr,wmove] noreturn:[drawPip,mvwaddch,push_back,verticals,waddch,wattroff]

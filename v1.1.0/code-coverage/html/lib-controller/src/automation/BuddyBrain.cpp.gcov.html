@@ -1,0 +1,305 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - coverage.info - lib-controller/src/automation/BuddyBrain.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../../../gcov.css">
+</head>
+
+<body>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="title">LCOV - code coverage report</td></tr>
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+    <tr>
+      <td width="100%">
+        <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="35%" class="headerValue"><a href="../../../index.html">top level</a> - <a href="index.html">lib-controller/src/automation</a> - BuddyBrain.cpp<span style="font-size: 80%;"> (source / <a href="BuddyBrain.cpp.func-sort-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="15%"></td>
+            <td width="10%" class="headerCovTableHead">Hit</td>
+            <td width="10%" class="headerCovTableHead">Total</td>
+            <td width="15%" class="headerCovTableHead">Coverage</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">coverage.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntry">115</td>
+            <td class="headerCovTableEntry">118</td>
+            <td class="headerCovTableEntryHi">97.5 %</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Date:</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntryHi">100.0 %</td>
+          </tr>
+          <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+  </table>
+
+  <table cellpadding=0 cellspacing=0 border=0>
+    <tr>
+      <td><br></td>
+    </tr>
+    <tr>
+      <td>
+<pre class="sourceHeading">          Line data    Source code</pre>
+<pre class="source">
+<a name="1"><span class="lineNum">       1 </span>            : //----------------------------------------------------------------</a>
+<a name="2"><span class="lineNum">       2 </span>            : //</a>
+<a name="3"><span class="lineNum">       3 </span>            : // File: BuddyBrain.cpp</a>
+<a name="4"><span class="lineNum">       4 </span>            : //</a>
+<a name="5"><span class="lineNum">       5 </span>            : //----------------------------------------------------------------</a>
+<a name="6"><span class="lineNum">       6 </span>            : </a>
+<a name="7"><span class="lineNum">       7 </span>            : #include &lt;controller/automation/BuddyBrain.h&gt;</a>
+<a name="8"><span class="lineNum">       8 </span>            : #include &lt;craps/ProgressiveMessages.h&gt;</a>
+<a name="9"><span class="lineNum">       9 </span>            : </a>
+<a name="10"><span class="lineNum">      10 </span>            : using namespace Ctrl;</a>
+<a name="11"><span class="lineNum">      11 </span>            : </a>
+<a name="12"><span class="lineNum">      12 </span>            : namespace {</a>
+<a name="13"><span class="lineNum">      13 </span>            : </a>
+<a name="14"><span class="lineNum">      14 </span>            : bool</a>
+<a name="15"><span class="lineNum">      15 </span><span class="lineCov">       4172 : triggerMatches(Trigger ruleTrigger, Trigger event)</span></a>
+<a name="16"><span class="lineNum">      16 </span>            : {</a>
+<a name="17"><span class="lineNum">      17 </span><span class="lineCov">       4172 :     return ruleTrigger == Trigger::EveryRoll || ruleTrigger == event;</span></a>
+<a name="18"><span class="lineNum">      18 </span>            : }</a>
+<a name="19"><span class="lineNum">      19 </span>            : </a>
+<a name="20"><span class="lineNum">      20 </span>            : bool</a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">       4166 : conditionsHold(const Rule&amp; r, const BuddyContext&amp; ctx)</span></a>
+<a name="22"><span class="lineNum">      22 </span>            : {</a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">       4166 :     if (r.shooter == ShooterIs::Self  &amp;&amp; !ctx.isShooter) return false;</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">       4165 :     if (r.shooter == ShooterIs::Other &amp;&amp;  ctx.isShooter) return false;</span></a>
+<a name="25"><span class="lineNum">      25 </span><span class="lineCov">       4164 :     if (r.minBalance &amp;&amp; ctx.balance &lt; *r.minBalance)     return false;</span></a>
+<a name="26"><span class="lineNum">      26 </span><span class="lineCov">       4160 :     if (r.maxBalance &amp;&amp; ctx.balance &gt; *r.maxBalance)     return false;</span></a>
+<a name="27"><span class="lineNum">      27 </span><span class="lineCov">       4159 :     if (r.maxBets    &amp;&amp; ctx.betsOnTable &gt;= *r.maxBets)   return false;</span></a>
+<a name="28"><span class="lineNum">      28 </span><span class="lineCov">       4158 :     return true;</span></a>
+<a name="29"><span class="lineNum">      29 </span>            : }</a>
+<a name="30"><span class="lineNum">      30 </span>            : </a>
+<a name="31"><span class="lineNum">      31 </span>            : std::string</a>
+<a name="32"><span class="lineNum">      32 </span><span class="lineCov">          3 : lineBetLabel(BetName b)</span></a>
+<a name="33"><span class="lineNum">      33 </span>            : {</a>
+<a name="34"><span class="lineNum">      34 </span><span class="lineCov">          6 :     return b == BetName::DontPass ? &quot;Don't Pass&quot; : &quot;Pass Line&quot;;</span></a>
+<a name="35"><span class="lineNum">      35 </span>            : }</a>
+<a name="36"><span class="lineNum">      36 </span>            : </a>
+<a name="37"><span class="lineNum">      37 </span>            : void</a>
+<a name="38"><span class="lineNum">      38 </span><span class="lineCov">       1591 : addSpec(std::vector&lt;BetSpec&gt;&amp; specs, const BetSpec&amp; s)</span></a>
+<a name="39"><span class="lineNum">      39 </span>            : {</a>
+<a name="40"><span class="lineNum">      40 </span><span class="lineCov">       1594 :     for (auto&amp; e : specs)</span></a>
+<a name="41"><span class="lineNum">      41 </span>            :     {</a>
+<a name="42"><span class="lineNum">      42 </span><span class="lineCov">          4 :         if (e.sameSpot(s)) { e.amount = s.amount; return; }</span></a>
+<a name="43"><span class="lineNum">      43 </span>            :     }</a>
+<a name="44"><span class="lineNum">      44 </span><span class="lineCov">       1590 :     specs.push_back(s);</span></a>
+<a name="45"><span class="lineNum">      45 </span>            : }</a>
+<a name="46"><span class="lineNum">      46 </span>            : </a>
+<a name="47"><span class="lineNum">      47 </span>            : } // namespace</a>
+<a name="48"><span class="lineNum">      48 </span>            : </a>
+<a name="49"><span class="lineNum">      49 </span>            : //----------------------------------------------------------------</a>
+<a name="50"><span class="lineNum">      50 </span>            : </a>
+<a name="51"><span class="lineNum">      51 </span>            : Gen::Money</a>
+<a name="52"><span class="lineNum">      52 </span><span class="lineCov">       1597 : Ctrl::resolveAmount(const UnitBet&amp; bet, const Craps::BetAmountLimits&amp; limits)</span></a>
+<a name="53"><span class="lineNum">      53 </span>            : {</a>
+<a name="54"><span class="lineNum">      54 </span><span class="lineCov">       1597 :     Gen::Money amount = bet.inUnits() ? bet.units * limits.minimum : bet.dollars;</span></a>
+<a name="55"><span class="lineNum">      55 </span><span class="lineCov">       1597 :     if (limits.maximum &gt; 0 &amp;&amp; amount &gt; limits.maximum)</span></a>
+<a name="56"><span class="lineNum">      56 </span>            :     {</a>
+<a name="57"><span class="lineNum">      57 </span><span class="lineCov">          2 :         amount = limits.maximum;</span></a>
+<a name="58"><span class="lineNum">      58 </span>            :     }</a>
+<a name="59"><span class="lineNum">      59 </span><span class="lineCov">       1597 :     const Gen::Money inc = (limits.increment == 0) ? 1 : limits.increment;</span></a>
+<a name="60"><span class="lineNum">      60 </span><span class="lineCov">       1597 :     amount -= amount % inc;</span></a>
+<a name="61"><span class="lineNum">      61 </span><span class="lineCov">       1597 :     if (amount == 0 || amount &lt; limits.minimum)</span></a>
+<a name="62"><span class="lineNum">      62 </span>            :     {</a>
+<a name="63"><span class="lineNum">      63 </span><span class="lineCov">          3 :         return 0;</span></a>
+<a name="64"><span class="lineNum">      64 </span>            :     }</a>
+<a name="65"><span class="lineNum">      65 </span><span class="lineCov">       1594 :     return amount;</span></a>
+<a name="66"><span class="lineNum">      66 </span>            : }</a>
+<a name="67"><span class="lineNum">      67 </span>            : </a>
+<a name="68"><span class="lineNum">      68 </span>            : //----------------------------------------------------------------</a>
+<a name="69"><span class="lineNum">      69 </span>            : </a>
+<a name="70"><span class="lineNum">      70 </span>            : BuddyDecision</a>
+<a name="71"><span class="lineNum">      71 </span><span class="lineCov">       2122 : Ctrl::decide(const Strategy&amp; strategy, AutoOdds&amp; autoOdds,</span></a>
+<a name="72"><span class="lineNum">      72 </span>            :              const BuddyContext&amp; ctx, BuddyRng&amp; rng)</a>
+<a name="73"><span class="lineNum">      73 </span>            : {</a>
+<a name="74"><span class="lineNum">      74 </span><span class="lineCov">       2122 :     BuddyState forgetful;</span></a>
+<a name="75"><span class="lineNum">      75 </span><span class="lineCov">       4244 :     return decide(strategy, autoOdds, ctx, rng, forgetful);</span></a>
+<a name="76"><span class="lineNum">      76 </span><span class="lineCov">       2122 : }</span></a>
+<a name="77"><span class="lineNum">      77 </span>            : </a>
+<a name="78"><span class="lineNum">      78 </span>            : //----------------------------------------------------------------</a>
+<a name="79"><span class="lineNum">      79 </span>            : </a>
+<a name="80"><span class="lineNum">      80 </span>            : void</a>
+<a name="81"><span class="lineNum">      81 </span><span class="lineCov">         23 : Ctrl::noteBetResult(const Strategy&amp; strategy, BuddyState&amp; state,</span></a>
+<a name="82"><span class="lineNum">      82 </span>            :                     BetName bet, bool won)</a>
+<a name="83"><span class="lineNum">      83 </span>            : {</a>
+<a name="84"><span class="lineNum">      84 </span><span class="lineCov">         23 :     if (!strategy.sitOut || state.sittingOut || bet != strategy.sitOut-&gt;bet)</span></a>
+<a name="85"><span class="lineNum">      85 </span>            :     {</a>
+<a name="86"><span class="lineNum">      86 </span><span class="lineCov">          9 :         return;</span></a>
+<a name="87"><span class="lineNum">      87 </span>            :     }</a>
+<a name="88"><span class="lineNum">      88 </span><span class="lineCov">         14 :     state.lossRun = won ? 0 : state.lossRun + 1;</span></a>
+<a name="89"><span class="lineNum">      89 </span>            : }</a>
+<a name="90"><span class="lineNum">      90 </span>            : </a>
+<a name="91"><span class="lineNum">      91 </span>            : //----------------------------------------------------------------</a>
+<a name="92"><span class="lineNum">      92 </span>            : </a>
+<a name="93"><span class="lineNum">      93 </span>            : BuddyDecision</a>
+<a name="94"><span class="lineNum">      94 </span><span class="lineCov">       4176 : Ctrl::decide(const Strategy&amp; strategy, AutoOdds&amp; autoOdds,</span></a>
+<a name="95"><span class="lineNum">      95 </span>            :              const BuddyContext&amp; ctx, BuddyRng&amp; rng, BuddyState&amp; state)</a>
+<a name="96"><span class="lineNum">      96 </span>            : {</a>
+<a name="97"><span class="lineNum">      97 </span><span class="lineCov">       4176 :     BuddyDecision d;</span></a>
+<a name="98"><span class="lineNum">      98 </span><span class="lineCov">       4176 :     if (!strategy.playing)</span></a>
+<a name="99"><span class="lineNum">      99 </span>            :     {</a>
+<a name="100"><span class="lineNum">     100 </span><span class="lineCov">          1 :         return d;</span></a>
+<a name="101"><span class="lineNum">     101 </span>            :     }</a>
+<a name="102"><span class="lineNum">     102 </span>            : </a>
+<a name="103"><span class="lineNum">     103 </span><span class="lineCov">       4175 :     if (strategy.limits.stopWin &amp;&amp; ctx.sessionNet &gt;= static_cast&lt;long&gt;(*strategy.limits.stopWin))</span></a>
+<a name="104"><span class="lineNum">     104 </span>            :     {</a>
+<a name="105"><span class="lineNum">     105 </span><span class="lineCov">          1 :         d.stopBetting = true;</span></a>
+<a name="106"><span class="lineNum">     106 </span><span class="lineCov">          2 :         d.notes.push_back(&quot;is up $&quot; + std::to_string(ctx.sessionNet) +</span></a>
+<a name="107"><span class="lineNum">     107 </span><span class="lineCov">          1 :                           &quot; and stops betting.&quot;);</span></a>
+<a name="108"><span class="lineNum">     108 </span><span class="lineCov">          1 :         return d;</span></a>
+<a name="109"><span class="lineNum">     109 </span>            :     }</a>
+<a name="110"><span class="lineNum">     110 </span><span class="lineCov">       4174 :     if (strategy.limits.stopLoss &amp;&amp; -ctx.sessionNet &gt;= static_cast&lt;long&gt;(*strategy.limits.stopLoss))</span></a>
+<a name="111"><span class="lineNum">     111 </span>            :     {</a>
+<a name="112"><span class="lineNum">     112 </span><span class="lineCov">          2 :         d.stopBetting = true;</span></a>
+<a name="113"><span class="lineNum">     113 </span><span class="lineCov">          4 :         d.notes.push_back(&quot;is down $&quot; + std::to_string(-ctx.sessionNet) +</span></a>
+<a name="114"><span class="lineNum">     114 </span><span class="lineCov">          2 :                           &quot; and stops betting.&quot;);</span></a>
+<a name="115"><span class="lineNum">     115 </span><span class="lineCov">          2 :         return d;</span></a>
+<a name="116"><span class="lineNum">     116 </span>            :     }</a>
+<a name="117"><span class="lineNum">     117 </span>            : </a>
+<a name="118"><span class="lineNum">     118 </span><span class="lineCov">       4172 :     if (strategy.sitOut)</span></a>
+<a name="119"><span class="lineNum">     119 </span>            :     {</a>
+<a name="120"><span class="lineNum">     120 </span><span class="lineCov">         12 :         const SitOut&amp; so = *strategy.sitOut;</span></a>
+<a name="121"><span class="lineNum">     121 </span><span class="lineCov">         12 :         if (state.sittingOut &amp;&amp; ctx.cyclesEnded &gt;= state.sitUntil)</span></a>
+<a name="122"><span class="lineNum">     122 </span>            :         {</a>
+<a name="123"><span class="lineNum">     123 </span><span class="lineCov">          2 :             state.sittingOut = false;</span></a>
+<a name="124"><span class="lineNum">     124 </span><span class="lineCov">          2 :             state.lossRun    = 0;</span></a>
+<a name="125"><span class="lineNum">     125 </span><span class="lineCov">          6 :             d.announce.push_back(&quot;is back at the table.&quot;);</span></a>
+<a name="126"><span class="lineNum">     126 </span>            :         }</a>
+<a name="127"><span class="lineNum">     127 </span><span class="lineCov">         10 :         else if (!state.sittingOut &amp;&amp; state.lossRun &gt;= so.after)</span></a>
+<a name="128"><span class="lineNum">     128 </span>            :         {</a>
+<a name="129"><span class="lineNum">     129 </span><span class="lineCov">          3 :             state.sittingOut = true;</span></a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">          3 :             state.sitUntil   = ctx.cyclesEnded + so.cycles;</span></a>
+<a name="131"><span class="lineNum">     131 </span><span class="lineCov">          3 :             d.announce.push_back(</span></a>
+<a name="132"><span class="lineNum">     132 </span><span class="lineCov">          6 :                 std::string(&quot;sits out the next &quot;) +</span></a>
+<a name="133"><span class="lineNum">     133 </span><span class="lineCov">          9 :                 (so.cycles == 1 ? &quot;point cycle&quot;</span></a>
+<a name="134"><span class="lineNum">     134 </span><span class="lineCov">         11 :                                 : std::to_string(so.cycles) + &quot; point cycles&quot;) +</span></a>
+<a name="135"><span class="lineNum">     135 </span><span class="lineCov">         12 :                 &quot; after &quot; + std::to_string(state.lossRun) + &quot; &quot; +</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">         12 :                 lineBetLabel(so.bet) + &quot; losses in a row.&quot;);</span></a>
+<a name="137"><span class="lineNum">     137 </span><span class="lineCov">          3 :             state.lossRun = 0;</span></a>
+<a name="138"><span class="lineNum">     138 </span>            :         }</a>
+<a name="139"><span class="lineNum">     139 </span><span class="lineCov">         12 :         if (state.sittingOut)</span></a>
+<a name="140"><span class="lineNum">     140 </span>            :         {</a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">          5 :             return d;</span></a>
+<a name="142"><span class="lineNum">     142 </span>            :         }</a>
+<a name="143"><span class="lineNum">     143 </span>            :     }</a>
+<a name="144"><span class="lineNum">     144 </span>            :     else</a>
+<a name="145"><span class="lineNum">     145 </span>            :     {</a>
+<a name="146"><span class="lineNum">     146 </span><span class="lineCov">       4160 :         state.sittingOut = false;</span></a>
+<a name="147"><span class="lineNum">     147 </span>            :     }</a>
+<a name="148"><span class="lineNum">     148 </span>            : </a>
+<a name="149"><span class="lineNum">     149 </span><span class="lineCov">       4167 :     if (state.ruleTurns.size() &lt; strategy.rules.size())</span></a>
+<a name="150"><span class="lineNum">     150 </span>            :     {</a>
+<a name="151"><span class="lineNum">     151 </span><span class="lineCov">       2130 :         state.ruleTurns.resize(strategy.rules.size(), 0);</span></a>
+<a name="152"><span class="lineNum">     152 </span>            :     }</a>
+<a name="153"><span class="lineNum">     153 </span>            : </a>
+<a name="154"><span class="lineNum">     154 </span><span class="lineCov">       8339 :     for (std::size_t i = 0; i &lt; strategy.rules.size(); ++i)</span></a>
+<a name="155"><span class="lineNum">     155 </span>            :     {</a>
+<a name="156"><span class="lineNum">     156 </span><span class="lineCov">       4172 :         const Rule&amp; r = strategy.rules[i];</span></a>
+<a name="157"><span class="lineNum">     157 </span><span class="lineCov">       4172 :         if (!triggerMatches(r.trigger, ctx.event) || !conditionsHold(r, ctx))</span></a>
+<a name="158"><span class="lineNum">     158 </span>            :         {</a>
+<a name="159"><span class="lineNum">     159 </span><span class="lineCov">         14 :             continue;</span></a>
+<a name="160"><span class="lineNum">     160 </span>            :         }</a>
+<a name="161"><span class="lineNum">     161 </span><span class="lineCov">       4158 :         if (r.cycle)</span></a>
+<a name="162"><span class="lineNum">     162 </span>            :         {</a>
+<a name="163"><span class="lineNum">     163 </span><span class="lineCov">       2048 :             const unsigned turn   = state.ruleTurns[i]++;</span></a>
+<a name="164"><span class="lineNum">     164 </span><span class="lineCov">       2048 :             const unsigned period = r.cycle-&gt;bet + r.cycle-&gt;sit;</span></a>
+<a name="165"><span class="lineNum">     165 </span><span class="lineCov">       2048 :             if (turn % period &gt;= r.cycle-&gt;bet)</span></a>
+<a name="166"><span class="lineNum">     166 </span>            :             {</a>
+<a name="167"><span class="lineNum">     167 </span><span class="lineCov">       1015 :                 continue;</span></a>
+<a name="168"><span class="lineNum">     168 </span>            :             }</a>
+<a name="169"><span class="lineNum">     169 </span>            :         }</a>
+<a name="170"><span class="lineNum">     170 </span><span class="lineCov">       3143 :         if (!rng.chance(r.chance))</span></a>
+<a name="171"><span class="lineNum">     171 </span>            :         {</a>
+<a name="172"><span class="lineNum">     172 </span><span class="lineCov">       1551 :             continue;</span></a>
+<a name="173"><span class="lineNum">     173 </span>            :         }</a>
+<a name="174"><span class="lineNum">     174 </span>            : </a>
+<a name="175"><span class="lineNum">     175 </span><span class="lineCov">       1592 :         switch (r.action)</span></a>
+<a name="176"><span class="lineNum">     176 </span>            :         {</a>
+<a name="177"><span class="lineNum">     177 </span><span class="lineCov">       1587 :         case ActionKind::Plan:</span></a>
+<a name="178"><span class="lineNum">     178 </span>            :         {</a>
+<a name="179"><span class="lineNum">     179 </span><span class="lineCov">       1587 :             const UnitPlan* plan = strategy.findPlan(r.plan);</span></a>
+<a name="180"><span class="lineNum">     180 </span><span class="lineCov">       1587 :             if (!plan) break;</span></a>
+<a name="181"><span class="lineNum">     181 </span><span class="lineCov">       3177 :             for (const UnitBet&amp; b : plan-&gt;bets)</span></a>
+<a name="182"><span class="lineNum">     182 </span>            :             {</a>
+<a name="183"><span class="lineNum">     183 </span><span class="lineCov">       1590 :                 Craps::BetAmountLimits lim;</span></a>
+<a name="184"><span class="lineNum">     184 </span><span class="lineCov">       1590 :                 if (b.isProgressive())</span></a>
+<a name="185"><span class="lineNum">     185 </span>            :                 {</a>
+<a name="186"><span class="lineNum">     186 </span><span class="lineCov">          2 :                     if (ctx.progressiveLimitsFor)</span></a>
+<a name="187"><span class="lineNum">     187 </span><span class="lineCov">          2 :                         lim = ctx.progressiveLimitsFor(b.progressive, b.pivot);</span></a>
+<a name="188"><span class="lineNum">     188 </span>            :                 }</a>
+<a name="189"><span class="lineNum">     189 </span><span class="lineCov">       1588 :                 else if (ctx.limitsFor)</span></a>
+<a name="190"><span class="lineNum">     190 </span>            :                 {</a>
+<a name="191"><span class="lineNum">     191 </span><span class="lineCov">       1588 :                     lim = ctx.limitsFor(b.betName, b.pivot, b.isOdds);</span></a>
+<a name="192"><span class="lineNum">     192 </span>            :                 }</a>
+<a name="193"><span class="lineNum">     193 </span><span class="lineCov">       1590 :                 BetSpec s;</span></a>
+<a name="194"><span class="lineNum">     194 </span><span class="lineCov">       1590 :                 s.betName     = b.betName;</span></a>
+<a name="195"><span class="lineNum">     195 </span><span class="lineCov">       1590 :                 s.progressive = b.progressive;</span></a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineCov">       1590 :                 s.pivot       = b.pivot;</span></a>
+<a name="197"><span class="lineNum">     197 </span><span class="lineCov">       1590 :                 s.isOdds      = b.isOdds;</span></a>
+<a name="198"><span class="lineNum">     198 </span><span class="lineCov">       1590 :                 s.amount      = resolveAmount(b, lim);</span></a>
+<a name="199"><span class="lineNum">     199 </span><span class="lineCov">       1590 :                 if (s.amount == 0)</span></a>
+<a name="200"><span class="lineNum">     200 </span>            :                 {</a>
+<a name="201"><span class="lineNum">     201 </span><span class="lineCov">          1 :                     const std::string what = b.isProgressive()</span></a>
+<a name="202"><span class="lineNum">     202 </span><span class="lineCov">          1 :                         ? Craps::ProgressiveMessages::label(b.progressive, b.pivot)</span></a>
+<a name="203"><span class="lineNum">     203 </span><span class="lineCov">          1 :                         : EnumBetName::toString(b.betName);</span></a>
+<a name="204"><span class="lineNum">     204 </span><span class="lineCov">          3 :                     d.notes.push_back(&quot;skips &quot; + what +</span></a>
+<a name="205"><span class="lineNum">     205 </span><span class="lineCov">          4 :                                       &quot;: &quot; + b.amountText() + &quot; is below the table minimum.&quot;);</span></a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineCov">          1 :                     continue;</span></a>
+<a name="207"><span class="lineNum">     207 </span><span class="lineCov">          1 :                 }</span></a>
+<a name="208"><span class="lineNum">     208 </span><span class="lineCov">       1589 :                 addSpec(d.specs, s);</span></a>
+<a name="209"><span class="lineNum">     209 </span>            :             }</a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">       1587 :             break;</span></a>
+<a name="211"><span class="lineNum">     211 </span>            :         }</a>
+<a name="212"><span class="lineNum">     212 </span><span class="lineCov">          4 :         case ActionKind::AutoOdds:</span></a>
+<a name="213"><span class="lineNum">     213 </span>            :         {</a>
+<a name="214"><span class="lineNum">     214 </span><span class="lineCov">          4 :             AutoOdds::Plan p = autoOdds.plan(ctx.candidates);</span></a>
+<a name="215"><span class="lineNum">     215 </span><span class="lineCov">          6 :             for (const BetSpec&amp; s : p.specs) addSpec(d.specs, s);</span></a>
+<a name="216"><span class="lineNum">     216 </span><span class="lineCov">          4 :             for (const std::string&amp; n : p.skipped) d.notes.push_back(&quot;skips &quot; + n);</span></a>
+<a name="217"><span class="lineNum">     217 </span><span class="lineCov">          4 :             break;</span></a>
+<a name="218"><span class="lineNum">     218 </span><span class="lineCov">          4 :         }</span></a>
+<a name="219"><span class="lineNum">     219 </span><span class="lineCov">          1 :         case ActionKind::TakeDown:</span></a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineCov">          1 :             d.takeDown = true;</span></a>
+<a name="221"><span class="lineNum">     221 </span><span class="lineCov">          1 :             break;</span></a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :         case ActionKind::Nothing:</span></a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineNoCov">          0 :             break;</span></a>
+<a name="224"><span class="lineNum">     224 </span>            :         }</a>
+<a name="225"><span class="lineNum">     225 </span>            :     }</a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineCov">       4167 :     return d;</span></a>
+<a name="227"><span class="lineNum">     227 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="228"><span class="lineNum">     228 </span>            : </a>
+<a name="229"><span class="lineNum">     229 </span>            : //----------------------------------------------------------------</a>
+</pre>
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <table width="100%" border=0 cellspacing=0 cellpadding=0>
+    <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+    <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 1.16</a></td></tr>
+  </table>
+  <br>
+
+</body>
+</html>

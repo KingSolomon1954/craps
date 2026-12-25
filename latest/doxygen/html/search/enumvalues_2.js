@@ -26,9 +26,10 @@ var searchData=
   ['communicationserror_23',['CommunicationsError',['../classGen_1_1ErrorPass.html#a92d05e8dcc6565618e5dbd175578ac15aeeb4e792b7143949945b675165da512a',1,'Gen::ErrorPass']]],
   ['configurationerror_24',['ConfigurationError',['../classGen_1_1ErrorPass.html#a94cc1b9a40f0b9f1ef54dcef8ec267cda05f6ffa53682f5ecd6164f8a3524733a',1,'Gen::ErrorPass::ConfigurationError'],['../classGen_1_1ErrorPass.html#a92d05e8dcc6565618e5dbd175578ac15a05f6ffa53682f5ecd6164f8a3524733a',1,'Gen::ErrorPass::ConfigurationError']]],
   ['controller_25',['Controller',['../namespaceCtrl.html#aba82d930285c670ac7c9f2feaa2759d8a9bbf373797bf7cf7ba62c80023682e25',1,'Ctrl']]],
-  ['count_26',['Count',['../group__free.html#gga7182e663179cba6d21c5a6619ffc4c84ae93f994f01c537c4e2f7d8528c3eb5e9',1,'EnumBetName.h']]],
+  ['count_26',['Count',['../group__free.html#gga7182e663179cba6d21c5a6619ffc4c84ae93f994f01c537c4e2f7d8528c3eb5e9',1,'Count:&#160;EnumBetName.h'],['../namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9ae93f994f01c537c4e2f7d8528c3eb5e9',1,'Craps::Count']]],
   ['counting_27',['Counting',['../classCtrl_1_1AutoRollClock.html#af56fe01503972cbc0129b000ce5ea7c2abf87751378a125423d6e60e4ffff6daa',1,'Ctrl::AutoRollClock']]],
-  ['create_28',['Create',['../structCtrl_1_1ReqEditQuickBets.html#a11d7e117f63ce3ce4670a0f33f48734da686e697538050e4664636337cc3b834f',1,'Ctrl::ReqEditQuickBets::Create'],['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8a686e697538050e4664636337cc3b834f',1,'Cui::OperationManager::Create'],['../namespaceCtrl.html#aca8b99acad6a0265b926e92ea37fa516a686e697538050e4664636337cc3b834f',1,'Ctrl::Create']]],
-  ['critical_29',['Critical',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aa278d01e5af56273bae1bb99a98b370cd',1,'Gen::ErrorPass']]],
-  ['custom_30',['Custom',['../classCui_1_1DialogMessage.html#af5b787ee277db064a60404f63c0d6e74a90589c47f06eb971d548591f23c285af',1,'Cui::DialogMessage']]]
+  ['crapsrun_28',['CrapsRun',['../namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9ad9ff19fd6815b315ad235a30d63c45bf',1,'Craps']]],
+  ['create_29',['Create',['../structCtrl_1_1ReqEditQuickBets.html#a11d7e117f63ce3ce4670a0f33f48734da686e697538050e4664636337cc3b834f',1,'Ctrl::ReqEditQuickBets::Create'],['../classCui_1_1OperationManager.html#a0d048b4332b71839f28bcd90177eb3d8a686e697538050e4664636337cc3b834f',1,'Cui::OperationManager::Create'],['../namespaceCtrl.html#aca8b99acad6a0265b926e92ea37fa516a686e697538050e4664636337cc3b834f',1,'Ctrl::Create']]],
+  ['critical_30',['Critical',['../classGen_1_1ErrorPass.html#a69dd9e9c301b6e8a0aed1d961ad68e7aa278d01e5af56273bae1bb99a98b370cd',1,'Gen::ErrorPass']]],
+  ['custom_31',['Custom',['../classCui_1_1DialogMessage.html#af5b787ee277db064a60404f63c0d6e74a90589c47f06eb971d548591f23c285af',1,'Cui::DialogMessage']]]
 ];

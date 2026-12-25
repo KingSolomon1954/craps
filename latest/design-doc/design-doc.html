@@ -5,7 +5,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design of Royal Craps &mdash; RoyalCraps 1.0.0 documentation</title>
+  <title>Design of Royal Craps &mdash; RoyalCraps 1.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
@@ -16,7 +16,7 @@
   
         <script src="../_static/jquery.js?v=5d32c60e"></script>
         <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../_static/documentation_options.js?v=8d563738"></script>
+        <script src="../_static/documentation_options.js?v=fc837d61"></script>
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -39,7 +39,7 @@
               <img src="../_static/logo1-102x102.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                1.0.0
+                1.1.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -205,6 +205,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#roll-log-participants">Roll Log Participants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#roll-log-rules">Roll Log Rules</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#roll-history-format-setting">Roll History Format Setting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#point-log">Point Log</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#cui-display-crc-cards">CUI Display CRC Cards</a><ul>
@@ -247,7 +248,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-purpose">Buddy Automation Purpose</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-vocabulary">Buddy Automation Vocabulary</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-participants">Buddy Automation Participants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-progressive-bets">Buddy Automation Progressive Bets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-betting">Buddy Automation Betting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#buddy-automation-intermittent-betting">Buddy Automation Intermittent Betting</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-rolling">Buddy Automation Rolling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-settings">Buddy Automation Settings</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buddy-automation-delivered-buddies">Buddy Automation Delivered Buddies</a></li>
@@ -391,7 +394,7 @@
              
   <section id="design-of-appname">
 <h1>Design of Royal Craps<a class="headerlink" href="#design-of-appname" title="Link to this heading"></a></h1>
-<p>This document describes the design of Royal Craps version 1.0.0.</p>
+<p>This document describes the design of Royal Craps version 1.1.0.</p>
 <p>Royal Craps is a craps game for the Linux terminal. It plays the way a
 casino table does, with the full layout, the real payouts and the house
 commission, and you can play it alone or with computer buddy players at the
@@ -1713,7 +1716,7 @@ every bet on the table.</p></li>
 <li><p><strong>Run a roll:</strong> throw the dice, have each bet decide, pay the winners and
 collect from the losers, and take finished bets off the table.</p></li>
 <li><p><strong>Keep the table’s state:</strong> the point, the shooter, whether betting is
-open, and the recent rolls.</p></li>
+open, and the recent rolls and point cycles, with what each roll meant.</p></li>
 <li><p><strong>Keep the house bank</strong> and its statistics.</p></li>
 <li><p><strong>Keep statistics</strong> for the current session and for all sessions, and
 close a session when the table is left.</p></li>
@@ -1729,6 +1732,7 @@ rules a second time.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">TableRules</span></code>, <code class="docutils literal notranslate"><span class="pre">TableConfig</span></code>: what it was built with</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Dice</span></code>, <code class="docutils literal notranslate"><span class="pre">Bank</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">TableStats</span></code>, <code class="docutils literal notranslate"><span class="pre">BankStats</span></code>, <code class="docutils literal notranslate"><span class="pre">LastRollStats</span></code>, <code class="docutils literal notranslate"><span class="pre">SessionHistory</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RollRecorder</span></code>, <code class="docutils literal notranslate"><span class="pre">PointRecorder</span></code>: the recent rolls and point cycles</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Gen::EventManager</span></code>: where it publishes</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">TableManager</span></code> (Controller): creates it, saves it and retires it</p></li>
 </ul>
@@ -2259,7 +2263,7 @@ inside a screen.</p></td>
 <code class="docutils literal notranslate"><span class="pre">DialogError</span></code>, <code class="docutils literal notranslate"><span class="pre">DialogDeepRollHistory</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Support</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RollLog</span></code>, <code class="docutils literal notranslate"><span class="pre">LineInput</span></code>, and the <code class="docutils literal notranslate"><span class="pre">Layout</span></code> classes that fix the
+<td><p><code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code>, <code class="docutils literal notranslate"><span class="pre">LineInput</span></code>, and the <code class="docutils literal notranslate"><span class="pre">Layout</span></code> classes that fix the
 size and place of every window</p></td>
 </tr>
 </tbody>
@@ -2532,7 +2536,7 @@ refreshes the colors and the panels that show players.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SurfaceManager</span></code>: keys, redraws and surface changes</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">OperationManager</span></code>: responses to requests</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WindowAnimation</span></code> and the other panels: what it updates</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RollLog</span></code>, <code class="docutils literal notranslate"><span class="pre">ColorManager</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code>, <code class="docutils literal notranslate"><span class="pre">ColorManager</span></code></p></li>
 </ul>
 </section>
 <section id="surfacemanager-crc-card">
@@ -2780,25 +2784,32 @@ results</p></li>
 <h3><a class="toc-backref" href="#id31" role="doc-backlink">Roll History and Roll Log</a><a class="headerlink" href="#roll-history-and-roll-log" title="Link to this heading"></a></h3>
 <section id="roll-log-purpose">
 <h4>Roll Log Purpose<a class="headerlink" href="#roll-log-purpose" title="Link to this heading"></a></h4>
-<p>Two parts of the CUI show past rolls: the one-line roll history under the
-title bar, and the Deep Roll History popup. Both need the same facts about
-each roll, including whether it was a seven out, a pass line winner or
-established a point, because those pick the roll’s color. The Craps Engine
-remembers the dice of recent rolls but not what each roll meant, and those
-facts arrive as separate events after the roll.</p>
-<p>The CUI therefore keeps its own memory of rolls, <code class="docutils literal notranslate"><span class="pre">RollLog</span></code>, and both
-displays draw from it.</p>
+<p>Several parts of the CUI show past rolls: the one-line roll history under
+the title bar, the Deep Roll History and Deep Point History popups, and the
+Roll History statistics screen. They need the same facts about each roll,
+including whether it was a seven out, a pass line winner or established a
+point, because those pick the roll’s color.</p>
+<p>The Craps Engine keeps those facts. Each <code class="docutils literal notranslate"><span class="pre">CrapsTable</span></code> owns a
+<code class="docutils literal notranslate"><span class="pre">RollRecorder</span></code> and a <code class="docutils literal notranslate"><span class="pre">PointRecorder</span></code>, and the displays read them. The
+table knows each roll before the dice land, so the View must not show a
+record before then. <code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code> handles that.</p>
 </section>
 <section id="roll-log-participants">
 <h4>Roll Log Participants<a class="headerlink" href="#roll-log-participants" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RollLog</span></code> is a small singleton holding <code class="docutils literal notranslate"><span class="pre">RollEntry</span></code> values, newest
-first. An entry has the two dice and three flags: <code class="docutils literal notranslate"><span class="pre">sevenOut</span></code>,
-<code class="docutils literal notranslate"><span class="pre">passLineWinner</span></code> and <code class="docutils literal notranslate"><span class="pre">point</span></code>. It keeps at most <code class="docutils literal notranslate"><span class="pre">Capacity</span></code> entries
-(120) and drops the oldest.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WindowRollHistory</span></code> adds an entry for each new dice value, then marks
-the newest entry as the seven out, pass line winner and point events
-arrive. It formats and draws the entries in the format the person chose.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Craps::RollRecorder</span></code> holds <code class="docutils literal notranslate"><span class="pre">RollRecord</span></code> values, newest first. A
+record has the roll number the dice reported, the two dice and three
+flags: <code class="docutils literal notranslate"><span class="pre">sevenOut</span></code>, <code class="docutils literal notranslate"><span class="pre">passLineWinner</span></code> and <code class="docutils literal notranslate"><span class="pre">point</span></code>. It keeps at most
+<code class="docutils literal notranslate"><span class="pre">Capacity</span></code> records (120) and drops the oldest. <code class="docutils literal notranslate"><span class="pre">CrapsTable</span></code> adds a
+record when the dice are thrown and marks it as the roll is settled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Craps::PointRecorder</span></code> is described under Point Log below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CrapsReaders</span></code> gives the View the active table’s records:
+<code class="docutils literal notranslate"><span class="pre">readRollRecords</span></code> and <code class="docutils literal notranslate"><span class="pre">readPointRecords</span></code> take the number of the last
+roll shown and return only what was known by then.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code> is a small singleton that remembers the number of the last
+roll the View has shown. It keeps no rolls of its own.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WindowRollHistory</span></code> formats and draws the shown rolls in the format the
+person chose.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DialogDeepRollHistory</span></code> is a fixed-size popup showing the whole log as
 20 rows of 6 columns, newest at the top of the first column, reading down
 each column in turn. It always uses the most detailed format. It keeps
@@ -2809,14 +2820,18 @@ calls <code class="docutils literal notranslate"><span class="pre">show()</span>
 <section id="roll-log-rules">
 <h4>Roll Log Rules<a class="headerlink" href="#roll-log-rules" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p>The log is the View’s memory only. It holds what the CUI has seen since
-it started and is not saved. The engine’s own recent rolls are not used,
-because they carry no flags.</p></li>
-<li><p>Entries are created and marked by the same work orders as every other
-roll result. They are therefore held and released with the dice
-animation (see Dice Roll Animation Synchronization), and the history
-never shows a roll before the dice have landed.</p></li>
-<li><p>The marks apply to the newest entry only and do nothing when the log is
+<li><p>The recorders belong to the table. Each table keeps its own, so switching
+tables does not clear them and a table shows its own history when it
+comes back. Starting a new session (<code class="docutils literal notranslate"><span class="pre">CrapsTable::resetStats</span></code>) clears
+them. They are not saved: they hold only what was rolled since the
+program started.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code> moves to a roll number when the held dice event runs. That
+work order is held and released with the dice animation (see Dice Roll
+Animation Synchronization), so the history never shows a roll, its
+colors or a finished point cycle before the dice have landed. On a table
+switch it moves to the newest roll of the new table, since everything
+that table rolled before has been seen.</p></li>
+<li><p>The marks apply to the newest record only and do nothing when the log is
 empty.</p></li>
 <li><p>Because the flags are stored per roll, changing the format redraws the
 entire history with its colors intact. Nothing has to be recomputed.</p></li>
@@ -2838,6 +2853,29 @@ answer is needed because the request is handled on another thread, so
 redrawing when the picker closes could happen before the new format is set.
 <code class="docutils literal notranslate"><span class="pre">WindowRollHistory</span></code> reads the setting each time it draws. The choice is
 remembered in <code class="docutils literal notranslate"><span class="pre">state.yaml</span></code> at quit unless <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> states it.</p>
+</section>
+<section id="point-log">
+<h4>Point Log<a class="headerlink" href="#point-log" title="Link to this heading"></a></h4>
+<p>The Deep Point History popup, <code class="docutils literal notranslate"><span class="pre">DialogDeepPointHistory</span></code>, lists the last 20
+point cycles with the point, the span and the result, newest first. It is
+reached from the View menu (<code class="docutils literal notranslate"><span class="pre">t</span></code>). Like the roll log, its memory is the
+table’s: <code class="docutils literal notranslate"><span class="pre">Craps::PointRecorder</span></code>, owned by <code class="docutils literal notranslate"><span class="pre">CrapsTable</span></code>, holds
+<code class="docutils literal notranslate"><span class="pre">PointRecord</span></code> values with the number of the roll that ended each cycle. The
+View reads them through <code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code>, which gives only the cycles that ended
+on a roll already shown, so a cycle is never shown before the dice have
+landed. Each table keeps its own cycles, and a new session starts them over.</p>
+<ul class="simple">
+<li><p>A cycle starts with the point established and ends with a seven out or a
+pass line winner.</p></li>
+<li><p>The span is the number of rolls after the point roll, up to and including
+the deciding roll. A point made on the very next roll has a span of 1.</p></li>
+<li><p>A decision with no cycle open, which happens when the point was set before
+the recorder started or was cleared, is ignored.</p></li>
+<li><p>Rows are colored as the point winner and the seven out are in the roll
+history. The log keeps at most 20 cycles and is not saved.</p></li>
+</ul>
+<p>The engine’s per-bet distance is not used. It counts the rolls from when a
+bet was placed, so it includes the come-out roll and differs between bets.</p>
 </section>
 </section>
 <section id="cui-display-crc-cards">
@@ -3461,6 +3499,10 @@ looks up the table’s limits for a bet.</p></li>
 to place, whether to take bets down, whether the buddy stops, and
 sentences for the narrator. It reads and writes nothing in the game. This
 is the unit tested part.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BuddyState</span></code> is what one buddy remembers from one decision to the next:
+how many times each <code class="docutils literal notranslate"><span class="pre">cycle</span></code> rule has been considered, its run of losses
+and whether it is sitting out. <code class="docutils literal notranslate"><span class="pre">BuddyRunner</span></code> keeps one per buddy. It is
+not saved and is forgotten on a table switch.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">BuddyRng</span></code> supplies the random numbers. It is separate from the dice, so
 how many buddies are at the table never changes a roll, and it can be
 seeded so a test or a game can be replayed.</p></li>
@@ -3478,6 +3520,22 @@ state machine inside it, given the time so that it is unit tested.</p></li>
 </ul>
 <p>Everything but the timer’s one publish runs on the event thread, so no lock
 is needed on a buddy’s preferences.</p>
+</section>
+<section id="buddy-automation-progressive-bets">
+<h4>Buddy Automation Progressive Bets<a class="headerlink" href="#buddy-automation-progressive-bets" title="Link to this heading"></a></h4>
+<p>A plan may hold progressive bets. In the YAML such a bet has a
+<code class="docutils literal notranslate"><span class="pre">progressive</span></code> key with the kind in place of <code class="docutils literal notranslate"><span class="pre">betName</span></code>, and <code class="docutils literal notranslate"><span class="pre">pivot</span></code> holds
+its number if it takes one:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="p">{</span> <span class="n">progressive</span><span class="p">:</span> <span class="n">PassLineRun</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">1</span><span class="n">u</span> <span class="p">}</span>
+<span class="o">-</span> <span class="p">{</span> <span class="n">progressive</span><span class="p">:</span> <span class="n">PlaceRun</span><span class="p">,</span> <span class="n">pivot</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="mi">10</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>A unit is the progressive wager minimum ($5 unless the table says otherwise),
+and the amount is held to the maximum. <code class="docutils literal notranslate"><span class="pre">BuddyContext::progressiveLimitsFor</span></code>
+supplies the limits, which <code class="docutils literal notranslate"><span class="pre">BuddyRunner</span></code> reads from the table’s progressive
+rules. The decision carries the bet as a <code class="docutils literal notranslate"><span class="pre">BetSpec</span></code> with <code class="docutils literal notranslate"><span class="pre">progressive</span></code> set,
+and <code class="docutils literal notranslate"><span class="pre">BetExecutor</span></code> places it as it does for the user. A bet the table refuses
+(PassLine Run after the come-out, say) is skipped like any other.</p>
 </section>
 <section id="buddy-automation-betting">
 <h4>Buddy Automation Betting<a class="headerlink" href="#buddy-automation-betting" title="Link to this heading"></a></h4>
@@ -3532,8 +3590,11 @@ allows for that bet and point, and is clamped by the same limit as any other
 entry. The user’s AutoOdds can use it too.</p>
 <p><strong>Conditions.</strong> All of a rule’s conditions must hold:</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cycle</span></code>: a fixed pattern of bet turns and sit turns. See Intermittent
+Betting below.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">chance</span></code>: a percentage, 0 to 100, drawn once when the rule is considered.
-A chance of 0 or 100 uses no random number.</p></li>
+A chance of 0 or 100 uses no random number. With a <code class="docutils literal notranslate"><span class="pre">cycle</span></code>, it is drawn
+on the bet turns only.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">shooter</span></code>: <code class="docutils literal notranslate"><span class="pre">self</span></code>, <code class="docutils literal notranslate"><span class="pre">other</span></code> or <code class="docutils literal notranslate"><span class="pre">any</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">minBalance</span></code> and <code class="docutils literal notranslate"><span class="pre">maxBalance</span></code>: the buddy’s balance.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">maxBets</span></code>: no more than n bets on the table.</p></li>
@@ -3566,6 +3627,69 @@ most two buddies each bet gets a line, and with three or more the bets are
 counted into one line. A bet skipped for a minimum or a limit is only logged,
 because the person did not ask for it. The runner adds only what the bet
 events do not say, which is a stop-win or stop-loss.</p>
+</section>
+<section id="buddy-automation-intermittent-betting">
+<h4>Buddy Automation Intermittent Betting<a class="headerlink" href="#buddy-automation-intermittent-betting" title="Link to this heading"></a></h4>
+<p>A buddy that bets on every come out looks like a machine. Two features
+make play uneven, in a way a strategy states and a test can predict.
+<code class="docutils literal notranslate"><span class="pre">chance</span></code> was already there: it is random, so “skip 2 of 5” written as
+<code class="docutils literal notranslate"><span class="pre">chance:</span> <span class="pre">60</span></code> gives runs and gaps. The two below are not random.</p>
+<p><strong>cycle: some turns, in a fixed pattern.</strong> A rule may carry
+<code class="docutils literal notranslate"><span class="pre">cycle:</span> <span class="pre">{</span> <span class="pre">bet:</span> <span class="pre">b,</span> <span class="pre">sit:</span> <span class="pre">s</span> <span class="pre">}</span></code>. The rule counts the times it is considered,
+which are the times its trigger fired and its other conditions held. On
+each <code class="docutils literal notranslate"><span class="pre">b</span></code> turns it applies, then on <code class="docutils literal notranslate"><span class="pre">s</span></code> turns it does nothing, and so on.
+The first turn is a bet turn, so a buddy does not start by sitting.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># three come outs of every five</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> trigger</span><span class="p">:</span><span class="w"> </span><span class="nv">ComeOut</span><span class="p p-Indicator">,</span><span class="nt"> cycle</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> bet</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="nt"> sit</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> plan</span><span class="p">:</span><span class="w"> </span><span class="nv">Line</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="c1"># one come out in three</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> trigger</span><span class="p">:</span><span class="w"> </span><span class="nv">ComeOut</span><span class="p p-Indicator">,</span><span class="nt"> cycle</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> bet</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> sit</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> plan</span><span class="p">:</span><span class="w"> </span><span class="nv">Hunch</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bet</span></code> is at least 1. <code class="docutils literal notranslate"><span class="pre">sit</span></code> may be 0, which always bets. A rule with
+a bad <code class="docutils literal notranslate"><span class="pre">cycle</span></code> is dropped when the file is read, as for other bad rule
+keys.</p></li>
+<li><p>Each rule has its own count, so two rules with the same trigger do not
+interfere. A turn that the trigger or a condition rules out is not
+counted.</p></li>
+<li><p>The counts are runtime only. They start over on a table switch and when
+the program starts.</p></li>
+</ul>
+<p><strong>sitOut: cooling off after losses.</strong> A strategy may carry:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sitOut</span><span class="p">:</span> <span class="p">{</span> <span class="n">bet</span><span class="p">:</span> <span class="n">PassLine</span><span class="p">,</span> <span class="n">after</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">cycles</span><span class="p">:</span> <span class="mi">2</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>When the buddy’s own <code class="docutils literal notranslate"><span class="pre">bet</span></code> (<code class="docutils literal notranslate"><span class="pre">PassLine</span></code> or <code class="docutils literal notranslate"><span class="pre">DontPass</span></code>) has lost <code class="docutils literal notranslate"><span class="pre">after</span></code>
+times in a row, it bets nothing until the table has finished <code class="docutils literal notranslate"><span class="pre">cycles</span></code> point
+cycles, and then it resumes.</p>
+<ul class="simple">
+<li><p>The losses are the buddy’s own, not the table’s. <code class="docutils literal notranslate"><span class="pre">BuddyRunner</span></code> sees
+<code class="docutils literal notranslate"><span class="pre">UslBetResolved</span></code> for the buddy and passes it to <code class="docutils literal notranslate"><span class="pre">noteBetResult()</span></code>. A
+loss adds to the run and a win clears it. A push (a Don’t Pass bar 12)
+is neither. Odds and bets of other names are not looked at. Progressive
+bets are not either.</p></li>
+<li><p>A come out craps that loses a Pass Line bet counts as a loss. It is not a
+point cycle.</p></li>
+<li><p>A point cycle ends with a seven out or a pass line winner. The runner
+counts <code class="docutils literal notranslate"><span class="pre">UslSevenOut</span></code> and <code class="docutils literal notranslate"><span class="pre">UslPassLineWinner</span></code>. The sit out starts at the
+next <code class="docutils literal notranslate"><span class="pre">UslBettingOpened</span></code>, after every event of the roll that lost, so
+the cycle that ended on that roll is not counted as one of the <code class="docutils literal notranslate"><span class="pre">cycles</span></code>.
+The buddy returns at the betting opened after the last of them, so it can
+bet on the come out that follows.</p></li>
+<li><p>While sitting out the buddy places nothing and its <code class="docutils literal notranslate"><span class="pre">cycle</span></code> counts wait.
+Results that arrive are not counted, and the run starts at zero when it
+returns.</p></li>
+<li><p>The Message Area says so when it starts, “Arthur sits out the next 2
+point cycles after 3 Pass Line losses in a row.”, and when it ends,
+“Arthur is back at the table.” A stop-win or stop-loss comes first.</p></li>
+<li><p>A strategy that watches <code class="docutils literal notranslate"><span class="pre">DontPass</span></code> is affected by the Don’t Pass losses
+only. <code class="docutils literal notranslate"><span class="pre">sitOut</span></code> is saved with the strategy, beside <code class="docutils literal notranslate"><span class="pre">limits</span></code>. A bad
+<code class="docutils literal notranslate"><span class="pre">sitOut</span></code> is logged and ignored, and the rest of the strategy loads.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">decide()</span></code> is given the <code class="docutils literal notranslate"><span class="pre">BuddyState</span></code> and changes it, so it stays the one
+place that makes the decision, and the tests drive it with a seeded generator
+and a made up number of finished cycles.</p>
 </section>
 <section id="buddy-automation-rolling">
 <h4>Buddy Automation Rolling<a class="headerlink" href="#buddy-automation-rolling" title="Link to this heading"></a></h4>
@@ -3699,11 +3823,15 @@ table’s limit of six.</p>
 <tr class="row-even"><td><p>Arthur</p></td>
 <td><p>High roller, lots of bets each roll</p></td>
 <td><p>Pass Line 5 units on the come out. With a point, a Come bet 5 units
-(up to 8 bets up) and Place 6 and 8 at 2 units. AutoOdds every roll.</p></td>
+(up to 8 bets up, three turns of every four) and Place 6 and 8 at 2
+units. AutoOdds every roll. Sits out one point cycle after losing the
+Pass Line twice in a row.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Paige</p></td>
 <td><p>Super hungry</p></td>
-<td><p>Don’t Pass 2 units on the come out, with AutoOdds.</p></td>
+<td><p>Don’t Pass 2 units on the come out, with AutoOdds, and a Rainbow
+Ratchet 1 unit on three come outs of every four. Sits out one point
+cycle after losing the Don’t Pass twice in a row.</p></td>
 </tr>
 <tr class="row-even"><td><p>Lenny</p></td>
 <td><p>Throws dice hard</p></td>
@@ -3787,7 +3915,8 @@ uses.</p></li>
 <p>Deferred until there is a GUI, along with the personality behavior in the
 purpose above:</p>
 <ul class="simple">
-<li><p>Win and loss streak counts as conditions.</p></li>
+<li><p>Win and loss streak counts as conditions on a rule. (The <code class="docutils literal notranslate"><span class="pre">sitOut</span></code> of a
+strategy covers the common case.)</p></li>
 <li><p>Progressions, which change the unit after a win or loss (Martingale,
 Paroli, 1-3-2-6).</p></li>
 <li><p>Press and regress of Place bets.</p></li>
@@ -4743,9 +4872,10 @@ screen to the left of its divider, and Help and Quit to the right, as on
 the table screen. Help and Quit work from any statistics screen.</p></li>
 <li><p>A line of tabs under the title names the screens, with the current one
 highlighted. The labels are short: Overview, Dice, Streaks, Repeaters,
-Line Bets, Props/Hard, Bets, Bank/Sessions and History.</p></li>
+Line Bets, Props/Hard, Bets, Prog, Bank and History. A player has no
+Dice, Streaks or History screens, and its Progressive tab is spelled out.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Left</span></code> and <code class="docutils literal notranslate"><span class="pre">Right</span></code> move to the previous and next screen of the subject.
-The screen’s name and position, such as <code class="docutils literal notranslate"><span class="pre">Dice</span> <span class="pre">(screen</span> <span class="pre">2</span> <span class="pre">of</span> <span class="pre">9)</span></code>, are
+The screen’s name and position, such as <code class="docutils literal notranslate"><span class="pre">Dice</span> <span class="pre">(screen</span> <span class="pre">2</span> <span class="pre">of</span> <span class="pre">10)</span></code>, are
 shown at the top of the screen.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Tab</span></code> switches between <strong>Session</strong> and <strong>All-Time</strong>. The choice stays
 while moving between screens and subjects. The session view reads the
@@ -5051,9 +5181,11 @@ what the file holds.</p></li>
 handling. It reads a snapshot when it opens and when the subject changes,
 not on each draw, because the game is paused and the statistics cannot
 change.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RollLog</span></code>, the View’s memory of recent rolls with the flags that give
-them their colors, is the source of the Roll History screen. It is not
-part of a snapshot because the model keeps only the dice.</p></li>
+<li><p>The table’s <code class="docutils literal notranslate"><span class="pre">RollRecorder</span></code>, its memory of recent rolls with the flags
+that give them their colors, is the source of the Roll History screen. The
+screen reads it through <code class="docutils literal notranslate"><span class="pre">ShownRolls</span></code>, so it never shows a roll before
+the dice have landed. It is not part of a snapshot because it is not
+saved.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">StatsNavigator</span></code>, which keeps the subject, the screen and Session or
 All-Time. It has no ncurses.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">StatsReports</span></code> builds the lines of each screen from a snapshot, as

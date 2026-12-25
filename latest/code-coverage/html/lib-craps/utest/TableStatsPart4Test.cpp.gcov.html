@@ -31,17 +31,17 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">1224</td>
-            <td class="headerCovTableEntry">1224</td>
+            <td class="headerCovTableEntry">1244</td>
+            <td class="headerCovTableEntry">1244</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntry">5</td>
-            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -1410,6 +1410,35 @@
 <a name="1348"><span class="lineNum">    1348 </span><span class="lineCov">          1 : }</span></a>
 <a name="1349"><span class="lineNum">    1349 </span>            : </a>
 <a name="1350"><span class="lineNum">    1350 </span>            : //----------------------------------------------------------------</a>
+<a name="1351"><span class="lineNum">    1351 </span>            : </a>
+<a name="1352"><span class="lineNum">    1352 </span>            : //----------------------------------------------------------------</a>
+<a name="1353"><span class="lineNum">    1353 </span>            : </a>
+<a name="1354"><span class="lineNum">    1354 </span><span class="lineCov">          1 : TEST_CASE(&quot;TableStats:one roll bet runs&quot;)</span></a>
+<a name="1355"><span class="lineNum">    1355 </span>            : {</a>
+<a name="1356"><span class="lineNum">    1356 </span><span class="lineCov">          1 :     TableStats ts;</span></a>
+<a name="1357"><span class="lineNum">    1357 </span><span class="lineCov">          1 :     Dice dice;</span></a>
+<a name="1358"><span class="lineNum">    1358 </span>            :     // 3 wins Any Craps, World, C&amp;E/Horn. 7 wins Any Seven, Any 7 or 11,</a>
+<a name="1359"><span class="lineNum">    1359 </span>            :     // World. 8 wins none of them.</a>
+<a name="1360"><span class="lineNum">    1360 </span><span class="lineCov">          1 :     dice.set(1,2);  ts.recordDiceRoll(0, dice);   // 3</span></a>
+<a name="1361"><span class="lineNum">    1361 </span><span class="lineCov">          1 :     dice.set(1,1);  ts.recordDiceRoll(0, dice);   // 2</span></a>
+<a name="1362"><span class="lineNum">    1362 </span><span class="lineCov">          1 :     dice.set(3,4);  ts.recordDiceRoll(0, dice);   // 7</span></a>
+<a name="1363"><span class="lineNum">    1363 </span><span class="lineCov">          1 :     dice.set(4,4);  ts.recordDiceRoll(4, dice);   // 8</span></a>
+<a name="1364"><span class="lineNum">    1364 </span><span class="lineCov">          1 :     dice.set(1,2);  ts.recordDiceRoll(4, dice);   // 3</span></a>
+<a name="1365"><span class="lineNum">    1365 </span>            : </a>
+<a name="1366"><span class="lineNum">    1366 </span><span class="lineCov">          1 :     const auto&amp; rs = ts.rollStats;</span></a>
+<a name="1367"><span class="lineNum">    1367 </span><span class="lineCov">          1 :     CHECK(rs.anyCrapsBet.wins.count()    == 3);</span></a>
+<a name="1368"><span class="lineNum">    1368 </span><span class="lineCov">          1 :     CHECK(rs.anyCrapsBet.wins.longest()  == 2);</span></a>
+<a name="1369"><span class="lineNum">    1369 </span><span class="lineCov">          1 :     CHECK(rs.anyCrapsBet.lose.count()    == 2);</span></a>
+<a name="1370"><span class="lineNum">    1370 </span><span class="lineCov">          1 :     CHECK(rs.anyCrapsBet.lose.longest()  == 2);</span></a>
+<a name="1371"><span class="lineNum">    1371 </span><span class="lineCov">          1 :     CHECK(rs.anySevenBet.wins.count()    == 1);</span></a>
+<a name="1372"><span class="lineNum">    1372 </span><span class="lineCov">          1 :     CHECK(rs.anySevenBet.lose.longest()  == 2);</span></a>
+<a name="1373"><span class="lineNum">    1373 </span><span class="lineCov">          1 :     CHECK(rs.any711Bet.wins.count()      == 1);</span></a>
+<a name="1374"><span class="lineNum">    1374 </span><span class="lineCov">          1 :     CHECK(rs.bookEndsBet.wins.longest()  == 2);</span></a>
+<a name="1375"><span class="lineNum">    1375 </span><span class="lineCov">          1 :     CHECK(rs.worldBet.wins.longest()     == 3);</span></a>
+<a name="1376"><span class="lineNum">    1376 </span><span class="lineCov">          1 :     CHECK(rs.worldBet.lose.count()       == 1);</span></a>
+<a name="1377"><span class="lineNum">    1377 </span><span class="lineCov">          1 : }</span></a>
+<a name="1378"><span class="lineNum">    1378 </span>            : </a>
+<a name="1379"><span class="lineNum">    1379 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

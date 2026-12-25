@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -124,7 +124,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a5467b66a5f830ab9a193197f99a255ab" id="r_a5467b66a5f830ab9a193197f99a255ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5467b66a5f830ab9a193197f99a255ab">stopBetting</a> = false</td></tr>
 <tr class="memdesc:a5467b66a5f830ab9a193197f99a255ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limit reached.  <br /></td></tr>
 <tr class="memitem:aa2c0944d20b59f1f012b53b833eeb80a" id="r_aa2c0944d20b59f1f012b53b833eeb80a"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa2c0944d20b59f1f012b53b833eeb80a">notes</a></td></tr>
-<tr class="memdesc:aa2c0944d20b59f1f012b53b833eeb80a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentences for the narrator.  <br /></td></tr>
+<tr class="memitem:ab764efb3d9e30fb467d4f1f7a98a6f87" id="r_ab764efb3d9e30fb467d4f1f7a98a6f87"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab764efb3d9e30fb467d4f1f7a98a6f87">announce</a></td></tr>
+<tr class="memdesc:ab764efb3d9e30fb467d4f1f7a98a6f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentences for the Message Area every time, e.g. a sit out starting.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What the brain decided. </p>
@@ -155,6 +156,22 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ab764efb3d9e30fb467d4f1f7a98a6f87" name="ab764efb3d9e30fb467d4f1f7a98a6f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab764efb3d9e30fb467d4f1f7a98a6f87">&#9670;&#160;</a></span>announce</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; Ctrl::BuddyDecision::announce</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sentences for the Message Area every time, e.g. a sit out starting. </p>
+
+</div>
+</div>
 <a id="aa2c0944d20b59f1f012b53b833eeb80a" name="aa2c0944d20b59f1f012b53b833eeb80a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa2c0944d20b59f1f012b53b833eeb80a">&#9670;&#160;</a></span>notes</h2>
 
@@ -166,8 +183,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Sentences for the narrator. </p>
+<p>Sentences for the narrator </p>
 
 </div>
 </div>

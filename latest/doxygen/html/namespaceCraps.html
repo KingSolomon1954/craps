@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
@@ -106,6 +107,12 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <p><a class="el" href="namespaceCraps.html" title="Craps Library (lib-craps).">Craps</a> Library (lib-craps).  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:EnumProgressiveKind" id="r_EnumProgressiveKind"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceCraps_1_1EnumProgressiveKind.html">EnumProgressiveKind</a></td></tr>
+<tr class="memitem:ProgressiveMessages" id="r_ProgressiveMessages"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceCraps_1_1ProgressiveMessages.html">ProgressiveMessages</a></td></tr>
+<tr class="memdesc:namespaceCraps_1_1ProgressiveMessages"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Message Area lines for progressive bets. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:AmtBets" id="r_AmtBets"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1AmtBets.html">AmtBets</a></td></tr>
@@ -148,12 +155,39 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Track statistics about rolls and dice.  <a href="classCraps_1_1PlayerStats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PointCounts" id="r_PointCounts"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1PointCounts.html">PointCounts</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A struct to hold stats on point bets.  <a href="structCraps_1_1PointCounts.html#details">More...</a><br /></td></tr>
+<tr class="memitem:PointRecord" id="r_PointRecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1PointRecord.html">PointRecord</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One finished point cycle.  <a href="structCraps_1_1PointRecord.html#details">More...</a><br /></td></tr>
+<tr class="memitem:PointRecorder" id="r_PointRecorder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1PointRecorder.html">PointRecorder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A table's memory of its recent point cycles, newest first.  <a href="classCraps_1_1PointRecorder.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveBet" id="r_ProgressiveBet"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1ProgressiveBet.html">ProgressiveBet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counting state of one progressive bet.  <a href="classCraps_1_1ProgressiveBet.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveBets" id="r_ProgressiveBets"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1ProgressiveBets.html">ProgressiveBets</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One player's progressive bets.  <a href="classCraps_1_1ProgressiveBets.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveEntry" id="r_ProgressiveEntry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveEntry.html">ProgressiveEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One progressive bet and the wager behind it.  <a href="structCraps_1_1ProgressiveEntry.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveLadder" id="r_ProgressiveLadder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1ProgressiveLadder.html">ProgressiveLadder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tiers a progressive bet pays, lowest first.  <a href="classCraps_1_1ProgressiveLadder.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveOutcome" id="r_ProgressiveOutcome"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveOutcome.html">ProgressiveOutcome</a></td></tr>
+<tr class="memitem:ProgressiveRoll" id="r_ProgressiveRoll"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveRoll.html">ProgressiveRoll</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One roll of the dice, as a progressive bet needs to see it.  <a href="structCraps_1_1ProgressiveRoll.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveRules" id="r_ProgressiveRules"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveRules.html">ProgressiveRules</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table's rules for progressive bets.  <a href="structCraps_1_1ProgressiveRules.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveSettlement" id="r_ProgressiveSettlement"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveSettlement.html">ProgressiveSettlement</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a progressive bet ended.  <a href="structCraps_1_1ProgressiveSettlement.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveStep" id="r_ProgressiveStep"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveStep.html">ProgressiveStep</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What one roll did to a bet.  <a href="structCraps_1_1ProgressiveStep.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProgressiveTier" id="r_ProgressiveTier"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveTier.html">ProgressiveTier</a></td></tr>
+<tr class="memitem:ProgressiveTierHit" id="r_ProgressiveTierHit"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1ProgressiveTierHit.html">ProgressiveTierHit</a></td></tr>
 <tr class="memitem:RecordBroken" id="r_RecordBroken"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1RecordBroken.html">RecordBroken</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A streak that just beat a record, or ended after doing so.  <a href="structCraps_1_1RecordBroken.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RecordWatch" id="r_RecordWatch"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1RecordWatch.html">RecordWatch</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds streaks that beat the session or all-time record.  <a href="classCraps_1_1RecordWatch.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Repeaters" id="r_Repeaters"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1Repeaters.html">Repeaters</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts how many times a number repeats before a run ends.  <a href="classCraps_1_1Repeaters.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RollRecord" id="r_RollRecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCraps_1_1RollRecord.html">RollRecord</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One remembered roll.  <a href="structCraps_1_1RollRecord.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RollRecorder" id="r_RollRecorder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1RollRecorder.html">RollRecorder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A table's memory of its recent rolls, newest first.  <a href="classCraps_1_1RollRecorder.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RollStats" id="r_RollStats"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1RollStats.html">RollStats</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collection of statistics on every roll.  <a href="classCraps_1_1RollStats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SessionHistory" id="r_SessionHistory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classCraps_1_1SessionHistory.html">SessionHistory</a></td></tr>
@@ -199,6 +233,28 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a8225908f296dc4dc081658ef9978ca06a829eadc8e29caab50cc26bc6a451a1f1">Working</a>
  }</td></tr>
 <tr class="memdesc:a8225908f296dc4dc081658ef9978ca06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies to the next roll only; cleared after every roll.  <a href="#a8225908f296dc4dc081658ef9978ca06">More...</a><br /></td></tr>
+<tr class="memitem:a9baf0b4945a87a29711473216c33efd9" id="r_a9baf0b4945a87a29711473216c33efd9"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9baf0b4945a87a29711473216c33efd9">ProgressiveKind</a> { <br />
+&#160;&#160;<a class="el" href="#a9baf0b4945a87a29711473216c33efd9ad64a7ef9f3fcf4637ea466669d5d8139">PassLineRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9a42a82cb18b530b333271bfe85614963d">DontPassRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ad2ac086ba266570c5332b96ba56a4975">NaturalRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ad9ff19fd6815b315ad235a30d63c45bf">CrapsRun</a>
+, <br />
+&#160;&#160;<a class="el" href="#a9baf0b4945a87a29711473216c33efd9a9346b36569cf30aff06e34ef45124cbd">FieldRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ae6c2e6a14d4014caf99fffd9d7d9ff8c">DontFieldRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ac87a25216875e67fab92da1eebd5b884">PlaceRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9afb682449f8710d681e82dd3a928d8479">DontPlaceRun</a>
+, <br />
+&#160;&#160;<a class="el" href="#a9baf0b4945a87a29711473216c33efd9a711a123a9a73e2c59d381d7c71fc94e5">HardwayRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9a287133a294952be42ca4e8e3a8287cef">EasywayRun</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ae2568b20bc23e8cd6b4924bf6d47348e">PointRatchet</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9adf4cd8cbe2d893736bfbf774a7ade587">EdgeRatchet</a>
+, <br />
+&#160;&#160;<a class="el" href="#a9baf0b4945a87a29711473216c33efd9a88bd260ee2101227584793526e3e1d7d">RainbowRatchet</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9ae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>
+, <a class="el" href="#a9baf0b4945a87a29711473216c33efd9a4bbb8f967da6d1a610596d7257179c2b">Invalid</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a9baf0b4945a87a29711473216c33efd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The progressive bets. See etc/Enhancements-progressive-bets.md.  <a href="#a9baf0b4945a87a29711473216c33efd9">More...</a><br /></td></tr>
 <tr class="memitem:a6d61b8a0c224dec6ef11be2dea4870e0" id="r_a6d61b8a0c224dec6ef11be2dea4870e0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6d61b8a0c224dec6ef11be2dea4870e0">RecordKind</a> { <br />
 &#160;&#160;<a class="el" href="#a6d61b8a0c224dec6ef11be2dea4870e0a287fac17db07bae944f43a32d10acabe">NumberRun</a>
 , <a class="el" href="#a6d61b8a0c224dec6ef11be2dea4870e0aa78b1ac16c0cd02168097fc9a9bd7604">Hand</a>
@@ -452,6 +508,62 @@ Variables</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2f607422a099333d9d1c5509a1169067a7a1920d61156abc05a60135aefe8bc67" name="a2f607422a099333d9d1c5509a1169067a7a1920d61156abc05a60135aefe8bc67"></a>Default&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2f607422a099333d9d1c5509a1169067a829eadc8e29caab50cc26bc6a451a1f1" name="a2f607422a099333d9d1c5509a1169067a829eadc8e29caab50cc26bc6a451a1f1"></a>Working&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2f607422a099333d9d1c5509a1169067ad15305d7a4e34e02489c74a5ef542f36" name="a2f607422a099333d9d1c5509a1169067ad15305d7a4e34e02489c74a5ef542f36"></a>Off&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a9baf0b4945a87a29711473216c33efd9" name="a9baf0b4945a87a29711473216c33efd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9baf0b4945a87a29711473216c33efd9">&#9670;&#160;</a></span>ProgressiveKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The progressive bets. See etc/Enhancements-progressive-bets.md. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ad64a7ef9f3fcf4637ea466669d5d8139" name="a9baf0b4945a87a29711473216c33efd9ad64a7ef9f3fcf4637ea466669d5d8139"></a>PassLineRun&#160;</td><td class="fielddoc"><p>Points made in a row. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a42a82cb18b530b333271bfe85614963d" name="a9baf0b4945a87a29711473216c33efd9a42a82cb18b530b333271bfe85614963d"></a>DontPassRun&#160;</td><td class="fielddoc"><p>Seven-outs in a row. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ad2ac086ba266570c5332b96ba56a4975" name="a9baf0b4945a87a29711473216c33efd9ad2ac086ba266570c5332b96ba56a4975"></a>NaturalRun&#160;</td><td class="fielddoc"><p>Come-out 7 or 11 in a row. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ad9ff19fd6815b315ad235a30d63c45bf" name="a9baf0b4945a87a29711473216c33efd9ad9ff19fd6815b315ad235a30d63c45bf"></a>CrapsRun&#160;</td><td class="fielddoc"><p>Come-out 2 or 3 in a row (12 is a push). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a9346b36569cf30aff06e34ef45124cbd" name="a9baf0b4945a87a29711473216c33efd9a9346b36569cf30aff06e34ef45124cbd"></a>FieldRun&#160;</td><td class="fielddoc"><p>Field wins in a row. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ae6c2e6a14d4014caf99fffd9d7d9ff8c" name="a9baf0b4945a87a29711473216c33efd9ae6c2e6a14d4014caf99fffd9d7d9ff8c"></a>DontFieldRun&#160;</td><td class="fielddoc"><p>Rolls of 5, 6, 7 or 8 in a row. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ac87a25216875e67fab92da1eebd5b884" name="a9baf0b4945a87a29711473216c33efd9ac87a25216875e67fab92da1eebd5b884"></a>PlaceRun&#160;</td><td class="fielddoc"><p>A number rolled before a 7. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9afb682449f8710d681e82dd3a928d8479" name="a9baf0b4945a87a29711473216c33efd9afb682449f8710d681e82dd3a928d8479"></a>DontPlaceRun&#160;</td><td class="fielddoc"><p>Other point numbers rolled before a 7 or the number. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a711a123a9a73e2c59d381d7c71fc94e5" name="a9baf0b4945a87a29711473216c33efd9a711a123a9a73e2c59d381d7c71fc94e5"></a>HardwayRun&#160;</td><td class="fielddoc"><p>A number rolled the hard way, before a 7 or easy way. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a287133a294952be42ca4e8e3a8287cef" name="a9baf0b4945a87a29711473216c33efd9a287133a294952be42ca4e8e3a8287cef"></a>EasywayRun&#160;</td><td class="fielddoc"><p>A number rolled the easy way, before a 7 or hard way. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ae2568b20bc23e8cd6b4924bf6d47348e" name="a9baf0b4945a87a29711473216c33efd9ae2568b20bc23e8cd6b4924bf6d47348e"></a>PointRatchet&#160;</td><td class="fielddoc"><p>Different point numbers rolled in a point cycle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9adf4cd8cbe2d893736bfbf774a7ade587" name="a9baf0b4945a87a29711473216c33efd9adf4cd8cbe2d893736bfbf774a7ade587"></a>EdgeRatchet&#160;</td><td class="fielddoc"><p>Different 2, 3, 11, 12 rolled in a point cycle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a88bd260ee2101227584793526e3e1d7d" name="a9baf0b4945a87a29711473216c33efd9a88bd260ee2101227584793526e3e1d7d"></a>RainbowRatchet&#160;</td><td class="fielddoc"><p>Different numbers of both kinds in a point cycle. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9ae93f994f01c537c4e2f7d8528c3eb5e9" name="a9baf0b4945a87a29711473216c33efd9ae93f994f01c537c4e2f7d8528c3eb5e9"></a>Count&#160;</td><td class="fielddoc"><p>Always last, tells how many kinds exist. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9baf0b4945a87a29711473216c33efd9a4bbb8f967da6d1a610596d7257179c2b" name="a9baf0b4945a87a29711473216c33efd9a4bbb8f967da6d1a610596d7257179c2b"></a>Invalid&#160;</td><td class="fielddoc"><p>Used for conversion errors. </p>
+</td></tr>
 </table>
 
 </div>

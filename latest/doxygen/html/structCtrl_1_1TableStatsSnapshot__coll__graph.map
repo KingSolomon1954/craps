@@ -1,23 +1,26 @@
 <map id="Ctrl::TableStatsSnapshot" name="Ctrl::TableStatsSnapshot">
-<area shape="rect" id="Node000001" title="The same for a table." alt="" coords="523,533,703,559"/>
-<area shape="rect" id="Node000002" href="$classCraps_1_1TableStats.html" title="Track statistics about rolls and dice." alt="" coords="467,417,601,443"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,453,607,531,602,534,548,456"/>
-<area shape="rect" id="Node000003" href="$classCraps_1_1BetStats.html" title="Collection of statistics for a bet type." alt="" coords="187,301,310,327"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="278,332,327,362,386,391,427,405,468,415,467,420,425,410,384,396,324,367,275,337"/>
-<area shape="rect" id="Node000004" href="$structCraps_1_1NumBets.html" title="Statistics for the number of bet of a type." alt="" coords="5,5,132,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="65,45,57,93,55,155,58,188,66,219,78,249,96,275,110,285,132,292,188,303,187,309,130,297,107,289,92,279,73,252,60,221,53,188,50,155,52,93,60,44"/>
-<area shape="rect" id="Node000005" href="$structCraps_1_1AmtBets.html" title="Statistics for the dollar amount of bets of a type." alt="" coords="187,5,310,31"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="251,44,251,301,246,301,246,44"/>
-<area shape="rect" id="Node000006" href="$classCraps_1_1RollStats.html" title="Collection of statistics on every roll." alt="" coords="363,301,489,327"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="443,336,463,364,488,391,518,415,515,419,484,395,459,367,439,340"/>
-<area shape="rect" id="Node000007" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="367,5,485,31"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="429,44,429,301,423,301,423,44"/>
-<area shape="rect" id="Node000008" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="559,5,693,31"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="634,44,642,93,643,156,639,189,631,222,618,252,598,280,560,290,490,304,488,299,558,285,595,275,613,249,626,220,634,188,638,156,636,94,629,45"/>
-<area shape="rect" id="Node000009" href="$classCraps_1_1SessionHistory.html" title="Capture session summaries in a history file." alt="" coords="513,301,677,327"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="585,340,543,418,538,416,580,338"/>
-<area shape="rect" id="Node000010" href="$classCraps_1_1BankStats.html" title="Statistics for tracking bank activity." alt="" coords="673,417,806,443"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="718,454,627,535,624,531,714,450"/>
-<area shape="rect" id="Node000011" href="$classGen_1_1Timepoint.html" title="Timepoint abstraction with various conversions and operators." alt="" coords="702,301,825,327"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="761,341,744,417,739,416,755,340"/>
+<area shape="rect" id="Node000001" title="The same for a table." alt="" coords="589,727,769,752"/>
+<area shape="rect" id="Node000002" href="$classCraps_1_1TableStats.html" title="Track statistics about rolls and dice." alt="" coords="533,611,668,636"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="619,646,673,725,669,728,614,649"/>
+<area shape="rect" id="Node000003" href="$classCraps_1_1BetStats.html" title="Collection of statistics for a bet type." alt="" coords="187,495,310,520"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,523,364,553,452,584,545,608,544,613,451,589,362,558,287,528"/>
+<area shape="rect" id="Node000004" href="$structCraps_1_1NumBets.html" title="Statistics for the number of bet of a type." alt="" coords="5,220,132,245"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="66,259,59,304,58,360,61,390,68,418,79,445,96,469,110,478,132,486,188,497,187,502,130,491,107,483,92,473,75,448,63,420,56,391,52,360,54,304,60,259"/>
+<area shape="rect" id="Node000005" href="$structCraps_1_1AmtBets.html" title="Statistics for the dollar amount of bets of a type." alt="" coords="187,220,310,245"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="251,259,251,495,246,495,246,259"/>
+<area shape="rect" id="Node000006" href="$classCraps_1_1RollStats.html" title="Collection of statistics on every roll." alt="" coords="430,495,555,520"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="510,530,530,557,554,585,585,609,581,613,551,589,526,560,505,533"/>
+<area shape="rect" id="Node000007" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="377,5,496,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="435,44,427,99,421,173,421,258,430,344,442,388,458,431,489,493,484,495,453,433,437,390,425,344,415,258,416,173,422,98,430,43"/>
+<area shape="rect" id="Node000008" href="$structCraps_1_1PointCounts.html" title="A struct to hold stats on point bets." alt="" coords="609,220,755,245"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="471,35,529,72,592,119,642,173,676,218,672,221,638,176,588,123,526,76,468,40"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="669,258,503,496,498,493,664,255"/>
+<area shape="rect" id="Node000009" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="779,220,913,245"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="840,259,820,306,788,364,744,424,718,450,688,473,556,498,555,493,686,468,714,446,740,420,783,362,815,304,835,257"/>
+<area shape="rect" id="Node000010" href="$classCraps_1_1SessionHistory.html" title="Capture session summaries in a history file." alt="" coords="580,495,744,520"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="652,533,609,611,605,609,647,531"/>
+<area shape="rect" id="Node000011" href="$classCraps_1_1BankStats.html" title="Statistics for tracking bank activity." alt="" coords="739,611,873,636"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="785,647,694,729,690,725,781,643"/>
+<area shape="rect" id="Node000012" href="$classGen_1_1Timepoint.html" title="Timepoint abstraction with various conversions and operators." alt="" coords="769,495,891,520"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="827,534,811,611,806,610,822,533"/>
 </map>

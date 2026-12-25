@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">5</td>
@@ -119,88 +119,94 @@
 <a name="57"><span class="lineNum">      57 </span>            :         &quot;\n&quot;</a>
 <a name="58"><span class="lineNum">      58 </span>            :         &quot;C Control   B Betting   V View   S Stats   H Help   Q Quit\n&quot;</a>
 <a name="59"><span class="lineNum">      59 </span>            :         &quot;Capital letters open the menus along the bottom of the screen.\n&quot;</a>
-<a name="60"><span class="lineNum">      60 </span>            :         &quot;b by itself shows the Betting Menu again.\n&quot;</a>
+<a name="60"><span class="lineNum">      60 </span>            :         &quot;b shows Betting again. View: v Progressive, d Deep Rolls, t Deep Points.\n&quot;</a>
 <a name="61"><span class="lineNum">      61 </span>            :         &quot;Up/Down, Page Up/Page Down, Home, End scroll the Message Area.\n&quot;</a>
 <a name="62"><span class="lineNum">      62 </span>            :         &quot;\n&quot;</a>
 <a name="63"><span class="lineNum">      63 </span>            :         &quot;BETTING MENU\n&quot;</a>
 <a name="64"><span class="lineNum">      64 </span>            :         &quot;\n&quot;</a>
 <a name="65"><span class="lineNum">      65 </span>            :         &quot;p Pass Line, c Come, d Dont Pass, k Dont Come, o Odds, l Place,\n&quot;</a>
 <a name="66"><span class="lineNum">      66 </span>            :         &quot;h Hardways, f Field, i Buy, y Lay, e C&amp;E, a Any Craps, 7 Any 7,\n&quot;</a>
-<a name="67"><span class="lineNum">      67 </span>            :         &quot;1 Any 7/11, n Horn, w World, g Bet Flags, q QuickBets,\n&quot;</a>
-<a name="68"><span class="lineNum">      68 </span>            :         &quot;x Remove Bets, u Undo Last, r Roll Dice, R Roll History.\n&quot;</a>
+<a name="67"><span class="lineNum">      67 </span>            :         &quot;1 Any 7/11, n Horn, w World, v Progressive, g Bet Flags, q QuickBets,\n&quot;</a>
+<a name="68"><span class="lineNum">      68 </span>            :         &quot;x Remove Bets, u Undo Last, r Roll Dice.\n&quot;</a>
 <a name="69"><span class="lineNum">      69 </span>            :         &quot;\n&quot;</a>
-<a name="70"><span class="lineNum">      70 </span>            :         &quot;ENTERING AN AMOUNT\n&quot;</a>
+<a name="70"><span class="lineNum">      70 </span>            :         &quot;PROGRESSIVE MENU (v)\n&quot;</a>
 <a name="71"><span class="lineNum">      71 </span>            :         &quot;\n&quot;</a>
-<a name="72"><span class="lineNum">      72 </span>            :         &quot;Type the amount and press enter. q sets or adds a QuickBet. a sets\n&quot;</a>
-<a name="73"><span class="lineNum">      73 </span>            :         &quot;or unsets AutoOdds, on Odds bets only.\n&quot;</a>
-<a name="74"><span class="lineNum">      74 </span>            :         &quot;\n&quot;</a>
-<a name="75"><span class="lineNum">      75 </span>            :         &quot;EVERYWHERE\n&quot;</a>
-<a name="76"><span class="lineNum">      76 </span>            :         &quot;\n&quot;</a>
-<a name="77"><span class="lineNum">      77 </span>            :         &quot;Esc or . closes the menu or dialog that is on top and goes back one\n&quot;</a>
-<a name="78"><span class="lineNum">      78 </span>            :         &quot;step. Keys shown in [brackets] are the keys to press.\n&quot;</a>
-<a name="79"><span class="lineNum">      79 </span>            :         &quot;\n&quot;</a>
-<a name="80"><span class="lineNum">      80 </span>            :         &quot;STATISTICS SCREENS\n&quot;</a>
-<a name="81"><span class="lineNum">      81 </span>            :         &quot;\n&quot;</a>
-<a name="82"><span class="lineNum">      82 </span>            :         &quot;Tab switches Session and All-Time. n and p change the subject.\n&quot;</a>
-<a name="83"><span class="lineNum">      83 </span><span class="lineCov">          2 :         &quot;Left/Right change pages. Up/Down, Page Up/Page Down scroll.&quot;;</span></a>
-<a name="84"><span class="lineNum">      84 </span>            : }</a>
-<a name="85"><span class="lineNum">      85 </span>            : </a>
-<a name="86"><span class="lineNum">      86 </span>            : //----------------------------------------------------------------</a>
-<a name="87"><span class="lineNum">      87 </span>            : </a>
-<a name="88"><span class="lineNum">      88 </span>            : std::string</a>
-<a name="89"><span class="lineNum">      89 </span><span class="lineCov">        435 : HelpText::docsBaseUrl(std::string_view describe)</span></a>
-<a name="90"><span class="lineNum">      90 </span>            : {</a>
-<a name="91"><span class="lineNum">      91 </span><span class="lineCov">        435 :     if (describe.empty() || describe.find('+') != std::string_view::npos)</span></a>
-<a name="92"><span class="lineNum">      92 </span><span class="lineCov">        294 :         return std::string(SiteRoot) + &quot;latest/&quot;;</span></a>
-<a name="93"><span class="lineNum">      93 </span><span class="lineCov">       1152 :     return std::string(SiteRoot) + &quot;v&quot; + std::string(describe) + &quot;/&quot;;</span></a>
-<a name="94"><span class="lineNum">      94 </span>            : }</a>
-<a name="95"><span class="lineNum">      95 </span>            : </a>
-<a name="96"><span class="lineNum">      96 </span>            : //----------------------------------------------------------------</a>
-<a name="97"><span class="lineNum">      97 </span>            : </a>
-<a name="98"><span class="lineNum">      98 </span>            : std::string</a>
-<a name="99"><span class="lineNum">      99 </span><span class="lineCov">          8 : HelpText::userGuide(const std::string&amp; docsBaseUrl)</span></a>
-<a name="100"><span class="lineNum">     100 </span>            : {</a>
-<a name="101"><span class="lineNum">     101 </span>            :     // A long pre-release name can make the direct link wider than the</a>
-<a name="102"><span class="lineNum">     102 </span>            :     // dialog, and a link must stay on one line. Then point at the front</a>
-<a name="103"><span class="lineNum">     103 </span>            :     // page of the docs instead.</a>
-<a name="104"><span class="lineNum">     104 </span><span class="lineCov">         16 :     std::string url = docsBaseUrl + std::string(UserGuidePath);</span></a>
-<a name="105"><span class="lineNum">     105 </span><span class="lineCov">          8 :     std::string how = &quot;Open this address in a web browser:\n&quot;;</span></a>
-<a name="106"><span class="lineNum">     106 </span><span class="lineCov">          8 :     if (static_cast&lt;int&gt;(url.size()) &gt; MaxLineWidth)</span></a>
-<a name="107"><span class="lineNum">     107 </span>            :     {</a>
-<a name="108"><span class="lineNum">     108 </span><span class="lineCov">          3 :         url = docsBaseUrl + std::string(DocsTopPath);</span></a>
-<a name="109"><span class="lineNum">     109 </span><span class="lineCov">          3 :         how = &quot;Open this address in a web browser, then choose User Guide:\n&quot;;</span></a>
-<a name="110"><span class="lineNum">     110 </span>            :     }</a>
-<a name="111"><span class="lineNum">     111 </span>            :     return</a>
-<a name="112"><span class="lineNum">     112 </span>            :         &quot;The User Guide explains the game, the menus, bets, QuickBets, &quot;</a>
-<a name="113"><span class="lineNum">     113 </span>            :         &quot;AutoOdds, Undo, Statistics and configuration, with examples.\n&quot;</a>
-<a name="114"><span class="lineNum">     114 </span><span class="lineCov">          8 :         &quot;\n&quot; +</span></a>
-<a name="115"><span class="lineNum">     115 </span><span class="lineCov">         16 :         how +</span></a>
-<a name="116"><span class="lineNum">     116 </span><span class="lineCov">         16 :         &quot;\n&quot; +</span></a>
-<a name="117"><span class="lineNum">     117 </span><span class="lineCov">         16 :         url + &quot;\n&quot;</span></a>
-<a name="118"><span class="lineNum">     118 </span>            :         &quot;\n&quot;</a>
-<a name="119"><span class="lineNum">     119 </span>            :         &quot;The documentation of every version is listed at:\n&quot;</a>
+<a name="72"><span class="lineNum">      72 </span>            :         &quot;p PassLine, d DontPass, n Natural, c Craps, f Field, t DontField,\n&quot;</a>
+<a name="73"><span class="lineNum">      73 </span>            :         &quot;l Place, k DontPlace, h Hardway, e Easyway (all Runs), o Point,\n&quot;</a>
+<a name="74"><span class="lineNum">      74 </span>            :         &quot;g Edge, b Rainbow (Ratchets), s Show Payouts, x Remove Bets.\n&quot;</a>
+<a name="75"><span class="lineNum">      75 </span>            :         &quot;\n&quot;</a>
+<a name="76"><span class="lineNum">      76 </span>            :         &quot;ENTERING AN AMOUNT\n&quot;</a>
+<a name="77"><span class="lineNum">      77 </span>            :         &quot;\n&quot;</a>
+<a name="78"><span class="lineNum">      78 </span>            :         &quot;Type the amount and press enter. q sets or adds a QuickBet. a sets\n&quot;</a>
+<a name="79"><span class="lineNum">      79 </span>            :         &quot;or unsets AutoOdds, on Odds bets only.\n&quot;</a>
+<a name="80"><span class="lineNum">      80 </span>            :         &quot;\n&quot;</a>
+<a name="81"><span class="lineNum">      81 </span>            :         &quot;EVERYWHERE\n&quot;</a>
+<a name="82"><span class="lineNum">      82 </span>            :         &quot;\n&quot;</a>
+<a name="83"><span class="lineNum">      83 </span>            :         &quot;Esc or . closes the menu or dialog that is on top and goes back one\n&quot;</a>
+<a name="84"><span class="lineNum">      84 </span>            :         &quot;step. Keys shown in [brackets] are the keys to press.\n&quot;</a>
+<a name="85"><span class="lineNum">      85 </span>            :         &quot;\n&quot;</a>
+<a name="86"><span class="lineNum">      86 </span>            :         &quot;STATISTICS SCREENS\n&quot;</a>
+<a name="87"><span class="lineNum">      87 </span>            :         &quot;\n&quot;</a>
+<a name="88"><span class="lineNum">      88 </span>            :         &quot;Tab switches Session and All-Time. n and p change the subject.\n&quot;</a>
+<a name="89"><span class="lineNum">      89 </span><span class="lineCov">          2 :         &quot;Left/Right change pages. Up/Down, Page Up/Page Down scroll.&quot;;</span></a>
+<a name="90"><span class="lineNum">      90 </span>            : }</a>
+<a name="91"><span class="lineNum">      91 </span>            : </a>
+<a name="92"><span class="lineNum">      92 </span>            : //----------------------------------------------------------------</a>
+<a name="93"><span class="lineNum">      93 </span>            : </a>
+<a name="94"><span class="lineNum">      94 </span>            : std::string</a>
+<a name="95"><span class="lineNum">      95 </span><span class="lineCov">        450 : HelpText::docsBaseUrl(std::string_view describe)</span></a>
+<a name="96"><span class="lineNum">      96 </span>            : {</a>
+<a name="97"><span class="lineNum">      97 </span><span class="lineCov">        450 :     if (describe.empty() || describe.find('+') != std::string_view::npos)</span></a>
+<a name="98"><span class="lineNum">      98 </span><span class="lineCov">        304 :         return std::string(SiteRoot) + &quot;latest/&quot;;</span></a>
+<a name="99"><span class="lineNum">      99 </span><span class="lineCov">       1192 :     return std::string(SiteRoot) + &quot;v&quot; + std::string(describe) + &quot;/&quot;;</span></a>
+<a name="100"><span class="lineNum">     100 </span>            : }</a>
+<a name="101"><span class="lineNum">     101 </span>            : </a>
+<a name="102"><span class="lineNum">     102 </span>            : //----------------------------------------------------------------</a>
+<a name="103"><span class="lineNum">     103 </span>            : </a>
+<a name="104"><span class="lineNum">     104 </span>            : std::string</a>
+<a name="105"><span class="lineNum">     105 </span><span class="lineCov">          8 : HelpText::userGuide(const std::string&amp; docsBaseUrl)</span></a>
+<a name="106"><span class="lineNum">     106 </span>            : {</a>
+<a name="107"><span class="lineNum">     107 </span>            :     // A long pre-release name can make the direct link wider than the</a>
+<a name="108"><span class="lineNum">     108 </span>            :     // dialog, and a link must stay on one line. Then point at the front</a>
+<a name="109"><span class="lineNum">     109 </span>            :     // page of the docs instead.</a>
+<a name="110"><span class="lineNum">     110 </span><span class="lineCov">         16 :     std::string url = docsBaseUrl + std::string(UserGuidePath);</span></a>
+<a name="111"><span class="lineNum">     111 </span><span class="lineCov">          8 :     std::string how = &quot;Open this address in a web browser:\n&quot;;</span></a>
+<a name="112"><span class="lineNum">     112 </span><span class="lineCov">          8 :     if (static_cast&lt;int&gt;(url.size()) &gt; MaxLineWidth)</span></a>
+<a name="113"><span class="lineNum">     113 </span>            :     {</a>
+<a name="114"><span class="lineNum">     114 </span><span class="lineCov">          3 :         url = docsBaseUrl + std::string(DocsTopPath);</span></a>
+<a name="115"><span class="lineNum">     115 </span><span class="lineCov">          3 :         how = &quot;Open this address in a web browser, then choose User Guide:\n&quot;;</span></a>
+<a name="116"><span class="lineNum">     116 </span>            :     }</a>
+<a name="117"><span class="lineNum">     117 </span>            :     return</a>
+<a name="118"><span class="lineNum">     118 </span>            :         &quot;The User Guide explains the game, the menus, bets, QuickBets, &quot;</a>
+<a name="119"><span class="lineNum">     119 </span>            :         &quot;AutoOdds, Undo, Statistics and configuration, with examples.\n&quot;</a>
 <a name="120"><span class="lineNum">     120 </span><span class="lineCov">          8 :         &quot;\n&quot; +</span></a>
-<a name="121"><span class="lineNum">     121 </span><span class="lineCov">         32 :         std::string(SiteRoot);</span></a>
-<a name="122"><span class="lineNum">     122 </span><span class="lineCov">          8 : }</span></a>
-<a name="123"><span class="lineNum">     123 </span>            : </a>
-<a name="124"><span class="lineNum">     124 </span>            : //----------------------------------------------------------------</a>
-<a name="125"><span class="lineNum">     125 </span>            : </a>
-<a name="126"><span class="lineNum">     126 </span>            : std::string</a>
-<a name="127"><span class="lineNum">     127 </span><span class="lineCov">          5 : HelpText::about(const std::string&amp; versionInfo, const std::string&amp; docsBaseUrl)</span></a>
-<a name="128"><span class="lineNum">     128 </span>            : {</a>
-<a name="129"><span class="lineNum">     129 </span>            :     return</a>
-<a name="130"><span class="lineNum">     130 </span><span class="lineCov">          5 :         versionInfo + &quot;\n&quot;</span></a>
-<a name="131"><span class="lineNum">     131 </span>            :         &quot;\n&quot;</a>
-<a name="132"><span class="lineNum">     132 </span>            :         &quot;A craps game for the Linux terminal.\n&quot;</a>
-<a name="133"><span class="lineNum">     133 </span>            :         &quot;\n&quot;</a>
-<a name="134"><span class="lineNum">     134 </span><span class="lineCov">         10 :         &quot;Documentation:\n&quot; +</span></a>
-<a name="135"><span class="lineNum">     135 </span><span class="lineCov">         25 :         docsBaseUrl + std::string(DocsTopPath) + &quot;\n&quot;</span></a>
-<a name="136"><span class="lineNum">     136 </span>            :         &quot;\n&quot;</a>
-<a name="137"><span class="lineNum">     137 </span>            :         &quot;Run with --version for build information and --help for the\n&quot;</a>
-<a name="138"><span class="lineNum">     138 </span><span class="lineCov">         10 :         &quot;command line options.&quot;;</span></a>
-<a name="139"><span class="lineNum">     139 </span>            : }</a>
-<a name="140"><span class="lineNum">     140 </span>            : </a>
-<a name="141"><span class="lineNum">     141 </span>            : //----------------------------------------------------------------</a>
+<a name="121"><span class="lineNum">     121 </span><span class="lineCov">         16 :         how +</span></a>
+<a name="122"><span class="lineNum">     122 </span><span class="lineCov">         16 :         &quot;\n&quot; +</span></a>
+<a name="123"><span class="lineNum">     123 </span><span class="lineCov">         16 :         url + &quot;\n&quot;</span></a>
+<a name="124"><span class="lineNum">     124 </span>            :         &quot;\n&quot;</a>
+<a name="125"><span class="lineNum">     125 </span>            :         &quot;The documentation of every version is listed at:\n&quot;</a>
+<a name="126"><span class="lineNum">     126 </span><span class="lineCov">          8 :         &quot;\n&quot; +</span></a>
+<a name="127"><span class="lineNum">     127 </span><span class="lineCov">         32 :         std::string(SiteRoot);</span></a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">          8 : }</span></a>
+<a name="129"><span class="lineNum">     129 </span>            : </a>
+<a name="130"><span class="lineNum">     130 </span>            : //----------------------------------------------------------------</a>
+<a name="131"><span class="lineNum">     131 </span>            : </a>
+<a name="132"><span class="lineNum">     132 </span>            : std::string</a>
+<a name="133"><span class="lineNum">     133 </span><span class="lineCov">          5 : HelpText::about(const std::string&amp; versionInfo, const std::string&amp; docsBaseUrl)</span></a>
+<a name="134"><span class="lineNum">     134 </span>            : {</a>
+<a name="135"><span class="lineNum">     135 </span>            :     return</a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">          5 :         versionInfo + &quot;\n&quot;</span></a>
+<a name="137"><span class="lineNum">     137 </span>            :         &quot;\n&quot;</a>
+<a name="138"><span class="lineNum">     138 </span>            :         &quot;A craps game for the Linux terminal.\n&quot;</a>
+<a name="139"><span class="lineNum">     139 </span>            :         &quot;\n&quot;</a>
+<a name="140"><span class="lineNum">     140 </span><span class="lineCov">         10 :         &quot;Documentation:\n&quot; +</span></a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">         25 :         docsBaseUrl + std::string(DocsTopPath) + &quot;\n&quot;</span></a>
+<a name="142"><span class="lineNum">     142 </span>            :         &quot;\n&quot;</a>
+<a name="143"><span class="lineNum">     143 </span>            :         &quot;Run with --version for build information and --help for the\n&quot;</a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineCov">         10 :         &quot;command line options.&quot;;</span></a>
+<a name="145"><span class="lineNum">     145 </span>            : }</a>
+<a name="146"><span class="lineNum">     146 </span>            : </a>
+<a name="147"><span class="lineNum">     147 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

@@ -1,0 +1,5 @@
+<map id="Cui::MakeProgressiveBetOperation" name="Cui::MakeProgressiveBetOperation">
+<area shape="rect" id="Node000001" title="Place a progressive bet." alt="" coords="5,79,253,104"/>
+<area shape="rect" id="Node000002" href="$classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="72,5,187,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,44,132,79,127,79,127,44"/>
+</map>

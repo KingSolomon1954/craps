@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -123,10 +123,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a7add3cd7ab73d18d7139da6356c11e05" id="r_a7add3cd7ab73d18d7139da6356c11e05"><td class="memItemLeft">long&#160;</td><td class="memItemRight"><a class="el" href="#a7add3cd7ab73d18d7139da6356c11e05">sessionNet</a> = 0</td></tr>
 <tr class="memdesc:a7add3cd7ab73d18d7139da6356c11e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Won minus lost this session.  <br /></td></tr>
 <tr class="memitem:a9fc2ce3eff462dfc8ef14d2bc6bc37e8" id="r_a9fc2ce3eff462dfc8ef14d2bc6bc37e8"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a9fc2ce3eff462dfc8ef14d2bc6bc37e8">betsOnTable</a> = 0</td></tr>
+<tr class="memitem:a730bde8c029536cb9d33b8f9ae0f342e" id="r_a730bde8c029536cb9d33b8f9ae0f342e"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a730bde8c029536cb9d33b8f9ae0f342e">cyclesEnded</a> = 0</td></tr>
 <tr class="memitem:a7851bbc709423482ed4cc8fe1ae31956" id="r_a7851bbc709423482ed4cc8fe1ae31956"><td class="memItemLeft">std::vector&lt; <a class="el" href="structCtrl_1_1AutoOdds_1_1Candidate.html">AutoOdds::Candidate</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7851bbc709423482ed4cc8fe1ae31956">candidates</a></td></tr>
 <tr class="memdesc:a7851bbc709423482ed4cc8fe1ae31956"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bets that <a class="el" href="classCtrl_1_1AutoOdds.html" title="One player&#39;s automatic odds settings.">AutoOdds</a> may put odds on.  <br /></td></tr>
 <tr class="memitem:a767ce583fdb164f94f0cae3f9fac1e61" id="r_a767ce583fdb164f94f0cae3f9fac1e61"><td class="memItemLeft">std::function&lt; <a class="el" href="structCraps_1_1BetAmountLimits.html">Craps::BetAmountLimits</a>(<a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84">BetName</a>, unsigned pivot, bool isOdds)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a767ce583fdb164f94f0cae3f9fac1e61">limitsFor</a></td></tr>
 <tr class="memdesc:a767ce583fdb164f94f0cae3f9fac1e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">The table's limits for a bet. Needed to turn units into dollars.  <br /></td></tr>
+<tr class="memitem:a68af13eec7319ac6be990a20dff28cf4" id="r_a68af13eec7319ac6be990a20dff28cf4"><td class="memItemLeft">std::function&lt; <a class="el" href="structCraps_1_1BetAmountLimits.html">Craps::BetAmountLimits</a>(<a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a>, unsigned number)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a68af13eec7319ac6be990a20dff28cf4">progressiveLimitsFor</a></td></tr>
+<tr class="memdesc:a68af13eec7319ac6be990a20dff28cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The wager limits of a progressive bet (kind, number or 0).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Everything the brain may know, copied from the game by the caller. </p>
@@ -172,6 +175,21 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Bets that <a class="el" href="classCtrl_1_1AutoOdds.html" title="One player&#39;s automatic odds settings.">AutoOdds</a> may put odds on. </p>
+
+</div>
+</div>
+<a id="a730bde8c029536cb9d33b8f9ae0f342e" name="a730bde8c029536cb9d33b8f9ae0f342e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a730bde8c029536cb9d33b8f9ae0f342e">&#9670;&#160;</a></span>cyclesEnded</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned Ctrl::BuddyContext::cyclesEnded = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Point cycles the table has finished, counted from some fixed start. Only the difference matters: it times a sit out. </p>
 
 </div>
 </div>
@@ -236,6 +254,22 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>0 on the come out </p>
+
+</div>
+</div>
+<a id="a68af13eec7319ac6be990a20dff28cf4" name="a68af13eec7319ac6be990a20dff28cf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68af13eec7319ac6be990a20dff28cf4">&#9670;&#160;</a></span>progressiveLimitsFor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;<a class="el" href="structCraps_1_1BetAmountLimits.html">Craps::BetAmountLimits</a>(<a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a>, unsigned number)&gt; Ctrl::BuddyContext::progressiveLimitsFor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The wager limits of a progressive bet (kind, number or 0). </p>
 
 </div>
 </div>

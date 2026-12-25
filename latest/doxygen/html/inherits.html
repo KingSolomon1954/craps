@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -210,951 +210,1085 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <area shape="rect" href="structCraps_1_1PointCounts.html" title="A struct to hold stats on point bets." alt="" coords="5,5,151,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_22.png" border="0" usemap="#aCraps_1_1RecordBroken" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_22.png" border="0" usemap="#aCraps_1_1PointRecord" loading="lazy" alt=""/>
+<map name="aCraps_1_1PointRecord" id="aCraps_1_1PointRecord">
+<area shape="rect" href="structCraps_1_1PointRecord.html" title="One finished point cycle." alt="" coords="5,5,151,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_23.png" border="0" usemap="#aCraps_1_1PointRecorder" loading="lazy" alt=""/>
+<map name="aCraps_1_1PointRecorder" id="aCraps_1_1PointRecorder">
+<area shape="rect" href="classCraps_1_1PointRecorder.html" title="A table&#39;s memory of its recent point cycles, newest first." alt="" coords="5,5,164,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_24.png" border="0" usemap="#aCraps_1_1ProgressiveBet" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveBet" id="aCraps_1_1ProgressiveBet">
+<area shape="rect" href="classCraps_1_1ProgressiveBet.html" title="The counting state of one progressive bet." alt="" coords="5,5,171,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_25.png" border="0" usemap="#aCraps_1_1ProgressiveBets" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveBets" id="aCraps_1_1ProgressiveBets">
+<area shape="rect" href="classCraps_1_1ProgressiveBets.html" title="One player&#39;s progressive bets." alt="" coords="5,5,177,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_26.png" border="0" usemap="#aCraps_1_1ProgressiveBets_1_1Placed" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveBets_1_1Placed" id="aCraps_1_1ProgressiveBets_1_1Placed">
+<area shape="rect" href="structCraps_1_1ProgressiveBets_1_1Placed.html" title=" " alt="" coords="5,5,177,45"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_27.png" border="0" usemap="#aCraps_1_1ProgressiveBets_1_1Removed" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveBets_1_1Removed" id="aCraps_1_1ProgressiveBets_1_1Removed">
+<area shape="rect" href="structCraps_1_1ProgressiveBets_1_1Removed.html" title=" " alt="" coords="5,5,177,45"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_28.png" border="0" usemap="#aCraps_1_1ProgressiveEntry" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveEntry" id="aCraps_1_1ProgressiveEntry">
+<area shape="rect" href="structCraps_1_1ProgressiveEntry.html" title="One progressive bet and the wager behind it." alt="" coords="5,5,183,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_29.png" border="0" usemap="#aCraps_1_1ProgressiveLadder" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveLadder" id="aCraps_1_1ProgressiveLadder">
+<area shape="rect" href="classCraps_1_1ProgressiveLadder.html" title="The tiers a progressive bet pays, lowest first." alt="" coords="5,5,192,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_30.png" border="0" usemap="#aCraps_1_1ProgressiveOutcome" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveOutcome" id="aCraps_1_1ProgressiveOutcome">
+<area shape="rect" href="structCraps_1_1ProgressiveOutcome.html" title=" " alt="" coords="5,5,208,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_31.png" border="0" usemap="#aCraps_1_1ProgressiveRoll" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveRoll" id="aCraps_1_1ProgressiveRoll">
+<area shape="rect" href="structCraps_1_1ProgressiveRoll.html" title="One roll of the dice, as a progressive bet needs to see it." alt="" coords="5,5,173,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_32.png" border="0" usemap="#aCraps_1_1ProgressiveRules" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveRules" id="aCraps_1_1ProgressiveRules">
+<area shape="rect" href="structCraps_1_1ProgressiveRules.html" title="The table&#39;s rules for progressive bets." alt="" coords="5,5,184,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_33.png" border="0" usemap="#aCraps_1_1ProgressiveRules_1_1WagerLimit" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveRules_1_1WagerLimit" id="aCraps_1_1ProgressiveRules_1_1WagerLimit">
+<area shape="rect" href="structCraps_1_1ProgressiveRules_1_1WagerLimit.html" title=" " alt="" coords="5,5,184,45"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_34.png" border="0" usemap="#aCraps_1_1ProgressiveSettlement" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveSettlement" id="aCraps_1_1ProgressiveSettlement">
+<area shape="rect" href="structCraps_1_1ProgressiveSettlement.html" title="How a progressive bet ended." alt="" coords="5,5,220,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_35.png" border="0" usemap="#aCraps_1_1ProgressiveStep" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveStep" id="aCraps_1_1ProgressiveStep">
+<area shape="rect" href="structCraps_1_1ProgressiveStep.html" title="What one roll did to a bet." alt="" coords="5,5,177,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_36.png" border="0" usemap="#aCraps_1_1ProgressiveTier" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveTier" id="aCraps_1_1ProgressiveTier">
+<area shape="rect" href="structCraps_1_1ProgressiveTier.html" title=" " alt="" coords="5,5,173,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_37.png" border="0" usemap="#aCraps_1_1ProgressiveTierHit" loading="lazy" alt=""/>
+<map name="aCraps_1_1ProgressiveTierHit" id="aCraps_1_1ProgressiveTierHit">
+<area shape="rect" href="structCraps_1_1ProgressiveTierHit.html" title=" " alt="" coords="5,5,192,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_38.png" border="0" usemap="#aCraps_1_1RecordBroken" loading="lazy" alt=""/>
 <map name="aCraps_1_1RecordBroken" id="aCraps_1_1RecordBroken">
 <area shape="rect" href="structCraps_1_1RecordBroken.html" title="A streak that just beat a record, or ended after doing so." alt="" coords="5,5,163,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_23.png" border="0" usemap="#aCraps_1_1RecordWatch" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_39.png" border="0" usemap="#aCraps_1_1RecordWatch" loading="lazy" alt=""/>
 <map name="aCraps_1_1RecordWatch" id="aCraps_1_1RecordWatch">
 <area shape="rect" href="classCraps_1_1RecordWatch.html" title="Finds streaks that beat the session or all&#45;time record." alt="" coords="5,5,157,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_24.png" border="0" usemap="#aCraps_1_1Repeaters" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_40.png" border="0" usemap="#aCraps_1_1Repeaters" loading="lazy" alt=""/>
 <map name="aCraps_1_1Repeaters" id="aCraps_1_1Repeaters">
 <area shape="rect" href="classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="5,5,139,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_25.png" border="0" usemap="#aCraps_1_1RollStats" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_41.png" border="0" usemap="#aCraps_1_1RollRecord" loading="lazy" alt=""/>
+<map name="aCraps_1_1RollRecord" id="aCraps_1_1RollRecord">
+<area shape="rect" href="structCraps_1_1RollRecord.html" title="One remembered roll." alt="" coords="5,5,143,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_42.png" border="0" usemap="#aCraps_1_1RollRecorder" loading="lazy" alt=""/>
+<map name="aCraps_1_1RollRecorder" id="aCraps_1_1RollRecorder">
+<area shape="rect" href="classCraps_1_1RollRecorder.html" title="A table&#39;s memory of its recent rolls, newest first." alt="" coords="5,5,156,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_43.png" border="0" usemap="#aCraps_1_1RollStats" loading="lazy" alt=""/>
 <map name="aCraps_1_1RollStats" id="aCraps_1_1RollStats">
 <area shape="rect" href="classCraps_1_1RollStats.html" title="Collection of statistics on every roll." alt="" coords="5,5,131,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_26.png" border="0" usemap="#aCraps_1_1SessionHistory" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_44.png" border="0" usemap="#aCraps_1_1SessionHistory" loading="lazy" alt=""/>
 <map name="aCraps_1_1SessionHistory" id="aCraps_1_1SessionHistory">
 <area shape="rect" href="classCraps_1_1SessionHistory.html" title="Capture session summaries in a history file." alt="" coords="5,5,169,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_27.png" border="0" usemap="#aCraps_1_1SessionHistory_1_1NetSession" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_45.png" border="0" usemap="#aCraps_1_1SessionHistory_1_1NetSession" loading="lazy" alt=""/>
 <map name="aCraps_1_1SessionHistory_1_1NetSession" id="aCraps_1_1SessionHistory_1_1NetSession">
 <area shape="rect" href="structCraps_1_1SessionHistory_1_1NetSession.html" title=" " alt="" coords="5,5,169,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_28.png" border="0" usemap="#aCraps_1_1SessionHistory_1_1Summary" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_46.png" border="0" usemap="#aCraps_1_1SessionHistory_1_1Summary" loading="lazy" alt=""/>
 <map name="aCraps_1_1SessionHistory_1_1Summary" id="aCraps_1_1SessionHistory_1_1Summary">
 <area shape="rect" href="structCraps_1_1SessionHistory_1_1Summary.html" title=" " alt="" coords="5,5,169,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_29.png" border="0" usemap="#aCraps_1_1TableConfig" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_47.png" border="0" usemap="#aCraps_1_1TableConfig" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableConfig" id="aCraps_1_1TableConfig">
 <area shape="rect" href="structCraps_1_1TableConfig.html" title="Configuration parameters for CrapsTable at construction time." alt="" coords="5,5,148,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_30.png" border="0" usemap="#aCraps_1_1TableRules" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_48.png" border="0" usemap="#aCraps_1_1TableRules" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules" id="aCraps_1_1TableRules">
 <area shape="rect" href="structCraps_1_1TableRules.html" title="Rules governing wagers, odds, payouts, and commissions." alt="" coords="5,5,143,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_31.png" border="0" usemap="#aCraps_1_1TableRules_1_1AggregateLimit" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_49.png" border="0" usemap="#aCraps_1_1TableRules_1_1AggregateLimit" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules_1_1AggregateLimit" id="aCraps_1_1TableRules_1_1AggregateLimit">
 <area shape="rect" href="structCraps_1_1TableRules_1_1AggregateLimit.html" title=" " alt="" coords="5,5,151,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_32.png" border="0" usemap="#aCraps_1_1TableRules_1_1Commission" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_50.png" border="0" usemap="#aCraps_1_1TableRules_1_1Commission" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules_1_1Commission" id="aCraps_1_1TableRules_1_1Commission">
 <area shape="rect" href="structCraps_1_1TableRules_1_1Commission.html" title=" " alt="" coords="5,5,151,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_33.png" border="0" usemap="#aCraps_1_1TableRules_1_1OddsLimit" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_51.png" border="0" usemap="#aCraps_1_1TableRules_1_1OddsLimit" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules_1_1OddsLimit" id="aCraps_1_1TableRules_1_1OddsLimit">
 <area shape="rect" href="structCraps_1_1TableRules_1_1OddsLimit.html" title=" " alt="" coords="5,5,151,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_34.png" border="0" usemap="#aCraps_1_1TableRules_1_1Payout" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_52.png" border="0" usemap="#aCraps_1_1TableRules_1_1Payout" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules_1_1Payout" id="aCraps_1_1TableRules_1_1Payout">
 <area shape="rect" href="structCraps_1_1TableRules_1_1Payout.html" title=" " alt="" coords="5,5,151,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_35.png" border="0" usemap="#aCraps_1_1TableRules_1_1WagerLimit" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_53.png" border="0" usemap="#aCraps_1_1TableRules_1_1WagerLimit" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableRules_1_1WagerLimit" id="aCraps_1_1TableRules_1_1WagerLimit">
 <area shape="rect" href="structCraps_1_1TableRules_1_1WagerLimit.html" title=" " alt="" coords="5,5,151,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_36.png" border="0" usemap="#aCraps_1_1TableStats" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_54.png" border="0" usemap="#aCraps_1_1TableStats" loading="lazy" alt=""/>
 <map name="aCraps_1_1TableStats" id="aCraps_1_1TableStats">
 <area shape="rect" href="classCraps_1_1TableStats.html" title="Track statistics about rolls and dice." alt="" coords="5,5,140,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_37.png" border="0" usemap="#aCraps_1_1WinLossCounts" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_55.png" border="0" usemap="#aCraps_1_1WinLossCounts" loading="lazy" alt=""/>
 <map name="aCraps_1_1WinLossCounts" id="aCraps_1_1WinLossCounts">
 <area shape="rect" href="structCraps_1_1WinLossCounts.html" title="Number of times a bet type would have won/lost given the rolls seen." alt="" coords="5,5,172,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_38.png" border="0" usemap="#aCtrl_1_1AutoOdds" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_56.png" border="0" usemap="#aCtrl_1_1AutoOdds" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoOdds" id="aCtrl_1_1AutoOdds">
 <area shape="rect" href="classCtrl_1_1AutoOdds.html" title="One player&#39;s automatic odds settings." alt="" coords="5,5,121,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_39.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Candidate" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_57.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Candidate" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoOdds_1_1Candidate" id="aCtrl_1_1AutoOdds_1_1Candidate">
 <area shape="rect" href="structCtrl_1_1AutoOdds_1_1Candidate.html" title=" " alt="" coords="5,5,196,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_40.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Plan" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_58.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Plan" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoOdds_1_1Plan" id="aCtrl_1_1AutoOdds_1_1Plan">
 <area shape="rect" href="structCtrl_1_1AutoOdds_1_1Plan.html" title="What one pass decided." alt="" coords="5,5,157,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_41.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Setting" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_59.png" border="0" usemap="#aCtrl_1_1AutoOdds_1_1Setting" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoOdds_1_1Setting" id="aCtrl_1_1AutoOdds_1_1Setting">
 <area shape="rect" href="structCtrl_1_1AutoOdds_1_1Setting.html" title=" " alt="" coords="5,5,176,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_42.png" border="0" usemap="#aCtrl_1_1AutoRollClock" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_60.png" border="0" usemap="#aCtrl_1_1AutoRollClock" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoRollClock" id="aCtrl_1_1AutoRollClock">
 <area shape="rect" href="classCtrl_1_1AutoRollClock.html" title="The timing rules for a buddy shooter&#39;s roll." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_43.png" border="0" usemap="#aCtrl_1_1AutoRoller" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_61.png" border="0" usemap="#aCtrl_1_1AutoRoller" loading="lazy" alt=""/>
 <map name="aCtrl_1_1AutoRoller" id="aCtrl_1_1AutoRoller">
 <area shape="rect" href="classCtrl_1_1AutoRoller.html" title="Rolls the dice for a buddy shooter after a delay." alt="" coords="5,5,127,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_44.png" border="0" usemap="#aCtrl_1_1BetExecutor" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_62.png" border="0" usemap="#aCtrl_1_1BetExecutor" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BetExecutor" id="aCtrl_1_1BetExecutor">
 <area shape="rect" href="classCtrl_1_1BetExecutor.html" title="Turns a list of bet specs into bets for one player." alt="" coords="5,5,136,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_45.png" border="0" usemap="#aCtrl_1_1BetExecutor_1_1Outcome" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_63.png" border="0" usemap="#aCtrl_1_1BetExecutor_1_1Outcome" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BetExecutor_1_1Outcome" id="aCtrl_1_1BetExecutor_1_1Outcome">
 <area shape="rect" href="structCtrl_1_1BetExecutor_1_1Outcome.html" title=" " alt="" coords="5,5,144,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_46.png" border="0" usemap="#aCtrl_1_1BetExecutor_1_1Result" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_64.png" border="0" usemap="#aCtrl_1_1BetExecutor_1_1Result" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BetExecutor_1_1Result" id="aCtrl_1_1BetExecutor_1_1Result">
 <area shape="rect" href="structCtrl_1_1BetExecutor_1_1Result.html" title=" " alt="" coords="5,5,144,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_47.png" border="0" usemap="#aCtrl_1_1BetPlan" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_65.png" border="0" usemap="#aCtrl_1_1BetPlan" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BetPlan" id="aCtrl_1_1BetPlan">
 <area shape="rect" href="structCtrl_1_1BetPlan.html" title="A named, ordered list of bet specs. A QuickBets entry is a plan." alt="" coords="5,5,108,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_48.png" border="0" usemap="#aCtrl_1_1BetSpec" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_66.png" border="0" usemap="#aCtrl_1_1BetSpec" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BetSpec" id="aCtrl_1_1BetSpec">
 <area shape="rect" href="structCtrl_1_1BetSpec.html" title="One bet to place: a spot and an amount." alt="" coords="5,5,112,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_49.png" border="0" usemap="#aCtrl_1_1BuddyContext" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_67.png" border="0" usemap="#aCtrl_1_1BuddyContext" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BuddyContext" id="aCtrl_1_1BuddyContext">
 <area shape="rect" href="structCtrl_1_1BuddyContext.html" title="Everything the brain may know, copied from the game by the caller." alt="" coords="5,5,151,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_50.png" border="0" usemap="#aCtrl_1_1BuddyDecision" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_68.png" border="0" usemap="#aCtrl_1_1BuddyDecision" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BuddyDecision" id="aCtrl_1_1BuddyDecision">
 <area shape="rect" href="structCtrl_1_1BuddyDecision.html" title="What the brain decided." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_51.png" border="0" usemap="#aCtrl_1_1BuddyRng" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_69.png" border="0" usemap="#aCtrl_1_1BuddyRng" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BuddyRng" id="aCtrl_1_1BuddyRng">
 <area shape="rect" href="classCtrl_1_1BuddyRng.html" title="Random numbers for buddy decisions and roll timing." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_52.png" border="0" usemap="#aCtrl_1_1BuddyRollSettings" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_70.png" border="0" usemap="#aCtrl_1_1BuddyRollSettings" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BuddyRollSettings" id="aCtrl_1_1BuddyRollSettings">
 <area shape="rect" href="structCtrl_1_1BuddyRollSettings.html" title="How buddies roll the dice for themselves." alt="" coords="5,5,177,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_53.png" border="0" usemap="#aCtrl_1_1BuddyRunner" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_71.png" border="0" usemap="#aCtrl_1_1BuddyRunner" loading="lazy" alt=""/>
 <map name="aCtrl_1_1BuddyRunner" id="aCtrl_1_1BuddyRunner">
 <area shape="rect" href="classCtrl_1_1BuddyRunner.html" title="Applies buddy strategies to the live game." alt="" coords="5,5,145,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_54.png" border="0" usemap="#aCtrl_1_1ConfigCommandLine" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_72.png" border="0" usemap="#aCtrl_1_1BuddyState" loading="lazy" alt=""/>
+<map name="aCtrl_1_1BuddyState" id="aCtrl_1_1BuddyState">
+<area shape="rect" href="structCtrl_1_1BuddyState.html" title=" " alt="" coords="5,5,133,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_73.png" border="0" usemap="#aCtrl_1_1ConfigCommandLine" loading="lazy" alt=""/>
 <map name="aCtrl_1_1ConfigCommandLine" id="aCtrl_1_1ConfigCommandLine">
 <area shape="rect" href="classCtrl_1_1ConfigCommandLine.html" title="Process command line arguments." alt="" coords="5,5,193,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_55.png" border="0" usemap="#aCtrl_1_1ConfigDefaults" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_74.png" border="0" usemap="#aCtrl_1_1ConfigDefaults" loading="lazy" alt=""/>
 <map name="aCtrl_1_1ConfigDefaults" id="aCtrl_1_1ConfigDefaults">
 <area shape="rect" href="classCtrl_1_1ConfigDefaults.html" title="Process startup defaults." alt="" coords="5,5,155,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_56.png" border="0" usemap="#aCtrl_1_1ConfigEnv" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_75.png" border="0" usemap="#aCtrl_1_1ConfigEnv" loading="lazy" alt=""/>
 <map name="aCtrl_1_1ConfigEnv" id="aCtrl_1_1ConfigEnv">
 <area shape="rect" href="classCtrl_1_1ConfigEnv.html" title="Process environment vars at startup." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_57.png" border="0" usemap="#aCtrl_1_1ConfigFiles" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_76.png" border="0" usemap="#aCtrl_1_1ConfigFiles" loading="lazy" alt=""/>
 <map name="aCtrl_1_1ConfigFiles" id="aCtrl_1_1ConfigFiles">
 <area shape="rect" href="classCtrl_1_1ConfigFiles.html" title="Process startup configuration files." alt="" coords="5,5,129,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_58.png" border="0" usemap="#aCtrl_1_1ConfigSeed" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_77.png" border="0" usemap="#aCtrl_1_1ConfigSeed" loading="lazy" alt=""/>
 <map name="aCtrl_1_1ConfigSeed" id="aCtrl_1_1ConfigSeed">
 <area shape="rect" href="classCtrl_1_1ConfigSeed.html" title="Populates the user&#39;s directories from the packaged defaults." alt="" coords="5,5,132,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_59.png" border="0" usemap="#aCtrl_1_1CrapsReaders" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_78.png" border="0" usemap="#aCtrl_1_1CrapsReaders" loading="lazy" alt=""/>
 <map name="aCtrl_1_1CrapsReaders" id="aCtrl_1_1CrapsReaders">
 <area shape="rect" href="classCtrl_1_1CrapsReaders.html" title="Retrieves read&#45;only information directly from the model." alt="" coords="5,5,148,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_60.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1FlagBet" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_79.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1FlagBet" loading="lazy" alt=""/>
 <map name="aCtrl_1_1CrapsReaders_1_1FlagBet" id="aCtrl_1_1CrapsReaders_1_1FlagBet">
 <area shape="rect" href="structCtrl_1_1CrapsReaders_1_1FlagBet.html" title=" " alt="" coords="5,5,148,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_61.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1FlagLook" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_80.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1FlagLook" loading="lazy" alt=""/>
 <map name="aCtrl_1_1CrapsReaders_1_1FlagLook" id="aCtrl_1_1CrapsReaders_1_1FlagLook">
 <area shape="rect" href="structCtrl_1_1CrapsReaders_1_1FlagLook.html" title=" " alt="" coords="5,5,148,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_62.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1TableMinMaxRules" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_81.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo" loading="lazy" alt=""/>
+<map name="aCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo" id="aCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo">
+<area shape="rect" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html" title=" " alt="" coords="5,5,159,45"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_82.png" border="0" usemap="#aCtrl_1_1CrapsReaders_1_1TableMinMaxRules" loading="lazy" alt=""/>
 <map name="aCtrl_1_1CrapsReaders_1_1TableMinMaxRules" id="aCtrl_1_1CrapsReaders_1_1TableMinMaxRules">
 <area shape="rect" href="structCtrl_1_1CrapsReaders_1_1TableMinMaxRules.html" title=" " alt="" coords="5,5,157,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_63.png" border="0" usemap="#aCtrl_1_1EventHandler" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_83.png" border="0" usemap="#aCtrl_1_1EventHandler" loading="lazy" alt=""/>
 <map name="aCtrl_1_1EventHandler" id="aCtrl_1_1EventHandler">
 <area shape="rect" href="classCtrl_1_1EventHandler.html" title="Processes GameEvents for lib&#45;controller." alt="" coords="5,5,147,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_64.png" border="0" usemap="#aCtrl_1_1GameEvent" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_84.png" border="0" usemap="#aCtrl_1_1GameEvent" loading="lazy" alt=""/>
 <map name="aCtrl_1_1GameEvent" id="aCtrl_1_1GameEvent">
-<area shape="rect" href="structCtrl_1_1GameEvent.html" title="Base class for all Events." alt="" coords="5,1560,135,1585"/>
-<area shape="rect" href="structCtrl_1_1ReqApplyQuickBets.html" title="Apply a QuickBet." alt="" coords="204,5,385,31"/>
-<area shape="poly" title=" " alt="" coords="69,1546,72,1246,86,766,100,519,119,299,132,208,146,132,162,75,181,40,202,24,205,29,185,44,167,77,151,133,137,209,125,300,105,519,91,766,77,1246,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqAutoRollDue.html" title="The Buddy&#39;s roll timer expired." alt="" coords="215,55,374,80"/>
-<area shape="poly" title=" " alt="" coords="69,1546,73,1254,88,790,101,551,121,340,133,251,147,178,163,123,181,90,196,77,214,69,216,74,199,81,185,93,168,125,152,179,138,252,126,340,107,552,93,790,78,1254,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqEditAutoOdds.html" title="Change the player&#39;s AutoOdds." alt="" coords="211,104,378,129"/>
-<area shape="poly" title=" " alt="" coords="69,1546,73,1263,89,815,103,584,122,380,134,295,148,224,163,172,181,139,194,127,210,120,212,124,197,132,185,142,168,174,153,226,140,296,128,381,108,585,94,815,79,1264,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqEditQuickBets.html" title="Change the player&#39;s QuickBets." alt="" coords="210,153,379,179"/>
-<area shape="poly" title=" " alt="" coords="69,1546,74,1272,90,839,105,617,124,421,136,338,149,271,164,220,181,188,193,177,208,170,211,174,196,182,185,192,169,222,154,272,141,339,129,421,110,618,96,839,79,1272,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqMakeBet.html" title="Player wants to make a bet." alt="" coords="227,203,362,228"/>
-<area shape="poly" title=" " alt="" coords="69,1546,75,1281,92,864,106,651,125,461,150,317,164,268,181,238,202,222,226,214,228,219,204,227,185,241,169,270,155,318,131,462,112,651,97,864,80,1281,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqManagePlayer.html" title="Manager Players at the a table." alt="" coords="209,252,380,277"/>
-<area shape="poly" title=" " alt="" coords="69,1546,76,1290,93,889,108,683,127,502,151,363,165,316,181,287,193,276,208,268,210,273,196,280,185,290,170,318,156,364,132,502,113,684,99,889,81,1290,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqOddsBet.html" title="Make an Odds Bet." alt="" coords="228,301,361,327"/>
-<area shape="poly" title=" " alt="" coords="69,1546,76,1299,95,913,109,716,128,542,152,409,165,364,181,336,202,320,227,312,229,317,204,325,185,340,170,366,157,410,134,543,115,717,100,913,82,1299,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqReadyForRoll.html" title="The View is at rest (animation has finished)." alt="" coords="213,351,377,376"/>
-<area shape="poly" title=" " alt="" coords="69,1546,77,1307,96,938,111,749,130,582,153,455,166,412,181,386,195,374,211,366,214,371,198,378,185,389,171,414,158,457,135,583,116,750,102,938,83,1308,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqRemoveBet.html" title="Take a bet off the table." alt="" coords="217,400,372,425"/>
-<area shape="poly" title=" " alt="" coords="69,1546,78,1316,98,963,113,782,131,623,154,502,166,460,181,435,197,422,216,414,218,419,200,426,185,438,171,463,159,503,136,624,118,783,103,963,83,1317,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqRollDice.html" title="Roll dice." alt="" coords="229,449,361,475"/>
-<area shape="poly" title=" " alt="" coords="70,1546,79,1325,99,987,114,815,133,663,155,548,167,509,181,484,202,468,228,460,229,465,205,473,185,488,172,511,160,549,138,664,120,816,105,987,84,1325,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetAnimationSpeed.html" title="Change speed of dice roll animation." alt="" coords="191,499,398,524"/>
-<area shape="poly" title=" " alt="" coords="70,1546,80,1334,101,1012,116,848,134,704,156,594,168,557,181,534,194,522,198,526,185,537,172,559,161,595,139,705,121,849,106,1012,85,1334,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetBetFlags.html" title="Turn bets off or on." alt="" coords="217,548,373,573"/>
-<area shape="poly" title=" " alt="" coords="70,1546,81,1343,103,1037,118,881,136,744,157,640,168,605,181,583,197,570,215,562,217,567,199,575,185,586,173,607,162,642,141,745,123,882,108,1037,86,1343,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetBuddyFollow.html" title="Set buddies to follow during switch table." alt="" coords="203,597,386,623"/>
-<area shape="poly" title=" " alt="" coords="70,1546,81,1352,104,1061,119,915,137,785,158,687,169,653,181,632,202,617,205,621,185,636,174,655,163,688,142,786,125,915,109,1062,87,1352,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetBuddyRollSettings.html" title="Change Buddy roll settings." alt="" coords="185,647,404,672"/>
-<area shape="poly" title=" " alt="" coords="70,1546,82,1361,106,1086,121,948,139,826,158,733,169,701,181,682,194,670,198,674,185,685,174,703,164,734,144,827,126,948,111,1087,88,1361,76,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetPaused.html" title="Holds or releases a buddy shooter&#39;s countdown timer." alt="" coords="222,696,367,721"/>
-<area shape="poly" title=" " alt="" coords="68,1546,69,1382,73,1264,81,1137,95,1010,115,893,128,841,143,796,161,759,181,731,199,717,221,709,223,714,202,721,185,735,165,762,148,798,133,843,120,894,100,1010,87,1137,79,1265,75,1382,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSetRollHistoryFormat.html" title="Change how the roll history is shown." alt="" coords="186,745,403,771"/>
-<area shape="poly" title=" " alt="" coords="69,1546,71,1390,84,1160,98,1041,118,932,145,842,162,807,181,780,195,769,198,773,185,784,166,809,150,844,123,933,103,1042,90,1161,76,1391,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSwitchPlayer.html" title="The person wants to play as a different player." alt="" coords="213,795,376,820"/>
-<area shape="poly" title=" " alt="" coords="69,1546,73,1399,87,1183,101,1072,121,970,147,887,163,854,181,829,195,818,212,810,214,815,198,822,185,833,167,857,152,889,126,972,107,1073,93,1184,78,1399,74,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqSwitchTable.html" title="Move the user player to another table." alt="" coords="217,844,372,869"/>
-<area shape="poly" title=" " alt="" coords="69,1546,74,1408,90,1207,105,1104,124,1010,149,932,164,902,181,879,197,866,216,858,218,863,200,871,185,883,168,905,154,934,129,1011,110,1105,96,1208,80,1408,74,1547"/>
-<area shape="rect" href="structCtrl_1_1ReqTerminate.html" title="Terminate the program." alt="" coords="223,893,366,919"/>
-<area shape="poly" title=" " alt="" coords="69,1546,76,1416,94,1230,108,1135,127,1048,151,977,165,949,181,928,200,914,222,906,224,911,203,919,185,932,169,952,156,979,132,1050,113,1136,99,1231,81,1416,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqUndoBet.html" title="Undo the last bet." alt="" coords="227,943,362,968"/>
-<area shape="poly" title=" " alt="" coords="70,1546,78,1425,97,1254,111,1167,130,1087,153,1022,166,997,181,977,202,963,226,955,228,960,204,967,185,981,170,1000,157,1024,135,1089,116,1168,102,1255,83,1425,75,1546"/>
-<area shape="rect" href="structCtrl_1_1ReqUserActive.html" title="The person did something at the UI." alt="" coords="220,992,369,1017"/>
-<area shape="poly" title=" " alt="" coords="70,1546,80,1434,100,1278,115,1199,133,1127,155,1067,167,1044,181,1027,199,1014,219,1006,221,1011,201,1018,185,1031,172,1047,159,1070,138,1128,120,1200,105,1279,85,1435,76,1547"/>
-<area shape="rect" href="structCtrl_1_1RspApplyQuickBets.html" title="Answer to ReqApplyQuickBets." alt="" coords="205,1041,385,1067"/>
-<area shape="poly" title=" " alt="" coords="71,1546,82,1443,103,1302,118,1231,136,1166,157,1112,181,1076,203,1061,206,1066,185,1080,161,1115,141,1167,123,1232,109,1303,87,1444,76,1547"/>
-<area shape="rect" href="structCtrl_1_1RspEditAutoOdds.html" title="Answer to ReqEditAutoOdds." alt="" coords="212,1091,377,1116"/>
-<area shape="poly" title=" " alt="" coords="72,1546,84,1452,107,1326,122,1262,139,1205,158,1158,181,1125,210,1108,213,1112,184,1129,163,1160,144,1207,127,1264,112,1327,90,1453,77,1547"/>
-<area shape="rect" href="structCtrl_1_1RspEditQuickBets.html" title="Answer to ReqEditQuickBets." alt="" coords="211,1140,379,1165"/>
-<area shape="poly" title=" " alt="" coords="68,1546,69,1472,83,1372,97,1319,117,1266,145,1217,181,1175,209,1158,212,1162,184,1179,149,1220,122,1268,102,1320,88,1373,75,1473,73,1546"/>
-<area shape="rect" href="structCtrl_1_1RspMakeBet.html" title="Answer to ReqMakeBet." alt="" coords="227,1189,362,1215"/>
-<area shape="poly" title=" " alt="" coords="69,1546,73,1481,89,1394,103,1347,123,1302,148,1260,181,1224,202,1210,226,1202,228,1207,205,1215,184,1228,153,1264,128,1305,108,1349,94,1395,79,1482,74,1547"/>
-<area shape="rect" href="structCtrl_1_1RspManagePlayer.html" title="Answer to ReqManagePlayer." alt="" coords="209,1239,380,1264"/>
-<area shape="poly" title=" " alt="" coords="70,1545,78,1488,96,1415,110,1376,129,1338,152,1304,181,1273,208,1258,211,1262,184,1277,156,1307,134,1341,115,1378,101,1416,83,1489,76,1546"/>
-<area shape="rect" href="structCtrl_1_1RspOddsBet.html" title="Answer to Make an Odds Bet." alt="" coords="229,1288,361,1313"/>
-<area shape="poly" title=" " alt="" coords="73,1546,83,1497,103,1437,135,1375,156,1347,181,1323,203,1309,228,1302,229,1307,205,1314,184,1327,160,1350,139,1378,108,1439,88,1499,78,1547"/>
-<area shape="rect" href="structCtrl_1_1RspRemoveBet.html" title="Answer to ReqRemoveBet." alt="" coords="218,1337,371,1363"/>
-<area shape="poly" title=" " alt="" coords="76,1546,89,1507,111,1459,141,1412,160,1390,181,1372,216,1355,219,1360,184,1376,164,1394,145,1415,115,1462,94,1509,81,1548"/>
-<area shape="rect" href="structCtrl_1_1RspSetBetFlags.html" title="Answer to ReqSetBetFlags." alt="" coords="217,1387,372,1412"/>
-<area shape="poly" title=" " alt="" coords="81,1546,119,1483,147,1449,181,1421,216,1406,218,1411,184,1426,151,1453,123,1486,85,1549"/>
-<area shape="rect" href="structCtrl_1_1RspSwitchPlayer.html" title="Answer to ReqSwitchPlayer." alt="" coords="214,1436,375,1461"/>
-<area shape="poly" title=" " alt="" coords="88,1548,128,1508,154,1487,181,1470,213,1458,215,1463,184,1475,157,1492,132,1512,92,1552"/>
-<area shape="rect" href="structCtrl_1_1RspSwitchTable.html" title="Answer to ReqSwitchTable." alt="" coords="217,1485,372,1511"/>
-<area shape="poly" title=" " alt="" coords="107,1551,182,1519,223,1508,224,1513,184,1525,109,1556"/>
-<area shape="rect" href="structCtrl_1_1RspUndoBet.html" title="Answer to ReqUndoBet." alt="" coords="228,1535,361,1560"/>
-<area shape="poly" title=" " alt="" coords="148,1561,227,1552,228,1557,149,1567"/>
-<area shape="rect" href="structCtrl_1_1UslAutoOddsApplied.html" title="Auto Odds have been applied." alt="" coords="201,1584,388,1609"/>
-<area shape="poly" title=" " alt="" coords="149,1578,201,1584,201,1589,148,1584"/>
-<area shape="rect" href="structCtrl_1_1UslAutoRollTimer.html" title="Countdown timer for buddy rolls." alt="" coords="211,1633,378,1659"/>
-<area shape="poly" title=" " alt="" coords="111,1589,184,1618,229,1631,228,1636,182,1623,109,1594"/>
-<area shape="rect" href="structCtrl_1_1UslBetChanged.html" title="A bet has changed on the Table." alt="" coords="218,1683,371,1708"/>
-<area shape="poly" title=" " alt="" coords="93,1594,133,1632,157,1651,184,1668,219,1681,217,1686,181,1672,154,1656,129,1636,89,1598"/>
-<area shape="rect" href="structCtrl_1_1UslBetMade.html" title="A bet has been accepted on the Table." alt="" coords="229,1732,361,1757"/>
-<area shape="poly" title=" " alt="" coords="86,1596,124,1658,152,1690,184,1717,206,1728,229,1735,227,1740,204,1733,181,1722,148,1694,120,1661,81,1599"/>
-<area shape="rect" href="structCtrl_1_1UslBetRemoved.html" title="A bet has been removed from the Table." alt="" coords="215,1781,374,1807"/>
-<area shape="poly" title=" " alt="" coords="81,1598,95,1636,116,1682,146,1728,184,1766,216,1782,214,1787,181,1771,142,1731,111,1685,90,1638,76,1600"/>
-<area shape="rect" href="structCtrl_1_1UslBetResolved.html" title="A single bet has been resolved." alt="" coords="217,1831,373,1856"/>
-<area shape="poly" title=" " alt="" coords="78,1599,89,1646,109,1705,140,1766,160,1793,184,1816,218,1833,215,1838,181,1820,156,1796,135,1768,104,1707,84,1648,73,1600"/>
-<area shape="rect" href="structCtrl_1_1UslBettingClosed.html" title="The Table is now closed for betting." alt="" coords="212,1880,377,1905"/>
-<area shape="poly" title=" " alt="" coords="76,1599,84,1655,102,1727,116,1765,134,1802,157,1836,184,1865,213,1881,210,1886,181,1869,153,1839,129,1805,111,1767,97,1729,79,1656,71,1600"/>
-<area shape="rect" href="structCtrl_1_1UslBettingOpened.html" title="The Table is now open for betting." alt="" coords="209,1929,380,1955"/>
-<area shape="poly" title=" " alt="" coords="74,1599,79,1663,95,1749,109,1794,128,1838,153,1879,184,1915,210,1930,208,1935,181,1919,149,1882,123,1841,104,1796,90,1750,74,1664,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslDiceNewValue.html" title="There is a new dice value." alt="" coords="211,1979,379,2004"/>
-<area shape="poly" title=" " alt="" coords="73,1599,75,1672,89,1770,102,1823,122,1875,149,1923,184,1964,212,1981,209,1985,181,1968,145,1926,118,1877,97,1825,83,1771,70,1672,68,1599"/>
-<area shape="rect" href="structCtrl_1_1UslDiceThrowStart.html" title="Dice have started rolling." alt="" coords="207,2028,382,2053"/>
-<area shape="poly" title=" " alt="" coords="77,1599,90,1692,112,1817,127,1879,144,1936,163,1983,185,2013,208,2029,205,2033,181,2017,159,1985,139,1938,122,1881,107,1818,84,1692,72,1599"/>
-<area shape="rect" href="structCtrl_1_1UslGameMessage.html" title="Something worth telling the player." alt="" coords="209,2077,380,2103"/>
-<area shape="poly" title=" " alt="" coords="76,1599,88,1701,109,1841,124,1911,141,1976,161,2028,185,2063,210,2079,207,2084,181,2067,157,2030,136,1977,118,1913,104,1842,82,1701,71,1599"/>
-<area shape="rect" href="structCtrl_1_1UslNewShooter.html" title="Dice have moved to the next shooter." alt="" coords="218,2127,371,2152"/>
-<area shape="poly" title=" " alt="" coords="76,1599,85,1710,106,1865,120,1943,138,2015,160,2073,185,2112,200,2124,219,2132,217,2137,198,2128,181,2116,155,2076,133,2016,115,1944,100,1865,80,1710,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPassLineWinner.html" title="Pass line winner." alt="" coords="207,2176,383,2201"/>
-<area shape="poly" title=" " alt="" coords="75,1599,84,1719,102,1889,117,1975,135,2054,158,2119,171,2143,185,2161,208,2177,205,2182,181,2165,166,2146,153,2121,130,2056,112,1976,97,1890,78,1720,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerBalanceChanged.html" title="Balance for Player has changed." alt="" coords="183,2225,407,2251"/>
-<area shape="poly" title=" " alt="" coords="75,1599,82,1728,99,1913,114,2007,132,2093,156,2164,170,2191,185,2211,201,2223,197,2227,181,2215,165,2193,151,2166,127,2095,108,2008,94,1913,76,1729,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerBetsChanged.html" title="Bets for Player has changed." alt="" coords="194,2275,395,2300"/>
-<area shape="poly" title=" " alt="" coords="74,1599,80,1738,96,1937,110,2039,129,2132,154,2209,169,2238,185,2260,200,2272,197,2277,181,2264,164,2241,149,2211,124,2134,105,2040,91,1937,75,1738,69,1600"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerJoinedTable.html" title="New Player has joined the table." alt="" coords="200,2324,389,2349"/>
-<area shape="poly" title=" " alt="" coords="74,1599,78,1746,93,1960,107,2070,126,2171,152,2254,167,2286,185,2309,201,2322,198,2327,181,2313,163,2288,147,2256,121,2173,102,2071,88,1960,73,1746,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerLastRollStatsChanged.html" title="Last roll stats for Player have changed." alt="" coords="195,2374,395,2414"/>
-<area shape="poly" title=" " alt="" coords="74,1599,78,1754,92,1982,106,2100,125,2209,151,2298,167,2333,185,2359,200,2372,196,2376,181,2362,162,2335,146,2300,120,2210,101,2101,87,1982,72,1754,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerLeftTable.html" title="Player has left the table." alt="" coords="208,2439,381,2464"/>
-<area shape="poly" title=" " alt="" coords="74,1599,74,1766,78,1885,86,2015,100,2144,120,2262,133,2314,148,2359,165,2396,185,2424,209,2441,206,2445,181,2428,160,2399,143,2361,127,2315,114,2263,94,2144,81,2015,73,1886,69,1766,68,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerRenamed.html" title="Player&#39;s name has changed." alt="" coords="206,2488,383,2513"/>
-<area shape="poly" title=" " alt="" coords="75,1599,88,1786,111,2065,126,2206,144,2330,163,2424,174,2455,185,2474,208,2490,204,2494,181,2477,169,2457,158,2425,139,2331,121,2206,105,2065,82,1787,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPlayerSessionStatsChanged.html" title="Player stats have changed for this session." alt="" coords="195,2538,394,2578"/>
-<area shape="poly" title=" " alt="" coords="75,1599,87,1795,110,2089,126,2238,143,2369,163,2469,174,2503,185,2523,199,2536,196,2540,181,2526,169,2505,158,2471,138,2370,120,2238,105,2089,82,1795,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslPointEstablished.html" title="A point has been established." alt="" coords="203,2603,386,2628"/>
-<area shape="poly" title=" " alt="" coords="75,1599,85,1807,107,2123,122,2283,140,2424,161,2531,173,2567,185,2588,205,2603,202,2607,181,2592,168,2569,156,2532,135,2425,117,2283,102,2123,80,1807,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslRecordBroken.html" title="A streak beat the session or all&#45;time record." alt="" coords="213,2652,377,2677"/>
-<area shape="poly" title=" " alt="" coords="75,1599,85,1816,106,2147,121,2316,139,2464,160,2577,172,2615,185,2638,198,2649,214,2656,211,2661,195,2653,181,2641,167,2617,155,2579,134,2465,115,2316,100,2148,79,1816,70,1599"/>
-<area shape="rect" href="structCtrl_1_1UslResolveBetsEnd.html" title="The Table has finished adjudicating bets." alt="" coords="205,2701,384,2727"/>
-<area shape="poly" title=" " alt="" coords="75,1599,84,1825,104,2172,119,2349,137,2505,159,2624,172,2663,185,2687,207,2703,204,2707,181,2690,167,2665,154,2625,132,2506,114,2349,99,2173,78,1825,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslResolveBetsStart.html" title="The Table has started adjudicating bets." alt="" coords="201,2751,388,2776"/>
-<area shape="poly" title=" " alt="" coords="75,1599,83,1834,103,2197,117,2382,136,2546,158,2670,171,2711,185,2736,203,2750,199,2754,181,2740,166,2713,153,2671,131,2546,112,2383,97,2197,78,1834,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslRollHistoryFormatChanged.html" title="The roll history format has changed." alt="" coords="199,2801,391,2841"/>
-<area shape="poly" title=" " alt="" coords="75,1599,83,1842,103,2221,117,2414,136,2585,158,2715,171,2759,185,2786,200,2799,196,2803,181,2789,166,2761,153,2716,131,2586,112,2414,97,2221,78,1843,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslSevenOut.html" title="Seven out." alt="" coords="226,2865,363,2891"/>
-<area shape="poly" title=" " alt="" coords="74,1599,81,1854,99,2254,114,2459,132,2639,156,2777,170,2823,185,2851,204,2865,227,2874,225,2879,201,2870,181,2854,165,2825,151,2778,127,2640,108,2459,94,2254,76,1855,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslTableBalanceChanged.html" title="Amount of money on the Table has changed." alt="" coords="186,2915,403,2940"/>
-<area shape="poly" title=" " alt="" coords="74,1599,80,1864,98,2279,112,2492,131,2680,155,2823,169,2872,185,2900,200,2913,196,2917,181,2904,164,2874,150,2825,126,2681,107,2492,92,2280,75,1864,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslTableBetsChanged.html" title="Number of bets on the Table have changed." alt="" coords="197,2964,392,2989"/>
-<area shape="poly" title=" " alt="" coords="74,1599,80,1873,96,2304,110,2525,130,2721,154,2870,169,2920,185,2950,200,2962,196,2966,181,2953,164,2922,149,2871,124,2721,105,2525,91,2304,74,1873,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslTableLastRollStatsChanged.html" title="Table stats for Last Roll have changed." alt="" coords="198,3014,391,3054"/>
-<area shape="poly" title=" " alt="" coords="74,1599,80,1880,96,2327,111,2556,130,2759,154,2915,169,2967,185,2999,199,3012,196,3016,181,3002,164,2969,149,2916,124,2760,105,2556,91,2327,74,1880,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslTableSessionStatsChanged.html" title="Table stats have changed." alt="" coords="199,3078,390,3118"/>
-<area shape="poly" title=" " alt="" coords="74,1600,79,1893,94,2360,108,2600,128,2814,139,2903,153,2976,168,3031,185,3064,201,3078,197,3082,181,3068,163,3033,148,2977,134,2904,122,2814,103,2601,89,2361,73,1893,69,1600"/>
-<area shape="rect" href="structCtrl_1_1UslTableSwitched.html" title="The table changed." alt="" coords="211,3143,378,3168"/>
-<area shape="poly" title=" " alt="" coords="74,1599,77,1903,91,2392,105,2644,124,2867,137,2960,151,3037,167,3094,185,3128,197,3139,212,3147,210,3151,194,3144,181,3132,162,3096,146,3038,131,2961,119,2867,99,2644,86,2392,72,1903,69,1599"/>
-<area shape="rect" href="structCtrl_1_1UslUserPlayerSwitched.html" title="The user player changed." alt="" coords="193,3192,397,3217"/>
-<area shape="poly" title=" " alt="" coords="74,1599,76,1912,90,2417,103,2677,123,2907,135,3004,150,3083,166,3142,185,3178,199,3190,196,3194,181,3181,161,3144,145,3084,130,3005,117,2908,98,2677,84,2417,71,1913,69,1599"/>
+<area shape="rect" href="structCtrl_1_1GameEvent.html" title="Base class for all Events." alt="" coords="5,1659,135,1684"/>
+<area shape="rect" href="structCtrl_1_1ReqApplyQuickBets.html" title="Apply a QuickBet." alt="" coords="207,5,389,31"/>
+<area shape="poly" title=" " alt="" coords="69,1645,70,1328,83,816,96,552,116,317,129,219,144,138,161,78,181,40,205,23,208,27,185,44,166,80,149,139,134,220,122,318,102,552,88,816,76,1328,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqAutoRollDue.html" title="The Buddy&#39;s roll timer expired." alt="" coords="219,55,377,80"/>
+<area shape="poly" title=" " alt="" coords="69,1645,71,1336,84,839,98,584,118,357,130,263,145,184,161,126,181,90,198,76,217,68,219,72,200,80,185,93,166,128,150,186,136,263,123,358,103,584,90,840,76,1336,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqEditAutoOdds.html" title="Change the player&#39;s AutoOdds." alt="" coords="215,104,381,129"/>
+<area shape="poly" title=" " alt="" coords="69,1645,72,1345,86,864,100,617,119,398,132,306,146,231,162,174,181,139,196,126,213,118,215,123,199,131,185,142,167,176,151,232,137,307,125,399,105,618,91,864,77,1345,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqEditQuickBets.html" title="Change the player&#39;s QuickBets." alt="" coords="213,153,383,179"/>
+<area shape="poly" title=" " alt="" coords="69,1644,73,1353,87,888,101,650,121,438,133,350,147,277,163,222,181,188,195,176,212,168,214,173,198,180,185,192,167,224,152,278,138,351,126,439,107,650,93,888,78,1353,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqMakeBet.html" title="Player wants to make a bet." alt="" coords="231,203,365,228"/>
+<area shape="poly" title=" " alt="" coords="69,1645,73,1362,89,913,103,683,122,479,134,393,148,323,163,270,181,238,203,221,229,213,231,218,205,226,185,241,168,272,153,324,139,394,127,479,108,683,94,914,79,1362,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqMakeProgressiveBet.html" title="Player wants to place a progressive bet." alt="" coords="193,252,403,277"/>
+<area shape="poly" title=" " alt="" coords="69,1645,74,1370,90,937,105,716,124,519,135,437,149,369,164,318,181,287,194,275,198,279,185,290,169,320,154,370,141,438,129,520,110,716,96,938,79,1370,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqManagePlayer.html" title="Manager Players at the a table." alt="" coords="213,301,383,327"/>
+<area shape="poly" title=" " alt="" coords="69,1645,75,1380,92,963,106,749,125,560,150,415,164,366,181,336,195,324,211,316,214,321,198,329,185,340,169,369,155,417,130,560,111,749,97,963,80,1380,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqOddsBet.html" title="Make an Odds Bet." alt="" coords="231,351,365,376"/>
+<area shape="poly" title=" " alt="" coords="69,1645,76,1388,93,987,108,782,127,600,151,462,165,415,181,386,203,369,230,361,232,366,206,374,185,389,170,417,156,463,132,601,113,782,99,987,81,1389,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqReadyForRoll.html" title="The View is at rest (animation has finished)." alt="" coords="216,400,380,425"/>
+<area shape="poly" title=" " alt="" coords="69,1645,76,1397,95,1012,109,815,128,641,152,508,165,463,181,435,196,422,214,414,217,419,199,427,185,438,170,465,157,509,133,641,115,815,100,1012,82,1397,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqRemoveBet.html" title="Take a bet off the table." alt="" coords="221,449,375,475"/>
+<area shape="poly" title=" " alt="" coords="69,1645,77,1406,96,1036,111,848,130,681,153,554,166,511,181,484,198,470,219,462,221,467,201,475,185,488,171,513,158,555,135,682,116,848,102,1037,82,1406,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqRemoveProgressiveBet.html" title="Player takes a progressive bet off the table." alt="" coords="183,499,413,524"/>
+<area shape="poly" title=" " alt="" coords="69,1645,78,1415,98,1061,113,881,131,722,154,600,166,559,181,534,194,522,198,526,185,537,171,561,159,602,136,722,118,881,103,1062,83,1415,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqRollDice.html" title="Roll dice." alt="" coords="232,548,364,573"/>
+<area shape="poly" title=" " alt="" coords="70,1645,79,1423,99,1085,114,914,133,762,155,646,167,607,181,583,204,566,231,558,232,563,206,571,185,586,172,609,160,648,138,763,120,914,105,1086,84,1424,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetAnimationSpeed.html" title="Change speed of dice roll animation." alt="" coords="195,597,401,623"/>
+<area shape="poly" title=" " alt="" coords="70,1645,80,1433,101,1111,116,947,134,803,155,693,168,655,181,632,194,621,198,625,185,636,172,657,161,694,139,803,121,948,106,1111,85,1433,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetBetFlags.html" title="Turn bets off or on." alt="" coords="220,647,376,672"/>
+<area shape="poly" title=" " alt="" coords="70,1645,81,1442,102,1135,118,980,136,843,156,739,168,703,181,682,198,668,219,660,221,664,201,672,185,685,173,706,162,740,141,844,123,981,108,1136,86,1442,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetBuddyFollow.html" title="Set buddies to follow during switch table." alt="" coords="207,696,389,721"/>
+<area shape="poly" title=" " alt="" coords="70,1645,81,1450,104,1160,119,1013,137,884,157,785,169,752,181,731,205,714,208,718,185,734,173,754,163,787,142,884,125,1014,109,1160,87,1451,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetBuddyRollSettings.html" title="Change Buddy roll settings." alt="" coords="189,745,407,771"/>
+<area shape="poly" title=" " alt="" coords="70,1645,82,1460,106,1185,121,1046,139,924,158,831,169,800,181,780,194,769,198,773,185,784,174,802,164,833,144,925,126,1047,111,1185,88,1460,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetPaused.html" title="Holds or releases a buddy shooter&#39;s countdown timer." alt="" coords="225,795,371,820"/>
+<area shape="poly" title=" " alt="" coords="68,1645,69,1481,73,1363,81,1235,95,1108,115,991,128,940,143,895,160,858,181,829,201,815,224,806,226,811,203,819,185,833,165,861,148,897,133,941,120,992,100,1109,86,1236,78,1363,74,1481,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSetRollHistoryFormat.html" title="Change how the roll history is shown." alt="" coords="189,844,407,869"/>
+<area shape="poly" title=" " alt="" coords="68,1645,71,1489,84,1259,98,1139,118,1030,145,940,162,905,181,879,195,867,198,871,185,883,166,908,150,942,123,1031,103,1140,89,1259,76,1489,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSwitchPlayer.html" title="The person wants to play as a different player." alt="" coords="217,893,379,919"/>
+<area shape="poly" title=" " alt="" coords="69,1645,72,1497,87,1282,101,1171,121,1069,147,985,163,953,181,928,197,916,216,908,218,912,200,920,185,932,167,956,152,987,126,1070,106,1172,93,1282,78,1498,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqSwitchTable.html" title="Move the user player to another table." alt="" coords="221,943,375,968"/>
+<area shape="poly" title=" " alt="" coords="69,1645,74,1506,90,1306,104,1203,124,1108,149,1030,164,1000,181,977,199,964,219,956,221,961,201,969,185,981,168,1003,154,1032,129,1109,110,1203,96,1306,80,1507,74,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqTerminate.html" title="Terminate the program." alt="" coords="227,992,369,1017"/>
+<area shape="poly" title=" " alt="" coords="69,1644,76,1514,93,1329,108,1234,127,1147,151,1076,165,1048,181,1027,201,1012,225,1004,227,1009,204,1017,185,1031,169,1051,156,1078,132,1148,113,1235,99,1330,81,1515,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqUndoBet.html" title="Undo the last bet." alt="" coords="231,1041,365,1067"/>
+<area shape="poly" title=" " alt="" coords="70,1644,78,1523,97,1353,111,1265,130,1186,153,1121,166,1095,181,1076,204,1061,230,1052,231,1057,206,1065,184,1080,170,1098,157,1123,135,1187,116,1266,102,1353,83,1524,75,1645"/>
+<area shape="rect" href="structCtrl_1_1ReqUserActive.html" title="The person did something at the UI." alt="" coords="223,1091,373,1116"/>
+<area shape="poly" title=" " alt="" coords="70,1645,80,1533,100,1377,114,1297,133,1225,154,1166,167,1143,181,1125,200,1112,222,1104,224,1109,202,1116,185,1129,171,1146,159,1168,138,1227,120,1299,105,1378,85,1533,76,1645"/>
+<area shape="rect" href="structCtrl_1_1RspApplyQuickBets.html" title="Answer to ReqApplyQuickBets." alt="" coords="208,1140,388,1165"/>
+<area shape="poly" title=" " alt="" coords="71,1645,82,1542,103,1401,118,1329,136,1264,156,1211,181,1175,206,1158,209,1163,185,1179,161,1213,141,1266,123,1330,108,1402,87,1542,76,1645"/>
+<area shape="rect" href="structCtrl_1_1RspEditAutoOdds.html" title="Answer to ReqEditAutoOdds." alt="" coords="215,1189,381,1215"/>
+<area shape="poly" title=" " alt="" coords="72,1644,84,1551,107,1425,121,1361,139,1303,158,1256,181,1224,196,1213,214,1205,216,1210,199,1217,185,1228,163,1259,144,1305,127,1362,112,1426,90,1552,77,1645"/>
+<area shape="rect" href="structCtrl_1_1RspEditQuickBets.html" title="Answer to ReqEditQuickBets." alt="" coords="214,1239,382,1264"/>
+<area shape="poly" title=" " alt="" coords="72,1645,87,1561,110,1449,142,1343,160,1301,181,1273,196,1263,212,1255,215,1260,198,1267,185,1277,165,1304,147,1345,115,1450,92,1562,78,1646"/>
+<area shape="rect" href="structCtrl_1_1RspMakeBet.html" title="Answer to ReqMakeBet." alt="" coords="231,1288,365,1313"/>
+<area shape="poly" title=" " alt="" coords="69,1645,73,1579,89,1492,103,1446,123,1401,148,1359,181,1323,204,1308,230,1300,231,1305,206,1313,184,1327,153,1362,127,1403,108,1448,94,1494,79,1580,74,1645"/>
+<area shape="rect" href="structCtrl_1_1RspMakeProgressiveBet.html" title="Answer to ReqMakeProgressiveBet." alt="" coords="193,1337,403,1363"/>
+<area shape="poly" title=" " alt="" coords="70,1645,78,1587,96,1514,110,1475,129,1437,152,1402,181,1372,198,1360,201,1365,184,1376,156,1406,133,1440,115,1477,101,1515,83,1588,76,1645"/>
+<area shape="rect" href="structCtrl_1_1RspManagePlayer.html" title="Answer to ReqManagePlayer." alt="" coords="213,1387,383,1412"/>
+<area shape="poly" title=" " alt="" coords="73,1644,83,1596,103,1535,135,1474,156,1445,181,1421,211,1405,213,1410,184,1425,160,1449,139,1476,108,1537,88,1597,78,1645"/>
+<area shape="rect" href="structCtrl_1_1RspOddsBet.html" title="Answer to Make an Odds Bet." alt="" coords="232,1436,364,1461"/>
+<area shape="poly" title=" " alt="" coords="76,1644,89,1605,111,1558,141,1510,160,1489,181,1470,205,1458,231,1450,232,1455,207,1463,184,1475,163,1493,145,1514,115,1561,94,1607,81,1646"/>
+<area shape="rect" href="structCtrl_1_1RspRemoveBet.html" title="Answer to ReqRemoveBet." alt="" coords="221,1485,375,1511"/>
+<area shape="poly" title=" " alt="" coords="81,1645,119,1581,147,1548,181,1520,220,1503,222,1508,184,1524,151,1551,123,1584,85,1647"/>
+<area shape="rect" href="structCtrl_1_1RspRemoveProgressiveBet.html" title="Answer to ReqRemoveProgressiveBet." alt="" coords="183,1535,413,1560"/>
+<area shape="poly" title=" " alt="" coords="88,1646,128,1606,154,1586,181,1569,211,1558,213,1563,184,1574,157,1590,132,1610,92,1650"/>
+<area shape="rect" href="structCtrl_1_1RspSetBetFlags.html" title="Answer to ReqSetBetFlags." alt="" coords="221,1584,375,1609"/>
+<area shape="poly" title=" " alt="" coords="107,1650,182,1618,224,1607,225,1612,184,1623,109,1655"/>
+<area shape="rect" href="structCtrl_1_1RspSwitchPlayer.html" title="Answer to ReqSwitchPlayer." alt="" coords="217,1633,379,1659"/>
+<area shape="poly" title=" " alt="" coords="148,1660,217,1652,218,1658,149,1665"/>
+<area shape="rect" href="structCtrl_1_1RspSwitchTable.html" title="Answer to ReqSwitchTable." alt="" coords="221,1683,375,1708"/>
+<area shape="poly" title=" " alt="" coords="148,1677,221,1685,220,1690,148,1682"/>
+<area shape="rect" href="structCtrl_1_1RspUndoBet.html" title="Answer to ReqUndoBet." alt="" coords="231,1732,365,1757"/>
+<area shape="poly" title=" " alt="" coords="111,1688,184,1717,232,1730,230,1735,182,1722,109,1692"/>
+<area shape="rect" href="structCtrl_1_1UslAutoOddsApplied.html" title="Auto Odds have been applied." alt="" coords="205,1781,391,1807"/>
+<area shape="poly" title=" " alt="" coords="93,1692,132,1731,157,1750,184,1766,216,1779,214,1784,181,1771,154,1754,129,1735,89,1696"/>
+<area shape="rect" href="structCtrl_1_1UslAutoRollTimer.html" title="Countdown timer for buddy rolls." alt="" coords="215,1831,381,1856"/>
+<area shape="poly" title=" " alt="" coords="86,1695,124,1757,151,1789,184,1816,215,1830,213,1835,181,1820,148,1793,120,1760,81,1698"/>
+<area shape="rect" href="structCtrl_1_1UslBetChanged.html" title="A bet has changed on the Table." alt="" coords="221,1880,375,1905"/>
+<area shape="poly" title=" " alt="" coords="81,1697,95,1735,116,1781,146,1827,184,1865,202,1876,222,1883,220,1888,200,1880,181,1869,141,1830,111,1783,90,1737,76,1698"/>
+<area shape="rect" href="structCtrl_1_1UslBetMade.html" title="A bet has been accepted on the Table." alt="" coords="232,1929,364,1955"/>
+<area shape="poly" title=" " alt="" coords="78,1698,89,1745,109,1804,140,1864,160,1891,184,1915,207,1928,232,1936,231,1941,205,1933,181,1919,156,1895,135,1867,104,1806,84,1747,73,1699"/>
+<area shape="rect" href="structCtrl_1_1UslBetRemoved.html" title="A bet has been removed from the Table." alt="" coords="219,1979,377,2004"/>
+<area shape="poly" title=" " alt="" coords="76,1698,84,1754,102,1826,116,1864,134,1901,157,1935,184,1964,201,1975,219,1982,217,1987,198,1979,181,1968,152,1938,129,1904,111,1866,97,1828,78,1755,71,1698"/>
+<area shape="rect" href="structCtrl_1_1UslBetResolved.html" title="A single bet has been resolved." alt="" coords="220,2028,376,2053"/>
+<area shape="poly" title=" " alt="" coords="74,1698,79,1762,95,1848,109,1893,128,1937,153,1978,184,2013,201,2025,221,2032,219,2037,199,2030,181,2017,149,1981,123,1940,104,1895,90,1849,74,1763,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslBettingClosed.html" title="The Table is now closed for betting." alt="" coords="215,2077,381,2103"/>
+<area shape="poly" title=" " alt="" coords="73,1698,75,1770,88,1869,102,1922,122,1974,149,2021,184,2063,199,2073,216,2081,214,2086,197,2078,181,2067,145,2024,117,1976,97,1924,83,1870,70,1771,68,1698"/>
+<area shape="rect" href="structCtrl_1_1UslBettingOpened.html" title="The Table is now open for betting." alt="" coords="213,2127,383,2152"/>
+<area shape="poly" title=" " alt="" coords="77,1697,90,1790,112,1915,127,1978,144,2035,163,2081,184,2112,214,2130,211,2134,181,2116,159,2084,139,2037,122,1980,107,1916,84,1791,72,1698"/>
+<area shape="rect" href="structCtrl_1_1UslDiceNewValue.html" title="There is a new dice value." alt="" coords="214,2176,382,2201"/>
+<area shape="poly" title=" " alt="" coords="76,1697,87,1799,109,1939,123,2010,141,2074,161,2127,185,2162,198,2172,215,2180,213,2184,196,2177,181,2165,157,2129,136,2076,118,2011,103,1940,82,1800,71,1698"/>
+<area shape="rect" href="structCtrl_1_1UslDiceThrowStart.html" title="Dice have started rolling." alt="" coords="211,2225,385,2251"/>
+<area shape="poly" title=" " alt="" coords="76,1697,85,1809,105,1963,120,2042,138,2114,159,2172,185,2211,212,2228,209,2233,181,2215,155,2174,133,2115,115,2043,100,1964,80,1809,70,1698"/>
+<area shape="rect" href="structCtrl_1_1UslGameMessage.html" title="Something worth telling the player." alt="" coords="213,2275,383,2300"/>
+<area shape="poly" title=" " alt="" coords="75,1698,83,1818,102,1988,117,2074,135,2153,158,2217,171,2242,185,2260,198,2271,213,2278,211,2283,195,2275,181,2264,166,2245,153,2219,130,2154,112,2075,97,1988,78,1819,70,1698"/>
+<area shape="rect" href="structCtrl_1_1UslNewShooter.html" title="Dice have moved to the next shooter." alt="" coords="221,2324,375,2349"/>
+<area shape="poly" title=" " alt="" coords="75,1698,82,1827,99,2011,113,2106,132,2192,156,2262,170,2289,185,2309,202,2322,222,2330,220,2335,199,2327,181,2313,165,2292,151,2265,127,2193,108,2107,94,2012,76,1828,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPassLineWinner.html" title="Pass line winner." alt="" coords="210,2373,386,2399"/>
+<area shape="poly" title=" " alt="" coords="74,1698,80,1836,96,2035,110,2138,129,2231,154,2308,168,2337,185,2359,211,2376,208,2381,181,2363,164,2340,149,2310,124,2233,105,2139,91,2036,74,1837,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerBalanceChanged.html" title="Balance for Player has changed." alt="" coords="186,2423,410,2448"/>
+<area shape="poly" title=" " alt="" coords="74,1698,78,1844,93,2059,107,2169,126,2270,152,2353,167,2384,185,2408,200,2420,197,2425,181,2412,163,2387,147,2355,121,2271,102,2170,88,2059,73,1845,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerBetsChanged.html" title="Bets for Player has changed." alt="" coords="197,2472,399,2497"/>
+<area shape="poly" title=" " alt="" coords="74,1698,76,1853,90,2082,104,2201,123,2309,150,2398,166,2432,185,2457,200,2470,197,2474,181,2461,162,2435,145,2400,118,2310,98,2201,85,2083,71,1854,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerJoinedTable.html" title="New Player has joined the table." alt="" coords="203,2521,393,2547"/>
+<area shape="poly" title=" " alt="" coords="74,1698,75,1861,79,1978,87,2105,100,2232,120,2348,133,2399,148,2443,165,2479,185,2507,205,2522,201,2526,181,2511,161,2482,143,2445,128,2400,115,2349,95,2233,82,2106,73,1979,69,1861,68,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerLastRollStatsChanged.html" title="Last roll stats for Player have changed." alt="" coords="198,2571,398,2611"/>
+<area shape="poly" title=" " alt="" coords="74,1698,74,1869,78,1993,86,2127,99,2262,119,2385,132,2439,148,2487,165,2526,185,2556,200,2569,196,2573,181,2560,160,2529,143,2489,127,2441,114,2386,94,2262,81,2128,73,1993,69,1869,68,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerLeftTable.html" title="Player has left the table." alt="" coords="211,2636,385,2661"/>
+<area shape="poly" title=" " alt="" coords="75,1698,87,1894,109,2189,124,2338,142,2469,162,2569,173,2602,185,2622,197,2632,212,2640,210,2644,194,2637,181,2625,169,2604,157,2570,137,2470,119,2338,104,2189,81,1894,70,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerRenamed.html" title="Player&#39;s name has changed." alt="" coords="209,2685,387,2711"/>
+<area shape="poly" title=" " alt="" coords="75,1698,86,1903,108,2213,123,2371,141,2510,161,2615,173,2650,185,2671,210,2688,207,2693,181,2674,168,2652,156,2616,135,2510,117,2371,102,2214,80,1903,70,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPlayerSessionStatsChanged.html" title="Player stats have changed for this session." alt="" coords="199,2735,397,2775"/>
+<area shape="poly" title=" " alt="" coords="75,1698,85,1912,107,2238,122,2403,140,2549,161,2660,173,2698,185,2720,200,2734,197,2738,181,2724,168,2700,156,2662,135,2550,117,2404,102,2238,80,1912,70,1698"/>
+<area shape="rect" href="structCtrl_1_1UslPointEstablished.html" title="A point has been established." alt="" coords="207,2800,389,2825"/>
+<area shape="poly" title=" " alt="" coords="75,1698,84,1924,104,2271,119,2448,137,2604,159,2722,172,2762,185,2786,208,2802,205,2807,181,2789,167,2764,154,2724,132,2605,114,2448,99,2271,78,1924,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslRecordBroken.html" title="A streak beat the session or all&#45;time record." alt="" coords="216,2849,380,2875"/>
+<area shape="poly" title=" " alt="" coords="75,1698,83,1933,102,2296,117,2481,136,2644,158,2769,171,2810,185,2835,199,2847,217,2855,214,2860,196,2851,181,2838,166,2812,153,2770,130,2645,112,2481,97,2296,78,1933,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslResolveBetsEnd.html" title="The Table has finished adjudicating bets." alt="" coords="209,2899,387,2924"/>
+<area shape="poly" title=" " alt="" coords="75,1698,82,1942,101,2321,116,2514,134,2685,157,2815,171,2858,185,2884,210,2902,207,2906,181,2888,166,2860,152,2816,129,2686,110,2514,96,2321,77,1942,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslResolveBetsStart.html" title="The Table has started adjudicating bets." alt="" coords="205,2948,391,2973"/>
+<area shape="poly" title=" " alt="" coords="74,1698,81,1951,99,2345,114,2547,133,2725,156,2861,170,2906,185,2934,206,2949,203,2954,181,2937,165,2908,151,2862,127,2726,109,2547,94,2346,76,1951,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslRollHistoryFormatChanged.html" title="The roll history format has changed." alt="" coords="202,2998,394,3038"/>
+<area shape="poly" title=" " alt="" coords="74,1698,81,1959,99,2368,114,2578,133,2764,156,2906,170,2954,185,2983,204,2999,200,3003,181,2986,165,2956,151,2908,128,2765,109,2579,94,2369,76,1959,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslSevenOut.html" title="Seven out." alt="" coords="229,3063,367,3088"/>
+<area shape="poly" title=" " alt="" coords="74,1698,80,1971,96,2403,110,2624,129,2819,141,2901,154,2968,169,3018,185,3048,205,3063,230,3072,228,3077,202,3068,181,3052,164,3020,149,2970,136,2902,124,2820,105,2624,91,2403,74,1971,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslTableBalanceChanged.html" title="Amount of money on the Table has changed." alt="" coords="189,3112,407,3137"/>
+<area shape="poly" title=" " alt="" coords="74,1698,79,1980,95,2427,109,2656,128,2860,140,2945,153,3015,168,3066,185,3098,200,3110,196,3114,181,3101,163,3069,148,3016,134,2945,123,2860,103,2657,89,2427,74,1980,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslTableBetsChanged.html" title="Number of bets on the Table have changed." alt="" coords="201,3161,395,3187"/>
+<area shape="poly" title=" " alt="" coords="74,1698,78,1989,93,2452,107,2690,126,2900,138,2988,152,3061,168,3115,185,3147,202,3161,199,3165,181,3150,163,3117,147,3062,133,2989,121,2901,102,2690,88,2452,73,1989,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslTableLastRollStatsChanged.html" title="Table stats for Last Roll have changed." alt="" coords="201,3211,395,3251"/>
+<area shape="poly" title=" " alt="" coords="74,1698,78,1996,93,2474,107,2720,127,2939,139,3031,152,3106,168,3162,185,3196,203,3212,199,3216,181,3200,163,3164,147,3107,133,3031,121,2940,102,2721,88,2475,73,1996,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslTableSessionStatsChanged.html" title="Table stats have changed." alt="" coords="203,3275,393,3315"/>
+<area shape="poly" title=" " alt="" coords="74,1698,77,2009,91,2508,105,2765,125,2993,137,3089,151,3167,167,3226,185,3262,204,3278,201,3282,181,3265,162,3228,146,3169,132,3089,119,2994,100,2765,86,2508,72,2009,69,1698"/>
+<area shape="rect" href="structCtrl_1_1UslTableSwitched.html" title="The table changed." alt="" coords="215,3340,381,3365"/>
+<area shape="poly" title=" " alt="" coords="74,1697,76,2019,80,2268,88,2539,101,2808,121,3046,134,3146,149,3228,166,3289,185,3326,198,3337,215,3345,213,3350,196,3342,181,3329,161,3291,143,3229,129,3147,116,3047,96,2808,83,2540,74,2268,70,2019,69,1697"/>
+<area shape="rect" href="structCtrl_1_1UslUserPlayerSwitched.html" title="The user player changed." alt="" coords="196,3389,400,3415"/>
+<area shape="poly" title=" " alt="" coords="74,1698,75,2029,79,2285,86,2565,100,2842,120,3087,133,3190,148,3274,165,3337,185,3375,199,3387,196,3391,181,3378,160,3339,143,3275,127,3191,114,3088,94,2842,81,2565,73,2285,70,2029,69,1698"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_65.png" border="0" usemap="#aCtrl_1_1GameMain" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_85.png" border="0" usemap="#aCtrl_1_1GameMain" loading="lazy" alt=""/>
 <map name="aCtrl_1_1GameMain" id="aCtrl_1_1GameMain">
 <area shape="rect" href="classCtrl_1_1GameMain.html" title="Craps Game Top Level class." alt="" coords="5,5,129,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_66.png" border="0" usemap="#aCtrl_1_1GameMessage" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_86.png" border="0" usemap="#aCtrl_1_1GameMessage" loading="lazy" alt=""/>
 <map name="aCtrl_1_1GameMessage" id="aCtrl_1_1GameMessage">
 <area shape="rect" href="structCtrl_1_1GameMessage.html" title="One entry for the Message Area, built from styled segments." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_67.png" border="0" usemap="#aCtrl_1_1LastFill" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_87.png" border="0" usemap="#aCtrl_1_1LastFill" loading="lazy" alt=""/>
 <map name="aCtrl_1_1LastFill" id="aCtrl_1_1LastFill">
 <area shape="rect" href="classCtrl_1_1LastFill.html" title="Manages last fill amounts for bets." alt="" coords="5,5,104,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_68.png" border="0" usemap="#aCtrl_1_1LastFill_1_1LastFillEntry" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_88.png" border="0" usemap="#aCtrl_1_1LastFill_1_1LastFillEntry" loading="lazy" alt=""/>
 <map name="aCtrl_1_1LastFill_1_1LastFillEntry" id="aCtrl_1_1LastFill_1_1LastFillEntry">
 <area shape="rect" href="structCtrl_1_1LastFill_1_1LastFillEntry.html" title=" " alt="" coords="5,5,159,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_69.png" border="0" usemap="#aCtrl_1_1MessageSegment" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_89.png" border="0" usemap="#aCtrl_1_1MessageSegment" loading="lazy" alt=""/>
 <map name="aCtrl_1_1MessageSegment" id="aCtrl_1_1MessageSegment">
 <area shape="rect" href="structCtrl_1_1MessageSegment.html" title="One run of text with one style." alt="" coords="5,5,175,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_70.png" border="0" usemap="#aCtrl_1_1PlayerManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_90.png" border="0" usemap="#aCtrl_1_1PlayerManager" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerManager" id="aCtrl_1_1PlayerManager">
 <area shape="rect" href="classCtrl_1_1PlayerManager.html" title="Managers players." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_71.png" border="0" usemap="#aCtrl_1_1PlayerManager_1_1PlayerInfo" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_91.png" border="0" usemap="#aCtrl_1_1PlayerManager_1_1PlayerInfo" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerManager_1_1PlayerInfo" id="aCtrl_1_1PlayerManager_1_1PlayerInfo">
 <area shape="rect" href="structCtrl_1_1PlayerManager_1_1PlayerInfo.html" title="One known player, as the View needs to show it." alt="" coords="5,5,156,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_72.png" border="0" usemap="#aCtrl_1_1PlayerManifest" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_92.png" border="0" usemap="#aCtrl_1_1PlayerManifest" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerManifest" id="aCtrl_1_1PlayerManifest">
 <area shape="rect" href="classCtrl_1_1PlayerManifest.html" title="Reads and writes players.yaml, the list of known players." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_73.png" border="0" usemap="#aCtrl_1_1PlayerManifest_1_1PlayerDescription" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_93.png" border="0" usemap="#aCtrl_1_1PlayerManifest_1_1PlayerDescription" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerManifest_1_1PlayerDescription" id="aCtrl_1_1PlayerManifest_1_1PlayerDescription">
 <area shape="rect" href="structCtrl_1_1PlayerManifest_1_1PlayerDescription.html" title=" " alt="" coords="5,5,156,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_74.png" border="0" usemap="#aCtrl_1_1PlayerPrefs" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_94.png" border="0" usemap="#aCtrl_1_1PlayerPrefs" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerPrefs" id="aCtrl_1_1PlayerPrefs">
 <area shape="rect" href="classCtrl_1_1PlayerPrefs.html" title="One player&#39;s controller&#45;level preferences." alt="" coords="5,5,132,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_75.png" border="0" usemap="#aCtrl_1_1PlayerStatsSnapshot" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_95.png" border="0" usemap="#aCtrl_1_1PlayerStatsSnapshot" loading="lazy" alt=""/>
 <map name="aCtrl_1_1PlayerStatsSnapshot" id="aCtrl_1_1PlayerStatsSnapshot">
 <area shape="rect" href="structCtrl_1_1PlayerStatsSnapshot.html" title="Everything a View needs to show the statistics of one player." alt="" coords="5,5,192,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_76.png" border="0" usemap="#aCtrl_1_1Properties" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_96.png" border="0" usemap="#aCtrl_1_1Properties" loading="lazy" alt=""/>
 <map name="aCtrl_1_1Properties" id="aCtrl_1_1Properties">
 <area shape="rect" href="classCtrl_1_1Properties.html" title="Placeholder for Properties class." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_77.png" border="0" usemap="#aCtrl_1_1QuickBets" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_97.png" border="0" usemap="#aCtrl_1_1QuickBets" loading="lazy" alt=""/>
 <map name="aCtrl_1_1QuickBets" id="aCtrl_1_1QuickBets">
 <area shape="rect" href="classCtrl_1_1QuickBets.html" title="A player&#39;s named bundles of bets." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_78.png" border="0" usemap="#aCtrl_1_1Rule" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_98.png" border="0" usemap="#aCtrl_1_1Rule" loading="lazy" alt=""/>
 <map name="aCtrl_1_1Rule" id="aCtrl_1_1Rule">
 <area shape="rect" href="structCtrl_1_1Rule.html" title="Used with betting automation." alt="" coords="5,5,88,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_79.png" border="0" usemap="#aCtrl_1_1SessionSummary" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_99.png" border="0" usemap="#aCtrl_1_1RuleCycle" loading="lazy" alt=""/>
+<map name="aCtrl_1_1RuleCycle" id="aCtrl_1_1RuleCycle">
+<area shape="rect" href="structCtrl_1_1RuleCycle.html" title=" " alt="" coords="5,5,124,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_100.png" border="0" usemap="#aCtrl_1_1SessionSummary" loading="lazy" alt=""/>
 <map name="aCtrl_1_1SessionSummary" id="aCtrl_1_1SessionSummary">
 <area shape="rect" href="classCtrl_1_1SessionSummary.html" title="A record about a player or table session." alt="" coords="5,5,172,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_80.png" border="0" usemap="#aCtrl_1_1StartChoices" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_101.png" border="0" usemap="#aCtrl_1_1SitOut" loading="lazy" alt=""/>
+<map name="aCtrl_1_1SitOut" id="aCtrl_1_1SitOut">
+<area shape="rect" href="structCtrl_1_1SitOut.html" title=" " alt="" coords="5,5,99,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_102.png" border="0" usemap="#aCtrl_1_1StartChoices" loading="lazy" alt=""/>
 <map name="aCtrl_1_1StartChoices" id="aCtrl_1_1StartChoices">
 <area shape="rect" href="classCtrl_1_1StartChoices.html" title="Decides which table and players the game starts with." alt="" coords="5,5,140,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_81.png" border="0" usemap="#aCtrl_1_1StartChoices_1_1Request" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_103.png" border="0" usemap="#aCtrl_1_1StartChoices_1_1Request" loading="lazy" alt=""/>
 <map name="aCtrl_1_1StartChoices_1_1Request" id="aCtrl_1_1StartChoices_1_1Request">
 <area shape="rect" href="structCtrl_1_1StartChoices_1_1Request.html" title=" " alt="" coords="5,5,140,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_82.png" border="0" usemap="#aCtrl_1_1StartChoices_1_1Result" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_104.png" border="0" usemap="#aCtrl_1_1StartChoices_1_1Result" loading="lazy" alt=""/>
 <map name="aCtrl_1_1StartChoices_1_1Result" id="aCtrl_1_1StartChoices_1_1Result">
 <area shape="rect" href="structCtrl_1_1StartChoices_1_1Result.html" title=" " alt="" coords="5,5,140,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_83.png" border="0" usemap="#aCtrl_1_1Strategy" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_105.png" border="0" usemap="#aCtrl_1_1Strategy" loading="lazy" alt=""/>
 <map name="aCtrl_1_1Strategy" id="aCtrl_1_1Strategy">
 <area shape="rect" href="classCtrl_1_1Strategy.html" title="A buddy&#39;s automatic betting rules, plain data." alt="" coords="5,5,113,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_84.png" border="0" usemap="#aCtrl_1_1StrategyLimits" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_106.png" border="0" usemap="#aCtrl_1_1StrategyLimits" loading="lazy" alt=""/>
 <map name="aCtrl_1_1StrategyLimits" id="aCtrl_1_1StrategyLimits">
 <area shape="rect" href="structCtrl_1_1StrategyLimits.html" title="When a buddy quits betting, measured by the session net." alt="" coords="5,5,153,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_85.png" border="0" usemap="#aCtrl_1_1TableDescription" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_107.png" border="0" usemap="#aCtrl_1_1TableDescription" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableDescription" id="aCtrl_1_1TableDescription">
 <area shape="rect" href="structCtrl_1_1TableDescription.html" title="description of a Craps Table" alt="" coords="5,5,167,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_86.png" border="0" usemap="#aCtrl_1_1TableManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_108.png" border="0" usemap="#aCtrl_1_1TableManager" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableManager" id="aCtrl_1_1TableManager">
 <area shape="rect" href="classCtrl_1_1TableManager.html" title="Management across multiple Craps Tables." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_87.png" border="0" usemap="#aCtrl_1_1TableManager_1_1SwitchResult" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_109.png" border="0" usemap="#aCtrl_1_1TableManager_1_1SwitchResult" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableManager_1_1SwitchResult" id="aCtrl_1_1TableManager_1_1SwitchResult">
 <area shape="rect" href="structCtrl_1_1TableManager_1_1SwitchResult.html" title="What a switch did, for the answer to the View." alt="" coords="5,5,149,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_88.png" border="0" usemap="#aCtrl_1_1TableManifest" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_110.png" border="0" usemap="#aCtrl_1_1TableManifest" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableManifest" id="aCtrl_1_1TableManifest">
 <area shape="rect" href="classCtrl_1_1TableManifest.html" title="Reads in table.yaml, populates tables_ vector." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_89.png" border="0" usemap="#aCtrl_1_1TableManifest_1_1TableDescription" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_111.png" border="0" usemap="#aCtrl_1_1TableManifest_1_1TableDescription" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableManifest_1_1TableDescription" id="aCtrl_1_1TableManifest_1_1TableDescription">
 <area shape="rect" href="structCtrl_1_1TableManifest_1_1TableDescription.html" title="Used with TableManifest." alt="" coords="5,5,149,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_90.png" border="0" usemap="#aCtrl_1_1TableStatsSnapshot" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_112.png" border="0" usemap="#aCtrl_1_1TableStatsSnapshot" loading="lazy" alt=""/>
 <map name="aCtrl_1_1TableStatsSnapshot" id="aCtrl_1_1TableStatsSnapshot">
 <area shape="rect" href="structCtrl_1_1TableStatsSnapshot.html" title="The same for a table." alt="" coords="5,5,185,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_91.png" border="0" usemap="#aCtrl_1_1UndoBet" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_113.png" border="0" usemap="#aCtrl_1_1UndoBet" loading="lazy" alt=""/>
 <map name="aCtrl_1_1UndoBet" id="aCtrl_1_1UndoBet">
-<area shape="rect" href="classCtrl_1_1UndoBet.html" title="One undoable change to a bet, and how to take it back." alt="" coords="5,104,115,129"/>
-<area shape="rect" href="classCtrl_1_1UndoBetAdded.html" title="A bet was made. Undo takes it down." alt="" coords="195,5,346,31"/>
-<area shape="poly" title=" " alt="" coords="84,92,119,65,162,40,194,28,196,33,164,44,122,69,87,96"/>
-<area shape="rect" href="classCtrl_1_1UndoBetFlagsChanged.html" title="Undo a betting flags change." alt="" coords="170,55,371,80"/>
-<area shape="poly" title=" " alt="" coords="124,98,162,89,211,77,212,83,163,94,125,103"/>
-<area shape="rect" href="classCtrl_1_1UndoBetModifiedAmount.html" title="Undo a modified bet." alt="" coords="163,104,379,129"/>
-<area shape="poly" title=" " alt="" coords="128,114,163,114,163,119,128,119"/>
-<area shape="rect" href="classCtrl_1_1UndoBetRemoved.html" title="A bet was taken down. Undo puts it back with its amounts." alt="" coords="185,153,356,179"/>
-<area shape="poly" title=" " alt="" coords="129,130,216,151,215,156,127,135"/>
-<area shape="rect" href="classCtrl_1_1UndoGroup.html" title="Several changes that are one step to the player." alt="" coords="207,203,334,228"/>
-<area shape="poly" title=" " alt="" coords="87,136,122,163,164,188,208,202,206,207,162,192,119,168,84,141"/>
+<area shape="rect" href="classCtrl_1_1UndoBet.html" title="One undoable change to a bet, and how to take it back." alt="" coords="5,179,115,204"/>
+<area shape="rect" href="classCtrl_1_1UndoBetAdded.html" title="A bet was made. Undo takes it down." alt="" coords="200,5,351,31"/>
+<area shape="poly" title=" " alt="" coords="69,165,103,102,129,68,161,40,198,23,201,28,164,44,133,72,108,104,74,167"/>
+<area shape="rect" href="classCtrl_1_1UndoBetFlagsChanged.html" title="Undo a betting flags change." alt="" coords="175,55,376,80"/>
+<area shape="poly" title=" " alt="" coords="77,166,113,126,136,106,161,89,188,78,191,83,164,94,139,110,116,130,81,169"/>
+<area shape="rect" href="classCtrl_1_1UndoBetModifiedAmount.html" title="Undo a modified bet." alt="" coords="167,104,383,129"/>
+<area shape="poly" title=" " alt="" coords="93,170,162,138,201,127,203,132,164,143,96,174"/>
+<area shape="rect" href="classCtrl_1_1UndoBetRemoved.html" title="A bet was taken down. Undo puts it back with its amounts." alt="" coords="190,153,361,179"/>
+<area shape="poly" title=" " alt="" coords="128,181,189,173,190,179,129,186"/>
+<area shape="rect" href="classCtrl_1_1UndoGroup.html" title="Several changes that are one step to the player." alt="" coords="212,203,339,228"/>
+<area shape="poly" title=" " alt="" coords="129,196,212,206,211,211,128,202"/>
+<area shape="rect" href="classCtrl_1_1UndoProgressiveAdded.html" title="A progressive bet was made. Undo takes it down." alt="" coords="173,252,377,277"/>
+<area shape="poly" title=" " alt="" coords="98,208,164,237,208,249,206,254,162,242,96,213"/>
+<area shape="rect" href="classCtrl_1_1UndoProgressiveModified.html" title="The wager of a progressive bet was replaced. Undo puts the old one back." alt="" coords="166,301,385,327"/>
+<area shape="poly" title=" " alt="" coords="81,213,117,251,139,270,164,286,195,299,193,304,161,291,136,275,113,255,77,216"/>
+<area shape="rect" href="classCtrl_1_1UndoProgressiveRemoved.html" title="A progressive bet was taken down. Undo makes it again." alt="" coords="163,351,388,376"/>
+<area shape="poly" title=" " alt="" coords="74,216,108,277,134,309,164,336,189,348,186,353,161,340,130,313,104,280,70,218"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_92.png" border="0" usemap="#aCtrl_1_1UndoManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_114.png" border="0" usemap="#aCtrl_1_1UndoManager" loading="lazy" alt=""/>
 <map name="aCtrl_1_1UndoManager" id="aCtrl_1_1UndoManager">
 <area shape="rect" href="classCtrl_1_1UndoManager.html" title="Undo of bet changes, a stack for each player." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_93.png" border="0" usemap="#aCtrl_1_1UnitBet" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_115.png" border="0" usemap="#aCtrl_1_1UnitBet" loading="lazy" alt=""/>
 <map name="aCtrl_1_1UnitBet" id="aCtrl_1_1UnitBet">
 <area shape="rect" href="structCtrl_1_1UnitBet.html" title="One bet of a buddy plan." alt="" coords="5,5,108,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_94.png" border="0" usemap="#aCtrl_1_1UnitPlan" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_116.png" border="0" usemap="#aCtrl_1_1UnitPlan" loading="lazy" alt=""/>
 <map name="aCtrl_1_1UnitPlan" id="aCtrl_1_1UnitPlan">
 <area shape="rect" href="structCtrl_1_1UnitPlan.html" title="A named list of bets, like a QuickBets entry but with units." alt="" coords="5,5,113,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_95.png" border="0" usemap="#aCtrl_1_1UserState" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_117.png" border="0" usemap="#aCtrl_1_1UserState" loading="lazy" alt=""/>
 <map name="aCtrl_1_1UserState" id="aCtrl_1_1UserState">
 <area shape="rect" href="classCtrl_1_1UserState.html" title="What the game remembers between runs: last table and players." alt="" coords="5,5,123,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_96.png" border="0" usemap="#aCtrl_1_1YamlFile" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_118.png" border="0" usemap="#aCtrl_1_1YamlFile" loading="lazy" alt=""/>
 <map name="aCtrl_1_1YamlFile" id="aCtrl_1_1YamlFile">
 <area shape="rect" href="classCtrl_1_1YamlFile.html" title="One YAML file, held as a document made of named sections." alt="" coords="5,5,112,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_97.png" border="0" usemap="#aCui_1_1CarrierBet" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_119.png" border="0" usemap="#aCui_1_1CarrierBet" loading="lazy" alt=""/>
 <map name="aCui_1_1CarrierBet" id="aCui_1_1CarrierBet">
 <area shape="rect" href="classCui_1_1CarrierBet.html" title="Static bet object filled in by a chain of menus." alt="" coords="5,5,123,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_98.png" border="0" usemap="#aCui_1_1ColorManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_120.png" border="0" usemap="#aCui_1_1ColorManager" loading="lazy" alt=""/>
 <map name="aCui_1_1ColorManager" id="aCui_1_1ColorManager">
 <area shape="rect" href="classCui_1_1ColorManager.html" title="Manage colors." alt="" coords="5,5,148,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_99.png" border="0" usemap="#aCui_1_1CuiMain" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_121.png" border="0" usemap="#aCui_1_1CuiMain" loading="lazy" alt=""/>
 <map name="aCui_1_1CuiMain" id="aCui_1_1CuiMain">
 <area shape="rect" href="classCui_1_1CuiMain.html" title="Main entry point for CUI library." alt="" coords="5,5,109,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_100.png" border="0" usemap="#aCui_1_1CuiReceiver" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_122.png" border="0" usemap="#aCui_1_1CuiReceiver" loading="lazy" alt=""/>
 <map name="aCui_1_1CuiReceiver" id="aCui_1_1CuiReceiver">
 <area shape="rect" href="classCui_1_1CuiReceiver.html" title="Receives application GameEvents." alt="" coords="5,5,135,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_101.png" border="0" usemap="#aCui_1_1CuiSender" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_123.png" border="0" usemap="#aCui_1_1CuiSender" loading="lazy" alt=""/>
 <map name="aCui_1_1CuiSender" id="aCui_1_1CuiSender">
 <area shape="rect" href="classCui_1_1CuiSender.html" title="Publishes CUI&#45;originated requests to the application EventManager." alt="" coords="5,5,123,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_102.png" border="0" usemap="#aCui_1_1CuiThread" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_124.png" border="0" usemap="#aCui_1_1CuiThread" loading="lazy" alt=""/>
 <map name="aCui_1_1CuiThread" id="aCui_1_1CuiThread">
 <area shape="rect" href="classCui_1_1CuiThread.html" title="CuiThread processes CUI work orders and also obtains keypresses and manipulates surfaces." alt="" coords="5,5,123,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_103.png" border="0" usemap="#aCui_1_1CuiUtils" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_125.png" border="0" usemap="#aCui_1_1CuiUtils" loading="lazy" alt=""/>
 <map name="aCui_1_1CuiUtils" id="aCui_1_1CuiUtils">
 <area shape="rect" href="classCui_1_1CuiUtils.html" title="Some useful static functions for working with ncurses." alt="" coords="5,5,108,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_104.png" border="0" usemap="#aCui_1_1DialogMessage_1_1MessageText" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_126.png" border="0" usemap="#aCui_1_1DialogMessage_1_1MessageText" loading="lazy" alt=""/>
 <map name="aCui_1_1DialogMessage_1_1MessageText" id="aCui_1_1DialogMessage_1_1MessageText">
 <area shape="rect" href="structCui_1_1DialogMessage_1_1MessageText.html" title=" " alt="" coords="5,5,156,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_105.png" border="0" usemap="#aCui_1_1DialogPicker_1_1Item" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_127.png" border="0" usemap="#aCui_1_1DialogPicker_1_1Item" loading="lazy" alt=""/>
 <map name="aCui_1_1DialogPicker_1_1Item" id="aCui_1_1DialogPicker_1_1Item">
 <area shape="rect" href="structCui_1_1DialogPicker_1_1Item.html" title=" " alt="" coords="5,5,176,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_106.png" border="0" usemap="#aCui_1_1DialogQuickBetsSetAdd_1_1Entry" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_128.png" border="0" usemap="#aCui_1_1DialogProgressiveBets_1_1Row" loading="lazy" alt=""/>
+<map name="aCui_1_1DialogProgressiveBets_1_1Row" id="aCui_1_1DialogProgressiveBets_1_1Row">
+<area shape="rect" href="structCui_1_1DialogProgressiveBets_1_1Row.html" title="One line of a page." alt="" coords="5,5,240,31"/>
+</map>
+</td></tr>
+<tr><td><img src="inherit_graph_129.png" border="0" usemap="#aCui_1_1DialogQuickBetsSetAdd_1_1Entry" loading="lazy" alt=""/>
 <map name="aCui_1_1DialogQuickBetsSetAdd_1_1Entry" id="aCui_1_1DialogQuickBetsSetAdd_1_1Entry">
 <area shape="rect" href="structCui_1_1DialogQuickBetsSetAdd_1_1Entry.html" title="An existing QuickBets entry to offer." alt="" coords="5,5,211,45"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_107.png" border="0" usemap="#aCui_1_1GameNarrator" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_130.png" border="0" usemap="#aCui_1_1GameNarrator" loading="lazy" alt=""/>
 <map name="aCui_1_1GameNarrator" id="aCui_1_1GameNarrator">
 <area shape="rect" href="classCui_1_1GameNarrator.html" title="Turns game events into Message Area messages." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_108.png" border="0" usemap="#aCui_1_1LayoutAllPlayers" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_131.png" border="0" usemap="#aCui_1_1LayoutAllPlayers" loading="lazy" alt=""/>
 <map name="aCui_1_1LayoutAllPlayers" id="aCui_1_1LayoutAllPlayers">
 <area shape="rect" href="structCui_1_1LayoutAllPlayers.html" title="Layout for All Players window." alt="" coords="5,5,165,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_109.png" border="0" usemap="#aCui_1_1LayoutConsole" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_132.png" border="0" usemap="#aCui_1_1LayoutConsole" loading="lazy" alt=""/>
 <map name="aCui_1_1LayoutConsole" id="aCui_1_1LayoutConsole">
 <area shape="rect" href="structCui_1_1LayoutConsole.html" title="Layout parameters shared across all full screens." alt="" coords="5,5,152,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_110.png" border="0" usemap="#aCui_1_1LayoutCrapsScreen" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_133.png" border="0" usemap="#aCui_1_1LayoutCrapsScreen" loading="lazy" alt=""/>
 <map name="aCui_1_1LayoutCrapsScreen" id="aCui_1_1LayoutCrapsScreen">
 <area shape="rect" href="classCui_1_1LayoutCrapsScreen.html" title="Layout for the full screen Craps window." alt="" coords="5,5,181,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_111.png" border="0" usemap="#aCui_1_1LayoutOnePlayer" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_134.png" border="0" usemap="#aCui_1_1LayoutOnePlayer" loading="lazy" alt=""/>
 <map name="aCui_1_1LayoutOnePlayer" id="aCui_1_1LayoutOnePlayer">
 <area shape="rect" href="structCui_1_1LayoutOnePlayer.html" title="Layout for One Player window." alt="" coords="5,5,168,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_112.png" border="0" usemap="#aCui_1_1LayoutTitleBar" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_135.png" border="0" usemap="#aCui_1_1LayoutTitleBar" loading="lazy" alt=""/>
 <map name="aCui_1_1LayoutTitleBar" id="aCui_1_1LayoutTitleBar">
 <area shape="rect" href="structCui_1_1LayoutTitleBar.html" title="Layout for the Title bar window." alt="" coords="5,5,152,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_113.png" border="0" usemap="#aCui_1_1LineInput" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_136.png" border="0" usemap="#aCui_1_1LineInput" loading="lazy" alt=""/>
 <map name="aCui_1_1LineInput" id="aCui_1_1LineInput">
 <area shape="rect" href="classCui_1_1LineInput.html" title="Edits a bounded, single&#45;line string using ncurses key codes." alt="" coords="5,5,116,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_114.png" border="0" usemap="#aCui_1_1LocationManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_137.png" border="0" usemap="#aCui_1_1LocationManager" loading="lazy" alt=""/>
 <map name="aCui_1_1LocationManager" id="aCui_1_1LocationManager">
 <area shape="rect" href="classCui_1_1LocationManager.html" title="Decides where a new window rectangle should go." alt="" coords="5,5,168,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_115.png" border="0" usemap="#aCui_1_1LocationRequest" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_138.png" border="0" usemap="#aCui_1_1LocationRequest" loading="lazy" alt=""/>
 <map name="aCui_1_1LocationRequest" id="aCui_1_1LocationRequest">
 <area shape="rect" href="structCui_1_1LocationRequest.html" title="Requesting a location to place a window." alt="" coords="5,5,164,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_116.png" border="0" usemap="#aCui_1_1MessageLog" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_139.png" border="0" usemap="#aCui_1_1MessageLog" loading="lazy" alt=""/>
 <map name="aCui_1_1MessageLog" id="aCui_1_1MessageLog">
 <area shape="rect" href="classCui_1_1MessageLog.html" title="The Message Area&#39;s memory: recent messages, oldest first, with word wrapping and a scroll position." alt="" coords="5,5,137,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_117.png" border="0" usemap="#aCui_1_1NarratorRoster" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_140.png" border="0" usemap="#aCui_1_1NarratorRoster" loading="lazy" alt=""/>
 <map name="aCui_1_1NarratorRoster" id="aCui_1_1NarratorRoster">
 <area shape="rect" href="classCui_1_1NarratorRoster.html" title="What the narrator needs to know about the people at the table." alt="" coords="5,5,152,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_118.png" border="0" usemap="#aCui_1_1Operation" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_141.png" border="0" usemap="#aCui_1_1Operation" loading="lazy" alt=""/>
 <map name="aCui_1_1Operation" id="aCui_1_1Operation">
-<area shape="rect" href="classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="5,400,120,425"/>
-<area shape="rect" href="classCui_1_1AnimationSpeedOperation.html" title="Pick how fast the dice roll animation plays." alt="" coords="173,5,396,31"/>
-<area shape="poly" title=" " alt="" coords="65,386,78,307,100,203,130,105,147,66,166,40,182,29,185,33,170,44,152,69,135,106,105,205,84,308,70,387"/>
-<area shape="rect" href="classCui_1_1ApplyQuickBetsOperation.html" title="Pick one of the user&#39;s QuickBets entries and apply it." alt="" coords="175,55,394,80"/>
-<area shape="poly" title=" " alt="" coords="62,386,66,325,81,245,94,202,113,161,136,123,166,89,183,78,186,82,170,93,140,126,117,163,99,204,86,246,71,326,67,386"/>
-<area shape="rect" href="classCui_1_1AutoOddsOperation.html" title="The two AutoOdds operations." alt="" coords="195,104,374,129"/>
-<area shape="poly" title=" " alt="" coords="63,385,71,333,88,266,102,231,119,197,140,166,166,139,194,123,197,127,170,143,144,169,123,200,106,233,93,268,76,334,69,386"/>
-<area shape="rect" href="classCui_1_1BetFlagsOperation.html" title="Bet flag operations." alt="" coords="199,153,371,179"/>
-<area shape="poly" title=" " alt="" coords="66,386,76,342,95,288,125,234,144,209,166,188,197,172,200,176,170,192,148,213,129,237,100,290,82,343,71,387"/>
-<area shape="rect" href="classCui_1_1BuddyFollowOperation.html" title="Pick what the buddy players do when the user player changes tables." alt="" coords="185,203,384,228"/>
-<area shape="poly" title=" " alt="" coords="70,386,83,352,103,311,131,271,166,237,187,226,190,230,170,241,135,274,108,314,88,354,75,388"/>
-<area shape="rect" href="classCui_1_1BuddyRollsOperation.html" title="Change how buddy shooters roll the dice by themselves." alt="" coords="191,252,379,277"/>
-<area shape="poly" title=" " alt="" coords="76,386,112,335,137,308,167,286,191,275,193,280,169,291,141,312,116,338,80,389"/>
-<area shape="rect" href="classCui_1_1EditQuickBetsOperation.html" title="The two operations that change QuickBets." alt="" coords="181,301,388,327"/>
-<area shape="poly" title=" " alt="" coords="87,389,123,361,167,336,200,324,202,329,169,340,126,365,90,393"/>
-<area shape="rect" href="classCui_1_1ListTablesOperation.html" title="Show the tables." alt="" coords="195,351,374,376"/>
-<area shape="poly" title=" " alt="" coords="127,394,167,385,220,373,221,379,169,390,128,399"/>
-<area shape="rect" href="classCui_1_1MakeBetOperation.html" title="Make a bet, or put odds on one." alt="" coords="199,400,371,425"/>
-<area shape="poly" title=" " alt="" coords="134,410,198,410,198,415,134,415"/>
-<area shape="rect" href="classCui_1_1PlayerOperation.html" title="Identifies shared info for ReqManagePlayer operations." alt="" coords="207,449,363,475"/>
-<area shape="poly" title=" " alt="" coords="132,426,169,434,225,447,224,452,167,439,131,431"/>
-<area shape="rect" href="classCui_1_1QuitOperation.html" title="Ask the person to confirm, then tell the Controller to terminate." alt="" coords="213,499,356,524"/>
-<area shape="poly" title=" " alt="" coords="91,432,126,459,169,484,214,498,212,503,167,488,124,464,87,437"/>
-<area shape="rect" href="classCui_1_1RemoveBetOperation.html" title="Allow user to choose a bet undo." alt="" coords="189,548,380,573"/>
-<area shape="poly" title=" " alt="" coords="80,435,116,486,141,512,169,533,197,545,195,550,167,538,138,516,112,489,76,439"/>
-<area shape="rect" href="classCui_1_1RollHistoryFormatOperation.html" title="Pick how the roll history lists the rolls." alt="" coords="168,597,401,623"/>
-<area shape="poly" title=" " alt="" coords="75,437,88,471,108,511,135,550,170,583,193,595,190,600,166,587,131,553,104,513,83,473,70,439"/>
-<area shape="rect" href="classCui_1_1ShowPlayersOperation.html" title="Show the user&#39;s players, or the buddy players. Nothing is sent." alt="" coords="185,647,384,672"/>
-<area shape="poly" title=" " alt="" coords="71,438,82,481,101,534,129,587,148,611,170,632,191,644,188,649,166,636,144,615,125,590,96,536,77,483,66,440"/>
-<area shape="rect" href="classCui_1_1ShowStatsOperation.html" title="Pick a table or a player to show statistics." alt="" coords="193,696,376,721"/>
-<area shape="poly" title=" " alt="" coords="69,439,77,491,94,557,107,591,124,624,144,655,170,681,194,696,191,700,166,685,140,658,119,627,102,593,89,558,71,492,63,440"/>
-<area shape="rect" href="classCui_1_1SwitchTableOperation.html" title="Switch to another table:" alt="" coords="189,745,381,771"/>
-<area shape="poly" title=" " alt="" coords="67,439,72,499,87,578,100,620,118,661,141,698,170,731,190,744,187,748,166,735,136,701,113,663,95,622,82,580,66,500,62,439"/>
-<area shape="rect" href="classCui_1_1UndoBetOperation.html" title="Take back the player&#39;s latest bet change." alt="" coords="199,795,370,820"/>
-<area shape="poly" title=" " alt="" coords="66,439,67,508,80,600,93,649,112,697,137,742,170,780,184,790,200,798,198,803,181,795,166,784,133,745,107,699,88,651,75,601,62,508,60,439"/>
-<area shape="rect" href="classCui_1_1ConfigureAutoOddsOperation.html" title="AutoOdds from the Configuration menu." alt="" coords="449,80,689,105"/>
-<area shape="poly" title=" " alt="" coords="387,105,449,100,449,105,388,111"/>
-<area shape="rect" href="classCui_1_1SetAutoOddsOperation.html" title="Set the Auto Odds Operation." alt="" coords="470,129,669,155"/>
-<area shape="poly" title=" " alt="" coords="388,123,470,131,470,136,387,128"/>
-<area shape="rect" href="classCui_1_1ManageQuickBetsOperation.html" title="Managing QuickBets, from the Configuration menu." alt="" coords="453,276,686,301"/>
-<area shape="poly" title=" " alt="" coords="401,301,452,296,453,302,402,306"/>
-<area shape="rect" href="classCui_1_1SaveToQuickBetsOperation.html" title="Save the bet being entered into QuickBets." alt="" coords="456,325,683,351"/>
-<area shape="poly" title=" " alt="" coords="402,321,456,326,455,331,401,327"/>
-<area shape="rect" href="classCui_1_1CreatePlayerOperation.html" title="Create a user player operation." alt="" coords="470,400,669,425"/>
-<area shape="poly" title=" " alt="" coords="372,444,495,423,496,428,373,450"/>
-<area shape="rect" href="classCui_1_1PickPlayerOperation.html" title="Pick one player for the operation." alt="" coords="478,449,661,475"/>
-<area shape="poly" title=" " alt="" coords="376,459,478,459,478,465,376,465"/>
-<area shape="rect" href="classCui_1_1RenamePlayerOperation.html" title="Rename the user player." alt="" coords="464,499,675,524"/>
-<area shape="poly" title=" " alt="" coords="373,474,496,496,495,501,372,480"/>
-<area shape="rect" href="classCui_1_1BuddyJoinsOperation.html" title="Seat a buddy player at the table." alt="" coords="745,351,932,376"/>
-<area shape="poly" title=" " alt="" coords="671,442,688,434,702,423,711,411,720,398,736,385,762,374,764,378,739,390,724,401,716,414,706,427,691,439,673,447"/>
-<area shape="rect" href="classCui_1_1BuddyLeavesOperation.html" title="Take a buddy player from the table." alt="" coords="737,400,940,425"/>
-<area shape="poly" title=" " alt="" coords="652,444,768,423,769,428,653,449"/>
-<area shape="rect" href="classCui_1_1BuddyPlaysOperation.html" title="Pick a buddy to watch or play." alt="" coords="743,449,934,475"/>
-<area shape="poly" title=" " alt="" coords="675,459,743,459,743,465,675,465"/>
-<area shape="rect" href="classCui_1_1DeletePlayerOperation.html" title="Delete one of the user&#39;s other players, after a confirmation." alt="" coords="739,499,938,524"/>
-<area shape="poly" title=" " alt="" coords="653,475,769,496,768,501,652,480"/>
-<area shape="rect" href="classCui_1_1SwitchPlayerOperation.html" title="Switch to another of the user&#39;s players." alt="" coords="739,548,938,573"/>
-<area shape="poly" title=" " alt="" coords="675,476,691,484,706,496,716,509,724,521,739,533,768,546,765,550,736,538,720,525,711,512,703,500,688,488,673,481"/>
+<area shape="rect" href="classCui_1_1Operation.html" title="One workflow the person can start: a short chain of dialogs, usually ending with a request to the Con..." alt="" coords="5,449,120,475"/>
+<area shape="rect" href="classCui_1_1AnimationSpeedOperation.html" title="Pick how fast the dice roll animation plays." alt="" coords="181,5,403,31"/>
+<area shape="poly" title=" " alt="" coords="64,436,76,347,97,228,110,168,126,114,145,70,166,40,182,29,185,33,170,44,150,73,132,116,116,170,102,229,81,348,69,436"/>
+<area shape="rect" href="classCui_1_1ApplyQuickBetsOperation.html" title="Pick one of the user&#39;s QuickBets entries and apply it." alt="" coords="183,55,401,80"/>
+<area shape="poly" title=" " alt="" coords="65,436,78,356,100,252,130,154,147,115,166,89,182,78,185,82,170,93,152,118,135,156,105,254,84,357,70,436"/>
+<area shape="rect" href="classCui_1_1AutoOddsOperation.html" title="The two AutoOdds operations." alt="" coords="203,104,381,129"/>
+<area shape="poly" title=" " alt="" coords="61,435,66,374,81,294,94,251,112,210,136,172,166,139,183,127,201,120,203,125,185,132,170,143,140,175,117,212,99,253,86,295,71,375,67,436"/>
+<area shape="rect" href="classCui_1_1BetFlagsOperation.html" title="Bet flag operations." alt="" coords="206,153,378,179"/>
+<area shape="poly" title=" " alt="" coords="63,436,71,383,88,316,101,281,118,246,140,215,166,188,185,176,205,168,207,173,187,181,170,192,144,218,123,249,106,283,93,317,76,384,68,436"/>
+<area shape="rect" href="classCui_1_1BuddyFollowOperation.html" title="Pick what the buddy players do when the user player changes tables." alt="" coords="193,203,391,228"/>
+<area shape="poly" title=" " alt="" coords="66,435,76,391,95,337,125,283,144,258,166,237,191,223,194,228,170,241,148,262,129,286,100,339,81,393,71,436"/>
+<area shape="rect" href="classCui_1_1BuddyRollsOperation.html" title="Change how buddy shooters roll the dice by themselves." alt="" coords="198,252,386,277"/>
+<area shape="poly" title=" " alt="" coords="70,435,83,401,103,360,131,320,166,286,196,272,199,277,170,291,135,323,108,363,88,403,74,437"/>
+<area shape="rect" href="classCui_1_1EditQuickBetsOperation.html" title="The two operations that change QuickBets." alt="" coords="189,301,395,327"/>
+<area shape="poly" title=" " alt="" coords="75,436,112,384,137,358,167,336,192,324,194,329,169,340,141,362,116,388,80,439"/>
+<area shape="rect" href="classCui_1_1ListTablesOperation.html" title="Show the tables." alt="" coords="203,351,381,376"/>
+<area shape="poly" title=" " alt="" coords="87,438,123,410,167,385,201,373,203,378,169,390,126,414,90,442"/>
+<area shape="rect" href="classCui_1_1MakeBetOperation.html" title="Make a bet, or put odds on one." alt="" coords="206,400,378,425"/>
+<area shape="poly" title=" " alt="" coords="127,443,167,434,222,423,223,428,169,439,128,449"/>
+<area shape="rect" href="classCui_1_1MakeProgressiveBetOperation.html" title="Place a progressive bet." alt="" coords="168,449,416,475"/>
+<area shape="poly" title=" " alt="" coords="134,459,168,459,168,465,134,465"/>
+<area shape="rect" href="classCui_1_1PlayerOperation.html" title="Identifies shared info for ReqManagePlayer operations." alt="" coords="214,499,370,524"/>
+<area shape="poly" title=" " alt="" coords="132,475,169,483,228,496,227,501,167,489,130,480"/>
+<area shape="rect" href="classCui_1_1QuitOperation.html" title="Ask the person to confirm, then tell the Controller to terminate." alt="" coords="221,548,363,573"/>
+<area shape="poly" title=" " alt="" coords="91,482,126,509,169,533,221,549,220,554,167,538,123,513,87,486"/>
+<area shape="rect" href="classCui_1_1RemoveBetOperation.html" title="Allow user to choose a bet undo." alt="" coords="197,597,387,623"/>
+<area shape="poly" title=" " alt="" coords="80,485,116,535,141,561,169,582,198,595,195,600,167,587,137,565,112,539,76,488"/>
+<area shape="rect" href="classCui_1_1RemoveProgressiveBetOperation.html" title="Take a progressive bet off the table." alt="" coords="191,647,393,687"/>
+<area shape="poly" title=" " alt="" coords="75,487,88,520,108,560,135,600,170,633,192,646,189,651,166,637,131,603,104,563,83,523,70,489"/>
+<area shape="rect" href="classCui_1_1RollHistoryFormatOperation.html" title="Pick how the roll history lists the rolls." alt="" coords="175,712,409,737"/>
+<area shape="poly" title=" " alt="" coords="70,488,80,534,98,591,127,649,147,675,170,697,190,710,187,714,166,701,143,678,123,652,93,593,75,535,65,489"/>
+<area shape="rect" href="classCui_1_1ShowPlayersOperation.html" title="Show the user&#39;s players, or the buddy players. Nothing is sent." alt="" coords="193,761,391,787"/>
+<area shape="poly" title=" " alt="" coords="68,488,74,543,91,614,104,651,121,687,143,720,170,748,194,762,191,767,166,752,139,723,116,689,99,653,86,616,69,544,63,489"/>
+<area shape="rect" href="classCui_1_1ShowStatsOperation.html" title="Pick a table or a player to show statistics." alt="" coords="201,811,383,836"/>
+<area shape="poly" title=" " alt="" coords="66,488,70,552,84,636,97,680,115,723,139,763,170,797,184,808,201,815,199,820,182,812,166,801,135,766,110,726,92,682,79,637,65,553,61,489"/>
+<area shape="rect" href="classCui_1_1SwitchTableOperation.html" title="Switch to another table:" alt="" coords="196,860,388,885"/>
+<area shape="poly" title=" " alt="" coords="70,488,83,571,104,679,134,781,151,821,170,847,197,863,194,868,166,851,146,823,129,783,99,680,78,572,65,489"/>
+<area shape="rect" href="classCui_1_1UndoBetOperation.html" title="Take back the player&#39;s latest bet change." alt="" coords="207,909,377,935"/>
+<area shape="poly" title=" " alt="" coords="69,488,80,580,101,703,114,765,131,821,149,866,170,896,187,908,208,916,206,921,185,913,166,900,144,869,126,823,109,766,95,704,75,581,64,489"/>
+<area shape="rect" href="classCui_1_1ConfigureAutoOddsOperation.html" title="AutoOdds from the Configuration menu." alt="" coords="464,80,704,105"/>
+<area shape="poly" title=" " alt="" coords="395,106,464,100,464,105,396,111"/>
+<area shape="rect" href="classCui_1_1SetAutoOddsOperation.html" title="Set the Auto Odds Operation." alt="" coords="485,129,683,155"/>
+<area shape="poly" title=" " alt="" coords="395,123,484,131,484,136,395,128"/>
+<area shape="rect" href="classCui_1_1ManageQuickBetsOperation.html" title="Managing QuickBets, from the Configuration menu." alt="" coords="467,277,701,303"/>
+<area shape="poly" title=" " alt="" coords="409,302,467,297,467,302,409,307"/>
+<area shape="rect" href="classCui_1_1SaveToQuickBetsOperation.html" title="Save the bet being entered into QuickBets." alt="" coords="471,327,697,352"/>
+<area shape="poly" title=" " alt="" coords="409,321,470,327,470,332,409,327"/>
+<area shape="rect" href="classCui_1_1CreatePlayerOperation.html" title="Create a user player operation." alt="" coords="485,449,683,475"/>
+<area shape="poly" title=" " alt="" coords="381,494,507,472,508,477,382,499"/>
+<area shape="rect" href="classCui_1_1PickPlayerOperation.html" title="Pick one player for the operation." alt="" coords="493,499,675,524"/>
+<area shape="poly" title=" " alt="" coords="384,509,492,509,492,514,384,514"/>
+<area shape="rect" href="classCui_1_1RenamePlayerOperation.html" title="Rename the user player." alt="" coords="479,548,689,573"/>
+<area shape="poly" title=" " alt="" coords="382,524,508,545,507,551,381,529"/>
+<area shape="rect" href="classCui_1_1BuddyJoinsOperation.html" title="Seat a buddy player at the table." alt="" coords="760,400,947,425"/>
+<area shape="poly" title=" " alt="" coords="685,492,703,484,717,472,726,460,735,447,751,434,777,423,779,428,753,439,739,451,730,463,721,476,705,488,688,497"/>
+<area shape="rect" href="classCui_1_1BuddyLeavesOperation.html" title="Take a buddy player from the table." alt="" coords="752,449,955,475"/>
+<area shape="poly" title=" " alt="" coords="667,494,783,472,784,477,668,499"/>
+<area shape="rect" href="classCui_1_1BuddyPlaysOperation.html" title="Pick a buddy to watch or play." alt="" coords="758,499,949,524"/>
+<area shape="poly" title=" " alt="" coords="689,509,758,509,758,514,689,514"/>
+<area shape="rect" href="classCui_1_1DeletePlayerOperation.html" title="Delete one of the user&#39;s other players, after a confirmation." alt="" coords="754,548,953,573"/>
+<area shape="poly" title=" " alt="" coords="668,524,784,545,783,551,667,529"/>
+<area shape="rect" href="classCui_1_1SwitchPlayerOperation.html" title="Switch to another of the user&#39;s players." alt="" coords="754,597,953,623"/>
+<area shape="poly" title=" " alt="" coords="689,526,705,533,721,545,730,558,739,571,753,582,782,595,780,600,751,587,735,574,726,561,717,549,703,538,687,530"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_119.png" border="0" usemap="#aCui_1_1OperationManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_142.png" border="0" usemap="#aCui_1_1OperationManager" loading="lazy" alt=""/>
 <map name="aCui_1_1OperationManager" id="aCui_1_1OperationManager">
 <area shape="rect" href="classCui_1_1OperationManager.html" title="Runs the workflows the person starts from the menus, one at a time." alt="" coords="5,5,177,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_120.png" border="0" usemap="#aCui_1_1PlayerAreaAllPlayers" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_143.png" border="0" usemap="#aCui_1_1PlayerAreaAllPlayers" loading="lazy" alt=""/>
 <map name="aCui_1_1PlayerAreaAllPlayers" id="aCui_1_1PlayerAreaAllPlayers">
 <area shape="rect" href="classCui_1_1PlayerAreaAllPlayers.html" title="Manage the PlayerAreaAllPlayers window." alt="" coords="5,5,192,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_121.png" border="0" usemap="#aCui_1_1PlayerAreaOnePlayer" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_144.png" border="0" usemap="#aCui_1_1PlayerAreaOnePlayer" loading="lazy" alt=""/>
 <map name="aCui_1_1PlayerAreaOnePlayer" id="aCui_1_1PlayerAreaOnePlayer">
 <area shape="rect" href="classCui_1_1PlayerAreaOnePlayer.html" title="Manage the PlayerAreaOnePlayer window." alt="" coords="5,5,195,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_122.png" border="0" usemap="#aCui_1_1RollEntry" loading="lazy" alt=""/>
-<map name="aCui_1_1RollEntry" id="aCui_1_1RollEntry">
-<area shape="rect" href="structCui_1_1RollEntry.html" title="One remembered roll." alt="" coords="5,5,116,31"/>
+<tr><td><img src="inherit_graph_145.png" border="0" usemap="#aCui_1_1ShownRolls" loading="lazy" alt=""/>
+<map name="aCui_1_1ShownRolls" id="aCui_1_1ShownRolls">
+<area shape="rect" href="classCui_1_1ShownRolls.html" title="How far the View has shown the active table&#39;s rolls." alt="" coords="5,5,132,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_123.png" border="0" usemap="#aCui_1_1RollLog" loading="lazy" alt=""/>
-<map name="aCui_1_1RollLog" id="aCui_1_1RollLog">
-<area shape="rect" href="classCui_1_1RollLog.html" title="The View&#39;s memory of recent rolls, newest first." alt="" coords="5,5,104,31"/>
-</map>
-</td></tr>
-<tr><td><img src="inherit_graph_124.png" border="0" usemap="#aCui_1_1StatsBar" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_146.png" border="0" usemap="#aCui_1_1StatsBar" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsBar" id="aCui_1_1StatsBar">
 <area shape="rect" href="structCui_1_1StatsBar.html" title="One row of a bar graph." alt="" coords="5,5,112,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_125.png" border="0" usemap="#aCui_1_1StatsCell" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_147.png" border="0" usemap="#aCui_1_1StatsCell" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsCell" id="aCui_1_1StatsCell">
 <area shape="rect" href="structCui_1_1StatsCell.html" title="Text at a column. For a table row or a column head." alt="" coords="5,5,115,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_126.png" border="0" usemap="#aCui_1_1StatsLine" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_148.png" border="0" usemap="#aCui_1_1StatsLine" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsLine" id="aCui_1_1StatsLine">
 <area shape="rect" href="structCui_1_1StatsLine.html" title="One line of a statistics screen." alt="" coords="5,5,116,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_127.png" border="0" usemap="#aCui_1_1StatsLines" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_149.png" border="0" usemap="#aCui_1_1StatsLines" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsLines" id="aCui_1_1StatsLines">
 <area shape="rect" href="classCui_1_1StatsLines.html" title="The content of one statistics screen, as lines." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_128.png" border="0" usemap="#aCui_1_1StatsNavigator" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_150.png" border="0" usemap="#aCui_1_1StatsNavigator" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsNavigator" id="aCui_1_1StatsNavigator">
 <area shape="rect" href="classCui_1_1StatsNavigator.html" title="Where the person is in the Statistics screens." alt="" coords="5,5,153,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_129.png" border="0" usemap="#aCui_1_1StatsPageInfo" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_151.png" border="0" usemap="#aCui_1_1StatsPageInfo" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsPageInfo" id="aCui_1_1StatsPageInfo">
 <area shape="rect" href="structCui_1_1StatsPageInfo.html" title="One screen of statistics." alt="" coords="5,5,145,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_130.png" border="0" usemap="#aCui_1_1StatsPair" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_152.png" border="0" usemap="#aCui_1_1StatsPair" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsPair" id="aCui_1_1StatsPair">
 <area shape="rect" href="structCui_1_1StatsPair.html" title="One &quot;label ...... value&quot; pair." alt="" coords="5,5,113,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_131.png" border="0" usemap="#aCui_1_1StatsSubject" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_153.png" border="0" usemap="#aCui_1_1StatsSubject" loading="lazy" alt=""/>
 <map name="aCui_1_1StatsSubject" id="aCui_1_1StatsSubject">
 <area shape="rect" href="structCui_1_1StatsSubject.html" title="One table or player whose statistics can be viewed." alt="" coords="5,5,137,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_132.png" border="0" usemap="#aCui_1_1SurfaceBase" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_154.png" border="0" usemap="#aCui_1_1SurfaceBase" loading="lazy" alt=""/>
 <map name="aCui_1_1SurfaceBase" id="aCui_1_1SurfaceBase">
-<area shape="rect" href="classCui_1_1SurfaceBase.html" title="Common abstraction for anything occupying a visible/input surface." alt="" coords="5,869,137,895"/>
-<area shape="rect" href="classCui_1_1DialogBase.html" title="Specialized surface type for dialog boxes." alt="" coords="186,203,311,228"/>
-<area shape="poly" title=" " alt="" coords="77,856,241,228,247,229,82,857"/>
-<area shape="rect" href="classCui_1_1MenuBase.html" title="Specialized surface type for menus." alt="" coords="189,671,308,696"/>
-<area shape="poly" title=" " alt="" coords="91,857,234,694,238,698,95,861"/>
-<area shape="rect" href="classCui_1_1PanelBase.html" title="A Window physically contained within a full screen Surface." alt="" coords="189,1091,308,1116"/>
-<area shape="poly" title=" " alt="" coords="94,904,239,1089,235,1092,89,907"/>
-<area shape="rect" href="classCui_1_1ScreenBase.html" title="Specialized surface type for full screens." alt="" coords="185,1337,312,1363"/>
-<area shape="poly" title=" " alt="" coords="85,907,245,1336,240,1338,80,909"/>
-<area shape="rect" href="classCui_1_1DialogBetAmount.html" title="Obtains bet amount from user." alt="" coords="379,5,546,31"/>
-<area shape="poly" title=" " alt="" coords="257,188,271,154,293,114,322,74,358,40,380,28,382,33,362,44,326,77,298,117,276,157,262,191"/>
+<area shape="rect" href="classCui_1_1SurfaceBase.html" title="Common abstraction for anything occupying a visible/input surface." alt="" coords="5,1017,137,1043"/>
+<area shape="rect" href="classCui_1_1DialogBase.html" title="Specialized surface type for dialog boxes." alt="" coords="186,252,311,277"/>
+<area shape="poly" title=" " alt="" coords="76,1003,242,277,247,278,81,1004"/>
+<area shape="rect" href="classCui_1_1MenuBase.html" title="Specialized surface type for menus." alt="" coords="189,795,308,820"/>
+<area shape="poly" title=" " alt="" coords="89,1004,235,819,239,822,94,1008"/>
+<area shape="rect" href="classCui_1_1PanelBase.html" title="A Window physically contained within a full screen Surface." alt="" coords="189,1239,308,1264"/>
+<area shape="poly" title=" " alt="" coords="94,1052,239,1237,235,1240,89,1055"/>
+<area shape="rect" href="classCui_1_1ScreenBase.html" title="Specialized surface type for full screens." alt="" coords="185,1485,312,1511"/>
+<area shape="poly" title=" " alt="" coords="85,1055,245,1484,240,1486,80,1057"/>
+<area shape="rect" href="classCui_1_1DialogBetAmount.html" title="Obtains bet amount from user." alt="" coords="380,5,547,31"/>
+<area shape="poly" title=" " alt="" coords="253,238,265,194,285,141,316,86,336,61,358,40,379,28,381,33,362,44,339,65,320,89,290,143,270,196,258,239"/>
 <area shape="rect" href="classCui_1_1DialogConfirm.html" title="Confirmation dialog for yes/no/cancel operations." alt="" coords="391,55,535,80"/>
-<area shape="poly" title=" " alt="" coords="263,190,302,138,328,112,359,89,389,76,392,81,361,94,332,116,306,142,267,193"/>
-<area shape="rect" href="classCui_1_1DialogDeepRollHistory.html" title="Popup listing the last 120 rolls, most detailed format only." alt="" coords="363,104,562,129"/>
-<area shape="poly" title=" " alt="" coords="274,192,313,164,359,138,392,127,394,132,361,143,316,168,277,196"/>
-<area shape="rect" href="classCui_1_1DialogError.html" title="Display diagnostic in a pop up, user must acknowledege." alt="" coords="401,153,525,179"/>
-<area shape="poly" title=" " alt="" coords="317,197,406,176,407,181,318,202"/>
-<area shape="rect" href="classCui_1_1DialogMessage.html" title="Present a message that the user must acknowledge." alt="" coords="387,203,538,228"/>
-<area shape="poly" title=" " alt="" coords="325,213,387,213,387,218,325,218"/>
-<area shape="rect" href="classCui_1_1DialogPicker.html" title="Shows a short list, usually to pick one." alt="" coords="397,252,529,277"/>
-<area shape="poly" title=" " alt="" coords="318,229,407,249,406,255,317,234"/>
-<area shape="rect" href="classCui_1_1DialogQuickBetsSetAdd.html" title="Saves the bet being entered into a QuickBets entry." alt="" coords="360,301,565,327"/>
-<area shape="poly" title=" " alt="" coords="278,234,316,261,361,286,397,299,396,304,359,291,313,266,275,239"/>
-<area shape="rect" href="classCui_1_1DialogTextInput.html" title="Asks the person to type one line of text, such as a name." alt="" coords="386,351,539,376"/>
-<area shape="poly" title=" " alt="" coords="267,238,306,288,332,314,361,336,389,348,387,353,359,340,329,318,302,292,263,241"/>
-<area shape="rect" href="classCui_1_1MenuBetFlags.html" title="Choose which bets to turn off or on." alt="" coords="391,400,535,425"/>
-<area shape="poly" title=" " alt="" coords="251,656,262,608,282,548,313,487,334,459,358,435,389,418,392,423,362,439,338,462,318,490,287,550,267,609,257,657"/>
-<area shape="rect" href="classCui_1_1MenuBetting.html" title="Menu for full ScreenCrapsTable." alt="" coords="395,449,530,475"/>
-<area shape="poly" title=" " alt="" coords="255,656,268,617,289,571,319,524,358,484,394,467,396,472,362,488,323,527,294,573,273,619,260,658"/>
-<area shape="rect" href="classCui_1_1MenuConfigure.html" title="Display choices for game control and configuration." alt="" coords="388,499,537,524"/>
-<area shape="poly" title=" " alt="" coords="260,657,297,594,325,561,359,533,387,520,389,525,361,538,329,565,302,597,264,659"/>
-<area shape="rect" href="classCui_1_1MenuControl.html" title="Display choices for game control and configuration." alt="" coords="395,548,530,573"/>
-<area shape="poly" title=" " alt="" coords="267,659,307,619,332,599,359,582,394,569,396,574,361,587,335,604,310,623,271,662"/>
-<area shape="rect" href="classCui_1_1MenuHelp.html" title="Help for new craps players and for working the game." alt="" coords="404,597,521,623"/>
-<area shape="poly" title=" " alt="" coords="286,662,359,631,403,619,405,624,361,637,288,667"/>
-<area shape="rect" href="classCui_1_1MenuNavBarViews.html" title="Display choices for switching Player Views." alt="" coords="375,647,550,672"/>
-<area shape="poly" title=" " alt="" coords="321,673,375,666,375,672,322,678"/>
-<area shape="rect" href="classCui_1_1MenuOddsBet.html" title="Display choices for making odds bets." alt="" coords="391,696,534,721"/>
-<area shape="poly" title=" " alt="" coords="322,689,392,698,391,703,322,695"/>
-<area shape="rect" href="classCui_1_1MenuPivot.html" title="Display choices for Place Bets." alt="" coords="403,745,523,771"/>
-<area shape="poly" title=" " alt="" coords="289,700,361,730,404,743,402,748,359,735,286,705"/>
-<area shape="rect" href="classCui_1_1MenuPlayers.html" title="Display choices for game control and configuration." alt="" coords="395,795,530,820"/>
-<area shape="poly" title=" " alt="" coords="271,704,310,743,335,763,361,780,396,793,394,798,359,784,332,767,307,747,267,708"/>
-<area shape="rect" href="classCui_1_1MenuStats.html" title="The first level of Statistics: Table or Player." alt="" coords="403,844,523,869"/>
-<area shape="poly" title=" " alt="" coords="264,707,302,769,329,802,361,829,381,839,403,847,401,852,379,844,359,834,325,806,298,772,260,710"/>
-<area shape="rect" href="classCui_1_1MenuTable.html" title="The table menu, from Control, Tables." alt="" coords="402,893,523,919"/>
-<area shape="poly" title=" " alt="" coords="260,709,273,747,294,793,323,840,362,879,381,890,403,897,401,902,379,895,358,883,319,843,289,796,268,749,255,710"/>
-<area shape="rect" href="classCui_1_1WindowAnimation.html" title="Animation window for dice rolls." alt="" coords="377,943,548,968"/>
-<area shape="poly" title=" " alt="" coords="263,1078,302,1026,328,1000,359,977,384,966,386,971,361,982,332,1004,306,1030,267,1081"/>
-<area shape="rect" href="classCui_1_1WindowHouseBrief.html" title="Window showing Table / House information." alt="" coords="375,992,550,1017"/>
-<area shape="poly" title=" " alt="" coords="274,1080,313,1052,359,1026,392,1015,394,1020,361,1031,316,1056,277,1084"/>
-<area shape="rect" href="classCui_1_1WindowMessageArea.html" title="Panel listing recent game&#45;play messages, newest at the bottom." alt="" coords="367,1041,558,1067"/>
-<area shape="poly" title=" " alt="" coords="317,1085,406,1064,407,1069,318,1090"/>
-<area shape="rect" href="classCui_1_1WindowNavBar.html" title="Bottom bar to offer always on screen menu choices." alt="" coords="387,1091,538,1116"/>
-<area shape="poly" title=" " alt="" coords="322,1101,387,1101,387,1106,322,1106"/>
-<area shape="rect" href="classCui_1_1WindowPlayerArea.html" title="Window to manage the player area." alt="" coords="375,1140,550,1165"/>
-<area shape="poly" title=" " alt="" coords="318,1117,407,1137,406,1143,317,1122"/>
-<area shape="rect" href="classCui_1_1WindowPlayerBrief.html" title="Window showing abbreviated Player information." alt="" coords="375,1189,550,1215"/>
-<area shape="poly" title=" " alt="" coords="278,1122,316,1149,361,1174,397,1187,396,1192,359,1179,313,1154,275,1127"/>
-<area shape="rect" href="classCui_1_1WindowRollHistory.html" title="Display history of dice rolls." alt="" coords="375,1239,550,1264"/>
-<area shape="poly" title=" " alt="" coords="267,1126,306,1176,332,1202,361,1224,389,1236,387,1241,359,1228,329,1206,302,1180,263,1129"/>
-<area shape="rect" href="classCui_1_1WindowTitleBar.html" title="Manage the topmost window, holds the title." alt="" coords="385,1288,540,1313"/>
-<area shape="poly" title=" " alt="" coords="262,1128,276,1161,298,1201,326,1240,362,1273,386,1286,384,1291,358,1278,322,1244,293,1204,272,1164,257,1130"/>
-<area shape="rect" href="classCui_1_1ScreenCrapsTable.html" title="Craps Table Screen." alt="" coords="379,1337,546,1363"/>
-<area shape="poly" title=" " alt="" coords="326,1347,379,1347,379,1353,326,1353"/>
-<area shape="rect" href="classCui_1_1ScreenStats.html" title="The full screen on which statistics are shown." alt="" coords="399,1387,527,1412"/>
-<area shape="poly" title=" " alt="" coords="318,1363,407,1384,406,1389,317,1368"/>
+<area shape="poly" title=" " alt="" coords="257,238,271,204,293,163,322,123,358,89,390,74,392,79,362,94,326,127,298,166,276,206,262,240"/>
+<area shape="rect" href="classCui_1_1DialogDeepPointHistory.html" title="Popup listing the last 20 point cycles." alt="" coords="360,104,567,129"/>
+<area shape="poly" title=" " alt="" coords="263,239,302,188,328,161,359,138,384,127,386,132,361,143,332,165,306,191,267,242"/>
+<area shape="rect" href="classCui_1_1DialogDeepRollHistory.html" title="Popup listing the last 120 rolls, most detailed format only." alt="" coords="364,153,563,179"/>
+<area shape="poly" title=" " alt="" coords="274,241,313,213,359,188,391,176,393,181,361,192,316,218,277,245"/>
+<area shape="rect" href="classCui_1_1DialogError.html" title="Display diagnostic in a pop up, user must acknowledege." alt="" coords="401,203,525,228"/>
+<area shape="poly" title=" " alt="" coords="317,246,407,225,408,231,319,251"/>
+<area shape="rect" href="classCui_1_1DialogMessage.html" title="Present a message that the user must acknowledge." alt="" coords="388,252,539,277"/>
+<area shape="poly" title=" " alt="" coords="326,262,388,262,388,267,326,267"/>
+<area shape="rect" href="classCui_1_1DialogPicker.html" title="Shows a short list, usually to pick one." alt="" coords="397,301,529,327"/>
+<area shape="poly" title=" " alt="" coords="319,278,408,299,407,304,317,283"/>
+<area shape="rect" href="classCui_1_1DialogProgressiveBets.html" title="Shows the player&#39;s progressive bets, or what they all pay." alt="" coords="364,351,563,376"/>
+<area shape="poly" title=" " alt="" coords="278,284,316,311,361,336,397,348,395,353,359,340,313,315,275,288"/>
+<area shape="rect" href="classCui_1_1DialogQuickBetsSetAdd.html" title="Saves the bet being entered into a QuickBets entry." alt="" coords="361,400,566,425"/>
+<area shape="poly" title=" " alt="" coords="267,287,306,337,332,363,361,385,389,397,387,402,359,390,329,367,302,341,263,290"/>
+<area shape="rect" href="classCui_1_1DialogTextInput.html" title="Asks the person to type one line of text, such as a name." alt="" coords="387,449,540,475"/>
+<area shape="poly" title=" " alt="" coords="262,289,276,323,298,362,326,402,362,434,388,448,385,453,358,439,322,405,293,365,272,325,257,291"/>
+<area shape="rect" href="classCui_1_1MenuBetFlags.html" title="Choose which bets to turn off or on." alt="" coords="391,499,535,524"/>
+<area shape="poly" title=" " alt="" coords="250,780,259,728,278,661,292,626,310,592,332,561,358,533,390,516,392,521,362,537,336,564,314,595,297,628,283,663,264,729,255,781"/>
+<area shape="rect" href="classCui_1_1MenuBetting.html" title="Menu for full ScreenCrapsTable." alt="" coords="396,548,531,573"/>
+<area shape="poly" title=" " alt="" coords="253,780,265,737,285,683,316,629,336,604,358,583,376,572,395,565,396,570,378,577,362,587,339,608,320,632,290,686,270,739,258,782"/>
+<area shape="rect" href="classCui_1_1MenuConfigure.html" title="Display choices for game control and configuration." alt="" coords="389,597,538,623"/>
+<area shape="poly" title=" " alt="" coords="257,780,271,746,293,706,322,666,358,632,387,618,389,622,362,636,326,669,298,709,276,749,262,783"/>
+<area shape="rect" href="classCui_1_1MenuControl.html" title="Display choices for game control and configuration." alt="" coords="396,647,531,672"/>
+<area shape="poly" title=" " alt="" coords="263,782,302,730,328,703,359,681,394,666,397,671,361,686,332,708,306,734,267,785"/>
+<area shape="rect" href="classCui_1_1MenuHelp.html" title="Help for new craps players and for working the game." alt="" coords="405,696,522,721"/>
+<area shape="poly" title=" " alt="" coords="274,784,313,756,359,730,403,716,405,721,361,735,316,760,277,788"/>
+<area shape="rect" href="classCui_1_1MenuNavBarViews.html" title="Display choices for switching Player Views." alt="" coords="376,745,551,771"/>
+<area shape="poly" title=" " alt="" coords="317,789,407,768,408,773,319,794"/>
+<area shape="rect" href="classCui_1_1MenuOddsBet.html" title="Display choices for making odds bets." alt="" coords="392,795,535,820"/>
+<area shape="poly" title=" " alt="" coords="322,805,392,805,392,810,322,810"/>
+<area shape="rect" href="classCui_1_1MenuPivot.html" title="Display choices for Place Bets." alt="" coords="403,844,523,869"/>
+<area shape="poly" title=" " alt="" coords="319,821,408,841,407,847,317,826"/>
+<area shape="rect" href="classCui_1_1MenuPlayers.html" title="Display choices for game control and configuration." alt="" coords="396,893,531,919"/>
+<area shape="poly" title=" " alt="" coords="278,826,316,853,361,878,397,891,395,896,359,883,313,858,275,831"/>
+<area shape="rect" href="classCui_1_1MenuProgressive.html" title="Menu of the progressive bets, opened from MenuBetting with [v]." alt="" coords="382,943,545,968"/>
+<area shape="poly" title=" " alt="" coords="267,830,306,880,332,906,361,928,389,940,387,945,359,932,329,910,302,884,263,833"/>
+<area shape="rect" href="classCui_1_1MenuStats.html" title="The first level of Statistics: Table or Player." alt="" coords="403,992,523,1017"/>
+<area shape="poly" title=" " alt="" coords="262,832,276,865,298,905,326,944,362,977,382,988,404,995,402,1000,380,993,358,981,322,948,293,908,272,868,257,834"/>
+<area shape="rect" href="classCui_1_1MenuTable.html" title="The table menu, from Control, Tables." alt="" coords="403,1041,524,1067"/>
+<area shape="poly" title=" " alt="" coords="258,833,270,876,290,928,321,982,340,1006,362,1027,381,1038,403,1046,402,1051,379,1043,358,1031,336,1009,316,985,286,930,265,877,253,834"/>
+<area shape="rect" href="classCui_1_1WindowAnimation.html" title="Animation window for dice rolls." alt="" coords="378,1091,549,1116"/>
+<area shape="poly" title=" " alt="" coords="263,1226,302,1174,328,1147,359,1125,384,1114,386,1118,361,1130,332,1152,306,1178,267,1229"/>
+<area shape="rect" href="classCui_1_1WindowHouseBrief.html" title="Window showing Table / House information." alt="" coords="376,1140,551,1165"/>
+<area shape="poly" title=" " alt="" coords="274,1228,313,1200,359,1174,391,1163,393,1168,361,1179,316,1204,277,1232"/>
+<area shape="rect" href="classCui_1_1WindowMessageArea.html" title="Panel listing recent game&#45;play messages, newest at the bottom." alt="" coords="368,1189,559,1215"/>
+<area shape="poly" title=" " alt="" coords="317,1233,407,1212,408,1217,319,1238"/>
+<area shape="rect" href="classCui_1_1WindowNavBar.html" title="Bottom bar to offer always on screen menu choices." alt="" coords="388,1239,539,1264"/>
+<area shape="poly" title=" " alt="" coords="322,1249,388,1249,388,1254,322,1254"/>
+<area shape="rect" href="classCui_1_1WindowPlayerArea.html" title="Window to manage the player area." alt="" coords="376,1288,551,1313"/>
+<area shape="poly" title=" " alt="" coords="319,1265,408,1285,407,1291,317,1270"/>
+<area shape="rect" href="classCui_1_1WindowPlayerBrief.html" title="Window showing abbreviated Player information." alt="" coords="376,1337,551,1363"/>
+<area shape="poly" title=" " alt="" coords="278,1270,316,1297,361,1322,397,1335,395,1340,359,1327,313,1302,275,1275"/>
+<area shape="rect" href="classCui_1_1WindowRollHistory.html" title="Display history of dice rolls." alt="" coords="376,1387,551,1412"/>
+<area shape="poly" title=" " alt="" coords="267,1274,306,1324,332,1350,361,1372,389,1384,387,1389,359,1376,329,1354,302,1328,263,1277"/>
+<area shape="rect" href="classCui_1_1WindowTitleBar.html" title="Manage the topmost window, holds the title." alt="" coords="386,1436,541,1461"/>
+<area shape="poly" title=" " alt="" coords="262,1276,276,1309,298,1349,326,1388,362,1421,387,1434,384,1439,358,1426,322,1392,293,1352,272,1312,257,1278"/>
+<area shape="rect" href="classCui_1_1ScreenCrapsTable.html" title="Craps Table Screen." alt="" coords="380,1485,547,1511"/>
+<area shape="poly" title=" " alt="" coords="326,1495,380,1495,380,1501,326,1501"/>
+<area shape="rect" href="classCui_1_1ScreenStats.html" title="The full screen on which statistics are shown." alt="" coords="399,1535,527,1560"/>
+<area shape="poly" title=" " alt="" coords="319,1511,408,1532,407,1537,317,1516"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_133.png" border="0" usemap="#aCui_1_1SurfaceManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_155.png" border="0" usemap="#aCui_1_1SurfaceManager" loading="lazy" alt=""/>
 <map name="aCui_1_1SurfaceManager" id="aCui_1_1SurfaceManager">
 <area shape="rect" href="classCui_1_1SurfaceManager.html" title="Manages the active CUI surface stack and surface lifecycle." alt="" coords="5,5,163,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_134.png" border="0" usemap="#aCui_1_1WindowPosition" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_156.png" border="0" usemap="#aCui_1_1WindowPosition" loading="lazy" alt=""/>
 <map name="aCui_1_1WindowPosition" id="aCui_1_1WindowPosition">
 <area shape="rect" href="structCui_1_1WindowPosition.html" title="Window position." alt="" coords="5,5,160,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_135.png" border="0" usemap="#aCui_1_1WindowRect" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_157.png" border="0" usemap="#aCui_1_1WindowRect" loading="lazy" alt=""/>
 <map name="aCui_1_1WindowRect" id="aCui_1_1WindowRect">
 <area shape="rect" href="structCui_1_1WindowRect.html" title="Sizing a rectangle." alt="" coords="5,5,137,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_136.png" border="0" usemap="#aCui_1_1WindowSize" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_158.png" border="0" usemap="#aCui_1_1WindowSize" loading="lazy" alt=""/>
 <map name="aCui_1_1WindowSize" id="aCui_1_1WindowSize">
 <area shape="rect" href="structCui_1_1WindowSize.html" title="Sizing a window." alt="" coords="5,5,136,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_137.png" border="0" usemap="#aCui_1_1WorkOrderDispatcher" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_159.png" border="0" usemap="#aCui_1_1WorkOrderDispatcher" loading="lazy" alt=""/>
 <map name="aCui_1_1WorkOrderDispatcher" id="aCui_1_1WorkOrderDispatcher">
 <area shape="rect" href="classCui_1_1WorkOrderDispatcher.html" title="Dispatches work orders to the many CUI presentation classes." alt="" coords="5,5,196,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_138.png" border="0" usemap="#aCui_1_1WorkOrderEvent" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_160.png" border="0" usemap="#aCui_1_1WorkOrderEvent" loading="lazy" alt=""/>
 <map name="aCui_1_1WorkOrderEvent" id="aCui_1_1WorkOrderEvent">
 <area shape="rect" href="structCui_1_1WorkOrderEvent.html" title="Pass around work orders." alt="" coords="5,5,163,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_139.png" border="0" usemap="#aCui_1_1WorkOrderKey" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_161.png" border="0" usemap="#aCui_1_1WorkOrderKey" loading="lazy" alt=""/>
 <map name="aCui_1_1WorkOrderKey" id="aCui_1_1WorkOrderKey">
 <area shape="rect" href="structCui_1_1WorkOrderKey.html" title="Pass around input key value." alt="" coords="5,5,149,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_140.png" border="0" usemap="#aCui_1_1WorkOrderSurface" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_162.png" border="0" usemap="#aCui_1_1WorkOrderSurface" loading="lazy" alt=""/>
 <map name="aCui_1_1WorkOrderSurface" id="aCui_1_1WorkOrderSurface">
 <area shape="rect" href="structCui_1_1WorkOrderSurface.html" title="Identify a work order surface." alt="" coords="5,5,175,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_141.png" border="0" usemap="#aGameMessage" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_163.png" border="0" usemap="#aGameMessage" loading="lazy" alt=""/>
 <map name="aGameMessage" id="aGameMessage">
 <area shape="rect" href="classGameMessage.html" title="One entry for the Message Area, built from styled segments." alt="" coords="5,5,124,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_142.png" border="0" usemap="#aGbl" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_164.png" border="0" usemap="#aGbl" loading="lazy" alt=""/>
 <map name="aGbl" id="aGbl">
 <area shape="rect" href="classGbl.html" title="Collection of public global classes." alt="" coords="5,5,49,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_143.png" border="0" usemap="#aGen_1_1BuildInfo" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_165.png" border="0" usemap="#aGen_1_1BuildInfo" loading="lazy" alt=""/>
 <map name="aGen_1_1BuildInfo" id="aGen_1_1BuildInfo">
 <area shape="rect" href="classGen_1_1BuildInfo.html" title="Captured information about a program&#39;s build." alt="" coords="5,5,120,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_144.png" border="0" usemap="#aGen_1_1ConfigLayer" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_166.png" border="0" usemap="#aGen_1_1ConfigLayer" loading="lazy" alt=""/>
 <map name="aGen_1_1ConfigLayer" id="aGen_1_1ConfigLayer">
 <area shape="rect" href="classGen_1_1ConfigLayer.html" title="A layer in a multi&#45;layer configuration set." alt="" coords="5,5,139,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_145.png" border="0" usemap="#aGen_1_1EdgeEvent" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_167.png" border="0" usemap="#aGen_1_1EdgeEvent" loading="lazy" alt=""/>
 <map name="aGen_1_1EdgeEvent" id="aGen_1_1EdgeEvent">
 <area shape="rect" href="classGen_1_1EdgeEvent.html" title="Synchronize threads." alt="" coords="5,5,131,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_146.png" border="0" usemap="#aGen_1_1ErrorPass" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_168.png" border="0" usemap="#aGen_1_1ErrorPass" loading="lazy" alt=""/>
 <map name="aGen_1_1ErrorPass" id="aGen_1_1ErrorPass">
 <area shape="rect" href="classGen_1_1ErrorPass.html" title="A generic error payload for value&#45;based error handling." alt="" coords="5,5,121,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_147.png" border="0" usemap="#aGen_1_1EventManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_169.png" border="0" usemap="#aGen_1_1EventManager" loading="lazy" alt=""/>
 <map name="aGen_1_1EventManager" id="aGen_1_1EventManager">
 <area shape="rect" href="classGen_1_1EventManager.html" title="Provides an asynchronous thread safe Pub/Sub Event Bus." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_148.png" border="0" usemap="#aGen_1_1FileUtils" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_170.png" border="0" usemap="#aGen_1_1FileUtils" loading="lazy" alt=""/>
 <map name="aGen_1_1FileUtils" id="aGen_1_1FileUtils">
 <area shape="rect" href="classGen_1_1FileUtils.html" title="Some useful static functions for working with files." alt="" coords="5,5,115,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_149.png" border="0" usemap="#aGen_1_1Logger" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_171.png" border="0" usemap="#aGen_1_1Logger" loading="lazy" alt=""/>
 <map name="aGen_1_1Logger" id="aGen_1_1Logger">
 <area shape="rect" href="classGen_1_1Logger.html" title="Logging facility." alt="" coords="5,5,105,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_150.png" border="0" usemap="#aGen_1_1Money" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_172.png" border="0" usemap="#aGen_1_1Money" loading="lazy" alt=""/>
 <map name="aGen_1_1Money" id="aGen_1_1Money">
 <area shape="rect" href="classGen_1_1Money.html" title="Manipulates Money." alt="" coords="5,5,105,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_151.png" border="0" usemap="#aGen_1_1MultiLayerConfig" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_173.png" border="0" usemap="#aGen_1_1MultiLayerConfig" loading="lazy" alt=""/>
 <map name="aGen_1_1MultiLayerConfig" id="aGen_1_1MultiLayerConfig">
 <area shape="rect" href="classGen_1_1MultiLayerConfig.html" title="Configuration values organized in layers of priority." alt="" coords="5,5,172,31"/>
 <area shape="rect" href="classCtrl_1_1ConfigManager.html" title="Manage Craps configuraiton." alt="" coords="220,5,371,31"/>
 <area shape="poly" title=" " alt="" coords="186,15,220,15,220,21,186,21"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_152.png" border="0" usemap="#aGen_1_1SignalHandler" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_174.png" border="0" usemap="#aGen_1_1SignalHandler" loading="lazy" alt=""/>
 <map name="aGen_1_1SignalHandler" id="aGen_1_1SignalHandler">
 <area shape="rect" href="classGen_1_1SignalHandler.html" title="Signal Handling capability." alt="" coords="5,5,152,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_153.png" border="0" usemap="#aGen_1_1StringUtils" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_175.png" border="0" usemap="#aGen_1_1StringUtils" loading="lazy" alt=""/>
 <map name="aGen_1_1StringUtils" id="aGen_1_1StringUtils">
 <area shape="rect" href="classGen_1_1StringUtils.html" title="Some useful static functions for working with std::strings." alt="" coords="5,5,129,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_154.png" border="0" usemap="#aGen_1_1Timepoint" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_176.png" border="0" usemap="#aGen_1_1Timepoint" loading="lazy" alt=""/>
 <map name="aGen_1_1Timepoint" id="aGen_1_1Timepoint">
 <area shape="rect" href="classGen_1_1Timepoint.html" title="Timepoint abstraction with various conversions and operators." alt="" coords="5,5,128,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_155.png" border="0" usemap="#aGen_1_1TimerManager" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_177.png" border="0" usemap="#aGen_1_1TimerManager" loading="lazy" alt=""/>
 <map name="aGen_1_1TimerManager" id="aGen_1_1TimerManager">
 <area shape="rect" href="classGen_1_1TimerManager.html" title="Timers, managed with a single thread." alt="" coords="5,5,156,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_156.png" border="0" usemap="#aGui_1_1Placeholder" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_178.png" border="0" usemap="#aGui_1_1Placeholder" loading="lazy" alt=""/>
 <map name="aGui_1_1Placeholder" id="aGui_1_1Placeholder">
 <area shape="rect" href="classGui_1_1Placeholder.html" title="Placeholder for Placeholder class." alt="" coords="5,5,133,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_157.png" border="0" usemap="#aMessageSegment" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_179.png" border="0" usemap="#aMessageSegment" loading="lazy" alt=""/>
 <map name="aMessageSegment" id="aMessageSegment">
 <area shape="rect" href="structMessageSegment.html" title="One run of text with one style." alt="" coords="5,5,144,31"/>
 </map>
 </td></tr>
-<tr><td><img src="inherit_graph_158.png" border="0" usemap="#astd_1_1vector" loading="lazy" alt=""/>
+<tr><td><img src="inherit_graph_180.png" border="0" usemap="#astd_1_1vector" loading="lazy" alt=""/>
 <map name="astd_1_1vector" id="astd_1_1vector">
 <area shape="rect" title=" " alt="" coords="5,5,96,31"/>
 <area shape="rect" href="structCui_1_1MessageRow.html" title="One screen row of a message." alt="" coords="144,5,281,31"/>

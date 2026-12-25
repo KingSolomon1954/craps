@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -112,13 +112,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a9697cece92701c635ffdb91e92644d2c">recordKeep</a>(const CrapsBet &amp;bet)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a68455d3304db2a77217349e25a0efcd2">recordLose</a>(const CrapsBet &amp;bet, Gen::Money amtLose, unsigned roll=0)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a862ab0ac8fee4f80b54692daf86caf7a">recordLose</a>(const DecisionRecord &amp;dr)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a946ea48fc09b47e2d57e1ce2c087093c">recordWin</a>(const CrapsBet &amp;bet, Gen::Money amtWin, unsigned roll=0)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a334aa3ea29e46339c363be843d751e40">recordWin</a>(const DecisionRecord &amp;dr)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a72a0be662eff7ca5e42bdc3c254e1003">reset</a>()</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a6d76f77db20d13beb8451fb362801a18">rollStats</a></td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#aaab2f372477407146b8752378b2e605a">sessionHistory</a></td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a63baa42af159b6ae04cba4d4b7619557">TableStats</a>()=default</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a32c368f372f399812ac368765b8ae6f0">toYAML</a>(YAML::Node &amp;node) const</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a2997baff769b628c633bdabf83fa55f8">recordProgressive</a>(bool win, const std::string &amp;key, Gen::Money wager, Gen::Money amount)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a946ea48fc09b47e2d57e1ce2c087093c">recordWin</a>(const CrapsBet &amp;bet, Gen::Money amtWin, unsigned roll=0)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a334aa3ea29e46339c363be843d751e40">recordWin</a>(const DecisionRecord &amp;dr)</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a72a0be662eff7ca5e42bdc3c254e1003">reset</a>()</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a6d76f77db20d13beb8451fb362801a18">rollStats</a></td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#aaab2f372477407146b8752378b2e605a">sessionHistory</a></td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a63baa42af159b6ae04cba4d4b7619557">TableStats</a>()=default</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classCraps_1_1TableStats.html#a32c368f372f399812ac368765b8ae6f0">toYAML</a>(YAML::Node &amp;node) const</td><td class="entry"><a class="el" href="classCraps_1_1TableStats.html">Craps::TableStats</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

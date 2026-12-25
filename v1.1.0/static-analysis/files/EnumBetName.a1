@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-craps/src/EnumBetName.cpp:241:1" my-argnr="1" my-argname="out" file="/work/src/lib-craps/src/EnumBetName.cpp" line="243" col="5" value="0"/>
+  </FileInfo>
+  <hash>14783166864537706597</hash>
+</analyzerinfo>

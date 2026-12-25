@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -142,6 +142,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a39ea6ec09ebfe840e6a93f9cfb2cb313" id="r_a39ea6ec09ebfe840e6a93f9cfb2cb313"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a39ea6ec09ebfe840e6a93f9cfb2cb313">onDiceNewValue</a> (int d1, int d2, int rollCount)</td></tr>
 <tr class="memitem:a582c5c7d66eb16862fa5ef2ecd98a1d4" id="r_a582c5c7d66eb16862fa5ef2ecd98a1d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a582c5c7d66eb16862fa5ef2ecd98a1d4">onNewShooter</a> (const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;id)</td></tr>
 <tr class="memitem:a60dde8d9afc902634e3baad8f4cbb5fd" id="r_a60dde8d9afc902634e3baad8f4cbb5fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a60dde8d9afc902634e3baad8f4cbb5fd">onTableSwitched</a> ()</td></tr>
+<tr class="memitem:aa9d8eb662501e5153727437d77b57ac7" id="r_aa9d8eb662501e5153727437d77b57ac7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9d8eb662501e5153727437d77b57ac7">onPointEstablished</a> (unsigned point)</td></tr>
+<tr class="memitem:a5384439ad7dd8f4c9aad57674204caf6" id="r_a5384439ad7dd8f4c9aad57674204caf6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5384439ad7dd8f4c9aad57674204caf6">onSevenOut</a> ()</td></tr>
+<tr class="memitem:ac4c31052388d20f7cc749e9f6980dbad" id="r_ac4c31052388d20f7cc749e9f6980dbad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac4c31052388d20f7cc749e9f6980dbad">onPassLineWinner</a> ()</td></tr>
 <tr class="memitem:a169ca40f57e4598f7e80bfaca8e05ca5" id="r_a169ca40f57e4598f7e80bfaca8e05ca5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a169ca40f57e4598f7e80bfaca8e05ca5">onRosterChanged</a> ()</td></tr>
 <tr class="memitem:a6dc18b42b66b306d5fa66b6610474900" id="r_a6dc18b42b66b306d5fa66b6610474900"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6dc18b42b66b306d5fa66b6610474900">onAutoRollTimer</a> (<a class="el" href="structCtrl_1_1UslAutoRollTimer.html#a4cea90d57f9c6b199abe0dec2cec368d">Ctrl::UslAutoRollTimer::What</a> what, int remainingMs)</td></tr>
 <tr class="memdesc:a6dc18b42b66b306d5fa66b6610474900"><td class="mdescLeft">&#160;</td><td class="mdescRight">The countdown to a buddy shooter's roll. See UslAutoRollTimer.  <br /></td></tr>
@@ -342,6 +345,40 @@ Lifecycle</h2></td></tr>
 
 </div>
 </div>
+<a id="ac4c31052388d20f7cc749e9f6980dbad" name="ac4c31052388d20f7cc749e9f6980dbad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4c31052388d20f7cc749e9f6980dbad">&#9670;&#160;</a></span>onPassLineWinner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void WindowAnimation::onPassLineWinner </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa9d8eb662501e5153727437d77b57ac7" name="aa9d8eb662501e5153727437d77b57ac7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9d8eb662501e5153727437d77b57ac7">&#9670;&#160;</a></span>onPointEstablished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void WindowAnimation::onPointEstablished </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>point</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a169ca40f57e4598f7e80bfaca8e05ca5" name="a169ca40f57e4598f7e80bfaca8e05ca5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a169ca40f57e4598f7e80bfaca8e05ca5">&#9670;&#160;</a></span>onRosterChanged()</h2>
 
@@ -350,6 +387,23 @@ Lifecycle</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void WindowAnimation::onRosterChanged </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5384439ad7dd8f4c9aad57674204caf6" name="a5384439ad7dd8f4c9aad57674204caf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5384439ad7dd8f4c9aad57674204caf6">&#9670;&#160;</a></span>onSevenOut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void WindowAnimation::onSevenOut </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>

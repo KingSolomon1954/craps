@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -142,10 +142,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a04003b71064266007f29a182863d374e" id="r_a04003b71064266007f29a182863d374e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a04003b71064266007f29a182863d374e">playerOperation</a> (<a class="el" href="#a0d048b4332b71839f28bcd90177eb3d8">PlayerOp</a> op)</td></tr>
 <tr class="memitem:a8457be9b846456d3f9d07d0c611f0b5e" id="r_a8457be9b846456d3f9d07d0c611f0b5e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8457be9b846456d3f9d07d0c611f0b5e">makeBet</a> ()</td></tr>
 <tr class="memitem:a8b892d27ae79fe14d8ed54325a4149c8" id="r_a8b892d27ae79fe14d8ed54325a4149c8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8b892d27ae79fe14d8ed54325a4149c8">removeBets</a> ()</td></tr>
+<tr class="memitem:ac6c244c603601b94d5ee2069de099788" id="r_ac6c244c603601b94d5ee2069de099788"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac6c244c603601b94d5ee2069de099788">makeProgressiveBet</a> (<a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a> kind)</td></tr>
+<tr class="memitem:ade9dc73941440d96210a3764e5c47197" id="r_ade9dc73941440d96210a3764e5c47197"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ade9dc73941440d96210a3764e5c47197">removeProgressiveBets</a> ()</td></tr>
 <tr class="memitem:a41b0b9af1cff92e7182a9e83830838e5" id="r_a41b0b9af1cff92e7182a9e83830838e5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a41b0b9af1cff92e7182a9e83830838e5">undoLastBet</a> ()</td></tr>
 <tr class="memitem:ad8d97149778ebbc74093a11f44be7998" id="r_ad8d97149778ebbc74093a11f44be7998"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad8d97149778ebbc74093a11f44be7998">betFlags</a> (<a class="el" href="namespaceCtrl_1_1BetFlags.html#ab7b2fa4040714e6d801a4f078d986cb6">Ctrl::BetFlags::Scope</a> scope)</td></tr>
 <tr class="memitem:af4cd384524245d712713f96cd4d93920" id="r_af4cd384524245d712713f96cd4d93920"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af4cd384524245d712713f96cd4d93920">applyQuickBets</a> ()</td></tr>
 <tr class="memitem:ad28a4196aaccd50f143275a1617f0c3c" id="r_ad28a4196aaccd50f143275a1617f0c3c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad28a4196aaccd50f143275a1617f0c3c">quickBetsSetOrAdd</a> ()</td></tr>
+<tr class="memitem:aef73aa3aae007d99b974704803de376d" id="r_aef73aa3aae007d99b974704803de376d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aef73aa3aae007d99b974704803de376d">quickBetsSaveBet</a> (const <a class="el" href="structCtrl_1_1BetSpec.html">Ctrl::BetSpec</a> &amp;spec)</td></tr>
 <tr class="memitem:a686a1615cfca9561dc354924339b725b" id="r_a686a1615cfca9561dc354924339b725b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a686a1615cfca9561dc354924339b725b">manageQuickBets</a> ()</td></tr>
 <tr class="memitem:a6b52b9e37eba1f70653304ca39b46a6c" id="r_a6b52b9e37eba1f70653304ca39b46a6c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b52b9e37eba1f70653304ca39b46a6c">manageAutoOdds</a> ()</td></tr>
 <tr class="memitem:af51d98c92ee9a70703d9763d2430ac03" id="r_af51d98c92ee9a70703d9763d2430ac03"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af51d98c92ee9a70703d9763d2430ac03">autoOddsSetOrUnset</a> ()</td></tr>
@@ -161,6 +164,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9b80d8f2c738ebec30d180148b252ba2" id="r_a9b80d8f2c738ebec30d180148b252ba2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9b80d8f2c738ebec30d180148b252ba2">onRspMakeBet</a> (const <a class="el" href="structCtrl_1_1RspMakeBet.html">Ctrl::RspMakeBet</a> &amp;response)</td></tr>
 <tr class="memitem:aa8d21f912ba266dbd2176126be792384" id="r_aa8d21f912ba266dbd2176126be792384"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa8d21f912ba266dbd2176126be792384">onRspOddsBet</a> (const <a class="el" href="structCtrl_1_1RspOddsBet.html">Ctrl::RspOddsBet</a> &amp;response)</td></tr>
 <tr class="memitem:a2d988fdff02e89c6ee0fe8edcc686732" id="r_a2d988fdff02e89c6ee0fe8edcc686732"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2d988fdff02e89c6ee0fe8edcc686732">onRspRemoveBet</a> (const <a class="el" href="structCtrl_1_1RspRemoveBet.html">Ctrl::RspRemoveBet</a> &amp;response)</td></tr>
+<tr class="memitem:a659118d7fa09c76b0f9cd60d1ba61ce3" id="r_a659118d7fa09c76b0f9cd60d1ba61ce3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a659118d7fa09c76b0f9cd60d1ba61ce3">onRspMakeProgressiveBet</a> (const <a class="el" href="structCtrl_1_1RspMakeProgressiveBet.html">Ctrl::RspMakeProgressiveBet</a> &amp;response)</td></tr>
+<tr class="memitem:ab598f90abe7b503a49df8df0b0a5e083" id="r_ab598f90abe7b503a49df8df0b0a5e083"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab598f90abe7b503a49df8df0b0a5e083">onRspRemoveProgressiveBet</a> (const <a class="el" href="structCtrl_1_1RspRemoveProgressiveBet.html">Ctrl::RspRemoveProgressiveBet</a> &amp;response)</td></tr>
 <tr class="memitem:aba045708d0f98099f52fdfb0e2066f5a" id="r_aba045708d0f98099f52fdfb0e2066f5a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aba045708d0f98099f52fdfb0e2066f5a">onRspUndoBet</a> (const <a class="el" href="structCtrl_1_1RspUndoBet.html">Ctrl::RspUndoBet</a> &amp;response)</td></tr>
 <tr class="memitem:af54c2f7215524bdaa4bca721c8ad1daa" id="r_af54c2f7215524bdaa4bca721c8ad1daa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af54c2f7215524bdaa4bca721c8ad1daa">onRspSetBetFlags</a> (const <a class="el" href="structCtrl_1_1RspSetBetFlags.html">Ctrl::RspSetBetFlags</a> &amp;response)</td></tr>
 <tr class="memitem:a9ce7deace49be9ab6a1b9e02a49f384a" id="r_a9ce7deace49be9ab6a1b9e02a49f384a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9ce7deace49be9ab6a1b9e02a49f384a">onRspApplyQuickBets</a> (const <a class="el" href="structCtrl_1_1RspApplyQuickBets.html">Ctrl::RspApplyQuickBets</a> &amp;response)</td></tr>
@@ -175,6 +180,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1365f8e38d44bdaf6b81bd31524379a9" id="r_a1365f8e38d44bdaf6b81bd31524379a9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1365f8e38d44bdaf6b81bd31524379a9">onConfirmationResult</a> (<a class="el" href="classCui_1_1SurfaceBase.html#a7f75a3772a01583c63e4a264d0ad3666">SurfaceBase::OperationResult</a> result)</td></tr>
 <tr class="memitem:a0614eb046f2847e5bf9f2cb419542ca8" id="r_a0614eb046f2847e5bf9f2cb419542ca8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0614eb046f2847e5bf9f2cb419542ca8">onPickResult</a> (bool accepted, const <a class="el" href="namespaceCraps.html#a9efd0f28587bc0010ce60ab037e08a8d">Craps::PlayerId</a> &amp;playerId, <a class="el" href="namespaceCraps.html#a4c85ae32d62a87e464aca9a0a6e19e42">Craps::BetId</a> betId=0, std::size_t tag=0)</td></tr>
 <tr class="memitem:a159076d2b1dcfb1d1db909f4623a0935" id="r_a159076d2b1dcfb1d1db909f4623a0935"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a159076d2b1dcfb1d1db909f4623a0935">onTextResult</a> (bool accepted, const std::string &amp;text)</td></tr>
+<tr class="memitem:aca52e043353859e232d7eb72e09ca92c" id="r_aca52e043353859e232d7eb72e09ca92c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aca52e043353859e232d7eb72e09ca92c">onTextActionResult</a> (const std::string &amp;text)</td></tr>
 <tr class="memitem:a698b6d92066b6b6910581976a4e98f9c" id="r_a698b6d92066b6b6910581976a4e98f9c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a698b6d92066b6b6910581976a4e98f9c">onErrorAcknowledged</a> ()</td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Observers</div></td></tr>
 <tr class="memitem:aacebc6acaf4971e89a743dab8a9e91e2" id="r_aacebc6acaf4971e89a743dab8a9e91e2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aacebc6acaf4971e89a743dab8a9e91e2">isActive</a> () const</td></tr>
@@ -560,6 +566,23 @@ Lifecycle</h2></td></tr>
 
 </div>
 </div>
+<a id="ac6c244c603601b94d5ee2069de099788" name="ac6c244c603601b94d5ee2069de099788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6c244c603601b94d5ee2069de099788">&#9670;&#160;</a></span>makeProgressiveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OperationManager::makeProgressiveBet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a6b52b9e37eba1f70653304ca39b46a6c" name="a6b52b9e37eba1f70653304ca39b46a6c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b52b9e37eba1f70653304ca39b46a6c">&#9670;&#160;</a></span>manageAutoOdds()</h2>
 
@@ -765,6 +788,23 @@ Lifecycle</h2></td></tr>
 
 </div>
 </div>
+<a id="a659118d7fa09c76b0f9cd60d1ba61ce3" name="a659118d7fa09c76b0f9cd60d1ba61ce3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a659118d7fa09c76b0f9cd60d1ba61ce3">&#9670;&#160;</a></span>onRspMakeProgressiveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OperationManager::onRspMakeProgressiveBet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCtrl_1_1RspMakeProgressiveBet.html">Ctrl::RspMakeProgressiveBet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac6029dd6dd042deda59cd1f354499720" name="ac6029dd6dd042deda59cd1f354499720"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac6029dd6dd042deda59cd1f354499720">&#9670;&#160;</a></span>onRspManagePlayer()</h2>
 
@@ -809,6 +849,23 @@ Lifecycle</h2></td></tr>
           <td class="memname">void OperationManager::onRspRemoveBet </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structCtrl_1_1RspRemoveBet.html">Ctrl::RspRemoveBet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab598f90abe7b503a49df8df0b0a5e083" name="ab598f90abe7b503a49df8df0b0a5e083"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab598f90abe7b503a49df8df0b0a5e083">&#9670;&#160;</a></span>onRspRemoveProgressiveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OperationManager::onRspRemoveProgressiveBet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCtrl_1_1RspRemoveProgressiveBet.html">Ctrl::RspRemoveProgressiveBet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -877,6 +934,23 @@ Lifecycle</h2></td></tr>
           <td class="memname">void OperationManager::onRspUndoBet </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structCtrl_1_1RspUndoBet.html">Ctrl::RspUndoBet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca52e043353859e232d7eb72e09ca92c" name="aca52e043353859e232d7eb72e09ca92c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca52e043353859e232d7eb72e09ca92c">&#9670;&#160;</a></span>onTextActionResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OperationManager::onTextActionResult </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -972,6 +1046,23 @@ Lifecycle</h2></td></tr>
 
 </div>
 </div>
+<a id="aef73aa3aae007d99b974704803de376d" name="aef73aa3aae007d99b974704803de376d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef73aa3aae007d99b974704803de376d">&#9670;&#160;</a></span>quickBetsSaveBet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OperationManager::quickBetsSaveBet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCtrl_1_1BetSpec.html">Ctrl::BetSpec</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad28a4196aaccd50f143275a1617f0c3c" name="ad28a4196aaccd50f143275a1617f0c3c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad28a4196aaccd50f143275a1617f0c3c">&#9670;&#160;</a></span>quickBetsSetOrAdd()</h2>
 
@@ -997,6 +1088,23 @@ Lifecycle</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool OperationManager::removeBets </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ade9dc73941440d96210a3764e5c47197" name="ade9dc73941440d96210a3764e5c47197"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade9dc73941440d96210a3764e5c47197">&#9670;&#160;</a></span>removeProgressiveBets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OperationManager::removeProgressiveBets </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>

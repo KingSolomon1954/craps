@@ -31,13 +31,13 @@
             <td class="headerValue">coverage.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">48</td>
-            <td class="headerCovTableEntry">48</td>
+            <td class="headerCovTableEntry">53</td>
+            <td class="headerCovTableEntry">53</td>
             <td class="headerCovTableEntryHi">100.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">3</td>
@@ -79,11 +79,11 @@
 <a name="17"><span class="lineNum">      17 </span>            : /// A struct to hold stats on bets</a>
 <a name="18"><span class="lineNum">      18 </span>            : struct Counter</a>
 <a name="19"><span class="lineNum">      19 </span>            : {</a>
-<a name="20"><span class="lineNum">      20 </span><span class="lineCov">        208 :     unsigned count_     = 0;</span></a>
-<a name="21"><span class="lineNum">      21 </span><span class="lineCov">        208 :     unsigned curRepeats = 0;</span></a>
-<a name="22"><span class="lineNum">      22 </span><span class="lineCov">        208 :     unsigned maxRepeats = 0;</span></a>
-<a name="23"><span class="lineNum">      23 </span><span class="lineCov">        208 :     unsigned pivot      = 0;</span></a>
-<a name="24"><span class="lineNum">      24 </span><span class="lineCov">        208 :     bool armed          = false;</span></a>
+<a name="20"><span class="lineNum">      20 </span><span class="lineCov">        218 :     unsigned count_     = 0;</span></a>
+<a name="21"><span class="lineNum">      21 </span><span class="lineCov">        218 :     unsigned curRepeats = 0;</span></a>
+<a name="22"><span class="lineNum">      22 </span><span class="lineCov">        218 :     unsigned maxRepeats = 0;</span></a>
+<a name="23"><span class="lineNum">      23 </span><span class="lineCov">        218 :     unsigned pivot      = 0;</span></a>
+<a name="24"><span class="lineNum">      24 </span><span class="lineCov">        218 :     bool armed          = false;</span></a>
 <a name="25"><span class="lineNum">      25 </span>            : </a>
 <a name="26"><span class="lineNum">      26 </span>            :     unsigned count()   const;</a>
 <a name="27"><span class="lineNum">      27 </span>            :     unsigned repeats() const;</a>
@@ -101,19 +101,19 @@
 <a name="39"><span class="lineNum">      39 </span>            :     void merge(const Counter&amp; session);</a>
 <a name="40"><span class="lineNum">      40 </span>            :     YAML::Node toYAML() const;</a>
 <a name="41"><span class="lineNum">      41 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
-<a name="42"><span class="lineNum">      42 </span><span class="lineCov">        208 :     bool operator==(const Counter&amp;) const = default;  // Only generates ==</span></a>
+<a name="42"><span class="lineNum">      42 </span><span class="lineCov">        218 :     bool operator==(const Counter&amp;) const = default;  // Only generates ==</span></a>
 <a name="43"><span class="lineNum">      43 </span>            : };</a>
 <a name="44"><span class="lineNum">      44 </span>            : </a>
 <a name="45"><span class="lineNum">      45 </span>            : /// A struct to hold stats on point bets</a>
 <a name="46"><span class="lineNum">      46 </span>            : struct PointCounts</a>
 <a name="47"><span class="lineNum">      47 </span>            : {</a>
-<a name="48"><span class="lineNum">      48 </span><span class="lineCov">         56 :     Counter wins;</span></a>
-<a name="49"><span class="lineNum">      49 </span><span class="lineCov">         56 :     Counter lose;</span></a>
+<a name="48"><span class="lineNum">      48 </span><span class="lineCov">         61 :     Counter wins;</span></a>
+<a name="49"><span class="lineNum">      49 </span><span class="lineCov">         61 :     Counter lose;</span></a>
 <a name="50"><span class="lineNum">      50 </span>            :     void reset();</a>
 <a name="51"><span class="lineNum">      51 </span>            :     void merge(const PointCounts&amp; session);</a>
 <a name="52"><span class="lineNum">      52 </span>            :     YAML::Node toYAML() const;</a>
 <a name="53"><span class="lineNum">      53 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
-<a name="54"><span class="lineNum">      54 </span><span class="lineCov">         56 :     bool operator==(const PointCounts&amp;) const = default;  // Only generates ==</span></a>
+<a name="54"><span class="lineNum">      54 </span><span class="lineCov">         61 :     bool operator==(const PointCounts&amp;) const = default;  // Only generates ==</span></a>
 <a name="55"><span class="lineNum">      55 </span>            : };</a>
 <a name="56"><span class="lineNum">      56 </span>            : </a>
 <a name="57"><span class="lineNum">      57 </span>            : //----------------------------------------------------------------</a>
@@ -183,30 +183,40 @@
 <a name="121"><span class="lineNum">     121 </span><span class="lineCov">          1 :     Counter passLineLose;                  // Pass line decisions lost in a row</span></a>
 <a name="122"><span class="lineNum">     122 </span><span class="lineCov">          1 :     Counter pointsMadeInHand;              // Points made by one shooter</span></a>
 <a name="123"><span class="lineNum">     123 </span>            : </a>
-<a name="124"><span class="lineNum">     124 </span>            :     // Number of hits of a number before a 7, see Repeaters.</a>
-<a name="125"><span class="lineNum">     125 </span><span class="lineCov">          1 :     Repeaters pointRepeaters{NonSevenNums};  // Any 7 ends a run</span></a>
-<a name="126"><span class="lineNum">     126 </span><span class="lineCov">          1 :     Repeaters placeRepeaters{PointNums};     // Point-phase hits, seven-out ends</span></a>
-<a name="127"><span class="lineNum">     127 </span>            : </a>
-<a name="128"><span class="lineNum">     128 </span>            :     WinLossCounts simulatedCounts(BetName name, unsigned pivot = 0) const;</a>
-<a name="129"><span class="lineNum">     129 </span>            :     HardwayLossCounts simulatedHardwayLosses(unsigned pivot) const;</a>
-<a name="130"><span class="lineNum">     130 </span>            :     void reset();</a>
-<a name="131"><span class="lineNum">     131 </span>            :     void merge(const RollStats&amp; session);</a>
-<a name="132"><span class="lineNum">     132 </span>            :     YAML::Node toYAML() const;</a>
-<a name="133"><span class="lineNum">     133 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
-<a name="134"><span class="lineNum">     134 </span><span class="lineCov">          1 :     bool operator==(const RollStats&amp;) const = default;  // Only generates ==</span></a>
-<a name="135"><span class="lineNum">     135 </span>            : </a>
-<a name="136"><span class="lineNum">     136 </span>            : private:    </a>
-<a name="137"><span class="lineNum">     137 </span>            :     void numberCountsToYAML(YAML::Node&amp; node) const;</a>
-<a name="138"><span class="lineNum">     138 </span>            :     void pointCountsToYAML (YAML::Node&amp; node) const;</a>
-<a name="139"><span class="lineNum">     139 </span>            :     void singleCountsToYAML(YAML::Node&amp; node) const;</a>
-<a name="140"><span class="lineNum">     140 </span>            :     void numberCountsFromYAML(const YAML::Node&amp; node);</a>
-<a name="141"><span class="lineNum">     141 </span>            :     void pointCountsFromYAML (const YAML::Node&amp; node);</a>
-<a name="142"><span class="lineNum">     142 </span>            :     void singleCountsFromYAML(const YAML::Node&amp; node);</a>
-<a name="143"><span class="lineNum">     143 </span>            : };</a>
-<a name="144"><span class="lineNum">     144 </span>            :     </a>
-<a name="145"><span class="lineNum">     145 </span>            : } // namespace Craps</a>
-<a name="146"><span class="lineNum">     146 </span>            : </a>
-<a name="147"><span class="lineNum">     147 </span>            : //----------------------------------------------------------------</a>
+<a name="124"><span class="lineNum">     124 </span>            :     // One roll bets: what each would have done on every roll, with the</a>
+<a name="125"><span class="lineNum">     125 </span>            :     // runs of wins and of losses in a row. The Field has its own pair</a>
+<a name="126"><span class="lineNum">     126 </span>            :     // above. C &amp; E and Horn win on the same rolls and share bookEndsBet.</a>
+<a name="127"><span class="lineNum">     127 </span>            :     // Saved in a file as optional keys, so older files still load.</a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">          1 :     PointCounts anyCrapsBet;</span></a>
+<a name="129"><span class="lineNum">     129 </span><span class="lineCov">          1 :     PointCounts anySevenBet;</span></a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">          1 :     PointCounts any711Bet;</span></a>
+<a name="131"><span class="lineNum">     131 </span><span class="lineCov">          1 :     PointCounts bookEndsBet;</span></a>
+<a name="132"><span class="lineNum">     132 </span><span class="lineCov">          1 :     PointCounts worldBet;</span></a>
+<a name="133"><span class="lineNum">     133 </span>            : </a>
+<a name="134"><span class="lineNum">     134 </span>            :     // Number of hits of a number before a 7, see Repeaters.</a>
+<a name="135"><span class="lineNum">     135 </span><span class="lineCov">          1 :     Repeaters pointRepeaters{NonSevenNums};  // Any 7 ends a run</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">          1 :     Repeaters placeRepeaters{PointNums};     // Point-phase hits, seven-out ends</span></a>
+<a name="137"><span class="lineNum">     137 </span>            : </a>
+<a name="138"><span class="lineNum">     138 </span>            :     WinLossCounts simulatedCounts(BetName name, unsigned pivot = 0) const;</a>
+<a name="139"><span class="lineNum">     139 </span>            :     HardwayLossCounts simulatedHardwayLosses(unsigned pivot) const;</a>
+<a name="140"><span class="lineNum">     140 </span>            :     void reset();</a>
+<a name="141"><span class="lineNum">     141 </span>            :     void merge(const RollStats&amp; session);</a>
+<a name="142"><span class="lineNum">     142 </span>            :     YAML::Node toYAML() const;</a>
+<a name="143"><span class="lineNum">     143 </span>            :     void fromYAML(const YAML::Node&amp; node);</a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineCov">          1 :     bool operator==(const RollStats&amp;) const = default;  // Only generates ==</span></a>
+<a name="145"><span class="lineNum">     145 </span>            : </a>
+<a name="146"><span class="lineNum">     146 </span>            : private:    </a>
+<a name="147"><span class="lineNum">     147 </span>            :     void numberCountsToYAML(YAML::Node&amp; node) const;</a>
+<a name="148"><span class="lineNum">     148 </span>            :     void pointCountsToYAML (YAML::Node&amp; node) const;</a>
+<a name="149"><span class="lineNum">     149 </span>            :     void singleCountsToYAML(YAML::Node&amp; node) const;</a>
+<a name="150"><span class="lineNum">     150 </span>            :     void numberCountsFromYAML(const YAML::Node&amp; node);</a>
+<a name="151"><span class="lineNum">     151 </span>            :     void pointCountsFromYAML (const YAML::Node&amp; node);</a>
+<a name="152"><span class="lineNum">     152 </span>            :     void singleCountsFromYAML(const YAML::Node&amp; node);</a>
+<a name="153"><span class="lineNum">     153 </span>            : };</a>
+<a name="154"><span class="lineNum">     154 </span>            :     </a>
+<a name="155"><span class="lineNum">     155 </span>            : } // namespace Craps</a>
+<a name="156"><span class="lineNum">     156 </span>            : </a>
+<a name="157"><span class="lineNum">     157 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

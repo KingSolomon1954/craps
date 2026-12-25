@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -70,7 +70,7 @@
 <a name="8"><span class="lineNum">       8 </span>            : </a>
 <a name="9"><span class="lineNum">       9 </span>            : #include &lt;cui/bases/DialogBase.h&gt;</a>
 <a name="10"><span class="lineNum">      10 </span>            : #include &lt;cui/core/CuiStructs.h&gt;</a>
-<a name="11"><span class="lineNum">      11 </span>            : #include &lt;cui/core/RollLog.h&gt;</a>
+<a name="11"><span class="lineNum">      11 </span>            : #include &lt;craps/RollRecorder.h&gt;</a>
 <a name="12"><span class="lineNum">      12 </span>            : #include &lt;string&gt;</a>
 <a name="13"><span class="lineNum">      13 </span>            : </a>
 <a name="14"><span class="lineNum">      14 </span>            : //----------------------------------------------------------------</a>
@@ -83,7 +83,7 @@
 <a name="21"><span class="lineNum">      21 </span>            :     /// The grid reads newest first down column 1, then column 2, ...</a>
 <a name="22"><span class="lineNum">      22 </span>            :     static constexpr int GridRows = 20;</a>
 <a name="23"><span class="lineNum">      23 </span>            :     static constexpr int GridCols = 6;</a>
-<a name="24"><span class="lineNum">      24 </span>            :     static_assert(GridRows * GridCols == RollLog::Capacity);</a>
+<a name="24"><span class="lineNum">      24 </span>            :     static_assert(GridRows * GridCols == Craps::RollRecorder::Capacity);</a>
 <a name="25"><span class="lineNum">      25 </span>            : </a>
 <a name="26"><span class="lineNum">      26 </span>            :     /// @name Lifecycle</a>
 <a name="27"><span class="lineNum">      27 </span>            :     /// @{</a>
@@ -108,7 +108,7 @@
 <a name="46"><span class="lineNum">      46 </span>            :     LocationRequest getLocationRequest() const override;</a>
 <a name="47"><span class="lineNum">      47 </span>            : </a>
 <a name="48"><span class="lineNum">      48 </span>            :     /// Text of one cell, right justified, e.g. &quot; 7(3,4)&quot; and &quot;10(6,5)&quot;.</a>
-<a name="49"><span class="lineNum">      49 </span>            :     static std::string cellText(const RollEntry&amp; roll);</a>
+<a name="49"><span class="lineNum">      49 </span>            :     static std::string cellText(const Craps::RollRecord&amp; roll);</a>
 <a name="50"><span class="lineNum">      50 </span>            :     /// Roll index shown in grid position (row, col); newest is 0.</a>
 <a name="51"><span class="lineNum">      51 </span>            :     static std::size_t indexAt(int row, int col);</a>
 <a name="52"><span class="lineNum">      52 </span>            :     /// @}</a>
@@ -135,7 +135,7 @@
 <a name="73"><span class="lineNum">      73 </span>            : </a>
 <a name="74"><span class="lineNum">      74 </span>            : @brief Popup listing the last 120 rolls, most detailed format only</a>
 <a name="75"><span class="lineNum">      75 </span>            : </a>
-<a name="76"><span class="lineNum">      76 </span>            : @li Reads RollLog; keeps nothing of its own.</a>
+<a name="76"><span class="lineNum">      76 </span>            : @li Reads the table's rolls through ShownRolls; keeps nothing of its own.</a>
 <a name="77"><span class="lineNum">      77 </span>            : @li Rolls keep the colors the roll history uses: seven out, pass line</a>
 <a name="78"><span class="lineNum">      78 </span>            :     winner and point established.</a>
 <a name="79"><span class="lineNum">      79 </span>            : @li Does not depend on any menu. Whatever menu offers it calls show().</a>

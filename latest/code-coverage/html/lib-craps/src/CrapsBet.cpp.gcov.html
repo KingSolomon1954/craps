@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">66</td>
@@ -144,74 +144,74 @@
 <a name="82"><span class="lineNum">      82 </span>            :     is silently assigned to the already established point, as if the player</a>
 <a name="83"><span class="lineNum">      83 </span>            :     made a PassLine bet after the point was established.</a>
 <a name="84"><span class="lineNum">      84 </span>            : */</a>
-<a name="85"><span class="lineNum">      85 </span><span class="lineCov">     200897 : CrapsBet::CrapsBet(</span></a>
+<a name="85"><span class="lineNum">      85 </span><span class="lineCov">     200899 : CrapsBet::CrapsBet(</span></a>
 <a name="86"><span class="lineNum">      86 </span>            :     Player*    pPlayer,</a>
 <a name="87"><span class="lineNum">      87 </span>            :     BetName    name,</a>
 <a name="88"><span class="lineNum">      88 </span>            :     Gen::Money contractAmount,</a>
-<a name="89"><span class="lineNum">      89 </span><span class="lineCov">     200897 :     unsigned   pivot)</span></a>
-<a name="90"><span class="lineNum">      90 </span><span class="lineCov">     200897 :     : pPlayer_(pPlayer)</span></a>
-<a name="91"><span class="lineNum">      91 </span><span class="lineCov">     200897 :     , betId_  (++idCounter_)</span></a>
-<a name="92"><span class="lineNum">      92 </span><span class="lineCov">     200897 :     , betName_(name)</span></a>
-<a name="93"><span class="lineNum">      93 </span><span class="lineCov">     200897 :     , pivot_  (pivot)</span></a>
-<a name="94"><span class="lineNum">      94 </span><span class="lineCov">     200897 :     , contractAmount_(contractAmount)</span></a>
+<a name="89"><span class="lineNum">      89 </span><span class="lineCov">     200899 :     unsigned   pivot)</span></a>
+<a name="90"><span class="lineNum">      90 </span><span class="lineCov">     200899 :     : pPlayer_(pPlayer)</span></a>
+<a name="91"><span class="lineNum">      91 </span><span class="lineCov">     200899 :     , betId_  (++idCounter_)</span></a>
+<a name="92"><span class="lineNum">      92 </span><span class="lineCov">     200899 :     , betName_(name)</span></a>
+<a name="93"><span class="lineNum">      93 </span><span class="lineCov">     200899 :     , pivot_  (pivot)</span></a>
+<a name="94"><span class="lineNum">      94 </span><span class="lineCov">     200899 :     , contractAmount_(contractAmount)</span></a>
 <a name="95"><span class="lineNum">      95 </span>            : {</a>
 <a name="96"><span class="lineNum">      96 </span>            :     try</a>
 <a name="97"><span class="lineNum">      97 </span>            :     {</a>
-<a name="98"><span class="lineNum">      98 </span><span class="lineCov">     200897 :         if (pPlayer_ == nullptr)</span></a>
+<a name="98"><span class="lineNum">      98 </span><span class="lineCov">     200899 :         if (pPlayer_ == nullptr)</span></a>
 <a name="99"><span class="lineNum">      99 </span>            :         {</a>
 <a name="100"><span class="lineNum">     100 </span><span class="lineCov">          1 :             throw std::invalid_argument(&quot;Bad \&quot;pPlayer\&quot;: cannot be nullptr.&quot;);</span></a>
 <a name="101"><span class="lineNum">     101 </span>            :         }</a>
-<a name="102"><span class="lineNum">     102 </span><span class="lineCov">     200896 :         checkBetName();         // throws</span></a>
-<a name="103"><span class="lineNum">     103 </span><span class="lineCov">     200894 :         checkContractAmount();  // throws</span></a>
-<a name="104"><span class="lineNum">     104 </span><span class="lineCov">     200892 :         checkLinePivot();       // throws</span></a>
-<a name="105"><span class="lineNum">     105 </span><span class="lineCov">     200872 :         checkPlacePivot();      // throws</span></a>
-<a name="106"><span class="lineNum">     106 </span><span class="lineCov">     200856 :         checkHardwayPivot();    // throws</span></a>
-<a name="107"><span class="lineNum">     107 </span><span class="lineCov">     200848 :         checkSideBets();        // throws</span></a>
+<a name="102"><span class="lineNum">     102 </span><span class="lineCov">     200898 :         checkBetName();         // throws</span></a>
+<a name="103"><span class="lineNum">     103 </span><span class="lineCov">     200896 :         checkContractAmount();  // throws</span></a>
+<a name="104"><span class="lineNum">     104 </span><span class="lineCov">     200894 :         checkLinePivot();       // throws</span></a>
+<a name="105"><span class="lineNum">     105 </span><span class="lineCov">     200874 :         checkPlacePivot();      // throws</span></a>
+<a name="106"><span class="lineNum">     106 </span><span class="lineCov">     200858 :         checkHardwayPivot();    // throws</span></a>
+<a name="107"><span class="lineNum">     107 </span><span class="lineCov">     200850 :         checkSideBets();        // throws</span></a>
 <a name="108"><span class="lineNum">     108 </span>            :     }</a>
 <a name="109"><span class="lineNum">     109 </span><span class="lineCov">         49 :     catch(std::invalid_argument&amp; e)</span></a>
 <a name="110"><span class="lineNum">     110 </span>            :     {</a>
 <a name="111"><span class="lineNum">     111 </span><span class="lineCov">         49 :         std::string s = &quot;CrapsBet()::ctor: Unable to create bet; &quot;;</span></a>
 <a name="112"><span class="lineNum">     112 </span><span class="lineCov">         49 :         throw std::invalid_argument(s + e.what());</span></a>
 <a name="113"><span class="lineNum">     113 </span><span class="lineCov">         98 :     }</span></a>
-<a name="114"><span class="lineNum">     114 </span><span class="lineCov">     200848 : }</span></a>
+<a name="114"><span class="lineNum">     114 </span><span class="lineCov">     200850 : }</span></a>
 <a name="115"><span class="lineNum">     115 </span>            : </a>
 <a name="116"><span class="lineNum">     116 </span>            : //----------------------------------------------------------------</a>
 <a name="117"><span class="lineNum">     117 </span>            : </a>
 <a name="118"><span class="lineNum">     118 </span>            : void</a>
-<a name="119"><span class="lineNum">     119 </span><span class="lineCov">     200896 : CrapsBet::checkBetName()</span></a>
+<a name="119"><span class="lineNum">     119 </span><span class="lineCov">     200898 : CrapsBet::checkBetName()</span></a>
 <a name="120"><span class="lineNum">     120 </span>            : {</a>
-<a name="121"><span class="lineNum">     121 </span><span class="lineCov">     200896 :     const auto it = std::find(EnumBetName::enumerators.begin(),</span></a>
-<a name="122"><span class="lineNum">     122 </span><span class="lineCov">     200896 :                               EnumBetName::enumerators.end(), betName_);</span></a>
-<a name="123"><span class="lineNum">     123 </span><span class="lineCov">     200896 :     if (it == EnumBetName::enumerators.end())</span></a>
+<a name="121"><span class="lineNum">     121 </span><span class="lineCov">     200898 :     const auto it = std::find(EnumBetName::enumerators.begin(),</span></a>
+<a name="122"><span class="lineNum">     122 </span><span class="lineCov">     200898 :                               EnumBetName::enumerators.end(), betName_);</span></a>
+<a name="123"><span class="lineNum">     123 </span><span class="lineCov">     200898 :     if (it == EnumBetName::enumerators.end())</span></a>
 <a name="124"><span class="lineNum">     124 </span>            :     {</a>
 <a name="125"><span class="lineNum">     125 </span>            :         throw std::invalid_argument(</a>
 <a name="126"><span class="lineNum">     126 </span>            :             &quot;Bad \&quot;betName\&quot;: must be a valid craps bet name; &quot;</a>
 <a name="127"><span class="lineNum">     127 </span><span class="lineCov">          2 :             &quot;BetName::Count, BetName::Invalid, and unknown values are not valid bets.&quot;);</span></a>
 <a name="128"><span class="lineNum">     128 </span>            :     }</a>
-<a name="129"><span class="lineNum">     129 </span><span class="lineCov">     200894 : }</span></a>
+<a name="129"><span class="lineNum">     129 </span><span class="lineCov">     200896 : }</span></a>
 <a name="130"><span class="lineNum">     130 </span>            : </a>
 <a name="131"><span class="lineNum">     131 </span>            : //----------------------------------------------------------------</a>
 <a name="132"><span class="lineNum">     132 </span>            : </a>
 <a name="133"><span class="lineNum">     133 </span>            : void</a>
-<a name="134"><span class="lineNum">     134 </span><span class="lineCov">     200894 : CrapsBet::checkContractAmount()</span></a>
+<a name="134"><span class="lineNum">     134 </span><span class="lineCov">     200896 : CrapsBet::checkContractAmount()</span></a>
 <a name="135"><span class="lineNum">     135 </span>            : {</a>
-<a name="136"><span class="lineNum">     136 </span><span class="lineCov">     200894 :     if (contractAmount_ == 0)</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">     200896 :     if (contractAmount_ == 0)</span></a>
 <a name="137"><span class="lineNum">     137 </span>            :     {</a>
 <a name="138"><span class="lineNum">     138 </span><span class="lineCov">          2 :         throw std::invalid_argument(&quot;Bad \&quot;contractAmount\&quot;:$0 must be &gt; $0.&quot;);</span></a>
 <a name="139"><span class="lineNum">     139 </span>            :     }</a>
-<a name="140"><span class="lineNum">     140 </span><span class="lineCov">     200892 : }</span></a>
+<a name="140"><span class="lineNum">     140 </span><span class="lineCov">     200894 : }</span></a>
 <a name="141"><span class="lineNum">     141 </span>            : </a>
 <a name="142"><span class="lineNum">     142 </span>            : //----------------------------------------------------------------</a>
 <a name="143"><span class="lineNum">     143 </span>            : </a>
 <a name="144"><span class="lineNum">     144 </span>            : void</a>
-<a name="145"><span class="lineNum">     145 </span><span class="lineCov">     200892 : CrapsBet::checkLinePivot()</span></a>
+<a name="145"><span class="lineNum">     145 </span><span class="lineCov">     200894 : CrapsBet::checkLinePivot()</span></a>
 <a name="146"><span class="lineNum">     146 </span>            : {</a>
-<a name="147"><span class="lineNum">     147 </span><span class="lineCov">     200892 :     if (betName_ == BetName::PassLine ||</span></a>
-<a name="148"><span class="lineNum">     148 </span><span class="lineCov">     100767 :         betName_ == BetName::Come     ||</span></a>
-<a name="149"><span class="lineNum">     149 </span><span class="lineCov">        698 :         betName_ == BetName::DontPass ||</span></a>
-<a name="150"><span class="lineNum">     150 </span><span class="lineCov">        633 :         betName_ == BetName::DontCome)</span></a>
+<a name="147"><span class="lineNum">     147 </span><span class="lineCov">     200894 :     if (betName_ == BetName::PassLine ||</span></a>
+<a name="148"><span class="lineNum">     148 </span><span class="lineCov">     100768 :         betName_ == BetName::Come     ||</span></a>
+<a name="149"><span class="lineNum">     149 </span><span class="lineCov">        699 :         betName_ == BetName::DontPass ||</span></a>
+<a name="150"><span class="lineNum">     150 </span><span class="lineCov">        634 :         betName_ == BetName::DontCome)</span></a>
 <a name="151"><span class="lineNum">     151 </span>            :     {</a>
-<a name="152"><span class="lineNum">     152 </span><span class="lineCov">     200309 :         if (!PointNums.contains(pivot_) &amp;&amp; pivot_ != 0)</span></a>
+<a name="152"><span class="lineNum">     152 </span><span class="lineCov">     200310 :         if (!PointNums.contains(pivot_) &amp;&amp; pivot_ != 0)</span></a>
 <a name="153"><span class="lineNum">     153 </span>            :         {</a>
 <a name="154"><span class="lineNum">     154 </span><span class="lineCov">         40 :             std::string diag = &quot;Bad \&quot;pivot\&quot;:&quot; + std::to_string(pivot_) +</span></a>
 <a name="155"><span class="lineNum">     155 </span>            :                 &quot; for PassLine|Come|DontPass|Dontcome bet; &quot;</a>
@@ -219,16 +219,16 @@
 <a name="157"><span class="lineNum">     157 </span><span class="lineCov">         20 :             throw std::invalid_argument(diag);</span></a>
 <a name="158"><span class="lineNum">     158 </span><span class="lineCov">         20 :         }</span></a>
 <a name="159"><span class="lineNum">     159 </span>            :     }</a>
-<a name="160"><span class="lineNum">     160 </span><span class="lineCov">     200872 : }</span></a>
+<a name="160"><span class="lineNum">     160 </span><span class="lineCov">     200874 : }</span></a>
 <a name="161"><span class="lineNum">     161 </span>            : </a>
 <a name="162"><span class="lineNum">     162 </span>            : //----------------------------------------------------------------</a>
 <a name="163"><span class="lineNum">     163 </span>            : </a>
 <a name="164"><span class="lineNum">     164 </span>            : void</a>
-<a name="165"><span class="lineNum">     165 </span><span class="lineCov">     200872 : CrapsBet::checkPlacePivot()</span></a>
+<a name="165"><span class="lineNum">     165 </span><span class="lineCov">     200874 : CrapsBet::checkPlacePivot()</span></a>
 <a name="166"><span class="lineNum">     166 </span>            : {</a>
-<a name="167"><span class="lineNum">     167 </span><span class="lineCov">     200872 :     if (betName_ == BetName::Place ||</span></a>
-<a name="168"><span class="lineNum">     168 </span><span class="lineCov">     200782 :         betName_ == BetName::Lay   ||</span></a>
-<a name="169"><span class="lineNum">     169 </span><span class="lineCov">     200716 :         betName_ == BetName::Buy)</span></a>
+<a name="167"><span class="lineNum">     167 </span><span class="lineCov">     200874 :     if (betName_ == BetName::Place ||</span></a>
+<a name="168"><span class="lineNum">     168 </span><span class="lineCov">     200784 :         betName_ == BetName::Lay   ||</span></a>
+<a name="169"><span class="lineNum">     169 </span><span class="lineCov">     200718 :         betName_ == BetName::Buy)</span></a>
 <a name="170"><span class="lineNum">     170 </span>            :     {</a>
 <a name="171"><span class="lineNum">     171 </span><span class="lineCov">        192 :         if (!PointNums.contains(pivot_))</span></a>
 <a name="172"><span class="lineNum">     172 </span>            :         {</a>
@@ -238,14 +238,14 @@
 <a name="176"><span class="lineNum">     176 </span><span class="lineCov">         16 :             throw std::invalid_argument(diag);</span></a>
 <a name="177"><span class="lineNum">     177 </span><span class="lineCov">         16 :         }</span></a>
 <a name="178"><span class="lineNum">     178 </span>            :     }</a>
-<a name="179"><span class="lineNum">     179 </span><span class="lineCov">     200856 : }</span></a>
+<a name="179"><span class="lineNum">     179 </span><span class="lineCov">     200858 : }</span></a>
 <a name="180"><span class="lineNum">     180 </span>            : </a>
 <a name="181"><span class="lineNum">     181 </span>            : //----------------------------------------------------------------</a>
 <a name="182"><span class="lineNum">     182 </span>            : </a>
 <a name="183"><span class="lineNum">     183 </span>            : void</a>
-<a name="184"><span class="lineNum">     184 </span><span class="lineCov">     200856 : CrapsBet::checkHardwayPivot()</span></a>
+<a name="184"><span class="lineNum">     184 </span><span class="lineCov">     200858 : CrapsBet::checkHardwayPivot()</span></a>
 <a name="185"><span class="lineNum">     185 </span>            : {</a>
-<a name="186"><span class="lineNum">     186 </span><span class="lineCov">     200856 :     if (betName_ == BetName::Hardway)</span></a>
+<a name="186"><span class="lineNum">     186 </span><span class="lineCov">     200858 :     if (betName_ == BetName::Hardway)</span></a>
 <a name="187"><span class="lineNum">     187 </span>            :     {</a>
 <a name="188"><span class="lineNum">     188 </span><span class="lineCov">         94 :         if (!HardwayNums.contains(pivot_))</span></a>
 <a name="189"><span class="lineNum">     189 </span>            :         {</a>
@@ -254,24 +254,24 @@
 <a name="192"><span class="lineNum">     192 </span><span class="lineCov">          8 :             throw std::invalid_argument(diag);</span></a>
 <a name="193"><span class="lineNum">     193 </span><span class="lineCov">          8 :         }</span></a>
 <a name="194"><span class="lineNum">     194 </span>            :     }</a>
-<a name="195"><span class="lineNum">     195 </span><span class="lineCov">     200848 : }</span></a>
+<a name="195"><span class="lineNum">     195 </span><span class="lineCov">     200850 : }</span></a>
 <a name="196"><span class="lineNum">     196 </span>            : </a>
 <a name="197"><span class="lineNum">     197 </span>            : //----------------------------------------------------------------</a>
 <a name="198"><span class="lineNum">     198 </span>            : </a>
 <a name="199"><span class="lineNum">     199 </span>            : void</a>
-<a name="200"><span class="lineNum">     200 </span><span class="lineCov">     200848 : CrapsBet::checkSideBets()</span></a>
+<a name="200"><span class="lineNum">     200 </span><span class="lineCov">     200850 : CrapsBet::checkSideBets()</span></a>
 <a name="201"><span class="lineNum">     201 </span>            : {</a>
-<a name="202"><span class="lineNum">     202 </span><span class="lineCov">     200848 :     if (betName_ == BetName::Field    ||</span></a>
-<a name="203"><span class="lineNum">     203 </span><span class="lineCov">     200800 :         betName_ == BetName::AnyCraps ||</span></a>
-<a name="204"><span class="lineNum">     204 </span><span class="lineCov">     200781 :         betName_ == BetName::AnySeven ||</span></a>
-<a name="205"><span class="lineNum">     205 </span><span class="lineCov">     200755 :         betName_ == BetName::Any711   ||</span></a>
-<a name="206"><span class="lineNum">     206 </span><span class="lineCov">     200641 :         betName_ == BetName::CandE    ||</span></a>
-<a name="207"><span class="lineNum">     207 </span><span class="lineCov">     200608 :         betName_ == BetName::Horn     ||</span></a>
-<a name="208"><span class="lineNum">     208 </span><span class="lineCov">     200571 :         betName_ == BetName::World)</span></a>
+<a name="202"><span class="lineNum">     202 </span><span class="lineCov">     200850 :     if (betName_ == BetName::Field    ||</span></a>
+<a name="203"><span class="lineNum">     203 </span><span class="lineCov">     200801 :         betName_ == BetName::AnyCraps ||</span></a>
+<a name="204"><span class="lineNum">     204 </span><span class="lineCov">     200782 :         betName_ == BetName::AnySeven ||</span></a>
+<a name="205"><span class="lineNum">     205 </span><span class="lineCov">     200756 :         betName_ == BetName::Any711   ||</span></a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineCov">     200642 :         betName_ == BetName::CandE    ||</span></a>
+<a name="207"><span class="lineNum">     207 </span><span class="lineCov">     200609 :         betName_ == BetName::Horn     ||</span></a>
+<a name="208"><span class="lineNum">     208 </span><span class="lineCov">     200572 :         betName_ == BetName::World)</span></a>
 <a name="209"><span class="lineNum">     209 </span>            :     {</a>
-<a name="210"><span class="lineNum">     210 </span><span class="lineCov">        297 :         pivot_ = 0;  // Quietly force it to 0.</span></a>
+<a name="210"><span class="lineNum">     210 </span><span class="lineCov">        298 :         pivot_ = 0;  // Quietly force it to 0.</span></a>
 <a name="211"><span class="lineNum">     211 </span>            :     }</a>
-<a name="212"><span class="lineNum">     212 </span><span class="lineCov">     200848 : }</span></a>
+<a name="212"><span class="lineNum">     212 </span><span class="lineCov">     200850 : }</span></a>
 <a name="213"><span class="lineNum">     213 </span>            : </a>
 <a name="214"><span class="lineNum">     214 </span>            : //----------------------------------------------------------------</a>
 <a name="215"><span class="lineNum">     215 </span>            : </a>
@@ -1329,9 +1329,9 @@
 <a name="1267"><span class="lineNum">    1267 </span>            :     Pointer to the player</a>
 <a name="1268"><span class="lineNum">    1268 </span>            : */</a>
 <a name="1269"><span class="lineNum">    1269 </span>            : Player&amp;</a>
-<a name="1270"><span class="lineNum">    1270 </span><span class="lineCov">    2801075 : CrapsBet::player() const</span></a>
+<a name="1270"><span class="lineNum">    1270 </span><span class="lineCov">    2801085 : CrapsBet::player() const</span></a>
 <a name="1271"><span class="lineNum">    1271 </span>            : {</a>
-<a name="1272"><span class="lineNum">    1272 </span><span class="lineCov">    2801075 :     return *pPlayer_;</span></a>
+<a name="1272"><span class="lineNum">    1272 </span><span class="lineCov">    2801085 :     return *pPlayer_;</span></a>
 <a name="1273"><span class="lineNum">    1273 </span>            : }</a>
 <a name="1274"><span class="lineNum">    1274 </span>            : </a>
 <a name="1275"><span class="lineNum">    1275 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1342,9 +1342,9 @@
 <a name="1280"><span class="lineNum">    1280 </span>            :     The unique bet ID associated with this bet.</a>
 <a name="1281"><span class="lineNum">    1281 </span>            : */</a>
 <a name="1282"><span class="lineNum">    1282 </span>            : BetId</a>
-<a name="1283"><span class="lineNum">    1283 </span><span class="lineCov">    4401846 : CrapsBet::betId() const</span></a>
+<a name="1283"><span class="lineNum">    1283 </span><span class="lineCov">    4401861 : CrapsBet::betId() const</span></a>
 <a name="1284"><span class="lineNum">    1284 </span>            : {</a>
-<a name="1285"><span class="lineNum">    1285 </span><span class="lineCov">    4401846 :     return betId_;</span></a>
+<a name="1285"><span class="lineNum">    1285 </span><span class="lineCov">    4401861 :     return betId_;</span></a>
 <a name="1286"><span class="lineNum">    1286 </span>            : }</a>
 <a name="1287"><span class="lineNum">    1287 </span>            : </a>
 <a name="1288"><span class="lineNum">    1288 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1355,9 +1355,9 @@
 <a name="1293"><span class="lineNum">    1293 </span>            :     The bet name/type.</a>
 <a name="1294"><span class="lineNum">    1294 </span>            : */</a>
 <a name="1295"><span class="lineNum">    1295 </span>            : BetName</a>
-<a name="1296"><span class="lineNum">    1296 </span><span class="lineCov">    6003334 : CrapsBet::betName() const</span></a>
+<a name="1296"><span class="lineNum">    1296 </span><span class="lineCov">    6003363 : CrapsBet::betName() const</span></a>
 <a name="1297"><span class="lineNum">    1297 </span>            : {</a>
-<a name="1298"><span class="lineNum">    1298 </span><span class="lineCov">    6003334 :     return betName_;</span></a>
+<a name="1298"><span class="lineNum">    1298 </span><span class="lineCov">    6003363 :     return betName_;</span></a>
 <a name="1299"><span class="lineNum">    1299 </span>            : }</a>
 <a name="1300"><span class="lineNum">    1300 </span>            : </a>
 <a name="1301"><span class="lineNum">    1301 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1372,9 +1372,9 @@
 <a name="1310"><span class="lineNum">    1310 </span>            :     The pivot.</a>
 <a name="1311"><span class="lineNum">    1311 </span>            : */</a>
 <a name="1312"><span class="lineNum">    1312 </span>            : unsigned</a>
-<a name="1313"><span class="lineNum">    1313 </span><span class="lineCov">    3101235 : CrapsBet::pivot() const</span></a>
+<a name="1313"><span class="lineNum">    1313 </span><span class="lineCov">    3101242 : CrapsBet::pivot() const</span></a>
 <a name="1314"><span class="lineNum">    1314 </span>            : {</a>
-<a name="1315"><span class="lineNum">    1315 </span><span class="lineCov">    3101235 :     return pivot_;</span></a>
+<a name="1315"><span class="lineNum">    1315 </span><span class="lineCov">    3101242 :     return pivot_;</span></a>
 <a name="1316"><span class="lineNum">    1316 </span>            : }</a>
 <a name="1317"><span class="lineNum">    1317 </span>            : </a>
 <a name="1318"><span class="lineNum">    1318 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1387,9 +1387,9 @@
 <a name="1325"><span class="lineNum">    1325 </span>            :     The contract amount.</a>
 <a name="1326"><span class="lineNum">    1326 </span>            : */</a>
 <a name="1327"><span class="lineNum">    1327 </span>            : unsigned</a>
-<a name="1328"><span class="lineNum">    1328 </span><span class="lineCov">    6702975 : CrapsBet::contractAmount() const</span></a>
+<a name="1328"><span class="lineNum">    1328 </span><span class="lineCov">    6703006 : CrapsBet::contractAmount() const</span></a>
 <a name="1329"><span class="lineNum">    1329 </span>            : {</a>
-<a name="1330"><span class="lineNum">    1330 </span><span class="lineCov">    6702975 :     return contractAmount_;</span></a>
+<a name="1330"><span class="lineNum">    1330 </span><span class="lineCov">    6703006 :     return contractAmount_;</span></a>
 <a name="1331"><span class="lineNum">    1331 </span>            : }</a>
 <a name="1332"><span class="lineNum">    1332 </span>            : </a>
 <a name="1333"><span class="lineNum">    1333 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1402,25 +1402,25 @@
 <a name="1340"><span class="lineNum">    1340 </span>            :     The odds amount.</a>
 <a name="1341"><span class="lineNum">    1341 </span>            : */</a>
 <a name="1342"><span class="lineNum">    1342 </span>            : unsigned</a>
-<a name="1343"><span class="lineNum">    1343 </span><span class="lineCov">    6502268 : CrapsBet::oddsAmount() const</span></a>
+<a name="1343"><span class="lineNum">    1343 </span><span class="lineCov">    6502288 : CrapsBet::oddsAmount() const</span></a>
 <a name="1344"><span class="lineNum">    1344 </span>            : {</a>
-<a name="1345"><span class="lineNum">    1345 </span><span class="lineCov">    6502268 :     return oddsAmount_;</span></a>
+<a name="1345"><span class="lineNum">    1345 </span><span class="lineCov">    6502288 :     return oddsAmount_;</span></a>
 <a name="1346"><span class="lineNum">    1346 </span>            : }</a>
 <a name="1347"><span class="lineNum">    1347 </span>            : </a>
 <a name="1348"><span class="lineNum">    1348 </span>            : //----------------------------------------------------------------</a>
 <a name="1349"><span class="lineNum">    1349 </span>            : </a>
 <a name="1350"><span class="lineNum">    1350 </span>            : Gen::Money</a>
-<a name="1351"><span class="lineNum">    1351 </span><span class="lineCov">         58 : CrapsBet::placementCommission() const</span></a>
+<a name="1351"><span class="lineNum">    1351 </span><span class="lineCov">         59 : CrapsBet::placementCommission() const</span></a>
 <a name="1352"><span class="lineNum">    1352 </span>            : {</a>
-<a name="1353"><span class="lineNum">    1353 </span><span class="lineCov">         58 :     return placementCommission_;</span></a>
+<a name="1353"><span class="lineNum">    1353 </span><span class="lineCov">         59 :     return placementCommission_;</span></a>
 <a name="1354"><span class="lineNum">    1354 </span>            : }</a>
 <a name="1355"><span class="lineNum">    1355 </span>            : </a>
 <a name="1356"><span class="lineNum">    1356 </span>            : //----------------------------------------------------------------</a>
 <a name="1357"><span class="lineNum">    1357 </span>            : </a>
 <a name="1358"><span class="lineNum">    1358 </span>            : bool</a>
-<a name="1359"><span class="lineNum">    1359 </span><span class="lineCov">         27 : CrapsBet::hasDecision() const</span></a>
+<a name="1359"><span class="lineNum">    1359 </span><span class="lineCov">         28 : CrapsBet::hasDecision() const</span></a>
 <a name="1360"><span class="lineNum">    1360 </span>            : {</a>
-<a name="1361"><span class="lineNum">    1361 </span><span class="lineCov">         27 :     return hasDecision_;</span></a>
+<a name="1361"><span class="lineNum">    1361 </span><span class="lineCov">         28 :     return hasDecision_;</span></a>
 <a name="1362"><span class="lineNum">    1362 </span>            : }</a>
 <a name="1363"><span class="lineNum">    1363 </span>            : </a>
 <a name="1364"><span class="lineNum">    1364 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1431,9 +1431,9 @@
 <a name="1369"><span class="lineNum">    1369 </span>            : roll override is not considered. See isLive().</a>
 <a name="1370"><span class="lineNum">    1370 </span>            : */</a>
 <a name="1371"><span class="lineNum">    1371 </span>            : bool</a>
-<a name="1372"><span class="lineNum">    1372 </span><span class="lineCov">     800379 : CrapsBet::offComeOutRoll() const</span></a>
+<a name="1372"><span class="lineNum">    1372 </span><span class="lineCov">     800383 : CrapsBet::offComeOutRoll() const</span></a>
 <a name="1373"><span class="lineNum">    1373 </span>            : {</a>
-<a name="1374"><span class="lineNum">    1374 </span><span class="lineCov">     800379 :     return !standingLive(0);</span></a>
+<a name="1374"><span class="lineNum">    1374 </span><span class="lineCov">     800383 :     return !standingLive(0);</span></a>
 <a name="1375"><span class="lineNum">    1375 </span>            : }</a>
 <a name="1376"><span class="lineNum">    1376 </span>            : </a>
 <a name="1377"><span class="lineNum">    1377 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1452,15 +1452,15 @@
 <a name="1390"><span class="lineNum">    1390 </span>            : The standing state is live at the point? No override considered.</a>
 <a name="1391"><span class="lineNum">    1391 </span>            : */</a>
 <a name="1392"><span class="lineNum">    1392 </span>            : bool</a>
-<a name="1393"><span class="lineNum">    1393 </span><span class="lineCov">    1400980 : CrapsBet::standingLive(unsigned point) const</span></a>
+<a name="1393"><span class="lineNum">    1393 </span><span class="lineCov">    1400984 : CrapsBet::standingLive(unsigned point) const</span></a>
 <a name="1394"><span class="lineNum">    1394 </span>            : {</a>
-<a name="1395"><span class="lineNum">    1395 </span><span class="lineCov">    1400980 :     switch (flagStanding_)</span></a>
+<a name="1395"><span class="lineNum">    1395 </span><span class="lineCov">    1400984 :     switch (flagStanding_)</span></a>
 <a name="1396"><span class="lineNum">    1396 </span>            :     {</a>
 <a name="1397"><span class="lineNum">    1397 </span><span class="lineCov">         49 :     case FlagStanding::Working: return true;</span></a>
 <a name="1398"><span class="lineNum">    1398 </span><span class="lineCov">         17 :     case FlagStanding::Off:     return false;</span></a>
-<a name="1399"><span class="lineNum">    1399 </span><span class="lineCov">    1400914 :     case FlagStanding::Default: break;</span></a>
+<a name="1399"><span class="lineNum">    1399 </span><span class="lineCov">    1400918 :     case FlagStanding::Default: break;</span></a>
 <a name="1400"><span class="lineNum">    1400 </span>            :     }</a>
-<a name="1401"><span class="lineNum">    1401 </span><span class="lineCov">    1400914 :     return (betName_ == BetName::Hardway) || (point != 0);</span></a>
+<a name="1401"><span class="lineNum">    1401 </span><span class="lineCov">    1400918 :     return (betName_ == BetName::Hardway) || (point != 0);</span></a>
 <a name="1402"><span class="lineNum">    1402 </span>            : }</a>
 <a name="1403"><span class="lineNum">    1403 </span>            : </a>
 <a name="1404"><span class="lineNum">    1404 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1533,15 +1533,15 @@
 <a name="1471"><span class="lineNum">    1471 </span>            : }</a>
 <a name="1472"><span class="lineNum">    1472 </span>            : </a>
 <a name="1473"><span class="lineNum">    1473 </span>            : FlagStanding</a>
-<a name="1474"><span class="lineNum">    1474 </span><span class="lineCov">     800392 : CrapsBet::flagStanding() const</span></a>
+<a name="1474"><span class="lineNum">    1474 </span><span class="lineCov">     800396 : CrapsBet::flagStanding() const</span></a>
 <a name="1475"><span class="lineNum">    1475 </span>            : {</a>
-<a name="1476"><span class="lineNum">    1476 </span><span class="lineCov">     800392 :     return flagStanding_;</span></a>
+<a name="1476"><span class="lineNum">    1476 </span><span class="lineCov">     800396 :     return flagStanding_;</span></a>
 <a name="1477"><span class="lineNum">    1477 </span>            : }</a>
 <a name="1478"><span class="lineNum">    1478 </span>            : </a>
 <a name="1479"><span class="lineNum">    1479 </span>            : FlagOneRoll</a>
-<a name="1480"><span class="lineNum">    1480 </span><span class="lineCov">     800383 : CrapsBet::flagOneRoll() const</span></a>
+<a name="1480"><span class="lineNum">    1480 </span><span class="lineCov">     800387 : CrapsBet::flagOneRoll() const</span></a>
 <a name="1481"><span class="lineNum">    1481 </span>            : {</a>
-<a name="1482"><span class="lineNum">    1482 </span><span class="lineCov">     800383 :     return flagOneRoll_;</span></a>
+<a name="1482"><span class="lineNum">    1482 </span><span class="lineCov">     800387 :     return flagOneRoll_;</span></a>
 <a name="1483"><span class="lineNum">    1483 </span>            : }</a>
 <a name="1484"><span class="lineNum">    1484 </span>            : </a>
 <a name="1485"><span class="lineNum">    1485 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1632,9 +1632,9 @@
 <a name="1570"><span class="lineNum">    1570 </span>            :     number of dice rolls so far to reach a decision.</a>
 <a name="1571"><span class="lineNum">    1571 </span>            : */</a>
 <a name="1572"><span class="lineNum">    1572 </span>            : unsigned</a>
-<a name="1573"><span class="lineNum">    1573 </span><span class="lineCov">    1201127 : CrapsBet::distance() const</span></a>
+<a name="1573"><span class="lineNum">    1573 </span><span class="lineCov">    1201132 : CrapsBet::distance() const</span></a>
 <a name="1574"><span class="lineNum">    1574 </span>            : {</a>
-<a name="1575"><span class="lineNum">    1575 </span><span class="lineCov">    1201127 :     return distance_;</span></a>
+<a name="1575"><span class="lineNum">    1575 </span><span class="lineCov">    1201132 :     return distance_;</span></a>
 <a name="1576"><span class="lineNum">    1576 </span>            : }</a>
 <a name="1577"><span class="lineNum">    1577 </span>            : </a>
 <a name="1578"><span class="lineNum">    1578 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1645,9 +1645,9 @@
 <a name="1583"><span class="lineNum">    1583 </span>            :     time of bet creation.</a>
 <a name="1584"><span class="lineNum">    1584 </span>            : */</a>
 <a name="1585"><span class="lineNum">    1585 </span>            : Gen::Timepoint</a>
-<a name="1586"><span class="lineNum">    1586 </span><span class="lineCov">     800803 : CrapsBet::whenCreated() const</span></a>
+<a name="1586"><span class="lineNum">    1586 </span><span class="lineCov">     800807 : CrapsBet::whenCreated() const</span></a>
 <a name="1587"><span class="lineNum">    1587 </span>            : {</a>
-<a name="1588"><span class="lineNum">    1588 </span><span class="lineCov">     800803 :     return whenCreated_;</span></a>
+<a name="1588"><span class="lineNum">    1588 </span><span class="lineCov">     800807 :     return whenCreated_;</span></a>
 <a name="1589"><span class="lineNum">    1589 </span>            : }</a>
 <a name="1590"><span class="lineNum">    1590 </span>            : </a>
 <a name="1591"><span class="lineNum">    1591 </span>            : /*-----------------------------------------------------------*//**</a>
@@ -1658,40 +1658,40 @@
 <a name="1596"><span class="lineNum">    1596 </span>            :     time of bet decision.</a>
 <a name="1597"><span class="lineNum">    1597 </span>            : */</a>
 <a name="1598"><span class="lineNum">    1598 </span>            : Gen::Timepoint</a>
-<a name="1599"><span class="lineNum">    1599 </span><span class="lineCov">     800800 : CrapsBet::whenDecided() const</span></a>
+<a name="1599"><span class="lineNum">    1599 </span><span class="lineCov">     800804 : CrapsBet::whenDecided() const</span></a>
 <a name="1600"><span class="lineNum">    1600 </span>            : {</a>
-<a name="1601"><span class="lineNum">    1601 </span><span class="lineCov">     800800 :     return whenDecided_;</span></a>
+<a name="1601"><span class="lineNum">    1601 </span><span class="lineCov">     800804 :     return whenDecided_;</span></a>
 <a name="1602"><span class="lineNum">    1602 </span>            : }</a>
 <a name="1603"><span class="lineNum">    1603 </span>            : </a>
 <a name="1604"><span class="lineNum">    1604 </span>            : //----------------------------------------------------------------</a>
 <a name="1605"><span class="lineNum">    1605 </span>            : </a>
 <a name="1606"><span class="lineNum">    1606 </span>            : void</a>
-<a name="1607"><span class="lineNum">    1607 </span><span class="lineCov">     800375 : CrapsBet::logBet(std::string_view intro) const</span></a>
+<a name="1607"><span class="lineNum">    1607 </span><span class="lineCov">     800379 : CrapsBet::logBet(std::string_view intro) const</span></a>
 <a name="1608"><span class="lineNum">    1608 </span>            : {</a>
-<a name="1609"><span class="lineNum">    1609 </span><span class="lineCov">     800375 :     std::stringstream s;</span></a>
-<a name="1610"><span class="lineNum">    1610 </span><span class="lineCov">     800375 :     s &lt;&lt; &quot;\n&quot; &lt;&lt; intro &lt;&lt; &quot;\n&quot; &lt;&lt; *this;</span></a>
-<a name="1611"><span class="lineNum">    1611 </span><span class="lineCov">     800375 :     LOG_INFO(s.str());</span></a>
-<a name="1612"><span class="lineNum">    1612 </span><span class="lineCov">     800375 : }</span></a>
+<a name="1609"><span class="lineNum">    1609 </span><span class="lineCov">     800379 :     std::stringstream s;</span></a>
+<a name="1610"><span class="lineNum">    1610 </span><span class="lineCov">     800379 :     s &lt;&lt; &quot;\n&quot; &lt;&lt; intro &lt;&lt; &quot;\n&quot; &lt;&lt; *this;</span></a>
+<a name="1611"><span class="lineNum">    1611 </span><span class="lineCov">     800379 :     LOG_INFO(s.str());</span></a>
+<a name="1612"><span class="lineNum">    1612 </span><span class="lineCov">     800379 : }</span></a>
 <a name="1613"><span class="lineNum">    1613 </span>            : </a>
 <a name="1614"><span class="lineNum">    1614 </span>            : //----------------------------------------------------------------</a>
 <a name="1615"><span class="lineNum">    1615 </span>            : </a>
 <a name="1616"><span class="lineNum">    1616 </span>            : std::ostream&amp;</a>
-<a name="1617"><span class="lineNum">    1617 </span><span class="lineCov">     800375 : operator&lt;&lt; (std::ostream&amp; out, const CrapsBet&amp; b)</span></a>
+<a name="1617"><span class="lineNum">    1617 </span><span class="lineCov">     800379 : operator&lt;&lt; (std::ostream&amp; out, const CrapsBet&amp; b)</span></a>
 <a name="1618"><span class="lineNum">    1618 </span>            : {</a>
 <a name="1619"><span class="lineNum">    1619 </span>            :     out &lt;&lt;</a>
-<a name="1620"><span class="lineNum">    1620 </span><span class="lineCov">     800375 :     &quot;        player: &quot; &lt;&lt; b.player().getName() &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1621"><span class="lineNum">    1621 </span><span class="lineCov">     800375 :     &quot;         betId: &quot; &lt;&lt; b.betId()            &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1622"><span class="lineNum">    1622 </span><span class="lineCov">     800375 :     &quot;       betName: &quot; &lt;&lt; b.betName()          &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1623"><span class="lineNum">    1623 </span><span class="lineCov">     800375 :     &quot;         pivot: &quot; &lt;&lt; b.pivot()            &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1624"><span class="lineNum">    1624 </span><span class="lineCov">     800375 :     &quot;contractAmount: &quot; &lt;&lt; b.contractAmount()   &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1625"><span class="lineNum">    1625 </span><span class="lineCov">     800375 :     &quot;    oddsAmount: &quot; &lt;&lt; b.oddsAmount()       &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1626"><span class="lineNum">    1626 </span><span class="lineCov">     800375 :     &quot;offComeOutRoll: &quot; &lt;&lt; b.offComeOutRoll()   &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1627"><span class="lineNum">    1627 </span><span class="lineCov">     800375 :     &quot;flagStanding: &quot;   &lt;&lt; static_cast&lt;int&gt;(b.flagStanding()) &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1628"><span class="lineNum">    1628 </span><span class="lineCov">     800375 :     &quot;flagOneRoll: &quot;    &lt;&lt; static_cast&lt;int&gt;(b.flagOneRoll())  &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1629"><span class="lineNum">    1629 </span><span class="lineCov">     800375 :     &quot;      distance: &quot; &lt;&lt; b.distance()         &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1630"><span class="lineNum">    1630 </span><span class="lineCov">     800375 :     &quot;   whenCreated: &quot; &lt;&lt; b.whenCreated()      &lt;&lt; std::endl &lt;&lt;</span></a>
-<a name="1631"><span class="lineNum">    1631 </span><span class="lineCov">     800375 :     &quot;   whenDecided: &quot; &lt;&lt; b.whenDecided()      &lt;&lt; std::endl;</span></a>
-<a name="1632"><span class="lineNum">    1632 </span><span class="lineCov">     800375 :     return out;</span></a>
+<a name="1620"><span class="lineNum">    1620 </span><span class="lineCov">     800379 :     &quot;        player: &quot; &lt;&lt; b.player().getName() &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1621"><span class="lineNum">    1621 </span><span class="lineCov">     800379 :     &quot;         betId: &quot; &lt;&lt; b.betId()            &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1622"><span class="lineNum">    1622 </span><span class="lineCov">     800379 :     &quot;       betName: &quot; &lt;&lt; b.betName()          &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1623"><span class="lineNum">    1623 </span><span class="lineCov">     800379 :     &quot;         pivot: &quot; &lt;&lt; b.pivot()            &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1624"><span class="lineNum">    1624 </span><span class="lineCov">     800379 :     &quot;contractAmount: &quot; &lt;&lt; b.contractAmount()   &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1625"><span class="lineNum">    1625 </span><span class="lineCov">     800379 :     &quot;    oddsAmount: &quot; &lt;&lt; b.oddsAmount()       &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1626"><span class="lineNum">    1626 </span><span class="lineCov">     800379 :     &quot;offComeOutRoll: &quot; &lt;&lt; b.offComeOutRoll()   &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1627"><span class="lineNum">    1627 </span><span class="lineCov">     800379 :     &quot;flagStanding: &quot;   &lt;&lt; static_cast&lt;int&gt;(b.flagStanding()) &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1628"><span class="lineNum">    1628 </span><span class="lineCov">     800379 :     &quot;flagOneRoll: &quot;    &lt;&lt; static_cast&lt;int&gt;(b.flagOneRoll())  &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1629"><span class="lineNum">    1629 </span><span class="lineCov">     800379 :     &quot;      distance: &quot; &lt;&lt; b.distance()         &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1630"><span class="lineNum">    1630 </span><span class="lineCov">     800379 :     &quot;   whenCreated: &quot; &lt;&lt; b.whenCreated()      &lt;&lt; std::endl &lt;&lt;</span></a>
+<a name="1631"><span class="lineNum">    1631 </span><span class="lineCov">     800379 :     &quot;   whenDecided: &quot; &lt;&lt; b.whenDecided()      &lt;&lt; std::endl;</span></a>
+<a name="1632"><span class="lineNum">    1632 </span><span class="lineCov">     800379 :     return out;</span></a>
 <a name="1633"><span class="lineNum">    1633 </span>            : }</a>
 <a name="1634"><span class="lineNum">    1634 </span>            : </a>
 <a name="1635"><span class="lineNum">    1635 </span>            : //----------------------------------------------------------------</a>

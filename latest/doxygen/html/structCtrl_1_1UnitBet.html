@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -115,6 +115,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aab5b13fdb1b472acca86483f5ee5f9fe" id="r_aab5b13fdb1b472acca86483f5ee5f9fe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aab5b13fdb1b472acca86483f5ee5f9fe">inUnits</a> () const</td></tr>
+<tr class="memitem:a79bcc78f6d7af57db5865248597bd2cd" id="r_a79bcc78f6d7af57db5865248597bd2cd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a79bcc78f6d7af57db5865248597bd2cd">isProgressive</a> () const</td></tr>
 <tr class="memitem:a55039ee84eb726e6a48b1e2bfc7a9267" id="r_a55039ee84eb726e6a48b1e2bfc7a9267"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a55039ee84eb726e6a48b1e2bfc7a9267">amountText</a> () const</td></tr>
 <tr class="memdesc:a55039ee84eb726e6a48b1e2bfc7a9267"><td class="mdescLeft">&#160;</td><td class="mdescRight">"5u" or "25"  <br /></td></tr>
 </table><table class="memberdecls">
@@ -128,6 +129,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:afefdfb7cfe08dc2e66e36e79dab41734" id="r_afefdfb7cfe08dc2e66e36e79dab41734"><td class="memItemLeft"><a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84">BetName</a>&#160;</td><td class="memItemRight"><a class="el" href="#afefdfb7cfe08dc2e66e36e79dab41734">betName</a> = <a class="el" href="group__free.html#gga7182e663179cba6d21c5a6619ffc4c84a4bbb8f967da6d1a610596d7257179c2b">BetName::Invalid</a></td></tr>
 <tr class="memitem:a4e8b0fc73069a8bab3b0a7555ce61e6e" id="r_a4e8b0fc73069a8bab3b0a7555ce61e6e"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a4e8b0fc73069a8bab3b0a7555ce61e6e">pivot</a> = 0</td></tr>
 <tr class="memitem:a74ed4581753a0bacb6aea87aae392362" id="r_a74ed4581753a0bacb6aea87aae392362"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a74ed4581753a0bacb6aea87aae392362">isOdds</a> = false</td></tr>
+<tr class="memitem:aaf6c5c0202b718d3f4e2c164f4387ce9" id="r_aaf6c5c0202b718d3f4e2c164f4387ce9"><td class="memItemLeft"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaf6c5c0202b718d3f4e2c164f4387ce9">progressive</a> = <a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9a4bbb8f967da6d1a610596d7257179c2b">Craps::ProgressiveKind::Invalid</a></td></tr>
 <tr class="memitem:ac5450fc0a2ccf2cd889c3bbacd9bdc3b" id="r_ac5450fc0a2ccf2cd889c3bbacd9bdc3b"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#ac5450fc0a2ccf2cd889c3bbacd9bdc3b">units</a> = 0</td></tr>
 <tr class="memitem:ac833dc38db433505ab6e3d010388c589" id="r_ac833dc38db433505ab6e3d010388c589"><td class="memItemLeft"><a class="el" href="classGen_1_1Money.html">Gen::Money</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac833dc38db433505ab6e3d010388c589">dollars</a> = 0</td></tr>
 </table>
@@ -165,6 +167,31 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool Ctrl::UnitBet::inUnits </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79bcc78f6d7af57db5865248597bd2cd" name="a79bcc78f6d7af57db5865248597bd2cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79bcc78f6d7af57db5865248597bd2cd">&#9670;&#160;</a></span>isProgressive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Ctrl::UnitBet::isProgressive </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -269,6 +296,21 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf6c5c0202b718d3f4e2c164f4387ce9" name="aaf6c5c0202b718d3f4e2c164f4387ce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf6c5c0202b718d3f4e2c164f4387ce9">&#9670;&#160;</a></span>progressive</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">Craps::ProgressiveKind</a> Ctrl::UnitBet::progressive = <a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9a4bbb8f967da6d1a610596d7257179c2b">Craps::ProgressiveKind::Invalid</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A progressive bet, which has no <a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84" title="Name of a craps bet.">BetName</a>. Then pivot is its number (0 if it has none), and betName is Invalid. </p>
 
 </div>
 </div>

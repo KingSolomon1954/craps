@@ -1,0 +1,13 @@
+<map id="Craps::TableRules" name="Craps::TableRules">
+<area shape="rect" id="Node000001" title="Rules governing wagers, odds, payouts, and commissions." alt="" coords="179,247,316,272"/>
+<area shape="rect" id="Node000002" href="$structCraps_1_1TableRules_1_1OddsLimit.html" title=" " alt="" coords="5,116,151,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,162,233,244,230,249,114,166"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1TableRules_1_1Commission.html" title=" " alt="" coords="175,116,320,156"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="250,170,250,247,245,247,245,170"/>
+<area shape="rect" id="Node000004" href="$structCraps_1_1ProgressiveRules.html" title="The table&#39;s rules for progressive bets." alt="" coords="345,123,523,149"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="423,163,400,195,368,225,341,239,312,249,311,244,339,234,364,220,396,191,419,160"/>
+<area shape="rect" id="Node000005" href="$classGen_1_1Money.html" title="Manipulates Money." alt="" coords="303,13,403,38"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="372,48,427,121,423,124,368,51"/>
+<area shape="rect" id="Node000006" href="$structCraps_1_1ProgressiveRules_1_1WagerLimit.html" title=" " alt="" coords="427,5,606,45"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="506,59,485,94,452,125,448,121,481,90,501,57"/>
+</map>

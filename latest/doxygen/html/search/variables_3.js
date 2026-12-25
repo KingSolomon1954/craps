@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['d1_0',['d1',['../structCtrl_1_1UslDiceNewValue.html#a18b7c403b951c1b585b1d340b048d63b',1,'Ctrl::UslDiceNewValue::d1'],['../structCui_1_1RollEntry.html#a03b7b517324ddd3858d8be4ccad554ca',1,'Cui::RollEntry::d1']]],
-  ['d2_1',['d2',['../structCtrl_1_1UslDiceNewValue.html#a845cbef35093d3db6422204792718f4a',1,'Ctrl::UslDiceNewValue::d2'],['../structCui_1_1RollEntry.html#aa8ccec5a7409720611a90515f1f5b79f',1,'Cui::RollEntry::d2']]],
+  ['d1_0',['d1',['../structCtrl_1_1UslDiceNewValue.html#a18b7c403b951c1b585b1d340b048d63b',1,'Ctrl::UslDiceNewValue::d1'],['../structCraps_1_1RollRecord.html#a425b3533790926b93a4815b73859644c',1,'Craps::RollRecord::d1']]],
+  ['d2_1',['d2',['../structCtrl_1_1UslDiceNewValue.html#a845cbef35093d3db6422204792718f4a',1,'Ctrl::UslDiceNewValue::d2'],['../structCraps_1_1RollRecord.html#ad6590aa8f94850e5c0cba8b5bd758965',1,'Craps::RollRecord::d2']]],
   ['dash_2',['Dash',['../namespaceCui_1_1StatsFormat.html#a176be5769c050e3c85856fdaec2b2f87',1,'Cui::StatsFormat']]],
   ['date_3',['date',['../structCraps_1_1SessionHistory_1_1Summary.html#ac559912db8280deaa8aad5f813e9a22e',1,'Craps::SessionHistory::Summary::date'],['../structCraps_1_1SessionHistory_1_1NetSession.html#a84395ae62a08deb6531b0fda17481144',1,'Craps::SessionHistory::NetSession::date']]],
   ['decision_4',['decision',['../structCraps_1_1DecisionRecord.html#a10c7d7db8802baa3a1dd5f4d876727bd',1,'Craps::DecisionRecord']]],
@@ -23,6 +23,7 @@ var searchData=
   ['dontpasspntcnts_20',['dontPassPntCnts',['../classCraps_1_1RollStats.html#ada871dc89ba9a29cff60b43a936569c8',1,'Craps::RollStats']]],
   ['dontpassstr_21',['DontPassStr',['../EnumBetName_8cpp.html#a94ad7aa66c86e3d0af5251ce5d8f345c',1,'EnumBetName.cpp']]],
   ['dontpasswinscomeout_22',['dontPassWinsComeOut',['../classCraps_1_1RollStats.html#afa3916f1274267e772be2ab6e923a0a1',1,'Craps::RollStats']]],
-  ['droughts_23',['droughts',['../classCraps_1_1RollStats.html#a6e44baab03f3cc15cda7d321afd6b5f2',1,'Craps::RollStats']]],
-  ['duration_24',['duration',['../structCraps_1_1SessionHistory_1_1Summary.html#ac9d8480462fba126e1aef3502a4ebbcf',1,'Craps::SessionHistory::Summary']]]
+  ['dontplaceruncomeout_23',['dontPlaceRunComeOut',['../structCraps_1_1ProgressiveRules.html#aec256ba8811c754310d500ffec65bbc7',1,'Craps::ProgressiveRules']]],
+  ['droughts_24',['droughts',['../classCraps_1_1RollStats.html#a6e44baab03f3cc15cda7d321afd6b5f2',1,'Craps::RollStats']]],
+  ['duration_25',['duration',['../structCraps_1_1SessionHistory_1_1Summary.html#ac9d8480462fba126e1aef3502a4ebbcf',1,'Craps::SessionHistory::Summary']]]
 ];

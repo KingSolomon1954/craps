@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-controller/src/automation/BuddyBrain.cpp:21:1" my-argnr="1" my-argname="r" file="/work/src/lib-controller/src/automation/BuddyBrain.cpp" line="23" col="9" value="0"/>
+  </FileInfo>
+  <hash>1751034280180388415</hash>
+</analyzerinfo>

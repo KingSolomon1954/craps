@@ -3,5 +3,5 @@
         <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If D is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If D is a macro then please configure it." file0="/work/src/lib-craps/src/CrapsTable.cpp">
             <location file="/work/src/lib-craps/src/CrapsTable.cpp" line="372" column="5"/>
         </error>
-  <hash>9882953654468019436</hash>
+  <hash>2081874609903914864</hash>
 </analyzerinfo>

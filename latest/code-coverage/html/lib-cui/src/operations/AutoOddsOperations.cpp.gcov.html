@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
@@ -245,198 +245,199 @@
 <a name="183"><span class="lineNum">     183 </span><span class="lineNoCov">          0 :                 (point_ == 0 ? &quot;, all points&quot; : &quot; &quot; + std::to_string(point_)),</span></a>
 <a name="184"><span class="lineNum">     184 </span>            :             &quot;Amount like 50, or 3x the bet (0 clears): &quot;,</a>
 <a name="185"><span class="lineNum">     185 </span><span class="lineNoCov">          0 :             current.isSet() ? current.toString() : std::string(),</span></a>
-<a name="186"><span class="lineNum">     186 </span><span class="lineNoCov">          0 :             10, std::move(validator));</span></a>
-<a name="187"><span class="lineNum">     187 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="188"><span class="lineNum">     188 </span>            : </a>
-<a name="189"><span class="lineNum">     189 </span>            : //----------------------------------------------------------------</a>
-<a name="190"><span class="lineNum">     190 </span>            : </a>
-<a name="191"><span class="lineNum">     191 </span>            : void</a>
-<a name="192"><span class="lineNum">     192 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onPick(bool accepted, const Craps::PlayerId&amp;,</span></a>
-<a name="193"><span class="lineNum">     193 </span>            :                                    Craps::BetId, std::size_t tag)</a>
-<a name="194"><span class="lineNum">     194 </span>            : {</a>
-<a name="195"><span class="lineNum">     195 </span><span class="lineNoCov">          0 :     if (!accepted)</span></a>
-<a name="196"><span class="lineNum">     196 </span>            :     {</a>
-<a name="197"><span class="lineNum">     197 </span><span class="lineNoCov">          0 :         finish();       // Cancelled; stay on the Configure menu</span></a>
-<a name="198"><span class="lineNum">     198 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="199"><span class="lineNum">     199 </span>            :     }</a>
-<a name="200"><span class="lineNum">     200 </span>            : </a>
-<a name="201"><span class="lineNum">     201 </span><span class="lineNoCov">          0 :     switch (step_)</span></a>
-<a name="202"><span class="lineNum">     202 </span>            :     {</a>
-<a name="203"><span class="lineNum">     203 </span><span class="lineNoCov">          0 :     case Step::PickAction: onActionPicked(tag); break;</span></a>
-<a name="204"><span class="lineNum">     204 </span><span class="lineNoCov">          0 :     case Step::PickType:   onTypePicked(tag);   break;</span></a>
-<a name="205"><span class="lineNum">     205 </span><span class="lineNoCov">          0 :     case Step::PickPoint:  onPointPicked(tag);  break;</span></a>
-<a name="206"><span class="lineNum">     206 </span><span class="lineNoCov">          0 :     default:               finish();            break;</span></a>
-<a name="207"><span class="lineNum">     207 </span>            :     }</a>
-<a name="208"><span class="lineNum">     208 </span>            : }</a>
-<a name="209"><span class="lineNum">     209 </span>            : </a>
-<a name="210"><span class="lineNum">     210 </span>            : //----------------------------------------------------------------</a>
-<a name="211"><span class="lineNum">     211 </span>            : </a>
-<a name="212"><span class="lineNum">     212 </span>            : void</a>
-<a name="213"><span class="lineNum">     213 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onActionPicked(std::size_t tag)</span></a>
-<a name="214"><span class="lineNum">     214 </span>            : {</a>
-<a name="215"><span class="lineNum">     215 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
-<a name="216"><span class="lineNum">     216 </span>            : </a>
-<a name="217"><span class="lineNum">     217 </span><span class="lineNoCov">          0 :     switch (tag)</span></a>
-<a name="218"><span class="lineNum">     218 </span>            :     {</a>
-<a name="219"><span class="lineNum">     219 </span><span class="lineNoCov">          0 :     case 0:</span></a>
-<a name="220"><span class="lineNum">     220 </span><span class="lineNoCov">          0 :         req.action  = Ctrl::ReqEditAutoOdds::Action::SetEnabled;</span></a>
-<a name="221"><span class="lineNum">     221 </span><span class="lineNoCov">          0 :         req.enabled = turnOn_;</span></a>
-<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :         send(std::move(req));</span></a>
-<a name="223"><span class="lineNum">     223 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="224"><span class="lineNum">     224 </span><span class="lineNoCov">          0 :     case 1:</span></a>
-<a name="225"><span class="lineNum">     225 </span><span class="lineNoCov">          0 :         showBetList();</span></a>
-<a name="226"><span class="lineNum">     226 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="227"><span class="lineNum">     227 </span><span class="lineNoCov">          0 :     case 2:</span></a>
-<a name="228"><span class="lineNum">     228 </span><span class="lineNoCov">          0 :         pickType();</span></a>
-<a name="229"><span class="lineNum">     229 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="230"><span class="lineNum">     230 </span><span class="lineNoCov">          0 :     case 3:</span></a>
-<a name="231"><span class="lineNum">     231 </span><span class="lineNoCov">          0 :         req.action = Ctrl::ReqEditAutoOdds::Action::Preset345;</span></a>
-<a name="232"><span class="lineNum">     232 </span><span class="lineNoCov">          0 :         send(std::move(req));</span></a>
-<a name="233"><span class="lineNum">     233 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="234"><span class="lineNum">     234 </span><span class="lineNoCov">          0 :     case 4:</span></a>
-<a name="235"><span class="lineNum">     235 </span><span class="lineNoCov">          0 :         step_ = Step::ConfirmClear;</span></a>
-<a name="236"><span class="lineNum">     236 </span><span class="lineNoCov">          0 :         askConfirmation(&quot;Clear every AutoOdds multiple?&quot;);</span></a>
-<a name="237"><span class="lineNum">     237 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="238"><span class="lineNum">     238 </span><span class="lineNoCov">          0 :     default:</span></a>
-<a name="239"><span class="lineNum">     239 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="240"><span class="lineNum">     240 </span><span class="lineNoCov">          0 :         break;</span></a>
-<a name="241"><span class="lineNum">     241 </span>            :     }</a>
-<a name="242"><span class="lineNum">     242 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="243"><span class="lineNum">     243 </span>            : </a>
-<a name="244"><span class="lineNum">     244 </span>            : //----------------------------------------------------------------</a>
-<a name="245"><span class="lineNum">     245 </span>            : //</a>
-<a name="246"><span class="lineNum">     246 </span>            : // What is set for each bet type. A notice only; nothing is sent.</a>
-<a name="247"><span class="lineNum">     247 </span>            : //</a>
-<a name="248"><span class="lineNum">     248 </span>            : void</a>
-<a name="249"><span class="lineNum">     249 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::showBetList()</span></a>
-<a name="250"><span class="lineNum">     250 </span>            : {</a>
-<a name="251"><span class="lineNum">     251 </span><span class="lineNoCov">          0 :     const Ctrl::AutoOdds ao = Ctrl::CrapsReaders::readAutoOdds();</span></a>
-<a name="252"><span class="lineNum">     252 </span><span class="lineNoCov">          0 :     std::string detail;</span></a>
-<a name="253"><span class="lineNum">     253 </span><span class="lineNoCov">          0 :     for (BetName b : Ctrl::AutoOdds::oddsBetNames())</span></a>
-<a name="254"><span class="lineNum">     254 </span>            :     {</a>
-<a name="255"><span class="lineNum">     255 </span><span class="lineNoCov">          0 :         std::string label = std::string(typeWords(b)) + &quot;:&quot;;</span></a>
-<a name="256"><span class="lineNum">     256 </span><span class="lineNoCov">          0 :         label.resize(12, ' ');</span></a>
-<a name="257"><span class="lineNum">     257 </span><span class="lineNoCov">          0 :         detail += label + ao.summary(b) + &quot;\n&quot;;</span></a>
-<a name="258"><span class="lineNum">     258 </span><span class="lineNoCov">          0 :     }</span></a>
-<a name="259"><span class="lineNum">     259 </span><span class="lineNoCov">          0 :     detail += &quot;\nAutoOdds is &quot;;</span></a>
-<a name="260"><span class="lineNum">     260 </span><span class="lineNoCov">          0 :     detail += ao.enabled() ? &quot;on.&quot; : &quot;off.&quot;;</span></a>
-<a name="261"><span class="lineNum">     261 </span><span class="lineNoCov">          0 :     finish();</span></a>
-<a name="262"><span class="lineNum">     262 </span><span class="lineNoCov">          0 :     showNotice(&quot;AutoOdds - List Bets&quot;, detail);</span></a>
-<a name="263"><span class="lineNum">     263 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="264"><span class="lineNum">     264 </span>            : </a>
-<a name="265"><span class="lineNum">     265 </span>            : //----------------------------------------------------------------</a>
-<a name="266"><span class="lineNum">     266 </span>            : </a>
-<a name="267"><span class="lineNum">     267 </span>            : void</a>
-<a name="268"><span class="lineNum">     268 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onTypePicked(std::size_t tag)</span></a>
-<a name="269"><span class="lineNum">     269 </span>            : {</a>
-<a name="270"><span class="lineNum">     270 </span><span class="lineNoCov">          0 :     const auto&amp; names = Ctrl::AutoOdds::oddsBetNames();</span></a>
-<a name="271"><span class="lineNum">     271 </span><span class="lineNoCov">          0 :     if (tag &gt;= names.size())</span></a>
-<a name="272"><span class="lineNum">     272 </span>            :     {</a>
-<a name="273"><span class="lineNum">     273 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="274"><span class="lineNum">     274 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="275"><span class="lineNum">     275 </span>            :     }</a>
-<a name="276"><span class="lineNum">     276 </span><span class="lineNoCov">          0 :     betName_ = names[tag];</span></a>
-<a name="277"><span class="lineNum">     277 </span><span class="lineNoCov">          0 :     pickPoint();</span></a>
-<a name="278"><span class="lineNum">     278 </span>            : }</a>
-<a name="279"><span class="lineNum">     279 </span>            : </a>
-<a name="280"><span class="lineNum">     280 </span>            : //----------------------------------------------------------------</a>
-<a name="281"><span class="lineNum">     281 </span>            : </a>
-<a name="282"><span class="lineNum">     282 </span>            : void</a>
-<a name="283"><span class="lineNum">     283 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onPointPicked(std::size_t tag)</span></a>
-<a name="284"><span class="lineNum">     284 </span>            : {</a>
-<a name="285"><span class="lineNum">     285 </span><span class="lineNoCov">          0 :     const auto&amp; points = Ctrl::AutoOdds::points();</span></a>
-<a name="286"><span class="lineNum">     286 </span><span class="lineNoCov">          0 :     if (tag &gt; points.size())</span></a>
-<a name="287"><span class="lineNum">     287 </span>            :     {</a>
-<a name="288"><span class="lineNum">     288 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="289"><span class="lineNum">     289 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="290"><span class="lineNum">     290 </span>            :     }</a>
-<a name="291"><span class="lineNum">     291 </span><span class="lineNoCov">          0 :     point_ = (tag == points.size()) ? 0u : points[tag];    // One past: all</span></a>
-<a name="292"><span class="lineNum">     292 </span><span class="lineNoCov">          0 :     askMultiple();</span></a>
-<a name="293"><span class="lineNum">     293 </span>            : }</a>
-<a name="294"><span class="lineNum">     294 </span>            : </a>
-<a name="295"><span class="lineNum">     295 </span>            : //----------------------------------------------------------------</a>
-<a name="296"><span class="lineNum">     296 </span>            : </a>
-<a name="297"><span class="lineNum">     297 </span>            : void</a>
-<a name="298"><span class="lineNum">     298 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onText(bool accepted, const std::string&amp; text)</span></a>
-<a name="299"><span class="lineNum">     299 </span>            : {</a>
-<a name="300"><span class="lineNum">     300 </span><span class="lineNoCov">          0 :     if (!accepted)</span></a>
-<a name="301"><span class="lineNum">     301 </span>            :     {</a>
-<a name="302"><span class="lineNum">     302 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="303"><span class="lineNum">     303 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="304"><span class="lineNum">     304 </span>            :     }</a>
-<a name="305"><span class="lineNum">     305 </span>            : </a>
-<a name="306"><span class="lineNum">     306 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
-<a name="307"><span class="lineNum">     307 </span><span class="lineNoCov">          0 :     req.betName  = betName_;</span></a>
-<a name="308"><span class="lineNum">     308 </span><span class="lineNoCov">          0 :     req.point    = point_;</span></a>
-<a name="309"><span class="lineNum">     309 </span><span class="lineNoCov">          0 :     Ctrl::AutoOdds::Setting setting;</span></a>
-<a name="310"><span class="lineNum">     310 </span><span class="lineNoCov">          0 :     Ctrl::AutoOdds::parseSetting(text, setting);    // Validated already</span></a>
-<a name="311"><span class="lineNum">     311 </span><span class="lineNoCov">          0 :     req.multiple = setting.multiple;</span></a>
-<a name="312"><span class="lineNum">     312 </span><span class="lineNoCov">          0 :     req.amount   = setting.amount;</span></a>
-<a name="313"><span class="lineNum">     313 </span><span class="lineNoCov">          0 :     req.action   = Ctrl::ReqEditAutoOdds::Action::Set;</span></a>
-<a name="314"><span class="lineNum">     314 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
-<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="316"><span class="lineNum">     316 </span>            : </a>
-<a name="317"><span class="lineNum">     317 </span>            : //----------------------------------------------------------------</a>
-<a name="318"><span class="lineNum">     318 </span>            : </a>
-<a name="319"><span class="lineNum">     319 </span>            : void</a>
-<a name="320"><span class="lineNum">     320 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onConfirm(SurfaceBase::OperationResult result)</span></a>
-<a name="321"><span class="lineNum">     321 </span>            : {</a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineNoCov">          0 :     if (result != SurfaceBase::OperationResult::Yes)</span></a>
-<a name="323"><span class="lineNum">     323 </span>            :     {</a>
-<a name="324"><span class="lineNum">     324 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="325"><span class="lineNum">     325 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="326"><span class="lineNum">     326 </span>            :     }</a>
-<a name="327"><span class="lineNum">     327 </span>            : </a>
-<a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
-<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :     req.action = Ctrl::ReqEditAutoOdds::Action::Clear;</span></a>
-<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
-<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="332"><span class="lineNum">     332 </span>            : </a>
-<a name="333"><span class="lineNum">     333 </span>            : //----------------------------------------------------------------</a>
-<a name="334"><span class="lineNum">     334 </span>            : //</a>
-<a name="335"><span class="lineNum">     335 </span>            : // Set or unset AutoOdds from the bet amount dialog</a>
-<a name="336"><span class="lineNum">     336 </span>            : //</a>
-<a name="337"><span class="lineNum">     337 </span>            : </a>
-<a name="338"><span class="lineNum">     338 </span>            : void</a>
-<a name="339"><span class="lineNum">     339 </span><span class="lineNoCov">          0 : SetAutoOddsOperation::start()</span></a>
-<a name="340"><span class="lineNum">     340 </span>            : {</a>
-<a name="341"><span class="lineNum">     341 </span><span class="lineNoCov">          0 :     const auto&amp; cb = CarrierBet::instance();</span></a>
-<a name="342"><span class="lineNum">     342 </span><span class="lineNoCov">          0 :     if (!cb.isOddsBet() || !Ctrl::AutoOdds::isOddsBetName(cb.getBetName()))</span></a>
-<a name="343"><span class="lineNum">     343 </span>            :     {</a>
-<a name="344"><span class="lineNum">     344 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="345"><span class="lineNum">     345 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="346"><span class="lineNum">     346 </span>            :     }</a>
-<a name="347"><span class="lineNum">     347 </span>            : </a>
-<a name="348"><span class="lineNum">     348 </span>            :     // The point the odds are for. A bet that has none yet (a line bet</a>
-<a name="349"><span class="lineNum">     349 </span>            :     // being made) goes by the table's point.</a>
-<a name="350"><span class="lineNum">     350 </span><span class="lineNoCov">          0 :     unsigned point = cb.getPivot();</span></a>
-<a name="351"><span class="lineNum">     351 </span><span class="lineNoCov">          0 :     if (point == 0)</span></a>
-<a name="352"><span class="lineNum">     352 </span>            :     {</a>
-<a name="353"><span class="lineNum">     353 </span><span class="lineNoCov">          0 :         Craps::TableId tableId;</span></a>
-<a name="354"><span class="lineNum">     354 </span><span class="lineNoCov">          0 :         Gen::ErrorPass ep;</span></a>
-<a name="355"><span class="lineNum">     355 </span><span class="lineNoCov">          0 :         if (Ctrl::CrapsReaders::getActiveCrapsTable(tableId, ep) ==</span></a>
-<a name="356"><span class="lineNum">     356 </span>            :                 Gen::ReturnCode::Success)</a>
-<a name="357"><span class="lineNum">     357 </span>            :         {</a>
-<a name="358"><span class="lineNum">     358 </span><span class="lineNoCov">          0 :             Ctrl::CrapsReaders::readTablePoint(tableId, point, ep);</span></a>
-<a name="359"><span class="lineNum">     359 </span>            :         }</a>
-<a name="360"><span class="lineNum">     360 </span><span class="lineNoCov">          0 :     }</span></a>
-<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 :     if (!Ctrl::AutoOdds::isPoint(point))</span></a>
-<a name="362"><span class="lineNum">     362 </span>            :     {</a>
-<a name="363"><span class="lineNum">     363 </span><span class="lineNoCov">          0 :         showNotice(&quot;AutoOdds&quot;, &quot;There is no point yet, so there is no &quot;</span></a>
-<a name="364"><span class="lineNum">     364 </span>            :                    &quot;point to set AutoOdds for.&quot;);</a>
-<a name="365"><span class="lineNum">     365 </span><span class="lineNoCov">          0 :         finish();</span></a>
-<a name="366"><span class="lineNum">     366 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="367"><span class="lineNum">     367 </span>            :     }</a>
-<a name="368"><span class="lineNum">     368 </span>            : </a>
-<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
-<a name="370"><span class="lineNum">     370 </span><span class="lineNoCov">          0 :     req.action  = Ctrl::ReqEditAutoOdds::Action::Set;</span></a>
-<a name="371"><span class="lineNum">     371 </span><span class="lineNoCov">          0 :     req.betName = cb.getBetName();</span></a>
-<a name="372"><span class="lineNum">     372 </span><span class="lineNoCov">          0 :     req.point   = point;</span></a>
-<a name="373"><span class="lineNum">     373 </span><span class="lineNoCov">          0 :     req.amount  = cb.getOddsAmount();       // Zero unsets</span></a>
-<a name="374"><span class="lineNum">     374 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
-<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="376"><span class="lineNum">     376 </span>            : </a>
-<a name="377"><span class="lineNum">     377 </span>            : //----------------------------------------------------------------</a>
+<a name="186"><span class="lineNum">     186 </span><span class="lineNoCov">          0 :             10, std::move(validator), {},</span></a>
+<a name="187"><span class="lineNum">     187 </span>            :             true);     // '.' cancels, as in the other amount entry</a>
+<a name="188"><span class="lineNum">     188 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="189"><span class="lineNum">     189 </span>            : </a>
+<a name="190"><span class="lineNum">     190 </span>            : //----------------------------------------------------------------</a>
+<a name="191"><span class="lineNum">     191 </span>            : </a>
+<a name="192"><span class="lineNum">     192 </span>            : void</a>
+<a name="193"><span class="lineNum">     193 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onPick(bool accepted, const Craps::PlayerId&amp;,</span></a>
+<a name="194"><span class="lineNum">     194 </span>            :                                    Craps::BetId, std::size_t tag)</a>
+<a name="195"><span class="lineNum">     195 </span>            : {</a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineNoCov">          0 :     if (!accepted)</span></a>
+<a name="197"><span class="lineNum">     197 </span>            :     {</a>
+<a name="198"><span class="lineNum">     198 </span><span class="lineNoCov">          0 :         finish();       // Cancelled; stay on the Configure menu</span></a>
+<a name="199"><span class="lineNum">     199 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="200"><span class="lineNum">     200 </span>            :     }</a>
+<a name="201"><span class="lineNum">     201 </span>            : </a>
+<a name="202"><span class="lineNum">     202 </span><span class="lineNoCov">          0 :     switch (step_)</span></a>
+<a name="203"><span class="lineNum">     203 </span>            :     {</a>
+<a name="204"><span class="lineNum">     204 </span><span class="lineNoCov">          0 :     case Step::PickAction: onActionPicked(tag); break;</span></a>
+<a name="205"><span class="lineNum">     205 </span><span class="lineNoCov">          0 :     case Step::PickType:   onTypePicked(tag);   break;</span></a>
+<a name="206"><span class="lineNum">     206 </span><span class="lineNoCov">          0 :     case Step::PickPoint:  onPointPicked(tag);  break;</span></a>
+<a name="207"><span class="lineNum">     207 </span><span class="lineNoCov">          0 :     default:               finish();            break;</span></a>
+<a name="208"><span class="lineNum">     208 </span>            :     }</a>
+<a name="209"><span class="lineNum">     209 </span>            : }</a>
+<a name="210"><span class="lineNum">     210 </span>            : </a>
+<a name="211"><span class="lineNum">     211 </span>            : //----------------------------------------------------------------</a>
+<a name="212"><span class="lineNum">     212 </span>            : </a>
+<a name="213"><span class="lineNum">     213 </span>            : void</a>
+<a name="214"><span class="lineNum">     214 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onActionPicked(std::size_t tag)</span></a>
+<a name="215"><span class="lineNum">     215 </span>            : {</a>
+<a name="216"><span class="lineNum">     216 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
+<a name="217"><span class="lineNum">     217 </span>            : </a>
+<a name="218"><span class="lineNum">     218 </span><span class="lineNoCov">          0 :     switch (tag)</span></a>
+<a name="219"><span class="lineNum">     219 </span>            :     {</a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineNoCov">          0 :     case 0:</span></a>
+<a name="221"><span class="lineNum">     221 </span><span class="lineNoCov">          0 :         req.action  = Ctrl::ReqEditAutoOdds::Action::SetEnabled;</span></a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :         req.enabled = turnOn_;</span></a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineNoCov">          0 :         send(std::move(req));</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="225"><span class="lineNum">     225 </span><span class="lineNoCov">          0 :     case 1:</span></a>
+<a name="226"><span class="lineNum">     226 </span><span class="lineNoCov">          0 :         showBetList();</span></a>
+<a name="227"><span class="lineNum">     227 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineNoCov">          0 :     case 2:</span></a>
+<a name="229"><span class="lineNum">     229 </span><span class="lineNoCov">          0 :         pickType();</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineNoCov">          0 :     case 3:</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineNoCov">          0 :         req.action = Ctrl::ReqEditAutoOdds::Action::Preset345;</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineNoCov">          0 :         send(std::move(req));</span></a>
+<a name="234"><span class="lineNum">     234 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="235"><span class="lineNum">     235 </span><span class="lineNoCov">          0 :     case 4:</span></a>
+<a name="236"><span class="lineNum">     236 </span><span class="lineNoCov">          0 :         step_ = Step::ConfirmClear;</span></a>
+<a name="237"><span class="lineNum">     237 </span><span class="lineNoCov">          0 :         askConfirmation(&quot;Clear every AutoOdds multiple?&quot;);</span></a>
+<a name="238"><span class="lineNum">     238 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="239"><span class="lineNum">     239 </span><span class="lineNoCov">          0 :     default:</span></a>
+<a name="240"><span class="lineNum">     240 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="241"><span class="lineNum">     241 </span><span class="lineNoCov">          0 :         break;</span></a>
+<a name="242"><span class="lineNum">     242 </span>            :     }</a>
+<a name="243"><span class="lineNum">     243 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="244"><span class="lineNum">     244 </span>            : </a>
+<a name="245"><span class="lineNum">     245 </span>            : //----------------------------------------------------------------</a>
+<a name="246"><span class="lineNum">     246 </span>            : //</a>
+<a name="247"><span class="lineNum">     247 </span>            : // What is set for each bet type. A notice only; nothing is sent.</a>
+<a name="248"><span class="lineNum">     248 </span>            : //</a>
+<a name="249"><span class="lineNum">     249 </span>            : void</a>
+<a name="250"><span class="lineNum">     250 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::showBetList()</span></a>
+<a name="251"><span class="lineNum">     251 </span>            : {</a>
+<a name="252"><span class="lineNum">     252 </span><span class="lineNoCov">          0 :     const Ctrl::AutoOdds ao = Ctrl::CrapsReaders::readAutoOdds();</span></a>
+<a name="253"><span class="lineNum">     253 </span><span class="lineNoCov">          0 :     std::string detail;</span></a>
+<a name="254"><span class="lineNum">     254 </span><span class="lineNoCov">          0 :     for (BetName b : Ctrl::AutoOdds::oddsBetNames())</span></a>
+<a name="255"><span class="lineNum">     255 </span>            :     {</a>
+<a name="256"><span class="lineNum">     256 </span><span class="lineNoCov">          0 :         std::string label = std::string(typeWords(b)) + &quot;:&quot;;</span></a>
+<a name="257"><span class="lineNum">     257 </span><span class="lineNoCov">          0 :         label.resize(12, ' ');</span></a>
+<a name="258"><span class="lineNum">     258 </span><span class="lineNoCov">          0 :         detail += label + ao.summary(b) + &quot;\n&quot;;</span></a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineNoCov">          0 :     }</span></a>
+<a name="260"><span class="lineNum">     260 </span><span class="lineNoCov">          0 :     detail += &quot;\nAutoOdds is &quot;;</span></a>
+<a name="261"><span class="lineNum">     261 </span><span class="lineNoCov">          0 :     detail += ao.enabled() ? &quot;on.&quot; : &quot;off.&quot;;</span></a>
+<a name="262"><span class="lineNum">     262 </span><span class="lineNoCov">          0 :     finish();</span></a>
+<a name="263"><span class="lineNum">     263 </span><span class="lineNoCov">          0 :     showNotice(&quot;AutoOdds - List Bets&quot;, detail);</span></a>
+<a name="264"><span class="lineNum">     264 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="265"><span class="lineNum">     265 </span>            : </a>
+<a name="266"><span class="lineNum">     266 </span>            : //----------------------------------------------------------------</a>
+<a name="267"><span class="lineNum">     267 </span>            : </a>
+<a name="268"><span class="lineNum">     268 </span>            : void</a>
+<a name="269"><span class="lineNum">     269 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onTypePicked(std::size_t tag)</span></a>
+<a name="270"><span class="lineNum">     270 </span>            : {</a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineNoCov">          0 :     const auto&amp; names = Ctrl::AutoOdds::oddsBetNames();</span></a>
+<a name="272"><span class="lineNum">     272 </span><span class="lineNoCov">          0 :     if (tag &gt;= names.size())</span></a>
+<a name="273"><span class="lineNum">     273 </span>            :     {</a>
+<a name="274"><span class="lineNum">     274 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="275"><span class="lineNum">     275 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="276"><span class="lineNum">     276 </span>            :     }</a>
+<a name="277"><span class="lineNum">     277 </span><span class="lineNoCov">          0 :     betName_ = names[tag];</span></a>
+<a name="278"><span class="lineNum">     278 </span><span class="lineNoCov">          0 :     pickPoint();</span></a>
+<a name="279"><span class="lineNum">     279 </span>            : }</a>
+<a name="280"><span class="lineNum">     280 </span>            : </a>
+<a name="281"><span class="lineNum">     281 </span>            : //----------------------------------------------------------------</a>
+<a name="282"><span class="lineNum">     282 </span>            : </a>
+<a name="283"><span class="lineNum">     283 </span>            : void</a>
+<a name="284"><span class="lineNum">     284 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onPointPicked(std::size_t tag)</span></a>
+<a name="285"><span class="lineNum">     285 </span>            : {</a>
+<a name="286"><span class="lineNum">     286 </span><span class="lineNoCov">          0 :     const auto&amp; points = Ctrl::AutoOdds::points();</span></a>
+<a name="287"><span class="lineNum">     287 </span><span class="lineNoCov">          0 :     if (tag &gt; points.size())</span></a>
+<a name="288"><span class="lineNum">     288 </span>            :     {</a>
+<a name="289"><span class="lineNum">     289 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="290"><span class="lineNum">     290 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="291"><span class="lineNum">     291 </span>            :     }</a>
+<a name="292"><span class="lineNum">     292 </span><span class="lineNoCov">          0 :     point_ = (tag == points.size()) ? 0u : points[tag];    // One past: all</span></a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineNoCov">          0 :     askMultiple();</span></a>
+<a name="294"><span class="lineNum">     294 </span>            : }</a>
+<a name="295"><span class="lineNum">     295 </span>            : </a>
+<a name="296"><span class="lineNum">     296 </span>            : //----------------------------------------------------------------</a>
+<a name="297"><span class="lineNum">     297 </span>            : </a>
+<a name="298"><span class="lineNum">     298 </span>            : void</a>
+<a name="299"><span class="lineNum">     299 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onText(bool accepted, const std::string&amp; text)</span></a>
+<a name="300"><span class="lineNum">     300 </span>            : {</a>
+<a name="301"><span class="lineNum">     301 </span><span class="lineNoCov">          0 :     if (!accepted)</span></a>
+<a name="302"><span class="lineNum">     302 </span>            :     {</a>
+<a name="303"><span class="lineNum">     303 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="304"><span class="lineNum">     304 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="305"><span class="lineNum">     305 </span>            :     }</a>
+<a name="306"><span class="lineNum">     306 </span>            : </a>
+<a name="307"><span class="lineNum">     307 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
+<a name="308"><span class="lineNum">     308 </span><span class="lineNoCov">          0 :     req.betName  = betName_;</span></a>
+<a name="309"><span class="lineNum">     309 </span><span class="lineNoCov">          0 :     req.point    = point_;</span></a>
+<a name="310"><span class="lineNum">     310 </span><span class="lineNoCov">          0 :     Ctrl::AutoOdds::Setting setting;</span></a>
+<a name="311"><span class="lineNum">     311 </span><span class="lineNoCov">          0 :     Ctrl::AutoOdds::parseSetting(text, setting);    // Validated already</span></a>
+<a name="312"><span class="lineNum">     312 </span><span class="lineNoCov">          0 :     req.multiple = setting.multiple;</span></a>
+<a name="313"><span class="lineNum">     313 </span><span class="lineNoCov">          0 :     req.amount   = setting.amount;</span></a>
+<a name="314"><span class="lineNum">     314 </span><span class="lineNoCov">          0 :     req.action   = Ctrl::ReqEditAutoOdds::Action::Set;</span></a>
+<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
+<a name="316"><span class="lineNum">     316 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="317"><span class="lineNum">     317 </span>            : </a>
+<a name="318"><span class="lineNum">     318 </span>            : //----------------------------------------------------------------</a>
+<a name="319"><span class="lineNum">     319 </span>            : </a>
+<a name="320"><span class="lineNum">     320 </span>            : void</a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineNoCov">          0 : ConfigureAutoOddsOperation::onConfirm(SurfaceBase::OperationResult result)</span></a>
+<a name="322"><span class="lineNum">     322 </span>            : {</a>
+<a name="323"><span class="lineNum">     323 </span><span class="lineNoCov">          0 :     if (result != SurfaceBase::OperationResult::Yes)</span></a>
+<a name="324"><span class="lineNum">     324 </span>            :     {</a>
+<a name="325"><span class="lineNum">     325 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="326"><span class="lineNum">     326 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="327"><span class="lineNum">     327 </span>            :     }</a>
+<a name="328"><span class="lineNum">     328 </span>            : </a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :     req.action = Ctrl::ReqEditAutoOdds::Action::Clear;</span></a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="333"><span class="lineNum">     333 </span>            : </a>
+<a name="334"><span class="lineNum">     334 </span>            : //----------------------------------------------------------------</a>
+<a name="335"><span class="lineNum">     335 </span>            : //</a>
+<a name="336"><span class="lineNum">     336 </span>            : // Set or unset AutoOdds from the bet amount dialog</a>
+<a name="337"><span class="lineNum">     337 </span>            : //</a>
+<a name="338"><span class="lineNum">     338 </span>            : </a>
+<a name="339"><span class="lineNum">     339 </span>            : void</a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineNoCov">          0 : SetAutoOddsOperation::start()</span></a>
+<a name="341"><span class="lineNum">     341 </span>            : {</a>
+<a name="342"><span class="lineNum">     342 </span><span class="lineNoCov">          0 :     const auto&amp; cb = CarrierBet::instance();</span></a>
+<a name="343"><span class="lineNum">     343 </span><span class="lineNoCov">          0 :     if (!cb.isOddsBet() || !Ctrl::AutoOdds::isOddsBetName(cb.getBetName()))</span></a>
+<a name="344"><span class="lineNum">     344 </span>            :     {</a>
+<a name="345"><span class="lineNum">     345 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="346"><span class="lineNum">     346 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="347"><span class="lineNum">     347 </span>            :     }</a>
+<a name="348"><span class="lineNum">     348 </span>            : </a>
+<a name="349"><span class="lineNum">     349 </span>            :     // The point the odds are for. A bet that has none yet (a line bet</a>
+<a name="350"><span class="lineNum">     350 </span>            :     // being made) goes by the table's point.</a>
+<a name="351"><span class="lineNum">     351 </span><span class="lineNoCov">          0 :     unsigned point = cb.getPivot();</span></a>
+<a name="352"><span class="lineNum">     352 </span><span class="lineNoCov">          0 :     if (point == 0)</span></a>
+<a name="353"><span class="lineNum">     353 </span>            :     {</a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineNoCov">          0 :         Craps::TableId tableId;</span></a>
+<a name="355"><span class="lineNum">     355 </span><span class="lineNoCov">          0 :         Gen::ErrorPass ep;</span></a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineNoCov">          0 :         if (Ctrl::CrapsReaders::getActiveCrapsTable(tableId, ep) ==</span></a>
+<a name="357"><span class="lineNum">     357 </span>            :                 Gen::ReturnCode::Success)</a>
+<a name="358"><span class="lineNum">     358 </span>            :         {</a>
+<a name="359"><span class="lineNum">     359 </span><span class="lineNoCov">          0 :             Ctrl::CrapsReaders::readTablePoint(tableId, point, ep);</span></a>
+<a name="360"><span class="lineNum">     360 </span>            :         }</a>
+<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 :     }</span></a>
+<a name="362"><span class="lineNum">     362 </span><span class="lineNoCov">          0 :     if (!Ctrl::AutoOdds::isPoint(point))</span></a>
+<a name="363"><span class="lineNum">     363 </span>            :     {</a>
+<a name="364"><span class="lineNum">     364 </span><span class="lineNoCov">          0 :         showNotice(&quot;AutoOdds&quot;, &quot;There is no point yet, so there is no &quot;</span></a>
+<a name="365"><span class="lineNum">     365 </span>            :                    &quot;point to set AutoOdds for.&quot;);</a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineNoCov">          0 :         finish();</span></a>
+<a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="368"><span class="lineNum">     368 </span>            :     }</a>
+<a name="369"><span class="lineNum">     369 </span>            : </a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineNoCov">          0 :     Ctrl::ReqEditAutoOdds req;</span></a>
+<a name="371"><span class="lineNum">     371 </span><span class="lineNoCov">          0 :     req.action  = Ctrl::ReqEditAutoOdds::Action::Set;</span></a>
+<a name="372"><span class="lineNum">     372 </span><span class="lineNoCov">          0 :     req.betName = cb.getBetName();</span></a>
+<a name="373"><span class="lineNum">     373 </span><span class="lineNoCov">          0 :     req.point   = point;</span></a>
+<a name="374"><span class="lineNum">     374 </span><span class="lineNoCov">          0 :     req.amount  = cb.getOddsAmount();       // Zero unsets</span></a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 :     send(std::move(req));</span></a>
+<a name="376"><span class="lineNum">     376 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="377"><span class="lineNum">     377 </span>            : </a>
+<a name="378"><span class="lineNum">     378 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['wagerlimit_0',['WagerLimit',['../structCraps_1_1TableRules_1_1WagerLimit.html',1,'Craps::TableRules']]],
+  ['wagerlimit_0',['WagerLimit',['../structCraps_1_1ProgressiveRules_1_1WagerLimit.html',1,'Craps::ProgressiveRules::WagerLimit'],['../structCraps_1_1TableRules_1_1WagerLimit.html',1,'Craps::TableRules::WagerLimit']]],
   ['windowanimation_1',['WindowAnimation',['../classCui_1_1WindowAnimation.html',1,'Cui']]],
   ['windowhousebrief_2',['WindowHouseBrief',['../classCui_1_1WindowHouseBrief.html',1,'Cui']]],
   ['windowmessagearea_3',['WindowMessageArea',['../classCui_1_1WindowMessageArea.html',1,'Cui']]],

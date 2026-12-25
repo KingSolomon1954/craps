@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<analyzerinfo>
+  <FileInfo check="Uninitialized variables">
+    <unsafe-usage my-id="/work/src/lib-craps/src/ProgressiveBet.cpp:18:1" my-argnr="1" my-argname="nums" file="/work/src/lib-craps/src/ProgressiveBet.cpp" line="21" col="23" value="0"/>
+  </FileInfo>
+  <hash>15786978465620532435</hash>
+</analyzerinfo>

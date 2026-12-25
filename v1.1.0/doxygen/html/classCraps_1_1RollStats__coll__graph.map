@@ -1,0 +1,10 @@
+<map id="Craps::RollStats" name="Craps::RollStats">
+<area shape="rect" id="Node000001" title="Collection of statistics on every roll." alt="" coords="247,495,373,520"/>
+<area shape="rect" id="Node000002" href="$structCraps_1_1Counter.html" title="A struct to hold stats on bets." alt="" coords="5,5,124,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,44,43,101,31,178,29,220,32,263,41,304,58,343,78,372,102,398,130,421,160,441,220,472,272,492,270,497,218,477,157,446,127,426,98,402,73,376,53,345,36,306,27,263,24,220,26,178,38,100,54,43"/>
+<area shape="rect" id="Node000003" href="$structCraps_1_1PointCounts.html" title="A struct to hold stats on point bets." alt="" coords="237,220,383,245"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="99,35,157,72,220,119,270,173,304,218,300,221,266,176,216,123,154,76,96,40"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="313,259,313,495,307,495,307,259"/>
+<area shape="rect" id="Node000004" href="$classCraps_1_1Repeaters.html" title="Counts how many times a number repeats before a run ends." alt="" coords="407,220,541,245"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="477,260,475,305,465,361,446,420,431,448,412,473,394,487,373,497,370,492,391,483,408,469,426,445,441,418,460,360,469,304,472,259"/>
+</map>

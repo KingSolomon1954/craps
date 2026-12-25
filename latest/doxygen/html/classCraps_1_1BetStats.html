@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -133,6 +133,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9f2de55ec998f6fd46ab9b8ead976b29" id="r_a9f2de55ec998f6fd46ab9b8ead976b29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9f2de55ec998f6fd46ab9b8ead976b29">recordLose</a> (const <a class="el" href="structCraps_1_1DecisionRecord.html">DecisionRecord</a> &amp;dr)</td></tr>
 <tr class="memitem:a738f12a3920a0ffea96ff11d80e40e9e" id="r_a738f12a3920a0ffea96ff11d80e40e9e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a738f12a3920a0ffea96ff11d80e40e9e">recordKeep</a> (const <a class="el" href="classCraps_1_1CrapsBet.html">CrapsBet</a> &amp;bet)</td></tr>
 <tr class="memitem:ac63d61067eed10cf79e4448953feb0f6" id="r_ac63d61067eed10cf79e4448953feb0f6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac63d61067eed10cf79e4448953feb0f6">recordCommon</a> (<a class="el" href="classGen_1_1Money.html">Gen::Money</a> amtBet)</td></tr>
+<tr class="memitem:a0b8bc5e81d0bb6708fcb20e23fad9bab" id="r_a0b8bc5e81d0bb6708fcb20e23fad9bab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0b8bc5e81d0bb6708fcb20e23fad9bab">recordProgressive</a> (bool win, const std::string &amp;key, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> wager, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amount)</td></tr>
+<tr class="memitem:aafe557e0540ad2c1a70386181428aaf5" id="r_aafe557e0540ad2c1a70386181428aaf5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aafe557e0540ad2c1a70386181428aaf5">recordTotals</a> (bool win, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amtBet, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amount)</td></tr>
 <tr class="memitem:a4c40969ca6b2eb197c688fb99e6d34de" id="r_a4c40969ca6b2eb197c688fb99e6d34de"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4c40969ca6b2eb197c688fb99e6d34de">recordOutcome</a> (bool win, const <a class="el" href="classCraps_1_1CrapsBet.html">CrapsBet</a> &amp;bet, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> amount, unsigned roll, <a class="el" href="classGen_1_1Money.html">Gen::Money</a> oddsAmt)</td></tr>
 <tr class="memitem:a82d080f064f6ac0d4560119f6feed5cb" id="r_a82d080f064f6ac0d4560119f6feed5cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a82d080f064f6ac0d4560119f6feed5cb">resetRollCounts</a> ()</td></tr>
 <tr class="memitem:a96843712fa84868fab7249fbc542a32b" id="r_a96843712fa84868fab7249fbc542a32b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a96843712fa84868fab7249fbc542a32b">expandBetName</a> (const <a class="el" href="classCraps_1_1CrapsBet.html">CrapsBet</a> &amp;bet) const</td></tr>
@@ -141,6 +143,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4c2a63fb4bc5bcd19e03506748ad472a" id="r_a4c2a63fb4bc5bcd19e03506748ad472a"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4c2a63fb4bc5bcd19e03506748ad472a">tallyRoll</a> (<a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84">BetName</a> name, unsigned roll) const</td></tr>
 <tr class="memitem:a9ca65d877d6f34722bd05a1eebb6ae95" id="r_a9ca65d877d6f34722bd05a1eebb6ae95"><td class="memItemLeft"><a class="el" href="structCraps_1_1HardwayLosses.html">HardwayLosses</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9ca65d877d6f34722bd05a1eebb6ae95">tallyHardwayLosses</a> (unsigned point) const</td></tr>
 <tr class="memitem:af22719ad372c35a902b3b6f324bdff84" id="r_af22719ad372c35a902b3b6f324bdff84"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#af22719ad372c35a902b3b6f324bdff84">tallyRollOutcome</a> (<a class="el" href="group__free.html#ga7182e663179cba6d21c5a6619ffc4c84">BetName</a> name, <a class="el" href="namespaceCraps.html#af89956541e2490b5f5195896923d2054">RollOutcome</a> kind) const</td></tr>
+<tr class="memitem:acc7f8a390bc22fcdb85a288d388e7551" id="r_acc7f8a390bc22fcdb85a288d388e7551"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#acc7f8a390bc22fcdb85a288d388e7551">tallyProgressive</a> (<a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">ProgressiveKind</a> kind, unsigned number=0) const</td></tr>
+<tr class="memitem:aab8d1c1f7c25c63a2187c0265dff7780" id="r_aab8d1c1f7c25c63a2187c0265dff7780"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#aab8d1c1f7c25c63a2187c0265dff7780">tallyAllProgressive</a> () const</td></tr>
+<tr class="memdesc:aab8d1c1f7c25c63a2187c0265dff7780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every progressive bet.  <br /></td></tr>
 <tr class="memitem:a4f87e65074a12ebb7b387a88d6bd0ab5" id="r_a4f87e65074a12ebb7b387a88d6bd0ab5"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4f87e65074a12ebb7b387a88d6bd0ab5">tallyDoSide</a> (<a class="el" href="namespaceCraps.html#aa74ed49d9a578c14749b1b2dd65286e5">BetScope</a> scope=<a class="el" href="namespaceCraps.html#aa74ed49d9a578c14749b1b2dd65286e5ab1c94ca2fbc3e78fc30069c8d0f01680">BetScope::All</a>) const</td></tr>
 <tr class="memitem:a796ccb3042f46c3c057427d8415ed3ff" id="r_a796ccb3042f46c3c057427d8415ed3ff"><td class="memItemLeft"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a>&#160;</td><td class="memItemRight"><a class="el" href="#a796ccb3042f46c3c057427d8415ed3ff">tallyDontSide</a> (<a class="el" href="namespaceCraps.html#aa74ed49d9a578c14749b1b2dd65286e5">BetScope</a> scope=<a class="el" href="namespaceCraps.html#aa74ed49d9a578c14749b1b2dd65286e5ab1c94ca2fbc3e78fc30069c8d0f01680">BetScope::All</a>) const</td></tr>
 <tr class="memitem:a4fd92fe630fb5d45393ab46f1c70ae5b" id="r_a4fd92fe630fb5d45393ab46f1c70ae5b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4fd92fe630fb5d45393ab46f1c70ae5b">reset</a> ()</td></tr>
@@ -427,6 +432,66 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0b8bc5e81d0bb6708fcb20e23fad9bab" name="a0b8bc5e81d0bb6708fcb20e23fad9bab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b8bc5e81d0bb6708fcb20e23fad9bab">&#9670;&#160;</a></span>recordProgressive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BetStats::recordProgressive </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>win</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>wager</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A progressive bet that was decided. Not a <a class="el" href="classCraps_1_1CrapsBet.html" title="A bet on the Craps table.">CrapsBet</a>, so it is keyed by name, e.g. "PassLineRun" or "PlaceRun6". amount is the profit for a win and the wager for a loss.</p>
+<p>Record a decided progressive bet. </p>
+
+</div>
+</div>
+<a id="aafe557e0540ad2c1a70386181428aaf5" name="aafe557e0540ad2c1a70386181428aaf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafe557e0540ad2c1a70386181428aaf5">&#9670;&#160;</a></span>recordTotals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BetStats::recordTotals </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>win</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>amtBet</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classGen_1_1Money.html">Gen::Money</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The all-bets totals, common to every kind of decided bet. </p>
+
+</div>
+</div>
 <a id="ad21ba45fac526fbc7db84249f80ff24d" name="ad21ba45fac526fbc7db84249f80ff24d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad21ba45fac526fbc7db84249f80ff24d">&#9670;&#160;</a></span>recordWin() <span class="overload">[1/2]</span></h2>
 
@@ -527,6 +592,25 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aab8d1c1f7c25c63a2187c0265dff7780" name="aab8d1c1f7c25c63a2187c0265dff7780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab8d1c1f7c25c63a2187c0265dff7780">&#9670;&#160;</a></span>tallyAllProgressive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a> BetStats::tallyAllProgressive </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Every progressive bet. </p>
+
+</div>
+</div>
 <a id="a796ccb3042f46c3c057427d8415ed3ff" name="a796ccb3042f46c3c057427d8415ed3ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a796ccb3042f46c3c057427d8415ed3ff">&#9670;&#160;</a></span>tallyDontSide()</h2>
 
@@ -596,6 +680,28 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="acc7f8a390bc22fcdb85a288d388e7551" name="acc7f8a390bc22fcdb85a288d388e7551"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc7f8a390bc22fcdb85a288d388e7551">&#9670;&#160;</a></span>tallyProgressive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCraps_1_1BetOutcomeStats.html">BetOutcomeStats</a> BetStats::tallyProgressive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceCraps.html#a9baf0b4945a87a29711473216c33efd9">ProgressiveKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>number</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A progressive bet's results. number 0 adds up every number of a kind that takes one. </p>
 
 </div>
 </div>

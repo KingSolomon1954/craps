@@ -1,0 +1,139 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$structCtrl_1_1GameEvent.html" title="Base class for all Events." alt="" coords="5,1659,135,1684"/>
+<area shape="rect" id="Node000001" href="$structCtrl_1_1ReqApplyQuickBets.html" title="Apply a QuickBet." alt="" coords="207,5,389,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="69,1645,70,1328,83,816,96,552,116,317,129,219,144,138,161,78,181,40,205,23,208,27,185,44,166,80,149,139,134,220,122,318,102,552,88,816,76,1328,74,1645"/>
+<area shape="rect" id="Node000002" href="$structCtrl_1_1ReqAutoRollDue.html" title="The Buddy&#39;s roll timer expired." alt="" coords="219,55,377,80"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="69,1645,71,1336,84,839,98,584,118,357,130,263,145,184,161,126,181,90,198,76,217,68,219,72,200,80,185,93,166,128,150,186,136,263,123,358,103,584,90,840,76,1336,74,1645"/>
+<area shape="rect" id="Node000003" href="$structCtrl_1_1ReqEditAutoOdds.html" title="Change the player&#39;s AutoOdds." alt="" coords="215,104,381,129"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="69,1645,72,1345,86,864,100,617,119,398,132,306,146,231,162,174,181,139,196,126,213,118,215,123,199,131,185,142,167,176,151,232,137,307,125,399,105,618,91,864,77,1345,74,1645"/>
+<area shape="rect" id="Node000004" href="$structCtrl_1_1ReqEditQuickBets.html" title="Change the player&#39;s QuickBets." alt="" coords="213,153,383,179"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="69,1644,73,1353,87,888,101,650,121,438,133,350,147,277,163,222,181,188,195,176,212,168,214,173,198,180,185,192,167,224,152,278,138,351,126,439,107,650,93,888,78,1353,74,1645"/>
+<area shape="rect" id="Node000005" href="$structCtrl_1_1ReqMakeBet.html" title="Player wants to make a bet." alt="" coords="231,203,365,228"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="69,1645,73,1362,89,913,103,683,122,479,134,393,148,323,163,270,181,238,203,221,229,213,231,218,205,226,185,241,168,272,153,324,139,394,127,479,108,683,94,914,79,1362,74,1645"/>
+<area shape="rect" id="Node000006" href="$structCtrl_1_1ReqMakeProgressiveBet.html" title="Player wants to place a progressive bet." alt="" coords="193,252,403,277"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="69,1645,74,1370,90,937,105,716,124,519,135,437,149,369,164,318,181,287,194,275,198,279,185,290,169,320,154,370,141,438,129,520,110,716,96,938,79,1370,74,1645"/>
+<area shape="rect" id="Node000007" href="$structCtrl_1_1ReqManagePlayer.html" title="Manager Players at the a table." alt="" coords="213,301,383,327"/>
+<area shape="poly" id="edge7_Node000000_Node000007" title=" " alt="" coords="69,1645,75,1380,92,963,106,749,125,560,150,415,164,366,181,336,195,324,211,316,214,321,198,329,185,340,169,369,155,417,130,560,111,749,97,963,80,1380,74,1645"/>
+<area shape="rect" id="Node000008" href="$structCtrl_1_1ReqOddsBet.html" title="Make an Odds Bet." alt="" coords="231,351,365,376"/>
+<area shape="poly" id="edge8_Node000000_Node000008" title=" " alt="" coords="69,1645,76,1388,93,987,108,782,127,600,151,462,165,415,181,386,203,369,230,361,232,366,206,374,185,389,170,417,156,463,132,601,113,782,99,987,81,1389,74,1645"/>
+<area shape="rect" id="Node000009" href="$structCtrl_1_1ReqReadyForRoll.html" title="The View is at rest (animation has finished)." alt="" coords="216,400,380,425"/>
+<area shape="poly" id="edge9_Node000000_Node000009" title=" " alt="" coords="69,1645,76,1397,95,1012,109,815,128,641,152,508,165,463,181,435,196,422,214,414,217,419,199,427,185,438,170,465,157,509,133,641,115,815,100,1012,82,1397,75,1645"/>
+<area shape="rect" id="Node000010" href="$structCtrl_1_1ReqRemoveBet.html" title="Take a bet off the table." alt="" coords="221,449,375,475"/>
+<area shape="poly" id="edge10_Node000000_Node000010" title=" " alt="" coords="69,1645,77,1406,96,1036,111,848,130,681,153,554,166,511,181,484,198,470,219,462,221,467,201,475,185,488,171,513,158,555,135,682,116,848,102,1037,82,1406,75,1645"/>
+<area shape="rect" id="Node000011" href="$structCtrl_1_1ReqRemoveProgressiveBet.html" title="Player takes a progressive bet off the table." alt="" coords="183,499,413,524"/>
+<area shape="poly" id="edge11_Node000000_Node000011" title=" " alt="" coords="69,1645,78,1415,98,1061,113,881,131,722,154,600,166,559,181,534,194,522,198,526,185,537,171,561,159,602,136,722,118,881,103,1062,83,1415,75,1645"/>
+<area shape="rect" id="Node000012" href="$structCtrl_1_1ReqRollDice.html" title="Roll dice." alt="" coords="232,548,364,573"/>
+<area shape="poly" id="edge12_Node000000_Node000012" title=" " alt="" coords="70,1645,79,1423,99,1085,114,914,133,762,155,646,167,607,181,583,204,566,231,558,232,563,206,571,185,586,172,609,160,648,138,763,120,914,105,1086,84,1424,75,1645"/>
+<area shape="rect" id="Node000013" href="$structCtrl_1_1ReqSetAnimationSpeed.html" title="Change speed of dice roll animation." alt="" coords="195,597,401,623"/>
+<area shape="poly" id="edge13_Node000000_Node000013" title=" " alt="" coords="70,1645,80,1433,101,1111,116,947,134,803,155,693,168,655,181,632,194,621,198,625,185,636,172,657,161,694,139,803,121,948,106,1111,85,1433,75,1645"/>
+<area shape="rect" id="Node000014" href="$structCtrl_1_1ReqSetBetFlags.html" title="Turn bets off or on." alt="" coords="220,647,376,672"/>
+<area shape="poly" id="edge14_Node000000_Node000014" title=" " alt="" coords="70,1645,81,1442,102,1135,118,980,136,843,156,739,168,703,181,682,198,668,219,660,221,664,201,672,185,685,173,706,162,740,141,844,123,981,108,1136,86,1442,75,1645"/>
+<area shape="rect" id="Node000015" href="$structCtrl_1_1ReqSetBuddyFollow.html" title="Set buddies to follow during switch table." alt="" coords="207,696,389,721"/>
+<area shape="poly" id="edge15_Node000000_Node000015" title=" " alt="" coords="70,1645,81,1450,104,1160,119,1013,137,884,157,785,169,752,181,731,205,714,208,718,185,734,173,754,163,787,142,884,125,1014,109,1160,87,1451,75,1645"/>
+<area shape="rect" id="Node000016" href="$structCtrl_1_1ReqSetBuddyRollSettings.html" title="Change Buddy roll settings." alt="" coords="189,745,407,771"/>
+<area shape="poly" id="edge16_Node000000_Node000016" title=" " alt="" coords="70,1645,82,1460,106,1185,121,1046,139,924,158,831,169,800,181,780,194,769,198,773,185,784,174,802,164,833,144,925,126,1047,111,1185,88,1460,75,1645"/>
+<area shape="rect" id="Node000017" href="$structCtrl_1_1ReqSetPaused.html" title="Holds or releases a buddy shooter&#39;s countdown timer." alt="" coords="225,795,371,820"/>
+<area shape="poly" id="edge17_Node000000_Node000017" title=" " alt="" coords="68,1645,69,1481,73,1363,81,1235,95,1108,115,991,128,940,143,895,160,858,181,829,201,815,224,806,226,811,203,819,185,833,165,861,148,897,133,941,120,992,100,1109,86,1236,78,1363,74,1481,74,1645"/>
+<area shape="rect" id="Node000018" href="$structCtrl_1_1ReqSetRollHistoryFormat.html" title="Change how the roll history is shown." alt="" coords="189,844,407,869"/>
+<area shape="poly" id="edge18_Node000000_Node000018" title=" " alt="" coords="68,1645,71,1489,84,1259,98,1139,118,1030,145,940,162,905,181,879,195,867,198,871,185,883,166,908,150,942,123,1031,103,1140,89,1259,76,1489,74,1645"/>
+<area shape="rect" id="Node000019" href="$structCtrl_1_1ReqSwitchPlayer.html" title="The person wants to play as a different player." alt="" coords="217,893,379,919"/>
+<area shape="poly" id="edge19_Node000000_Node000019" title=" " alt="" coords="69,1645,72,1497,87,1282,101,1171,121,1069,147,985,163,953,181,928,197,916,216,908,218,912,200,920,185,932,167,956,152,987,126,1070,106,1172,93,1282,78,1498,74,1645"/>
+<area shape="rect" id="Node000020" href="$structCtrl_1_1ReqSwitchTable.html" title="Move the user player to another table." alt="" coords="221,943,375,968"/>
+<area shape="poly" id="edge20_Node000000_Node000020" title=" " alt="" coords="69,1645,74,1506,90,1306,104,1203,124,1108,149,1030,164,1000,181,977,199,964,219,956,221,961,201,969,185,981,168,1003,154,1032,129,1109,110,1203,96,1306,80,1507,74,1645"/>
+<area shape="rect" id="Node000021" href="$structCtrl_1_1ReqTerminate.html" title="Terminate the program." alt="" coords="227,992,369,1017"/>
+<area shape="poly" id="edge21_Node000000_Node000021" title=" " alt="" coords="69,1644,76,1514,93,1329,108,1234,127,1147,151,1076,165,1048,181,1027,201,1012,225,1004,227,1009,204,1017,185,1031,169,1051,156,1078,132,1148,113,1235,99,1330,81,1515,75,1645"/>
+<area shape="rect" id="Node000022" href="$structCtrl_1_1ReqUndoBet.html" title="Undo the last bet." alt="" coords="231,1041,365,1067"/>
+<area shape="poly" id="edge22_Node000000_Node000022" title=" " alt="" coords="70,1644,78,1523,97,1353,111,1265,130,1186,153,1121,166,1095,181,1076,204,1061,230,1052,231,1057,206,1065,184,1080,170,1098,157,1123,135,1187,116,1266,102,1353,83,1524,75,1645"/>
+<area shape="rect" id="Node000023" href="$structCtrl_1_1ReqUserActive.html" title="The person did something at the UI." alt="" coords="223,1091,373,1116"/>
+<area shape="poly" id="edge23_Node000000_Node000023" title=" " alt="" coords="70,1645,80,1533,100,1377,114,1297,133,1225,154,1166,167,1143,181,1125,200,1112,222,1104,224,1109,202,1116,185,1129,171,1146,159,1168,138,1227,120,1299,105,1378,85,1533,76,1645"/>
+<area shape="rect" id="Node000024" href="$structCtrl_1_1RspApplyQuickBets.html" title="Answer to ReqApplyQuickBets." alt="" coords="208,1140,388,1165"/>
+<area shape="poly" id="edge24_Node000000_Node000024" title=" " alt="" coords="71,1645,82,1542,103,1401,118,1329,136,1264,156,1211,181,1175,206,1158,209,1163,185,1179,161,1213,141,1266,123,1330,108,1402,87,1542,76,1645"/>
+<area shape="rect" id="Node000025" href="$structCtrl_1_1RspEditAutoOdds.html" title="Answer to ReqEditAutoOdds." alt="" coords="215,1189,381,1215"/>
+<area shape="poly" id="edge25_Node000000_Node000025" title=" " alt="" coords="72,1644,84,1551,107,1425,121,1361,139,1303,158,1256,181,1224,196,1213,214,1205,216,1210,199,1217,185,1228,163,1259,144,1305,127,1362,112,1426,90,1552,77,1645"/>
+<area shape="rect" id="Node000026" href="$structCtrl_1_1RspEditQuickBets.html" title="Answer to ReqEditQuickBets." alt="" coords="214,1239,382,1264"/>
+<area shape="poly" id="edge26_Node000000_Node000026" title=" " alt="" coords="72,1645,87,1561,110,1449,142,1343,160,1301,181,1273,196,1263,212,1255,215,1260,198,1267,185,1277,165,1304,147,1345,115,1450,92,1562,78,1646"/>
+<area shape="rect" id="Node000027" href="$structCtrl_1_1RspMakeBet.html" title="Answer to ReqMakeBet." alt="" coords="231,1288,365,1313"/>
+<area shape="poly" id="edge27_Node000000_Node000027" title=" " alt="" coords="69,1645,73,1579,89,1492,103,1446,123,1401,148,1359,181,1323,204,1308,230,1300,231,1305,206,1313,184,1327,153,1362,127,1403,108,1448,94,1494,79,1580,74,1645"/>
+<area shape="rect" id="Node000028" href="$structCtrl_1_1RspMakeProgressiveBet.html" title="Answer to ReqMakeProgressiveBet." alt="" coords="193,1337,403,1363"/>
+<area shape="poly" id="edge28_Node000000_Node000028" title=" " alt="" coords="70,1645,78,1587,96,1514,110,1475,129,1437,152,1402,181,1372,198,1360,201,1365,184,1376,156,1406,133,1440,115,1477,101,1515,83,1588,76,1645"/>
+<area shape="rect" id="Node000029" href="$structCtrl_1_1RspManagePlayer.html" title="Answer to ReqManagePlayer." alt="" coords="213,1387,383,1412"/>
+<area shape="poly" id="edge29_Node000000_Node000029" title=" " alt="" coords="73,1644,83,1596,103,1535,135,1474,156,1445,181,1421,211,1405,213,1410,184,1425,160,1449,139,1476,108,1537,88,1597,78,1645"/>
+<area shape="rect" id="Node000030" href="$structCtrl_1_1RspOddsBet.html" title="Answer to Make an Odds Bet." alt="" coords="232,1436,364,1461"/>
+<area shape="poly" id="edge30_Node000000_Node000030" title=" " alt="" coords="76,1644,89,1605,111,1558,141,1510,160,1489,181,1470,205,1458,231,1450,232,1455,207,1463,184,1475,163,1493,145,1514,115,1561,94,1607,81,1646"/>
+<area shape="rect" id="Node000031" href="$structCtrl_1_1RspRemoveBet.html" title="Answer to ReqRemoveBet." alt="" coords="221,1485,375,1511"/>
+<area shape="poly" id="edge31_Node000000_Node000031" title=" " alt="" coords="81,1645,119,1581,147,1548,181,1520,220,1503,222,1508,184,1524,151,1551,123,1584,85,1647"/>
+<area shape="rect" id="Node000032" href="$structCtrl_1_1RspRemoveProgressiveBet.html" title="Answer to ReqRemoveProgressiveBet." alt="" coords="183,1535,413,1560"/>
+<area shape="poly" id="edge32_Node000000_Node000032" title=" " alt="" coords="88,1646,128,1606,154,1586,181,1569,211,1558,213,1563,184,1574,157,1590,132,1610,92,1650"/>
+<area shape="rect" id="Node000033" href="$structCtrl_1_1RspSetBetFlags.html" title="Answer to ReqSetBetFlags." alt="" coords="221,1584,375,1609"/>
+<area shape="poly" id="edge33_Node000000_Node000033" title=" " alt="" coords="107,1650,182,1618,224,1607,225,1612,184,1623,109,1655"/>
+<area shape="rect" id="Node000034" href="$structCtrl_1_1RspSwitchPlayer.html" title="Answer to ReqSwitchPlayer." alt="" coords="217,1633,379,1659"/>
+<area shape="poly" id="edge34_Node000000_Node000034" title=" " alt="" coords="148,1660,217,1652,218,1658,149,1665"/>
+<area shape="rect" id="Node000035" href="$structCtrl_1_1RspSwitchTable.html" title="Answer to ReqSwitchTable." alt="" coords="221,1683,375,1708"/>
+<area shape="poly" id="edge35_Node000000_Node000035" title=" " alt="" coords="148,1677,221,1685,220,1690,148,1682"/>
+<area shape="rect" id="Node000036" href="$structCtrl_1_1RspUndoBet.html" title="Answer to ReqUndoBet." alt="" coords="231,1732,365,1757"/>
+<area shape="poly" id="edge36_Node000000_Node000036" title=" " alt="" coords="111,1688,184,1717,232,1730,230,1735,182,1722,109,1692"/>
+<area shape="rect" id="Node000037" href="$structCtrl_1_1UslAutoOddsApplied.html" title="Auto Odds have been applied." alt="" coords="205,1781,391,1807"/>
+<area shape="poly" id="edge37_Node000000_Node000037" title=" " alt="" coords="93,1692,132,1731,157,1750,184,1766,216,1779,214,1784,181,1771,154,1754,129,1735,89,1696"/>
+<area shape="rect" id="Node000038" href="$structCtrl_1_1UslAutoRollTimer.html" title="Countdown timer for buddy rolls." alt="" coords="215,1831,381,1856"/>
+<area shape="poly" id="edge38_Node000000_Node000038" title=" " alt="" coords="86,1695,124,1757,151,1789,184,1816,215,1830,213,1835,181,1820,148,1793,120,1760,81,1698"/>
+<area shape="rect" id="Node000039" href="$structCtrl_1_1UslBetChanged.html" title="A bet has changed on the Table." alt="" coords="221,1880,375,1905"/>
+<area shape="poly" id="edge39_Node000000_Node000039" title=" " alt="" coords="81,1697,95,1735,116,1781,146,1827,184,1865,202,1876,222,1883,220,1888,200,1880,181,1869,141,1830,111,1783,90,1737,76,1698"/>
+<area shape="rect" id="Node000040" href="$structCtrl_1_1UslBetMade.html" title="A bet has been accepted on the Table." alt="" coords="232,1929,364,1955"/>
+<area shape="poly" id="edge40_Node000000_Node000040" title=" " alt="" coords="78,1698,89,1745,109,1804,140,1864,160,1891,184,1915,207,1928,232,1936,231,1941,205,1933,181,1919,156,1895,135,1867,104,1806,84,1747,73,1699"/>
+<area shape="rect" id="Node000041" href="$structCtrl_1_1UslBetRemoved.html" title="A bet has been removed from the Table." alt="" coords="219,1979,377,2004"/>
+<area shape="poly" id="edge41_Node000000_Node000041" title=" " alt="" coords="76,1698,84,1754,102,1826,116,1864,134,1901,157,1935,184,1964,201,1975,219,1982,217,1987,198,1979,181,1968,152,1938,129,1904,111,1866,97,1828,78,1755,71,1698"/>
+<area shape="rect" id="Node000042" href="$structCtrl_1_1UslBetResolved.html" title="A single bet has been resolved." alt="" coords="220,2028,376,2053"/>
+<area shape="poly" id="edge42_Node000000_Node000042" title=" " alt="" coords="74,1698,79,1762,95,1848,109,1893,128,1937,153,1978,184,2013,201,2025,221,2032,219,2037,199,2030,181,2017,149,1981,123,1940,104,1895,90,1849,74,1763,69,1698"/>
+<area shape="rect" id="Node000043" href="$structCtrl_1_1UslBettingClosed.html" title="The Table is now closed for betting." alt="" coords="215,2077,381,2103"/>
+<area shape="poly" id="edge43_Node000000_Node000043" title=" " alt="" coords="73,1698,75,1770,88,1869,102,1922,122,1974,149,2021,184,2063,199,2073,216,2081,214,2086,197,2078,181,2067,145,2024,117,1976,97,1924,83,1870,70,1771,68,1698"/>
+<area shape="rect" id="Node000044" href="$structCtrl_1_1UslBettingOpened.html" title="The Table is now open for betting." alt="" coords="213,2127,383,2152"/>
+<area shape="poly" id="edge44_Node000000_Node000044" title=" " alt="" coords="77,1697,90,1790,112,1915,127,1978,144,2035,163,2081,184,2112,214,2130,211,2134,181,2116,159,2084,139,2037,122,1980,107,1916,84,1791,72,1698"/>
+<area shape="rect" id="Node000045" href="$structCtrl_1_1UslDiceNewValue.html" title="There is a new dice value." alt="" coords="214,2176,382,2201"/>
+<area shape="poly" id="edge45_Node000000_Node000045" title=" " alt="" coords="76,1697,87,1799,109,1939,123,2010,141,2074,161,2127,185,2162,198,2172,215,2180,213,2184,196,2177,181,2165,157,2129,136,2076,118,2011,103,1940,82,1800,71,1698"/>
+<area shape="rect" id="Node000046" href="$structCtrl_1_1UslDiceThrowStart.html" title="Dice have started rolling." alt="" coords="211,2225,385,2251"/>
+<area shape="poly" id="edge46_Node000000_Node000046" title=" " alt="" coords="76,1697,85,1809,105,1963,120,2042,138,2114,159,2172,185,2211,212,2228,209,2233,181,2215,155,2174,133,2115,115,2043,100,1964,80,1809,70,1698"/>
+<area shape="rect" id="Node000047" href="$structCtrl_1_1UslGameMessage.html" title="Something worth telling the player." alt="" coords="213,2275,383,2300"/>
+<area shape="poly" id="edge47_Node000000_Node000047" title=" " alt="" coords="75,1698,83,1818,102,1988,117,2074,135,2153,158,2217,171,2242,185,2260,198,2271,213,2278,211,2283,195,2275,181,2264,166,2245,153,2219,130,2154,112,2075,97,1988,78,1819,70,1698"/>
+<area shape="rect" id="Node000048" href="$structCtrl_1_1UslNewShooter.html" title="Dice have moved to the next shooter." alt="" coords="221,2324,375,2349"/>
+<area shape="poly" id="edge48_Node000000_Node000048" title=" " alt="" coords="75,1698,82,1827,99,2011,113,2106,132,2192,156,2262,170,2289,185,2309,202,2322,222,2330,220,2335,199,2327,181,2313,165,2292,151,2265,127,2193,108,2107,94,2012,76,1828,69,1698"/>
+<area shape="rect" id="Node000049" href="$structCtrl_1_1UslPassLineWinner.html" title="Pass line winner." alt="" coords="210,2373,386,2399"/>
+<area shape="poly" id="edge49_Node000000_Node000049" title=" " alt="" coords="74,1698,80,1836,96,2035,110,2138,129,2231,154,2308,168,2337,185,2359,211,2376,208,2381,181,2363,164,2340,149,2310,124,2233,105,2139,91,2036,74,1837,69,1698"/>
+<area shape="rect" id="Node000050" href="$structCtrl_1_1UslPlayerBalanceChanged.html" title="Balance for Player has changed." alt="" coords="186,2423,410,2448"/>
+<area shape="poly" id="edge50_Node000000_Node000050" title=" " alt="" coords="74,1698,78,1844,93,2059,107,2169,126,2270,152,2353,167,2384,185,2408,200,2420,197,2425,181,2412,163,2387,147,2355,121,2271,102,2170,88,2059,73,1845,69,1698"/>
+<area shape="rect" id="Node000051" href="$structCtrl_1_1UslPlayerBetsChanged.html" title="Bets for Player has changed." alt="" coords="197,2472,399,2497"/>
+<area shape="poly" id="edge51_Node000000_Node000051" title=" " alt="" coords="74,1698,76,1853,90,2082,104,2201,123,2309,150,2398,166,2432,185,2457,200,2470,197,2474,181,2461,162,2435,145,2400,118,2310,98,2201,85,2083,71,1854,69,1698"/>
+<area shape="rect" id="Node000052" href="$structCtrl_1_1UslPlayerJoinedTable.html" title="New Player has joined the table." alt="" coords="203,2521,393,2547"/>
+<area shape="poly" id="edge52_Node000000_Node000052" title=" " alt="" coords="74,1698,75,1861,79,1978,87,2105,100,2232,120,2348,133,2399,148,2443,165,2479,185,2507,205,2522,201,2526,181,2511,161,2482,143,2445,128,2400,115,2349,95,2233,82,2106,73,1979,69,1861,68,1698"/>
+<area shape="rect" id="Node000053" href="$structCtrl_1_1UslPlayerLastRollStatsChanged.html" title="Last roll stats for Player have changed." alt="" coords="198,2571,398,2611"/>
+<area shape="poly" id="edge53_Node000000_Node000053" title=" " alt="" coords="74,1698,74,1869,78,1993,86,2127,99,2262,119,2385,132,2439,148,2487,165,2526,185,2556,200,2569,196,2573,181,2560,160,2529,143,2489,127,2441,114,2386,94,2262,81,2128,73,1993,69,1869,68,1698"/>
+<area shape="rect" id="Node000054" href="$structCtrl_1_1UslPlayerLeftTable.html" title="Player has left the table." alt="" coords="211,2636,385,2661"/>
+<area shape="poly" id="edge54_Node000000_Node000054" title=" " alt="" coords="75,1698,87,1894,109,2189,124,2338,142,2469,162,2569,173,2602,185,2622,197,2632,212,2640,210,2644,194,2637,181,2625,169,2604,157,2570,137,2470,119,2338,104,2189,81,1894,70,1698"/>
+<area shape="rect" id="Node000055" href="$structCtrl_1_1UslPlayerRenamed.html" title="Player&#39;s name has changed." alt="" coords="209,2685,387,2711"/>
+<area shape="poly" id="edge55_Node000000_Node000055" title=" " alt="" coords="75,1698,86,1903,108,2213,123,2371,141,2510,161,2615,173,2650,185,2671,210,2688,207,2693,181,2674,168,2652,156,2616,135,2510,117,2371,102,2214,80,1903,70,1698"/>
+<area shape="rect" id="Node000056" href="$structCtrl_1_1UslPlayerSessionStatsChanged.html" title="Player stats have changed for this session." alt="" coords="199,2735,397,2775"/>
+<area shape="poly" id="edge56_Node000000_Node000056" title=" " alt="" coords="75,1698,85,1912,107,2238,122,2403,140,2549,161,2660,173,2698,185,2720,200,2734,197,2738,181,2724,168,2700,156,2662,135,2550,117,2404,102,2238,80,1912,70,1698"/>
+<area shape="rect" id="Node000057" href="$structCtrl_1_1UslPointEstablished.html" title="A point has been established." alt="" coords="207,2800,389,2825"/>
+<area shape="poly" id="edge57_Node000000_Node000057" title=" " alt="" coords="75,1698,84,1924,104,2271,119,2448,137,2604,159,2722,172,2762,185,2786,208,2802,205,2807,181,2789,167,2764,154,2724,132,2605,114,2448,99,2271,78,1924,69,1698"/>
+<area shape="rect" id="Node000058" href="$structCtrl_1_1UslRecordBroken.html" title="A streak beat the session or all&#45;time record." alt="" coords="216,2849,380,2875"/>
+<area shape="poly" id="edge58_Node000000_Node000058" title=" " alt="" coords="75,1698,83,1933,102,2296,117,2481,136,2644,158,2769,171,2810,185,2835,199,2847,217,2855,214,2860,196,2851,181,2838,166,2812,153,2770,130,2645,112,2481,97,2296,78,1933,69,1698"/>
+<area shape="rect" id="Node000059" href="$structCtrl_1_1UslResolveBetsEnd.html" title="The Table has finished adjudicating bets." alt="" coords="209,2899,387,2924"/>
+<area shape="poly" id="edge59_Node000000_Node000059" title=" " alt="" coords="75,1698,82,1942,101,2321,116,2514,134,2685,157,2815,171,2858,185,2884,210,2902,207,2906,181,2888,166,2860,152,2816,129,2686,110,2514,96,2321,77,1942,69,1698"/>
+<area shape="rect" id="Node000060" href="$structCtrl_1_1UslResolveBetsStart.html" title="The Table has started adjudicating bets." alt="" coords="205,2948,391,2973"/>
+<area shape="poly" id="edge60_Node000000_Node000060" title=" " alt="" coords="74,1698,81,1951,99,2345,114,2547,133,2725,156,2861,170,2906,185,2934,206,2949,203,2954,181,2937,165,2908,151,2862,127,2726,109,2547,94,2346,76,1951,69,1698"/>
+<area shape="rect" id="Node000061" href="$structCtrl_1_1UslRollHistoryFormatChanged.html" title="The roll history format has changed." alt="" coords="202,2998,394,3038"/>
+<area shape="poly" id="edge61_Node000000_Node000061" title=" " alt="" coords="74,1698,81,1959,99,2368,114,2578,133,2764,156,2906,170,2954,185,2983,204,2999,200,3003,181,2986,165,2956,151,2908,128,2765,109,2579,94,2369,76,1959,69,1698"/>
+<area shape="rect" id="Node000062" href="$structCtrl_1_1UslSevenOut.html" title="Seven out." alt="" coords="229,3063,367,3088"/>
+<area shape="poly" id="edge62_Node000000_Node000062" title=" " alt="" coords="74,1698,80,1971,96,2403,110,2624,129,2819,141,2901,154,2968,169,3018,185,3048,205,3063,230,3072,228,3077,202,3068,181,3052,164,3020,149,2970,136,2902,124,2820,105,2624,91,2403,74,1971,69,1698"/>
+<area shape="rect" id="Node000063" href="$structCtrl_1_1UslTableBalanceChanged.html" title="Amount of money on the Table has changed." alt="" coords="189,3112,407,3137"/>
+<area shape="poly" id="edge63_Node000000_Node000063" title=" " alt="" coords="74,1698,79,1980,95,2427,109,2656,128,2860,140,2945,153,3015,168,3066,185,3098,200,3110,196,3114,181,3101,163,3069,148,3016,134,2945,123,2860,103,2657,89,2427,74,1980,69,1698"/>
+<area shape="rect" id="Node000064" href="$structCtrl_1_1UslTableBetsChanged.html" title="Number of bets on the Table have changed." alt="" coords="201,3161,395,3187"/>
+<area shape="poly" id="edge64_Node000000_Node000064" title=" " alt="" coords="74,1698,78,1989,93,2452,107,2690,126,2900,138,2988,152,3061,168,3115,185,3147,202,3161,199,3165,181,3150,163,3117,147,3062,133,2989,121,2901,102,2690,88,2452,73,1989,69,1698"/>
+<area shape="rect" id="Node000065" href="$structCtrl_1_1UslTableLastRollStatsChanged.html" title="Table stats for Last Roll have changed." alt="" coords="201,3211,395,3251"/>
+<area shape="poly" id="edge65_Node000000_Node000065" title=" " alt="" coords="74,1698,78,1996,93,2474,107,2720,127,2939,139,3031,152,3106,168,3162,185,3196,203,3212,199,3216,181,3200,163,3164,147,3107,133,3031,121,2940,102,2721,88,2475,73,1996,69,1698"/>
+<area shape="rect" id="Node000066" href="$structCtrl_1_1UslTableSessionStatsChanged.html" title="Table stats have changed." alt="" coords="203,3275,393,3315"/>
+<area shape="poly" id="edge66_Node000000_Node000066" title=" " alt="" coords="74,1698,77,2009,91,2508,105,2765,125,2993,137,3089,151,3167,167,3226,185,3262,204,3278,201,3282,181,3265,162,3228,146,3169,132,3089,119,2994,100,2765,86,2508,72,2009,69,1698"/>
+<area shape="rect" id="Node000067" href="$structCtrl_1_1UslTableSwitched.html" title="The table changed." alt="" coords="215,3340,381,3365"/>
+<area shape="poly" id="edge67_Node000000_Node000067" title=" " alt="" coords="74,1697,76,2019,80,2268,88,2539,101,2808,121,3046,134,3146,149,3228,166,3289,185,3326,198,3337,215,3345,213,3350,196,3342,181,3329,161,3291,143,3229,129,3147,116,3047,96,2808,83,2540,74,2268,70,2019,69,1697"/>
+<area shape="rect" id="Node000068" href="$structCtrl_1_1UslUserPlayerSwitched.html" title="The user player changed." alt="" coords="196,3389,400,3415"/>
+<area shape="poly" id="edge68_Node000000_Node000068" title=" " alt="" coords="74,1698,75,2029,79,2285,86,2565,100,2842,120,3087,133,3190,148,3274,165,3337,185,3375,199,3387,196,3391,181,3378,160,3339,143,3275,127,3191,114,3088,94,2842,81,2565,73,2285,70,2029,69,1698"/>
+</map>

@@ -23,7 +23,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo1-102x102.png"/></td>
   <td id="projectalign">
-   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.0.0</span>
+   <div id="projectname">RoyalCraps<span id="projectnumber">&#160;v1.1.0</span>
    </div>
    <div id="projectbrief">Single-player Craps Game</div>
   </td>
@@ -100,9 +100,11 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 
 <h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
 <li>candidates&#160;:&#160;<a class="el" href="structCtrl_1_1BuddyContext.html#a7851bbc709423482ed4cc8fe1ae31956">Ctrl::BuddyContext</a></li>
-<li>Capacity&#160;:&#160;<a class="el" href="classCui_1_1MessageLog.html#a1e3ef201e8c9848a19edd4cabc64fe22">Cui::MessageLog</a>, <a class="el" href="classCui_1_1RollLog.html#ac8d925c7dfee67c45f7b376c7e800df9">Cui::RollLog</a></li>
+<li>Capacity&#160;:&#160;<a class="el" href="classCraps_1_1PointRecorder.html#a6a4bb503b7e388609054275203fae0f4">Craps::PointRecorder</a>, <a class="el" href="classCraps_1_1RollRecorder.html#ab73ca31c60b3de6d009ca2fb79f51d2e">Craps::RollRecorder</a>, <a class="el" href="classCui_1_1MessageLog.html#a1e3ef201e8c9848a19edd4cabc64fe22">Cui::MessageLog</a></li>
 <li>category&#160;:&#160;<a class="el" href="structCtrl_1_1CrapsReaders_1_1FlagBet.html#affeed7f116f513c9d299f7b9527cd0f1">Ctrl::CrapsReaders::FlagBet</a>, <a class="el" href="structCtrl_1_1GameMessage.html#acdbe45cb1e1711d0c9cf9810055bf80c">Ctrl::GameMessage</a>, <a class="el" href="structCui_1_1MessageRow.html#ae275ec1127c6ab738f7d59ed4d4d8e8d">Cui::MessageRow</a>, <a class="el" href="classGameMessage.html#acdbe45cb1e1711d0c9cf9810055bf80c">GameMessage</a></li>
 <li>cells&#160;:&#160;<a class="el" href="structCui_1_1StatsLine.html#a17d035577924c19fdfdd2ee5598b33b8">Cui::StatsLine</a></li>
+<li>centi&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveSettlement.html#ae845178ac7e3384f50547289f1aa6700">Craps::ProgressiveSettlement</a>, <a class="el" href="structCraps_1_1ProgressiveTier.html#aa170f4065e5c183e44785997df592b83">Craps::ProgressiveTier</a>, <a class="el" href="structCraps_1_1ProgressiveTierHit.html#a03943513e42475488e227a423f305bfc">Craps::ProgressiveTierHit</a></li>
+<li>centiNow&#160;:&#160;<a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html#a70a2f45735fb04b18f05568d80d69ccf">Ctrl::CrapsReaders::ProgressiveBetInfo</a></li>
 <li>chance&#160;:&#160;<a class="el" href="structCtrl_1_1Rule.html#a6fed3310a35293f849d1108719be05e1">Ctrl::Rule</a></li>
 <li>change&#160;:&#160;<a class="el" href="structCtrl_1_1ReqSetBetFlags.html#af94f1d498ad2961a3d903cdef48fb103">Ctrl::ReqSetBetFlags</a></li>
 <li>changed&#160;:&#160;<a class="el" href="structCraps_1_1Player_1_1BetPlaced.html#a06679c73264b10d1c5e39a888c6f129a">Craps::Player::BetPlaced</a>, <a class="el" href="structCtrl_1_1RspApplyQuickBets.html#a163ec040483548069025231695034d1a">Ctrl::RspApplyQuickBets</a>, <a class="el" href="structCtrl_1_1RspMakeBet.html#ac9da49ffd337c04670cccbc2f9c8b63f">Ctrl::RspMakeBet</a>, <a class="el" href="structCtrl_1_1RspSetBetFlags.html#a32165da277ebf90662887b25f7f60054">Ctrl::RspSetBetFlags</a></li>
@@ -126,13 +128,17 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>contract&#160;:&#160;<a class="el" href="structCtrl_1_1AutoOdds_1_1Candidate.html#a1e03bb457406d6a50e558fcdd15b8daf">Ctrl::AutoOdds::Candidate</a></li>
 <li>contractAmount&#160;:&#160;<a class="el" href="structCtrl_1_1ReqMakeBet.html#a45803fbc442836e53f5c08ae7b0ccf8c">Ctrl::ReqMakeBet</a>, <a class="el" href="structCtrl_1_1UslBetChanged.html#a3b1c99d7f712168f9e4f181ba1c2fb11">Ctrl::UslBetChanged</a>, <a class="el" href="structCtrl_1_1UslBetMade.html#a765de86b0e1ebf1fe3dd4d332837a245">Ctrl::UslBetMade</a></li>
 <li>correlationId&#160;:&#160;<a class="el" href="structCtrl_1_1GameEvent.html#a8719399b0a5c26e99f16bae45bc515ed">Ctrl::GameEvent</a></li>
-<li>count&#160;:&#160;<a class="el" href="structCraps_1_1BetStat.html#a3ea28899223eec33799fa026b1e4a588">Craps::BetStat</a>, <a class="el" href="structCui_1_1StatsBar.html#a4b8d764d42c664f79d2c9b36a9fa868f">Cui::StatsBar</a></li>
+<li>count&#160;:&#160;<a class="el" href="structCraps_1_1BetStat.html#a3ea28899223eec33799fa026b1e4a588">Craps::BetStat</a>, <a class="el" href="structCraps_1_1ProgressiveSettlement.html#afaf05dee6ba8fd76fe15cbbb2cb7c3be">Craps::ProgressiveSettlement</a>, <a class="el" href="structCraps_1_1ProgressiveTier.html#a896561d8bc94c99c516fd0bb2747a49d">Craps::ProgressiveTier</a>, <a class="el" href="structCraps_1_1ProgressiveTierHit.html#a3b0a28cc9da82d30126496969589917a">Craps::ProgressiveTierHit</a>, <a class="el" href="structCtrl_1_1CrapsReaders_1_1ProgressiveBetInfo.html#a11c1d6114ac1d965b6edef553a42efef">Ctrl::CrapsReaders::ProgressiveBetInfo</a>, <a class="el" href="structCui_1_1StatsBar.html#a4b8d764d42c664f79d2c9b36a9fa868f">Cui::StatsBar</a></li>
 <li>count_&#160;:&#160;<a class="el" href="structCraps_1_1Counter.html#a7fdc872b5f3a97475ed6307fa9367287">Craps::Counter</a></li>
+<li>counted&#160;:&#160;<a class="el" href="structCraps_1_1ProgressiveStep.html#a1038e7af53c6d1890509edcd99bb29b7">Craps::ProgressiveStep</a></li>
 <li>crapsOnComeOutRoll&#160;:&#160;<a class="el" href="classCraps_1_1RollStats.html#ad3dc2d166d6af9768ea47b20f8ded32d">Craps::RollStats</a></li>
 <li>current&#160;:&#160;<a class="el" href="structCraps_1_1AmtBets.html#a72c53530cf409e8bcaaee46eddeb75d7">Craps::AmtBets</a>, <a class="el" href="structCraps_1_1NumBets.html#a2d0313d31b5d2c2307b464f1b025aa76">Craps::NumBets</a></li>
 <li>currentAmount&#160;:&#160;<a class="el" href="structCraps_1_1BetAmountLimits.html#a0a479b38a494496be1489ea7e9814416">Craps::BetAmountLimits</a></li>
 <li>curRepeats&#160;:&#160;<a class="el" href="structCraps_1_1Counter.html#aae6626da6ed786f7d8406c97dd86b18d">Craps::Counter</a></li>
 <li>customLabel&#160;:&#160;<a class="el" href="structCui_1_1DialogMessage_1_1MessageText.html#a1430798be76c0ae5d4e3171ab642594e">Cui::DialogMessage::MessageText</a></li>
+<li>cycle&#160;:&#160;<a class="el" href="structCtrl_1_1Rule.html#a438a002432b18beaaf65f0e62b94feea">Ctrl::Rule</a></li>
+<li>cycles&#160;:&#160;<a class="el" href="structCtrl_1_1SitOut.html#ada3eb08d209622531c84de20984bbc5b">Ctrl::SitOut</a></li>
+<li>cyclesEnded&#160;:&#160;<a class="el" href="structCtrl_1_1BuddyContext.html#a730bde8c029536cb9d33b8f9ae0f342e">Ctrl::BuddyContext</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

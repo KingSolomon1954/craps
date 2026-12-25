@@ -32,16 +32,16 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">188</td>
+            <td class="headerCovTableEntry">191</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-18 18:45:37</td>
+            <td class="headerValue">2026-12-25 09:17:28</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">0</td>
-            <td class="headerCovTableEntry">23</td>
+            <td class="headerCovTableEntry">24</td>
             <td class="headerCovTableEntryLo">0.0 %</td>
           </tr>
           <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -70,8 +70,8 @@
 <a name="8"><span class="lineNum">       8 </span>            : #include &lt;cui/menus/MenuBetFlags.h&gt;</a>
 <a name="9"><span class="lineNum">       9 </span>            : #include &lt;cui/menus/MenuPivot.h&gt;</a>
 <a name="10"><span class="lineNum">      10 </span>            : #include &lt;cui/menus/MenuOddsBet.h&gt;</a>
-<a name="11"><span class="lineNum">      11 </span>            : #include &lt;cui/dialogs/DialogBetAmount.h&gt;</a>
-<a name="12"><span class="lineNum">      12 </span>            : #include &lt;cui/dialogs/DialogDeepRollHistory.h&gt;</a>
+<a name="11"><span class="lineNum">      11 </span>            : #include &lt;cui/menus/MenuProgressive.h&gt;</a>
+<a name="12"><span class="lineNum">      12 </span>            : #include &lt;cui/dialogs/DialogBetAmount.h&gt;</a>
 <a name="13"><span class="lineNum">      13 </span>            : #include &lt;cui/dialogs/DialogMessage.h&gt;</a>
 <a name="14"><span class="lineNum">      14 </span>            : #include &lt;cui/managers/CarrierBet.h&gt;</a>
 <a name="15"><span class="lineNum">      15 </span>            : #include &lt;cui/managers/OperationManager.h&gt;</a>
@@ -131,12 +131,12 @@
 <a name="69"><span class="lineNum">      69 </span>            : // 16 │ [1] Any 7/11          │</a>
 <a name="70"><span class="lineNum">      70 </span>            : // 17 │ [n] Horn Bet          │</a>
 <a name="71"><span class="lineNum">      71 </span>            : // 18 │ [w] World Bet         │</a>
-<a name="72"><span class="lineNum">      72 </span>            : // 19 │ [g] Bet Flags         │</a>
-<a name="73"><span class="lineNum">      73 </span>            : // 20 │ [q] QuickBets         │</a>
-<a name="74"><span class="lineNum">      74 </span>            : // 21 │ [x] Remove Bets       │</a>
-<a name="75"><span class="lineNum">      75 </span>            : // 22 │ [u] Undo Last         │</a>
-<a name="76"><span class="lineNum">      76 </span>            : // 23 │ [r] Roll Dice         │</a>
-<a name="77"><span class="lineNum">      77 </span>            : // 24 │ [R] Roll History      │</a>
+<a name="72"><span class="lineNum">      72 </span>            : // 19 │ [v] Progressive Bets  │</a>
+<a name="73"><span class="lineNum">      73 </span>            : // 20 │ [g] Bet Flags         │</a>
+<a name="74"><span class="lineNum">      74 </span>            : // 21 │ [q] QuickBets         │</a>
+<a name="75"><span class="lineNum">      75 </span>            : // 22 │ [x] Remove Bets       │</a>
+<a name="76"><span class="lineNum">      76 </span>            : // 23 │ [u] Undo Last         │</a>
+<a name="77"><span class="lineNum">      77 </span>            : // 24 │ [r] Roll Dice         │</a>
 <a name="78"><span class="lineNum">      78 </span>            : // 25 │ [. or esc] Back       │</a>
 <a name="79"><span class="lineNum">      79 </span>            : // 26 └───────────────────────┘</a>
 <a name="80"><span class="lineNum">      80 </span>            : //</a>
@@ -168,12 +168,12 @@
 <a name="106"><span class="lineNum">     106 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 16, 2, &quot;[1] Any 7/11&quot;);</span></a>
 <a name="107"><span class="lineNum">     107 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 17, 2, &quot;[n] Horn Bet&quot;);</span></a>
 <a name="108"><span class="lineNum">     108 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 18, 2, &quot;[w] World Bet&quot;);</span></a>
-<a name="109"><span class="lineNum">     109 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 19, 2, &quot;[g] Bet Flags&quot;);</span></a>
-<a name="110"><span class="lineNum">     110 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 20, 2, &quot;[q] QuickBets&quot;);</span></a>
-<a name="111"><span class="lineNum">     111 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 21, 2, &quot;[x] Remove Bets&quot;);</span></a>
-<a name="112"><span class="lineNum">     112 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 22, 2, &quot;[u] Undo Last&quot;);</span></a>
-<a name="113"><span class="lineNum">     113 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 23, 2, &quot;[r] Roll Dice&quot;);</span></a>
-<a name="114"><span class="lineNum">     114 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 24, 2, &quot;[R] Roll History&quot;);</span></a>
+<a name="109"><span class="lineNum">     109 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 19, 2, &quot;[v] Progressive Bets&quot;);</span></a>
+<a name="110"><span class="lineNum">     110 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 20, 2, &quot;[g] Bet Flags&quot;);</span></a>
+<a name="111"><span class="lineNum">     111 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 21, 2, &quot;[q] QuickBets&quot;);</span></a>
+<a name="112"><span class="lineNum">     112 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 22, 2, &quot;[x] Remove Bets&quot;);</span></a>
+<a name="113"><span class="lineNum">     113 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 23, 2, &quot;[u] Undo Last&quot;);</span></a>
+<a name="114"><span class="lineNum">     114 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 24, 2, &quot;[r] Roll Dice&quot;);</span></a>
 <a name="115"><span class="lineNum">     115 </span><span class="lineNoCov">          0 :     mvwaddstr(pWin_, 25, 2, &quot;[. or esc] Back&quot;);</span></a>
 <a name="116"><span class="lineNum">     116 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="117"><span class="lineNum">     117 </span>            : </a>
@@ -250,12 +250,12 @@
 <a name="188"><span class="lineNum">     188 </span><span class="lineNoCov">          0 :     case 'n': doBets(BetName::Horn);     break;</span></a>
 <a name="189"><span class="lineNum">     189 </span><span class="lineNoCov">          0 :     case 'w': doBets(BetName::World);    break;</span></a>
 <a name="190"><span class="lineNum">     190 </span><span class="lineNoCov">          0 :     case 'o': doOddsBets();              break;</span></a>
-<a name="191"><span class="lineNum">     191 </span><span class="lineNoCov">          0 :     case 'g': doBetFlags();              break;</span></a>
-<a name="192"><span class="lineNum">     192 </span><span class="lineNoCov">          0 :     case 'x': doRemoveBets();            break;</span></a>
-<a name="193"><span class="lineNum">     193 </span><span class="lineNoCov">          0 :     case 'u': doUndoLastBet();           break;</span></a>
-<a name="194"><span class="lineNum">     194 </span><span class="lineNoCov">          0 :     case 'q': doQuickBet();              break;</span></a>
-<a name="195"><span class="lineNum">     195 </span><span class="lineNoCov">          0 :     case 'r': doRollDice();              break;</span></a>
-<a name="196"><span class="lineNum">     196 </span><span class="lineNoCov">          0 :     case 'R': DialogDeepRollHistory::instance().show(); break;</span></a>
+<a name="191"><span class="lineNum">     191 </span><span class="lineNoCov">          0 :     case 'v': doProgressive();           break;</span></a>
+<a name="192"><span class="lineNum">     192 </span><span class="lineNoCov">          0 :     case 'g': doBetFlags();              break;</span></a>
+<a name="193"><span class="lineNum">     193 </span><span class="lineNoCov">          0 :     case 'x': doRemoveBets();            break;</span></a>
+<a name="194"><span class="lineNum">     194 </span><span class="lineNoCov">          0 :     case 'u': doUndoLastBet();           break;</span></a>
+<a name="195"><span class="lineNum">     195 </span><span class="lineNoCov">          0 :     case 'q': doQuickBet();              break;</span></a>
+<a name="196"><span class="lineNum">     196 </span><span class="lineNoCov">          0 :     case 'r': doRollDice();              break;</span></a>
 <a name="197"><span class="lineNum">     197 </span><span class="lineNoCov">          0 :     case '.':</span></a>
 <a name="198"><span class="lineNum">     198 </span><span class="lineNoCov">          0 :     case  27: back();                    break;</span></a>
 <a name="199"><span class="lineNum">     199 </span><span class="lineNoCov">          0 :     default : handled = false;           break;</span></a>
@@ -370,147 +370,155 @@
 <a name="308"><span class="lineNum">     308 </span>            : //----------------------------------------------------------------</a>
 <a name="309"><span class="lineNum">     309 </span>            : </a>
 <a name="310"><span class="lineNum">     310 </span>            : void</a>
-<a name="311"><span class="lineNum">     311 </span><span class="lineNoCov">          0 : MenuBetting::doBetFlags()</span></a>
+<a name="311"><span class="lineNum">     311 </span><span class="lineNoCov">          0 : MenuBetting::doProgressive()</span></a>
 <a name="312"><span class="lineNum">     312 </span>            : {</a>
-<a name="313"><span class="lineNum">     313 </span><span class="lineNoCov">          0 :     if (Ctrl::CrapsReaders::readFlagBets().empty())</span></a>
-<a name="314"><span class="lineNum">     314 </span>            :     {</a>
-<a name="315"><span class="lineNum">     315 </span><span class="lineNoCov">          0 :         DialogMessage::MessageText m;</span></a>
-<a name="316"><span class="lineNum">     316 </span><span class="lineNoCov">          0 :         m.label  = DialogMessage::MessageLabel::Info;</span></a>
-<a name="317"><span class="lineNum">     317 </span><span class="lineNoCov">          0 :         m.brief  = &quot;No Bets to Flag&quot;;</span></a>
-<a name="318"><span class="lineNum">     318 </span>            :         m.detail = &quot;You have no bets that can be turned off or on. &quot;</a>
-<a name="319"><span class="lineNum">     319 </span>            :                    &quot;Place, Buy, Lay and Hardway bets can, and so can the &quot;</a>
-<a name="320"><span class="lineNum">     320 </span><span class="lineNoCov">          0 :                    &quot;odds on a Pass Line, Don't Pass, Come or Don't Come bet.&quot;;</span></a>
-<a name="321"><span class="lineNum">     321 </span><span class="lineNoCov">          0 :         DialogMessage::instance().configure(m);</span></a>
-<a name="322"><span class="lineNum">     322 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;DialogMessage::instance());</span></a>
-<a name="323"><span class="lineNum">     323 </span><span class="lineNoCov">          0 :         return;</span></a>
-<a name="324"><span class="lineNum">     324 </span><span class="lineNoCov">          0 :     }</span></a>
-<a name="325"><span class="lineNum">     325 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuBetFlags::instance());</span></a>
-<a name="326"><span class="lineNum">     326 </span>            : }</a>
-<a name="327"><span class="lineNum">     327 </span>            : </a>
-<a name="328"><span class="lineNum">     328 </span>            : //----------------------------------------------------------------</a>
-<a name="329"><span class="lineNum">     329 </span>            : </a>
-<a name="330"><span class="lineNum">     330 </span>            : void</a>
-<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 : MenuBetting::doRemoveBets()</span></a>
-<a name="332"><span class="lineNum">     332 </span>            : {</a>
-<a name="333"><span class="lineNum">     333 </span><span class="lineNoCov">          0 :     OperationManager::instance().removeBets();</span></a>
-<a name="334"><span class="lineNum">     334 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="313"><span class="lineNum">     313 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuProgressive::instance());</span></a>
+<a name="314"><span class="lineNum">     314 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="315"><span class="lineNum">     315 </span>            : </a>
+<a name="316"><span class="lineNum">     316 </span>            : //----------------------------------------------------------------</a>
+<a name="317"><span class="lineNum">     317 </span>            : </a>
+<a name="318"><span class="lineNum">     318 </span>            : void</a>
+<a name="319"><span class="lineNum">     319 </span><span class="lineNoCov">          0 : MenuBetting::doBetFlags()</span></a>
+<a name="320"><span class="lineNum">     320 </span>            : {</a>
+<a name="321"><span class="lineNum">     321 </span><span class="lineNoCov">          0 :     if (Ctrl::CrapsReaders::readFlagBets().empty())</span></a>
+<a name="322"><span class="lineNum">     322 </span>            :     {</a>
+<a name="323"><span class="lineNum">     323 </span><span class="lineNoCov">          0 :         DialogMessage::MessageText m;</span></a>
+<a name="324"><span class="lineNum">     324 </span><span class="lineNoCov">          0 :         m.label  = DialogMessage::MessageLabel::Info;</span></a>
+<a name="325"><span class="lineNum">     325 </span><span class="lineNoCov">          0 :         m.brief  = &quot;No Bets to Flag&quot;;</span></a>
+<a name="326"><span class="lineNum">     326 </span>            :         m.detail = &quot;You have no bets that can be turned off or on. &quot;</a>
+<a name="327"><span class="lineNum">     327 </span>            :                    &quot;Place, Buy, Lay and Hardway bets can, and so can the &quot;</a>
+<a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 :                    &quot;odds on a Pass Line, Don't Pass, Come or Don't Come bet.&quot;;</span></a>
+<a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :         DialogMessage::instance().configure(m);</span></a>
+<a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;DialogMessage::instance());</span></a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 :         return;</span></a>
+<a name="332"><span class="lineNum">     332 </span><span class="lineNoCov">          0 :     }</span></a>
+<a name="333"><span class="lineNum">     333 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuBetFlags::instance());</span></a>
+<a name="334"><span class="lineNum">     334 </span>            : }</a>
 <a name="335"><span class="lineNum">     335 </span>            : </a>
 <a name="336"><span class="lineNum">     336 </span>            : //----------------------------------------------------------------</a>
 <a name="337"><span class="lineNum">     337 </span>            : </a>
 <a name="338"><span class="lineNum">     338 </span>            : void</a>
-<a name="339"><span class="lineNum">     339 </span><span class="lineNoCov">          0 : MenuBetting::doUndoLastBet()</span></a>
+<a name="339"><span class="lineNum">     339 </span><span class="lineNoCov">          0 : MenuBetting::doRemoveBets()</span></a>
 <a name="340"><span class="lineNum">     340 </span>            : {</a>
-<a name="341"><span class="lineNum">     341 </span><span class="lineNoCov">          0 :     OperationManager::instance().undoLastBet();</span></a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineNoCov">          0 :     OperationManager::instance().removeBets();</span></a>
 <a name="342"><span class="lineNum">     342 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="343"><span class="lineNum">     343 </span>            : </a>
 <a name="344"><span class="lineNum">     344 </span>            : //----------------------------------------------------------------</a>
 <a name="345"><span class="lineNum">     345 </span>            : </a>
 <a name="346"><span class="lineNum">     346 </span>            : void</a>
-<a name="347"><span class="lineNum">     347 </span><span class="lineNoCov">          0 : MenuBetting::doQuickBet()</span></a>
+<a name="347"><span class="lineNum">     347 </span><span class="lineNoCov">          0 : MenuBetting::doUndoLastBet()</span></a>
 <a name="348"><span class="lineNum">     348 </span>            : {</a>
-<a name="349"><span class="lineNum">     349 </span><span class="lineNoCov">          0 :     OperationManager::instance().applyQuickBets();</span></a>
+<a name="349"><span class="lineNum">     349 </span><span class="lineNoCov">          0 :     OperationManager::instance().undoLastBet();</span></a>
 <a name="350"><span class="lineNum">     350 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="351"><span class="lineNum">     351 </span>            : </a>
 <a name="352"><span class="lineNum">     352 </span>            : //----------------------------------------------------------------</a>
 <a name="353"><span class="lineNum">     353 </span>            : </a>
 <a name="354"><span class="lineNum">     354 </span>            : void</a>
-<a name="355"><span class="lineNum">     355 </span><span class="lineNoCov">          0 : MenuBetting::doRollDice()</span></a>
+<a name="355"><span class="lineNum">     355 </span><span class="lineNoCov">          0 : MenuBetting::doQuickBet()</span></a>
 <a name="356"><span class="lineNum">     356 </span>            : {</a>
-<a name="357"><span class="lineNum">     357 </span><span class="lineNoCov">          0 :     LOG_TRACE(&quot;MenuBetting::doRollDice()&quot;);</span></a>
-<a name="358"><span class="lineNum">     358 </span>            :     </a>
-<a name="359"><span class="lineNum">     359 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(this))</span></a>
-<a name="360"><span class="lineNum">     360 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().popSurface();</span></a>
-<a name="361"><span class="lineNum">     361 </span><span class="lineNoCov">          0 :     CuiSender::instance().reqRollDice();</span></a>
-<a name="362"><span class="lineNum">     362 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="363"><span class="lineNum">     363 </span>            : </a>
-<a name="364"><span class="lineNum">     364 </span>            : //----------------------------------------------------------------</a>
-<a name="365"><span class="lineNum">     365 </span>            : </a>
-<a name="366"><span class="lineNum">     366 </span>            : void</a>
-<a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 : MenuBetting::activateDialogBetAmount()</span></a>
-<a name="368"><span class="lineNum">     368 </span>            : {</a>
-<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;DialogBetAmount::instance());</span></a>
+<a name="357"><span class="lineNum">     357 </span><span class="lineNoCov">          0 :     OperationManager::instance().applyQuickBets();</span></a>
+<a name="358"><span class="lineNum">     358 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="359"><span class="lineNum">     359 </span>            : </a>
+<a name="360"><span class="lineNum">     360 </span>            : //----------------------------------------------------------------</a>
+<a name="361"><span class="lineNum">     361 </span>            : </a>
+<a name="362"><span class="lineNum">     362 </span>            : void</a>
+<a name="363"><span class="lineNum">     363 </span><span class="lineNoCov">          0 : MenuBetting::doRollDice()</span></a>
+<a name="364"><span class="lineNum">     364 </span>            : {</a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineNoCov">          0 :     LOG_TRACE(&quot;MenuBetting::doRollDice()&quot;);</span></a>
+<a name="366"><span class="lineNum">     366 </span>            :     </a>
+<a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(this))</span></a>
+<a name="368"><span class="lineNum">     368 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().popSurface();</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineNoCov">          0 :     CuiSender::instance().reqRollDice();</span></a>
 <a name="370"><span class="lineNum">     370 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="371"><span class="lineNum">     371 </span>            : </a>
 <a name="372"><span class="lineNum">     372 </span>            : //----------------------------------------------------------------</a>
 <a name="373"><span class="lineNum">     373 </span>            : </a>
 <a name="374"><span class="lineNum">     374 </span>            : void</a>
-<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 : MenuBetting::activateMenuPivot()</span></a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 : MenuBetting::activateDialogBetAmount()</span></a>
 <a name="376"><span class="lineNum">     376 </span>            : {</a>
-<a name="377"><span class="lineNum">     377 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuPivot::instance());</span></a>
+<a name="377"><span class="lineNum">     377 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;DialogBetAmount::instance());</span></a>
 <a name="378"><span class="lineNum">     378 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="379"><span class="lineNum">     379 </span>            : </a>
 <a name="380"><span class="lineNum">     380 </span>            : //----------------------------------------------------------------</a>
 <a name="381"><span class="lineNum">     381 </span>            : </a>
 <a name="382"><span class="lineNum">     382 </span>            : void</a>
-<a name="383"><span class="lineNum">     383 </span><span class="lineNoCov">          0 : MenuBetting::activateMenuOddsBet()</span></a>
+<a name="383"><span class="lineNum">     383 </span><span class="lineNoCov">          0 : MenuBetting::activateMenuPivot()</span></a>
 <a name="384"><span class="lineNum">     384 </span>            : {</a>
-<a name="385"><span class="lineNum">     385 </span><span class="lineNoCov">          0 :     if (hasQualifyingOddsBets())</span></a>
-<a name="386"><span class="lineNum">     386 </span>            :     {</a>
-<a name="387"><span class="lineNum">     387 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;MenuOddsBet::instance());</span></a>
-<a name="388"><span class="lineNum">     388 </span>            :     }</a>
-<a name="389"><span class="lineNum">     389 </span>            :     else</a>
-<a name="390"><span class="lineNum">     390 </span>            :     {</a>
-<a name="391"><span class="lineNum">     391 </span><span class="lineNoCov">          0 :         DialogMessage::MessageText m;</span></a>
-<a name="392"><span class="lineNum">     392 </span><span class="lineNoCov">          0 :         m.label = DialogMessage::MessageLabel::Info;</span></a>
-<a name="393"><span class="lineNum">     393 </span><span class="lineNoCov">          0 :         m.brief = &quot;Odds Bet: You have no qualifying odds capable bets&quot;;</span></a>
-<a name="394"><span class="lineNum">     394 </span>            :         m.detail = &quot;Only Pass, DontPass, Come and &quot;</a>
-<a name="395"><span class="lineNum">     395 </span><span class="lineNoCov">          0 :                    &quot;DontCome bets can have odds&quot;;</span></a>
-<a name="396"><span class="lineNum">     396 </span><span class="lineNoCov">          0 :         DialogMessage::instance().configure(m);</span></a>
-<a name="397"><span class="lineNum">     397 </span>            :         </a>
-<a name="398"><span class="lineNum">     398 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;DialogMessage::instance());</span></a>
-<a name="399"><span class="lineNum">     399 </span><span class="lineNoCov">          0 :     }</span></a>
-<a name="400"><span class="lineNum">     400 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="401"><span class="lineNum">     401 </span>            : </a>
-<a name="402"><span class="lineNum">     402 </span>            : //----------------------------------------------------------------</a>
-<a name="403"><span class="lineNum">     403 </span>            : </a>
-<a name="404"><span class="lineNum">     404 </span>            : bool</a>
-<a name="405"><span class="lineNum">     405 </span><span class="lineNoCov">          0 : MenuBetting::hasQualifyingOddsBets() const</span></a>
-<a name="406"><span class="lineNum">     406 </span>            : {</a>
-<a name="407"><span class="lineNum">     407 </span><span class="lineNoCov">          0 :     Gen::ErrorPass  ep;</span></a>
-<a name="408"><span class="lineNum">     408 </span><span class="lineNoCov">          0 :     Craps::PlayerId pid;</span></a>
+<a name="385"><span class="lineNum">     385 </span><span class="lineNoCov">          0 :     SurfaceManager::instance().pushSurface(&amp;MenuPivot::instance());</span></a>
+<a name="386"><span class="lineNum">     386 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="387"><span class="lineNum">     387 </span>            : </a>
+<a name="388"><span class="lineNum">     388 </span>            : //----------------------------------------------------------------</a>
+<a name="389"><span class="lineNum">     389 </span>            : </a>
+<a name="390"><span class="lineNum">     390 </span>            : void</a>
+<a name="391"><span class="lineNum">     391 </span><span class="lineNoCov">          0 : MenuBetting::activateMenuOddsBet()</span></a>
+<a name="392"><span class="lineNum">     392 </span>            : {</a>
+<a name="393"><span class="lineNum">     393 </span><span class="lineNoCov">          0 :     if (hasQualifyingOddsBets())</span></a>
+<a name="394"><span class="lineNum">     394 </span>            :     {</a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;MenuOddsBet::instance());</span></a>
+<a name="396"><span class="lineNum">     396 </span>            :     }</a>
+<a name="397"><span class="lineNum">     397 </span>            :     else</a>
+<a name="398"><span class="lineNum">     398 </span>            :     {</a>
+<a name="399"><span class="lineNum">     399 </span><span class="lineNoCov">          0 :         DialogMessage::MessageText m;</span></a>
+<a name="400"><span class="lineNum">     400 </span><span class="lineNoCov">          0 :         m.label = DialogMessage::MessageLabel::Info;</span></a>
+<a name="401"><span class="lineNum">     401 </span><span class="lineNoCov">          0 :         m.brief = &quot;Odds Bet: You have no qualifying odds capable bets&quot;;</span></a>
+<a name="402"><span class="lineNum">     402 </span>            :         m.detail = &quot;Only Pass, DontPass, Come and &quot;</a>
+<a name="403"><span class="lineNum">     403 </span><span class="lineNoCov">          0 :                    &quot;DontCome bets can have odds&quot;;</span></a>
+<a name="404"><span class="lineNum">     404 </span><span class="lineNoCov">          0 :         DialogMessage::instance().configure(m);</span></a>
+<a name="405"><span class="lineNum">     405 </span>            :         </a>
+<a name="406"><span class="lineNum">     406 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().pushSurface(&amp;DialogMessage::instance());</span></a>
+<a name="407"><span class="lineNum">     407 </span><span class="lineNoCov">          0 :     }</span></a>
+<a name="408"><span class="lineNum">     408 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="409"><span class="lineNum">     409 </span>            : </a>
-<a name="410"><span class="lineNum">     410 </span><span class="lineNoCov">          0 :     auto rc = Ctrl::CrapsReaders::getUserPlayer(pid, ep);</span></a>
-<a name="411"><span class="lineNum">     411 </span><span class="lineNoCov">          0 :     assert(rc == Gen::ReturnCode::Success);</span></a>
-<a name="412"><span class="lineNum">     412 </span>            : </a>
-<a name="413"><span class="lineNum">     413 </span>            :     bool haveBets;</a>
-<a name="414"><span class="lineNum">     414 </span><span class="lineNoCov">          0 :     rc = Ctrl::CrapsReaders::readPlayerHaveAnyOddsCapableBet(</span></a>
-<a name="415"><span class="lineNum">     415 </span>            :         pid, haveBets, ep); </a>
-<a name="416"><span class="lineNum">     416 </span><span class="lineNoCov">          0 :     assert(rc == Gen::ReturnCode::Success);</span></a>
-<a name="417"><span class="lineNum">     417 </span><span class="lineNoCov">          0 :     return haveBets;</span></a>
-<a name="418"><span class="lineNum">     418 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="419"><span class="lineNum">     419 </span>            : </a>
-<a name="420"><span class="lineNum">     420 </span>            : //----------------------------------------------------------------</a>
-<a name="421"><span class="lineNum">     421 </span>            : //</a>
-<a name="422"><span class="lineNum">     422 </span>            : // MenuBetting::back() has unique behavior due to being</a>
-<a name="423"><span class="lineNum">     423 </span>            : // invisible or not.</a>
-<a name="424"><span class="lineNum">     424 </span>            : // </a>
-<a name="425"><span class="lineNum">     425 </span>            : // When MenuBetting is the active surface:</a>
-<a name="426"><span class="lineNum">     426 </span>            : //     back() means make the menu invisible</a>
-<a name="427"><span class="lineNum">     427 </span>            : //     MenuBetting is popped off the surface stack</a>
-<a name="428"><span class="lineNum">     428 </span>            : //     Thereby MenuBetting is invisible to the user</a>
-<a name="429"><span class="lineNum">     429 </span>            : //     ScreenCrapsTable keyHandler() takes over</a>
-<a name="430"><span class="lineNum">     430 </span>            : //     ScreenCrapsTable keys are passed to MenuBetting anyway</a>
-<a name="431"><span class="lineNum">     431 </span>            : //     No need to setOperationResult(), as there is no unwinding</a>
-<a name="432"><span class="lineNum">     432 </span>            : //     No need to set shouldSkip(), as there is no undwinding</a>
-<a name="433"><span class="lineNum">     433 </span>            : //    </a>
-<a name="434"><span class="lineNum">     434 </span>            : // When MenuBetting is not the active surface:</a>
-<a name="435"><span class="lineNum">     435 </span>            : //     back() takes no action</a>
-<a name="436"><span class="lineNum">     436 </span>            : //     ScreenCrapsTable is already the visible surface</a>
-<a name="437"><span class="lineNum">     437 </span>            : //     No need to setOperationResult() as there is no unwinding</a>
-<a name="438"><span class="lineNum">     438 </span>            : //     No need to set shouldSkip() as there is no unwinding</a>
-<a name="439"><span class="lineNum">     439 </span>            : //    </a>
-<a name="440"><span class="lineNum">     440 </span>            : void</a>
-<a name="441"><span class="lineNum">     441 </span><span class="lineNoCov">          0 : MenuBetting::back()</span></a>
-<a name="442"><span class="lineNum">     442 </span>            : {</a>
-<a name="443"><span class="lineNum">     443 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(this))</span></a>
-<a name="444"><span class="lineNum">     444 </span>            :     {</a>
-<a name="445"><span class="lineNum">     445 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().popSurface();  // Become invisible</span></a>
-<a name="446"><span class="lineNum">     446 </span>            :     }</a>
-<a name="447"><span class="lineNum">     447 </span>            : </a>
-<a name="448"><span class="lineNum">     448 </span>            :     // Else ignore key, nothing to do. ScreenCrapsTable is visible</a>
-<a name="449"><span class="lineNum">     449 </span><span class="lineNoCov">          0 : }</span></a>
-<a name="450"><span class="lineNum">     450 </span>            : </a>
-<a name="451"><span class="lineNum">     451 </span>            : //----------------------------------------------------------------</a>
+<a name="410"><span class="lineNum">     410 </span>            : //----------------------------------------------------------------</a>
+<a name="411"><span class="lineNum">     411 </span>            : </a>
+<a name="412"><span class="lineNum">     412 </span>            : bool</a>
+<a name="413"><span class="lineNum">     413 </span><span class="lineNoCov">          0 : MenuBetting::hasQualifyingOddsBets() const</span></a>
+<a name="414"><span class="lineNum">     414 </span>            : {</a>
+<a name="415"><span class="lineNum">     415 </span><span class="lineNoCov">          0 :     Gen::ErrorPass  ep;</span></a>
+<a name="416"><span class="lineNum">     416 </span><span class="lineNoCov">          0 :     Craps::PlayerId pid;</span></a>
+<a name="417"><span class="lineNum">     417 </span>            : </a>
+<a name="418"><span class="lineNum">     418 </span><span class="lineNoCov">          0 :     auto rc = Ctrl::CrapsReaders::getUserPlayer(pid, ep);</span></a>
+<a name="419"><span class="lineNum">     419 </span><span class="lineNoCov">          0 :     assert(rc == Gen::ReturnCode::Success);</span></a>
+<a name="420"><span class="lineNum">     420 </span>            : </a>
+<a name="421"><span class="lineNum">     421 </span>            :     bool haveBets;</a>
+<a name="422"><span class="lineNum">     422 </span><span class="lineNoCov">          0 :     rc = Ctrl::CrapsReaders::readPlayerHaveAnyOddsCapableBet(</span></a>
+<a name="423"><span class="lineNum">     423 </span>            :         pid, haveBets, ep); </a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineNoCov">          0 :     assert(rc == Gen::ReturnCode::Success);</span></a>
+<a name="425"><span class="lineNum">     425 </span><span class="lineNoCov">          0 :     return haveBets;</span></a>
+<a name="426"><span class="lineNum">     426 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="427"><span class="lineNum">     427 </span>            : </a>
+<a name="428"><span class="lineNum">     428 </span>            : //----------------------------------------------------------------</a>
+<a name="429"><span class="lineNum">     429 </span>            : //</a>
+<a name="430"><span class="lineNum">     430 </span>            : // MenuBetting::back() has unique behavior due to being</a>
+<a name="431"><span class="lineNum">     431 </span>            : // invisible or not.</a>
+<a name="432"><span class="lineNum">     432 </span>            : // </a>
+<a name="433"><span class="lineNum">     433 </span>            : // When MenuBetting is the active surface:</a>
+<a name="434"><span class="lineNum">     434 </span>            : //     back() means make the menu invisible</a>
+<a name="435"><span class="lineNum">     435 </span>            : //     MenuBetting is popped off the surface stack</a>
+<a name="436"><span class="lineNum">     436 </span>            : //     Thereby MenuBetting is invisible to the user</a>
+<a name="437"><span class="lineNum">     437 </span>            : //     ScreenCrapsTable keyHandler() takes over</a>
+<a name="438"><span class="lineNum">     438 </span>            : //     ScreenCrapsTable keys are passed to MenuBetting anyway</a>
+<a name="439"><span class="lineNum">     439 </span>            : //     No need to setOperationResult(), as there is no unwinding</a>
+<a name="440"><span class="lineNum">     440 </span>            : //     No need to set shouldSkip(), as there is no undwinding</a>
+<a name="441"><span class="lineNum">     441 </span>            : //    </a>
+<a name="442"><span class="lineNum">     442 </span>            : // When MenuBetting is not the active surface:</a>
+<a name="443"><span class="lineNum">     443 </span>            : //     back() takes no action</a>
+<a name="444"><span class="lineNum">     444 </span>            : //     ScreenCrapsTable is already the visible surface</a>
+<a name="445"><span class="lineNum">     445 </span>            : //     No need to setOperationResult() as there is no unwinding</a>
+<a name="446"><span class="lineNum">     446 </span>            : //     No need to set shouldSkip() as there is no unwinding</a>
+<a name="447"><span class="lineNum">     447 </span>            : //    </a>
+<a name="448"><span class="lineNum">     448 </span>            : void</a>
+<a name="449"><span class="lineNum">     449 </span><span class="lineNoCov">          0 : MenuBetting::back()</span></a>
+<a name="450"><span class="lineNum">     450 </span>            : {</a>
+<a name="451"><span class="lineNum">     451 </span><span class="lineNoCov">          0 :     if (SurfaceManager::instance().isActiveSurface(this))</span></a>
+<a name="452"><span class="lineNum">     452 </span>            :     {</a>
+<a name="453"><span class="lineNum">     453 </span><span class="lineNoCov">          0 :         SurfaceManager::instance().popSurface();  // Become invisible</span></a>
+<a name="454"><span class="lineNum">     454 </span>            :     }</a>
+<a name="455"><span class="lineNum">     455 </span>            : </a>
+<a name="456"><span class="lineNum">     456 </span>            :     // Else ignore key, nothing to do. ScreenCrapsTable is visible</a>
+<a name="457"><span class="lineNum">     457 </span><span class="lineNoCov">          0 : }</span></a>
+<a name="458"><span class="lineNum">     458 </span>            : </a>
+<a name="459"><span class="lineNum">     459 </span>            : //----------------------------------------------------------------</a>
 </pre>
       </td>
     </tr>

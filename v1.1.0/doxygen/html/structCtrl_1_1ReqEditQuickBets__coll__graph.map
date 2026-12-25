@@ -1,0 +1,7 @@
+<map id="Ctrl::ReqEditQuickBets" name="Ctrl::ReqEditQuickBets">
+<area shape="rect" id="Node000001" title="Change the player&#39;s QuickBets." alt="" coords="56,101,225,127"/>
+<area shape="rect" id="Node000002" href="$structCtrl_1_1GameEvent.html" title="Base class for all Events." alt="" coords="5,5,135,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,40,134,100,130,103,85,43"/>
+<area shape="rect" id="Node000003" href="$structCtrl_1_1BetSpec.html" title="One bet to place: a spot and an amount." alt="" coords="159,5,266,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="197,43,152,103,147,99,193,40"/>
+</map>

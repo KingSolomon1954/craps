@@ -1,0 +1,3 @@
+bit
+maskOf call:[bit] noreturn:[bit]
+collection call:[maskOf]
