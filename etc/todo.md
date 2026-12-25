@@ -16,6 +16,7 @@
 
 ## Done
 
+(Done) Update Readme.md to show new progressive bet area\
 (Done) Release build uses BLD_DESCRIBE for code coverage build\
 (Done) Buddies Arthur and Paige deliver with sit-outs\
 (Done) Added Buddy Automation sit-outs\
