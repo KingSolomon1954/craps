@@ -105,6 +105,11 @@ endif()
 # and tags afterwards, so at build time the tag does not exist yet. It
 # sets BLD_RELEASE_BUILD and the version file is the string.
 #
+# Not every stage of a release gets BLD_RELEASE_BUILD (the debug tree and
+# the coverage build do not). So the same is concluded from the files: when
+# the "version" file differs from the last release tag, a release is in
+# progress and the version file is the string.
+#
 if (DEFINED ENV{BLD_RELEASE_BUILD})
     set(BLD_DESCRIBE "${VERSION_TRIPLET}")
 elseif ("${bldDescribeRaw}" MATCHES
@@ -113,7 +118,15 @@ elseif ("${bldDescribeRaw}" MATCHES
     set(bldAhead  "${CMAKE_MATCH_3}")
     set(bldHash   "${CMAKE_MATCH_4}")
     set(bldDirty  "${CMAKE_MATCH_5}")
-    if (bldAhead EQUAL 0 AND "${bldDirty}" STREQUAL "")
+    if (NOT "${bldTag}" STREQUAL "${VERSION_TRIPLET}")
+        # The "version" file is not the last release tag. Only a release
+        # in progress does that, because it bumps "version" before it
+        # builds and tags afterwards. Every stage of the release then
+        # shows the new version, not the old tag plus a commit count,
+        # also the stages that do not get BLD_RELEASE_BUILD (the debug
+        # tree, the coverage build).
+        set(BLD_DESCRIBE "${VERSION_TRIPLET}")
+    elseif (bldAhead EQUAL 0 AND "${bldDirty}" STREQUAL "")
         set(BLD_DESCRIBE "${bldTag}")
     else()
         set(BLD_DESCRIBE "${bldTag}+${bldAhead}.g${bldHash}")

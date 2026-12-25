@@ -77,6 +77,8 @@ A version string without `+` identifies a release. It is the "version" in
   `version` before it builds, and creates the tag afterwards, so at build time
   the tag does not exist. The pipeline sets `RELEASE_BUILD=1` and the binary
   shows exactly the contents of `version`.
+  The build also concludes this by itself when `version` differs from the last
+  release tag, so the debug and coverage stages of a release agree with it.
 * **The containers need no git.** `tools/scripts/git-build-info.bash` runs on
   the host and passes the epoch, date, branch, commit and `git describe` to the
   container as `BLD_GIT_*` environment variables, which the CMake file prefers
