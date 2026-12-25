@@ -11,6 +11,8 @@ the Unreleased text as its notes and leaves this file alone.
 
 ## Unreleased
 
+## 1.1.0 (2026-12-25)
+
 ### Added
 - Progressive bets: thirteen small bets that pay more as a streak builds,
   the Runs and the Ratchets. Place them from the Betting menu, watch them in
