@@ -81,7 +81,6 @@ $(_STA_RESULTS_FILE): _create-sta_dirs
 	    --template=gcc --xml \
 	    --suppressions-list=/work/$(_STA_SUPPRESS_FILE) \
 	    --cppcheck-build-dir=/work/$(_D_STA_FILES) \
-            -i $(D_SRC)/main/src/snippets \
 	    --output-file=/work/$(_STA_RESULTS_FILE) \
 	    -i snippets \
 	    $(addprefix /work/,$(_D_SRCS))

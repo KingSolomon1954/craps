@@ -20,13 +20,13 @@ WORKDIR := /work/craps/_build/debug
 
 define STARTING_FOLDER
 	if [ "$$(basename $$(pwd))" = "snippets" ]; then \
-	    cd ../../../..; \
+	    cd ../..; \
 	elif [ "$$(basename $$(pwd))" = "craps" ]; then \
 	    : ; \
 	else \
 	    echo "Execute from either snippets or craps folder"; \
 	    echo "From snippets: make <target>"; \
-	    echo "From craps: make -f src/main/src/Makefile <target>"; \
+	    echo "From craps: make -f src/snippets/Makefile <target>"; \
 	    echo "From anywhere: make -C <path/to/snippets> <target>  "; \
 	    exit; \
 	fi; \
@@ -101,7 +101,7 @@ run-ncurses-animation:  # Execute on container
 
 run-ncurses-animation-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
-	    _build/debug/bin/ncurses-animation-color
+	_build/debug/bin/ncurses-animation
 
 run-ncurses-animation-color:  # Execute on container
 	podman exec -it -w $(WORKDIR) \

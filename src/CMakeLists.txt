@@ -48,5 +48,6 @@ add_subdirectory(lib-gui)
 add_subdirectory(lib-gui/utest)
 add_subdirectory(main)
 add_subdirectory(main/utest)
+add_subdirectory(snippets)
 
 # -----------------------------------------------------------------
