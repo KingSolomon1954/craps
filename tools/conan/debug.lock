@@ -1,18 +1,13 @@
 {
     "version": "0.5",
     "requires": [
-        "zeus_expected/1.1.1#641df8474299738f988ba202e4bc0f2d%1713934104.572",
-        "yaml-cpp/0.8.0#720ad361689101a838b2c703a49e9c26%1698652271.741",
+        "yaml-cpp/0.9.0#237a808ce73af0e5f32ba2834ae2baf0%1773328004.122",
         "rang/3.2#59ed4601f856325fb467bbec56183016%1679252415.349",
         "fmt/12.2.1#f6d8f38599598cc17bcce0f19b697e63%1795437675.241",
-        "doctest/2.4.11#a4211dfc329a16ba9f280f9574025659%1681601797.282",
-        "cxxopts/3.2.0#8026d4f53938b476b36288e5d006bcfb%1707978559.524"
+        "doctest/2.5.3#b0a0c973efb7a80ba9774cd13e2dfdc8%1787292423.026",
+        "cxxopts/3.3.1#047ef7b8ae49e0d48a1450f4522dc041%1748330656.693"
     ],
-    "build_requires": [
-        "pkgconf/2.0.3#f996677e96e61e6552d85e83756c328b%1696606182.229",
-        "ninja/1.12.1#fd583651bf0c6a901943495d49878803%1724079877.609",
-        "meson/1.2.2#21b73818ba96d9eea465b310b5bbc993%1726730120.212"
-    ],
+    "build_requires": [],
     "python_requires": [],
     "config_requires": []
 }

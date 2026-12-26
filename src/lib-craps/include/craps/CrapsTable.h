@@ -25,7 +25,7 @@
 #include <gen/ReturnCode.h>
 #include <gen/Timepoint.h>
 #include <yaml-cpp/yaml.h>
-#include <zeus/expected.hpp>
+#include <expected>
 #include <array>
 #include <list>
 #include <optional>
@@ -52,10 +52,10 @@ public:
     /// @name Modifiers
     /// @{
     // Players
-    zeus::expected<void, Gen::ErrorPass> addPlayer   (Player& player);
-    zeus::expected<void, Gen::ErrorPass> removePlayer(Player& player);
-    zeus::expected<void, Gen::ErrorPass> replacePlayer(Player& leaving,
-                                                       Player& joining);
+    std::expected<void, Gen::ErrorPass> addPlayer   (Player& player);
+    std::expected<void, Gen::ErrorPass> removePlayer(Player& player);
+    std::expected<void, Gen::ErrorPass> replacePlayer(Player& leaving,
+                                                      Player& joining);
     void setShooter(Player& pPlayer);
 
     // Bets

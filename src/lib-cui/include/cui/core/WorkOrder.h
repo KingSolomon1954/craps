@@ -8,6 +8,7 @@
 
 #include <controller/core/GameEvents.h>
 #include <ncurses.h>
+#include <variant>
 
 namespace Cui {
 

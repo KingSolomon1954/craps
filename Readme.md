@@ -67,7 +67,7 @@ thousands of rolls, and for anyone who likes the sound of the dice.
 
 **Under the Hood**
 - A terminal interface built with ncurses (a graphical interface is planned)
-- Written in C++20, with unit tests and documentation built with the code
+- Written in C++23, with unit tests and documentation built with the code
 
 ## Screen Shot - One Player View
 <p align="center">

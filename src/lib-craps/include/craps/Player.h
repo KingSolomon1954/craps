@@ -17,7 +17,7 @@
 #include <gen/ErrorPass.h>
 #include <gen/MoneyUtils.h>
 #include <yaml-cpp/yaml.h>
-#include <zeus/expected.hpp>
+#include <expected>
 #include <string>
 #include <memory>
 #include <list>
@@ -65,22 +65,22 @@ public:
 
     /// @name Modifiers
     /// @{
-    zeus::expected<BetPlaced, Gen::ErrorPass> makeOrChangeBet(
+    std::expected<BetPlaced, Gen::ErrorPass> makeOrChangeBet(
         BetName betName, Gen::Money contractAmount, unsigned pivot);
-    zeus::expected<void, Gen::ErrorPass> joinTable(CrapsTable& table);
-    zeus::expected<void, Gen::ErrorPass> leaveTable();
-    zeus::expected<void, Gen::ErrorPass> setContractAmount(
+    std::expected<void, Gen::ErrorPass> joinTable(CrapsTable& table);
+    std::expected<void, Gen::ErrorPass> leaveTable();
+    std::expected<void, Gen::ErrorPass> setContractAmount(
         BetPtr pBet, Gen::Money newAmount);
-    zeus::expected<void, Gen::ErrorPass> setOddsAmount(
+    std::expected<void, Gen::ErrorPass> setOddsAmount(
         BetPtr pBet, Gen::Money oddsAmount);
-    zeus::expected<void, Gen::ErrorPass> removeBet(const BetId& betId);
+    std::expected<void, Gen::ErrorPass> removeBet(const BetId& betId);
 
     /// Progressive bets. Kept apart from the ordinary bets: they are not
     /// BetNames, not in getBets(), and not in getNumBetsOnTable() or
     /// getAmountOnTable(). See ProgressiveBets.
-    zeus::expected<unsigned, Gen::ErrorPass> makeProgressiveBet(
+    std::expected<unsigned, Gen::ErrorPass> makeProgressiveBet(
         ProgressiveKind kind, unsigned number, Gen::Money wager);
-    zeus::expected<ProgressiveOutcome, Gen::ErrorPass> removeProgressiveBet(
+    std::expected<ProgressiveOutcome, Gen::ErrorPass> removeProgressiveBet(
         unsigned id);
     /// For CrapsTable: gives the roll to every progressive bet and pays
     /// the player. Returns the bets that ended so the table can settle with
@@ -168,7 +168,7 @@ private:
     static constexpr unsigned RefillAmount_               = 20000;
 
 private:
-    zeus::expected<BetPtr, Gen::ErrorPass> makeBet(
+    std::expected<BetPtr, Gen::ErrorPass> makeBet(
         BetName betName, Gen::Money contractAmount, unsigned pivot);
     BetPtr makeShared(BetName betName,
                       Gen::Money contractAmount,
@@ -187,7 +187,7 @@ private:
     void sendEventPlayerBetsChanged()                     const;
     void sendProgressiveMessage(const Ctrl::GameMessage& message) const;
     void sendProgressiveResolved(const ProgressiveOutcome& o) const;
-    zeus::expected<unsigned, Gen::ErrorPass> changeProgressiveBet(
+    std::expected<unsigned, Gen::ErrorPass> changeProgressiveBet(
         unsigned id, Gen::Money newWager);
     void recordProgressiveStats(const ProgressiveOutcome& outcome,
                                 bool duringRoll);
@@ -217,7 +217,7 @@ private:
 public:
     // Always makes a new bet, never changes one. Production code uses
     // makeOrChangeBet() so that a player has one bet per spot.
-    zeus::expected<BetPtr, Gen::ErrorPass> testMakeBet(
+    std::expected<BetPtr, Gen::ErrorPass> testMakeBet(
         BetName betName, Gen::Money contractAmount, unsigned pivot)
     { return makeBet(betName, contractAmount, pivot); }
 #endif

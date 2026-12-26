@@ -176,13 +176,13 @@ CrapsTable::publishSnapshot() const
 
 //----------------------------------------------------------------
 
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 CrapsTable::addPlayer(Player& player)
 {
     Gen::ErrorPass ep;
     if (fifMaxPlayers(ep) || fifHavePlayer(player, ep))
     {
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
     
     players_.push_back(&player);
@@ -217,7 +217,7 @@ behavior then first remove player's bets with force
     Success, otherwise fail and ep holds the reason.
     Fails only if player is not joined to the table.
 */
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 CrapsTable::removePlayer(Player& player)
 {
     if (!havePlayer(&player))
@@ -227,7 +227,7 @@ CrapsTable::removePlayer(Player& player)
         Gen::ErrorPass ep;
         EP_SET(ep, En::NotFoundError, Et::ProcessingError,
                Es::Indeterminate, diag);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     // If the shooter is leaving, the dice go to the next player at the
@@ -286,7 +286,7 @@ must be at the table and the joining player must not be.
 @return
     Success, otherwise fail and ep has the reason.
 */
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 CrapsTable::replacePlayer(Player& leaving, Player& joining)
 {
     Gen::ErrorPass ep;
@@ -295,11 +295,11 @@ CrapsTable::replacePlayer(Player& leaving, Player& joining)
         EP_SET(ep, En::NotFoundError, Et::ProcessingError,
                Es::Indeterminate, "Unable to replace player: " +
                leaving.getName() + ". Player is not at this table.");
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
     if (fifHavePlayer(joining, ep))   // Includes replacing a player with himself
     {
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     const auto   seat       = std::distance(
@@ -327,7 +327,7 @@ CrapsTable::replacePlayer(Player& leaving, Player& joining)
         {
             pCurrentShooter_ = &leaving;
         }
-        return zeus::unexpected<Gen::ErrorPass>(std::move(result).error());
+        return std::unexpected<Gen::ErrorPass>(std::move(result).error());
     }
 
     // joinTable() adds at the end. Move him into the vacated seat.
