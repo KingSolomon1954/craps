@@ -39,13 +39,6 @@ target_link_libraries(gen
     PUBLIC fmt::fmt
 )
 
-target_compile_definitions(gen
-    PRIVATE $<$<CONFIG:Debug>:
-    POCO_LOG_DEBUG=1
-    _DEBUG=1
-    >
-)
-
 include(buildinfodefs)
   
 # -----------------------------------------------------------------

@@ -17,11 +17,4 @@ target_link_libraries(gui
     PUBLIC controller
 )
 
-target_compile_definitions(gui
-    PRIVATE $<$<CONFIG:Debug>:
-    POCO_LOG_DEBUG=1
-    _DEBUG=1
-    >
-)
-
 # -----------------------------------------------------------------

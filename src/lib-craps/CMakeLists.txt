@@ -45,11 +45,4 @@ target_link_libraries(craps
     PUBLIC zeus::expected
 )
 
-target_compile_definitions(craps
-    PRIVATE $<$<CONFIG:Debug>:
-    POCO_LOG_DEBUG=1
-    _DEBUG=1
-    >
-)
-
 # --------------------------------------------------------

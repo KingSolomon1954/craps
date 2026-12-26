@@ -59,11 +59,4 @@ target_link_libraries(controller
     PRIVATE yaml-cpp::yaml-cpp
 )
 
-target_compile_definitions(controller
-    PRIVATE $<$<CONFIG:Debug>:
-    POCO_LOG_DEBUG=1
-    _DEBUG=1
-    >
-)
-
 # -----------------------------------------------------------------
