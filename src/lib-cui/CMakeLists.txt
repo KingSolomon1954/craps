@@ -81,11 +81,4 @@ target_link_libraries(cui
     PUBLIC gen controller curses_dep
 )
 
-target_compile_definitions(cui
-    PRIVATE $<$<CONFIG:Debug>:
-    POCO_LOG_DEBUG=1
-    _DEBUG=1
-    >
-)
-
 # -----------------------------------------------------------------

@@ -6,13 +6,9 @@
 
 ### Need unit test ConfigManagerTest
 
-### Want DialogBetAmount to show whether off-on-comeout
-
 ### Unit Tests for the Operations Helpers.
 
 ### Design Doc has unfinished sections at the end
-
-### Update screen shots in Readme, show Progressive Bet box
 
 ## Done
 
