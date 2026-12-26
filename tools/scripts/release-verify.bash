@@ -120,7 +120,7 @@ if [[ $nFail -eq 0 ]]; then pass "layout is as specified, nothing unexpected"; f
 
 echo "4. The binary is static"
 BIN=$R/bin/royalcraps
-if file "$BIN" | grep -q "statically linked"; then pass "file: statically linked"
+if file "$BIN" | grep -Eq "statically linked|static-pie linked"; then pass "file: statically linked"
 else fail "file does not say statically linked: $(file "$BIN")"; fi
 if command -v readelf > /dev/null; then
     if readelf -lW "$BIN" | grep -q INTERP; then fail "has a program interpreter"
@@ -132,7 +132,7 @@ else
 fi
 if command -v ldd > /dev/null; then
     lddOut=$(ldd "$BIN" 2>&1 || true)   # ldd exits 1 for a static file
-    if grep -qi "not a dynamic executable" <<< "$lddOut"; then pass "ldd: not a dynamic executable"
+    if grep -Eqi "not a dynamic executable|statically linked" <<< "$lddOut"; then pass "ldd: not a dynamic executable"
     else fail "ldd does not call it static: $(head -2 <<< "$lddOut")"; fi
 fi
 

@@ -15,6 +15,7 @@ ifndef D_CNTRS
 endif
 
 include $(D_MAK)/container-tech.mak
+include $(D_MAK)/container-names-gcc16.mak
 include $(D_MAK)/container-names-gcc14.mak
 include $(D_MAK)/container-names-gcc11.mak
 include $(D_MAK)/container-names-alpine-static.mak
@@ -22,6 +23,19 @@ include $(D_MAK)/container-names-sphinx.mak
 include $(D_MAK)/container-registry.mak
 
 _D_CNTR_FILES := $(D_CNTRS)/spec-files
+
+cntr-build-gcc16-tools:
+	# Building gcc16 tools container
+	$(CNTR_TECH) build -t $(CNTR_GCC_16_TOOLS_PATH) \
+	    -f $(_D_CNTR_FILES)/dockerfile-gcc16-tools .
+
+cntr-push-gcc16-tools: login-$(CNTR_GCC_16_TOOLS_REPO)
+	# Pushing gcc16 tools container
+	$(CNTR_TECH) push $(CNTR_GCC_16_TOOLS_PATH)
+
+cntr-pull-gcc16-tools: login-$(CNTR_GCC_16_TOOLS_REPO)
+	# Pulling gcc16 tools container
+	$(CNTR_TECH) pull $(CNTR_GCC_16_TOOLS_PATH)
 
 cntr-build-gcc14-tools:
 	# Building gcc14 tools container
@@ -101,6 +115,9 @@ cntr-pull-sphinx-tools: login-$(CNTR_SPHINX_TOOLS_REPO)
 # ------------ Help Section ------------
 
 HELP_TXT += "\n\
+cntr-build-gcc16-tools,  Creates $(CNTR_GCC_16_TOOLS_NAME) image\n\
+cntr-push-gcc16-tools,   Pushes  $(CNTR_GCC_16_TOOLS_NAME) to $(CNTR_GCC_16_TOOLS_REPO)\n\
+cntr-pull-gcc16-tools,   Pulls   $(CNTR_GCC_16_TOOLS_NAME) from $(CNTR_GCC_16_TOOLS_REPO)\n\
 cntr-build-gcc14-tools,  Creates $(CNTR_GCC_14_TOOLS_NAME) image\n\
 cntr-push-gcc14-tools,   Pushes  $(CNTR_GCC_14_TOOLS_NAME) to $(CNTR_GCC_14_TOOLS_REPO)\n\
 cntr-pull-gcc14-tools,   Pulls   $(CNTR_GCC_14_TOOLS_NAME) from $(CNTR_GCC_14_TOOLS_REPO)\n\

@@ -1,4 +1,6 @@
-FROM docker.io/library/gcc
+# The previous build container, kept as a fallback. The published image is
+# tagged 14.2.0 but holds GCC 14.1.0, which is what is pinned here.
+FROM docker.io/library/gcc:14.1.0
 
 RUN apt update && apt install -y \
         cmake \

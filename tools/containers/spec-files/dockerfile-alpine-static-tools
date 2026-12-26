@@ -20,7 +20,7 @@
 #
 # ---------------------------------------------------------------------
 
-FROM docker.io/library/alpine:3.21
+FROM docker.io/library/alpine:3.24
 
 # Toolchain and the utilities the release steps use. Alpine's default
 # tar is BusyBox's, which lacks --sort and friends, so GNU tar and
@@ -52,18 +52,17 @@ RUN apk add --no-cache \
 # Conan, same version as the day to day container. Alpine's Python is
 # externally managed, so use a virtual environment.
 RUN python3 -m venv /opt/conan-venv \
- && /opt/conan-venv/bin/pip install --no-cache-dir conan==2.4.0 \
+ && /opt/conan-venv/bin/pip install --no-cache-dir conan==2.36.0 \
  && ln -s /opt/conan-venv/bin/conan /usr/local/bin/conan
 
 # A fixed, world writable Conan home so any user id can use the cache.
 ENV CONAN_HOME=/opt/conan-home
 RUN mkdir -p ${CONAN_HOME} && conan profile detect --force
 
-# Use the same remote as the day to day build (see
-# tools/conan/registry-conancenter.properties). Conan 2.4.0's built-in
-# "conancenter" remote points at the old, frozen center.conan.io, which
-# does not have recent recipe revisions. Replace it, so there is one
-# source and it matches the lock files.
+# Use the same remote name as the day to day build (see
+# tools/conan/registry-conancenter.properties). Conan's built-in
+# "conancenter" remote has the same URL, and Conan refuses two remotes
+# with one URL, so replace it.
 RUN conan remote remove conancenter \
  && conan remote add conancenter2 https://center2.conan.io
 
@@ -72,6 +71,10 @@ RUN conan remote remove conancenter \
 # slip in as a download. Once baked, the remotes are disabled: if a later
 # build needs a package that is not in the cache, it fails loudly and
 # does not quietly download the wrong one.
+#
+# "find" is used rather than "chmod -R", which fails here under older
+# podman releases (such as 3.4.4 on Ubuntu 22.04). Their sandbox refuses
+# the fchmodat2 system call that GNU chmod -R and GNU tar -x now use.
 COPY conanfile.py prod.lock /tmp/conan-bake/
 RUN cd /tmp/conan-bake \
  && conan install conanfile.py \
@@ -80,7 +83,7 @@ RUN cd /tmp/conan-bake \
         --build="*" \
  && conan remote disable "*" \
  && rm -rf /tmp/conan-bake \
- && chmod -R a+rwX ${CONAN_HOME}
+ && find ${CONAN_HOME} ! -type l -exec chmod a+rwX {} +
 
 # The project's CMake finds the system ncurses with find_package(Curses),
 # see tools/cmake/curses.cmake, just as the Debian based gcc container

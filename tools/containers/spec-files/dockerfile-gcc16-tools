@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------
+#
+# Day to day build container: GCC 16 on Debian 13 (trixie).
+#
+# Build it with:  make cntr-build-gcc16-tools
+#
+# Versions are pinned so that a rebuild gives the same tools. When
+# changing the GCC version here, change CNTR_GCC_16_TOOLS_VER in
+# tools/submakes/container-names-gcc16.mak to match. Keep the Conan
+# version the same as in dockerfile-alpine-static-tools.
+#
+# ---------------------------------------------------------------------
+
+FROM docker.io/library/gcc:16.2.0-trixie
+
+ARG CONAN_VER=2.36.0
+
+RUN apt-get update && apt-get install -y \
+        cmake \
+        gdb \
+        gdbserver \
+        valgrind \
+        lcov \
+        python3-venv \
+ && rm -rf /var/lib/apt/lists/*
+
+# Debian's Python is externally managed, so use a virtual environment.
+RUN python3 -m venv /opt/conan-venv \
+ && /opt/conan-venv/bin/pip install --no-cache-dir conan==${CONAN_VER} \
+ && ln -s /opt/conan-venv/bin/conan /usr/local/bin/conan
+
+# The project adds its own remote, conancenter2, from
+# tools/conan/registry-conancenter.properties. Conan's built-in
+# "conancenter" now has the same URL, and Conan refuses two remotes
+# with one URL.
+RUN conan remote remove conancenter

@@ -14,8 +14,8 @@
 # Invocation looks something like this:
 #
 #   docker run --volume="$HOME/proj/:/work" --workdir=/work \
-#              --detach -it --name docker.io/kingsolomon/gcc14-tools \
-#              gcc14-tools
+#              --detach -it --name docker.io/kingsolomon/gcc16-tools \
+#              gcc16-tools
 #
 # Using this mount strategy, you can use the same already
 # running build container to build in different repos.
@@ -23,9 +23,9 @@
 # To more easily work with this mount strategy,
 # developers should define aliases similar to the following:
 #
-#   alias bt='docker exec -w /work/$(basename $(pwd))              gcc14-tools'
-#   alias bd='docker exec -w /work/$(basename $(pwd))/_build/debug gcc14-tools'
-#   alias bp='docker exec -w /work/$(basename $(pwd))/_build/prod  gcc14-tools'
+#   alias bt='docker exec -w /work/$(basename $(pwd))              gcc16-tools'
+#   alias bd='docker exec -w /work/$(basename $(pwd))/_build/debug gcc16-tools'
+#   alias bp='docker exec -w /work/$(basename $(pwd))/_build/prod  gcc16-tools'
 #
 # ---------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ CNTR_USER=$2
 CNTR_REGISTRY=$3
 
 # The full URL of the container image (including the image tag)
-# e.g., docker.io/KingSolomon/cpp-bootstrap/gcc14-tools:14.2.0
+# e.g., docker.io/KingSolomon/cpp-bootstrap/gcc16-tools:16.2.0
 CNTR_PATH=$4
 
 # The name to use when creating container. The script assumes the caller

@@ -42,7 +42,7 @@ endef
 run-royalcraps:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 -e TERM=$$TERM \
-	    gcc14-tools bin/royalcraps \
+	    gcc16-tools bin/royalcraps \
 	    --sys-config-dir /work/craps/assets/ \
 	    --usr-config-dir /work/craps/_run/local/share/royalcraps \
 	    --usr-data-dir   /work/craps/_run/local/share/royalcraps \
@@ -59,10 +59,10 @@ run-royalcraps-local:  # Execute on local host
 	    --debug --trace
 
 run-royalcraps-as-if-fresh-install:  # Execute on container
-	podman exec -w $(WORKDIR) gcc14-tools rm -rf /tmp/rc
+	podman exec -w $(WORKDIR) gcc16-tools rm -rf /tmp/rc
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 -e TERM=$$TERM \
-	    gcc14-tools bin/royalcraps \
+	    gcc16-tools bin/royalcraps \
 	    --sys-config-dir /work/craps/assets/ \
 	    --usr-config-dir /tmp/rc/cfg \
 	    --usr-data-dir   /tmp/rc/data \
@@ -88,7 +88,7 @@ run-royalcraps-local-as-if-fresh-install:  # Execute on local host
 run-ncurses-snippet:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
-	    gcc14-tools bin/ncurses-snippet
+	    gcc16-tools bin/ncurses-snippet
 
 run-ncurses-snippet-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
@@ -97,7 +97,7 @@ run-ncurses-snippet-local:  # Execute on local host
 run-ncurses-animation:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
-	    gcc14-tools bin/ncurses-animation
+	    gcc16-tools bin/ncurses-animation
 
 run-ncurses-animation-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
@@ -106,7 +106,7 @@ run-ncurses-animation-local:  # Execute on local host
 run-ncurses-animation-color:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
-	    gcc14-tools bin/ncurses-animation-color
+	    gcc16-tools bin/ncurses-animation-color
 
 run-ncurses-animation-color-local: # Execute on local host
 	@$(STARTING_FOLDER) \
@@ -115,7 +115,7 @@ run-ncurses-animation-color-local: # Execute on local host
 run-ncurses-dynamic-menu:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
-	    gcc14-tools bin/ncurses-dynamic-menu
+	    gcc16-tools bin/ncurses-dynamic-menu
 
 run-ncurses-dynamic-menu-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
@@ -124,7 +124,7 @@ run-ncurses-dynamic-menu-local:  # Execute on local host
 run-ncurses-too-small-resize:  # Execute on container
 	podman exec -it -w $(WORKDIR) \
 	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
-	    gcc14-tools bin/ncurses-too-small-resize
+	    gcc16-tools bin/ncurses-too-small-resize
 
 run-ncurses-too-small-resize-local:  # Execute on local host
 	@$(STARTING_FOLDER) \

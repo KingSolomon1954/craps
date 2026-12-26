@@ -298,7 +298,7 @@ system it runs on except the Linux kernel.
   digest the registry serves; that line is recorded as
   `CNTR_ALPINE_STATIC_TOOLS_DIGEST` in the names file. From then on
   `release-build-static` and `cntr-pull-alpine-static-tools` use the image by
-  digest. The Alpine base tag is fixed (`3.21`). The image is rebuilt,
+  digest. The Alpine base tag is fixed (`3.24`). The image is rebuilt,
   re-pushed and re-pinned only when the Dockerfile, conanfile or lock changes.
   The package on `ghcr.io` is public.
 * **Architecture.** x86_64 only.
@@ -326,8 +326,9 @@ tarball is unpacked into a temporary directory outside it. Steps:
    nothing else is in the tarball, everything is owned by 0/0, the notices are
    not empty, and the packaged Readme links to this version's docs and not to
    `latest/`.
-4. Static: `file` says "statically linked", `readelf` shows no interpreter and
-   no `NEEDED` entries, and `ldd` says "not a dynamic executable".
+4. Static: `file` says "statically linked" or "static-pie linked", `readelf`
+   shows no interpreter and no `NEEDED` entries, and `ldd` says "not a dynamic
+   executable" or "statically linked".
 5. Version: `bin/royalcraps --version` prints `Royal Craps vX.Y.Z`, where
    `X.Y.Z` is `EXPECT_VERSION` (the pipeline sets it from `version`) or else the
    tarball's own `version` file, and the file name carries the same version.
