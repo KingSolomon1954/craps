@@ -28,6 +28,10 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_definitions(DEBUG)
 endif()  
 
+# Off unless asked for, so the static console release needs no GUI
+# libraries. The day to day "make" turns it on, see tools/submakes/cpp.mak
+option(BUILD_GUI "Build the parts that need the GUI libraries (SFML)" OFF)
+
 set(PROJECT_TOP ${PROJECT_SOURCE_DIR}/..)
 
 list(APPEND CMAKE_MODULE_PATH

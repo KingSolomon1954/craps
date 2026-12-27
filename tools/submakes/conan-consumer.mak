@@ -39,8 +39,22 @@ include $(D_MAK)/conan-registry.mak
 #
 _CONAN_CFG_DIR        := $(D_CONAN)
 _CONAN_PY_FILE        := $(_CONAN_CFG_DIR)/conanfile.py
-_CONAN_LOCKFILE_PROD  := $(_CONAN_CFG_DIR)/prod.lock
-_CONAN_LOCKFILE_DEBUG := $(_CONAN_CFG_DIR)/debug.lock
+_CONAN_LOCKFILE_CUI_PROD  := $(_CONAN_CFG_DIR)/prod.lock
+_CONAN_LOCKFILE_CUI_DEBUG := $(_CONAN_CFG_DIR)/debug.lock
+_CONAN_LOCKFILE_GUI_PROD  := $(_CONAN_CFG_DIR)/gui-prod.lock
+_CONAN_LOCKFILE_GUI_DEBUG := $(_CONAN_CFG_DIR)/gui-debug.lock
+
+# GUI is set in cpp.mak
+ifeq "$(GUI)" "1"
+    _CONAN_LOCKFILE_PROD  := $(_CONAN_LOCKFILE_GUI_PROD)
+    _CONAN_LOCKFILE_DEBUG := $(_CONAN_LOCKFILE_GUI_DEBUG)
+    _CONAN_GUI_ARG        := --options="&:gui=True"
+else
+    _CONAN_LOCKFILE_PROD  := $(_CONAN_LOCKFILE_CUI_PROD)
+    _CONAN_LOCKFILE_DEBUG := $(_CONAN_LOCKFILE_CUI_DEBUG)
+    _CONAN_GUI_ARG        :=
+endif
+
 _CONAN_INST_PROD      := $(D_BLD_PROD)/generators
 _CONAN_INST_DEBUG     := $(D_BLD_DEBUG)/generators
 
@@ -97,6 +111,7 @@ $(CONAN_INSTALL_DONE_DEBUG) $(CONAN_INSTALL_DONE_PROD): \
 	$(CPP_BLD_CNTR_EXEC) conan install \
 	    --settings=build_type=$(_ARG_BLD_TYPE) \
 	    --lockfile=$(_ARG_LOCKFILE) \
+	    $(_CONAN_GUI_ARG) \
             --build=missing \
 	    $(_CONAN_PY_FILE)
 	@touch $@
@@ -115,20 +130,44 @@ endif
 
 conan-lock-both: conan-lock-prod conan-lock-debug
 
-conan-lock-prod: _ARG_LOCKFILE := $(_CONAN_LOCKFILE_PROD)
-conan-lock-prod: _ARG_BLD_TYPE := Release
+conan-lock-prod: _ARG_LOCKFILE     := $(_CONAN_LOCKFILE_CUI_PROD)
+conan-lock-prod: _ARG_LOCKFILE_GUI := $(_CONAN_LOCKFILE_GUI_PROD)
 conan-lock-prod: _conan-lock1
 
-conan-lock-debug: _ARG_LOCKFILE := $(_CONAN_LOCKFILE_DEBUG)
-conan-lock-debug: _ARG_BLD_TYPE := Debug
+conan-lock-debug: _ARG_LOCKFILE     := $(_CONAN_LOCKFILE_CUI_DEBUG)
+conan-lock-debug: _ARG_LOCKFILE_GUI := $(_CONAN_LOCKFILE_GUI_DEBUG)
 conan-lock-debug: _conan-lock2
+
+# Updates only the lock files with the GUI libraries. The libraries both
+# editions use stay as they are in the console lock files.
+conan-lock-gui: _conan-lock-gui1 _conan-lock-gui2
+
+_conan-lock-gui1: _ARG_LOCKFILE     := $(_CONAN_LOCKFILE_CUI_PROD)
+_conan-lock-gui1: _ARG_LOCKFILE_GUI := $(_CONAN_LOCKFILE_GUI_PROD)
+_conan-lock-gui2: _ARG_LOCKFILE     := $(_CONAN_LOCKFILE_CUI_DEBUG)
+_conan-lock-gui2: _ARG_LOCKFILE_GUI := $(_CONAN_LOCKFILE_GUI_DEBUG)
+
+define _CONAN_LOCK_GUI
+	@echo "(conan) Creating Conan lockfile: $(_ARG_LOCKFILE_GUI)"
+	$(CPP_BLD_CNTR_EXEC) conan lock create $(_CONAN_PY_FILE) \
+	    --settings=build_type=Release \
+	    --options="&:gui=True" \
+	    --lockfile=$(_ARG_LOCKFILE) \
+	    --lockfile-partial \
+	    --lockfile-out=$(_ARG_LOCKFILE_GUI)
+endef
+
+_conan-lock-gui1 _conan-lock-gui2:
+	$(_CONAN_LOCK_GUI)
 
 _conan-lock1 _conan-lock2:
 	@echo "(conan) Creating Conan lockfile: $(_ARG_LOCKFILE)"
 	$(CPP_BLD_CNTR_EXEC) conan lock create $(_CONAN_PY_FILE) \
 	    --settings=build_type=Release \
 	    --lockfile-out=$(_ARG_LOCKFILE)
+	$(_CONAN_LOCK_GUI)
 
+.PHONY: conan-lock-gui _conan-lock-gui1 _conan-lock-gui2
 .PHONY: conan-lock conan-lock-both \
         conan-lock-prod conan-lock-debug \
        _conan-lock1 _conan-lock2
@@ -148,6 +187,7 @@ conan-lock,              Create/update lockfile (default) in $(_CONAN_CFG_DIR)\n
 conan-lock-prod,         Create/update prod lockfile in $(_CONAN_CFG_DIR)\n\
 conan-lock-debug,        Create/update debug lockfile in $(_CONAN_CFG_DIR)\n\
 conan-lock-both,         Create/update prod and debug lockfile in $(_CONAN_CFG_DIR)\n\
+conan-lock-gui,          Update only the lockfiles with the GUI libraries\n\
 "
 
 endif

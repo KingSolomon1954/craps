@@ -29,18 +29,37 @@ D_BLD_PROD  := $(D_BLD)/prod
 CONAN_INSTALL_DONE_PROD  := $(D_BLD_PROD)/generators/.init-done
 CONAN_INSTALL_DONE_DEBUG := $(D_BLD_DEBUG)/generators/.init-done
 
+# -------- GUI Section --------
+
+# The GUI and its libraries (SFML) are part of the day to day build. Use
+# GUI=0 to build only the console edition, as the static release does.
+# Changing this in an existing build tree needs a clean first, e.g.:
+#
+#     make clean-debug
+#     make debug GUI=0
+#
+GUI ?= 1
+
+ifeq "$(GUI)" "1"
+    CMAKE_GUI_ARG := -DBUILD_GUI=ON
+else
+    CMAKE_GUI_ARG := -DBUILD_GUI=OFF
+endif
+
 # -------- CMake Section --------
 
 $(D_BLD_PROD)/Makefile: $(CONAN_INSTALL_DONE_PROD)
 	$(CPP_BLD_CNTR_EXEC) cmake $(D_SRC) \
 	    -B $(D_BLD_PROD) \
 	    -DCMAKE_BUILD_TYPE=Release \
+	    $(CMAKE_GUI_ARG) \
 	    -DCMAKE_TOOLCHAIN_FILE=generators/conan_toolchain.cmake
 
 $(D_BLD_DEBUG)/Makefile: $(CONAN_INSTALL_DONE_DEBUG)
 	$(CPP_BLD_CNTR_EXEC) cmake $(D_SRC) \
 	    -B $(D_BLD_DEBUG) \
 	    -DCMAKE_BUILD_TYPE=Debug \
+	    $(CMAKE_GUI_ARG) \
 	    -DCMAKE_TOOLCHAIN_FILE=generators/conan_toolchain.cmake
 
 # Directly invoke cmake's Makefile in prod build folder
