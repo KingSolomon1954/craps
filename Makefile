@@ -18,6 +18,24 @@
 #
 # The default make is a debug build.
 #
+# The GUI and its libraries (SFML) are built along with the console
+# edition. To choose for a single invocation:
+#
+#     make GUI=0          (console only)
+#     make GUI=1          (console and GUI)
+#     make prod GUI=0
+#     make both GUI=1
+#
+# To change the default for later invocations (kept in _build):
+#
+#     make set-cui        (same as GUI=0 from now on)
+#     make set-gui        (same as GUI=1 from now on)
+#     make set-prod       (plain "make" builds prod)
+#     make set-debug      (plain "make" builds debug)
+#     make show-default-build
+#
+# Changing between them sets up the build tree again. No clean is needed.
+#
 # To supply your own args to CMake do something like this:
 #
 #     make CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Debug"

@@ -19,6 +19,8 @@ make docs               # Sphinx and Doxygen, into _build/site
 make help               # all targets
 ```
 
+`make` builds the GUI libraries too (SFML, optional). `GUI=0` leaves them out for one invocation; `make set-cui` / `set-gui` change the default. The static release never uses them.
+
 `PROCS=1` gives a sequential compile. `NO_BLD_CNTR=1` runs the tools directly instead of in the container.
 
 ### Running tests
