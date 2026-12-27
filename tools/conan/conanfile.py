@@ -9,6 +9,16 @@ class AppRecipe(ConanFile):
     settings = "os", "compiler", "build_type", "arch"
     generators = "CMakeToolchain", "CMakeDeps"
 
+    # The GUI libraries are off by default. The static release build of the
+    # console edition does not ask for them and must not need them.
+    # Each setting has its own lock files: {debug,prod}.lock without the
+    # GUI, gui-{debug,prod}.lock with it.
+    options = {"gui": [True, False]}
+    default_options = {
+        "gui": False,
+        "sfml/*:network": False,
+    }
+
     def layout(self):
         self.folders.root = "../.."
         if self.settings.build_type == "Debug":
@@ -24,6 +34,8 @@ class AppRecipe(ConanFile):
         self.requires("rang/3.2")
         self.requires("yaml-cpp/[~0.9.0]")
         self.requires("doctest/[~2.5.3]")
+        if self.options.gui:
+            self.requires("sfml/3.0.2")
         
     def configure(self):
         pass

@@ -129,3 +129,8 @@ run-ncurses-too-small-resize:  # Execute on container
 run-ncurses-too-small-resize-local:  # Execute on local host
 	@$(STARTING_FOLDER) \
 	_build/debug/bin/ncurses-too-small-resize
+
+run-sfml-window:  # Execute on container, needs a desktop
+	podman exec -it -w $(WORKDIR) \
+	    -e DISPLAY=$$DISPLAY \
+	    gcc16-tools bin/sfml-window

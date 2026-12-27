@@ -10,8 +10,13 @@
 
 ### Design Doc has unfinished sections at the end
 
+### Put the compiled SFML in the podman image later
+
 ## Done
 
+(Done) Add set-gui, set-cui to simplify top level makes\
+(Done) GUI snippet program builds, runs on lapttop\
+(Done) Added SFML 3 to gcc16-tools container, programs builds ok\
 (Done) Upgrade to C++23 and GCC 16.2 plus other tools, new containers\
 (Done) Update sphinx container to latest version\
 (Done) Move snippets folder out of main/src/snippets\

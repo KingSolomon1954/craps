@@ -62,6 +62,20 @@ target_link_libraries(ncurses-too-small-resize
 
 #------------------
 
+if(BUILD_GUI)
+    find_package(SFML REQUIRED CONFIG)
+
+    add_executable(sfml-window
+        gui/sfml-window.cpp
+    )
+
+    target_link_libraries(sfml-window
+        PRIVATE SFML::Graphics
+    )
+endif()
+
+#------------------
+
 # add_executable(dialog-amount-entry
 #     cui/dialog-amount-entry.cpp
 # )

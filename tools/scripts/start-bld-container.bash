@@ -125,6 +125,25 @@ startFreshBuildContainer()
         local CNTR_ARGS="--security-opt=seccomp=unconfined"
     fi
 
+    # Let GUI programs in the container open windows on the desktop, and
+    # use the graphics card. Skipped where these don't exist, such as on a
+    # CI machine. A container started before this was added has to be
+    # removed and started again to get it.
+    local CNTR_GUI_ARGS=
+    if [[ -d /tmp/.X11-unix ]]; then
+        CNTR_GUI_ARGS="--volume=/tmp/.X11-unix:/tmp/.X11-unix"
+        if [[ -r /dev/dri/renderD128 ]]; then
+            CNTR_GUI_ARGS+=" --device=/dev/dri"
+        fi
+    fi
+
+    # The Conan setup and the compiled libraries live in the container, but
+    # the files that mark them as done are in _build. A new container has
+    # neither, so clear the marks and let make do those steps again.
+    rm -f _build/conan-profile-setup-done \
+          _build/conan-registry-setup-done \
+          _build/{debug,prod}/generators/.init-done
+
     echo "Starting ${CNTR_NAME}"
 
     # Start the container
@@ -138,6 +157,7 @@ startFreshBuildContainer()
         --no-healthcheck \
         ${CNTR_PORT_FLAGS} \
         ${CNTR_ARGS} \
+        ${CNTR_GUI_ARGS} \
         --name ${CNTR_NAME} ${CNTR_PATH}
 
     # Since build containers tend to use the HOME directory for configs

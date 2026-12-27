@@ -9,6 +9,10 @@
 # tools/submakes/container-names-gcc16.mak to match. Keep the Conan
 # version the same as in dockerfile-alpine-static-tools.
 #
+# The number after the dash in CNTR_GCC_16_TOOLS_VER counts changes to
+# this file for the same GCC. Raise it for any change, so that branches
+# still using the previous image are not affected.
+#
 # ---------------------------------------------------------------------
 
 FROM docker.io/library/gcc:16.2.0-trixie
@@ -34,3 +38,36 @@ RUN python3 -m venv /opt/conan-venv \
 # "conancenter" now has the same URL, and Conan refuses two remotes
 # with one URL.
 RUN conan remote remove conancenter
+
+# For the GUI. SFML itself comes from Conan, but its recipe expects the X11,
+# OpenGL and udev development packages to be on the system. The first list is
+# the one in the Conan "xorg/system" recipe, which checks for every one of
+# them. The second is what a window needs at run time: the OpenGL drivers,
+# and a virtual display (xvfb) for running without a screen.
+#
+# On a slow connection the package index can fail to download, which apt
+# only warns about, and then every package is "not found". So retry, and
+# treat it as an error. This layer is last so that changing it does not
+# redo the ones above.
+RUN printf 'Acquire::Retries "10";\nAcquire::http::Timeout "60";\n' \
+        > /etc/apt/apt.conf.d/80-retries \
+ && apt-get update --error-on=any \
+ && apt-get install -y --no-install-recommends \
+        libgl-dev libudev-dev uuid-dev \
+        libfontenc-dev libice-dev libsm-dev \
+        libx11-dev libx11-xcb-dev libxau-dev libxaw7-dev \
+        libxcomposite-dev libxcursor-dev libxdamage-dev libxdmcp-dev \
+        libxext-dev libxfixes-dev libxi-dev libxinerama-dev \
+        libxkbfile-dev libxmu-dev libxmuu-dev libxpm-dev libxrandr-dev \
+        libxrender-dev libxres-dev libxss-dev libxt-dev libxtst-dev \
+        libxv-dev libxxf86vm-dev \
+        libxcb-composite0-dev libxcb-cursor-dev libxcb-dri2-0-dev \
+        libxcb-dri3-dev libxcb-ewmh-dev libxcb-glx0-dev \
+        libxcb-icccm4-dev libxcb-image0-dev libxcb-keysyms1-dev \
+        libxcb-present-dev libxcb-randr0-dev libxcb-render-util0-dev \
+        libxcb-render0-dev libxcb-res0-dev libxcb-shape0-dev \
+        libxcb-sync-dev libxcb-util-dev libxcb-xfixes0-dev \
+        libxcb-xinerama0-dev libxcb-xkb-dev \
+ && apt-get install -y --no-install-recommends \
+        libgl1-mesa-dri libglx-mesa0 xauth xvfb \
+ && rm -rf /var/lib/apt/lists/*
