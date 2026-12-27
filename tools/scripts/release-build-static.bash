@@ -65,9 +65,11 @@ $CNTR_TECH run --rm \
     "$IMAGE" bash -euo pipefail -c '
 
     echo "== Copying source"
+    # Unpacked with BusyBox tar. GNU tar uses a system call (fchmodat2)
+    # that the sandbox of older podman releases refuses.
     mkdir -p /work/royalcraps
     tar -C /src --exclude=./_build --exclude=./.git -cf - . \
-        | tar -C /work/royalcraps -xf -
+        | busybox tar -C /work/royalcraps -xf -
     cd /work/royalcraps
 
     echo "== Conan install (libraries come from the image cache)"
@@ -93,8 +95,13 @@ $CNTR_TECH run --rm \
 
     echo "== Is it static?"
     file "$BIN"
-    if ! file "$BIN" | grep -q "statically linked"; then
+    if ! file "$BIN" | grep -Eq "statically linked|static-pie linked"; then
         echo "FAIL: $BIN is not statically linked"
+        exit 1
+    fi
+    if readelf -lW "$BIN" | grep -q INTERP ||
+       readelf -dW "$BIN" 2> /dev/null | grep -q NEEDED; then
+        echo "FAIL: $BIN needs a program interpreter or shared libraries"
         exit 1
     fi
 

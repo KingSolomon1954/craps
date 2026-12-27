@@ -11,6 +11,10 @@ the Unreleased text as its notes and leaves this file alone.
 
 ## Unreleased
 
+### Changed
+- Updated the compiler and libraries the game is built with. No change to
+  how it plays.
+
 ## 1.1.0 (2026-12-25)
 
 ### Added

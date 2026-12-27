@@ -12,7 +12,7 @@
 
 ![](docs/src/images/pub/logo1-256x256.png)
 
-RoyalCraps is a Craps game for Linux written in C++20. This is the
+RoyalCraps is a Craps game for Linux written in C++23. This is the
 developer's reference to its C++ API. The design document, user guide and
 build instructions are in the Sphinx documentation published alongside it.
 

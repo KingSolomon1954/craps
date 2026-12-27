@@ -18,7 +18,8 @@ EOF
 
 # Grab percentage from lcov coverage report
 value=$(grep -oP -e '(?<=class="headerCovTableEntryLo">).*?(?=%</td>)|(?<=class="headerCovTableEntryMed">).*?(?=%</td>)' ${codeCoverageReport} | head -n 1)
-value=${value%% }   # trim trailing spaces
+value=${value%%&nbsp;*}   # lcov 2 puts "&nbsp;" before the percent sign
+value=${value%% }         # trim trailing spaces
 
 # Put value in the yaml file
 sed -e "s/placeholder/${value}/g" -i ${badgeFile}

@@ -173,16 +173,16 @@ private:
 
 There are two basic ways to use ErrorPass:
 
-1. Value-based - using std::expected (or zeus::expected)
+1. Value-based - using std::expected
 
 2. Call-chain - using in/out function parameter
 
 Value-based ErrorPassing
 ------------------------
 
-Error passing combined with `zeus::expected` provides a type-safe,
+Error passing combined with `std::expected` provides a type-safe,
 value-based error handling scheme. Instead of throwing exceptions or using
-primitive return status codes, functions return a `zeus::expected<T, ErrorPass>`.
+primitive return status codes, functions return a `std::expected<T, ErrorPass>`.
 
 If a function succeeds, it contains its value of type `T`. If it fails, it
 carries an `ErrorPass` payload containing metadata about the failure and
@@ -241,7 +241,7 @@ Example Usage:
 @code
 using Gen::ErrorPass;
 
-zeus::expected<int, ErrorPass> Socket::write(char *pData, int len)
+std::expected<int, ErrorPass> Socket::write(char *pData, int len)
 {
     if (write(sockFd_, pData, len) < 0)
     {
@@ -250,7 +250,7 @@ zeus::expected<int, ErrorPass> Socket::write(char *pData, int len)
             ErrorPass::ErrorType::CommunicationsError,
             ErrorPass::Severity::Critical,
             "Failed socket write: " + std::string(strerror(errno)));
-        return zeus::unexpected(ep);
+        return std::unexpected(ep);
     }
     return len;
 }
@@ -261,7 +261,7 @@ if (!result)
 {
     auto ep = result.error();
     EP_TRACE(ep); // Automatically appends caller information to stackTrace vector
-    return zeus::unexpected(std::move(ep));
+    return std::unexpected(std::move(ep));
 }
 @endcode
 

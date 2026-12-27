@@ -2,7 +2,7 @@
 elements. Nothing in it knows about craps, and no other project library is
 below it. Every other library (``lib-craps``, ``lib-controller``,
 ``lib-cui``) may use it. It depends only on the third party libraries for
-console color (``rang``), YAML, ``zeus::expected`` and ``fmt``.
+console color (``rang``), YAML (``yaml-cpp``) and ``fmt``.
 
 How the game uses these elements is in :ref:`Architecture`. This section
 describes the elements themselves, as CRC cards, so that they can be used in

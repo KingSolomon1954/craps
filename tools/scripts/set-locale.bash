@@ -11,4 +11,4 @@ export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
 # This works too
-# podman exec -it -w /work/$(basename $(pwd))/_build/debug -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 gcc14-tools bin/ncurses-animation
+# podman exec -it -w /work/$(basename $(pwd))/_build/debug -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 gcc16-tools bin/ncurses-animation

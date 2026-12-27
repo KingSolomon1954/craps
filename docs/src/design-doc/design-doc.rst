@@ -65,7 +65,7 @@ The important design goals and constraints are these.
   :ref:`Persistence and Configuration`.
 * **Testable in pieces.** The engine and the Controller run without a screen,
   and unit tests play whole rolls and whole sessions.
-* **Single process, built for Linux.** The language is C++20 and the
+* **Single process, built for Linux.** The language is C++23 and the
   console interface uses ncurses.
 * **Documentation built with the code,** so that it stays true to it.
 

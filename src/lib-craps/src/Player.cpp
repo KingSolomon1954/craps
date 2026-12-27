@@ -155,7 +155,7 @@ Player::beginNewSession()
 
 //----------------------------------------------------------------
 
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 Player::joinTable(CrapsTable& table)
 {
     auto result = table.addPlayer(*this);
@@ -163,7 +163,7 @@ Player::joinTable(CrapsTable& table)
     {
         result.error().prepend("Player " + playerName_ +
                                " Unable to join table. ");
-        return zeus::unexpected<Gen::ErrorPass>(
+        return std::unexpected<Gen::ErrorPass>(
             std::move(result).error());
     }
 
@@ -193,7 +193,7 @@ when player switches tables.
     Success, otherwsie Fail and ep has the reason for failure.
     It is not an error if a player has not joined a table.
 */
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 Player::leaveTable()
 {
     if (pTable_ == nullptr)  // Not joined, so nothing to leave.
@@ -204,7 +204,7 @@ Player::leaveTable()
         EP_SET(ep, En::NotFoundError, Et::ProcessingError,
                Es::Indeterminate, s);
         assert(getNumBetsOnTable() == 0);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     // Remove any outstanding bets from table, recover funds
@@ -232,7 +232,7 @@ Player::leaveTable()
     if (!result)
     {
         result.error().prepend("Failed to leave table. ");
-        return zeus::unexpected<Gen::ErrorPass>(std::move(result).error());
+        return std::unexpected<Gen::ErrorPass>(std::move(result).error());
     }
 
     pTable_->progressiveBetsChanged();   // Our progressive bets are gone
@@ -263,7 +263,7 @@ Makes a bet on the table.
 @internal
 @li fif prefix means "fault if"
 */
-zeus::expected<BetPtr, Gen::ErrorPass>
+std::expected<BetPtr, Gen::ErrorPass>
 Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
 {
     const std::string fname("Player::makeBet");
@@ -279,7 +279,7 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
     {
         ep.prepend(s);
         LOG_ERROR(fname + "() Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     auto pBet = makeShared(betName, contractAmount, pivot, ep);
@@ -289,7 +289,7 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
         ep.setErrorType("Betting Error");
         ep.setSeverity(Es::Indeterminate);
         LOG_ERROR(fname + "() Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     const Gen::Money placementFee = pTable_->placementCommission(*pBet, pBet->contractAmount());
@@ -298,7 +298,7 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
     {
         ep.prepend(s);
         LOG_ERROR(fname + "() Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
     if (fifBadAddBet(pBet, ep))
     {
@@ -306,7 +306,7 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
         ep.setErrorType("Betting Error");
         ep.setSeverity(Es::Indeterminate);
         LOG_ERROR(fname + "() Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     wallet_.withdraw(contractAmount + placementFee);
@@ -325,7 +325,7 @@ Player::makeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
 //
 // Makes a progressive bet. Not saved between sessions, like any bet.
 //
-zeus::expected<unsigned, Gen::ErrorPass>
+std::expected<unsigned, Gen::ErrorPass>
 Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
                            Gen::Money wager)
 {
@@ -335,7 +335,7 @@ Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
     if (fifNoTable(ep))
     {
         ep.prepend(prefix);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     // The same bet again, before it has been rolled, replaces its wager
@@ -357,7 +357,7 @@ Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
     {
         EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
                Es::Indeterminate, prefix + why);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     const auto placed = progressive_.place(kind, number, wager,
@@ -376,7 +376,7 @@ Player::makeProgressiveBet(ProgressiveKind kind, unsigned number,
 // Replaces the wager of a progressive bet that has not been through a roll.
 // A change is a replacement, as with every other bet.
 //
-zeus::expected<unsigned, Gen::ErrorPass>
+std::expected<unsigned, Gen::ErrorPass>
 Player::changeProgressiveBet(unsigned id, Gen::Money newWager)
 {
     Gen::ErrorPass ep;
@@ -397,7 +397,7 @@ Player::changeProgressiveBet(unsigned id, Gen::Money newWager)
     {
         EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
                Es::Indeterminate, prefix + why);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     const Gen::Money before = e->wager;
@@ -495,7 +495,7 @@ Player::recordProgressiveStats(const ProgressiveOutcome& o, bool duringRoll)
 // Takes a progressive bet off the table, if its kind allows that now.
 // The wager comes back, with the winnings so far if it has a tier.
 //
-zeus::expected<ProgressiveOutcome, Gen::ErrorPass>
+std::expected<ProgressiveOutcome, Gen::ErrorPass>
 Player::removeProgressiveBet(unsigned id)
 {
     Gen::ErrorPass ep;
@@ -504,7 +504,7 @@ Player::removeProgressiveBet(unsigned id)
     if (fifNoTable(ep))
     {
         ep.prepend(prefix);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     std::string why;
@@ -523,7 +523,7 @@ Player::removeProgressiveBet(unsigned id)
     {
         EP_SET(ep, En::InvalidAccessError, Et::ProcessingError,
                Es::Indeterminate, prefix + why);
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     // Winnings come from the house, which the table settles with
@@ -826,7 +826,7 @@ conditions are true:
 @internal
 @li fif prefix means "fault if"
 */
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 Player::setOddsAmount(BetPtr pBet, Gen::Money newAmount)
 {
     const std::string fname("Player::setOddsAmount()");
@@ -841,7 +841,7 @@ Player::setOddsAmount(BetPtr pBet, Gen::Money newAmount)
         ep.prepend("Unable to set odds(" + std::to_string(newAmount) +
             ") for player: " + playerName_ + ". ");
         LOG_ERROR(fname + " Error " + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     Gen::Money saveOddsAmount = pBet->oddsAmount();
@@ -856,7 +856,7 @@ Player::setOddsAmount(BetPtr pBet, Gen::Money newAmount)
         wallet_.withdraw(saveOddsAmount);
         ep.prepend(diagPrefix(2));
         LOG_ERROR(fname + " Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     sendEventPlayerBetsChanged();
@@ -893,7 +893,7 @@ existing amount; repeating a request gives the same result.
     The bet, whether it was changed, and its previous amount if so.
     Otherwise Fail and ep has the reason.
 */
-zeus::expected<Player::BetPlaced, Gen::ErrorPass>
+std::expected<Player::BetPlaced, Gen::ErrorPass>
 Player::makeOrChangeBet(BetName betName, Gen::Money contractAmount, unsigned pivot)
 {
     BetPtr existing = findBet(betName, pivot);
@@ -902,7 +902,7 @@ Player::makeOrChangeBet(BetName betName, Gen::Money contractAmount, unsigned piv
         auto made = makeBet(betName, contractAmount, pivot);
         if (!made)
         {
-            return zeus::unexpected<Gen::ErrorPass>(std::move(made).error());
+            return std::unexpected<Gen::ErrorPass>(std::move(made).error());
         }
         BetPlaced placed;
         placed.bet = std::move(made).value();
@@ -921,7 +921,7 @@ Player::makeOrChangeBet(BetName betName, Gen::Money contractAmount, unsigned piv
         {
             result.error().prepend("You already have this bet, so its amount "
                                    "would be changed. ");
-            return zeus::unexpected<Gen::ErrorPass>(std::move(result).error());
+            return std::unexpected<Gen::ErrorPass>(std::move(result).error());
         }
     }
     return placed;
@@ -950,7 +950,7 @@ Changes the contract amount of a bet on the table.
 @li fif prefix means "fault if"
 @li 2 is the index to select the right diagPrefix
 */
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 Player::setContractAmount(
     BetPtr pBet,
     Gen::Money newAmount)
@@ -971,7 +971,7 @@ Player::setContractAmount(
         ep.prepend("Unable to set contract amount(" + std::to_string(newAmount) +
             ") for player: " + playerName_ + ". ");
         LOG_ERROR(fname + " Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     Gen::Money saveContractAmount = pBet->contractAmount();
@@ -986,7 +986,7 @@ Player::setContractAmount(
         wallet_.withdraw(saveContractAmount + oldPlacementFee);
         ep.prepend(diagPrefix(2));
         LOG_ERROR(fname + " Error" + ep.fullDesc());
-        return zeus::unexpected<Gen::ErrorPass>(std::move(ep));
+        return std::unexpected<Gen::ErrorPass>(std::move(ep));
     }
 
     if (oldPlacementFee != newPlacementFee)
@@ -1473,7 +1473,7 @@ Player::removeBetByPtr(BetPtr& b)
 //
 // Called by the UI to remove a bet from the table.
 //
-zeus::expected<void, Gen::ErrorPass>
+std::expected<void, Gen::ErrorPass>
 Player::removeBet(const BetId& betId)
 {
     Gen::ErrorPass ep;
@@ -1491,7 +1491,7 @@ Player::removeBet(const BetId& betId)
                                     "does not have a bet with betId:{}.",
                                     playerName_,  betId);
         EP_SET(ep, En::NotFoundError, Et::ProcessingError, Es::Indeterminate, s);
-        return zeus::unexpected(std::move(ep));
+        return std::unexpected(std::move(ep));
     }
 
     // We have a bet, then we must have valid pTable. No need to check.
@@ -1499,7 +1499,7 @@ Player::removeBet(const BetId& betId)
     // If table can't remove it then player can't remove it.
     if (pTable_->removeBet(*it, ep) == Gen::ReturnCode::Fail)
     {
-        return zeus::unexpected(std::move(ep));
+        return std::unexpected(std::move(ep));
     }
 
     const Gen::Money placementFee = (*it)->hasDecision()

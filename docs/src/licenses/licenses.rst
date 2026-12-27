@@ -11,7 +11,6 @@ the license text of that component.
    :hidden:
 
    /licenses/ncurses
-   /licenses/zeus
    /licenses/fmt
    /licenses/rang
    /licenses/yaml-cpp
@@ -28,8 +27,6 @@ In the Game
 These libraries are part of the game you run.
 
 * :doc:`ncurses<ncurses>` - terminal user interface library
-
-* :doc:`zeus::expected<zeus>` - a backport of std::expected
 
 * :doc:`{fmt}<fmt>` - alternative to C stdio and C++ iostreams
 

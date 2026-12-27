@@ -19,7 +19,7 @@ An error, carried as a value.
 * **Say whether it is set.** An empty error name means no error.
 
 An ``ErrorPass`` is used in two ways. In the *value-based* way, a function
-returns ``zeus::expected<T, ErrorPass>``, which holds either the value or the
+returns ``std::expected<T, ErrorPass>``, which holds either the value or the
 error. In the *call-chain* way, the caller declares an ``ErrorPass`` and hands
 it down, and the callee fills it in only if it fails. The macro ``EP_SET``
 sets an error with the place filled in, and ``EP_TRACE`` adds the current
@@ -30,7 +30,7 @@ a function so that the place it records is the failing code's own.
 
 **Collaborators**
 
-* ``zeus::expected``: the carrier in the value-based way
+* ``std::expected``: the carrier in the value-based way
 * ``Logger``: errors are logged with ``fullDesc()``
 * ``ReturnCode``: the result of call-chain functions
 * Every library: the Model refuses a bet with one, and the Controller puts

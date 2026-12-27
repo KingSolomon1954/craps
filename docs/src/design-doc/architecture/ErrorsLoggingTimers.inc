@@ -8,7 +8,7 @@ expected failure, such as a bet that the table does not allow, with
 ``Gen::ErrorPass``. An ``ErrorPass`` holds an error name and type, a
 severity, a description, and where the error arose. There are two forms:
 
-* **Value-based.** A function returns ``zeus::expected<T, ErrorPass>``,
+* **Value-based.** A function returns ``std::expected<T, ErrorPass>``,
   which holds the value or the error. The engine uses this, for example in
   ``Player::makeOrChangeBet()`` and ``Player::joinTable()``.
 * **Call-chain.** The caller passes in an ``ErrorPass`` that the function

@@ -12,7 +12,7 @@
 #include <doctest/doctest.h>
 #include <gen/ErrorPass.h>
 #include <gen/ReturnCode.h>
-#include <zeus/expected.hpp>
+#include <expected>
 #include <iostream>
 #include <memory>
 #include <string>

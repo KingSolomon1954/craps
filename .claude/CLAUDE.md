@@ -2,11 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Royal Craps is a craps game for the Linux terminal: C++20, ncurses, CMake and Conan, driven by a GNU Makefile.
+Royal Craps is a craps game for the Linux terminal: C++23, ncurses, CMake and Conan, driven by a GNU Makefile.
 
 ## Commands
 
-Everything compiles inside a container (`gcc14-tools`, podman preferred over docker). The `make` targets start it when needed and mount the parent of the repo at `/work`, so the repo is `/work/craps` inside. Output goes to `_build/{debug,prod}`.
+Everything compiles inside a container (`gcc16-tools`, podman preferred over docker). The `make` targets start it when needed and mount the parent of the repo at `/work`, so the repo is `/work/craps` inside. Output goes to `_build/{debug,prod}`.
 
 ```bash
 make                    # default build: debug, unless changed with "make set-prod"
@@ -27,13 +27,13 @@ Tests use doctest. There is one binary per library: `gen-ut`, `craps-ut`, `contr
 
 ```bash
 # All tests, in parallel
-podman exec -w /work/craps gcc14-tools ctest --test-dir _build/debug -j12 --output-on-failure
+podman exec -w /work/craps gcc16-tools ctest --test-dir _build/debug -j12 --output-on-failure
 
 # Tests whose name matches a regex
-podman exec -w /work/craps gcc14-tools ctest --test-dir _build/debug -R "Repeaters"
+podman exec -w /work/craps gcc16-tools ctest --test-dir _build/debug -R "Repeaters"
 
 # One library, or some of its test cases, directly
-podman exec -w /work/craps gcc14-tools _build/debug/bin/craps-ut -tc="Repeaters:*"
+podman exec -w /work/craps gcc16-tools _build/debug/bin/craps-ut -tc="Repeaters:*"
 ```
 
 `CrapsTable:rolls` alone takes about 35 seconds and sets the minimum time of a full run.
@@ -43,7 +43,7 @@ podman exec -w /work/craps gcc14-tools _build/debug/bin/craps-ut -tc="Repeaters:
 It needs a terminal of at least 100x41. To run a debug build from the source tree, point it at `assets/` and a scratch user directory (`_run` is git-ignored):
 
 ```bash
-podman exec -it -w /work/craps/_build/debug gcc14-tools bin/royalcraps \
+podman exec -it -w /work/craps/_build/debug gcc16-tools bin/royalcraps \
     --sys-config-dir /work/craps/assets/ \
     --usr-config-dir /work/craps/_run/local/share/royalcraps/ \
     --usr-data-dir   /work/craps/_run/local/share/royalcraps/ \
@@ -99,7 +99,7 @@ Multi-step user tasks are `Operation` subclasses in `lib-cui/src/operations/`, r
 - Source files are listed explicitly in each `CMakeLists.txt`, for libraries and tests. A test file that is not listed is silently not built.
 - The sources in `src/main/utest/` other than `utest-main.cpp` are not compiled, nor is `lib-craps/utest/CrapsGameTest.cpp`. The live tests are in each library's `utest/`.
 - Use `Gen::Money` (exact cents) for money, never floating point.
-- Expected failures use `Gen::ErrorPass`: returned in `zeus::expected<T, ErrorPass>` in the engine, or filled in by reference with a `ReturnCode` in the managers. Add context with `EP_TRACE`.
+- Expected failures use `Gen::ErrorPass`: returned in `std::expected<T, ErrorPass>` in the engine, or filled in by reference with a `ReturnCode` in the managers. Add context with `EP_TRACE`.
 - Class documentation is a Doxygen block after the class in the header, not above it.
 - Player-visible changes go in `etc/changelog.md` under `## Unreleased`, written for players. User-facing features are also described in `docs/src/user-guide/`, and design changes in `docs/src/design-doc/`.
 

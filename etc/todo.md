@@ -12,6 +12,9 @@
 
 ## Done
 
+(Done) Upgrade to C++23 and GCC 16.2 plus other tools, new containers\
+(Done) Update sphinx container to latest version\
+(Done) Move snippets folder out of main/src/snippets\
 (Done) Update Readme.md to show new progressive bet area\
 (Done) Release build uses BLD_DESCRIBE for code coverage build\
 (Done) Buddies Arthur and Paige deliver with sit-outs\
