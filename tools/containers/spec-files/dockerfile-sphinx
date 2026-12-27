@@ -1,3 +1,23 @@
-FROM docker.io/sphinxdoc/sphinx:latest
+# ---------------------------------------------------------------------
+#
+# Builds the Sphinx documentation.
+#
+# Build it with:  make cntr-build-sphinx-tools
+#
+# Based on the plain Python image, because the official sphinxdoc/sphinx
+# image lags well behind Sphinx releases. Versions are pinned so that a
+# rebuild gives the same tools. When changing the Sphinx version here,
+# change CNTR_SPHINX_TOOLS_VER in tools/submakes/container-names-sphinx.mak
+# to match.
+#
+# ---------------------------------------------------------------------
 
-RUN pip3 install --no-cache-dir sphinx_rtd_theme
+FROM docker.io/library/python:3.14.11-slim-trixie
+
+RUN pip3 install --no-cache-dir --root-user-action=ignore \
+        sphinx==9.2.0 \
+        sphinx-rtd-theme==3.1.1 \
+        docutils==0.23.2
+
+WORKDIR /docs
+CMD ["sphinx-build", "-M", "help", ".", "_build"]

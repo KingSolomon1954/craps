@@ -1,0 +1,7 @@
+{# Shows the version between the logo and the search box. The theme did
+   this itself until its release 3, which shows a version only on Read
+   the Docs. "switch-menus" is the theme's style for that spot. #}
+{%- if version %}
+<div class="switch-menus">{{ version }}</div>
+{%- endif %}
+{% include "!searchbox.html" %}
