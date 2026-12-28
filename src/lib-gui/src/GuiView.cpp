@@ -1,17 +1,27 @@
 //----------------------------------------------------------------
 //
-// File: PlaceholderTest.cpp
+// File: GuiView.cpp
 //
 //----------------------------------------------------------------
 
-#include "gui/Placeholder.h"
-#include <doctest/doctest.h>
+#include <gui/GuiView.h>
+
+using namespace Gui;
 
 //----------------------------------------------------------------
 
-TEST_CASE("Gui::Placeholder")
+void
+GuiView::start()
 {
-    REQUIRE(true);
+    thread_.start();
+}
+
+//----------------------------------------------------------------
+
+void
+GuiView::shutdown()
+{
+    thread_.shutdown();
 }
 
 //----------------------------------------------------------------

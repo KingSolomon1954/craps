@@ -18,23 +18,31 @@
 #
 # The default make is a debug build.
 #
-# The GUI and its libraries (SFML) are built along with the console
-# edition. To choose for a single invocation:
+# There are two programs: the console one (cui, uses ncurses) and the
+# graphical one (gui, uses SFML). Both are built unless you choose. For a
+# single invocation:
 #
-#     make GUI=0          (console only)
-#     make GUI=1          (console and GUI)
-#     make prod GUI=0
-#     make both GUI=1
+#     make cui            (only the console program)
+#     make gui            (only the graphical program)
+#     make gcui           (both programs)
 #
-# To change the default for later invocations (kept in _build):
+# Those build the default build type. To name the build type too, use UI:
 #
-#     make set-cui        (same as GUI=0 from now on)
-#     make set-gui        (same as GUI=1 from now on)
+#     make prod UI=cui
+#     make both UI=both   (prod and debug, both programs)
+#
+# To change the defaults for later invocations (kept in _build):
+#
+#     make set-ui-cui     (same as UI=cui from now on)
+#     make set-ui-gui     (same as UI=gui from now on)
+#     make set-ui-both    (same as UI=both from now on)
 #     make set-prod       (plain "make" builds prod)
 #     make set-debug      (plain "make" builds debug)
 #     make show-default-build
 #
 # Changing between them sets up the build tree again. No clean is needed.
+# A program built earlier stays in the tree, but is not brought up to date
+# while it is left out.
 #
 # To supply your own args to CMake do something like this:
 #

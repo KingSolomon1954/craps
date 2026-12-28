@@ -10,55 +10,57 @@
 #
 # --------------------------------------------------------
 
-#------------------
+if(BUILD_CUI)
+    #------------------
 
-add_executable(ncurses-snippet
-    cui/ncurses-snippet.cpp
-)
+    add_executable(ncurses-snippet
+        cui/ncurses-snippet.cpp
+    )
 
-target_link_libraries(ncurses-snippet
-    PRIVATE curses_dep
-)
+    target_link_libraries(ncurses-snippet
+        PRIVATE curses_dep
+    )
 
-#------------------
+    #------------------
 
-add_executable(ncurses-animation
-    cui/ncurses-animation.cpp
-)
+    add_executable(ncurses-animation
+        cui/ncurses-animation.cpp
+    )
 
-target_link_libraries(ncurses-animation
-    PRIVATE curses_dep
-)
+    target_link_libraries(ncurses-animation
+        PRIVATE curses_dep
+    )
 
-#------------------
+    #------------------
 
-add_executable(ncurses-animation-color
-    cui/ncurses-animation-color.cpp
-)
+    add_executable(ncurses-animation-color
+        cui/ncurses-animation-color.cpp
+    )
 
-target_link_libraries(ncurses-animation-color
-    PRIVATE curses_dep
-)
+    target_link_libraries(ncurses-animation-color
+        PRIVATE curses_dep
+    )
 
-#------------------
+    #------------------
 
-add_executable(ncurses-dynamic-menu
-    cui/ncurses-dynamic-menu.cpp
-)
+    add_executable(ncurses-dynamic-menu
+        cui/ncurses-dynamic-menu.cpp
+    )
 
-target_link_libraries(ncurses-dynamic-menu
-    PRIVATE curses_dep
-)
+    target_link_libraries(ncurses-dynamic-menu
+        PRIVATE curses_dep
+    )
 
-#------------------
+    #------------------
 
-add_executable(ncurses-too-small-resize
-    cui/ncurses-too-small-resize.cpp
-)
+    add_executable(ncurses-too-small-resize
+        cui/ncurses-too-small-resize.cpp
+    )
 
-target_link_libraries(ncurses-too-small-resize
-    PRIVATE curses_dep
-)
+    target_link_libraries(ncurses-too-small-resize
+        PRIVATE curses_dep
+    )
+endif()
 
 #------------------
 

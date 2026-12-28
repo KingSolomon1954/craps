@@ -4,8 +4,11 @@
 #
 # -----------------------------------------------------------------
 
+find_package(SFML REQUIRED CONFIG)
+
 add_library(gui STATIC
-    src/Placeholder.cpp
+    src/GuiThread.cpp
+    src/GuiView.cpp
 )
 
 target_include_directories(gui
@@ -15,6 +18,7 @@ target_include_directories(gui
 target_link_libraries(gui
     PUBLIC gen
     PUBLIC controller
+    PRIVATE SFML::Graphics
 )
 
 # -----------------------------------------------------------------

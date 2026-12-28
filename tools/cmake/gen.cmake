@@ -4,7 +4,9 @@ include(setup-build-bin-lib-dirs)
 include(setup-path-to-generators)
 include(disable-ctest-targets)
 include(show-project)
-include(curses)
+if(BUILD_CUI)
+    include(curses)
+endif()
 
 # Set up for unit testing
 #   Unit tests are kept separate from production code.

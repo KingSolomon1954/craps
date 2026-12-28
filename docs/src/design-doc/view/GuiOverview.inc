@@ -48,7 +48,8 @@ The game becomes two programs, built from the same engine and Controller:
 The console edition keeps the name
 ``royalcraps`` until the graphical edition is first released, so nobody's
 command changes before there is something new behind it. The changelog says so
-in that release.
+in that release. Until then the graphical program is built as
+``royalcraps-gui``.
 
 Both programs use the same directories, still named ``royalcraps``, so a
 player has the same balance and settings in both. The name of the directories
@@ -57,7 +58,8 @@ programs save the same player files, so they cannot run at the same time. The
 second one to start says why and quits.
 
 SFML is a library the static release must not need, so one program cannot
-serve both. Each program has its own ``main()``, which passes ``GameMain`` the
+serve both. ``make cui``, ``make gui`` and ``make gcui`` build one, the other
+or both. Each program has its own ``main()``, which passes ``GameMain`` the
 ``Ctrl::View`` to start. The Controller links neither interface.
 
 Place in the Architecture

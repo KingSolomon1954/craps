@@ -1,0 +1,50 @@
+//----------------------------------------------------------------
+//
+// File: GuiThread.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <atomic>
+#include <future>
+#include <thread>
+
+namespace Gui {
+
+class GuiThread
+{
+public:
+    /// @name Lifecycle
+    /// @{
+    GuiThread() = default;
+   ~GuiThread();
+    GuiThread(const GuiThread&) = delete;
+    GuiThread& operator=(const GuiThread&) = delete;
+    void start();
+    void shutdown();
+    /// @}
+
+private:
+    std::thread       thread_;
+    std::atomic<bool> stopRequested_{false};
+
+    void threadFunc(std::promise<void> opened);
+};
+
+/*-----------------------------------------------------------*//**
+
+@class GuiThread
+
+@brief The one thread that owns the window and draws in it.
+
+@li start() returns once the window is open. It throws std::runtime_error
+    when there is no display, or the window cannot be opened.
+@li Closing the window asks the Controller to end the game. The window
+    itself goes away in shutdown(), which the Controller calls.
+
+*/
+
+} // namespace Gui
+
+//----------------------------------------------------------------

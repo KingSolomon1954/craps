@@ -82,7 +82,7 @@ src/lib-gen         Gen    general purpose library
 src/lib-craps       Craps  the Model
 src/lib-controller  Ctrl   the Controller
 src/lib-cui         Cui    console View
-src/lib-gui         Gui    graphical View (placeholder)
+src/lib-gui         Gui    graphical View (in development)
 src/main            program entry point
 @endcode
 

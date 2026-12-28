@@ -19,7 +19,7 @@ make docs               # Sphinx and Doxygen, into _build/site
 make help               # all targets
 ```
 
-`make` builds the GUI libraries too (SFML, optional). `GUI=0` leaves them out for one invocation; `make set-cui` / `set-gui` change the default. The static release never uses them.
+`make` builds both programs: `royalcraps` (console) and `royalcraps-gui` (SFML, in development). `make cui`, `gui` or `gcui` (both) choose for one invocation, or `UI=cui|gui|both` with any target, as in `make prod UI=cui`. `make set-ui-cui` / `set-ui-gui` / `set-ui-both` change the default. The static release never uses SFML.
 
 `PROCS=1` gives a sequential compile. `NO_BLD_CNTR=1` runs the tools directly instead of in the container.
 
@@ -63,7 +63,7 @@ MVC, one static library per layer under `src/`:
 - `lib-gen`: general utilities, no knowledge of craps (`EventManager`, `TimerManager`, `Logger`, `ErrorPass`, `Money`, `MultiLayerConfig`).
 - `lib-craps` (Model): the engine. `CrapsTable`, `Player`, `CrapsBet`, statistics, progressive bets. It does no file I/O, reads no configuration, and never calls the View or Controller; it only publishes events. Its includes of `controller/core/GameEvents.h` and similar headers are a deliberate relaxation.
 - `lib-controller`: `GameMain` (startup and shutdown), `EventHandler` (carries out requests), `PlayerManager` and `TableManager` (own the files), plus configuration and automation (QuickBets, AutoOdds, buddies).
-- `lib-cui` (View): the ncurses UI. `lib-gui` is a placeholder.
+- `lib-cui` (View): the ncurses UI. `lib-gui` (View): the SFML UI, in development. Each program's `main()` hands its `Ctrl::View` to `GameMain`; the Controller links neither UI.
 
 ### Events
 

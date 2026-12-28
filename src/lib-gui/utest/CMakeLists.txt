@@ -6,7 +6,7 @@
 
 add_executable(gui-ut
     utest-gui-main.cpp
-    PlaceholderTest.cpp
+    GuiViewTest.cpp
 )
 
 target_link_libraries(gui-ut
