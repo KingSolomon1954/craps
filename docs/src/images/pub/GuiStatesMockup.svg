@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 350"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.5" stop-color="#f0c63f"/><stop offset="1" stop-color="#c08e1c"/></linearGradient><linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2f78"/><stop offset="1" stop-color="#070f2e"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22a55"/><stop offset="1" stop-color="#5e0a22"/></linearGradient><linearGradient id="felt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2445a8"/><stop offset="1" stop-color="#132a78"/></linearGradient><linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b92ff"/><stop offset="1" stop-color="#3f66dc"/></linearGradient><linearGradient id="count" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3852b8"/><stop offset="1" stop-color="#22357f"/></linearGradient><linearGradient id="lead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17276a"/><stop offset="1" stop-color="#0b153e"/></linearGradient><linearGradient id="die" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0304a"/><stop offset="1" stop-color="#970f20"/></linearGradient><radialGradient id="felt" gradientUnits="userSpaceOnUse" cx="960" cy="480" r="980"><stop offset="0" stop-color="#2c55d8"/><stop offset="1" stop-color="#122a7c"/></radialGradient><radialGradient id="rail" gradientUnits="userSpaceOnUse" cx="960" cy="520" r="1080"><stop offset="0.6" stop-color="#127342"/><stop offset="1" stop-color="#042414"/></radialGradient></defs>
+<rect x="0" y="0" width="1640" height="350" rx="0" fill="url(#rail)" stroke="none" stroke-width="2" />
+<text x="200" y="26" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Waiting for you to roll</text>
+<rect x="17" y="44" width="58" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<rect x="36" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="50" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="87" y="38" width="300" height="82" rx="16" fill="url(#red)" stroke="url(#gold)" stroke-width="5" />
+<text x="237" y="92" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
+<text x="612" y="26" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">A buddy is about to roll</text>
+<rect x="429" y="44" width="58" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<rect x="448" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="462" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="499" y="38" width="300" height="82" rx="16" fill="url(#red)" stroke="url(#gold)" stroke-width="5" />
+<text x="649" y="71" font-size="28" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
+<text x="649" y="95" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola rolls in 6</text>
+<rect x="519" y="103" width="260" height="8" rx="4" fill="#3d0a1a" stroke="none" stroke-width="2" />
+<rect x="519" y="103" width="156.0" height="8" rx="4" fill="url(#gold)" stroke="none" stroke-width="2" />
+<text x="1024" y="26" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Paused</text>
+<rect x="841" y="44" width="58" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<path d="M861 64 l22 15 l-22 15 z" fill="url(#gold)"/>
+<rect x="911" y="38" width="300" height="82" rx="16" fill="url(#red)" stroke="url(#gold)" stroke-width="5" />
+<text x="1061" y="71" font-size="28" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
+<text x="1061" y="95" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola rolls in 6 (paused)</text>
+<rect x="931" y="103" width="260" height="8" rx="4" fill="#3d0a1a" stroke="none" stroke-width="2" />
+<rect x="931" y="103" width="156.0" height="8" rx="4" fill="#a9a9b8" stroke="none" stroke-width="2" />
+<text x="1436" y="26" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Dice in the air</text>
+<rect x="1253" y="44" width="58" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<rect x="1272" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="1286" y="65" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="1323" y="38" width="300" height="82" rx="16" fill="#4a3040" stroke="#9c8a5a" stroke-width="5" />
+<text x="1473" y="92" font-size="36" fill="#b8a878" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLLING</text>
+<text x="440" y="150" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">The point is on</text>
+<rect x="130" y="162" width="620" height="74" rx="8" fill="url(#dark)" stroke="url(#gold)" stroke-width="2" />
+<text x="146" y="193" font-size="24" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Point 6</text>
+<text x="146" y="222" font-size="20" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Roll #112</text>
+<text x="320" y="193" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Shooter</text>
+<text x="320" y="222" font-size="22" fill="#4cd964" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Lola</text>
+<text x="552" y="207" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Last roll</text>
+<rect x="648" y="179" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="658.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="658.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="668.0" cy="199.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="678.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="678.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="696" y="179" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="706.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="716.0" cy="199.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="726.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="1200" y="150" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">No point</text>
+<rect x="890" y="162" width="620" height="74" rx="8" fill="url(#dark)" stroke="url(#gold)" stroke-width="2" />
+<text x="906" y="193" font-size="24" fill="#d9a2ff" text-anchor="start" font-family="Georgia, serif" font-weight="bold">COME OUT</text>
+<text x="906" y="222" font-size="20" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Roll #113</text>
+<text x="1080" y="193" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Shooter</text>
+<text x="1080" y="222" font-size="22" fill="#4cd964" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Lola</text>
+<text x="1312" y="207" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Last roll</text>
+<rect x="1408" y="179" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1418.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1418.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1438.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1438.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="1456" y="179" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1466.0" cy="189.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1476.0" cy="199.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1486.0" cy="209.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="440" y="268" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Progressive title</text>
+<rect x="130" y="282" width="620" height="46" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="440.0" y="313" font-size="24" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  PROGRESSIVE BETS  ♛  ▸</text>
+<text x="1200" y="268" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">With the mouse over it</text>
+<rect x="890" y="282" width="620" height="46" rx="0" fill="url(#hot)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1200.0" y="313" font-size="24" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  PROGRESSIVE BETS  ♛  ▸</text>
+<path d="M1440 306 l0 30 l8 -7 l6 13 l6 -3 l-6 -12 l10 0 z" fill="#fff" stroke="#000" stroke-width="2"/>
+</svg>

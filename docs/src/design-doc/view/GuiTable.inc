@@ -1,0 +1,227 @@
+.. figure:: /images/pub/GuiTableMockup.svg
+   :width: 100%
+   :alt: Mockup of the table screen with six seats
+
+   Mockup of the table screen. It is a sketch of the layout, not the final
+   art. ``docs/src/images/src/GuiTableMockup.py`` draws all the mockups.
+
+The layout is agreed. Exact sizes and colors may change once it can be played.
+
+What Is Where
+^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Area
+     - Shows
+   * - Top bar
+     - The menus, the table's name, and its limits.
+   * - Roll history
+     - The rolls, newest first, across the whole width, in the console's
+       colors for a point, a winner and a seven-out.
+   * - Far rail
+     - The point, the roll number, the shooter and the last roll, where they
+       are easy to find. Then the house's chips, and the house's numbers, the
+       same as the console's House area.
+   * - Felt, left
+     - The six numbers with their Lay, Don't Come, Come, Place and Buy bets,
+       then Come and Don't Come, Field, Don't Pass and Pass Line.
+   * - Felt, right
+     - The hardways, the one roll bets, then the progressive strip.
+   * - Near rail and ends
+     - The players, left to right in the order they shoot: one at each end
+       and four along the near side.
+   * - Bottom strip
+     - The chips to bet with, the amount, Clear, Undo, Pause and the roll
+       button.
+       The messages window starts out at the left, where it covers nothing.
+
+The felt is one grid. Its lines are part of the table, and neighboring
+locations share them, so a location has no border of its own.
+
+Rolling and the Countdown
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. figure:: /images/pub/GuiStatesMockup.svg
+   :width: 100%
+   :alt: The roll button, point area and progressive title in each state
+
+   The roll button in its four states, the point area with and without a
+   point, and the title of the progressive strip with the mouse over it
+
+* When a buddy has the dice and rolls automatically, the countdown is on the
+  roll button: who rolls, the seconds left, and a bar that runs down. The user
+  can still click it to roll at once.
+* The button beside it pauses the countdown and starts it again, the same as
+  Pause and Resume on the console's Control menu. While paused the seconds and
+  the bar stand still and the button says so.
+* The countdown also pauses while a menu or a window that needs an answer is
+  open. The messages, progressive and dice windows do not pause it, because
+  play goes on behind them. They do not need to: what they show is held until
+  the dice land, see `Keeping the Result Secret`_.
+* While the dice are in the air the button is dimmed and does nothing.
+* The roll number counts the rolls of the session, as on the console.
+* With no point the point area says COME OUT, and the marker is turned to OFF
+  and rests in the empty box to the left of the numbers.
+
+Room for Every Bet
+^^^^^^^^^^^^^^^^^^
+
+There are 62 places to make a bet, 33 on the table and 29 in the progressive
+window:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 56 14 30
+
+   * - Bets
+     - Places
+     - Where
+   * - Pass Line, Don't Pass, Come, Don't Come, Field
+     - 5
+     - Table
+   * - Place, Buy and Lay, on six numbers
+     - 18
+     - Table
+   * - Hardways
+     - 4
+     - Table
+   * - Any Seven, Any Craps, 7 or 11, C & E, Horn, World
+     - 6
+     - Table
+   * - Place Run and DontPlace Run, on six numbers
+     - 12
+     - Progressive window
+   * - Hardway Run and Easyway Run, on four numbers
+     - 8
+     - Progressive window
+   * - The other six Runs
+     - 6
+     - Progressive window
+   * - Ratchets
+     - 3
+     - Progressive window
+
+Another 12 places on the table are where Come and Don't Come bets rest once
+they have moved to a number. They take odds, but no new bets.
+
+A Place for Each Seat
+^^^^^^^^^^^^^^^^^^^^^
+
+Every betting location has six places for chips, three across and two down. A
+seat always uses the same place, and its chips have a ring in the seat's
+color. So the owner of a bet can be told by position alone, for a player who
+does not see the colors well. The middle of the chip shows the value. Odds
+sit half behind the bet they belong to.
+
+One chip stands for the whole bet. The exact amount shows when the mouse is
+over the location.
+
+Player Information
+^^^^^^^^^^^^^^^^^^
+
+Each seat shows the player's name, balance, net for the session, and the
+number and total of the bets on the table, progressive bets included. The
+places at the ends are narrower, so a long name is cut short there.
+
+With the mouse over a seat, a panel shows the same information as the
+console's Player area, with the full name. It works for every player, buddies
+too.
+
+Progressive Bets on the Table
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The strip on the felt has a box for each seat, in the seat's color, with how
+many progressive bets the player has and their total. A click on its title
+opens the window. The title is blue like the other titles on the felt, and
+lights up like a betting location when the mouse is over it. Red titles are
+only for windows.
+
+.. figure:: /images/pub/GuiProgressiveMockup.svg
+   :width: 100%
+   :alt: Mockup of the progressive bets window
+
+   Mockup of the progressive bets window
+
+The window has the console's layout, with every player's bets in it:
+
+* Each bet is a row of boxes. The first box takes the bet, and the others are
+  the counts. The counts that pay have gold numbers.
+* A player's bet is a marker in the seat's color. It starts in the first box
+  and moves along as the count goes up. A box has a fixed place for each of
+  the six seats.
+* The user bets as on the table: form an amount, then click the first box.
+* With the mouse over a marker, a tip gives the player, the wager, the rolls
+  that counted, and what it pays now.
+* *Payouts* shows what every count pays at this table.
+
+The seats, the chips and the roll button stay in sight while the window is
+open, so the user can keep playing with it open.
+
+Windows over the Table
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. figure:: /images/pub/GuiWindowsMockup.svg
+   :width: 100%
+   :alt: Mockup of the dice, messages and player windows
+
+   Mockup of the dice window, the messages window after the user moved and
+   enlarged it, and the panel for the player under the mouse
+
+* The messages, progressive and dice windows are drawn by the game inside its
+  own window. They are not separate desktop windows, so they scale with the
+  table and look the same on every desktop.
+* The title bar moves a window, the corner resizes it, and the cross closes
+  it. The View menu opens it again.
+* A window that covers a betting location takes the clicks there.
+* The game remembers where each window was, its size, and whether it was
+  open, and restores that at the next start.
+* When the progressive window is made smaller its contents shrink with it, down
+  to the smallest size that can be read. The messages window keeps its text
+  size and shows fewer lines.
+
+Color Gradients
+^^^^^^^^^^^^^^^
+
+* The felt and the rail are lit from the middle of the table, and all the
+  cells share that one light. Bars, titles, buttons and windows go from light
+  at the top to dark at the bottom.
+* The gradients of a table are part of its style, with the rest of its colors,
+  so a table with another color changes them in one place. The windows, the
+  dialogs and the full screen pages, such as Statistics and Help, take theirs
+  from the same style.
+* SFML shades a shape between the colors of its corners, which is enough for
+  the bars, buttons and windows. The felt and rail can be drawn as a fan of
+  triangles or as an image. SFML draws text in one color, so gold lettering
+  needs a small shader. If a computer has no shaders the lettering is plain
+  gold.
+
+Betting with the Mouse
+^^^^^^^^^^^^^^^^^^^^^^
+
+#. The user clicks chips in the bottom strip to form an amount. Clear sets it
+   back to nothing.
+#. When the mouse is over a location where a bet is legal right now, the
+   location changes color, and a tip gives its name, its payout and what a
+   click will do. A location where a bet is not legal does not light up, and
+   the tip says why.
+#. A click sends the same request the console sends. When the engine accepts
+   the bet, the user's hands carry the chips there. If it refuses, a message
+   says why and nothing moves.
+
+Whether a bet is legal comes from the engine. The GUI keeps no rules of its
+own.
+
+Sizes and Scaling
+^^^^^^^^^^^^^^^^^
+
+* Everything is placed in design units of 1920 x 1080, and one SFML view
+  scales them to the window. A window with another shape gets a plain border,
+  so nothing is stretched.
+* The smallest text is 18 units, which is 12 pixels at 1280 x 720. The chips
+  on the felt are 28 units, which is about 19 pixels.
+* The places of the locations are data in one class, with no drawing in it. It
+  answers which location is under a point, and where a seat's chips go. It
+  can be unit tested without a window.
