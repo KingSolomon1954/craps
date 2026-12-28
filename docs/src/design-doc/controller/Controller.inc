@@ -11,7 +11,8 @@ down.
   through ``Gbl``.
 * **Set up logging** once the configuration says where the log file is, and
   turn off console logging before the View starts.
-* **Start the selected View**, console or graphical.
+* **Start the View** it was given by ``main()``. It knows it only as a
+  ``Ctrl::View``, so the Controller links no user interface.
 * **Wait.** The main thread blocks until a termination signal arrives or
   the user quits.
 * **Shut down in order:** the View, then the table, then the players, then
@@ -20,10 +21,10 @@ down.
 
 **Collaborators**
 
-* ``ConfigManager``: tells it which View, and where the log goes
+* ``ConfigManager``: tells it where the log goes
 * ``EventHandler``, ``TableManager``, ``PlayerManager``: created and shut
   down by it
-* ``CuiMain`` (View): started and stopped by it
+* ``View``: the interface it starts and stops, implemented by ``CuiView``
 * ``UserState``: written at quit
 * ``Gen::SignalHandler``, ``Gen::Logger``, ``Gen::BuildInfo``
 

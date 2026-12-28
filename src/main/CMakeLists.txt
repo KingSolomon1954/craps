@@ -21,7 +21,6 @@ target_link_libraries(${APP_EXEC}
     PRIVATE craps
     PRIVATE controller
     PRIVATE cui
-    PRIVATE gui
     PRIVATE curses_dep
 )
 

@@ -57,9 +57,8 @@ programs save the same player files, so they cannot run at the same time. The
 second one to start says why and quits.
 
 SFML is a library the static release must not need, so one program cannot
-serve both. ``GameMain`` starts the console interface by name today. It will
-be given the View to start, and each program passes its own. The reserved
-``--gui`` option is then not needed.
+serve both. Each program has its own ``main()``, which passes ``GameMain`` the
+``Ctrl::View`` to start. The Controller links neither interface.
 
 Place in the Architecture
 ^^^^^^^^^^^^^^^^^^^^^^^^^

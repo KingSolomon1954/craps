@@ -90,7 +90,6 @@ public:
     
     // General Config    
     static constexpr auto KeySessionStartTime = "session.startTime";
-    static constexpr auto KeyViewType         = "screen.viewType";
     static constexpr auto KeySoundEnabled     = "sound.enabled";
     static constexpr auto KeySoundVolume      = "sound.volume";
     static constexpr auto KeyDebugLogging     = "log.debug";

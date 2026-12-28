@@ -40,7 +40,7 @@ TEST_CASE("ConfigCommandLine: info request is recognized")
 TEST_CASE("ConfigCommandLine: other command lines are not info requests")
 {
     CHECK_FALSE(isInfo({"royalcraps"}));
-    CHECK_FALSE(isInfo({"royalcraps", "--debug", "--con"}));
+    CHECK_FALSE(isInfo({"royalcraps", "--debug", "--trace"}));
     CHECK_FALSE(isInfo({"royalcraps", "--versions"}));
     CHECK_FALSE(isInfo({"royalcraps", "--sys-config-dir", "assets"}));
     // The program name itself is not an argument.

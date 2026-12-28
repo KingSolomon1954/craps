@@ -11,7 +11,7 @@
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/TableManager.h>
-#include <cui/CuiMain.h>
+#include <controller/core/View.h>
 #include <gen/BuildInfo.h>
 #include <gen/Logger.h>
 #include <cassert>
@@ -30,6 +30,9 @@ Constructor
 @param[in] argv
     Array of command line args.
 
+@param[in] view
+    The user interface. Started once everything else is ready.
+
 @internal
 
 Constructor does not return until the game is over. It initializes all
@@ -39,7 +42,8 @@ invokes an explicit shutdown order. The unique_ptrs go out of scope upon
 returning and their destructors are called.
 
 */
-GameMain::GameMain(int argc, char* argv[])
+GameMain::GameMain(int argc, char* argv[], View& view)
+    : view_(view)
 {
     instancePtr_ = this;
     std::unique_ptr<Gen::BuildInfo>       pBuildInfo(initBuildInfo());         (void) pBuildInfo;
@@ -51,7 +55,7 @@ GameMain::GameMain(int argc, char* argv[])
     std::unique_ptr<Ctrl::TableManager>   pTablerMgr(initTableManager());      (void) pTablerMgr;
     std::unique_ptr<Ctrl::PlayerManager>  pPlayerMgr(initPlayerManager());     (void) pPlayerMgr;
     disableConsoleLogging();              // No more writing to screen
-    initView();
+    view_.start();
 
     signalHandler_.waitForTerminate();  // Blocks until signal
 
@@ -189,57 +193,12 @@ GameMain::initPlayerManager()
 //----------------------------------------------------------------
 
 void
-GameMain::initView()
-{
-    std::string v = Gbl::pConfigMgr->getString(ConfigManager::KeyViewType).value();
-    if (v == "console")
-    {
-        // Just reference it so it can init()
-        auto& cui = Cui::CuiMain::instance();
-        return;
-    }
-    if (v == "graphical")
-    {
-        // auto& gui = Gui::GuiMain::instance();
-        return;
-    }
-
-    std::string diag = "Invalid value for config parameter:\"" +
-        std::string(ConfigManager::KeyViewType) +
-        "\". At this time only console (--con), the default, is available. "
-        "The GUI (--gui) is not implemented yet.";
-        
-    throw std::invalid_argument(diag);
-}
-
-//----------------------------------------------------------------
-
-void
-GameMain::shutdownView()
-{
-    std::string v = Gbl::pConfigMgr->getString(ConfigManager::KeyViewType).value();
-    if (v == "console")
-    {
-        Cui::CuiMain::instance().shutdown();
-        return;
-    }
-    
-    if (v == "graphical")
-    {
-        // Gui::GuiMain::instance().shutdown();
-        return;
-    }
-}
-
-//----------------------------------------------------------------
-
-void
 GameMain::explicitShutdown()
 {
     // View goes first. This stops the View thread, so nothing reads the
     // model while it shuts down, and gives the console back. Events the
     // model publishes from here on are dropped by the View.
-    shutdownView();
+    view_.shutdown();
 
     // Remember who is playing where while the table still has them.
     const UserState state = gatherUserState();

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/core/GameMain.h>
+#include <cui/CuiView.h>
 #include <exception>
 #include <iostream>
 
@@ -15,7 +16,8 @@ main(int argc, char* argv[])
 {
     try
     {
-        Ctrl::GameMain craps(argc, argv);
+        Cui::CuiView view;
+        Ctrl::GameMain craps(argc, argv, view);
     }
     catch (const std::exception& e)
     {
