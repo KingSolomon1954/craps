@@ -1,0 +1,696 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.5" stop-color="#f0c63f"/><stop offset="1" stop-color="#c08e1c"/></linearGradient><linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2f78"/><stop offset="1" stop-color="#070f2e"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22a55"/><stop offset="1" stop-color="#5e0a22"/></linearGradient><linearGradient id="felt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2445a8"/><stop offset="1" stop-color="#132a78"/></linearGradient><linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b92ff"/><stop offset="1" stop-color="#3f66dc"/></linearGradient><linearGradient id="count" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3852b8"/><stop offset="1" stop-color="#22357f"/></linearGradient><linearGradient id="lead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17276a"/><stop offset="1" stop-color="#0b153e"/></linearGradient><linearGradient id="die" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0304a"/><stop offset="1" stop-color="#970f20"/></linearGradient><radialGradient id="felt" gradientUnits="userSpaceOnUse" cx="960" cy="480" r="980"><stop offset="0" stop-color="#2c55d8"/><stop offset="1" stop-color="#122a7c"/></radialGradient><radialGradient id="rail" gradientUnits="userSpaceOnUse" cx="960" cy="520" r="1080"><stop offset="0.6" stop-color="#127342"/><stop offset="1" stop-color="#042414"/></radialGradient></defs>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#050b24" stroke="none" stroke-width="2" />
+<rect x="0" y="0" width="1920" height="46" rx="0" fill="url(#dark)" stroke="none" stroke-width="2" />
+<text x="70" y="31" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Control</text>
+<text x="182" y="31" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Betting</text>
+<text x="294" y="31" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">View</text>
+<text x="406" y="31" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Stats</text>
+<text x="518" y="31" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Help</text>
+<text x="960" y="33" font-size="30" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  Las Vegas Strip  ♛</text>
+<text x="1890" y="31" font-size="20" fill="#ffffff" text-anchor="end" font-family="Georgia, serif" font-weight="normal">Min $10   Max $2,000   Odds 5x</text>
+<rect x="0" y="46" width="1920" height="44" rx="0" fill="#050b24" stroke="url(#gold)" stroke-width="2" />
+<text x="20" y="75" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">ROLLS</text>
+<text x="124" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">8</text>
+<text x="161" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">11</text>
+<text x="198" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">5</text>
+<text x="235" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">6</text>
+<text x="272" y="76" font-size="22" fill="#ff7a70" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="309" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">9</text>
+<text x="346" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">8</text>
+<text x="383" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">12</text>
+<text x="420" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">10</text>
+<text x="457" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">4</text>
+<text x="494" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">4</text>
+<text x="531" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">5</text>
+<text x="568" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">6</text>
+<text x="605" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">11</text>
+<text x="642" y="76" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">10</text>
+<text x="679" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">9</text>
+<text x="716" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">3</text>
+<text x="753" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">10</text>
+<text x="790" y="76" font-size="22" fill="#ff7a70" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="827" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">8</text>
+<text x="864" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">7</text>
+<text x="901" y="76" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">9</text>
+<text x="938" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">4</text>
+<text x="975" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">9</text>
+<text x="1012" y="76" font-size="22" fill="#ff7a70" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="1049" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">6</text>
+<text x="1086" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">10</text>
+<text x="1123" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">5</text>
+<text x="1160" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">8</text>
+<text x="1197" y="76" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="1234" y="76" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">6</text>
+<text x="1271" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">12</text>
+<text x="1308" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">8</text>
+<text x="1345" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">4</text>
+<text x="1382" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">6</text>
+<text x="1419" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">2</text>
+<text x="1456" y="76" font-size="22" fill="#ff7a70" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="1493" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">11</text>
+<text x="1530" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">5</text>
+<text x="1567" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">9</text>
+<text x="1604" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">10</text>
+<text x="1641" y="76" font-size="22" fill="#ff7a70" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">7</text>
+<text x="1678" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">6</text>
+<text x="1715" y="76" font-size="22" fill="#d9a2ff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">4</text>
+<text x="1752" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">3</text>
+<text x="1789" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">5</text>
+<text x="1826" y="76" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">9</text>
+<text x="1863" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">11</text>
+<text x="1900" y="76" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">6</text>
+<rect x="8" y="96" width="1904" height="878" rx="46" fill="url(#rail)" stroke="url(#gold)" stroke-width="5" />
+<rect x="118" y="180" width="1684" height="676" rx="6" fill="url(#felt2)" stroke="url(#gold)" stroke-width="5" />
+<rect x="128" y="104" width="620" height="74" rx="8" fill="url(#dark)" stroke="url(#gold)" stroke-width="2" />
+<text x="144" y="135" font-size="24" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Point 6</text>
+<text x="144" y="164" font-size="20" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Roll #112</text>
+<text x="318" y="135" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Shooter</text>
+<text x="318" y="164" font-size="22" fill="#4cd964" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Lola</text>
+<text x="550" y="149" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Last roll</text>
+<rect x="646" y="121" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="656.0" cy="131.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="656.0" cy="151.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="666.0" cy="141.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="676.0" cy="131.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="676.0" cy="151.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="694" y="121" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="704.0" cy="131.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="714.0" cy="141.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="724.0" cy="151.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="762" y="112" width="406" height="58" rx="8" fill="#04200f" stroke="url(#gold)" stroke-width="2" />
+<circle cx="792" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="792" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="792" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="798" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="798" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="798" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="804" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="804" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="804" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="810" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="810" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="810" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="856" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="856" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="856" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="862" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="862" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="862" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="868" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="868" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="868" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="874" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="874" cy="141" r="15.5" fill="#222222" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="874" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="920" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="920" cy="141" r="15.5" fill="#1e8449" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="920" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="926" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="926" cy="141" r="15.5" fill="#1e8449" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="926" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="932" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="932" cy="141" r="15.5" fill="#1e8449" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="932" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="938" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="938" cy="141" r="15.5" fill="#1e8449" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="938" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="984" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="984" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="984" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="990" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="990" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="990" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="996" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="996" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="996" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1002" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1002" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1002" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1048" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1048" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1048" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1054" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1054" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1054" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1060" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1060" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1060" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1066" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1066" cy="141" r="15.5" fill="#c0392b" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1066" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1112" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1112" cy="141" r="15.5" fill="#e8e8e8" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1112" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1118" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1118" cy="141" r="15.5" fill="#e8e8e8" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1118" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1124" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1124" cy="141" r="15.5" fill="#e8e8e8" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1124" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1130" cy="143" r="17" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1130" cy="141" r="15.5" fill="#e8e8e8" stroke="#7f8db8" stroke-width="3.5" />
+<circle cx="1130" cy="141" r="7.65" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="1182" y="104" width="610" height="74" rx="8" fill="url(#dark)" stroke="url(#gold)" stroke-width="2" />
+<text x="1192" y="149" font-size="20" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">HOUSE</text>
+<text x="1294" y="124" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Net</text>
+<text x="1386" y="124" font-size="18" fill="#ff7a70" text-anchor="start" font-family="Georgia, serif" font-weight="normal">-$845</text>
+<text x="1294" y="147" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">On table</text>
+<text x="1386" y="147" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">48 bets, $1,436</text>
+<text x="1294" y="170" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Last</text>
+<text x="1386" y="170" font-size="18" fill="#5fe08a" text-anchor="start" font-family="Georgia, serif" font-weight="normal">+$20  120W, 100L</text>
+<text x="1590" y="124" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Bets</text>
+<text x="1652" y="124" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">116</text>
+<text x="1590" y="147" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Won</text>
+<text x="1652" y="147" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">74, 63.79%</text>
+<text x="1590" y="170" font-size="18" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Lost</text>
+<text x="1652" y="170" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">42, 36.21%</text>
+<rect x="128" y="190" width="96" height="62" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="176.0" y="228.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">LAY</text>
+<rect x="224" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="303.0" cy="238.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="303.0" cy="236.0" r="12.5" fill="#222222" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="303.0" cy="236.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="382" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="540" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="698" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="856" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1014" y="190" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1093.0" cy="238.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1093.0" cy="236.0" r="12.5" fill="#222222" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="1093.0" cy="236.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1093.0" cy="209.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1093.0" cy="207.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="1093.0" cy="207.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="128" y="252" width="96" height="62" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="176.0" y="279.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">DON&#x27;T</text>
+<text x="176.0" y="301.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">COME</text>
+<rect x="224" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="382" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="540" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="698" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="856" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="942.0" cy="300.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="942.0" cy="298.0" r="12.5" fill="#222222" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="942.0" cy="298.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="928.0" cy="300.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="928.0" cy="298.0" r="12.5" fill="#1e8449" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="928.0" cy="298.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="1014" y="252" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="128" y="314" width="96" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="224" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="303.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">4</text>
+<rect x="382" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="461.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">5</text>
+<rect x="540" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="603.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">SIX</text>
+<circle cx="671" cy="339" r="19" fill="#fff" stroke="#222" stroke-width="3" />
+<text x="671" y="345" font-size="18" fill="#111" text-anchor="middle" font-family="Arial" font-weight="bold">ON</text>
+<rect x="698" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="777.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">8</text>
+<rect x="856" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="935.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">NINE</text>
+<rect x="1014" y="314" width="158" height="50" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1093.0" y="352" font-size="36" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">10</text>
+<rect x="128" y="364" width="96" height="62" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="176.0" y="402.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">COME</text>
+<rect x="224" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="382" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="423.0" cy="383.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="423.0" cy="381.0" r="12.5" fill="#1e8449" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="423.0" cy="381.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="409.0" cy="383.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="409.0" cy="381.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="409.0" cy="381.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="513.0" cy="383.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="513.0" cy="381.0" r="12.5" fill="#1e8449" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="513.0" cy="381.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="499.0" cy="383.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="499.0" cy="381.0" r="12.5" fill="#1e8449" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="499.0" cy="381.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="540" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="698" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="732.0" cy="412.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="732.0" cy="410.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="732.0" cy="410.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="856" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1014" y="364" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="128" y="426" width="96" height="62" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="176.0" y="464.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">PLACE</text>
+<rect x="224" y="426" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="382" y="426" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="461.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="461.0" cy="443.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="461.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="540" y="426" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="574.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="574.0" cy="443.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="574.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="619.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="619.0" cy="443.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="619.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="664.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="664.0" cy="443.0" r="12.5" fill="#1e8449" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="664.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="574.0" cy="474.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="574.0" cy="472.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="574.0" cy="472.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="698" y="426" width="158" height="62" rx="0" fill="url(#hot)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="732.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="732.0" cy="443.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="732.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="777.0" cy="445.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="777.0" cy="443.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="777.0" cy="443.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="732.0" cy="474.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="732.0" cy="472.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="732.0" cy="472.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="856" y="426" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1014" y="426" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="128" y="488" width="96" height="62" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="176.0" y="526.0" font-size="18" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">BUY</text>
+<rect x="224" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="303.0" cy="507.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="303.0" cy="505.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="303.0" cy="505.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="348.0" cy="507.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="348.0" cy="505.0" r="12.5" fill="#222222" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="348.0" cy="505.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="382" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="540" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="698" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="856" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1014" y="488" width="158" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1138.0" cy="507.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1138.0" cy="505.0" r="12.5" fill="#222222" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="1138.0" cy="505.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="128" y="550" width="254" height="76" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="318" cy="605.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="318" cy="603.0" r="12.5" fill="#1e8449" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="318" cy="603.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="200" y="582" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">DON&#x27;T</text>
+<text x="200" y="609" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">COME</text>
+<rect x="382" y="550" width="790" height="76" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1092" cy="576.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1092" cy="574.0" r="12.5" fill="#c0392b" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="1092" cy="574.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="688" y="601" font-size="40" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">COME</text>
+<rect x="128" y="626" width="1044" height="76" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1047" cy="652.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1047" cy="650.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="1047" cy="650.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1047" cy="681.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1047" cy="679.0" r="12.5" fill="#e8e8e8" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="1047" cy="679.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="218" y="675" font-size="32" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">FIELD</text>
+<text x="458" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">②</text>
+<text x="538" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">3</text>
+<text x="618" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">4</text>
+<text x="698" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">9</text>
+<text x="778" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">10</text>
+<text x="858" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">11</text>
+<text x="938" y="664" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">⑫</text>
+<text x="458" y="690" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">2 to 1</text>
+<text x="938" y="690" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">3 to 1</text>
+<rect x="128" y="702" width="1044" height="62" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1099" cy="750.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1099" cy="748.0" r="12.5" fill="#222222" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="1099" cy="748.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1085" cy="750.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1085" cy="748.0" r="12.5" fill="#222222" stroke="#e58cff" stroke-width="3.5" />
+<circle cx="1085" cy="748.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="548" y="743" font-size="28" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">DON&#x27;T PASS   ·   12 is a push</text>
+<rect x="128" y="764" width="1044" height="82" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1054" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1054" cy="791.0" r="12.5" fill="#1e8449" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="1054" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1040" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1040" cy="791.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="1040" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1099" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1099" cy="791.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="1099" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1085" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1085" cy="791.0" r="12.5" fill="#1e8449" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="1085" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1144" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1144" cy="791.0" r="12.5" fill="#222222" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="1144" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1130" cy="793.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1130" cy="791.0" r="12.5" fill="#1e8449" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="1130" cy="791.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1054" cy="822.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1054" cy="820.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="1054" cy="820.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1040" cy="822.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1040" cy="820.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="1040" cy="820.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="548" y="822" font-size="46" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">PASS LINE</text>
+<rect x="1172" y="190" width="620" height="40" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1482.0" y="219" font-size="24" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  HARDWAYS  ♛</text>
+<rect x="1172.0" y="230" width="310.0" height="94" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1378.0" cy="294.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1378.0" cy="292.0" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="1378.0" cy="292.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<circle cx="1378.0" cy="265.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1378.0" cy="263.0" r="12.5" fill="#c0392b" stroke="#ff7043" stroke-width="3.5" />
+<circle cx="1378.0" cy="263.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="1186.0" y="242" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1196.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1206.0" cy="262.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1216.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="1232.0" y="242" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1242.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1252.0" cy="262.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1262.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="1288.0" y="273" font-size="30" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">6</text>
+<text x="1186.0" y="308" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Hard, 9 to 1</text>
+<rect x="1482.0" y="230" width="310.0" height="94" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1760.0" cy="265.0" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1760.0" cy="263.0" r="12.5" fill="#1e8449" stroke="#ffd23f" stroke-width="3.5" />
+<circle cx="1760.0" cy="263.0" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="1496.0" y="242" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1506.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1506.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1526.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1526.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="1542.0" y="242" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1552.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1552.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1572.0" cy="252.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1572.0" cy="272.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="1598.0" y="273" font-size="30" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">8</text>
+<text x="1496.0" y="308" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Hard, 9 to 1</text>
+<rect x="1172.0" y="324" width="310.0" height="94" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1186.0" y="336" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1196.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1216.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="1232.0" y="336" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1242.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1262.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="1288.0" y="367" font-size="30" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">4</text>
+<text x="1186.0" y="402" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Hard, 7 to 1</text>
+<rect x="1482.0" y="324" width="310.0" height="94" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1496.0" y="336" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1506.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1506.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1516.0" cy="356.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1526.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1526.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<rect x="1542.0" y="336" width="40" height="40" rx="8" fill="url(#die)" stroke="#5c0a14" stroke-width="2" />
+<circle cx="1552.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1552.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1562.0" cy="356.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1572.0" cy="346.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<circle cx="1572.0" cy="366.0" r="3.8" fill="#fff" stroke="none" stroke-width="2" />
+<text x="1598.0" y="367" font-size="30" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">10</text>
+<text x="1496.0" y="402" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Hard, 7 to 1</text>
+<rect x="1172" y="418" width="620" height="41" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1482.0" y="447" font-size="24" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  ONE ROLL BETS  ♛</text>
+<rect x="1172.0" y="459" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1188.0" y="496.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Any Seven</text>
+<text x="1188.0" y="519.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">4 to 1</text>
+<rect x="1482.0" y="459" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1498.0" y="496.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Any Craps</text>
+<text x="1498.0" y="519.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">7 to 1</text>
+<rect x="1172.0" y="540" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1410.0" cy="568.5" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1410.0" cy="566.5" r="12.5" fill="#c0392b" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="1410.0" cy="566.5" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="1188.0" y="577.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">C &amp; E</text>
+<text x="1188.0" y="600.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">2, 3, 12 and 11</text>
+<rect x="1482.0" y="540" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1498.0" y="577.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">7 or 11</text>
+<text x="1498.0" y="600.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">7 and 11</text>
+<rect x="1172.0" y="621" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1188.0" y="658.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">Horn</text>
+<text x="1188.0" y="681.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">2, 3, 11, 12</text>
+<rect x="1482.0" y="621" width="310.0" height="81" rx="0" fill="url(#felt)" stroke="#ffffff" stroke-width="2.5" />
+<circle cx="1684.0" cy="678.5" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="1684.0" cy="676.5" r="12.5" fill="#c0392b" stroke="#4cd964" stroke-width="3.5" />
+<circle cx="1684.0" cy="676.5" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<text x="1498.0" y="658.5" font-size="22" fill="url(#gold)" text-anchor="start" font-family="Georgia, serif" font-weight="bold">World</text>
+<text x="1498.0" y="681.5" font-size="18" fill="#ffffff" text-anchor="start" font-family="Georgia, serif" font-weight="normal">Horn and 7</text>
+<rect x="1172" y="702" width="620" height="46" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<text x="1482.0" y="733" font-size="24" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">♛  PROGRESSIVE BETS  ♛  ▸</text>
+<rect x="1172.0" y="748" width="103.33333333333333" height="49" rx="0" fill="#ff7043" stroke="#ffffff" stroke-width="2.5" />
+<text x="1223.6666666666667" y="781" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">3</text>
+<rect x="1172.0" y="797" width="103.33333333333333" height="49" rx="0" fill="#ff7043" stroke="#ffffff" stroke-width="2.5" />
+<text x="1223.6666666666667" y="830" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$15</text>
+<rect x="1275.3333333333333" y="748" width="103.33333333333333" height="49" rx="0" fill="#4dd8f0" stroke="#ffffff" stroke-width="2.5" />
+<text x="1327.0" y="781" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">2</text>
+<rect x="1275.3333333333333" y="797" width="103.33333333333333" height="49" rx="0" fill="#4dd8f0" stroke="#ffffff" stroke-width="2.5" />
+<text x="1327.0" y="830" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$10</text>
+<rect x="1378.6666666666667" y="748" width="103.33333333333333" height="49" rx="0" fill="#ffd23f" stroke="#ffffff" stroke-width="2.5" />
+<text x="1430.3333333333335" y="781" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">6</text>
+<rect x="1378.6666666666667" y="797" width="103.33333333333333" height="49" rx="0" fill="#ffd23f" stroke="#ffffff" stroke-width="2.5" />
+<text x="1430.3333333333335" y="830" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$50</text>
+<rect x="1482.0" y="748" width="103.33333333333333" height="49" rx="0" fill="#4cd964" stroke="#ffffff" stroke-width="2.5" />
+<text x="1533.6666666666667" y="781" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">2</text>
+<rect x="1482.0" y="797" width="103.33333333333333" height="49" rx="0" fill="#4cd964" stroke="#ffffff" stroke-width="2.5" />
+<text x="1533.6666666666667" y="830" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$10</text>
+<rect x="1585.3333333333333" y="748" width="103.33333333333333" height="49" rx="0" fill="#e58cff" stroke="#ffffff" stroke-width="2.5" />
+<text x="1637.0" y="781" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">3</text>
+<rect x="1585.3333333333333" y="797" width="103.33333333333333" height="49" rx="0" fill="#e58cff" stroke="#ffffff" stroke-width="2.5" />
+<text x="1637.0" y="830" font-size="24" fill="#101010" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$75</text>
+<rect x="1688.6666666666665" y="748" width="103.33333333333333" height="49" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<rect x="1688.6666666666665" y="797" width="103.33333333333333" height="49" rx="0" fill="url(#felt2)" stroke="#ffffff" stroke-width="2.5" />
+<g transform="translate(72 426) rotate(90) scale(0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#ff7043" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f1c7a3" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(72 610) rotate(90) scale(-0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#ff7043" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f1c7a3" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f1c7a3" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f1c7a3" stroke="none" stroke-width="0" />
+</g>
+<rect x="12.0" y="466.0" width="104" height="104" rx="8" fill="url(#dark)" stroke="#ff7043" stroke-width="3" />
+<text x="64" y="490.0" font-size="20" fill="#ff7043" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Ivy</text>
+<text x="64" y="513" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$1,240</text>
+<text x="64" y="536" font-size="18" fill="#5fe08a" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">+$240</text>
+<text x="64" y="559" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">9: $95</text>
+<g transform="translate(202 908) rotate(0) scale(-0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#4dd8f0" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#8d5a3b" stroke="none" stroke-width="0" />
+</g>
+<rect x="230.0" y="872.0" width="212" height="84" rx="8" fill="url(#dark)" stroke="#4dd8f0" stroke-width="3" />
+<text x="336" y="896.0" font-size="20" fill="#4dd8f0" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Marcus</text>
+<text x="336" y="920" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$860 (<tspan fill="#ff7a70">-$140</tspan>)</text>
+<text x="336" y="945" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">10 bets, $195</text>
+<g transform="translate(618 908) rotate(0) scale(-0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#ffd23f" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#e9b48c" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(886 908) rotate(0) scale(0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#ffd23f" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#e9b48c" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#e9b48c" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#e9b48c" stroke="none" stroke-width="0" />
+</g>
+<rect x="646.0" y="872.0" width="212" height="84" rx="8" fill="url(#dark)" stroke="#ffd23f" stroke-width="5" />
+<text x="752" y="896.0" font-size="20" fill="#ffd23f" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">You</text>
+<text x="752" y="920" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$2,015 (<tspan fill="#5fe08a">+$515</tspan>)</text>
+<text x="752" y="945" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">12 bets, $475</text>
+<g transform="translate(1034 908) rotate(0) scale(-0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#4cd964" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#c98f64" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(1302 908) rotate(0) scale(0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#4cd964" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#c98f64" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#c98f64" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#c98f64" stroke="none" stroke-width="0" />
+</g>
+<rect x="1062.0" y="872.0" width="212" height="84" rx="8" fill="url(#dark)" stroke="#4cd964" stroke-width="3" />
+<text x="1168" y="896.0" font-size="20" fill="#4cd964" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola ⚄</text>
+<text x="1168" y="920" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$430 (<tspan fill="#ff7a70">-$70</tspan>)</text>
+<text x="1168" y="945" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">9 bets, $46</text>
+<g transform="translate(1450 908) rotate(0) scale(-0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#e58cff" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f3d2b8" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(1718 908) rotate(0) scale(0.72 0.72)">
+<rect x="-21" y="34" width="42" height="30" rx="5" fill="#e58cff" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f3d2b8" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#f3d2b8" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#f3d2b8" stroke="none" stroke-width="0" />
+</g>
+<rect x="1478.0" y="872.0" width="212" height="84" rx="8" fill="url(#dark)" stroke="#e58cff" stroke-width="3" />
+<text x="1584" y="896.0" font-size="20" fill="#e58cff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Dutch</text>
+<text x="1584" y="920" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$3,300 (<tspan fill="#5fe08a">+$300</tspan>)</text>
+<text x="1584" y="945" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">8 bets, $625</text>
+<rect x="1804.0" y="466.0" width="104" height="104" rx="8" fill="none" stroke="#5f9a78" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1856" y="524" font-size="20" fill="#a9d3b8" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">Open</text>
+<rect x="0" y="980" width="1920" height="100" rx="0" fill="url(#dark)" stroke="url(#gold)" stroke-width="2" />
+<circle cx="740" cy="1030" r="41" fill="#e8e8e8" stroke="url(#gold)" stroke-width="5" />
+<circle cx="740" cy="1030" r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="740" y="1038" font-size="26" fill="#111" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$1</text>
+<circle cx="838" cy="1030" r="41" fill="#c0392b" stroke="url(#gold)" stroke-width="5" />
+<circle cx="838" cy="1030" r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="838" y="1038" font-size="26" fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$5</text>
+<circle cx="936" cy="1030" r="41" fill="#1e8449" stroke="url(#gold)" stroke-width="5" />
+<circle cx="936" cy="1030" r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="936" y="1038" font-size="26" fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$25</text>
+<circle cx="1034" cy="1030" r="41" fill="#222222" stroke="url(#gold)" stroke-width="5" />
+<circle cx="1034" cy="1030" r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1034" y="1038" font-size="20" fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$100</text>
+<rect x="1106" y="995" width="160" height="70" rx="10" fill="#000" stroke="url(#gold)" stroke-width="3" />
+<text x="1186" y="1042" font-size="34" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">$30</text>
+<rect x="1284" y="995" width="110" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<text x="1339" y="1038" font-size="24" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Clear</text>
+<rect x="1406" y="995" width="110" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<text x="1461" y="1038" font-size="24" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Undo</text>
+<rect x="1532" y="995" width="58" height="70" rx="10" fill="url(#felt2)" stroke="url(#gold)" stroke-width="2" />
+<rect x="1551" y="1016" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="1565" y="1016" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="1602" y="989" width="300" height="82" rx="16" fill="url(#red)" stroke="url(#gold)" stroke-width="5" />
+<text x="1752" y="1022" font-size="28" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
+<text x="1752" y="1046" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola rolls in 6</text>
+<rect x="1622" y="1054" width="260" height="8" rx="4" fill="#3d0a1a" stroke="none" stroke-width="2" />
+<rect x="1622" y="1054" width="156.0" height="8" rx="4" fill="url(#gold)" stroke="none" stroke-width="2" />
+<g transform="translate(615 581) rotate(25) scale(0.8 0.8)">
+<rect x="-21" y="34" width="42" height="422" rx="5" fill="#4dd8f0" stroke="#1a0d08" stroke-width="3" />
+<rect x="-25" y="24" width="50" height="14" rx="5" fill="#fff" stroke="#1a0d08" stroke-width="3" />
+<g transform="rotate(38 -20 2)">
+<rect x="-34" y="-24" width="13" height="36" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="3" />
+</g>
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#8d5a3b" stroke="#1a0d08" stroke-width="5" />
+<rect x="-22" y="-46" width="11" height="40" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="-10" y="-54" width="11" height="48" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="2" y="-52" width="11" height="46" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="13" y="-43" width="10" height="38" rx="6" fill="#8d5a3b" stroke="none" stroke-width="0" />
+<rect x="-23" y="-20" width="46" height="46" rx="14" fill="#8d5a3b" stroke="none" stroke-width="0" />
+</g>
+<circle cx="636" cy="538" r="14.0" fill="#000" stroke="none" stroke-width="2" opacity="0.35"/>
+<circle cx="636" cy="536" r="12.5" fill="#c0392b" stroke="#4dd8f0" stroke-width="3.5" />
+<circle cx="636" cy="536" r="6.3" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+<rect x="16" y="992" width="640" height="96" rx="12" fill="#000" stroke="none" stroke-width="2" opacity="0.45"/>
+<rect x="8" y="982" width="640" height="96" rx="12" fill="url(#dark)" stroke="url(#gold)" stroke-width="4" />
+<path d="M10 1022 v-26 a12 12 0 0 1 12 -12 h612 a12 12 0 0 1 12 12 v26 z" fill="url(#red)"/>
+<text x="328.0" y="1011" font-size="22" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Messages</text>
+<text x="622" y="1012" font-size="22" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">✕</text>
+<path d="M640 1072 L642 1070" stroke="url(#gold)" stroke-width="2"/>
+<path d="M633 1072 L642 1063" stroke="url(#gold)" stroke-width="2"/>
+<path d="M626 1072 L642 1056" stroke="url(#gold)" stroke-width="2"/>
+<text x="24" y="1046" font-size="18" font-family="Georgia, serif" xml:space="preserve"><tspan fill="#4cd964">Lola</tspan><tspan fill="#ffffff"> has the dice. The point is 6.</tspan></text>
+<text x="24" y="1071" font-size="18" font-family="Georgia, serif" xml:space="preserve"><tspan fill="#4dd8f0">Marcus</tspan><tspan fill="#ffffff"> bets </tspan><tspan fill="#5fe08a">$5</tspan><tspan fill="#ffffff"> on Come</tspan></text>
+<rect x="630" y="1028" width="9" height="24" rx="4" fill="#2a3a78" stroke="none" stroke-width="2" />
+<rect x="630" y="1042.4" width="9" height="9.600000000000001" rx="4" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="720" y="496" width="262" height="66" rx="8" fill="#050b24" stroke="url(#gold)" stroke-width="3" />
+<text x="851" y="523" font-size="20" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Place 8, pays 7 to 6</text>
+<text x="851" y="547" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="normal">Click to bet $30</text>
+<path d="M792 448 l0 30 l8 -7 l6 13 l6 -3 l-6 -12 l10 0 z" fill="#fff" stroke="#000" stroke-width="2"/>
+</svg>

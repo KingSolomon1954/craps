@@ -302,12 +302,17 @@ CUI Display CRC Cards
 Graphical User Interface
 ------------------------
 
-TBS
+.. include:: view/GuiOverview.inc
 
-Physics Engine
-^^^^^^^^^^^^^^
+GUI Table Screen
+----------------
 
-TBS
+.. include:: view/GuiTable.inc
+
+GUI Hands, Chips and Dice
+-------------------------
+
+.. include:: view/GuiAnimation.inc
 
 Features
 ========
