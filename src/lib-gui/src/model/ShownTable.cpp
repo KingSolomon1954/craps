@@ -5,11 +5,35 @@
 //----------------------------------------------------------------
 
 #include <gui/model/ShownTable.h>
+#include <craps/CrapsBet.h>
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
 #include <algorithm>
 
 using namespace Gui;
+
+namespace {
+
+//----------------------------------------------------------------
+//
+// A Pass Line or Don't Pass bet has the point as its pivot, but stays on
+// its line. All others with a pivot are on that number.
+//
+std::vector<ShownBet>
+copyBets(const Craps::Player& player)
+{
+    std::vector<ShownBet> bets;
+    for (const Craps::BetPtr& bet : player.getBets())
+    {
+        const BetName name   = bet->betName();
+        const bool    onLine = name == BetName::PassLine || name == BetName::DontPass;
+        bets.push_back({name, onLine ? 0 : bet->pivot(),
+                        bet->contractAmount(), bet->oddsAmount()});
+    }
+    return bets;
+}
+
+} // namespace
 
 //----------------------------------------------------------------
 
@@ -59,7 +83,8 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .numProgressive = player->getNumProgressiveBets(),
             .progressive    = player->getProgressiveAmountOnTable(),
             .isUser    = isUser(player),
-            .isShooter = player == shooter
+            .isShooter = player == shooter,
+            .bets      = copyBets(*player)
         };
     }
 

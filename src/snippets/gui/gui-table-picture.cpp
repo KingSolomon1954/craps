@@ -48,6 +48,29 @@ sample()
         Gui::ShownPlayer{.name = "Paige", .balance = 30300, .net = 300, .numBets = 12, .onTable = 5210},
         std::nullopt
     }};
+    t.seats[0]->bets = {{BetName::PassLine, 0, 5, 25}, {BetName::Come, 5, 5, 25},
+                        {BetName::Place, 6, 6}, {BetName::Place, 8, 6},
+                        {BetName::Field, 0, 5}, {BetName::Hardway, 6, 5}};
+    t.seats[1]->bets = {{BetName::PassLine, 0, 25, 25}, {BetName::Lay, 10, 26},
+                        {BetName::Place, 6, 30}, {BetName::Place, 8, 30},
+                        {BetName::Place, 5, 25}, {BetName::Buy, 4, 25},
+                        {BetName::Come, 0, 10}, {BetName::CandE, 0, 6}};
+    t.seats[2]->bets = {{BetName::PassLine, 0, 25, 100}, {BetName::Come, 5, 25, 25},
+                        {BetName::Buy, 4, 100}, {BetName::Buy, 10, 100},
+                        {BetName::Hardway, 8, 25}};
+    // One of each, to see that every location has room
+    const Gui::TableLayout layout;
+    for (std::size_t i = 0; i < layout.spots().size(); ++i)
+    {
+        const Gui::TableSpot& spot = layout.spots()[i];
+        const bool odds = spot.isResting() || spot.bet == BetName::PassLine ||
+                          spot.bet == BetName::DontPass;
+        t.seats[3]->bets.push_back({spot.bet, spot.number, i % 2 ? 1u : 500u,
+                                    odds ? 50u : 0u});
+    }
+    t.seats[4]->bets = {{BetName::DontPass, 0, 100, 100}, {BetName::DontCome, 9, 25, 100},
+                        {BetName::DontCome, 0, 25}, {BetName::Lay, 4, 100},
+                        {BetName::Lay, 10, 100}, {BetName::World, 0, 5}};
     t.house = {.net = -845, .numBets = 41, .onTable = 1236430, .lastIn = 120,
                .lastOut = 100, .won = 74, .lost = 42};
     t.seats[0]->numProgressive = 2;

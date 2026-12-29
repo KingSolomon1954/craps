@@ -12,6 +12,7 @@ add_executable(gui-ut
     ScreenFitTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp
+    TableStyleTest.cpp
     TableWatcherTest.cpp
     WordsTest.cpp
 )

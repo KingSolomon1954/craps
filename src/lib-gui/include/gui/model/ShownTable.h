@@ -7,6 +7,7 @@
 #pragma once
 
 #include <controller/configuration/RollHistoryFormat.h>
+#include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <array>
 #include <cstddef>
@@ -17,6 +18,15 @@
 namespace Craps { class CrapsTable; }  // fwd
 
 namespace Gui {
+
+/// One bet on the felt. Progressive bets are not among them.
+struct ShownBet
+{
+    BetName    name   = BetName::Invalid;
+    unsigned   number = 0;        ///< The number it is on, 0 if on none
+    Gen::Money amount = 0;        ///< Without the odds
+    Gen::Money odds   = 0;
+};
 
 struct ShownPlayer
 {
@@ -29,6 +39,7 @@ struct ShownPlayer
     Gen::Money  progressive    = 0;  ///< Their part of onTable
     bool        isUser    = false;
     bool        isShooter = false;
+    std::vector<ShownBet> bets;
 };
 
 struct ShownRoll

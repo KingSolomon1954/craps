@@ -5,6 +5,8 @@
 //----------------------------------------------------------------
 
 #include <gui/style/TableStyle.h>
+#include <algorithm>
+#include <ranges>
 
 using namespace Gui;
 
@@ -31,8 +33,28 @@ TableStyle::royalBlue()
         .point      = {rgb(0xd9a2ff)},
         .openSeat   = {rgb(0x8fc3a4)},
         .seats      = {rgb(0xff7043), rgb(0x4dd8f0), rgb(0xffd23f),
-                       rgb(0x4cd964), rgb(0xe58cff), rgb(0x9fb2ea)}
+                       rgb(0x4cd964), rgb(0xe58cff), rgb(0x9fb2ea)},
+        .chips      =
+        {{
+            {   1, {rgb(0xffffff), rgb(0xc4c4c4)} },
+            {   5, {rgb(0xe0503f), rgb(0x9c2417)} },
+            {  25, {rgb(0x2bab61), rgb(0x12602f)} },
+            { 100, {rgb(0x4a4a4a), rgb(0x0c0c0c)} }
+        }}
     };
+}
+
+//----------------------------------------------------------------
+
+const ChipStyle&
+TableStyle::chipFor(unsigned amount) const
+{
+    const auto down = chips | std::views::reverse;
+    const auto it   = std::ranges::find_if(down, [&](const ChipStyle& chip)
+    {
+        return chip.value <= amount;
+    });
+    return it == down.end() ? chips.front() : *it;
 }
 
 //----------------------------------------------------------------

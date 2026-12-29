@@ -123,3 +123,56 @@ TEST_CASE("ShownTable:the user is lower left and the rest follow around")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("ShownTable:has every bet where it is on the felt")
+{
+    Craps::TableConfig config;
+    config.maxSessions    = 50;
+    config.maxRecentRolls = 25;
+    const std::unique_ptr<Craps::Player> player(Craps::Player::createPlayer("Ivy"));
+    Craps::CrapsTable table("Table-1", config);
+    REQUIRE(player->joinTable(table));
+
+    auto shown = [&](BetName name) -> std::vector<Gui::ShownBet>
+    {
+        std::vector<Gui::ShownBet> found;
+        for (const Gui::ShownBet& bet :
+             Gui::copyTable(table, player->getPlayerId()).seats[1]->bets)
+        {
+            if (bet.name == name) found.push_back(bet);
+        }
+        return found;
+    };
+
+    REQUIRE(player->makeOrChangeBet(BetName::PassLine, 10, 0));
+    REQUIRE(player->makeOrChangeBet(BetName::Hardway,   5, 8));
+    REQUIRE(shown(BetName::PassLine).size() == 1);
+    CHECK(shown(BetName::PassLine)[0].amount == 10);
+    CHECK(shown(BetName::PassLine)[0].odds   == 0);
+    REQUIRE(shown(BetName::Hardway).size() == 1);
+    CHECK(shown(BetName::Hardway)[0].number == 8);
+
+    // With a point the bet stays on its line, and takes odds
+    table.testRollDice(4, 2);
+    const Craps::BetPtr line = player->findBet(BetName::PassLine, 6);
+    REQUIRE(line);
+    REQUIRE(player->setOddsAmount(line, 20));
+    REQUIRE(shown(BetName::PassLine).size() == 1);
+    CHECK(shown(BetName::PassLine)[0].number == 0);
+    CHECK(shown(BetName::PassLine)[0].odds   == 20);
+
+    // A Come bet moves to its number
+    REQUIRE(player->makeOrChangeBet(BetName::Come, 15, 0));
+    REQUIRE(shown(BetName::Come).size() == 1);
+    CHECK(shown(BetName::Come)[0].number == 0);
+    table.testRollDice(5, 4);
+    REQUIRE(shown(BetName::Come).size() == 1);
+    CHECK(shown(BetName::Come)[0].number == 9);
+    CHECK(shown(BetName::Come)[0].amount == 15);
+
+    // Seven out takes them all
+    table.testRollDice(3, 4);
+    CHECK(Gui::copyTable(table, player->getPlayerId()).seats[1]->bets.empty());
+}
+
+//----------------------------------------------------------------

@@ -52,7 +52,7 @@ private:
 @brief Draws the table: the bars, the rail, the seats, and the felt.
 
 The places of the bets come from TableLayout, the colors from TableStyle,
-and everything that can change from the ShownTable. Chips are not drawn yet.
+and everything that can change from the ShownTable.
 
 */
 

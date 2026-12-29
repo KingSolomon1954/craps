@@ -6,6 +6,7 @@
 
 #include <gui/table/TableScreen.h>
 #include <gui/draw/Die.h>
+#include <gui/table/Bets.h>
 #include <gui/table/HousePanel.h>
 #include <gui/table/PointPanel.h>
 #include <gui/table/RollHistory.h>
@@ -50,6 +51,7 @@ TableScreen::draw(Canvas& canvas, const ShownTable& table) const
     drawHardways(canvas);
     drawOneRolls(canvas);
     drawProgressive(canvas, table);
+    drawBets(canvas, style_, layout_, table);
 }
 
 //----------------------------------------------------------------

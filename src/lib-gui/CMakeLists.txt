@@ -13,11 +13,13 @@ add_library(gui STATIC
     src/core/TableWatcher.cpp
     src/draw/Backdrop.cpp
     src/draw/Canvas.cpp
+    src/draw/Chip.cpp
     src/draw/Die.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/Bets.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/RollHistory.cpp

@@ -12,6 +12,12 @@
 
 ### Put the compiled SFML in the podman image later
 
+### GUI chips need better artwork
+- The drawn chips look amateurish next to the rest of the table
+- Look at real artwork, and at why emojis show so much detail when so small
+- More detail when the window, and so the chips, are larger
+- Check that the license of any artwork allows shipping it
+
 ## Done
 
 (Done) Makefile builds CUI, GUI or both. UI=cui|gui|both, set-ui-*\
