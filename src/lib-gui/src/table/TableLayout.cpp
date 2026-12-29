@@ -4,7 +4,7 @@
 //
 //----------------------------------------------------------------
 
-#include <gui/TableLayout.h>
+#include <gui/table/TableLayout.h>
 #include <algorithm>
 #include <cassert>
 

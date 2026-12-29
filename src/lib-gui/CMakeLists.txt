@@ -7,9 +7,9 @@
 find_package(SFML REQUIRED CONFIG)
 
 add_library(gui STATIC
-    src/GuiThread.cpp
     src/GuiView.cpp
-    src/TableLayout.cpp
+    src/core/GuiThread.cpp
+    src/table/TableLayout.cpp
 )
 
 target_include_directories(gui

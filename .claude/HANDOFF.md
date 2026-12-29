@@ -20,7 +20,7 @@ Branch `d5-gui-startup`, from `int-gui`, has two code commits:
 - `c6afb75c` Build the console program, the GUI program, or both. `UI=cui|gui|both`
   replaced `GUI=0|1`; the default is `both`. Adds `royalcraps-gui`, which
   starts the real game but shows only an empty dark green window
-  (`src/lib-gui/src/GuiThread.cpp`). Closing the window quits.
+  (`src/lib-gui/src/core/GuiThread.cpp`). Closing the window quits.
 
 All 583 unit tests passed on the laptop, the scripted console run was fine, and
 the docs built. Howie has run both programs and says they work. CI has not

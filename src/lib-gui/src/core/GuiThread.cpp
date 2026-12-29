@@ -4,7 +4,7 @@
 //
 //----------------------------------------------------------------
 
-#include <gui/GuiThread.h>
+#include <gui/core/GuiThread.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/Globals.h>
 #include <gen/EventManager.h>

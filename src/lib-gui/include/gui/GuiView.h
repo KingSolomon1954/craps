@@ -7,7 +7,7 @@
 #pragma once
 
 #include <controller/core/View.h>
-#include <gui/GuiThread.h>
+#include <gui/core/GuiThread.h>
 
 namespace Gui {
 

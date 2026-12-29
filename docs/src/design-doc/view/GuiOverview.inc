@@ -62,6 +62,46 @@ serve both. ``make cui``, ``make gui`` and ``make gcui`` build one, the other
 or both. Each program has its own ``main()``, which passes ``GameMain`` the
 ``Ctrl::View`` to start. The Controller links neither interface.
 
+Folders
+^^^^^^^
+
+``lib-gui`` is divided by the job a class does. A folder is added with its
+first file, so some of these do not exist yet.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Folder
+     - Holds
+   * - The top
+     - ``GuiView``, which ``GameMain`` starts and stops.
+   * - ``core``
+     - The window's thread and its frame loop, receiving events and sending
+       requests, and holding the results until the dice land.
+   * - ``model``
+     - The shown table, the copy that everything is drawn from. It does not
+       use SFML.
+   * - ``style``
+     - The fonts, each table's colors and gradients, and the shader for gold
+       lettering.
+   * - ``draw``
+     - Pieces the rest draw with: shaded boxes, text, chips, dice, hands.
+   * - ``table``
+     - The table screen: the layout, felt, rail, seats, top bar, roll history
+       and bottom strip.
+   * - ``windows``
+     - The windows over the table: messages, progressive bets, dice.
+   * - ``animation``
+     - Timing and movement: the hands, the croupier, the throw.
+   * - ``dialogs``, ``menus``, ``pages``
+     - Questions, menus, and full screen pages such as Statistics and Help.
+
+* ``style`` and ``draw`` know nothing about craps.
+* ``table`` and ``windows`` draw from ``model`` and never include the engine's
+  objects, only its simple types such as ``BetName``. So the includes show
+  that no window gives a roll away.
+
 Place in the Architecture
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
