@@ -41,7 +41,9 @@ _D_SRCS  := $(D_SRC)/main/src \
             $(D_SRC)/lib-craps/src \
             $(D_SRC)/lib-craps/include \
             $(D_SRC)/lib-cui/src \
-            $(D_SRC)/lib-cui/include
+            $(D_SRC)/lib-cui/include \
+            $(D_SRC)/lib-gui/src \
+            $(D_SRC)/lib-gui/include
 
 # Using STA as the mnemonic for static analysis
 

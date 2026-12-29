@@ -35,7 +35,7 @@ endef
 
 #-----------------------------
 #
-# Running royalcraps
+# Running royalcraps CUI
 #
 #-----------------------------
 
@@ -73,6 +73,54 @@ run-royalcraps-local-as-if-fresh-install:  # Execute on local host
 	rm -rf ~/tmp/rc
 	@$(STARTING_FOLDER) \
 	_build/debug/bin/royalcraps \
+	    --sys-config-dir  assets/ \
+	    --usr-config-dir ~/tmp/rc/cfg \
+	    --usr-data-dir   ~/tmp/rc/data \
+	    --usr-state-dir  ~/tmp/rc/state \
+	    --debug --trace
+
+#-----------------------------
+#
+# Running royalcraps GUI
+#
+#-----------------------------
+
+run-royalcraps-gui:  # Execute on container
+	podman exec -it -w $(WORKDIR) \
+	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
+	    -e TERM=$$TERM -e DISPLAY=$$DISPLAY \
+	    gcc16-tools bin/royalcraps-gui \
+	    --sys-config-dir /work/craps/assets/ \
+	    --usr-config-dir /work/craps/_run/local/share/royalcraps \
+	    --usr-data-dir   /work/craps/_run/local/share/royalcraps \
+	    --usr-state-dir  /work/craps/_run/local/state/royalcraps \
+	    --debug --trace
+
+run-royalcraps-gui-local:  # Execute on local host
+	@$(STARTING_FOLDER) \
+	_build/debug/bin/royalcraps-gui \
+	    --sys-config-dir  assets/ \
+	    --usr-config-dir _run/local/share/royalcraps \
+	    --usr-data-dir   _run/local/share/royalcraps \
+	    --usr-state-dir  _run/local/state/royalcraps \
+	    --debug --trace
+
+run-royalcraps-gui-as-if-fresh-install:  # Execute on container
+	podman exec -w $(WORKDIR) gcc16-tools rm -rf /tmp/rc
+	podman exec -it -w $(WORKDIR) \
+	    -e LANG=en_US_UTF-8 -e LC_ALL=en_US.UTF-8 \
+	    -e TERM=$$TERM -e DISPLAY=$$DISPLAY \
+	    gcc16-tools bin/royalcraps-gui \
+	    --sys-config-dir /work/craps/assets/ \
+	    --usr-config-dir /tmp/rc/cfg \
+	    --usr-data-dir   /tmp/rc/data \
+	    --usr-state-dir  /tmp/rc/state \
+	    --debug --trace
+
+run-royalcraps-gui-local-as-if-fresh-install:  # Execute on local host
+	rm -rf ~/tmp/rc
+	@$(STARTING_FOLDER) \
+	_build/debug/bin/royalcraps-gui \
 	    --sys-config-dir  assets/ \
 	    --usr-config-dir ~/tmp/rc/cfg \
 	    --usr-data-dir   ~/tmp/rc/data \

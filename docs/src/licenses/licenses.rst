@@ -15,6 +15,8 @@ the license text of that component.
    /licenses/rang
    /licenses/yaml-cpp
    /licenses/cxxopts
+   /licenses/cinzel
+   /licenses/libre-baskerville
    /licenses/musl
    /licenses/gcc-runtime
    /licenses/cpp-bootstrap
@@ -35,6 +37,15 @@ These libraries are part of the game you run.
 * :doc:`yaml-cpp<yaml-cpp>` - A YAML parser and emitter in C++
 
 * :doc:`cxxopts<cxxopts>` - Lightweight C++ command line option parser
+
+In the Graphical Edition
+========================
+
+The graphical edition is in development. These fonts come with it.
+
+* :doc:`Cinzel<cinzel>` - the font of the headings
+
+* :doc:`Libre Baskerville<libre-baskerville>` - the font of the text
 
 In the Static Linux Edition
 ===========================

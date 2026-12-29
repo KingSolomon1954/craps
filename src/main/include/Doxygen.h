@@ -33,8 +33,9 @@ Craps is the Model. It plays the game and knows nothing about any user
 interface. Cui (ncurses) and Gui are the Views. Ctrl is the Controller
 and sits between them: a View never calls the Model directly. Gen holds
 the reusable utilities that all of them share. The program entry point,
-@c main(), only constructs @ref Ctrl::GameMain, which starts everything
-and blocks until the game ends.
+@c main(), only constructs a @ref Ctrl::View and passes it to
+@ref Ctrl::GameMain, which starts everything and blocks until the game
+ends.
 
 @section dox_events Events
 
@@ -81,7 +82,7 @@ src/lib-gen         Gen    general purpose library
 src/lib-craps       Craps  the Model
 src/lib-controller  Ctrl   the Controller
 src/lib-cui         Cui    console View
-src/lib-gui         Gui    graphical View (placeholder)
+src/lib-gui         Gui    graphical View (in development)
 src/main            program entry point
 @endcode
 

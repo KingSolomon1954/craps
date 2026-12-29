@@ -17,11 +17,10 @@ using namespace Ctrl;
 TEST_CASE("ConfigManager::ctor")
 {
 #if 0    
-    int argc = 3;
+    int argc = 2;
     char* argv[] = {
         const_cast<char*>("RoyalCraps"),
         const_cast<char*>("-d"),
-        const_cast<char*>("--con"),
         nullptr // NULL-terminated for safety in some tools
     };
     ConfigManager cfgMgr(argc, argv);

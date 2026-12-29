@@ -1,0 +1,60 @@
+//----------------------------------------------------------------
+//
+// File: TableWatcher.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <gui/model/ShownTable.h>
+#include <functional>
+#include <memory>
+#include <optional>
+
+namespace Gui {
+
+class TableWatcher
+{
+public:
+    using Copy = std::function<ShownTable()>;
+
+    /// @name Lifecycle
+    /// @{
+    TableWatcher() = default;
+   ~TableWatcher();
+    TableWatcher(const TableWatcher&) = delete;
+    TableWatcher& operator=(const TableWatcher&) = delete;
+    void start(Copy copy);
+    void stop();
+    /// @}
+
+    /// @name Modifiers
+    /// @{
+    std::optional<ShownTable> take();
+    /// @}
+
+private:
+    struct Inbox;
+    std::shared_ptr<Inbox> inbox_;
+};
+
+/*-----------------------------------------------------------*//**
+
+@class TableWatcher
+
+@brief Copies the table on the event thread each time it changes.
+
+@li start() makes the first copy soon after, and then one for every event
+    that says something changed. The engine finishes a whole change before
+    its events are delivered, so a copy is never half of a change.
+@li take() gives the newest copy to the GUI thread, once. Older copies that
+    were not taken are skipped.
+@li When stop() returns, copy is not running and is never called again. The
+    event manager cannot forget a subscriber, so the handlers share the
+    inbox and find it closed.
+
+*/
+
+} // namespace Gui
+
+//----------------------------------------------------------------

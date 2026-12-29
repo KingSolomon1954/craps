@@ -120,7 +120,7 @@ DEFS = "<defs>" + "".join([
     linear("count", (0, "#3852b8"), (1, "#22357f")),
     linear("lead", (0, "#17276a"), (1, "#0b153e")),
     linear("die", (0, "#e0304a"), (1, "#970f20")),
-    radial("felt", 960, 480, 980, (0, "#2c55d8"), (1, "#122a7c")),
+    radial("felt", 960, 480, 980, (0, "#2045b8"), (1, "#11276f")),
     radial("rail", 960, 520, 1080, (.6, "#127342"), (1, "#042414")),
 ]) + "</defs>"
 
@@ -354,8 +354,8 @@ def draw_numbers():
 
     w = GR - GX
     spot("Don't Come", GX, 550, 254, 76, GX + 190, 588, slot=32)
-    text(GX + 72, 582, "DON'T", 22)
-    text(GX + 72, 609, "COME", 22)
+    text(GX + 72, 582, "DON'T", 22, GOLD)
+    text(GX + 72, 609, "COME", 22, GOLD)
     spot("Come", GX + 254, 550, w - 254, 76, GR - 80, 588)
     text(GX + 560, 601, "COME", 40, GOLD)
     spot("Field", GX, 626, w, 76, GR - 80, 664)
@@ -365,7 +365,9 @@ def draw_numbers():
     text(GX + 330, 690, "2 to 1", bold=False)
     text(GX + 810, 690, "3 to 1", bold=False)
     spot("Don't Pass", GX, 702, w, 62, GR - 80, 733)
-    text(GX + 420, 743, "DON'T PASS   ·   12 is a push", 28)
+    text(GX + 372, 743, "DON'T PASS   ·   PUSH", 28, GOLD)
+    die(GX + 552, 713, 6)
+    die(GX + 598, 713, 6)
     spot("Pass Line", GX, 764, w, 82, GR - 80, 805)
     text(GX + 420, 822, "PASS LINE", 46, GOLD)
 

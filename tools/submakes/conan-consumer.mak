@@ -44,8 +44,8 @@ _CONAN_LOCKFILE_CUI_DEBUG := $(_CONAN_CFG_DIR)/debug.lock
 _CONAN_LOCKFILE_GUI_PROD  := $(_CONAN_CFG_DIR)/gui-prod.lock
 _CONAN_LOCKFILE_GUI_DEBUG := $(_CONAN_CFG_DIR)/gui-debug.lock
 
-# GUI is set in cpp.mak
-ifeq "$(GUI)" "1"
+# UI_NEEDS_SFML is set in cpp.mak
+ifeq "$(UI_NEEDS_SFML)" "yes"
     _CONAN_LOCKFILE_PROD  := $(_CONAN_LOCKFILE_GUI_PROD)
     _CONAN_LOCKFILE_DEBUG := $(_CONAN_LOCKFILE_GUI_DEBUG)
     _CONAN_GUI_ARG        := --options="&:gui=True"

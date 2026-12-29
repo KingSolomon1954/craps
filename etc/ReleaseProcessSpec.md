@@ -304,9 +304,8 @@ system it runs on except the Linux kernel.
 * **Architecture.** x86_64 only.
 * **Editions.** This is the console edition. A future GUI cannot be fully
   static, because static musl programs cannot `dlopen` and GUI stacks load
-  system libraries and drivers at run time. It is expected to be a separate
-  dynamic glibc edition (AppImage or Flatpak). `lib-gui` is a placeholder
-  today.
+  system libraries and drivers at run time. It will be a separate, dynamic
+  glibc edition in its own tarball, see section 15.1.
 
 `make release-build-static` (script `tools/scripts/release-build-static.bash`)
 runs the build and the unit tests in that container, and stages the result
@@ -576,6 +575,40 @@ v1.0.0-rc.1/        pre-releases are published but do not move latest/
 * Signed artifacts, beyond the build provenance attestation.
 * A version dropdown or "old version" banner in the docs.
 * A `Build` job that makes and verifies the tarball on every push.
+* The graphical edition, planned below.
+
+### 15.1 The graphical edition (planned)
+
+`royalcraps-gui` is in development and is not in any release. The plan is a
+second tarball, made, checked and published by the same steps as the console
+one wherever possible.
+
+* **Its own build container**, used only for this release, as Alpine is for the
+  console. A glibc program needs a C library at least as new as the one it was
+  built with, more or less, so the container has to be an old system with a
+  new compiler. AlmaLinux 8 has glibc 2.28 and offers GCC 16 as a package
+  (`gcc-toolset-16`). The game has not been built there yet.
+* **Not the `gcc` container.** It is Debian 13, and a program built there needs
+  glibc 2.38: Ubuntu 24.04, Debian 13, Fedora 39 or newer.
+* **Linked into the program:** SFML, the other Conan libraries, and the
+  compiler's runtime (`-static-libstdc++ -static-libgcc`).
+* **From the player's system:** the C library, OpenGL, udev, and the X11
+  libraries (X11, Xrandr, Xcursor, Xi). OpenGL has to match the graphics card.
+  Desktops have all of these.
+* **Also in the tarball:** the fonts in `assets/fonts` with their licenses, and
+  the licenses of SFML and its libraries, which have no page in
+  `docs/src/licenses` yet.
+* **Checks:** open the window on several distributions, in clean containers
+  with a virtual display. A developer's own desktop hides missing libraries.
+* **Not an AppImage.** One was built and it worked, but it needed two
+  downloaded tools, six bundled libraries and scripts of its own, and it ran
+  only on recent systems. It could be added later around the same program.
+
+To be done before the first release of it:
+
+* Give the two programs their final names ("Two Programs" in the design
+  document, `docs/src/design-doc/view/GuiOverview.inc`).
+* Stop both programs from running at the same time. They save the same files.
 
 ## 16. Where Things Are
 

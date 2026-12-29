@@ -1,0 +1,69 @@
+//----------------------------------------------------------------
+//
+// File: TableWatcherTest.cpp
+//
+//----------------------------------------------------------------
+
+#include <gui/core/TableWatcher.h>
+#include <controller/core/GameEvents.h>
+#include <gen/EventManager.h>
+#include <doctest/doctest.h>
+#include <atomic>
+#include <future>
+#include <memory>
+
+namespace {
+
+// Returns when the event thread has handled everything published so far
+void waitForEvents()
+{
+    struct Done { std::shared_ptr<std::promise<void>> promise; };
+    static const bool once = []
+    {
+        Gen::EventManager::instance().subscribe<Done>(
+            [](const Done& done) { done.promise->set_value(); });
+        return true;
+    }();
+    (void) once;
+    const auto promise = std::make_shared<std::promise<void>>();
+    Gen::EventManager::instance().publish(Done{promise});
+    promise->get_future().wait();
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
+{
+    std::atomic<unsigned> copies{0};
+    Gui::TableWatcher watcher;
+    CHECK_FALSE(watcher.take());
+
+    watcher.start([&]
+    {
+        Gui::ShownTable t;
+        t.rolls = ++copies;
+        return t;
+    });
+    waitForEvents();
+    const auto first = watcher.take();
+    REQUIRE(first);
+    CHECK(first->rolls == 1);
+    CHECK_FALSE(watcher.take());
+
+    Gen::EventManager::instance().publish(Ctrl::UslPlayerBalanceChanged{});
+    Gen::EventManager::instance().publish(Ctrl::UslBettingOpened{});
+    waitForEvents();
+    const auto newest = watcher.take();
+    REQUIRE(newest);
+    CHECK(newest->rolls == 3);
+
+    watcher.stop();
+    Gen::EventManager::instance().publish(Ctrl::UslBettingOpened{});
+    waitForEvents();
+    CHECK(copies == 3);
+    CHECK_FALSE(watcher.take());
+}
+
+//----------------------------------------------------------------

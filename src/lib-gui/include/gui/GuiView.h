@@ -1,38 +1,34 @@
 //----------------------------------------------------------------
 //
-// File: Placeholder.h
+// File: GuiView.h
 //
 //----------------------------------------------------------------
 
 #pragma once
 
+#include <controller/core/View.h>
+#include <gui/core/GuiThread.h>
+
 namespace Gui {
 
-class Placeholder
+class GuiView : public Ctrl::View
 {
 public:
     /// @name Lifecycle
     /// @{
-    Placeholder();
-   ~Placeholder() = default;
+    void start() override;
+    void shutdown() override;
     /// @}
 
-    /// @name Modifiers
-    /// @{
-    /// @}
-
-    /// @name Observers
-    /// @{
-    /// @}
+private:
+    GuiThread thread_;
 };
 
 /*-----------------------------------------------------------*//**
 
-@class Placeholder
+@class GuiView
 
-@brief Placeholder for Placeholder class.
-
-Supply class description.
+@brief Starts and stops the Graphical UI for GameMain.
 
 */
 

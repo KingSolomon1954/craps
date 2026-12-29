@@ -51,9 +51,6 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
         ConfigManager::KeyDirsUsrState).value();
     
     options.add_options()
-        ("con", "run as console program (the default)")
-        ("gui", "run as GUI program (not available yet)")
-
         ("sys-config-dir", "System Config Directory instead of default",
          cxxopts::value<std::string>()->default_value(sysSharedDir))
         
@@ -97,16 +94,6 @@ ConfigCommandLine::processCmdLine(int argc, char* argv[],
         std::cout << rang::style::bold
                   << Gbl::pBuildInfo->fullInfo() << rang::style::reset;
         exit(0);
-    }
-
-    if (result.count("con"))
-    {
-        cfg.set(ConfigManager::KeyViewType, "console");
-    }
-
-    if (result.count("gui"))
-    {
-        cfg.set(ConfigManager::KeyViewType, "graphical");
     }
 
     if (result.count("sys-config-dir"))

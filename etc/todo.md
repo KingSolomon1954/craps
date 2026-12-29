@@ -14,6 +14,8 @@
 
 ## Done
 
+(Done) Makefile builds CUI, GUI or both. UI=cui|gui|both, set-ui-*\
+(Done) Separated the CUI from GameMain\
 (Done) Add set-gui, set-cui to simplify top level makes\
 (Done) GUI snippet program builds, runs on lapttop\
 (Done) Added SFML 3 to gcc16-tools container, programs builds ok\

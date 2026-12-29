@@ -1,17 +1,18 @@
 //----------------------------------------------------------------
 //
-// File: PlaceholderTest.cpp
+// File: FontsTest.cpp
 //
 //----------------------------------------------------------------
 
-#include "gui/Placeholder.h"
+#include <gui/style/Fonts.h>
 #include <doctest/doctest.h>
+#include <stdexcept>
 
 //----------------------------------------------------------------
 
-TEST_CASE("Gui::Placeholder")
+TEST_CASE("Fonts:a missing font is an error")
 {
-    REQUIRE(true);
+    CHECK_THROWS_AS(Gui::Fonts("/no/such/folder"), std::runtime_error);
 }
 
 //----------------------------------------------------------------

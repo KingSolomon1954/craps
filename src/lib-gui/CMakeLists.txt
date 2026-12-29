@@ -4,8 +4,27 @@
 #
 # -----------------------------------------------------------------
 
+find_package(SFML REQUIRED CONFIG)
+
 add_library(gui STATIC
-    src/Placeholder.cpp
+    src/GuiView.cpp
+    src/core/GuiThread.cpp
+    src/core/ScreenFit.cpp
+    src/core/TableWatcher.cpp
+    src/draw/Backdrop.cpp
+    src/draw/Canvas.cpp
+    src/draw/Die.cpp
+    src/model/ShownTable.cpp
+    src/style/Fonts.cpp
+    src/style/Gradient.cpp
+    src/style/TableStyle.cpp
+    src/table/HousePanel.cpp
+    src/table/PointPanel.cpp
+    src/table/RollHistory.cpp
+    src/table/Seats.cpp
+    src/table/TableLayout.cpp
+    src/table/TableScreen.cpp
+    src/table/Words.cpp
 )
 
 target_include_directories(gui
@@ -15,6 +34,7 @@ target_include_directories(gui
 target_link_libraries(gui
     PUBLIC gen
     PUBLIC controller
+    PUBLIC SFML::Graphics
 )
 
 # -----------------------------------------------------------------

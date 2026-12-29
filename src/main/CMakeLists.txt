@@ -4,26 +4,53 @@
 #
 # --------------------------------------------------------
 
-add_executable(${APP_EXEC}
-    src/main.cpp
-)
+# The two programs differ only in the View they start.
 
-target_include_directories(${APP_EXEC}
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
+if(BUILD_CUI)
+    add_executable(${APP_EXEC}
+        src/main.cpp
+    )
 
-target_compile_options(${APP_EXEC}
-    PUBLIC ${PROJ_COMPILE_OPTIONS}
-)
+    target_include_directories(${APP_EXEC}
+        PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
+    )
 
-target_link_libraries(${APP_EXEC}
-    PRIVATE gen
-    PRIVATE craps
-    PRIVATE controller
-    PRIVATE cui
-    PRIVATE gui
-    PRIVATE curses_dep
-)
+    target_compile_options(${APP_EXEC}
+        PUBLIC ${PROJ_COMPILE_OPTIONS}
+    )
+
+    target_link_libraries(${APP_EXEC}
+        PRIVATE gen
+        PRIVATE craps
+        PRIVATE controller
+        PRIVATE cui
+        PRIVATE curses_dep
+    )
+endif()
+
+# Its name while in development. See "Two Programs" in the design document.
+if(BUILD_GUI)
+    add_executable(royalcraps-gui
+        src/main-gui.cpp
+    )
+
+    target_compile_options(royalcraps-gui
+        PUBLIC ${PROJ_COMPILE_OPTIONS}
+    )
+
+    target_link_libraries(royalcraps-gui
+        PRIVATE gen
+        PRIVATE craps
+        PRIVATE controller
+        PRIVATE gui
+    )
+
+    # The compiler is newer than the one most systems have, so its runtime
+    # libraries go in the program. It then runs outside the container too.
+    target_link_options(royalcraps-gui
+        PRIVATE -static-libstdc++ -static-libgcc
+    )
+endif()
 
 # Address Sanitizer flags
 # add_library(asan_options INTERFACE)
@@ -46,5 +73,8 @@ target_link_libraries(${APP_EXEC}
 
 # --------------------------------------------------------
 
-# What "install" installs, used by the release build.
-include(install-rules)
+# What "install" installs, used by the release build. The GUI is not
+# installed yet.
+if(BUILD_CUI)
+    include(install-rules)
+endif()

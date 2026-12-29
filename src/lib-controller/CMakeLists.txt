@@ -52,8 +52,6 @@ target_include_directories(controller
 target_link_libraries(controller
     PUBLIC gen
     PUBLIC craps
-    PUBLIC cui
-    PUBLIC gui
     PRIVATE cxxopts::cxxopts
     PRIVATE rang::rang
     PRIVATE yaml-cpp::yaml-cpp

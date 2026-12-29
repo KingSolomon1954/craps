@@ -42,7 +42,7 @@ private:
 
 @li The entry point into CUI processing.
 @li Ncurses initializaiton
-@li Controller library pulls in this class to start it off
+@li CuiView starts and stops it for the Controller library
 
 */
 

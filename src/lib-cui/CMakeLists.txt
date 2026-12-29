@@ -6,6 +6,7 @@
 
 add_library(cui STATIC
     src/CuiMain.cpp
+    src/CuiView.cpp
     src/bases/SurfaceBase.cpp
     src/core/CuiReceiver.cpp
     src/core/CuiSender.cpp

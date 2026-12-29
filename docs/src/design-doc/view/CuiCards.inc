@@ -16,7 +16,7 @@ The entry point of the Console UI.
 
 **Collaborators**
 
-* ``GameMain`` (Controller): starts and stops it
+* ``CuiView``: starts and stops it for ``GameMain`` (Controller)
 * ``CuiThread``: started and stopped by it, and where its start-up work
   is queued
 * ``CuiReceiver``, ``ColorManager``: created by it

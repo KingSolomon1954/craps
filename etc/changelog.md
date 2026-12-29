@@ -15,6 +15,11 @@ the Unreleased text as its notes and leaves this file alone.
 - Updated the compiler and libraries the game is built with. No change to
   how it plays.
 
+### Removed
+- The `--con` and `--gui` options and the `ROYALCRAPS_VIEW_TYPE` environment
+  variable. They were for choosing a graphical version, which will be a
+  program of its own.
+
 ## 1.1.0 (2026-12-25)
 
 ### Added

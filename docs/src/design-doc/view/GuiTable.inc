@@ -20,7 +20,8 @@ What Is Where
      - The menus, the table's name, and its limits.
    * - Roll history
      - The rolls, newest first, across the whole width, in the console's
-       colors for a point, a winner and a seven-out.
+       colors for a point, a winner and a seven-out, and in the format the
+       player chose there.
    * - Far rail
      - The point, the roll number, the shooter and the last roll, where they
        are easy to find. Then the house's chips, and the house's numbers, the
@@ -31,8 +32,9 @@ What Is Where
    * - Felt, right
      - The hardways, the one roll bets, then the progressive strip.
    * - Near rail and ends
-     - The players, left to right in the order they shoot: one at each end
-       and four along the near side.
+     - The players: one at each end and four along the near side. The user
+       always has the lower left seat. The others follow in the order they
+       shoot, to the right and then around to the left end.
    * - Bottom strip
      - The chips to bet with, the amount, Clear, Undo, Pause and the roll
        button.
@@ -63,6 +65,7 @@ Rolling and the Countdown
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
 * The roll number counts the rolls of the session, as on the console.
+* Until there is a roll button the R key rolls the dice.
 * With no point the point area says COME OUT, and the marker is turned to OFF
   and rests in the empty box to the left of the numbers.
 
@@ -122,9 +125,13 @@ over the location.
 Player Information
 ^^^^^^^^^^^^^^^^^^
 
+The mockups were made before the user had a fixed seat, and show the user in the
+next one.
+
 Each seat shows the player's name, balance, net for the session, and the
 number and total of the bets on the table, progressive bets included. The
-places at the ends are narrower, so a long name is cut short there.
+places at the ends are narrower, so a long name is cut short there. Amounts
+are never cut. They get smaller when they do not fit.
 
 With the mouse over a seat, a panel shows the same information as the
 console's Player area, with the full name. It works for every player, buddies
@@ -193,10 +200,24 @@ Color Gradients
   dialogs and the full screen pages, such as Statistics and Help, take theirs
   from the same style.
 * SFML shades a shape between the colors of its corners, which is enough for
-  the bars, buttons and windows. The felt and rail can be drawn as a fan of
-  triangles or as an image. SFML draws text in one color, so gold lettering
-  needs a small shader. If a computer has no shaders the lettering is plain
-  gold.
+  the bars, buttons and windows. The felt and rail are drawn as rings of
+  triangles. SFML draws its own text in one color, so ``Gui::Canvas`` builds
+  the lettering from the letters of the font and shades them the same way. No
+  shader is needed.
+* What does not change from frame to frame is drawn once, into a picture the
+  size of the window (``Gui::Backdrop``), and copied for each frame. It is drawn
+  again when the window changes size or the shown table changes.
+
+Fonts
+^^^^^
+
+* Headings and the names of the bets are in Cinzel, whose small letters are
+  small capitals. Everything else is in Libre Baskerville.
+* Both have the SIL Open Font License. The files and their licenses are in
+  ``assets/fonts``.
+* Letters are made at their size in pixels, so they are sharp at every size of
+  the window.
+* The fonts have no crown and no numbers in a circle. Those are drawn.
 
 Betting with the Mouse
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -220,8 +241,11 @@ Sizes and Scaling
 * Everything is placed in design units of 1920 x 1080, and one SFML view
   scales them to the window. A window with another shape gets a plain border,
   so nothing is stretched.
+* The window opens at the smallest size for now. Later the first size will
+  depend on the size of the screen.
 * The smallest text is 18 units, which is 12 pixels at 1280 x 720. The chips
   on the felt are 28 units, which is about 19 pixels.
-* The places of the locations are data in one class, with no drawing in it. It
+* The places of the locations are data in one class, ``Gui::TableLayout``, with
+  no drawing in it. It
   answers which location is under a point, and where a seat's chips go. It
   can be unit tested without a window.

@@ -24,13 +24,14 @@ class ConfigManager;  // fwd
 class EventHandler;   // fwd
 class PlayerManager;  // fwd
 class TableManager;   // fwd
+class View;           // fwd
     
 class GameMain
 {
 public:
     /// @name Lifecycle
     /// @{
-    GameMain(int argc, char* argv[]);
+    GameMain(int argc, char* argv[], View& view);
    ~GameMain() = default;
     void terminateApp();
     /// @}
@@ -47,6 +48,7 @@ public:
 private:
     static GameMain*      instancePtr_;
     Gen::SignalHandler    signalHandler_;
+    View&                 view_;
     
     Gen::BuildInfo*       initBuildInfo();
     Ctrl::ConfigManager*  initConfigManager(int argc, char* argv[]);
@@ -54,7 +56,6 @@ private:
     Ctrl::TableManager*   initTableManager();
     Ctrl::PlayerManager*  initPlayerManager();
     
-    void                  initView();
     void                  logStartBanner();
     void                  setupLogging();
     void                  quietForInfoRequest(int argc, char* argv[]);
@@ -62,7 +63,6 @@ private:
     void                  explicitShutdown();
     UserState             gatherUserState() const;
     void                  saveUserState(const UserState& state) const;
-    void                  shutdownView();
 };
 
 /*-----------------------------------------------------------*//**
@@ -76,6 +76,7 @@ Responsibiities:
 @li owns Globals classes
 @li manages lifetime of Globals
 @li initialization and shutdown
+@li starts and stops the View it is given
 @li main thread blocking and signal handling
 
 */

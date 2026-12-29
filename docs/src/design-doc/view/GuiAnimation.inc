@@ -111,6 +111,11 @@ with a window open. So the GUI does not depend on pausing:
   They pause the countdown and cannot be opened while the dice are in the
   air, and the dice cannot be rolled while one is open.
 
+``Gui::ShownTable`` is the shown table and ``Gui::copyTable()`` makes the copy.
+``Gui::TableWatcher`` calls it on the event thread after each change, and gives
+the GUI thread the newest one. The single bets are not in it yet, only their
+number and total. Nothing is held yet, since there is no throw to wait for.
+
 One place holds back the results, so a window added later cannot give a roll
 away by mistake. A unit test can start a throw, change the model, and check
 that the shown table has not changed.
@@ -122,8 +127,6 @@ These ideas are not decided.
 
 * Whether a stick collects the dice after a roll and moves them to the
   shooter.
-* Which fonts to use. SFML has none of its own, so the game must include one,
-  with a license that allows it.
 * Where the artwork and sounds come from, and their licenses.
 * How much of the code that holds a roll's results can be shared with the
   console.
