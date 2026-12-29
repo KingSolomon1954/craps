@@ -56,9 +56,33 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .net       = player->getSessionNet(),
             .numBets   = player->getNumBetsOnTable(),
             .onTable   = player->getAmountOnTable(),
+            .numProgressive = player->getNumProgressiveBets(),
+            .progressive    = player->getProgressiveAmountOnTable(),
             .isUser    = isUser(player),
             .isShooter = player == shooter
         };
+    }
+
+    const Craps::LastRollStats& last  = table.getLastRollStats();
+    const Craps::BetStats&      stats = table.getCurrentStats().betStats;
+    shown.house =
+    {
+        .net     = table.getBank().getSessionNet(),
+        .numBets = table.getNumBetsOnTable(),
+        .onTable = table.getAmountOnTable(),
+        .lastIn  = last.amountWin,
+        .lastOut = last.amountLose,
+        .won     = stats.totNumLoseAllBets,
+        .lost    = stats.totNumWinsAllBets
+    };
+
+    for (const Craps::RollRecord& roll : table.getRollRecorder().records())
+    {
+        using What = ShownRoll::What;
+        shown.history.push_back({roll.d1, roll.d2,
+                                 roll.sevenOut       ? What::SevenOut :
+                                 roll.passLineWinner ? What::Winner   :
+                                 roll.point          ? What::Point    : What::Plain});
     }
     return shown;
 }

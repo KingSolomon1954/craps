@@ -20,7 +20,8 @@ What Is Where
      - The menus, the table's name, and its limits.
    * - Roll history
      - The rolls, newest first, across the whole width, in the console's
-       colors for a point, a winner and a seven-out.
+       colors for a point, a winner and a seven-out, and in the format the
+       player chose there.
    * - Far rail
      - The point, the roll number, the shooter and the last roll, where they
        are easy to find. Then the house's chips, and the house's numbers, the

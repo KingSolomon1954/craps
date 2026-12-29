@@ -251,6 +251,65 @@ Canvas::crown(sf::Vector2f center, float size, const Gradient& color)
 }
 
 //----------------------------------------------------------------
+//
+// Two towers and a wall between them, all with battlements. The stones are
+// placed around the gate and the windows.
+//
+void
+Canvas::castle(sf::Vector2f center, float size, const Gradient& color)
+{
+    auto place = [&](float x, float y)
+    {
+        return sf::Vertex{center + sf::Vector2f{x, y} * size, color.at(y + 0.5f)};
+    };
+    sf::VertexArray stones(sf::PrimitiveType::Triangles);
+    auto block = [&](float left, float top, float right, float bottom)
+    {
+        const sf::Vertex a = place(left, top),    b = place(right, top);
+        const sf::Vertex c = place(left, bottom), d = place(right, bottom);
+        for (const sf::Vertex& v : {a, b, c, c, b, d}) stones.append(v);
+    };
+
+    for (float middle : {-0.50f, 0.50f})  // The towers
+    {
+        for (float x : {-0.15f, 0.0f, 0.15f})
+        {
+            block(middle + x - 0.05f, -0.50f, middle + x + 0.05f, -0.36f);
+        }
+        block(middle - 0.20f, -0.36f, middle + 0.20f, -0.24f);
+        block(middle - 0.16f, -0.24f, middle + 0.16f, -0.12f);
+        block(middle - 0.16f, -0.12f, middle - 0.04f,  0.10f);  // Around the
+        block(middle + 0.04f, -0.12f, middle + 0.16f,  0.10f);  // window
+        block(middle - 0.16f,  0.10f, middle + 0.16f,  0.50f);
+    }
+
+    for (float x : {-0.21f, 0.0f, 0.21f})  // The wall
+    {
+        block(x - 0.06f, -0.16f, x + 0.06f, -0.04f);
+    }
+    block(-0.34f, -0.04f,  0.34f, 0.08f);
+    block(-0.34f,  0.08f, -0.16f, 0.50f);
+    block( 0.16f,  0.08f,  0.34f, 0.50f);
+
+    constexpr int   steps  = 12;  // The round top of the gate
+    constexpr float radius = 0.16f;
+    auto arch = [](float x)
+    {
+        return 0.26f - std::sqrt(std::max(0.0f, radius * radius - x * x));
+    };
+    for (int i = 0; i < steps; ++i)
+    {
+        const float wide  = 2.0f * radius / static_cast<float>(steps);
+        const float left  = -radius + static_cast<float>(i) * wide;
+        const float right = left + wide;
+        const sf::Vertex a = place(left, 0.08f),      b = place(right, 0.08f);
+        const sf::Vertex c = place(left, arch(left)), d = place(right, arch(right));
+        for (const sf::Vertex& v : {a, b, c, c, b, d}) stones.append(v);
+    }
+    target_.draw(stones);
+}
+
+//----------------------------------------------------------------
 
 unsigned
 Canvas::pixels(float size) const
@@ -364,7 +423,7 @@ Canvas::title(const std::string& words, sf::Vector2f baseline, const TextLook& l
 //----------------------------------------------------------------
 
 void
-Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f middle,
+Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
             TextLook look, float width)
 {
     auto total = [&]
@@ -375,12 +434,12 @@ Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f middle,
     };
     if (const float wide = total(); wide > width) look.size *= width / wide;
 
+    float x = baseline.x - (look.align == Align::Center ? total() / 2.0f : 0.0f);
     look.align = Align::Left;
-    float x = middle.x - total() / 2.0f;
     for (const TextPiece& piece : pieces)
     {
         look.color = piece.color;
-        text(piece.words, {x, middle.y}, look);
+        text(piece.words, {x, baseline.y}, look);
         x += textWidth(piece.words, look);
     }
 }

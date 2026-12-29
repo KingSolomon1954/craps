@@ -58,6 +58,32 @@ TEST_CASE("ShownTable:is a copy of the table")
     CHECK(after.point == 6);
     CHECK(after.die1  == 4);
     CHECK(after.die2  == 2);
+
+    using What = Gui::ShownRoll::What;
+    REQUIRE(after.history.size() == 1);
+    CHECK(after.history[0].what == What::Point);
+
+    // The seven out, seen from the house
+    REQUIRE(p1->makeProgressiveBet(Craps::ProgressiveKind::NaturalRun, 0, 5));
+    const Gui::ShownTable during = Gui::copyTable(table, p1->getPlayerId());
+    CHECK(during.seats[1]->numProgressive == 1);
+    CHECK(during.seats[1]->progressive    == 5);
+    CHECK(during.seats[1]->numBets        == 2);
+    CHECK(during.house.numBets            == 2);
+    CHECK(during.house.onTable            == 15);
+
+    table.testRollDice(3, 4);
+    const Gui::ShownTable end = Gui::copyTable(table, p1->getPlayerId());
+    REQUIRE(end.history.size() == 2);
+    CHECK(end.history[0].what == What::SevenOut);  // Newest first
+    CHECK(end.history[1].what == What::Point);
+    CHECK(end.house.won   >= 1);
+    // The seven keeps the Natural Run going, so its wager is still out
+    CHECK(end.seats[1]->onTable == 5);
+    CHECK(end.house.net == -(end.seats[1]->net +
+                             static_cast<int>(end.seats[1]->onTable)));
+    CHECK(end.house.net   >= 10);
+    CHECK(end.house.lastIn >= 10);
 }
 
 //----------------------------------------------------------------

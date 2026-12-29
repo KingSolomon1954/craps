@@ -40,3 +40,18 @@ TEST_CASE("Words:the rules of a table")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Words:percent and rolls")
+{
+    CHECK(Gui::percent(74, 116) == "63.79%");
+    CHECK(Gui::percent(0, 0)    == "0.00%");
+
+    using Format = Ctrl::RollHistoryFormat;
+    const Gui::ShownRoll roll{.die1 = 6, .die2 = 5};
+    CHECK(Gui::rollWords(roll, Format::Spaced)     == "11");
+    CHECK(Gui::rollWords(roll, Format::Commas)     == "11,");
+    CHECK(Gui::rollWords(roll, Format::DiceJoined) == "11(65)");
+    CHECK(Gui::rollWords(roll, Format::DiceComma)  == "11(6,5)");
+}
+
+//----------------------------------------------------------------

@@ -48,6 +48,26 @@ sample()
         Gui::ShownPlayer{.name = "Paige", .balance = 30300, .net = 300, .numBets = 12, .onTable = 5210},
         std::nullopt
     }};
+    t.house = {.net = -845, .numBets = 41, .onTable = 1236430, .lastIn = 120,
+               .lastOut = 100, .won = 74, .lost = 42};
+    t.seats[0]->numProgressive = 2;
+    t.seats[0]->progressive    = 30;
+    t.seats[3]->numProgressive = 13;
+    t.seats[3]->progressive    = 1234567;
+    using What = Gui::ShownRoll::What;
+    for (int i = 0; i < 8; ++i)
+    {
+        for (Gui::ShownRoll r : {Gui::ShownRoll{5, 4, What::Point},
+                                 Gui::ShownRoll{6, 6, What::Plain},
+                                 Gui::ShownRoll{3, 4, What::SevenOut},
+                                 Gui::ShownRoll{2, 2, What::Point},
+                                 Gui::ShownRoll{6, 4, What::Winner},
+                                 Gui::ShownRoll{5, 6, What::Plain},
+                                 Gui::ShownRoll{5, 5, What::Point}})
+        {
+            t.history.push_back(r);
+        }
+    }
     return t;
 }
 

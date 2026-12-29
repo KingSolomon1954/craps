@@ -54,7 +54,10 @@ GuiThread::start()
 
     watcher_.start([]
     {
-        return copyTable(*Gbl::pTable, Ctrl::CrapsReaders::getUserPlayerId());
+        ShownTable copy = copyTable(*Gbl::pTable,
+                                    Ctrl::CrapsReaders::getUserPlayerId());
+        copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
+        return copy;
     });
 }
 

@@ -40,7 +40,7 @@ private:
     void drawField      (Canvas& canvas, const ShownTable& table) const;
     void drawHardways   (Canvas& canvas) const;
     void drawOneRolls   (Canvas& canvas) const;
-    void drawProgressive(Canvas& canvas) const;
+    void drawProgressive(Canvas& canvas, const ShownTable& table) const;
     void titleCell(Canvas& canvas, const sf::FloatRect& area,
                    const std::string& words) const;
 };
@@ -52,8 +52,7 @@ private:
 @brief Draws the table: the bars, the rail, the seats, and the felt.
 
 The places of the bets come from TableLayout, the colors from TableStyle,
-and everything that can change from the ShownTable. Chips, the house and
-the roll history are not drawn yet.
+and everything that can change from the ShownTable. Chips are not drawn yet.
 
 */
 

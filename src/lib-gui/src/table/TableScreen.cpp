@@ -6,7 +6,9 @@
 
 #include <gui/table/TableScreen.h>
 #include <gui/draw/Die.h>
+#include <gui/table/HousePanel.h>
 #include <gui/table/PointPanel.h>
+#include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
 #include <gui/table/Words.h>
 #include <array>
@@ -37,7 +39,9 @@ TableScreen::draw(Canvas& canvas, const ShownTable& table) const
 {
     drawBars(canvas, table);
     drawRail(canvas);
+    drawRollHistory(canvas, style_, table);
     drawPointPanel(canvas, style_, table);
+    drawHousePanel(canvas, style_, table);
     drawSeats(canvas, style_, table);
     drawFelt(canvas);
     drawNumbers(canvas, table.point);
@@ -45,12 +49,12 @@ TableScreen::draw(Canvas& canvas, const ShownTable& table) const
     drawField(canvas, table);
     drawHardways(canvas);
     drawOneRolls(canvas);
-    drawProgressive(canvas);
+    drawProgressive(canvas, table);
 }
 
 //----------------------------------------------------------------
 //
-// The table's name and limits, and room for the menus and the roll history.
+// The table's name and limits, and room for the menus.
 // At the bottom, room for the chips and the roll button.
 //
 void
@@ -312,10 +316,10 @@ TableScreen::drawOneRolls(Canvas& canvas) const
 
 //----------------------------------------------------------------
 //
-// A box for each seat, the number of bets over their total.
+// Two boxes for each seat, in its color: the number of bets over their total.
 //
 void
-TableScreen::drawProgressive(Canvas& canvas) const
+TableScreen::drawProgressive(Canvas& canvas, const ShownTable& table) const
 {
     const float left = TableLayout::propsLeft;
     titleCell(canvas, {{left, 702.0f}, {propsWidth, 46.0f}}, "PROGRESSIVE BETS");
@@ -324,8 +328,24 @@ TableScreen::drawProgressive(Canvas& canvas) const
     for (std::size_t seat = 0; seat < TableLayout::numSeats; ++seat)
     {
         const float x = left + static_cast<float>(seat) * width;
-        titleCell(canvas, {{x, 748.0f}, {width, 49.0f}}, "");
-        titleCell(canvas, {{x, 797.0f}, {width, 49.0f}}, "");
+        const auto& player = table.seats[seat];
+        for (bool amount : {false, true})
+        {
+            const sf::FloatRect cell{{x, amount ? 797.0f : 748.0f}, {width, 49.0f}};
+            if (!player)
+            {
+                titleCell(canvas, cell, "");
+                continue;
+            }
+            const sf::Color color = style_.seats[seat].middle;
+            const Gradient  dark{sf::Color{16, 16, 16}};
+            canvas.box(cell, {color, mix(color, sf::Color::Black, 0.35f)});
+            canvas.frame(cell, style_.white, gridLine);
+            canvas.row({{amount ? Gen::MoneyUtils::toString(player->progressive)
+                                : std::to_string(player->numProgressive), dark}},
+                       cell.getCenter() + sf::Vector2f{0.0f, 8.0f},
+                       {Face::TextBold, 22.0f, dark}, width - 12.0f);
+        }
     }
 }
 

@@ -52,11 +52,12 @@ public:
     void ring (sf::Vector2f center, float radius, const Gradient& color,
                float width);
     void crown(sf::Vector2f center, float size, const Gradient& fill);
+    void castle(sf::Vector2f center, float size, const Gradient& fill);
     void text (const std::string& words, sf::Vector2f baseline,
                const TextLook& look);
     void title(const std::string& words, sf::Vector2f baseline,
                const TextLook& look);
-    void row  (const std::vector<TextPiece>& pieces, sf::Vector2f middle,
+    void row  (const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
                TextLook look, float width);
     /// @}
 
@@ -94,9 +95,12 @@ at every size of the window.
     The color goes from the top of the capitals to the baseline. No shader
     is needed: the letters are drawn as shaded shapes.
 @li title() is centered text with a crown at each side.
-@li row() is centered text in several colors. It is made smaller when it is
+@li row() is text in several colors, to the left or centered. It is made smaller when it is
     wider than the width. cutToFit() shortens words instead, with an
     ellipsis.
+
+@li crown() and castle() are as high as their size. The gate and the windows
+    of the castle are open, so what is behind them shows.
 
 It knows nothing about craps.
 

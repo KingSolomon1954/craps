@@ -6,11 +6,13 @@
 
 #pragma once
 
+#include <controller/configuration/RollHistoryFormat.h>
 #include <gen/MoneyUtils.h>
 #include <array>
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace Craps { class CrapsTable; }  // fwd
 
@@ -23,8 +25,31 @@ struct ShownPlayer
     int         net     = 0;      ///< Since the session started
     unsigned    numBets = 0;      ///< On the table, progressive bets too
     Gen::Money  onTable = 0;
+    unsigned    numProgressive = 0;  ///< Those of numBets that are progressive
+    Gen::Money  progressive    = 0;  ///< Their part of onTable
     bool        isUser    = false;
     bool        isShooter = false;
+};
+
+struct ShownRoll
+{
+    enum class What { Plain, Point, Winner, SevenOut };
+
+    unsigned die1 = 0;
+    unsigned die2 = 0;
+    What     what = What::Plain;
+};
+
+/// Seen from the house's side: it wins what the players lose.
+struct ShownHouse
+{
+    int        net     = 0;       ///< Since the session started
+    unsigned   numBets = 0;       ///< On the table now
+    Gen::Money onTable = 0;
+    Gen::Money lastIn  = 0;       ///< Won on the last roll
+    Gen::Money lastOut = 0;       ///< Paid on the last roll
+    unsigned   won     = 0;       ///< Bets, this session
+    unsigned   lost    = 0;
 };
 
 struct ShownTable
@@ -49,9 +74,13 @@ struct ShownTable
     unsigned    die2    = 0;
     std::array<Pays, 13>     field{};   ///< By the total of the dice
     std::array<std::optional<ShownPlayer>, numSeats> seats;
+    ShownHouse               house;
+    std::vector<ShownRoll>   history;   ///< Newest first
+    Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
+/// rollFormat is a setting of the player, and is left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

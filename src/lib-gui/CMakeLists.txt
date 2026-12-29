@@ -18,7 +18,9 @@ add_library(gui STATIC
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/HousePanel.cpp
     src/table/PointPanel.cpp
+    src/table/RollHistory.cpp
     src/table/Seats.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
