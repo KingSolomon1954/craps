@@ -12,6 +12,7 @@
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <functional>
 #include <string>
+#include <vector>
 
 namespace Gui {
 
@@ -24,6 +25,13 @@ struct TextLook
     float    size;
     Gradient color;
     Align    align = Align::Center;
+};
+
+/// Part of a row of text, with a color of its own
+struct TextPiece
+{
+    std::string words;
+    Gradient    color;
 };
 
 class Canvas
@@ -48,11 +56,15 @@ public:
                const TextLook& look);
     void title(const std::string& words, sf::Vector2f baseline,
                const TextLook& look);
+    void row  (const std::vector<TextPiece>& pieces, sf::Vector2f middle,
+               TextLook look, float width);
     /// @}
 
     /// @name Observers
     /// @{
     float textWidth(const std::string& words, const TextLook& look) const;
+    std::string cutToFit(const std::string& words, const TextLook& look,
+                         float width) const;
     /// @}
 
 private:
@@ -62,7 +74,8 @@ private:
     const Fonts&      fonts_;
     float             scale_;
 
-    void fill(const sf::FloatRect& area, float corner, const Shade& shade);
+    void fill(const sf::FloatRect& area, float corner, const Shade& shade,
+              int rings);
     unsigned pixels(float size) const;
 };
 
@@ -81,6 +94,9 @@ at every size of the window.
     The color goes from the top of the capitals to the baseline. No shader
     is needed: the letters are drawn as shaded shapes.
 @li title() is centered text with a crown at each side.
+@li row() is centered text in several colors. It is made smaller when it is
+    wider than the width. cutToFit() shortens words instead, with an
+    ellipsis.
 
 It knows nothing about craps.
 

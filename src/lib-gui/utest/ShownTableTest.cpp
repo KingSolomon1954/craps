@@ -1,0 +1,99 @@
+//----------------------------------------------------------------
+//
+// File: ShownTableTest.cpp
+//
+//----------------------------------------------------------------
+
+#include <gui/model/ShownTable.h>
+#include <craps/CrapsTable.h>
+#include <craps/Player.h>
+#include <craps/TableConfig.h>
+#include <doctest/doctest.h>
+#include <memory>
+#include <string>
+#include <vector>
+
+//----------------------------------------------------------------
+
+TEST_CASE("ShownTable:is a copy of the table")
+{
+    Craps::TableConfig config;
+    config.maxSessions    = 50;
+    config.maxRecentRolls = 25;
+    const std::unique_ptr<Craps::Player> p1(Craps::Player::createPlayer("Ivy"));
+    const std::unique_ptr<Craps::Player> p2(Craps::Player::createPlayer("Dutch"));
+    Craps::CrapsTable table("Table-1", config);
+    REQUIRE(p1->joinTable(table));
+    REQUIRE(p2->joinTable(table));
+    table.setShooter(*p2);
+    REQUIRE(p1->makeOrChangeBet(BetName::PassLine, 10, 0));
+
+    const Gui::ShownTable before = Gui::copyTable(table, p1->getPlayerId());
+    CHECK(before.name    == table.getTableName());
+    CHECK(before.minBet  == table.getMinLineBet());
+    CHECK(before.maxBet  == table.getMaxLineBet());
+    CHECK(before.maxOdds == table.getMaxOdds());
+    CHECK(before.point   == 0);
+    CHECK(before.field[12].pays == table.getTableRules().fieldPayouts[12].numerator);
+    CHECK(before.field[12].to   == table.getTableRules().fieldPayouts[12].denominator);
+    CHECK(before.field[7].to    == 0);
+
+    REQUIRE(before.seats[1]);
+    REQUIRE(before.seats[2]);
+    const Gui::ShownPlayer& ivy = *before.seats[1];
+    CHECK(ivy.name    == "Ivy");
+    CHECK(ivy.balance == p1->getBalance());
+    CHECK(ivy.net     == p1->getSessionNet());
+    CHECK(ivy.numBets == 1);
+    CHECK(ivy.onTable == 10);
+    CHECK(ivy.isUser);
+    CHECK_FALSE(ivy.isShooter);
+    CHECK(before.seats[2]->isShooter);
+    CHECK_FALSE(before.seats[2]->isUser);
+
+    // A roll changes the table, and only a new copy knows
+    table.testRollDice(4, 2);
+    CHECK(before.point == 0);
+    const Gui::ShownTable after = Gui::copyTable(table, p1->getPlayerId());
+    CHECK(after.point == 6);
+    CHECK(after.die1  == 4);
+    CHECK(after.die2  == 2);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("ShownTable:the user is lower left and the rest follow around")
+{
+    Craps::TableConfig config;
+    config.maxSessions    = 50;
+    config.maxRecentRolls = 25;
+    std::vector<std::unique_ptr<Craps::Player>> players;
+    Craps::CrapsTable table("Table-1", config);
+    auto join = [&](const char* name)
+    {
+        players.emplace_back(Craps::Player::createPlayer(name));
+        REQUIRE(players.back()->joinTable(table));
+    };
+    auto seats = [&](std::size_t user)
+    {
+        std::string s;
+        for (const auto& seat : Gui::copyTable(table, players[user]->getPlayerId()).seats)
+        {
+            s += seat ? seat->name : "-";
+        }
+        return s;
+    };
+
+    for (const char* name : {"A", "B", "C", "D"}) join(name);
+    CHECK(seats(0) == "-ABCD-");
+    CHECK(seats(2) == "-CDAB-");
+    join("E");
+    join("F");
+    CHECK(seats(0) == "FABCDE");
+    CHECK(seats(3) == "CDEFAB");
+
+    // Nobody at the table is the user
+    CHECK(Gui::copyTable(table, "none").seats[1]->name == "A");
+}
+
+//----------------------------------------------------------------

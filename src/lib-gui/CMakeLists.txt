@@ -10,14 +10,19 @@ add_library(gui STATIC
     src/GuiView.cpp
     src/core/GuiThread.cpp
     src/core/ScreenFit.cpp
+    src/core/TableWatcher.cpp
     src/draw/Backdrop.cpp
     src/draw/Canvas.cpp
     src/draw/Die.cpp
+    src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/PointPanel.cpp
+    src/table/Seats.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
+    src/table/Words.cpp
 )
 
 target_include_directories(gui

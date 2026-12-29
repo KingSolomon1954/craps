@@ -31,8 +31,9 @@ What Is Where
    * - Felt, right
      - The hardways, the one roll bets, then the progressive strip.
    * - Near rail and ends
-     - The players, left to right in the order they shoot: one at each end
-       and four along the near side.
+     - The players: one at each end and four along the near side. The user
+       always has the lower left seat. The others follow in the order they
+       shoot, to the right and then around to the left end.
    * - Bottom strip
      - The chips to bet with, the amount, Clear, Undo, Pause and the roll
        button.
@@ -63,6 +64,7 @@ Rolling and the Countdown
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
 * The roll number counts the rolls of the session, as on the console.
+* Until there is a roll button the R key rolls the dice.
 * With no point the point area says COME OUT, and the marker is turned to OFF
   and rests in the empty box to the left of the numbers.
 
@@ -122,9 +124,13 @@ over the location.
 Player Information
 ^^^^^^^^^^^^^^^^^^
 
+The mockups were made before the user had a fixed seat, and show the user in the
+next one.
+
 Each seat shows the player's name, balance, net for the session, and the
 number and total of the bets on the table, progressive bets included. The
-places at the ends are narrower, so a long name is cut short there.
+places at the ends are narrower, so a long name is cut short there. Amounts
+are never cut. They get smaller when they do not fit.
 
 With the mouse over a seat, a panel shows the same information as the
 console's Player area, with the full name. It works for every player, buddies
@@ -198,7 +204,8 @@ Color Gradients
   the lettering from the letters of the font and shades them the same way. No
   shader is needed.
 * What does not change from frame to frame is drawn once, into a picture the
-  size of the window (``Gui::Backdrop``), and copied for each frame.
+  size of the window (``Gui::Backdrop``), and copied for each frame. It is drawn
+  again when the window changes size or the shown table changes.
 
 Fonts
 ^^^^^

@@ -6,6 +6,9 @@
 
 #include <gui/table/TableScreen.h>
 #include <gui/draw/Die.h>
+#include <gui/table/PointPanel.h>
+#include <gui/table/Seats.h>
+#include <gui/table/Words.h>
 #include <array>
 #include <string>
 #include <vector>
@@ -30,13 +33,16 @@ TableScreen::TableScreen(const TableStyle& style)
 //----------------------------------------------------------------
 
 void
-TableScreen::draw(Canvas& canvas) const
+TableScreen::draw(Canvas& canvas, const ShownTable& table) const
 {
-    drawBars(canvas);
+    drawBars(canvas, table);
     drawRail(canvas);
+    drawPointPanel(canvas, style_, table);
+    drawSeats(canvas, style_, table);
     drawFelt(canvas);
-    drawNumbers(canvas);
+    drawNumbers(canvas, table.point);
     drawLines(canvas);
+    drawField(canvas, table);
     drawHardways(canvas);
     drawOneRolls(canvas);
     drawProgressive(canvas);
@@ -44,11 +50,11 @@ TableScreen::draw(Canvas& canvas) const
 
 //----------------------------------------------------------------
 //
-// The menus and the roll history at the top, the chips and the roll button
-// at the bottom. Nothing is in them yet.
+// The table's name and limits, and room for the menus and the roll history.
+// At the bottom, room for the chips and the roll button.
 //
 void
-TableScreen::drawBars(Canvas& canvas) const
+TableScreen::drawBars(Canvas& canvas, const ShownTable& table) const
 {
     const float width = TableLayout::screen.x;
     const sf::FloatRect history{{0.0f,  46.0f}, {width,  44.0f}};
@@ -57,6 +63,13 @@ TableScreen::drawBars(Canvas& canvas) const
     canvas.frame(history, style_.gold, 2.0f);
     canvas.box(strip, style_.bar);
     canvas.frame(strip, style_.gold, 2.0f);
+    if (table.name.empty()) return;  // Nothing to show yet
+
+    const TextLook name{Face::Heading, 30.0f, style_.gold};
+    canvas.title(canvas.cutToFit(table.name, name, 560.0f),
+                 {width / 2.0f, 34.0f}, name);
+    canvas.text(limits(table), {width - 30.0f, 31.0f},
+                {Face::Text, 20.0f, style_.white, Align::Right});
 }
 
 //----------------------------------------------------------------
@@ -105,7 +118,7 @@ TableScreen::titleCell(Canvas& canvas, const sf::FloatRect& area,
 // The names of the rows, and the numbers between Don't Come and Come.
 //
 void
-TableScreen::drawNumbers(Canvas& canvas) const
+TableScreen::drawNumbers(Canvas& canvas, unsigned point) const
 {
     struct Row { BetName bet; std::vector<std::string> words; };
     const std::array<Row, 5> rows
@@ -145,9 +158,34 @@ TableScreen::drawNumbers(Canvas& canvas) const
         titleCell(canvas, {{column.position.x, top}, {column.size.x, height}}, "");
         const std::string name = number == 6 ? "SIX" : number == 9 ? "NINE"
                                              : std::to_string(number);
-        canvas.text(name, {column.getCenter().x, top + 38.0f},
+        const bool isPoint = number == point;
+        canvas.text(name, {column.getCenter().x - (isPoint ? 22.0f : 0.0f), top + 38.0f},
                     {Face::Heading, 36.0f, style_.gold});
+        if (isPoint)
+        {
+            drawMarker(canvas, {column.position.x + column.size.x - 23.0f,
+                                top + height / 2.0f}, true);
+        }
     }
+    if (point == 0)
+    {
+        drawMarker(canvas, {left + TableLayout::tagWidth / 2.0f,
+                            top + height / 2.0f}, false);
+    }
+}
+
+//----------------------------------------------------------------
+//
+// White on the point, or black in the empty box when there is none.
+//
+void
+TableScreen::drawMarker(Canvas& canvas, sf::Vector2f center, bool on) const
+{
+    const Gradient black{sf::Color{24, 24, 24}};
+    canvas.disc(center, 18.0f, on ? style_.white : black);
+    canvas.ring(center, 18.0f, on ? black : style_.white, 3.0f);
+    canvas.text(on ? "ON" : "OFF", center + sf::Vector2f{0.0f, 5.0f},
+                {Face::TextBold, on ? 16.0f : 13.0f, on ? black : style_.white});
 }
 
 //----------------------------------------------------------------
@@ -166,7 +204,6 @@ TableScreen::drawLines(Canvas& canvas) const
     label(BetName::DontCome, "DON’T",  72.0f, -6.0f, 24.0f, style_.gold);
     label(BetName::DontCome, "COME",   72.0f, 21.0f, 24.0f, style_.gold);
     label(BetName::Come,     "COME",  306.0f, 14.0f, 42.0f, style_.gold);
-    label(BetName::Field,    "FIELD",  90.0f, 11.0f, 34.0f, style_.gold);
     label(BetName::PassLine, "PASS LINE", 420.0f, 17.0f, 50.0f, style_.gold);
 
     // Don't Pass, with the dice of the roll that neither wins nor loses
@@ -187,18 +224,33 @@ TableScreen::drawLines(Canvas& canvas) const
                 start + sf::Vector2f{textWide + gap + along, -dieSize / 2.0f},
                 dieSize, 6);
     }
+}
 
-    // The two with a ring pay more. How much is a rule of the table.
-    const sf::FloatRect field = layout_.find(BetName::Field)->area;
-    float x = field.position.x + 330.0f;
+//----------------------------------------------------------------
+//
+// Numbers that pay more than even money have a ring, and what they pay.
+// Which ones and how much are rules of the table.
+//
+void
+TableScreen::drawField(Canvas& canvas, const ShownTable& table) const
+{
+    const sf::FloatRect area   = layout_.find(BetName::Field)->area;
+    const float         middle = area.getCenter().y;
+    canvas.text("FIELD", {area.position.x + 90.0f, middle + 11.0f},
+                {Face::Heading, 34.0f, style_.gold});
+
+    float x = area.position.x + 330.0f;
     for (unsigned number : {2u, 3u, 4u, 9u, 10u, 11u, 12u})
     {
-        const float y = field.getCenter().y;
-        canvas.text(std::to_string(number), {x, y + 10.0f},
-                    {Face::TextBold, 28.0f, style_.white});
-        if (number == 2 || number == 12)
+        const bool  more = paysMore(table.field[number]);
+        const float y    = more ? middle - 10.0f : middle;
+        canvas.text(std::to_string(number), {x, y + 9.0f},
+                    {Face::TextBold, 26.0f, style_.white});
+        if (more)
         {
-            canvas.ring({x, y}, 24.0f, style_.gold, 2.5f);
+            canvas.ring({x, y}, 22.0f, style_.gold, 2.5f);
+            canvas.text(pays(table.field[number]), {x, middle + 31.0f},
+                        {Face::Text, 18.0f, style_.white});
         }
         x += 80.0f;
     }

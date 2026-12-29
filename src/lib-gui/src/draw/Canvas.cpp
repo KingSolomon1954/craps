@@ -113,9 +113,9 @@ Canvas::Canvas(sf::RenderTarget& target, const Fonts& fonts, float scale)
 // corner of every ring, and close enough between them.
 //
 void
-Canvas::fill(const sf::FloatRect& area, float corner, const Shade& shade)
+Canvas::fill(const sf::FloatRect& area, float corner, const Shade& shade,
+             int rings)
 {
-    constexpr int rings = 12;
     const Points       edge   = outline(area, corner);
     const sf::Vector2f middle = area.getCenter();
 
@@ -144,7 +144,7 @@ Canvas::box(const sf::FloatRect& area, const Gradient& color, float corner)
     fill(area, corner, [&](sf::Vector2f p)
     {
         return color.at((p.y - area.position.y) / area.size.y);
-    });
+    }, 1);  // Bends only at the middle, so one ring is exact
 }
 
 //----------------------------------------------------------------
@@ -152,7 +152,7 @@ Canvas::box(const sf::FloatRect& area, const Gradient& color, float corner)
 void
 Canvas::box(const sf::FloatRect& area, const Glow& color, float corner)
 {
-    fill(area, corner, [&](sf::Vector2f p) { return color.at(p); });
+    fill(area, corner, [&](sf::Vector2f p) { return color.at(p); }, 12);
 }
 
 //----------------------------------------------------------------
@@ -359,6 +359,53 @@ Canvas::title(const std::string& words, sf::Vector2f baseline, const TextLook& l
         crown({baseline.x + side * away, baseline.y - look.size * 0.36f},
               size, look.color);
     }
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f middle,
+            TextLook look, float width)
+{
+    auto total = [&]
+    {
+        float sum = 0.0f;
+        for (const TextPiece& piece : pieces) sum += textWidth(piece.words, look);
+        return sum;
+    };
+    if (const float wide = total(); wide > width) look.size *= width / wide;
+
+    look.align = Align::Left;
+    float x = middle.x - total() / 2.0f;
+    for (const TextPiece& piece : pieces)
+    {
+        look.color = piece.color;
+        text(piece.words, {x, middle.y}, look);
+        x += textWidth(piece.words, look);
+    }
+}
+
+//----------------------------------------------------------------
+
+std::string
+Canvas::cutToFit(const std::string& words, const TextLook& look, float width) const
+{
+    if (textWidth(words, look) <= width) return words;
+
+    // Whole letters, not bytes
+    sf::String  shorter = sf::String::fromUtf8(words.begin(), words.end());
+    std::string cut;
+    do
+    {
+        if (shorter.isEmpty()) return "";
+        do shorter.erase(shorter.getSize() - 1);
+        while (!shorter.isEmpty() && shorter[shorter.getSize() - 1] == U' ');
+        const auto utf8 = shorter.toUtf8();
+        cut.assign(utf8.begin(), utf8.end());
+        cut += "…";
+    }
+    while (textWidth(cut, look) > width);
+    return cut;
 }
 
 //----------------------------------------------------------------

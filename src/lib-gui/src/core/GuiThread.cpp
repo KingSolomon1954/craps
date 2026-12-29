@@ -11,6 +11,7 @@
 #include <gui/style/Fonts.h>
 #include <gui/table/TableScreen.h>
 #include <controller/configuration/ConfigManager.h>
+#include <controller/core/CrapsReaders.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/Globals.h>
 #include <gen/EventManager.h>
@@ -50,6 +51,11 @@ GuiThread::start()
     thread_ = std::thread(&GuiThread::threadFunc, this, std::move(opened),
                           shared / "fonts");
     result.get();  // Waits, and throws here what went wrong there
+
+    watcher_.start([]
+    {
+        return copyTable(*Gbl::pTable, Ctrl::CrapsReaders::getUserPlayerId());
+    });
 }
 
 //----------------------------------------------------------------
@@ -57,6 +63,7 @@ GuiThread::start()
 void
 GuiThread::shutdown()
 {
+    watcher_.stop();  // The model is about to shut down
     stopRequested_ = true;
     if (thread_.joinable()) thread_.join();
 }
@@ -103,9 +110,11 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
     if (!window.isOpen()) throw std::runtime_error("Unable to open a window.");
     window.setMinimumSize(smallest);
     window.setFramerateLimit(60);
+    window.setKeyRepeatEnabled(false);
     opened.set_value();
 
-    Backdrop backdrop;  // The parts of the table that stay the same
+    ShownTable shown;
+    Backdrop   backdrop;  // Changes only when the shown table does
 
     while (!stopRequested_)
     {
@@ -115,6 +124,17 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             }
+            // Until there is a roll button
+            else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
+                     key != nullptr && key->code == sf::Keyboard::Key::R)
+            {
+                Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
+            }
+        }
+        if (std::optional<ShownTable> newer = watcher_.take())
+        {
+            shown = std::move(*newer);
+            backdrop.expire();
         }
         window.clear(table.style().background);
         backdrop.draw(window, [&](sf::RenderTarget& target)
@@ -123,7 +143,7 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             target.setView(fit.view);
             target.clear(table.style().background);
             Canvas canvas(target, fonts, fit.scale);
-            table.draw(canvas);
+            table.draw(canvas, shown);
         });
         window.display();
     }

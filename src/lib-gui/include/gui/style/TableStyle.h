@@ -7,6 +7,7 @@
 #pragma once
 
 #include <gui/style/Gradient.h>
+#include <array>
 
 namespace Gui {
 
@@ -21,6 +22,11 @@ struct TableStyle
     Gradient  white;       ///< Lines of the felt and other lettering
     Gradient  die;
     Gradient  dieEdge;
+    Gradient  win;
+    Gradient  lose;
+    Gradient  point;       ///< A point being made, and the come out
+    Gradient  openSeat;
+    std::array<Gradient, 6> seats;  ///< Each seat's own color
 
     static TableStyle royalBlue();
 };

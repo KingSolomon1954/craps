@@ -10,13 +10,18 @@ add_executable(gui-ut
     GradientTest.cpp
     GuiViewTest.cpp
     ScreenFitTest.cpp
+    ShownTableTest.cpp
     TableLayoutTest.cpp
+    TableWatcherTest.cpp
+    WordsTest.cpp
 )
 
 target_link_libraries(gui-ut
     PRIVATE gui
     PRIVATE doctest::doctest
 )
+
+target_compile_definitions(gui-ut PRIVATE UNIT_TEST)
 
 doctest_discover_tests(gui-ut)
 

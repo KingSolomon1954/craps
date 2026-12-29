@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gui/core/TableWatcher.h>
 #include <atomic>
 #include <filesystem>
 #include <future>
@@ -29,6 +30,7 @@ public:
 private:
     std::thread       thread_;
     std::atomic<bool> stopRequested_{false};
+    TableWatcher      watcher_;
 
     void threadFunc(std::promise<void> opened, std::filesystem::path fontsDir);
     void run(std::promise<void>& opened, const std::filesystem::path& fontsDir);
@@ -43,6 +45,8 @@ private:
 @li start() returns once the window is open. It throws std::runtime_error
     when there is no display, a font is missing, or the window cannot be
     opened.
+@li It draws from the copies of the table that TableWatcher makes, and never
+    reads the model.
 @li Closing the window asks the Controller to end the game. The window
     itself goes away in shutdown(), which the Controller calls.
 

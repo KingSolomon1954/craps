@@ -25,7 +25,13 @@ TableStyle::royalBlue()
         .gold       = {rgb(0xfff3b0), rgb(0xf0c63f), rgb(0xc08e1c)},
         .white      = {sf::Color::White},
         .die        = {rgb(0xe0304a), rgb(0x970f20)},
-        .dieEdge    = {rgb(0x5c0a14)}
+        .dieEdge    = {rgb(0x5c0a14)},
+        .win        = {rgb(0x5fe08a)},
+        .lose       = {rgb(0xff7a70)},
+        .point      = {rgb(0xd9a2ff)},
+        .openSeat   = {rgb(0x8fc3a4)},
+        .seats      = {rgb(0xff7043), rgb(0x4dd8f0), rgb(0xffd23f),
+                       rgb(0x4cd964), rgb(0xe58cff), rgb(0x9fb2ea)}
     };
 }
 

@@ -111,6 +111,12 @@ with a window open. So the GUI does not depend on pausing:
   They pause the countdown and cannot be opened while the dice are in the
   air, and the dice cannot be rolled while one is open.
 
+``Gui::ShownTable`` is the shown table and ``Gui::copyTable()`` makes the copy.
+``Gui::TableWatcher`` calls it on the event thread after each change, and gives
+the GUI thread the newest one. So far it has the table's name, limits and Field
+payouts, the point, the last roll and the players. Nothing is held yet, since
+there is no throw to wait for.
+
 One place holds back the results, so a window added later cannot give a roll
 away by mistake. A unit test can start a throw, change the model, and check
 that the shown table has not changed.
