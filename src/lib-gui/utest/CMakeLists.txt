@@ -7,6 +7,7 @@
 add_executable(gui-ut
     utest-gui-main.cpp
     GuiViewTest.cpp
+    TableLayoutTest.cpp
 )
 
 target_link_libraries(gui-ut

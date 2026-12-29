@@ -222,6 +222,7 @@ Sizes and Scaling
   so nothing is stretched.
 * The smallest text is 18 units, which is 12 pixels at 1280 x 720. The chips
   on the felt are 28 units, which is about 19 pixels.
-* The places of the locations are data in one class, with no drawing in it. It
+* The places of the locations are data in one class, ``Gui::TableLayout``, with
+  no drawing in it. It
   answers which location is under a point, and where a seat's chips go. It
   can be unit tested without a window.
