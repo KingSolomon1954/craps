@@ -83,8 +83,7 @@ first file, so some of these do not exist yet.
      - The shown table, the copy that everything is drawn from. It does not
        use SFML.
    * - ``style``
-     - The fonts, each table's colors and gradients, and the shader for gold
-       lettering.
+     - The fonts, and each table's colors and gradients.
    * - ``draw``
      - Pieces the rest draw with: shaded boxes, text, chips, dice, hands.
    * - ``table``

@@ -1,0 +1,364 @@
+//----------------------------------------------------------------
+//
+// File: Canvas.cpp
+//
+//----------------------------------------------------------------
+
+#include <gui/draw/Canvas.h>
+#include <SFML/Graphics/Glyph.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/VertexArray.hpp>
+#include <SFML/System/String.hpp>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <numbers>
+#include <vector>
+
+using namespace Gui;
+
+namespace {
+
+using Points = std::vector<sf::Vector2f>;
+
+//----------------------------------------------------------------
+//
+// Points around a rectangle with round corners. Long sides get points
+// along the way, so that colors between them follow the shading.
+//
+Points
+outline(const sf::FloatRect& area, float corner)
+{
+    constexpr float step = 40.0f;
+    constexpr int   arcs = 10;
+    const float pi = std::numbers::pi_v<float>;
+
+    const sf::Vector2f a = area.position;
+    const sf::Vector2f b = area.position + area.size;
+    const float        r = std::min({corner, area.size.x / 2.0f, area.size.y / 2.0f});
+
+    // Middle of each corner's arc, clockwise from the top left
+    const std::array<sf::Vector2f, 4> mid
+    {{
+        {a.x + r, a.y + r}, {b.x - r, a.y + r},
+        {b.x - r, b.y - r}, {a.x + r, b.y - r}
+    }};
+
+    Points points;
+    auto lineTo = [&](sf::Vector2f to)
+    {
+        if (!points.empty())
+        {
+            const sf::Vector2f from = points.back();
+            // An even count puts a point in the middle, where Gradient bends
+            const int n = 2 * std::max(1, static_cast<int>(
+                std::ceil((to - from).length() / (2.0f * step))));
+            for (int i = 1; i < n; ++i)
+            {
+                points.push_back(from + (to - from) *
+                    (static_cast<float>(i) / static_cast<float>(n)));
+            }
+        }
+        points.push_back(to);
+    };
+
+    for (std::size_t c = 0; c < mid.size(); ++c)
+    {
+        const float first = pi + static_cast<float>(c) * pi / 2.0f;
+        const int   count = r > 0.0f ? arcs : 0;
+        for (int i = 0; i <= count; ++i)
+        {
+            const float angle = first + (count == 0 ? 0.0f :
+                static_cast<float>(i) / static_cast<float>(count) * pi / 2.0f);
+            const sf::Vector2f p = mid[c] +
+                sf::Vector2f{std::cos(angle), std::sin(angle)} * r;
+            if (i == 0) lineTo(p); else points.push_back(p);
+        }
+    }
+    lineTo(points.front());  // Closes it
+    return points;
+}
+
+//----------------------------------------------------------------
+
+sf::FloatRect
+grow(const sf::FloatRect& area, float by)
+{
+    return {area.position - sf::Vector2f{by, by},
+            area.size + sf::Vector2f{2.0f * by, 2.0f * by}};
+}
+
+//----------------------------------------------------------------
+
+sf::FloatRect
+around(sf::Vector2f center, float radius)
+{
+    return grow({center, {0.0f, 0.0f}}, radius);
+}
+
+} // namespace
+
+//----------------------------------------------------------------
+
+Canvas::Canvas(sf::RenderTarget& target, const Fonts& fonts, float scale)
+    : target_(target)
+    , fonts_(fonts)
+    , scale_(scale)
+{
+}
+
+//----------------------------------------------------------------
+//
+// Rings from the middle to the outline. The shade is right at every
+// corner of every ring, and close enough between them.
+//
+void
+Canvas::fill(const sf::FloatRect& area, float corner, const Shade& shade)
+{
+    constexpr int rings = 12;
+    const Points       edge   = outline(area, corner);
+    const sf::Vector2f middle = area.getCenter();
+
+    sf::VertexArray shape(sf::PrimitiveType::TriangleStrip);
+    for (int ring = 0; ring < rings; ++ring)
+    {
+        const float in  = static_cast<float>(ring)     / static_cast<float>(rings);
+        const float out = static_cast<float>(ring + 1) / static_cast<float>(rings);
+        for (const sf::Vector2f& p : edge)
+        {
+            for (float part : {in, out})
+            {
+                const sf::Vector2f at = middle + (p - middle) * part;
+                shape.append({at, shade(at)});
+            }
+        }
+    }
+    target_.draw(shape);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::box(const sf::FloatRect& area, const Gradient& color, float corner)
+{
+    fill(area, corner, [&](sf::Vector2f p)
+    {
+        return color.at((p.y - area.position.y) / area.size.y);
+    });
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::box(const sf::FloatRect& area, const Glow& color, float corner)
+{
+    fill(area, corner, [&](sf::Vector2f p) { return color.at(p); });
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::frame(const sf::FloatRect& area, const Gradient& color, float width,
+              float corner)
+{
+    const float half = width / 2.0f;
+
+    // Both edges come from one outline, so their points match up
+    const Points       edge   = outline(area, corner);
+    const sf::Vector2f middle = area.getCenter();
+    const sf::Vector2f size   = area.size / 2.0f;
+    const sf::FloatRect inner = grow(area, -std::min(corner, std::min(size.x, size.y)));
+    const sf::Vector2f low    = inner.position;
+    const sf::Vector2f high   = inner.position + inner.size;
+
+    sf::VertexArray shape(sf::PrimitiveType::TriangleStrip);
+    for (const sf::Vector2f& p : edge)
+    {
+        sf::Vector2f outward;
+        if (corner > 0.0f)
+        {
+            const sf::Vector2f near{std::clamp(p.x, low.x, high.x),
+                                    std::clamp(p.y, low.y, high.y)};
+            outward = (p - near).normalized();
+        }
+        else  // Square corners go out in both directions
+        {
+            const sf::Vector2f d = p - middle;
+            if (std::abs(d.x) >= size.x - 0.01f) outward.x = d.x < 0 ? -1.0f : 1.0f;
+            if (std::abs(d.y) >= size.y - 0.01f) outward.y = d.y < 0 ? -1.0f : 1.0f;
+        }
+        const sf::Color shade = color.at((p.y - area.position.y) / area.size.y);
+        shape.append({p - outward * half, shade});
+        shape.append({p + outward * half, shade});
+    }
+    target_.draw(shape);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::disc(sf::Vector2f center, float radius, const Gradient& color)
+{
+    box(around(center, radius), color, radius);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::ring(sf::Vector2f center, float radius, const Gradient& color, float width)
+{
+    frame(around(center, radius), color, width, radius);
+}
+
+//----------------------------------------------------------------
+//
+// Three points with a ball on each, on a band.
+//
+void
+Canvas::crown(sf::Vector2f center, float size, const Gradient& color)
+{
+    auto place = [&](float x, float y)
+    {
+        return sf::Vertex{center + sf::Vector2f{x, y} * size, color.at(y + 0.5f)};
+    };
+
+    sf::VertexArray points(sf::PrimitiveType::Triangles);
+    for (float side : {-1.0f, 1.0f})
+    {
+        points.append(place(side * 0.42f,  0.24f));
+        points.append(place(side * 0.50f, -0.22f));
+        points.append(place(0.0f,          0.24f));
+    }
+    points.append(place(-0.30f,  0.24f));
+    points.append(place( 0.00f, -0.36f));
+    points.append(place( 0.30f,  0.24f));
+    target_.draw(points);
+
+    sf::VertexArray band(sf::PrimitiveType::TriangleStrip);
+    for (float x : {-0.42f, 0.42f})
+    {
+        band.append(place(x, 0.30f));
+        band.append(place(x, 0.44f));
+    }
+    target_.draw(band);
+
+    for (sf::Vector2f tip : {sf::Vector2f{-0.50f, -0.26f},
+                             sf::Vector2f{ 0.00f, -0.42f},
+                             sf::Vector2f{ 0.50f, -0.26f}})
+    {
+        disc(center + tip * size, 0.08f * size, color.at(tip.y + 0.5f));
+    }
+}
+
+//----------------------------------------------------------------
+
+unsigned
+Canvas::pixels(float size) const
+{
+    return static_cast<unsigned>(std::max(1L, std::lround(size * scale_)));
+}
+
+//----------------------------------------------------------------
+
+float
+Canvas::textWidth(const std::string& words, const TextLook& look) const
+{
+    const sf::Font& font = fonts_.get(look.face);
+    const unsigned  size = pixels(look.size);
+    float    width = 0.0f;
+    char32_t last  = 0;
+    for (char32_t c : sf::String::fromUtf8(words.begin(), words.end()))
+    {
+        width += font.getKerning(last, c, size) + font.getGlyph(c, size, false).advance;
+        last = c;
+    }
+    return width / scale_;
+}
+
+//----------------------------------------------------------------
+//
+// Works in pixels from the start of the baseline. Each letter is cut where
+// the shading starts, bends and ends, so the colors are exact.
+//
+void
+Canvas::text(const std::string& words, sf::Vector2f baseline, const TextLook& look)
+{
+    const sf::Font& font = fonts_.get(look.face);
+    const unsigned  size = pixels(look.size);
+    const float     caps = font.getGlyph(U'H', size, false).bounds.size.y;
+
+    if (look.align != Align::Left)
+    {
+        const float width = textWidth(words, look);
+        baseline.x -= look.align == Align::Center ? width / 2.0f : width;
+    }
+    // Whole pixels, or the letters blur
+    const sf::Vector2f origin{std::round(baseline.x * scale_),
+                              std::round(baseline.y * scale_)};
+
+    sf::VertexArray letters(sf::PrimitiveType::Triangles);
+    float    x    = 0.0f;
+    char32_t last = 0;
+    for (char32_t c : sf::String::fromUtf8(words.begin(), words.end()))
+    {
+        x += font.getKerning(last, c, size);
+        last = c;
+        const sf::Glyph& glyph = font.getGlyph(c, size, false);
+
+        if (glyph.textureRect.size.x == 0)  // A space
+        {
+            x += glyph.advance;
+            continue;
+        }
+
+        // One pixel more on each side keeps the smooth edge
+        const sf::FloatRect ink = grow(glyph.bounds, 1.0f);
+        const sf::FloatRect tex = grow(sf::FloatRect(glyph.textureRect), 1.0f);
+        const float left   = std::round(x) + ink.position.x;
+        const float top    = ink.position.y;
+        const float bottom = top + ink.size.y;
+
+        auto corner = [&](float across, float y)
+        {
+            return sf::Vertex{
+                (origin + sf::Vector2f{left + across, y}) / scale_,
+                look.color.at((y + caps) / caps),
+                tex.position + sf::Vector2f{across, y - top}};
+        };
+
+        float from = top;
+        for (float to : {-caps, -caps / 2.0f, 0.0f, bottom})
+        {
+            to = std::min(to, bottom);
+            if (to <= from) continue;
+            const sf::Vertex a = corner(0.0f, from), b = corner(ink.size.x, from);
+            const sf::Vertex d = corner(0.0f, to),   e = corner(ink.size.x, to);
+            for (const sf::Vertex& v : {a, b, d, d, b, e}) letters.append(v);
+            from = to;
+        }
+        x += glyph.advance;
+    }
+
+    // Asked for last, as adding a letter can replace the texture
+    target_.draw(letters, &font.getTexture(size));
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::title(const std::string& words, sf::Vector2f baseline, const TextLook& look)
+{
+    TextLook centered = look;
+    centered.align = Align::Center;
+    text(words, baseline, centered);
+
+    const float size = look.size * 0.95f;
+    const float away = textWidth(words, look) / 2.0f + size * 1.2f;
+    for (float side : {-1.0f, 1.0f})
+    {
+        crown({baseline.x + side * away, baseline.y - look.size * 0.36f},
+              size, look.color);
+    }
+}
+
+//----------------------------------------------------------------

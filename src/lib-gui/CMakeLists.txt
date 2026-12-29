@@ -9,7 +9,15 @@ find_package(SFML REQUIRED CONFIG)
 add_library(gui STATIC
     src/GuiView.cpp
     src/core/GuiThread.cpp
+    src/core/ScreenFit.cpp
+    src/draw/Backdrop.cpp
+    src/draw/Canvas.cpp
+    src/draw/Die.cpp
+    src/style/Fonts.cpp
+    src/style/Gradient.cpp
+    src/style/TableStyle.cpp
     src/table/TableLayout.cpp
+    src/table/TableScreen.cpp
 )
 
 target_include_directories(gui

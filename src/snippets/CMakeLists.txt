@@ -74,6 +74,16 @@ if(BUILD_GUI)
     target_link_libraries(sfml-window
         PRIVATE SFML::Graphics
     )
+
+    #------------------
+
+    add_executable(gui-table-picture
+        gui/gui-table-picture.cpp
+    )
+
+    target_link_libraries(gui-table-picture
+        PRIVATE gui
+    )
 endif()
 
 #------------------

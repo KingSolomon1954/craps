@@ -193,10 +193,23 @@ Color Gradients
   dialogs and the full screen pages, such as Statistics and Help, take theirs
   from the same style.
 * SFML shades a shape between the colors of its corners, which is enough for
-  the bars, buttons and windows. The felt and rail can be drawn as a fan of
-  triangles or as an image. SFML draws text in one color, so gold lettering
-  needs a small shader. If a computer has no shaders the lettering is plain
-  gold.
+  the bars, buttons and windows. The felt and rail are drawn as rings of
+  triangles. SFML draws its own text in one color, so ``Gui::Canvas`` builds
+  the lettering from the letters of the font and shades them the same way. No
+  shader is needed.
+* What does not change from frame to frame is drawn once, into a picture the
+  size of the window (``Gui::Backdrop``), and copied for each frame.
+
+Fonts
+^^^^^
+
+* Headings and the names of the bets are in Cinzel, whose small letters are
+  small capitals. Everything else is in Libre Baskerville.
+* Both have the SIL Open Font License. The files and their licenses are in
+  ``assets/fonts``.
+* Letters are made at their size in pixels, so they are sharp at every size of
+  the window.
+* The fonts have no crown and no numbers in a circle. Those are drawn.
 
 Betting with the Mouse
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -220,6 +233,8 @@ Sizes and Scaling
 * Everything is placed in design units of 1920 x 1080, and one SFML view
   scales them to the window. A window with another shape gets a plain border,
   so nothing is stretched.
+* The window opens at the smallest size for now. Later the first size will
+  depend on the size of the screen.
 * The smallest text is 18 units, which is 12 pixels at 1280 x 720. The chips
   on the felt are 28 units, which is about 19 pixels.
 * The places of the locations are data in one class, ``Gui::TableLayout``, with

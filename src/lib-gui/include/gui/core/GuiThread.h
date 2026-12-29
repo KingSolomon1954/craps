@@ -7,6 +7,7 @@
 #pragma once
 
 #include <atomic>
+#include <filesystem>
 #include <future>
 #include <thread>
 
@@ -29,7 +30,8 @@ private:
     std::thread       thread_;
     std::atomic<bool> stopRequested_{false};
 
-    void threadFunc(std::promise<void> opened);
+    void threadFunc(std::promise<void> opened, std::filesystem::path fontsDir);
+    void run(std::promise<void>& opened, const std::filesystem::path& fontsDir);
 };
 
 /*-----------------------------------------------------------*//**
@@ -39,7 +41,8 @@ private:
 @brief The one thread that owns the window and draws in it.
 
 @li start() returns once the window is open. It throws std::runtime_error
-    when there is no display, or the window cannot be opened.
+    when there is no display, a font is missing, or the window cannot be
+    opened.
 @li Closing the window asks the Controller to end the game. The window
     itself goes away in shutdown(), which the Controller calls.
 

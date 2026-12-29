@@ -122,8 +122,6 @@ These ideas are not decided.
 
 * Whether a stick collects the dice after a roll and moves them to the
   shooter.
-* Which fonts to use. SFML has none of its own, so the game must include one,
-  with a license that allows it.
 * Where the artwork and sounds come from, and their licenses.
 * How much of the code that holds a roll's results can be shared with the
   console.

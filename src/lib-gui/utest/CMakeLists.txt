@@ -6,7 +6,10 @@
 
 add_executable(gui-ut
     utest-gui-main.cpp
+    FontsTest.cpp
+    GradientTest.cpp
     GuiViewTest.cpp
+    ScreenFitTest.cpp
     TableLayoutTest.cpp
 )
 
