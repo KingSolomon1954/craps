@@ -324,7 +324,7 @@ void
 TableScreen::drawProgressive(Canvas& canvas, const ShownTable& table) const
 {
     const float left = TableLayout::propsLeft;
-    titleCell(canvas, {{left, 702.0f}, {propsWidth, 46.0f}}, "PROGRESSIVE BETS");
+    titleCell(canvas, TableLayout::progressiveTitle, "PROGRESSIVE BETS");
 
     const float width = propsWidth / static_cast<float>(TableLayout::numSeats);
     for (std::size_t seat = 0; seat < TableLayout::numSeats; ++seat)

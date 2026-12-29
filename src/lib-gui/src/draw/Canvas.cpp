@@ -211,6 +211,35 @@ Canvas::ring(sf::Vector2f center, float radius, const Gradient& color, float wid
 }
 
 //----------------------------------------------------------------
+
+void
+Canvas::dashes(sf::Vector2f center, float radius, const Gradient& color,
+               float width, int count)
+{
+    constexpr int steps = 6;
+    const float   turn  = std::numbers::pi_v<float> / static_cast<float>(count);
+    const float   outer = radius + width / 2.0f;
+
+    auto place = [&](float angle, float away)
+    {
+        const sf::Vector2f p{std::cos(angle) * away, std::sin(angle) * away};
+        return sf::Vertex{center + p, color.at((p.y / outer + 1.0f) / 2.0f)};
+    };
+    for (int dash = 0; dash < count; ++dash)
+    {
+        sf::VertexArray piece(sf::PrimitiveType::TriangleStrip);
+        for (int i = 0; i <= steps; ++i)
+        {
+            const float part  = static_cast<float>(i) / static_cast<float>(steps) - 0.5f;
+            const float angle = (2.0f * static_cast<float>(dash) + part) * turn;
+            piece.append(place(angle, radius - width / 2.0f));
+            piece.append(place(angle, outer));
+        }
+        target_.draw(piece);
+    }
+}
+
+//----------------------------------------------------------------
 //
 // Three points with a ball on each, on a band.
 //

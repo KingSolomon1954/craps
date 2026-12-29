@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/draw/Chip.h>
+#include <string>
 
 //----------------------------------------------------------------
 
@@ -21,6 +22,28 @@ Gui::drawChip(Canvas& canvas, const TableStyle& style, sf::Vector2f center,
     canvas.ring(center, radius - width / 2.0f, rim, width);
     canvas.ring(center, radius * 0.45f, Gradient{sf::Color{255, 255, 255, 180}},
                 diameter * 0.045f);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawBankChip(Canvas& canvas, const TableStyle& style, sf::Vector2f center,
+                  float diameter, std::size_t chip, bool lit)
+{
+    const float      radius = diameter / 2.0f;
+    const ChipStyle& look   = style.chips[chip];
+    const Gradient   dark{sf::Color{17, 17, 17}};
+    const Gradient&  ink    = chip == 0 ? dark : style.white;
+    const std::string value = "$" + std::to_string(look.value);
+
+    canvas.disc(center + sf::Vector2f{0.0f, 5.0f}, radius, Gradient{sf::Color{0, 0, 0, 120}});
+    canvas.disc(center, radius, look.color);
+    canvas.dashes(center, radius * 0.86f, chip == 0 ? style.feltTitle : style.white,
+                  radius * 0.24f, 8);
+    canvas.ring(center, radius, lit ? style.white : style.gold, lit ? 5.0f : 3.0f);
+    canvas.ring(center, radius * 0.68f, style.gold, 2.0f);
+    canvas.text(value, center + sf::Vector2f{0.0f, radius * 0.19f},
+                {Face::TextBold, value.size() > 3 ? 19.0f : 25.0f, ink});
 }
 
 //----------------------------------------------------------------

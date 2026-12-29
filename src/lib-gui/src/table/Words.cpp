@@ -86,3 +86,103 @@ Gui::rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format)
 }
 
 //----------------------------------------------------------------
+
+std::string
+Gui::betWords(const ShownBet& bet)
+{
+    return toString(bet.amount) + (bet.odds ? ", odds " + toString(bet.odds) : "");
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::offerName(const ShownOffer& offer)
+{
+    const std::string number = offer.number ? " " + std::to_string(offer.number) : "";
+    const std::string odds   = offer.odds ? " odds" : "";
+    switch (offer.name)
+    {
+        case BetName::PassLine: return "Pass Line" + odds;
+        case BetName::DontPass: return "Don’t Pass" + odds;
+        case BetName::Come:     return "Come" + number + odds;
+        case BetName::DontCome: return "Don’t Come" + number + odds;
+        case BetName::Hardway:  return "Hard" + number;
+        case BetName::AnySeven: return "Any Seven";
+        case BetName::AnyCraps: return "Any Craps";
+        case BetName::Any711:   return "7 or 11";
+        case BetName::CandE:    return "C & E";
+        default:                return EnumBetName::toString(offer.name) + number;
+    }
+}
+
+//----------------------------------------------------------------
+//
+// C & E, Horn and World are several bets in one, and only one part wins.
+//
+std::string
+Gui::offerPays(const ShownOffer& offer, const ShownTable& table)
+{
+    switch (offer.name)
+    {
+        case BetName::Field:
+        {
+            std::string words = "Pays 1 to 1";
+            for (unsigned total : {2u, 3u, 4u, 9u, 10u, 11u, 12u})
+            {
+                if (!paysMore(table.field[total])) continue;
+                words += ", " + pays(table.field[total]) + " on " + std::to_string(total);
+            }
+            return words;
+        }
+        case BetName::CandE:
+            return "Half pays 7 to 1 on 2, 3 and 12, half pays 15 to 1 on 11";
+        case BetName::Horn:
+            return "A quarter on each: 2 and 12 pay 30 to 1, 3 and 11 pay 15 to 1";
+        case BetName::World:
+            return "A fifth on each: 2 and 12 pay 30 to 1, 3 and 11 pay 15 to 1, "
+                   "7 pays 4 to 1";
+        default:
+            return "Pays " + pays(offer.pays);
+    }
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::offerWins(const ShownOffer& offer)
+{
+    const std::string point = std::to_string(offer.point);
+    switch (offer.name)
+    {
+        case BetName::PassLine:
+        case BetName::Come:
+            if (offer.point != 0) return "Wins on " + point + ", loses on 7";
+            return "Wins on 7 and 11, loses on 2, 3 and 12. Any other number has to "
+                   "come again before a 7";
+        case BetName::DontPass:
+        case BetName::DontCome:
+            if (offer.point != 0) return "Wins on 7, loses on " + point;
+            return "Wins on 2 and 3, loses on 7 and 11, pushes on 12. After any other "
+                   "number a 7 has to come first";
+        case BetName::Place:
+        case BetName::Buy:      return "Wins on " + point + ", loses on 7";
+        case BetName::Lay:      return "Wins on 7, loses on " + point;
+        case BetName::Hardway:  return "Wins on a pair, loses on 7 and any other " + point;
+        case BetName::Field:    return "One roll. Loses on 5, 6, 7 and 8";
+        case BetName::AnySeven: return "One roll. Wins on 7";
+        case BetName::AnyCraps: return "One roll. Wins on 2, 3 and 12";
+        case BetName::Any711:   return "One roll. Wins on 7 and 11";
+        default:                return "One roll";
+    }
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::offerLimits(const ShownOffer& offer)
+{
+    return "Min " + toString(offer.minimum) + "   Max " + toString(offer.maximum) +
+           (offer.multiple > 1 ? "   Multiples of " + toString(offer.multiple) : "");
+}
+
+//----------------------------------------------------------------

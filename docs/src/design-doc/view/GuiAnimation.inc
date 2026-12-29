@@ -113,7 +113,8 @@ with a window open. So the GUI does not depend on pausing:
 
 ``Gui::ShownTable`` is the shown table and ``Gui::copyTable()`` makes the copy.
 ``Gui::TableWatcher`` calls it on the event thread after each change, and gives
-the GUI thread the newest one. The single progressive bets are not in it yet,
+the GUI thread the newest one. ``Gui::copyOffers()`` adds what the user can bet
+at each location, with the limits and last fills. The single progressive bets are not in it yet,
 only their number and total. Nothing is held yet, since there is no throw to wait for.
 
 One place holds back the results, so a window added later cannot give a roll

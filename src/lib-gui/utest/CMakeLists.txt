@@ -6,9 +6,12 @@
 
 add_executable(gui-ut
     utest-gui-main.cpp
+    BetMakerTest.cpp
+    BetPlanTest.cpp
     FontsTest.cpp
     GradientTest.cpp
     GuiViewTest.cpp
+    OffersTest.cpp
     ScreenFitTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp

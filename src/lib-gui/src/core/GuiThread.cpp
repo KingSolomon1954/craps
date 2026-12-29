@@ -8,12 +8,15 @@
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
+#include <gui/model/Offers.h>
 #include <gui/style/Fonts.h>
+#include <gui/table/BetMaker.h>
 #include <gui/table/TableScreen.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/CrapsReaders.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/Globals.h>
+#include <controller/core/PlayerManager.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <SFML/Graphics.hpp>
@@ -54,8 +57,13 @@ GuiThread::start()
 
     watcher_.start([]
     {
-        ShownTable copy = copyTable(*Gbl::pTable,
-                                    Ctrl::CrapsReaders::getUserPlayerId());
+        const std::string user = Ctrl::CrapsReaders::getUserPlayerId();
+        ShownTable copy = copyTable(*Gbl::pTable, user);
+        if (Ctrl::PlayerPrefs* prefs = Gbl::pPlayerMgr->getPrefs(user))
+        {
+            copy.offers = copyOffers(*Gbl::pTable, user,
+                                     prefs->lastFill().getLastFills());
+        }
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
         return copy;
     });
@@ -118,9 +126,16 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
 
     ShownTable shown;
     Backdrop   backdrop;  // Changes only when the shown table does
+    BetMaker   betMaker(table.style());
 
     while (!stopRequested_)
     {
+        // From pixels to where that is in the design
+        auto place = [&](sf::Vector2i pixel)
+        {
+            return window.mapPixelToCoords(
+                pixel, ScreenFit(TableLayout::screen, window.getSize()).view);
+        };
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
@@ -133,9 +148,23 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
             }
+            else if (const auto* moved = event->getIf<sf::Event::MouseMoved>())
+            {
+                betMaker.moveMouse(place(moved->position));
+            }
+            else if (event->is<sf::Event::MouseLeft>())
+            {
+                betMaker.moveMouse(std::nullopt);
+            }
+            else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
+                     click != nullptr && click->button == sf::Mouse::Button::Left)
+            {
+                betMaker.press(place(click->position));
+            }
         }
         if (std::optional<ShownTable> newer = watcher_.take())
         {
+            betMaker.tableChanged(shown, *newer);
             shown = std::move(*newer);
             backdrop.expire();
         }
@@ -148,6 +177,10 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             Canvas canvas(target, fonts, fit.scale);
             table.draw(canvas, shown);
         });
+        const ScreenFit fit(TableLayout::screen, window.getSize());
+        window.setView(fit.view);
+        Canvas canvas(window, fonts, fit.scale);
+        betMaker.draw(canvas, shown);
         window.display();
     }
 }

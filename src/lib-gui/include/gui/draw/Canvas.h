@@ -51,6 +51,8 @@ public:
     void disc (sf::Vector2f center, float radius, const Gradient& fill);
     void ring (sf::Vector2f center, float radius, const Gradient& color,
                float width);
+    void dashes(sf::Vector2f center, float radius, const Gradient& color,
+                float width, int count);
     void crown(sf::Vector2f center, float size, const Gradient& fill);
     void castle(sf::Vector2f center, float size, const Gradient& fill);
     void text (const std::string& words, sf::Vector2f baseline,
@@ -91,6 +93,7 @@ design unit. Letters are made at their size in pixels, so they are sharp
 at every size of the window.
 
 @li frame() and ring() draw a line of the given width, centered on the edge.
+@li dashes() is a ring with gaps as long as its pieces.
 @li text() takes UTF-8 and the point on the baseline that align refers to.
     The color goes from the top of the capitals to the baseline. No shader
     is needed: the letters are drawn as shaded shapes.

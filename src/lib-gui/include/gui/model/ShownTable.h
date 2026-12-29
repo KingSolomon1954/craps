@@ -63,17 +63,35 @@ struct ShownHouse
     unsigned   lost    = 0;
 };
 
+/// What a bet pays. Nothing when to is 0.
+struct ShownPays
+{
+    unsigned pays = 0;
+    unsigned to   = 0;
+};
+
+/// What the user can do at one location of the felt right now.
+struct ShownOffer
+{
+    BetName     name     = BetName::Invalid;
+    unsigned    number   = 0;     ///< Of the location, 0 if it has none
+    unsigned    point    = 0;     ///< The number the bet wins or loses on
+    bool        odds     = false; ///< A click is for the odds, not the bet
+    std::string whyNot;           ///< Empty when a bet is allowed
+    Gen::Money  minimum  = 0;
+    Gen::Money  maximum  = 0;
+    Gen::Money  multiple = 1;
+    Gen::Money  current  = 0;     ///< Already bet, or already on the odds
+    Gen::Money  lastFill = 0;     ///< 0 when there is none
+    ShownPays   pays;             ///< Nothing when it depends on the roll
+};
+
 struct ShownTable
 {
     static constexpr std::size_t numSeats = 6;
     static constexpr std::size_t userSeat = 1;  ///< Lower left
 
-    /// What a bet pays. Nothing when to is 0.
-    struct Pays
-    {
-        unsigned pays = 0;
-        unsigned to   = 0;
-    };
+    using Pays = ShownPays;
 
     std::string name;
     unsigned    minBet  = 0;
@@ -87,11 +105,12 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
+    std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat is a setting of the player, and is left to the caller.
+/// rollFormat and offers need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

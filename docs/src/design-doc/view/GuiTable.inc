@@ -223,17 +223,52 @@ Betting with the Mouse
 ^^^^^^^^^^^^^^^^^^^^^^
 
 #. The user clicks chips in the bottom strip to form an amount. Clear sets it
-   back to nothing.
-#. When the mouse is over a location where a bet is legal right now, the
-   location changes color, and a tip gives its name, its payout and what a
-   click will do. A location where a bet is not legal does not light up, and
-   the tip says why.
+   back to nothing, and so does every roll.
+#. When the mouse is over a location where a click would make a bet, the
+   location lights up. Otherwise it does not, and the tip says why.
 #. A click sends the same request the console sends. When the engine accepts
    the bet, the user's hands carry the chips there. If it refuses, a message
    says why and nothing moves.
 
-Whether a bet is legal comes from the engine. The GUI keeps no rules of its
-own.
+What a click does:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Amount in the strip
+     - A click
+   * - Some chips
+     - Adds them to the bet. The console sets a bet to the amount instead.
+   * - Nothing, and the bet has a last fill
+     - Sets the bet to its last fill, so a second click cannot double it.
+   * - Nothing, and no last fill
+     - Does nothing. The tip says to pick chips.
+
+So each round starts with the last fills, and picking chips is the exception.
+The strip shows *Last fill* in place of the amount.
+
+A Pass Line, Don't Pass, Come or Don't Come bet that has its number takes odds,
+and then the click, the limits and the last fill are those of the odds. The
+engine would also allow a larger Pass Line bet. That is left to a menu.
+
+The tip gives the bet's name, what it pays, when it wins, the smallest and
+largest amount and the multiple to use, the user's own bet there, and what a
+click does, with where the amount comes from: *Click to bet $10 (last fill)* or
+*Click to bet $15 (chip bar)*. The largest odds depend on the bet they are for.
+
+Other players are not in it. With the mouse on another player's chip, a small
+tip says whose it is and how much instead. The location stays lit, and a click
+there still bets for the user. The title of the progressive strip has a tip too.
+
+A click with the right button will open a menu for the bet: take it or its odds
+down, bet the last fill, type an amount, AutoOdds, QuickBets, and turn the bet
+on or off, like the console's bet amount dialog.
+
+Whether a bet is allowed, and its limits, come from the engine. They are copied
+with the table for every location (``Gui::ShownOffer``), so the tip does not read
+the model. The GUI compares an amount with them only to say beforehand what a
+click will do. The engine has the last word.
 
 Sizes and Scaling
 ^^^^^^^^^^^^^^^^^

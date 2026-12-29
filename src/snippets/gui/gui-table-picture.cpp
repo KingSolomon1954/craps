@@ -7,12 +7,16 @@
 // Saves a picture of the GUI's table without opening a window. It still
 // needs a display.
 //
-//   gui-table-picture <fonts folder> <file.png> [width height]
+//   gui-table-picture <fonts folder> <file.png>
+//                     [width height [mouse-x mouse-y chips]]
+//
+// The mouse is in design units. The chips are how many of $5 to pick.
 
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
 #include <gui/style/Fonts.h>
+#include <gui/table/BetMaker.h>
 #include <gui/table/TableScreen.h>
 #include <SFML/Graphics.hpp>
 #include <exception>
@@ -71,6 +75,17 @@ sample()
     t.seats[4]->bets = {{BetName::DontPass, 0, 100, 100}, {BetName::DontCome, 9, 25, 100},
                         {BetName::DontCome, 0, 25}, {BetName::Lay, 4, 100},
                         {BetName::Lay, 10, 100}, {BetName::World, 0, 5}};
+    t.offers =
+    {
+        {.name = BetName::Come, .number = 5, .point = 5, .odds = true, .minimum = 2,
+         .maximum = 50, .multiple = 2, .current = 24, .lastFill = 50, .pays = {3, 2}},
+        {.name = BetName::Place, .number = 6, .point = 6, .minimum = 12,
+         .maximum = 1998, .multiple = 6, .current = 30, .lastFill = 30, .pays = {7, 6}},
+        {.name = BetName::DontPass, .whyNot = "A Don't Pass bet is not allowed after "
+         "the point is established. Use a Don't Come bet instead.", .minimum = 10,
+         .maximum = 2000, .pays = {1, 1}},
+        {.name = BetName::World, .minimum = 5, .maximum = 1000, .multiple = 5}
+    };
     t.house = {.net = -845, .numBets = 41, .onTable = 1236430, .lastIn = 120,
                .lastOut = 100, .won = 74, .lost = 42};
     t.seats[0]->numProgressive = 2;
@@ -99,16 +114,16 @@ sample()
 int
 main(int argc, char* argv[])
 {
-    if (argc != 3 && argc != 5)
+    if (argc != 3 && argc != 5 && argc != 8)
     {
         std::cerr << "Usage: gui-table-picture <fonts folder> <file.png>"
-                     " [width height]\n";
+                     " [width height [mouse-x mouse-y chips]]\n";
         return 1;
     }
     try
     {
         sf::Vector2u size{1920u, 1080u};
-        if (argc == 5)
+        if (argc >= 5)
         {
             size = {static_cast<unsigned>(std::stoul(argv[3])),
                     static_cast<unsigned>(std::stoul(argv[4]))};
@@ -136,6 +151,25 @@ main(int argc, char* argv[])
         backdrop.expire();
         backdrop.draw(picture, paint);
         std::cout << "after a change " << clock.restart().asMicroseconds() << " us\n";
+
+        Gui::BetMaker maker(table.style());
+        if (argc == 8)
+        {
+            maker.moveMouse(sf::Vector2f{std::stof(argv[5]), std::stof(argv[6])});
+            for (int i = std::stoi(argv[7]); i > 0; --i)
+            {
+                maker.press(Gui::ChipStrip::chipCenter(1));
+            }
+        }
+        const Gui::ScreenFit fit(Gui::TableLayout::screen, picture.getSize());
+        picture.setView(fit.view);
+        Gui::Canvas canvas(picture, fonts, fit.scale);
+        const Gui::ShownTable shown = sample();
+        maker.draw(canvas, shown);
+        backdrop.draw(picture, paint);  // Again, now that the letters are made
+        clock.restart();
+        maker.draw(canvas, shown);
+        std::cout << "The strip and tip " << clock.restart().asMicroseconds() << " us\n";
         picture.display();
         return picture.getTexture().copyToImage().saveToFile(argv[2]) ? 0 : 1;
     }

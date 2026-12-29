@@ -14,6 +14,8 @@ the Unreleased text as its notes and leaves this file alone.
 ### Changed
 - Updated the compiler and libraries the game is built with. No change to
   how it plays.
+- Clearer wording when a Come, Don't Come or Don't Pass bet is not allowed
+  because of the point.
 
 ### Removed
 - The `--con` and `--gui` options and the `ROYALCRAPS_VIEW_TYPE` environment

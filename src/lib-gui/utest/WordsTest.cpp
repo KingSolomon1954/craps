@@ -55,3 +55,31 @@ TEST_CASE("Words:percent and rolls")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Words:the tip of a location")
+{
+    Gui::ShownOffer offer{.name = BetName::Come, .number = 6, .point = 6, .odds = true,
+                          .minimum = 5, .maximum = 50, .multiple = 5, .pays = {6, 5}};
+    CHECK(Gui::offerName(offer)     == "Come 6 odds");
+    CHECK(Gui::offerPays(offer, {}) == "Pays 6 to 5");
+    CHECK(Gui::offerWins(offer)     == "Wins on 6, loses on 7");
+    CHECK(Gui::offerLimits(offer)   == "Min $5   Max $50   Multiples of $5");
+
+    offer = {.name = BetName::DontCome, .number = 9, .point = 9, .odds = true};
+    CHECK(Gui::offerWins(offer) == "Wins on 7, loses on 9");
+    offer = {.name = BetName::Hardway, .number = 8, .point = 8, .minimum = 5, .maximum = 1000};
+    CHECK(Gui::offerName(offer)   == "Hard 8");
+    CHECK(Gui::offerLimits(offer) == "Min $5   Max $1,000");
+
+    Gui::ShownTable table;
+    table.field[2]  = {2, 1};
+    table.field[3]  = {1, 1};
+    table.field[12] = {3, 1};
+    offer = {.name = BetName::Field};
+    CHECK(Gui::offerPays(offer, table) == "Pays 1 to 1, 2 to 1 on 2, 3 to 1 on 12");
+
+    CHECK(Gui::betWords({BetName::Come, 6, 10, 0})  == "$10");
+    CHECK(Gui::betWords({BetName::Come, 6, 10, 25}) == "$10, odds $25");
+}
+
+//----------------------------------------------------------------

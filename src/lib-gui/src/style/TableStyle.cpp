@@ -32,6 +32,8 @@ TableStyle::royalBlue()
         .lose       = {rgb(0xff7a70)},
         .point      = {rgb(0xd9a2ff)},
         .openSeat   = {rgb(0x8fc3a4)},
+        .hot        = {rgb(0x6b92ff), rgb(0x3f66dc)},
+        .glint      = {sf::Color{150, 185, 255, 60}, sf::Color{110, 150, 255, 45}},
         .seats      = {rgb(0xff7043), rgb(0x4dd8f0), rgb(0xffd23f),
                        rgb(0x4cd964), rgb(0xe58cff), rgb(0x9fb2ea)},
         .chips      =

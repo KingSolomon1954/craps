@@ -15,11 +15,16 @@ add_library(gui STATIC
     src/draw/Canvas.cpp
     src/draw/Chip.cpp
     src/draw/Die.cpp
+    src/model/Offers.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/BetMaker.cpp
+    src/table/BetPlan.cpp
+    src/table/BetTip.cpp
     src/table/Bets.cpp
+    src/table/ChipStrip.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/RollHistory.cpp

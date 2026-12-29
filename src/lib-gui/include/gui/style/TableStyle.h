@@ -33,6 +33,8 @@ struct TableStyle
     Gradient  lose;
     Gradient  point;       ///< A point being made, and the come out
     Gradient  openSeat;
+    Gradient  hot;         ///< A button under the mouse
+    Gradient  glint;       ///< Over a location that takes a bet, see through
     std::array<Gradient, 6> seats;  ///< Each seat's own color
 
     std::array<ChipStyle, 4> chips; ///< From the smallest value up
