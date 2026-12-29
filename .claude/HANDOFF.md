@@ -23,14 +23,15 @@ Branch `d5-gui-startup`, from `int-gui`, has two code commits:
   (`src/lib-gui/src/GuiThread.cpp`). Closing the window quits.
 
 All 583 unit tests passed on the laptop, the scripted console run was fine, and
-the docs built. Howie has run both programs and says they work. CI had not run
-on these commits when this was written, because the branch was not yet pushed.
+the docs built. Howie has run both programs and says they work. CI has not
+checked these commits: the branch was pushed with `[skip-all]`. The next push
+without a skip keyword will be their first CI run.
 
 ## Next
 
 At the end of the last session Claude proposed the steps below and asked
-whether to push and start on the first. Howie has not answered yet, so confirm
-before starting.
+whether to start on the first. The branch is now pushed, but Howie has not said
+to start, so confirm first.
 
 1. **The empty table** in the GUI window: rail, felt with gradients, bet boxes
    and lettering, scaling with the window. It needs a font: bring Howie a few
