@@ -44,6 +44,12 @@ if(BUILD_GUI)
         PRIVATE controller
         PRIVATE gui
     )
+
+    # The compiler is newer than the one most systems have, so its runtime
+    # libraries go in the program. It then runs outside the container too.
+    target_link_options(royalcraps-gui
+        PRIVATE -static-libstdc++ -static-libgcc
+    )
 endif()
 
 # Address Sanitizer flags

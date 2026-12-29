@@ -34,8 +34,10 @@ Decisions
 * **The countdown to a buddy's roll is always in sight** while it runs, and
   shows when it is paused.
 * **The screen is designed at 1920 x 1080** and scales down to 1280 x 720.
-* **The GUI is released as an AppImage.** The console edition stays a fully
-  static program and never needs the GUI's libraries.
+* **The GUI is released as a tarball**, like the console edition, but not
+  fully static: it uses the OpenGL and X11 libraries of the player's system.
+  The plan is in ``etc/ReleaseProcessSpec.md``, section 15.1. The console
+  edition stays a fully static program and never needs the GUI's libraries.
 
 Two Programs
 ^^^^^^^^^^^^

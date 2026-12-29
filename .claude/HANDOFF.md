@@ -9,8 +9,8 @@ Read `CLAUDE.md` first, then this file, then the three GUI design files in
 
 ## Where we are
 
-The goal is a graphical edition of Royal Craps (SFML 3, 2D, released as an
-AppImage), while `main` can still deliver the static console release.
+The goal is a graphical edition of Royal Craps (SFML 3, 2D, released as a
+tarball), while `main` can still deliver the static console release.
 
 Branch `d5-gui-startup`, from `int-gui`, has two code commits:
 
@@ -39,6 +39,8 @@ to start, so confirm first.
 2. **The real game on it:** table name, limits, players, balances and point.
    No betting yet.
 3. **An early AppImage**, to find packaging problems while they are easy to fix.
+   Tried and dropped: the plan is now a tarball, see `etc/ReleaseProcessSpec.md`
+   section 15.1.
 
 After d5: clickable bets and chips, then hands and dice.
 
