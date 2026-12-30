@@ -20,6 +20,10 @@ std::string limits(const ShownTable& table);
 std::string pays(const ShownTable::Pays& pays);   ///< "2 to 1", or nothing
 std::string percent(unsigned part, unsigned total);          ///< "63.79%"
 std::string rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format);
+std::string winsAndLosses(const ShownPlayer& player);   ///< "32.84% W, 67.16% L"
+std::string betCounts(const ShownPlayer& player);       ///< "67, 22W, 45L"
+std::string lastRoll(const ShownPlayer& player);        ///< "+$120, 300W, 180L"
+int         lastRollNet(const ShownPlayer& player);
 std::string betWords(const ShownBet& bet);        ///< "$10, odds $25"
 
 /// The bet at a location, for the tip

@@ -78,6 +78,10 @@ TEST_CASE("ShownTable:is a copy of the table")
     CHECK(end.history[0].what == What::SevenOut);  // Newest first
     CHECK(end.history[1].what == What::Point);
     CHECK(end.house.won   >= 1);
+    CHECK(end.seats[1]->won      == 0);
+    CHECK(end.seats[1]->lost     == 1);
+    CHECK(end.seats[1]->lastWon  == 0);
+    CHECK(end.seats[1]->lastLost == 10);
     // The seven keeps the Natural Run going, so its wager is still out
     CHECK(end.seats[1]->onTable == 5);
     CHECK(end.house.net == -(end.seats[1]->net +

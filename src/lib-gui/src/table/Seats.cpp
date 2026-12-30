@@ -119,3 +119,23 @@ Gui::drawSeats(Canvas& canvas, const TableStyle& style, const ShownTable& table)
 }
 
 //----------------------------------------------------------------
+
+sf::FloatRect
+Gui::seatArea(std::size_t seat)
+{
+    return place(seat).area;
+}
+
+//----------------------------------------------------------------
+
+std::optional<std::size_t>
+Gui::seatAt(sf::Vector2f point)
+{
+    for (std::size_t i = 0; i < TableLayout::numSeats; ++i)
+    {
+        if (seatArea(i).contains(point)) return i;
+    }
+    return std::nullopt;
+}
+
+//----------------------------------------------------------------

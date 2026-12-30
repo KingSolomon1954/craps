@@ -37,6 +37,10 @@ struct ShownPlayer
     Gen::Money  onTable = 0;
     unsigned    numProgressive = 0;  ///< Those of numBets that are progressive
     Gen::Money  progressive    = 0;  ///< Their part of onTable
+    unsigned    won     = 0;      ///< Bets, this session
+    unsigned    lost    = 0;
+    Gen::Money  lastWon  = 0;     ///< On the last roll
+    Gen::Money  lastLost = 0;
     bool        isUser    = false;
     bool        isShooter = false;
     std::vector<ShownBet> bets;

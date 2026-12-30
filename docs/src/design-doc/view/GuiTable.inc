@@ -21,7 +21,8 @@ What Is Where
    * - Roll history
      - The rolls, newest first, across the whole width, in the console's
        colors for a point, a winner and a seven-out, and in the format the
-       player chose there.
+       player chose there. With the mouse over it, a tip says what the colors
+       mean.
    * - Far rail
      - The point, the roll number, the shooter and the last roll, where they
        are easy to find. Then the house's chips, and the house's numbers, the
@@ -134,8 +135,9 @@ places at the ends are narrower, so a long name is cut short there. Amounts
 are never cut. They get smaller when they do not fit.
 
 With the mouse over a seat, a panel shows the same information as the
-console's Player area, with the full name. It works for every player, buddies
-too.
+console's Player area, with the full name: the balance and net, the bets on the
+table, how many bets were won and lost this session, and the last roll. It works
+for every player, buddies too.
 
 Progressive Bets on the Table
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -264,6 +266,13 @@ click does, with where the amount comes from: *Click to bet $10 (last fill)* or
 Other players are not in it. With the mouse on another player's chip, a small
 tip says whose it is and how much instead. The location stays lit, and a click
 there still bets for the user. The title of the progressive strip has a tip too.
+
+Experienced players do not need the tips. The *Bet tips* check box in the lower
+right corner of the rail turns off those of the betting places and of the
+progressive title. The places still light up, and a click still says why it
+cannot bet. The panels of the seats and the tip of the roll history stay, and so do the small tips of the chips,
+the user's own too, because they are the only place that gives an exact amount.
+The switch is not remembered from one start to the next yet.
 
 A click that cannot bet shows the reason in a notice above the strip. When the
 reason is the amount, too small, too large, not a multiple or no chips, the

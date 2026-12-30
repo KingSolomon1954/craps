@@ -56,6 +56,22 @@ TEST_CASE("Words:percent and rolls")
 
 //----------------------------------------------------------------
 
+TEST_CASE("Words:how a player is doing")
+{
+    Gui::ShownPlayer player;
+    CHECK(Gui::winsAndLosses(player) == "0.00% W, 0.00% L");
+    CHECK(Gui::lastRoll(player)      == "$0, 0W, 0L");
+    player.won      = 22;
+    player.lost     = 45;
+    player.lastWon  = 300;
+    player.lastLost = 180;
+    CHECK(Gui::winsAndLosses(player) == "32.84% W, 67.16% L");
+    CHECK(Gui::betCounts(player)     == "67, 22W, 45L");
+    CHECK(Gui::lastRoll(player)      == "+$120, 300W, 180L");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("Words:the tip of a location")
 {
     Gui::ShownOffer offer{.name = BetName::Come, .number = 6, .point = 6, .odds = true,

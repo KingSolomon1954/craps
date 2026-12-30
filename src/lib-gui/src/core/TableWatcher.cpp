@@ -82,6 +82,7 @@ TableWatcher::start(Copy copy)
         Ctrl::UslTableSwitched,
         Ctrl::UslPlayerBetsChanged,
         Ctrl::UslPlayerSessionStatsChanged,
+        Ctrl::UslPlayerLastRollStatsChanged,
         Ctrl::UslPlayerBalanceChanged,
         Ctrl::UslPlayerJoinedTable,
         Ctrl::UslPlayerLeftTable,

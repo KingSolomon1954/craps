@@ -63,10 +63,9 @@ void
 TableScreen::drawBars(Canvas& canvas, const ShownTable& table) const
 {
     const float width = TableLayout::screen.x;
-    const sf::FloatRect history{{0.0f,  46.0f}, {width,  44.0f}};
-    const sf::FloatRect strip  {{0.0f, 980.0f}, {width, 100.0f}};
+    const sf::FloatRect strip{{0.0f, 980.0f}, {width, 100.0f}};
     canvas.box({{0.0f, 0.0f}, {width, 46.0f}}, style_.bar);
-    canvas.frame(history, style_.gold, 2.0f);
+    canvas.frame(rollHistoryArea(), style_.gold, 2.0f);
     canvas.box(strip, style_.bar);
     canvas.frame(strip, style_.gold, 2.0f);
     if (table.name.empty()) return;  // Nothing to show yet

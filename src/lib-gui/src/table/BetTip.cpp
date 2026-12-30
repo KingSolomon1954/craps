@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/table/BetTip.h>
+#include <gui/table/RollHistory.h>
 #include <gui/table/TableLayout.h>
 #include <gui/table/Words.h>
 #include <algorithm>
@@ -139,6 +140,54 @@ Gui::drawChipTip(Canvas& canvas, const TableStyle& style, const ShownTable& tabl
     drawLines(canvas, style,
               {{canvas.cutToFit(table.seats[chip.seat]->name, name, widest), name},
                {offerName(place) + ": " + betWords(*chip.bet), plain(style)}},
+              mouse);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                   std::size_t seat, sf::Vector2f mouse)
+{
+    if (!table.seats[seat]) return;
+    const ShownPlayer& player = *table.seats[seat];
+    const auto colored = [&](int amount)
+    {
+        TextLook look = plain(style);
+        look.color = amount > 0 ? style.win : amount < 0 ? style.lose : style.white;
+        return look;
+    };
+    const TextLook name = heading(style.seats[seat]);
+    drawLines(canvas, style,
+              {{canvas.cutToFit(player.name, name, widest) +
+                    (player.isShooter ? " (shooter)" : ""), name},
+               {"Balance: " + Gen::MoneyUtils::toString(player.balance), plain(style)},
+               {"Net: " + signedMoney(player.net), colored(player.net)},
+               {"On table: " + betsOnTable(player.numBets, player.onTable), plain(style)},
+               {"Bets: " + winsAndLosses(player), plain(style)},
+               {"Num bets: " + betCounts(player), plain(style)},
+               {"Last roll: " + lastRoll(player), colored(lastRollNet(player))}},
+              mouse);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse)
+{
+    using What = ShownRoll::What;
+    const auto colored = [&](What what)
+    {
+        return TextLook{what == What::Plain ? Face::Text : Face::TextBold, 18.0f,
+                        rollColor(style, what), Align::Left};
+    };
+    drawLines(canvas, style,
+              {{"Roll History", heading(style.gold)},
+               {"Newest roll first", plain(style)},
+               {"Purple: point established", colored(What::Point)},
+               {"Gold: point made", colored(What::Winner)},
+               {"Red: seven out", colored(What::SevenOut)},
+               {"White: any other roll", colored(What::Plain)}},
               mouse);
 }
 

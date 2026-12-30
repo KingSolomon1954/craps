@@ -44,7 +44,8 @@ sample()
     t.field[12] = {3, 1};
     t.seats =
     {{
-        Gui::ShownPlayer{.name = "Your Majesty", .balance = 31240, .net = 1240, .numBets = 5, .onTable = 1140},
+        Gui::ShownPlayer{.name = "Your Majesty", .balance = 31240, .net = 1240, .numBets = 5, .onTable = 1140,
+                         .won = 22, .lost = 45, .lastWon = 300, .lastLost = 180},
         Gui::ShownPlayer{.name = "Unnamed", .balance = 30000, .isUser = true},
         Gui::ShownPlayer{.name = "Marcus", .balance = 29860, .net = -140, .numBets = 1, .onTable = 80},
         Gui::ShownPlayer{.name = "Queen Winnifred the Magnificent", .balance = 1234567890,

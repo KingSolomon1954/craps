@@ -7,6 +7,9 @@
 #include <gui/table/BetMaker.h>
 #include <gui/table/BetTip.h>
 #include <gui/table/RollButton.h>
+#include <gui/table/RollHistory.h>
+#include <gui/table/Seats.h>
+#include <gui/table/TipsSwitch.h>
 #include <algorithm>
 
 using namespace Gui;
@@ -29,6 +32,11 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     alarm_ = false;
     if (strip_.press(point, style_))    return {};
     if (rollButton().contains(point))   return {What::Roll};
+    if (tipsSwitch().contains(point))
+    {
+        tips_ = !tips_;
+        return {};
+    }
     if (ChipStrip::undoButton().contains(point))
     {
         return {table.canUndo ? What::Undo : What::Nothing};
@@ -96,11 +104,22 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
 {
     strip_.draw(canvas, style_, mouse_, table.canUndo, flashing());
     drawRollButton(canvas, style_, mouse_ && rollButton().contains(*mouse_));
+    drawTipsSwitch(canvas, style_, tips_, mouse_ && tipsSwitch().contains(*mouse_));
     drawNotice(canvas);
 
     if (mouse_ && TableLayout::progressiveTitle.contains(*mouse_))
     {
-        drawProgressiveTip(canvas, style_, table, *mouse_);
+        if (tips_) drawProgressiveTip(canvas, style_, table, *mouse_);
+        return;
+    }
+    if (mouse_ && rollHistoryArea().contains(*mouse_))
+    {
+        drawRollTip(canvas, style_, *mouse_);
+        return;
+    }
+    if (const auto seat = mouse_ ? seatAt(*mouse_) : std::nullopt)
+    {
+        drawPlayerTip(canvas, style_, table, *seat, *mouse_);
         return;
     }
     const ShownOffer* offer = mouse_ ? offerAt(table, *mouse_) : nullptr;
@@ -114,12 +133,13 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
         drawBetsAt(canvas, style_, spot, table);  // The chips keep their colors
     }
     const auto chip = chipAt(layout_, table, *mouse_);
-    if (chip && chip->seat != ShownTable::userSeat)
+    // The user's own bet is in the bet's tip, when there is one
+    if (chip && (!tips_ || chip->seat != ShownTable::userSeat))
     {
         drawChipTip(canvas, style_, table, *chip, *mouse_);
         return;
     }
-    drawBetTip(canvas, style_, table, *offer, click, *mouse_);
+    if (tips_) drawBetTip(canvas, style_, table, *offer, click, *mouse_);
 }
 
 //----------------------------------------------------------------

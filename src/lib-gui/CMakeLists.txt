@@ -33,6 +33,7 @@ add_library(gui STATIC
     src/table/Seats.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
+    src/table/TipsSwitch.cpp
     src/table/Words.cpp
 )
 

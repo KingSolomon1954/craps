@@ -8,6 +8,7 @@
 #include <craps/CrapsBet.h>
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
+#include <craps/PlayerStats.h>
 #include <algorithm>
 
 using namespace Gui;
@@ -82,6 +83,10 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .onTable   = player->getAmountOnTable(),
             .numProgressive = player->getNumProgressiveBets(),
             .progressive    = player->getProgressiveAmountOnTable(),
+            .won       = player->getCurrentStats().betStats.totNumWinsAllBets,
+            .lost      = player->getCurrentStats().betStats.totNumLoseAllBets,
+            .lastWon   = player->getLastRollStats().amountWin,
+            .lastLost  = player->getLastRollStats().amountLose,
             .isUser    = isUser(player),
             .isShooter = player == shooter,
             .bets      = copyBets(*player)

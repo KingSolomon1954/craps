@@ -38,6 +38,7 @@ public:
 
     /// @name Observers
     /// @{
+    bool tipsOn() const { return tips_; }
     Gen::Money chips() const { return strip_.amount(); }
     const ShownOffer* offerAt(const ShownTable& table, sf::Vector2f point) const;
     const std::optional<Notice>& notice() const { return notice_; }
@@ -54,6 +55,7 @@ private:
     sf::Clock             told_;         ///< Since the notice came
 
     bool                  alarm_ = false; ///< The amount was wrong
+    bool                  tips_  = true;  ///< For the places to bet
 
     bool flashing() const;
     void drawNotice(Canvas& canvas) const;
@@ -75,6 +77,9 @@ private:
     reason. The tip says what a click would do.
 @li A click that cannot bet gives a notice that says why. When the chips are
     the reason, the amount in the strip flashes.
+@li The check box in the corner of the rail turns the tips of the betting
+    places off. The place still lights up, a click still says why it cannot
+    bet, and the tips of chips, seats and the roll history stay.
 @li On another player's chip the tip says whose it is instead. A click still
     bets on the location.
 @li The chips are cleared after each roll, and at another table, so that

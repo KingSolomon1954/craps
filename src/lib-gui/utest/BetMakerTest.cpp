@@ -7,6 +7,8 @@
 #include <gui/table/BetMaker.h>
 #include <gui/table/Bets.h>
 #include <gui/table/RollButton.h>
+#include <gui/table/Seats.h>
+#include <gui/table/TipsSwitch.h>
 #include <doctest/doctest.h>
 
 using Gui::BetMaker;
@@ -171,6 +173,33 @@ TEST_CASE("BetMaker:a notice stays until the next click or roll")
     maker.tell({"Done"});
     (void) maker.press(now, {5.0f, 5.0f});
     CHECK_FALSE(maker.notice());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetMaker:the check box turns the betting tips off and on")
+{
+    BetMaker maker(Gui::TableStyle::royalBlue());
+    const sf::Vector2f box = Gui::tipsSwitch().getCenter();
+    CHECK(maker.tipsOn());
+    CHECK(maker.press({}, box).what == Gui::TableAction::What::Nothing);
+    CHECK_FALSE(maker.tipsOn());
+    (void) maker.press({}, {960.0f, 400.0f});
+    CHECK_FALSE(maker.tipsOn());
+    (void) maker.press({}, box);
+    CHECK(maker.tipsOn());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Seats:finds the seat under the mouse")
+{
+    for (std::size_t seat = 0; seat < ShownTable::numSeats; ++seat)
+    {
+        CHECK(Gui::seatAt(Gui::seatArea(seat).getCenter()) == seat);
+        CHECK_FALSE(Gui::seatArea(seat).findIntersection(Gui::tipsSwitch()));
+    }
+    CHECK_FALSE(Gui::seatAt({960.0f, 400.0f}));
 }
 
 //----------------------------------------------------------------

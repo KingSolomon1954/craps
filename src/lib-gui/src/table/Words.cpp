@@ -91,6 +91,41 @@ Gui::rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format)
 //----------------------------------------------------------------
 
 std::string
+Gui::winsAndLosses(const ShownPlayer& player)
+{
+    const unsigned total = player.won + player.lost;
+    return percent(player.won, total) + " W, " + percent(player.lost, total) + " L";
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::betCounts(const ShownPlayer& player)
+{
+    return std::format("{}, {}W, {}L", player.won + player.lost, player.won,
+                       player.lost);
+}
+
+//----------------------------------------------------------------
+
+int
+Gui::lastRollNet(const ShownPlayer& player)
+{
+    return static_cast<int>(player.lastWon) - static_cast<int>(player.lastLost);
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::lastRoll(const ShownPlayer& player)
+{
+    return std::format("{}, {}W, {}L", signedMoney(lastRollNet(player)),
+                       player.lastWon, player.lastLost);
+}
+
+//----------------------------------------------------------------
+
+std::string
 Gui::betWords(const ShownBet& bet)
 {
     return toString(bet.amount) + (bet.odds ? ", odds " + toString(bet.odds) : "");
