@@ -27,6 +27,19 @@ Gui::drawChip(Canvas& canvas, const TableStyle& style, sf::Vector2f center,
 //----------------------------------------------------------------
 
 void
+Gui::drawOffButton(Canvas& canvas, const TableStyle& style, sf::Vector2f center,
+                   float diameter)
+{
+    const float        radius = diameter / 2.0f;
+    const sf::Vector2f at     = center + sf::Vector2f{0.55f, -0.55f} * radius;
+    canvas.disc(center, radius, Gradient{sf::Color{0, 0, 0, 120}});
+    canvas.disc(at, diameter * 0.24f, Gradient{sf::Color{16, 16, 16}});
+    canvas.ring(at, diameter * 0.24f, style.white, diameter * 0.07f);
+}
+
+//----------------------------------------------------------------
+
+void
 Gui::drawBankChip(Canvas& canvas, const TableStyle& style, sf::Vector2f center,
                   float diameter, std::size_t chip, bool lit)
 {

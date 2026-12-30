@@ -15,12 +15,12 @@
 
 namespace Gui {
 
-/// Draws the tip for the location under the mouse: the bet, what it pays,
-/// when it wins, the limits, the user's bet there, and what a click does.
+/// Draws the tip for the location under the mouse: the bet, what a click
+/// does, what it pays, when it wins, the limits, and the user's bet there.
 void drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                 const ShownOffer& offer, const BetPlan& plan, sf::Vector2f mouse);
 
-/// Draws the tip for another player's chip: whose it is, and the bet.
+/// Draws the tip for a chip, the user's own too: whose it is, and the bet.
 void drawChipTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                  const ChipAt& chip, sf::Vector2f mouse);
 

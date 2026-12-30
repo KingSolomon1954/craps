@@ -54,6 +54,31 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(added.betId      == 7);
     CHECK(added.oddsAmount == 25);
 
+    auto remove = next<Ctrl::ReqRemoveBet>();
+    Gui::sendRequest({What::RemoveBet, {.betId = 7}}, "Ivy");
+    const Ctrl::ReqRemoveBet removed = remove.get();
+    CHECK(removed.playerId == "Ivy");
+    CHECK(removed.betId    == 7);
+
+    using namespace Ctrl::BetFlags;
+    auto flag = next<Ctrl::ReqSetBetFlags>();
+    Gui::sendRequest({What::SetFlags, {.betId = 7}, {false, Change::Working}}, "Ivy");
+    const Ctrl::ReqSetBetFlags one = flag.get();
+    CHECK(one.playerId == "Ivy");
+    CHECK(one.scope    == Scope::Bet);
+    CHECK(one.betId    == 7);
+    CHECK(one.change   == Change::Working);
+
+    auto flags = next<Ctrl::ReqSetBetFlags>();
+    Gui::sendRequest({What::SetFlags, {.betId = 7}, {true, Change::NotWorking}}, "Ivy");
+    CHECK(flags.get().scope == Scope::All);
+
+    auto hold = next<Ctrl::ReqSetPaused>();
+    Gui::holdCountdown(true);
+    const Ctrl::ReqSetPaused held = hold.get();
+    CHECK(held.paused);
+    CHECK(held.kind == Ctrl::PauseKind::Surface);
+
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");
     CHECK(undo.get().playerId == "Ivy");

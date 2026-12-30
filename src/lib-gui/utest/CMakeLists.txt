@@ -7,6 +7,7 @@
 add_executable(gui-ut
     utest-gui-main.cpp
     BetMakerTest.cpp
+    BetMenuTest.cpp
     BetPlanTest.cpp
     FontsTest.cpp
     GradientTest.cpp

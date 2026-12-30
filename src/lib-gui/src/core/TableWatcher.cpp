@@ -98,6 +98,14 @@ TableWatcher::start(Copy copy)
     {
         inbox->onAnswer(rsp.accepted, "", rsp.error);
     });
+    events.subscribe<Ctrl::RspRemoveBet>([inbox = inbox_](const Ctrl::RspRemoveBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "", rsp.error);
+    });
+    events.subscribe<Ctrl::RspSetBetFlags>([inbox = inbox_](const Ctrl::RspSetBetFlags& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
     events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
     {
         inbox->onAnswer(rsp.accepted, rsp.description, rsp.error);

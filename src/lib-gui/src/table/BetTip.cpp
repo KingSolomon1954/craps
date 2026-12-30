@@ -105,6 +105,13 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
 {
     std::vector<Line> lines;
     lines.push_back({offerName(offer), heading(style.gold)});
+
+    // First what a click does, so that nobody has to read the rest to find it
+    const bool fine = plan.click == BetPlan::Click::Bets ||
+                      plan.click == BetPlan::Click::NeedsChips;
+    addFolded(lines, canvas, plan.words,
+              {Face::TextBold, 18.0f, fine ? style.gold : style.lose,
+               Align::Left});
     if (offer.maximum != 0)  // Not a place where no bet can be made
     {
         addFolded(lines, canvas, offerPays(offer, table), plain(style));
@@ -119,13 +126,9 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
             lines.push_back({"Your bet " + betWords(bet),
                              {Face::TextBold, 18.0f, style.seats[ShownTable::userSeat],
                               Align::Left}});
+            addFolded(lines, canvas, workingWords(bet), plain(style));
         }
     }
-    const bool fine = plan.click == BetPlan::Click::Bets ||
-                      plan.click == BetPlan::Click::NeedsChips;
-    addFolded(lines, canvas, plan.words,
-              {Face::TextBold, 18.0f, fine ? style.gold : style.lose,
-               Align::Left});
     drawLines(canvas, style, lines, mouse);
 }
 
@@ -137,10 +140,13 @@ Gui::drawChipTip(Canvas& canvas, const TableStyle& style, const ShownTable& tabl
 {
     const TextLook name = heading(style.seats[chip.seat]);
     const ShownOffer place{.name = chip.bet->name, .number = chip.bet->number};
-    drawLines(canvas, style,
-              {{canvas.cutToFit(table.seats[chip.seat]->name, name, widest), name},
-               {offerName(place) + ": " + betWords(*chip.bet), plain(style)}},
-              mouse);
+    std::vector<Line> lines
+    {
+        {canvas.cutToFit(table.seats[chip.seat]->name, name, widest), name},
+        {offerName(place) + ": " + betWords(*chip.bet), plain(style)}
+    };
+    addFolded(lines, canvas, workingWords(*chip.bet), plain(style));
+    drawLines(canvas, style, lines, mouse);
 }
 
 //----------------------------------------------------------------

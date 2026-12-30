@@ -119,6 +119,50 @@ TEST_CASE("Offers:a bet with its number takes odds")
 
 //----------------------------------------------------------------
 
+TEST_CASE("Offers:what the menu can do with the bet")
+{
+    using Ctrl::BetFlags::Change;
+    using Changes = std::vector<Change>;
+    Game game;
+    CHECK_FALSE(game.offer(BetName::PassLine).removable);      // No bet yet
+    REQUIRE(game.player->makeOrChangeBet(BetName::PassLine, 10, 0));
+    REQUIRE(game.player->makeOrChangeBet(BetName::Place, 12, 8));
+    CHECK(game.offer(BetName::PassLine).removable);
+    CHECK_FALSE(game.offer(BetName::PassLine).takesFlags);
+    CHECK(game.offer(BetName::Place, 8).takesFlags);
+    CHECK(game.offer(BetName::Place, 8).flags == Changes{Change::TableDefault});
+
+    auto placeBet = [&]
+    {
+        const Gui::ShownTable copy = Gui::copyTable(game.table, game.player->getPlayerId());
+        const auto& bets = copy.seats[Gui::ShownTable::userSeat]->bets;
+        return *std::ranges::find(bets, BetName::Place, &Gui::ShownBet::name);
+    };
+    CHECK(placeBet().off);                                     // On the come out
+    CHECK(placeBet().flags.empty());
+
+    game.table.testRollDice(4, 2);
+    CHECK_FALSE(placeBet().off);
+    REQUIRE(game.player->setOddsAmount(game.player->findBet(BetName::PassLine, 6), 20));
+    const Gui::ShownOffer line = game.offer(BetName::PassLine);
+    CHECK_FALSE(line.removable);
+    CHECK(line.takesFlags);
+    CHECK(line.betNow  == 10);
+    CHECK(line.oddsNow == 20);
+
+    Gen::ErrorPass ep;
+    REQUIRE(game.player->setBetFlags(game.player->findBet(BetName::Place, 8),
+                                     Craps::FlagStanding::Working,
+                                     Craps::FlagOneRoll::Off, ep) ==
+            Gen::ReturnCode::Success);
+    CHECK(game.offer(BetName::Place, 8).flags ==
+          Changes{Change::Working, Change::NotWorkingNextRoll});
+    CHECK(placeBet().off);
+    CHECK(placeBet().flags == "Working, Not-Working Next Roll");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("Offers:the last fill, for the bet and for its odds")
 {
     Game game;

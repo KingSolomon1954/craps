@@ -203,3 +203,41 @@ TEST_CASE("Seats:finds the seat under the mouse")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("BetMaker:an open menu takes the clicks and keys")
+{
+    using What = Gui::TableAction::What;
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable table;
+    table.offers = {{.name = BetName::Place, .number = 6, .betId = 7, .betNow = 12,
+                     .removable = true}};
+    const Gui::TableLayout layout;
+    const sf::Vector2f six = layout.find(BetName::Place, 6)->area.getCenter();
+
+    CHECK(maker.key(table, 'r').what == What::Roll);
+    CHECK(maker.key(table, 'x').what == What::Nothing);
+    maker.pressRight(table, {5.0f, 5.0f});                     // Not a place to bet
+    CHECK_FALSE(maker.menuOpen());
+
+    maker.pressRight(table, six);
+    CHECK(maker.menuOpen());
+    CHECK(maker.key(table, 'r').what == What::Nothing);        // No roll by accident
+    CHECK(maker.key(table, 'o').what == What::Nothing);        // Grey
+    CHECK(maker.notice());
+    const Gui::TableAction remove = maker.key(table, 'x');
+    CHECK(remove.what      == What::RemoveBet);
+    CHECK(remove.bet.betId == 7);
+    CHECK_FALSE(maker.menuOpen());
+
+    maker.pressRight(table, six);
+    CHECK(maker.press(table, Gui::rollButton().getCenter()).what == What::Nothing);
+    CHECK_FALSE(maker.menuOpen());                             // Only closed it
+
+    maker.pressRight(table, six);
+    ShownTable rolled = table;
+    rolled.rolls = 1;
+    maker.tableChanged(table, rolled);
+    CHECK_FALSE(maker.menuOpen());
+}
+
+//----------------------------------------------------------------

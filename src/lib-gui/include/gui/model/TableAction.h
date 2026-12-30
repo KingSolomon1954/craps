@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 
@@ -21,13 +22,21 @@ struct BetOrder
     Gen::Money total  = 0;
 };
 
-/// What the user asked for with a click on the table
+/// Turning bets off or on
+struct FlagOrder
+{
+    bool allBets = false;       ///< Or only the one of the BetOrder
+    Ctrl::BetFlags::Change change = Ctrl::BetFlags::Change::TableDefault;
+};
+
+/// What the user asked for on the table
 struct TableAction
 {
-    enum class What { Nothing, Bet, Undo, Roll };
+    enum class What { Nothing, Bet, RemoveBet, SetFlags, Undo, Roll };
 
-    What     what = What::Nothing;
-    BetOrder bet{};             ///< Only for Bet
+    What      what = What::Nothing;
+    BetOrder  bet{};            ///< For Bet, RemoveBet and SetFlags
+    FlagOrder flags{};          ///< For SetFlags
 };
 
 } // namespace Gui

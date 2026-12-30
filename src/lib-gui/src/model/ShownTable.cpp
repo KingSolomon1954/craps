@@ -21,15 +21,19 @@ namespace {
 // its line. All others with a pivot are on that number.
 //
 std::vector<ShownBet>
-copyBets(const Craps::Player& player)
+copyBets(const Craps::Player& player, unsigned point)
 {
     std::vector<ShownBet> bets;
     for (const Craps::BetPtr& bet : player.getBets())
     {
         const BetName name   = bet->betName();
         const bool    onLine = name == BetName::PassLine || name == BetName::DontPass;
+        const bool    flags  = bet->canTakeFlag();
         bets.push_back({name, onLine ? 0 : bet->pivot(),
-                        bet->contractAmount(), bet->oddsAmount()});
+                        bet->contractAmount(), bet->oddsAmount(),
+                        flags && !bet->isLiveNextRoll(point),
+                        flags && !bet->flagsAreDefault()
+                            ? Ctrl::BetFlags::flagText(*bet) : ""});
     }
     return bets;
 }
@@ -89,7 +93,7 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .lastLost  = player->getLastRollStats().amountLose,
             .isUser    = isUser(player),
             .isShooter = player == shooter,
-            .bets      = copyBets(*player)
+            .bets      = copyBets(*player, shown.point)
         };
     }
 

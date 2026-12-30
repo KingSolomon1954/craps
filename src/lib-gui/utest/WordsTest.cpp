@@ -72,6 +72,20 @@ TEST_CASE("Words:how a player is doing")
 
 //----------------------------------------------------------------
 
+TEST_CASE("Words:whether a bet works")
+{
+    Gui::ShownBet bet{BetName::Place, 6, 12};
+    CHECK(Gui::workingWords(bet).empty());
+    bet.off = true;
+    CHECK(Gui::workingWords(bet) == "Not working on the next roll");
+    bet.off   = false;
+    bet.flags = "Working";
+    bet.odds  = 10;
+    CHECK(Gui::workingWords(bet) == "Odds working on the next roll (Working)");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("Words:the tip of a location")
 {
     Gui::ShownOffer offer{.name = BetName::Come, .number = 6, .point = 6, .odds = true,

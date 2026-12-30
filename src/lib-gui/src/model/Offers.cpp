@@ -62,6 +62,30 @@ paysOf(BetName name, unsigned point, bool odds)
 }
 
 //----------------------------------------------------------------
+//
+// The lasting choice, and the one for the next roll if there is one.
+//
+std::vector<Ctrl::BetFlags::Change>
+flagsOf(const Craps::CrapsBet& bet)
+{
+    using Ctrl::BetFlags::Change;
+    std::vector<Change> flags;
+    switch (bet.flagStanding())
+    {
+        case Craps::FlagStanding::Default: flags.push_back(Change::TableDefault); break;
+        case Craps::FlagStanding::Working: flags.push_back(Change::Working);      break;
+        case Craps::FlagStanding::Off:     flags.push_back(Change::NotWorking);   break;
+    }
+    switch (bet.flagOneRoll())
+    {
+        case Craps::FlagOneRoll::None:    break;
+        case Craps::FlagOneRoll::Off:     flags.push_back(Change::NotWorkingNextRoll); break;
+        case Craps::FlagOneRoll::Working: flags.push_back(Change::WorkingNextRoll);    break;
+    }
+    return flags;
+}
+
+//----------------------------------------------------------------
 
 class Maker
 {
@@ -124,6 +148,14 @@ Maker::offer(BetName name, unsigned number) const
     shown.multiple = std::max<Gen::Money>(limits.increment, 1);
     shown.current  = !bet ? 0 : shown.odds ? bet->oddsAmount() : bet->contractAmount();
     shown.betId    = bet ? bet->betId() : 0;
+    if (bet)
+    {
+        shown.betNow     = bet->contractAmount();
+        shown.oddsNow    = bet->oddsAmount();
+        shown.removable  = table_.isBetRemovable(bet);
+        shown.takesFlags = bet->canTakeFlag();
+        if (shown.takesFlags) shown.flags = flagsOf(*bet);
+    }
     shown.pays     = paysOf(name, shown.point, shown.odds);
     shown.lastFill = lastFill(name, shown.point, shown.odds);
 

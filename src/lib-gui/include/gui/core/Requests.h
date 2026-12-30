@@ -15,6 +15,9 @@ namespace Gui {
 /// the TableWatcher.
 void sendRequest(const TableAction& action, const std::string& userId);
 
+/// Holds the countdown to a buddy's roll while a menu is open, or lets it go on
+void holdCountdown(bool hold);
+
 } // namespace Gui
 
 //----------------------------------------------------------------

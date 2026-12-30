@@ -25,6 +25,7 @@ std::string betCounts(const ShownPlayer& player);       ///< "67, 22W, 45L"
 std::string lastRoll(const ShownPlayer& player);        ///< "+$120, 300W, 180L"
 int         lastRollNet(const ShownPlayer& player);
 std::string betWords(const ShownBet& bet);        ///< "$10, odds $25"
+std::string workingWords(const ShownBet& bet);    ///< Nothing when it just works
 
 /// The bet at a location, for the tip
 std::string offerName  (const ShownOffer& offer);  ///< "Come 6 odds"

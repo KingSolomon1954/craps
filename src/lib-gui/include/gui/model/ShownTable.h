@@ -7,6 +7,7 @@
 #pragma once
 
 #include <controller/configuration/RollHistoryFormat.h>
+#include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <array>
@@ -26,6 +27,8 @@ struct ShownBet
     unsigned   number = 0;        ///< The number it is on, 0 if on none
     Gen::Money amount = 0;        ///< Without the odds
     Gen::Money odds   = 0;
+    bool       off    = false;    ///< Not on the next roll. For a bet with odds, the odds.
+    std::string flags;            ///< How the player set that, if not left to the table
 };
 
 struct ShownPlayer
@@ -89,6 +92,11 @@ struct ShownOffer
     Gen::Money  lastFill = 0;     ///< 0 when there is none
     ShownPays   pays;             ///< Nothing when it depends on the roll
     unsigned    betId    = 0;     ///< Of the user's bet there, 0 if none
+    Gen::Money  betNow   = 0;     ///< The user's bet there, without the odds
+    Gen::Money  oddsNow  = 0;
+    bool        removable  = false;
+    bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
+    std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
 };
 
 struct ShownTable

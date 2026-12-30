@@ -26,21 +26,22 @@ Gui::drawBetsAt(Canvas& canvas, const TableStyle& style, const TableSpot& spot,
     {
         if (!table.seats[seat]) continue;
 
-        auto chip = [&](sf::Vector2f center, Gen::Money amount)
+        auto chip = [&](sf::Vector2f center, Gen::Money amount, bool off)
         {
             drawChip(canvas, style, center, TableLayout::chipDiameter, amount,
                      style.seats[seat]);
+            if (off) drawOffButton(canvas, style, center, TableLayout::chipDiameter);
         };
         for (const ShownBet& bet : table.seats[seat]->bets)
         {
             if (bet.name != spot.bet || bet.number != spot.number) continue;
             if (bet.odds == 0)
             {
-                chip(TableLayout::chipCenter(spot, seat), bet.amount);
+                chip(TableLayout::chipCenter(spot, seat), bet.amount, bet.off);
                 continue;
             }
-            chip(TableLayout::oddsCenter(spot, seat), bet.odds);
-            chip(TableLayout::betCenter (spot, seat), bet.amount);
+            chip(TableLayout::oddsCenter(spot, seat), bet.odds, bet.off);
+            chip(TableLayout::betCenter (spot, seat), bet.amount, false);
         }
     }
 }

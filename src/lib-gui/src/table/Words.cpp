@@ -134,6 +134,18 @@ Gui::betWords(const ShownBet& bet)
 //----------------------------------------------------------------
 
 std::string
+Gui::workingWords(const ShownBet& bet)
+{
+    if (!bet.off && bet.flags.empty()) return "";
+    return std::string(bet.odds ? "Odds " + std::string(bet.off ? "not " : "") + "working"
+                                : bet.off ? "Not working" : "Working") +
+           " on the next roll" +
+           (bet.flags.empty() ? "" : " (" + bet.flags + ")");
+}
+
+//----------------------------------------------------------------
+
+std::string
 Gui::offerName(const ShownOffer& offer)
 {
     const std::string number = offer.number ? " " + std::to_string(offer.number) : "";

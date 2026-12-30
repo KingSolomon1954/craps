@@ -29,6 +29,30 @@
 
 using namespace Gui;
 
+namespace {
+
+//----------------------------------------------------------------
+//
+// The character of a hot key, or 0. Not from typed text, which repeats
+// while a key is down.
+//
+char
+hotKey(sf::Keyboard::Key key)
+{
+    using Key = sf::Keyboard::Key;
+    const auto from = [key](Key first, char character)
+    {
+        return static_cast<char>(character + static_cast<int>(key) -
+                                 static_cast<int>(first));
+    };
+    if (key >= Key::A       && key <= Key::Z)       return from(Key::A, 'a');
+    if (key >= Key::Num0    && key <= Key::Num9)    return from(Key::Num0, '0');
+    if (key >= Key::Numpad0 && key <= Key::Numpad9) return from(Key::Numpad0, '0');
+    return key == Key::Escape ? MenuItem::escape : '\0';
+}
+
+} // namespace
+
 //----------------------------------------------------------------
 
 GuiThread::~GuiThread()
@@ -132,6 +156,14 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
     Backdrop   backdrop;  // Changes only when the shown table does
     BetMaker   betMaker(table.style());
 
+    bool       held = false;  // The countdown, for a menu
+
+    auto carryOut = [&](const TableAction& action)
+    {
+        if (action.what == TableAction::What::Bet) countOrder(shown, action.bet);
+        sendRequest(action, shown.userId);
+    };
+
     while (!stopRequested_)
     {
         // From pixels to where that is in the design
@@ -147,9 +179,9 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
                 Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             }
             else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
-                     key != nullptr && key->code == sf::Keyboard::Key::R)
+                     key != nullptr && !key->control && !key->alt && !key->system)
             {
-                sendRequest({TableAction::What::Roll}, shown.userId);
+                if (const char hot = hotKey(key->code)) carryOut(betMaker.key(shown, hot));
             }
             else if (const auto* moved = event->getIf<sf::Event::MouseMoved>())
             {
@@ -160,11 +192,17 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
                 betMaker.moveMouse(std::nullopt);
             }
             else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
-                     click != nullptr && click->button == sf::Mouse::Button::Left)
+                     click != nullptr)
             {
-                const TableAction action = betMaker.press(shown, place(click->position));
-                if (action.what == TableAction::What::Bet) countOrder(shown, action.bet);
-                sendRequest(action, shown.userId);
+                const sf::Vector2f point = place(click->position);
+                if (click->button == sf::Mouse::Button::Left)
+                {
+                    carryOut(betMaker.press(shown, point));
+                }
+                else if (click->button == sf::Mouse::Button::Right)
+                {
+                    betMaker.pressRight(shown, point);
+                }
             }
         }
         if (std::optional<ShownTable> newer = watcher_.take())
@@ -175,6 +213,11 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
         }
         // After the table, because a roll takes the notice away
         if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
+        if (betMaker.menuOpen() != held)
+        {
+            held = !held;
+            holdCountdown(held);
+        }
         window.clear(table.style().background);
         backdrop.draw(window, [&](sf::RenderTarget& target)
         {

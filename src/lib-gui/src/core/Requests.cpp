@@ -48,6 +48,25 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::Bet:
             sendBet(action.bet, userId);
             return;
+        case TableAction::What::RemoveBet:
+        {
+            Ctrl::ReqRemoveBet request;
+            request.playerId = userId;
+            request.betId    = action.bet.betId;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::SetFlags:
+        {
+            using Scope = Ctrl::BetFlags::Scope;
+            Ctrl::ReqSetBetFlags request;
+            request.playerId = userId;
+            request.scope    = action.flags.allBets ? Scope::All : Scope::Bet;
+            request.betId    = action.flags.allBets ? 0 : action.bet.betId;
+            request.change   = action.flags.change;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;
@@ -59,6 +78,17 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
             return;
     }
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::holdCountdown(bool hold)
+{
+    Ctrl::ReqSetPaused request;
+    request.kind   = Ctrl::PauseKind::Surface;
+    request.paused = hold;
+    Gen::EventManager::instance().publish(request);
 }
 
 //----------------------------------------------------------------

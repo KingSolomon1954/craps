@@ -66,7 +66,7 @@ Rolling and the Countdown
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
 * The roll number counts the rolls of the session, as on the console.
-* The R key rolls the dice too.
+* The r key rolls the dice too.
 * With no point the point area says COME OUT, and the marker is turned to OFF
   and rests in the empty box to the left of the numbers.
 
@@ -258,20 +258,21 @@ A Pass Line, Don't Pass, Come or Don't Come bet that has its number takes odds,
 and then the click, the limits and the last fill are those of the odds. The
 engine would also allow a larger Pass Line bet. That is left to a menu.
 
-The tip gives the bet's name, what it pays, when it wins, the smallest and
-largest amount and the multiple to use, the user's own bet there, and what a
-click does, with where the amount comes from: *Click to bet $10 (last fill)* or
-*Click to bet $15 (chip bar)*. The largest odds depend on the bet they are for.
+The tip gives the bet's name, and then right away what a click does, with where
+the amount comes from: *Click to bet $10 (last fill)* or *Click to bet $15 (chip
+bar)*. Below that is what the bet pays, when it wins, the smallest and largest
+amount and the multiple to use, and the user's own bet there. The largest odds depend on the bet they are for.
 
-Other players are not in it. With the mouse on another player's chip, a small
+Other players are not in it. With the mouse on a chip, the user's own too, a small
 tip says whose it is and how much instead. The location stays lit, and a click
 there still bets for the user. The title of the progressive strip has a tip too.
 
 Experienced players do not need the tips. The *Bet tips* check box in the lower
 right corner of the rail turns off those of the betting places and of the
 progressive title. The places still light up, and a click still says why it
-cannot bet. The panels of the seats and the tip of the roll history stay, and so do the small tips of the chips,
-the user's own too, because they are the only place that gives an exact amount.
+cannot bet. The panels of the seats and the tip of the roll history
+stay, and so do the small tips of the chips, because they are the only place that
+gives an exact amount.
 The switch is not remembered from one start to the next yet.
 
 A click that cannot bet shows the reason in a notice above the strip. When the
@@ -286,9 +287,24 @@ next copy of the table arrives.
 Undo takes back the last change since the roll, and the notice says what that
 was. It is dimmed when there is nothing to undo.
 
-A click with the right button will open a menu for the bet: take it or its odds
-down, bet the last fill, type an amount, AutoOdds, QuickBets, and turn the bet
-on or off, like the console's bet amount dialog.
+A click with the right button opens a menu for the bet:
+
+* Bet the last fill, which replaces what is there, and take down the odds or the
+  whole bet. The amounts are in the menu.
+* Turn the bet, or its odds, off or on: the five choices of the console's Bet
+  Flags. A dot marks those in effect.
+* The same five for all bets, on a second page of the menu.
+* Later: type an amount, AutoOdds, QuickBets, and the statistics of the bet.
+
+The items are always the same and in the same place. One that does not apply is
+grey, and says why when it is chosen. Every item of every menu has a hot key,
+shown in front of it in lower case, because no Shift is needed (``Gui::Menu``). While a menu is open it takes all the keys
+and clicks, so r does not roll, and the countdown to a buddy's roll is held.
+Escape or a click outside closes it, and so does a roll.
+
+A chip whose bet does not work on the next roll is darker, with a small black
+button on it, like the OFF side of the puck. With odds it is on the chip of the
+odds. The tip says the same in words, with the flags the player set.
 
 Whether a bet is allowed, and its limits, come from the engine. They are copied
 with the table for every location (``Gui::ShownOffer``), so the tip does not read
