@@ -301,7 +301,14 @@ A click with the right button opens a menu for the bet:
 * Save the bet as it is now in a QuickBet, a new one or one there is. The odds
   are saved with a Pass Line or Don't Pass bet. A Come or Don't Come bet is saved
   without its number and odds, as it would be made again.
-* Later: the statistics of the bet.
+* Show the statistics of the bet: what it pays and when it wins, the house edge,
+  how many of the user's bets were won this session against what to expect, and how
+  the bet would have done had it been made on every roll. A bet with a number is
+  counted for that number. Pass Line and Don't Pass are counted for all points.
+
+The expected rates and the house edge are worked out from the dice and the rules of
+the table (``Craps::BetOdds``), so they follow a table that pays more on the Field
+or takes another commission.
 
 The items are always the same and in the same place. One that does not apply is
 grey, and says why when it is chosen. Every item of every menu has a hot key,

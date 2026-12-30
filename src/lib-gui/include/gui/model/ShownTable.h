@@ -77,6 +77,32 @@ struct ShownPays
     unsigned to   = 0;
 };
 
+/// A part of the bet, or of what it wins, that the house keeps
+struct ShownFee
+{
+    unsigned hundredths = 0;      ///< Of a percent, so 500 is 5%. 0 for no fee.
+    bool     ofWin      = false;  ///< Or of the bet
+    bool     atOnce     = false;  ///< Or only when it wins
+};
+
+/// The mathematics of a bet, and how it did this session
+struct ShownBetStats
+{
+    double     winRate   = 0.0;   ///< What to expect, 0 to 1
+    double     houseEdge = 0.0;   ///< Of the whole bet, without odds, 0 to 1
+    double     profit    = 0.0;   ///< Expected for each dollar, without odds
+    unsigned   against   = 0;     ///< True odds, 6 to 5 against. 0 when there are none.
+    unsigned   infavor   = 0;
+    ShownFee   fee;
+    unsigned   won       = 0;     ///< The user's bets
+    unsigned   lost      = 0;
+    Gen::Money wagered   = 0;     ///< On those, with the odds
+    Gen::Money odds      = 0;     ///< Their part of it
+    int        net       = 0;
+    unsigned   diceWon   = 0;     ///< Had the bet been made on every roll
+    unsigned   diceLost  = 0;
+};
+
 /// What the user can do at one location of the felt right now.
 struct ShownOffer
 {
@@ -99,6 +125,7 @@ struct ShownOffer
     std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
     unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
     std::string autoOdds;         ///< "3x", "$50" or "max", empty when not set
+    ShownBetStats stats;
 };
 
 /// A QuickBet of the user

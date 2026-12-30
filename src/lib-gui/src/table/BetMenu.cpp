@@ -22,6 +22,7 @@ constexpr char removeKey  = 'x';
 constexpr char amountKey  = 'a';
 constexpr char autoKey    = 'u';
 constexpr char quickKey   = 'q';
+constexpr char statsKey   = 's';
 constexpr char allBetsKey = 'g';
 
 constexpr const char* neverOdds =
@@ -180,6 +181,7 @@ BetMenu::menu(const ShownTable& table) const
                      "...", whyNoAutoOdds(*bet) },
         { quickKey,  "Save as a QuickBet...",
           bet->betId == 0 ? "You have no bet here to save." : "" },
+        { statsKey,  betTitle(*bet) + "..." },
         { 0, canHaveOdds(bet->name) ? "Flags for the Odds" : "Flags for This Bet" }
     };
     addFlags(menu, whyNoFlags(*bet), bet->flags);
@@ -246,6 +248,7 @@ BetMenu::choose(const ShownTable& table, const MenuItem& item)
         case amountKey: return {{}, "", BetEntry::Kind::Amount,   corner};
         case autoKey:   return {{}, "", BetEntry::Kind::AutoOdds, corner};
         case quickKey:  return {{}, "", BetEntry::Kind::QuickBet, corner};
+        case statsKey:  return {{}, "", BetEntry::Kind::Stats,    corner};
         case fillKey:
             order.total = bet->lastFill;
             return {{What::Bet, order}};

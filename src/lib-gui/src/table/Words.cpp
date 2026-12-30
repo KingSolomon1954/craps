@@ -6,6 +6,7 @@
 
 #include <gui/table/Words.h>
 #include <algorithm>
+#include <cmath>
 #include <format>
 #include <sstream>
 #include <utility>
@@ -61,11 +62,18 @@ Gui::paysMore(const ShownTable::Pays& p)
 //----------------------------------------------------------------
 
 std::string
+Gui::percent(double part)
+{
+    return std::format("{:.2f}%", 100.0 * part);
+}
+
+//----------------------------------------------------------------
+
+std::string
 Gui::percent(unsigned part, unsigned total)
 {
-    const double value = total == 0 ? 0.0 :
-        100.0 * static_cast<double>(part) / static_cast<double>(total);
-    return std::format("{:.2f}%", value);
+    return percent(total == 0 ? 0.0 :
+                   static_cast<double>(part) / static_cast<double>(total));
 }
 
 //----------------------------------------------------------------
@@ -233,6 +241,88 @@ Gui::offerLimits(const ShownOffer& offer)
 {
     return "Min " + toString(offer.minimum) + "   Max " + toString(offer.maximum) +
            (offer.multiple > 1 ? "   Multiples of " + toString(offer.multiple) : "");
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::betTitle(const ShownOffer& offer)
+{
+    return offerName({.name = offer.name, .number = offer.number}) + " Stats";
+}
+
+//----------------------------------------------------------------
+//
+// About the bet itself, also where the location now takes odds for it.
+//
+std::vector<std::string>
+Gui::betRules(const ShownOffer& offer, const ShownTable& table)
+{
+    const ShownBetStats& stats = offer.stats;
+    const bool come = offer.name == BetName::Come     || offer.name == BetName::DontCome;
+    const bool dont = offer.name == BetName::DontPass || offer.name == BetName::DontCome;
+    const bool line = come || dont || offer.name == BetName::PassLine;
+    const bool lasts = line || offer.name == BetName::Place || offer.name == BetName::Buy ||
+                       offer.name == BetName::Lay || offer.name == BetName::Hardway;
+
+    ShownOffer bet = offer;
+    bet.odds = false;
+    if (line)
+    {
+        bet.point = offer.number;
+        bet.pays  = {1, 1};
+    }
+    std::vector<std::string> rules;
+    std::istringstream paying(offerPays(bet, table));
+    for (std::string part; std::getline(paying, part); ) rules.push_back(part);
+    if (!line && stats.against != 0)
+    {
+        rules.back() += ". True odds are " + std::to_string(stats.against) + " to " +
+                        std::to_string(stats.infavor);
+    }
+    rules.push_back(offerWins(bet));
+    if (stats.fee.hundredths != 0)
+    {
+        rules.push_back(std::format("The house takes {}% of the {}, in whole dollars, {}",
+                                    stats.fee.hundredths / 100.0,
+                                    stats.fee.ofWin  ? "win" : "bet",
+                                    stats.fee.atOnce ? "when it is made" : "when it wins"));
+    }
+    rules.push_back("House edge " + percent(stats.houseEdge) +
+                    (line && offer.number != 0 ? ", counted from the first roll of the bet"
+                                               : ""));
+    if (line)
+    {
+        rules.push_back("Odds have no house edge. They pay");
+        rules.push_back(dont
+            ? "1 to 2 on 4 and 10, 2 to 3 on 5 and 9, 5 to 6 on 6 and 8"
+            : "2 to 1 on 4 and 10, 3 to 2 on 5 and 9, 6 to 5 on 6 and 8");
+    }
+    if (line && !dont) rules.push_back("Has to stay once it has its number");
+    else if (lasts)    rules.push_back("Stays until it wins or loses, but can be taken down");
+    if (offer.name == BetName::Hardway)
+    {
+        rules.push_back("Works on every roll, unless you turn it off");
+    }
+    else if (come || (lasts && !line))
+    {
+        rules.push_back(std::string(come ? "The odds are" : "It is") +
+                        " off on come out rolls, unless you turn " +
+                        (come ? "them" : "it") + " on");
+    }
+    return rules;
+}
+
+//----------------------------------------------------------------
+//
+// An estimate, so exact cents do not matter.
+//
+std::string
+Gui::expectedNet(const ShownBetStats& stats)
+{
+    const double net = stats.profit * static_cast<double>(stats.wagered - stats.odds);
+    if (std::abs(net) < 0.005) return "$0.00";
+    return std::format("{}${:.2f}", net < 0 ? "-" : "+", std::abs(net));
 }
 
 //----------------------------------------------------------------

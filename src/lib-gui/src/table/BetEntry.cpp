@@ -6,6 +6,7 @@
 
 #include <gui/table/BetEntry.h>
 #include <gui/table/BetPlan.h>
+#include <gui/table/BetStatsPanel.h>
 #include <gui/table/Words.h>
 #include <controller/automation/AutoOdds.h>
 #include <controller/automation/QuickBets.h>
@@ -109,6 +110,9 @@ BetEntry::open(Kind kind, const ShownTable& table, const ShownOffer& offer,
             place_->page = Page::QuickBets;
             if (table.quickBets.empty()) askName(offer);
             return;
+        case Kind::Stats:
+            place_->page = Page::Stats;
+            return;
     }
 }
 
@@ -172,6 +176,11 @@ BetEntry::key(const ShownTable& table, char key)
 {
     if (!place_)    return {};
     if (isTyping()) return answer(table, window_.key(key));
+    if (place_->page == Page::Stats)
+    {
+        if (key == MenuItem::escape || key == EntryWindow::enter) close();
+        return {};
+    }
     const Menu menu = quickBets(table);
     const auto item = menu.itemFor(key);
     return item ? choose(table, menu.items[*item]) : TableAction{};
@@ -184,6 +193,11 @@ BetEntry::press(const ShownTable& table, sf::Vector2f point)
 {
     if (!place_)    return {};
     if (isTyping()) return answer(table, window_.press(place_->corner, point));
+    if (place_->page == Page::Stats)
+    {
+        close();
+        return {};
+    }
     const Menu menu = quickBets(table);
     if (!menu.area(place_->corner).contains(point))
     {
@@ -235,7 +249,8 @@ BetEntry::answer(const ShownTable& table, EntryWindow::Answer answer)
         case Page::Amount:      return amount(table, *offer);
         case Page::AutoOdds:    return autoOdds(*offer);
         case Page::NewQuickBet: return newQuickBet(table, *offer);
-        case Page::QuickBets:   break;
+        case Page::QuickBets:
+        case Page::Stats:       break;
     }
     return {};
 }
@@ -316,7 +331,12 @@ BetEntry::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
 {
     if (!place_) return;
     if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
-    else            quickBets(table).draw(canvas, style, place_->corner, mouse);
+    else if (place_->page == Page::Stats)
+    {
+        const ShownOffer* offer = offerOf(table, place_->name, place_->number);
+        if (offer) drawBetStats(canvas, style, table, *offer, place_->corner);
+    }
+    else quickBets(table).draw(canvas, style, place_->corner, mouse);
 }
 
 //----------------------------------------------------------------

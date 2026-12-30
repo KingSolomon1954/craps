@@ -19,6 +19,7 @@ std::string betsOnTable(unsigned number, Gen::Money amount);  ///< "1 bet, $5"
 std::string limits(const ShownTable& table);
 std::string pays(const ShownTable::Pays& pays);   ///< "2 to 1", or nothing
 std::string percent(unsigned part, unsigned total);          ///< "63.79%"
+std::string percent(double part);                 ///< 0.4545 is "45.45%"
 std::string rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format);
 std::string winsAndLosses(const ShownPlayer& player);   ///< "32.84% W, 67.16% L"
 std::string betCounts(const ShownPlayer& player);       ///< "67, 22W, 45L"
@@ -32,6 +33,9 @@ std::string offerName  (const ShownOffer& offer);  ///< "Come 6 odds"
 std::string offerPays  (const ShownOffer& offer, const ShownTable& table);  ///< Can be two lines
 std::string offerWins  (const ShownOffer& offer);
 std::string offerLimits(const ShownOffer& offer);
+std::string betTitle   (const ShownOffer& offer);  ///< "Come 6 Stats"
+std::vector<std::string> betRules(const ShownOffer& offer, const ShownTable& table);
+std::string expectedNet(const ShownBetStats& stats);   ///< "-$2.18"
 bool        paysMore(const ShownTable::Pays& pays);  ///< More than even money
 
 /// Breaks a text into as few lines as the widest allows, of about the same

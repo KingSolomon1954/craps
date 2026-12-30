@@ -211,3 +211,37 @@ TEST_CASE("Offers:the user's QuickBets and AutoOdds are copied")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Offers:how a bet did this session")
+{
+    Game game;
+    REQUIRE(game.player->makeOrChangeBet(BetName::PassLine, 10, 0));
+    game.table.testRollDice(4, 2);
+    REQUIRE(game.player->setOddsAmount(
+        game.player->findBet(BetName::PassLine, 6), 20));
+    REQUIRE(game.player->makeOrChangeBet(BetName::Place, 12, 8));
+    game.table.testRollDice(4, 4);                             // Place 8 pays 14
+    game.table.testRollDice(3, 4);                             // Seven out
+
+    const Gui::ShownBetStats line = game.offer(BetName::PassLine).stats;
+    CHECK(line.won     == 0);
+    CHECK(line.lost    == 1);
+    CHECK(line.wagered == 30);
+    CHECK(line.odds    == 20);
+    CHECK(line.net     == -30);
+    CHECK(line.diceLost == 1);
+
+    const Gui::ShownBetStats eight = game.offer(BetName::Place, 8).stats;
+    CHECK(eight.won     == 1);
+    CHECK(eight.lost    == 1);                                 // It stayed up
+    CHECK(eight.net     == 14 - 12);
+    CHECK(eight.diceWon == 1);
+    CHECK(eight.winRate == doctest::Approx(5.0 / 11.0));
+    CHECK(eight.against == 6);
+    CHECK(game.offer(BetName::Place, 6).stats.won == 0);
+    CHECK(eight.fee.hundredths == 0);
+    CHECK(game.offer(BetName::Buy, 4).stats.fee.hundredths ==
+          game.table.getTableRules().buyCommission.basisPoints);
+}
+
+//----------------------------------------------------------------

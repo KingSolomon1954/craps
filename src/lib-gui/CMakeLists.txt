@@ -26,6 +26,7 @@ add_library(gui STATIC
     src/table/BetMaker.cpp
     src/table/BetMenu.cpp
     src/table/BetPlan.cpp
+    src/table/BetStatsPanel.cpp
     src/table/BetTip.cpp
     src/table/Bets.cpp
     src/table/ChipStrip.cpp

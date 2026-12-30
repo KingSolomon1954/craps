@@ -179,3 +179,20 @@ TEST_CASE("BetEntry:there is a key for each QuickBet there can be")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("BetEntry:the statistics close with Escape or a click")
+{
+    const ShownTable table = sample();
+    BetEntry entry;
+    entry.open(Kind::Stats, table, table.offers[0], {});
+    CHECK_FALSE(entry.isTyping());
+    CHECK(entry.key(table, 'x').what == What::Nothing);
+    CHECK(entry.isOpen());
+    (void) entry.key(table, MenuItem::escape);
+    CHECK_FALSE(entry.isOpen());
+    entry.open(Kind::Stats, table, table.offers[0], {});
+    CHECK(entry.press(table, {900.0f, 900.0f}).what == What::Nothing);
+    CHECK_FALSE(entry.isOpen());
+}
+
+//----------------------------------------------------------------

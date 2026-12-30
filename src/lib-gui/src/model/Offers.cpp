@@ -5,6 +5,8 @@
 //----------------------------------------------------------------
 
 #include <gui/model/Offers.h>
+#include <craps/BetOdds.h>
+#include <craps/BetStats.h>
 #include <craps/CrapsBet.h>
 #include <craps/CrapsTable.h>
 #include <craps/OddsTables.h>
@@ -87,6 +89,49 @@ flagsOf(const Craps::CrapsBet& bet)
 
 //----------------------------------------------------------------
 
+ShownFee
+feeOf(BetName name, const Craps::TableRules& rules)
+{
+    using Rules = Craps::TableRules;
+    if (name != BetName::Buy && name != BetName::Lay) return {};
+    const auto& fee    = name == BetName::Buy ? rules.buyCommission : rules.layCommission;
+    const bool  atOnce = fee.collection == Rules::CommissionCollection::OnPlacement;
+    return {fee.basisPoints, !atOnce && fee.basis == Rules::CommissionBasis::OnWin, atOnce};
+}
+
+//----------------------------------------------------------------
+//
+// A bet with a number is counted for that number. One without is counted
+// for all of them.
+//
+ShownBetStats
+statsOf(const Craps::CrapsTable& table, const Craps::Player& user, BetName name,
+        unsigned number)
+{
+    const auto odds = Craps::BetOdds::of(name, number, table.getTableRules());
+    const Craps::BetStats& bets = user.getCurrentStats().betStats;
+    const Craps::BetOutcomeStats mine = number != 0 ? bets.tallyPoint(name, number)
+                                                    : bets.tally(name);
+    const Craps::WinLossCounts dice =
+        table.getCurrentStats().rollStats.simulatedCounts(name, number);
+    return {.winRate   = odds.winRate,
+            .houseEdge = odds.houseEdge,
+            .profit    = odds.profit,
+            .against   = odds.against,
+            .infavor   = odds.infavor,
+            .fee       = feeOf(name, table.getTableRules()),
+            .won       = mine.wins.count,
+            .lost      = mine.losses.count,
+            .wagered   = mine.wins.amountBet + mine.losses.amountBet,
+            .odds      = mine.wins.oddsBet + mine.losses.oddsBet,
+            .net       = static_cast<int>(mine.wins.amount) -
+                         static_cast<int>(mine.losses.amount),
+            .diceWon   = dice.wins,
+            .diceLost  = dice.losses};
+}
+
+//----------------------------------------------------------------
+
 class Maker
 {
 public:
@@ -125,6 +170,7 @@ ShownOffer
 Maker::offer(BetName name, unsigned number) const
 {
     ShownOffer shown{.name = name, .number = number, .point = number};
+    shown.stats = statsOf(table_, user_, name, number);
     const Craps::BetPtr bet = user_.findBet(name, number);
 
     shown.odds = bet && takesOdds(name) && bet->pivot() != 0;

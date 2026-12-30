@@ -130,3 +130,40 @@ TEST_CASE("Words:a long text becomes lines of about the same length")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Words:the statistics of a bet")
+{
+    using Lines = std::vector<std::string>;
+    Gui::ShownOffer offer{.name = BetName::Buy, .number = 4, .point = 4, .pays = {2, 1}};
+    offer.stats.houseEdge = 1.0 / 60.0;
+    offer.stats.against   = 2;
+    offer.stats.infavor   = 1;
+    offer.stats.fee       = {500, false, false};
+    CHECK(Gui::betTitle(offer) == "Buy 4 Stats");
+    CHECK(Gui::betRules(offer, {}) ==
+          Lines{"Pays 2 to 1. True odds are 2 to 1",
+                "Wins on 4, loses on 7",
+                "The house takes 5% of the bet, in whole dollars, when it wins",
+                "House edge 1.67%",
+                "Stays until it wins or loses, but can be taken down",
+                "It is off on come out rolls, unless you turn it on"});
+
+    // About the bet, not the odds it takes now
+    offer = {.name = BetName::PassLine, .point = 6, .odds = true, .pays = {6, 5}};
+    CHECK(Gui::betTitle(offer) == "Pass Line Stats");
+    const Lines line = Gui::betRules(offer, {});
+    CHECK(line[0] == "Pays 1 to 1");
+    CHECK(line[1].starts_with("Wins on 7 and 11"));
+    CHECK(line.back() == "Has to stay once it has its number");
+
+    offer = {.name = BetName::AnySeven, .pays = {4, 1}};
+    CHECK(Gui::betRules(offer, {}).size() == 3);
+
+    Gui::ShownBetStats stats{.profit = -1.0 / 66.0, .wagered = 164, .odds = 20};
+    CHECK(Gui::expectedNet(stats) == "-$2.18");
+    stats.profit = 0.1;
+    CHECK(Gui::expectedNet(stats) == "+$14.40");
+    CHECK(Gui::expectedNet({})    == "$0.00");
+}
+
+//----------------------------------------------------------------
