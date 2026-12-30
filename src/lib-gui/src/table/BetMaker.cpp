@@ -30,7 +30,12 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
 
     notice_.reset();
     alarm_ = false;
-    if (menu_.isOpen()) return chosen(menu_.press(table, point));
+    if (entry_.isOpen()) return entry_.press(table, point);
+    if (menu_.isOpen())
+    {
+        const ShownOffer* about = menuOffer(table);
+        return chosen(table, about, menu_.press(table, point));
+    }
     if (strip_.press(point, style_))    return {};
     if (rollButton().contains(point))   return {What::Roll};
     if (tipsSwitch().contains(point))
@@ -60,8 +65,10 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
 void
 BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
 {
+    if (entry_.isTyping()) return;  // What was typed is not lost
     notice_.reset();
     alarm_ = false;
+    entry_.close();
     menu_.close();
     if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
@@ -71,19 +78,35 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
 TableAction
 BetMaker::key(const ShownTable& table, char key)
 {
+    if (entry_.isOpen()) return entry_.key(table, key);
     if (menu_.isOpen())
     {
         notice_.reset();
-        return chosen(menu_.key(table, key));
+        const ShownOffer* about = menuOffer(table);
+        return chosen(table, about, menu_.key(table, key));
     }
     return {key == 'r' ? TableAction::What::Roll : TableAction::What::Nothing};
 }
 
 //----------------------------------------------------------------
 
-TableAction
-BetMaker::chosen(const BetMenu::Choice& choice)
+const ShownOffer*
+BetMaker::menuOffer(const ShownTable& table) const
 {
+    const auto it = std::ranges::find_if(table.offers, [this](const ShownOffer& offer)
+    {
+        return menu_.isAbout(offer);
+    });
+    return it == table.offers.end() ? nullptr : &*it;
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::chosen(const ShownTable& table, const ShownOffer* offer,
+                 const BetMenu::Choice& choice)
+{
+    if (choice.ask && offer) entry_.open(*choice.ask, table, *offer, choice.corner);
     if (!choice.whyNot.empty()) tell({choice.whyNot, false});
     return choice.action;
 }
@@ -106,6 +129,7 @@ BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
     if (before.rolls == now.rolls && before.name == now.name) return;
     strip_.clear();
     menu_.close();
+    entry_.close();
     notice_.reset();
 }
 
@@ -141,16 +165,18 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
     drawRollButton(canvas, style_, mouse_ && rollButton().contains(*mouse_));
     drawTipsSwitch(canvas, style_, tips_, mouse_ && tipsSwitch().contains(*mouse_));
 
-    if (menu_.isOpen())
+    if (menuOpen())
     {
         for (const TableSpot& spot : layout_.spots())
         {
-            if (menu_.isAbout({.name = spot.bet, .number = spot.number}))
+            const ShownOffer here{.name = spot.bet, .number = spot.number};
+            if (menu_.isAbout(here) || entry_.isAbout(here))
             {
                 lightUp(canvas, table, spot);
             }
         }
         menu_.draw(canvas, style_, table, mouse_);
+        entry_.draw(canvas, style_, table, mouse_);
         drawNotice(canvas);
         return;
     }

@@ -48,7 +48,13 @@ hotKey(sf::Keyboard::Key key)
     if (key >= Key::A       && key <= Key::Z)       return from(Key::A, 'a');
     if (key >= Key::Num0    && key <= Key::Num9)    return from(Key::Num0, '0');
     if (key >= Key::Numpad0 && key <= Key::Numpad9) return from(Key::Numpad0, '0');
-    return key == Key::Escape ? MenuItem::escape : '\0';
+    switch (key)
+    {
+        case Key::Escape:    return MenuItem::escape;
+        case Key::Enter:     return EntryWindow::enter;  // The number pad's too
+        case Key::Backspace: return EntryWindow::backspace;
+        default:             return '\0';
+    }
 }
 
 } // namespace
@@ -89,6 +95,7 @@ GuiThread::start()
         {
             copy.offers = copyOffers(*Gbl::pTable, user,
                                      prefs->lastFill().getLastFills());
+            copyAutomation(copy, prefs->quickBets(), prefs->autoOdds());
         }
         copy.userId     = user;
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
@@ -156,7 +163,8 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
     Backdrop   backdrop;  // Changes only when the shown table does
     BetMaker   betMaker(table.style());
 
-    bool       held = false;  // The countdown, for a menu
+    bool       held   = false;  // The countdown, for a menu
+    bool       typing = false;  // Before the last key went down
 
     auto carryOut = [&](const TableAction& action)
     {
@@ -178,10 +186,16 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             }
-            else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
-                     key != nullptr && !key->control && !key->alt && !key->system)
+            else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
             {
+                // The hot key that opens a window is not typed in it
+                typing = betMaker.isTyping();
+                if (key->control || key->alt || key->system) continue;
                 if (const char hot = hotKey(key->code)) carryOut(betMaker.key(shown, hot));
+            }
+            else if (const auto* text = event->getIf<sf::Event::TextEntered>())
+            {
+                if (typing) betMaker.type(text->unicode);
             }
             else if (const auto* moved = event->getIf<sf::Event::MouseMoved>())
             {

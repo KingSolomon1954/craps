@@ -136,6 +136,16 @@ TEST_CASE("BetMenu:what does not apply is grey and says why")
     CHECK_FALSE(place.items[*place.itemFor('5')].marked);
     CHECK_FALSE(whyNot(place, 'o').empty());
 
+    CHECK_FALSE(whyNot(place, 'u').empty());                // No odds, so no AutoOdds
+    CHECK_FALSE(whyNot(line, 'u').empty());                 // No point yet
+    CHECK(whyNot(place, 'q').empty());
+    CHECK_FALSE(whyNot(field, 'q').empty());
+    CHECK(whyNot(field, 'a').empty());
+    const BetMenu::Choice ask = menu.key(table, 'a');
+    CHECK(ask.ask == Gui::BetEntry::Kind::Amount);
+    CHECK_FALSE(menu.isOpen());
+    menu.open(table.offers[0], {});
+
     table.offers[0].current = 30;
     CHECK_FALSE(whyNot(menu.menu(table), 'f').empty());    // Already there
 }

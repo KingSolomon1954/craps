@@ -294,13 +294,26 @@ A click with the right button opens a menu for the bet:
 * Turn the bet, or its odds, off or on: the five choices of the console's Bet
   Flags. A dot marks those in effect.
 * The same five for all bets, on a second page of the menu.
-* Later: type an amount, AutoOdds, QuickBets, and the statistics of the bet.
+* Type an amount, which the bet, or its odds, becomes. That can be less than
+  what is there.
+* Set the AutoOdds for the bet's number: a multiple, dollars, *max* for the most
+  the table allows, or 0 for none.
+* Save the bet as it is now in a QuickBet, a new one or one there is. The odds
+  are saved with a Pass Line or Don't Pass bet. A Come or Don't Come bet is saved
+  without its number and odds, as it would be made again.
+* Later: the statistics of the bet.
 
 The items are always the same and in the same place. One that does not apply is
 grey, and says why when it is chosen. Every item of every menu has a hot key,
-shown in front of it in lower case, because no Shift is needed (``Gui::Menu``). While a menu is open it takes all the keys
-and clicks, so r does not roll, and the countdown to a buddy's roll is held.
+shown in front of it in lower case, because no Shift is needed (``Gui::Menu``).
+While a menu is open it takes all the keys and clicks, so r does not roll, and the countdown to a buddy's roll is held.
 Escape or a click outside closes it, and so does a roll.
+
+What has to be typed is typed in a small window where the menu was
+(``Gui::EntryWindow``). It starts with what is set now, which the first key
+replaces. Enter accepts and Escape cancels. When the text will not do, the window
+says why and stays open. A click outside does nothing, so a slip of the mouse does
+not lose what was typed. The countdown is held here too.
 
 A chip whose bet does not work on the next roll is darker, with a small black
 button on it, like the OFF side of the puck. With odds it is on the chip of the

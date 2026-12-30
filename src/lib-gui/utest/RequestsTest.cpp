@@ -79,6 +79,30 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(held.paused);
     CHECK(held.kind == Ctrl::PauseKind::Surface);
 
+    auto autoOdds = next<Ctrl::ReqEditAutoOdds>();
+    Gui::TableAction action{What::SetAutoOdds, {.name = BetName::Come}};
+    action.autoOdds = {.point = 6, .most = true};
+    Gui::sendRequest(action, "Ivy");
+    const Ctrl::ReqEditAutoOdds set = autoOdds.get();
+    CHECK(set.playerId == "Ivy");
+    CHECK(set.action   == Ctrl::ReqEditAutoOdds::Action::Set);
+    CHECK(set.betName  == BetName::Come);
+    CHECK(set.point    == 6);
+    CHECK(set.maxOdds);
+
+    auto quick = next<Ctrl::ReqEditQuickBets>();
+    action = {What::SaveQuickBet, {.name = BetName::Place, .number = 6, .total = 12}};
+    action.quickBet = {"Inside", true};
+    Gui::sendRequest(action, "Ivy");
+    const Ctrl::ReqEditQuickBets saved = quick.get();
+    CHECK(saved.playerId     == "Ivy");
+    CHECK(saved.action       == Ctrl::ReqEditQuickBets::Action::Create);
+    CHECK(saved.name         == "Inside");
+    CHECK(saved.spec.betName == BetName::Place);
+    CHECK(saved.spec.pivot   == 6);
+    CHECK(saved.spec.amount  == 12);
+    CHECK_FALSE(saved.spec.isOdds);
+
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");
     CHECK(undo.get().playerId == "Ivy");

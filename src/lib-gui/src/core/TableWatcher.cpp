@@ -7,6 +7,7 @@
 #include <gui/core/TableWatcher.h>
 #include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
+#include <algorithm>
 #include <mutex>
 #include <utility>
 
@@ -105,6 +106,18 @@ TableWatcher::start(Copy copy)
     events.subscribe<Ctrl::RspSetBetFlags>([inbox = inbox_](const Ctrl::RspSetBetFlags& rsp)
     {
         inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
+    events.subscribe<Ctrl::RspEditQuickBets>(
+        [inbox = inbox_](const Ctrl::RspEditQuickBets& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
+    events.subscribe<Ctrl::RspEditAutoOdds>(
+        [inbox = inbox_](const Ctrl::RspEditAutoOdds& rsp)
+    {
+        std::string words = rsp.message;
+        std::ranges::replace(words, '\n', ' ');  // A notice is one line
+        inbox->onAnswer(rsp.accepted, words, rsp.error);
     });
     events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
     {

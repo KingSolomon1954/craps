@@ -34,6 +34,29 @@ sendBet(const BetOrder& bet, const std::string& userId)
     Gen::EventManager::instance().publish(request);
 }
 
+//----------------------------------------------------------------
+//
+// The odds are a bet of their own in a QuickBet.
+//
+void
+saveQuickBet(const BetOrder& bet, const QuickBetOrder& where, const std::string& userId)
+{
+    using Action = Ctrl::ReqEditQuickBets::Action;
+    Ctrl::ReqEditQuickBets request;
+    request.playerId     = userId;
+    request.action       = where.isNew ? Action::Create : Action::AddBet;
+    request.name         = where.entry;
+    request.spec.betName = bet.name;
+    request.spec.pivot   = bet.number;
+    request.spec.amount  = bet.total;
+    Gen::EventManager::instance().publish(request);
+    if (where.odds == 0) return;
+    request.action      = Action::AddBet;
+    request.spec.isOdds = true;
+    request.spec.amount = where.odds;
+    Gen::EventManager::instance().publish(request);
+}
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -67,6 +90,22 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SetAutoOdds:
+        {
+            Ctrl::ReqEditAutoOdds request;
+            request.playerId = userId;
+            request.action   = Ctrl::ReqEditAutoOdds::Action::Set;
+            request.betName  = action.bet.name;
+            request.point    = action.autoOdds.point;
+            request.multiple = action.autoOdds.multiple;
+            request.amount   = action.autoOdds.amount;
+            request.maxOdds  = action.autoOdds.most;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::SaveQuickBet:
+            saveQuickBet(action.bet, action.quickBet, userId);
+            return;
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;

@@ -6,7 +6,9 @@
 
 #pragma once
 
+#include <controller/automation/AutoOdds.h>
 #include <controller/automation/LastFill.h>
+#include <controller/automation/QuickBets.h>
 #include <gui/model/ShownTable.h>
 #include <string>
 #include <vector>
@@ -21,6 +23,11 @@ namespace Gui {
 std::vector<ShownOffer> copyOffers(const Craps::CrapsTable& table,
                                    const std::string& userId,
                                    const Ctrl::LastFill::LastFills& lastFills);
+
+/// Adds the user's QuickBets, and to the offers of a copied table the AutoOdds
+/// that are set for them.
+void copyAutomation(ShownTable& copy, const Ctrl::QuickBets& quickBets,
+                    const Ctrl::AutoOdds& autoOdds);
 
 } // namespace Gui
 

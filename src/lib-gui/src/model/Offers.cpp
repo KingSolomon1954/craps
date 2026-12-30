@@ -171,6 +171,28 @@ Maker::offer(BetName name, unsigned number) const
 
 //----------------------------------------------------------------
 
+void
+Gui::copyAutomation(ShownTable& copy, const Ctrl::QuickBets& quickBets,
+                    const Ctrl::AutoOdds& autoOdds)
+{
+    copy.quickBets.clear();
+    for (const Ctrl::BetPlan& plan : quickBets.plans())
+    {
+        copy.quickBets.push_back({plan.name, Ctrl::describe(plan)});
+    }
+    for (ShownOffer& offer : copy.offers)
+    {
+        if (!Ctrl::AutoOdds::isOddsBetName(offer.name)) continue;
+        const bool line = offer.name == BetName::PassLine ||
+                          offer.name == BetName::DontPass;
+        offer.autoPoint = offer.point != 0 ? offer.point : line ? copy.point : 0;
+        const auto setting = autoOdds.setting(offer.name, offer.autoPoint);
+        offer.autoOdds = setting.isSet() ? setting.toString() : "";
+    }
+}
+
+//----------------------------------------------------------------
+
 std::vector<ShownOffer>
 Gui::copyOffers(const Craps::CrapsTable& table, const std::string& userId,
                 const Ctrl::LastFill::LastFills& lastFills)

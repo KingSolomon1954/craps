@@ -311,6 +311,7 @@ ConfigureAutoOddsOperation::onText(bool accepted, const std::string& text)
     Ctrl::AutoOdds::parseSetting(text, setting);    // Validated already
     req.multiple = setting.multiple;
     req.amount   = setting.amount;
+    req.maxOdds  = setting.maxOdds;
     req.action   = Ctrl::ReqEditAutoOdds::Action::Set;
     send(std::move(req));
 }

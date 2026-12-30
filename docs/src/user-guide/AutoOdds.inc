@@ -30,8 +30,8 @@ Press ``C`` for *Control*, ``c`` for *Configure* and then ``a`` for
 * **Turn on** or **Turn off**. Turning it off keeps what you set.
 * **List Bets**. A notice lists what is set for each bet type.
 * **Set AutoOdds Bet**. Pick a bet type, pick a point or *All points*, and
-  type an amount like ``50`` or ``$50``, or a multiple like ``3x``. Typing
-  ``0`` clears it.
+  type an amount like ``50`` or ``$50``, a multiple like ``3x``, or ``max`` for
+  the most the table allows. Typing ``0`` clears it.
 * **3-4-5 preset**. Sets 3x for the 4 and 10, 4x for the 5 and 9, and 5x for
   the 6 and 8, for all four bet types.
 * **Clear all**. After you confirm, removes everything you set.

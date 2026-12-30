@@ -12,7 +12,6 @@ using namespace Gui;
 
 namespace {
 
-constexpr float width     = 400.0f;
 constexpr float titleHigh = 48.0f;
 constexpr float rowHigh   = 32.0f;
 constexpr float margin    = 8.0f;
@@ -24,11 +23,8 @@ constexpr float margin    = 8.0f;
 sf::FloatRect
 Menu::area(sf::Vector2f corner) const
 {
-    const sf::Vector2f size{width, titleHigh + margin +
-                                   rowHigh * static_cast<float>(items.size())};
-    const sf::Vector2f most = TableLayout::screen - size;
-    return {{std::clamp(corner.x, 0.0f, most.x), std::clamp(corner.y, 0.0f, most.y)},
-            size};
+    return TableLayout::onScreen(corner,
+        {width, titleHigh + margin + rowHigh * static_cast<float>(items.size())});
 }
 
 //----------------------------------------------------------------
@@ -103,8 +99,15 @@ Menu::draw(Canvas& canvas, const TableStyle& style, sf::Vector2f corner,
             ? "Esc" : std::string(1, item.key);
         canvas.text(key, at(32.0f),
                     {Face::TextBold, 18.0f, on ? style.gold : style.off});
-        canvas.row({{item.words, ink}}, at(62.0f),
-                   {Face::Text, 18.0f, ink, Align::Left}, width - 104.0f);
+        const TextLook look{Face::Text, 18.0f, ink, Align::Left};
+        const float    room = width - 104.0f;
+        canvas.row({{item.words, ink}}, at(62.0f), look, room);
+        if (!item.detail.empty())
+        {
+            const float used = canvas.textWidth(item.words, look) + 18.0f;
+            canvas.text(canvas.cutToFit(item.detail, look, room - used),
+                        at(62.0f + used), {Face::Text, 18.0f, style.off, Align::Left});
+        }
         if (item.marked)
         {
             canvas.disc(line.position + sf::Vector2f{width - 24.0f, rowHigh / 2.0f},

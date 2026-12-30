@@ -241,3 +241,41 @@ TEST_CASE("BetMaker:an open menu takes the clicks and keys")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("BetMaker:an item of the menu opens the window to type in")
+{
+    using What = Gui::TableAction::What;
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable table;
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy", .balance = 100};
+    table.offers = {{.name = BetName::Place, .number = 6, .minimum = 12, .maximum = 600,
+                     .multiple = 6}};
+    const Gui::TableLayout layout;
+    const sf::Vector2f six = layout.find(BetName::Place, 6)->area.getCenter();
+
+    maker.type(U'9');                                          // Nothing to type in
+    maker.pressRight(table, six);
+    CHECK_FALSE(maker.isTyping());
+    CHECK(maker.key(table, 'a').what == What::Nothing);
+    CHECK(maker.isTyping());
+    CHECK(maker.menuOpen());                                   // Holds the countdown too
+    maker.type(U'1');
+    maker.type(U'8');
+    CHECK(maker.key(table, 'r').what == What::Nothing);        // No roll
+    maker.pressRight(table, six);
+    CHECK(maker.press(table, Gui::rollButton().getCenter()).what == What::Nothing);
+    CHECK(maker.isTyping());
+    const Gui::TableAction bet = maker.key(table, Gui::EntryWindow::enter);
+    CHECK(bet.what      == What::Bet);
+    CHECK(bet.bet.total == 18);
+    CHECK_FALSE(maker.menuOpen());
+
+    maker.pressRight(table, six);
+    (void) maker.key(table, 'a');
+    ShownTable rolled = table;
+    rolled.rolls = 1;
+    maker.tableChanged(table, rolled);
+    CHECK_FALSE(maker.menuOpen());
+}
+
+//----------------------------------------------------------------

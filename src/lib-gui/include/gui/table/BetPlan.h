@@ -32,6 +32,13 @@ struct BetPlan
 /// the last fill, and a bet that is there stays as it is. The limits are the engine's, which has the last word.
 BetPlan planBet(const ShownOffer& offer, Gen::Money chips, Gen::Money balance);
 
+/// Why the bet, or its odds, cannot become this much. Empty when it can. The
+/// name is what to call the amount.
+std::string whyNotTotal(const ShownOffer& offer, Gen::Money total,
+                        Gen::Money balance, const std::string& name);
+
+bool canHaveOdds(BetName name);
+
 /// Counts an order as done until the next copy of the table arrives, so a
 /// second click right after the first adds to it.
 void countOrder(ShownTable& table, const BetOrder& order);

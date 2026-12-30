@@ -11,6 +11,7 @@
 #include <gui/model/ShownTable.h>
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
+#include <gui/table/BetEntry.h>
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
@@ -34,6 +35,7 @@ public:
     void moveMouse(std::optional<sf::Vector2f> point) { mouse_ = point; }
     TableAction press(const ShownTable& table, sf::Vector2f point);
     void pressRight(const ShownTable& table, sf::Vector2f point);
+    void type(char32_t character) { entry_.type(character); }
     TableAction key(const ShownTable& table, char key);
     void tell(const Notice& notice);
     void tableChanged(const ShownTable& before, const ShownTable& now);
@@ -41,7 +43,8 @@ public:
 
     /// @name Observers
     /// @{
-    bool menuOpen() const { return menu_.isOpen(); }
+    bool menuOpen() const { return menu_.isOpen() || entry_.isOpen(); }
+    bool isTyping() const { return entry_.isTyping(); }
     bool tipsOn() const { return tips_; }
     Gen::Money chips() const { return strip_.amount(); }
     const ShownOffer* offerAt(const ShownTable& table, sf::Vector2f point) const;
@@ -55,6 +58,7 @@ private:
     TableLayout layout_;
     ChipStrip   strip_;
     BetMenu     menu_;
+    BetEntry    entry_;
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
     std::optional<Notice> notice_;
     sf::Clock             told_;         ///< Since the notice came
@@ -63,7 +67,9 @@ private:
     bool                  tips_  = true;  ///< For the places to bet
 
     bool flashing() const;
-    TableAction chosen(const BetMenu::Choice& choice);
+    TableAction chosen(const ShownTable& table, const ShownOffer* offer,
+                       const BetMenu::Choice& choice);
+    const ShownOffer* menuOffer(const ShownTable& table) const;
     void lightUp(Canvas& canvas, const ShownTable& table, const TableSpot& spot) const;
     void drawNotice(Canvas& canvas) const;
 };
@@ -79,6 +85,9 @@ private:
     character in lower case.
 @li pressRight() opens the menu of the location. While a menu is open it takes
     every click and key, and there are no tips.
+@li Some items of the menu open a BetEntry, which counts as a menu. While
+    isTyping() the text goes to type(), and key() takes only Enter, Backspace
+    and Escape.
 @li A roll closes the menu, because it was about the bets before it.
 @li tell() shows a notice above the strip, such as why a bet was refused. It
     goes away after a few seconds, or with the next click or roll.

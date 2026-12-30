@@ -22,6 +22,7 @@ add_library(gui STATIC
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/BetEntry.cpp
     src/table/BetMaker.cpp
     src/table/BetMenu.cpp
     src/table/BetPlan.cpp
@@ -37,6 +38,7 @@ add_library(gui STATIC
     src/table/TableScreen.cpp
     src/table/TipsSwitch.cpp
     src/table/Words.cpp
+    src/windows/EntryWindow.cpp
 )
 
 target_include_directories(gui

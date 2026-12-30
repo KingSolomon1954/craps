@@ -11,6 +11,7 @@
 #include <gui/model/ShownTable.h>
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
+#include <gui/table/BetEntry.h>
 #include <optional>
 #include <string>
 
@@ -24,6 +25,8 @@ public:
     {
         TableAction action{};
         std::string whyNot{};    ///< The item is grey, and the menu stays
+        std::optional<BetEntry::Kind> ask{};  ///< Something to ask for first
+        sf::Vector2f corner{};                ///< Where to ask, with ask
     };
 
     /// @name Modifiers
@@ -67,6 +70,8 @@ private:
     table each time, so they are never out of date.
 @li An item closes the menu, except the one that goes to the flags of all
     bets. A grey item says why it does not apply, and the menu stays.
+@li An item that needs something typed says so with ask, and leaves the asking
+    to the caller.
 @li Escape goes back from the flags of all bets, and closes the menu. So does
     a click outside of it.
 

@@ -17,6 +17,10 @@ the Unreleased text as its notes and leaves this file alone.
 - Clearer wording when a Come, Don't Come or Don't Pass bet is not allowed
   because of the point.
 
+### Fixed
+- Typing `max` as an AutoOdds setting now sets the most the table allows. It
+  cleared the setting instead.
+
 ### Removed
 - The `--con` and `--gui` options and the `ROYALCRAPS_VIEW_TYPE` environment
   variable. They were for choosing a graphical version, which will be a

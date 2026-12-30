@@ -97,6 +97,15 @@ struct ShownOffer
     bool        removable  = false;
     bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
     std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
+    unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
+    std::string autoOdds;         ///< "3x", "$50" or "max", empty when not set
+};
+
+/// A QuickBet of the user
+struct ShownQuickBet
+{
+    std::string name;
+    std::string bets;             ///< "Place 6 $24, Place 8 $24"
 };
 
 struct ShownTable
@@ -120,12 +129,13 @@ struct ShownTable
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
     std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
+    std::vector<ShownQuickBet> quickBets;
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, offers and canUndo need more than the table, and are left to the caller.
+/// rollFormat, offers, quickBets and canUndo need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

@@ -184,3 +184,30 @@ TEST_CASE("Offers:the last fill, for the bet and for its odds")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Offers:the user's QuickBets and AutoOdds are copied")
+{
+    Gui::ShownTable copy;
+    copy.point  = 8;
+    copy.offers = {{.name = BetName::PassLine}, {.name = BetName::Come},
+                   {.name = BetName::Come, .number = 5, .point = 5},
+                   {.name = BetName::Place, .number = 6, .point = 6}};
+    Ctrl::AutoOdds odds;
+    CHECK(odds.setMultiple(BetName::PassLine, 8, 3).empty());
+    CHECK(odds.setAmount(BetName::Come, 5, 50).empty());
+    Ctrl::QuickBets quick;
+    CHECK(quick.create("Six", {.betName = BetName::Place, .pivot = 6,
+                               .amount = 12}).empty());
+    Gui::copyAutomation(copy, quick, odds);
+    CHECK(copy.offers[0].autoPoint == 8);              // Of the table
+    CHECK(copy.offers[0].autoOdds  == "3x");
+    CHECK(copy.offers[1].autoPoint == 0);              // Has no number yet
+    CHECK(copy.offers[1].autoOdds.empty());
+    CHECK(copy.offers[2].autoOdds  == "$50");
+    CHECK(copy.offers[3].autoPoint == 0);
+    REQUIRE(copy.quickBets.size() == 1);
+    CHECK(copy.quickBets[0].name == "Six");
+    CHECK(copy.quickBets[0].bets == "Place 6 $12");
+}
+
+//----------------------------------------------------------------

@@ -9,7 +9,6 @@
 #include <gui/table/Words.h>
 #include <algorithm>
 #include <array>
-#include <limits>
 
 using namespace Gui;
 using Ctrl::BetFlags::Change;
@@ -20,7 +19,13 @@ namespace {
 constexpr char fillKey    = 'f';  ///< Not l, which looks like 1
 constexpr char oddsKey    = 'o';
 constexpr char removeKey  = 'x';
+constexpr char amountKey  = 'a';
+constexpr char autoKey    = 'u';
+constexpr char quickKey   = 'q';
 constexpr char allBetsKey = 'g';
+
+constexpr const char* neverOdds =
+    "Only Pass Line, Don’t Pass, Come and Don’t Come bets have odds.";
 
 struct FlagItem { char key; Change change; };
 constexpr std::array<FlagItem, 5> flagItems
@@ -31,15 +36,6 @@ constexpr std::array<FlagItem, 5> flagItems
     { '4', Change::WorkingNextRoll },
     { '5', Change::TableDefault }
 }};
-
-//----------------------------------------------------------------
-
-bool
-canHaveOdds(BetName name)
-{
-    return name == BetName::PassLine || name == BetName::DontPass ||
-           name == BetName::Come     || name == BetName::DontCome;
-}
 
 //----------------------------------------------------------------
 
@@ -62,18 +58,9 @@ whyNoFill(const ShownOffer& offer, const ShownTable& table)
     {
         return "The last fill, " + toString(offer.lastFill) + ", is already there.";
     }
-    ShownOffer empty = offer;
-    empty.current = 0;
-    const BetPlan plan = planBet(empty, 0, std::numeric_limits<Gen::Money>::max());
-    if (plan.click != BetPlan::Click::Bets) return plan.words;
-
     const auto& user = table.seats[ShownTable::userSeat];
-    const Gen::Money balance = user ? user->balance : 0;
-    if (offer.lastFill > offer.current && offer.lastFill - offer.current > balance)
-    {
-        return "Your balance is only " + toString(balance) + ".";
-    }
-    return "";
+    return whyNotTotal(offer, offer.lastFill, user ? user->balance : 0,
+                       "Last fill " + toString(offer.lastFill));
 }
 
 //----------------------------------------------------------------
@@ -81,11 +68,22 @@ whyNoFill(const ShownOffer& offer, const ShownTable& table)
 std::string
 whyNoOdds(const ShownOffer& offer)
 {
-    if (!canHaveOdds(offer.name))
-    {
-        return "Only Pass Line, Don’t Pass, Come and Don’t Come bets have odds.";
-    }
+    if (!canHaveOdds(offer.name)) return neverOdds;
     return offer.oddsNow == 0 ? "You have no odds here." : "";
+}
+
+//----------------------------------------------------------------
+
+std::string
+whyNoAutoOdds(const ShownOffer& offer)
+{
+    if (!canHaveOdds(offer.name)) return neverOdds;
+    if (offer.autoPoint != 0)     return "";
+    if (offer.name == BetName::PassLine || offer.name == BetName::DontPass)
+    {
+        return "AutoOdds are for each number, and there is no point yet.";
+    }
+    return "AutoOdds are for each number. Right click this bet under a number.";
 }
 
 //----------------------------------------------------------------
@@ -173,9 +171,15 @@ BetMenu::menu(const ShownTable& table) const
     menu.items =
     {
         { fillKey,   withAmount("Apply Last Fill", bet->lastFill), whyNoFill(*bet, table) },
+        { amountKey, "Enter Amount...", bet->whyNot },
         { oddsKey,   withAmount("Remove Odds", bet->oddsNow), whyNoOdds(*bet) },
         { removeKey, withAmount(bet->oddsNow ? "Remove Bet and Odds" : "Remove Bet",
                                 bet->betNow + bet->oddsNow), whyNoRemove(*bet) },
+        { autoKey,   (bet->autoOdds.empty() ? "Set AutoOdds"
+                                            : "Change AutoOdds (" + bet->autoOdds + ")") +
+                     "...", whyNoAutoOdds(*bet) },
+        { quickKey,  "Save as a QuickBet...",
+          bet->betId == 0 ? "You have no bet here to save." : "" },
         { 0, canHaveOdds(bet->name) ? "Flags for the Odds" : "Flags for This Bet" }
     };
     addFlags(menu, whyNoFlags(*bet), bet->flags);
@@ -222,6 +226,7 @@ BetMenu::choose(const ShownTable& table, const MenuItem& item)
 
     const ShownOffer* bet     = offer(table);
     const bool        allBets = place_->allBets;
+    const sf::Vector2f corner = place_->corner;
     if (item.key == MenuItem::escape && allBets)
     {
         place_->allBets = false;
@@ -238,6 +243,9 @@ BetMenu::choose(const ShownTable& table, const MenuItem& item)
     BetOrder order{bet->name, bet->number, bet->odds, bet->betId, 0};
     switch (item.key)
     {
+        case amountKey: return {{}, "", BetEntry::Kind::Amount,   corner};
+        case autoKey:   return {{}, "", BetEntry::Kind::AutoOdds, corner};
+        case quickKey:  return {{}, "", BetEntry::Kind::QuickBet, corner};
         case fillKey:
             order.total = bet->lastFill;
             return {{What::Bet, order}};

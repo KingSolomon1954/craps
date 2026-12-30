@@ -64,6 +64,8 @@ public:
     const std::vector<TableSpot>& spots() const { return spots_; }
     const TableSpot* spotAt(sf::Vector2f point) const;
     const TableSpot* find(BetName bet, unsigned number = 0) const;
+    /// The area with this corner, moved as needed to stay on the screen
+    static sf::FloatRect onScreen(sf::Vector2f corner, sf::Vector2f size);
     static sf::Vector2f chipCenter(const TableSpot& spot, std::size_t seat);
     static sf::Vector2f betCenter (const TableSpot& spot, std::size_t seat);
     static sf::Vector2f oddsCenter(const TableSpot& spot, std::size_t seat);

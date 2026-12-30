@@ -25,6 +25,7 @@ struct MenuItem
     std::string words;
     std::string whyNot{};         ///< Grey, and the reason, when not empty
     bool        marked = false;   ///< The choice that is in effect
+    std::string detail{};         ///< After the words, cut short when too long
 };
 
 class Menu
@@ -32,6 +33,7 @@ class Menu
 public:
     std::string           title;
     std::vector<MenuItem> items;
+    float                 width = 400.0f;
 
     /// @name Observers
     /// @{

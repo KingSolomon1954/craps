@@ -12,14 +12,38 @@ using Gen::MoneyUtils::toString;
 
 //----------------------------------------------------------------
 
+bool
+Gui::canHaveOdds(BetName name)
+{
+    return name == BetName::PassLine || name == BetName::DontPass ||
+           name == BetName::Come     || name == BetName::DontCome;
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::whyNotTotal(const ShownOffer& offer, Gen::Money total, Gen::Money balance,
+                 const std::string& name)
+{
+    if (total > offer.maximum) return name + " is over the maximum.";
+    if (total < offer.minimum) return name + " is under the minimum.";
+    if (total % offer.multiple != 0)
+    {
+        return name + " is not a multiple of " + toString(offer.multiple) + ".";
+    }
+    if (total > offer.current && total - offer.current > balance)
+    {
+        return "Your balance is only " + toString(balance) + ".";
+    }
+    return "";
+}
+
+//----------------------------------------------------------------
+
 BetPlan
 Gui::planBet(const ShownOffer& offer, Gen::Money chips, Gen::Money balance)
 {
     using Click = BetPlan::Click;
-    auto wrong = [](const std::string& why)
-    {
-        return BetPlan{Click::WrongAmount, 0, why};
-    };
 
     if (!offer.whyNot.empty()) return {Click::NotAllowed, 0, offer.whyNot};
 
@@ -34,17 +58,9 @@ Gui::planBet(const ShownOffer& offer, Gen::Money chips, Gen::Money balance)
     }
 
     const Gen::Money  total = fill ? offer.lastFill : offer.current + chips;
-    const std::string name  = (fill ? "Last fill " : "") + toString(total);
-    if (total > offer.maximum)  return wrong(name + " is over the maximum.");
-    if (total < offer.minimum)  return wrong(name + " is under the minimum.");
-    if (total % offer.multiple != 0)
-    {
-        return wrong(name + " is not a multiple of " + toString(offer.multiple) + ".");
-    }
-    if (total - offer.current > balance)
-    {
-        return wrong("Your balance is only " + toString(balance) + ".");
-    }
+    const std::string why   = whyNotTotal(offer, total, balance,
+                                          (fill ? "Last fill " : "") + toString(total));
+    if (!why.empty()) return {Click::WrongAmount, 0, why};
 
     const std::string from = fill ? " (last fill)" : " (chip bar)";
     if (offer.current == 0)
