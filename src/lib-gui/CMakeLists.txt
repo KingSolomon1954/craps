@@ -9,6 +9,7 @@ find_package(SFML REQUIRED CONFIG)
 add_library(gui STATIC
     src/GuiView.cpp
     src/core/GuiThread.cpp
+    src/core/Requests.cpp
     src/core/ScreenFit.cpp
     src/core/TableWatcher.cpp
     src/draw/Backdrop.cpp
@@ -27,6 +28,7 @@ add_library(gui STATIC
     src/table/ChipStrip.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
+    src/table/RollButton.cpp
     src/table/RollHistory.cpp
     src/table/Seats.cpp
     src/table/TableLayout.cpp

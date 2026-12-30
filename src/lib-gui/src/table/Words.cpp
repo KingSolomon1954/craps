@@ -5,7 +5,10 @@
 //----------------------------------------------------------------
 
 #include <gui/table/Words.h>
+#include <algorithm>
 #include <format>
+#include <sstream>
+#include <utility>
 
 using Gen::MoneyUtils::toString;
 
@@ -135,11 +138,11 @@ Gui::offerPays(const ShownOffer& offer, const ShownTable& table)
             return words;
         }
         case BetName::CandE:
-            return "Half pays 7 to 1 on 2, 3 and 12, half pays 15 to 1 on 11";
+            return "Half pays 7 to 1 on 2, 3 and 12,\nhalf pays 15 to 1 on 11";
         case BetName::Horn:
-            return "A quarter on each: 2 and 12 pay 30 to 1, 3 and 11 pay 15 to 1";
+            return "A quarter on each: 2 and 12 pay 30 to 1,\n3 and 11 pay 15 to 1";
         case BetName::World:
-            return "A fifth on each: 2 and 12 pay 30 to 1, 3 and 11 pay 15 to 1, "
+            return "A fifth on each: 2 and 12 pay 30 to 1,\n3 and 11 pay 15 to 1, "
                    "7 pays 4 to 1";
         default:
             return "Pays " + pays(offer.pays);
@@ -183,6 +186,54 @@ Gui::offerLimits(const ShownOffer& offer)
 {
     return "Min " + toString(offer.minimum) + "   Max " + toString(offer.maximum) +
            (offer.multiple > 1 ? "   Multiples of " + toString(offer.multiple) : "");
+}
+
+//----------------------------------------------------------------
+//
+// The narrowest width that needs no more lines than the widest makes the
+// lines about equal.
+//
+std::vector<std::string>
+Gui::foldEvenly(const std::string& text, float widest,
+                const std::function<float(const std::string&)>& width)
+{
+    std::vector<std::pair<std::string, float>> words;
+    std::istringstream in(text);
+    float longest = 0.0f;
+    for (std::string word; in >> word; )
+    {
+        words.emplace_back(word, width(word));
+        longest = std::max(longest, words.back().second);
+    }
+
+    const float space = width(" ");
+    auto fold = [&](float limit)
+    {
+        std::vector<std::string> lines;
+        float used = 0.0f;
+        for (const auto& [word, size] : words)
+        {
+            if (lines.empty() || used + space + size > limit)
+            {
+                lines.push_back(word);
+                used = size;
+                continue;
+            }
+            lines.back() += " " + word;
+            used += space + size;
+        }
+        return lines;
+    };
+
+    const std::size_t count = fold(widest).size();
+    float low  = std::min(longest, widest);
+    float high = widest;
+    while (high - low > 1.0f)
+    {
+        const float middle = (low + high) / 2.0f;
+        (fold(middle).size() > count ? low : high) = middle;
+    }
+    return fold(high);
 }
 
 //----------------------------------------------------------------

@@ -42,6 +42,14 @@ ChipStrip::clearButton()
 
 //----------------------------------------------------------------
 
+sf::FloatRect
+ChipStrip::undoButton()
+{
+    return {{1406.0f, 995.0f}, {110.0f, 70.0f}};
+}
+
+//----------------------------------------------------------------
+
 bool
 ChipStrip::press(sf::Vector2f point, const TableStyle& style)
 {
@@ -63,7 +71,8 @@ ChipStrip::press(sf::Vector2f point, const TableStyle& style)
 
 void
 ChipStrip::draw(Canvas& canvas, const TableStyle& style,
-                std::optional<sf::Vector2f> mouse) const
+                std::optional<sf::Vector2f> mouse, bool canUndo,
+                bool alarm) const
 {
     for (std::size_t i = 0; i < style.chips.size(); ++i)
     {
@@ -71,7 +80,7 @@ ChipStrip::draw(Canvas& canvas, const TableStyle& style,
         drawBankChip(canvas, style, chipCenter(i), 2.0f * radius, i, lit);
     }
 
-    canvas.box(amountBox, Gradient{sf::Color::Black}, 10.0f);
+    canvas.box(amountBox, alarm ? style.rollHot : Gradient{sf::Color::Black}, 10.0f);
     canvas.frame(amountBox, style.gold, 3.0f, 10.0f);
     const sf::Vector2f middle = amountBox.getCenter();
     if (amount_ > 0)
@@ -86,12 +95,16 @@ ChipStrip::draw(Canvas& canvas, const TableStyle& style,
                     {Face::Text, 24.0f, style.gold});
     }
 
-    const sf::FloatRect clear = clearButton();
-    const bool lit = mouse && clear.contains(*mouse);
-    canvas.box(clear, lit ? style.hot : style.feltTitle, 10.0f);
-    canvas.frame(clear, style.gold, 2.0f, 10.0f);
-    canvas.text("Clear", clear.getCenter() + sf::Vector2f{0.0f, 8.0f},
-                {Face::TextBold, 24.0f, style.white});
+    auto button = [&](const sf::FloatRect& area, const std::string& words, bool on)
+    {
+        const bool lit = on && mouse && area.contains(*mouse);
+        canvas.box(area, lit ? style.hot : style.feltTitle, 10.0f);
+        canvas.frame(area, on ? style.gold : style.off, 2.0f, 10.0f);
+        canvas.text(words, area.getCenter() + sf::Vector2f{0.0f, 8.0f},
+                    {Face::TextBold, 24.0f, on ? style.white : style.off});
+    };
+    button(clearButton(), "Clear", true);
+    button(undoButton(),  "Undo",  canUndo);
 }
 
 //----------------------------------------------------------------

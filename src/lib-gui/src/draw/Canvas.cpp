@@ -5,6 +5,8 @@
 //----------------------------------------------------------------
 
 #include <gui/draw/Canvas.h>
+#include <SFML/Graphics/BlendMode.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Glyph.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
@@ -153,6 +155,18 @@ void
 Canvas::box(const sf::FloatRect& area, const Glow& color, float corner)
 {
     fill(area, corner, [&](sf::Vector2f p) { return color.at(p); }, 12);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::tint(const sf::FloatRect& area, sf::Color color)
+{
+    sf::RectangleShape shape(area.size);
+    shape.setPosition(area.position);
+    shape.setFillColor(color);
+    target_.draw(shape, sf::BlendMode(sf::BlendMode::Factor::OneMinusDstColor,
+                                      sf::BlendMode::Factor::One));
 }
 
 //----------------------------------------------------------------

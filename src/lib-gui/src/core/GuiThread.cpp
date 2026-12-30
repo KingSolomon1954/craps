@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/core/GuiThread.h>
+#include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
@@ -17,6 +18,7 @@
 #include <controller/core/GameEvents.h>
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
+#include <controller/core/UndoManager.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <SFML/Graphics.hpp>
@@ -64,6 +66,8 @@ GuiThread::start()
             copy.offers = copyOffers(*Gbl::pTable, user,
                                      prefs->lastFill().getLastFills());
         }
+        copy.userId     = user;
+        copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
         return copy;
     });
@@ -142,11 +146,10 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             }
-            // Until there is a roll button
             else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
                      key != nullptr && key->code == sf::Keyboard::Key::R)
             {
-                Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
+                sendRequest({TableAction::What::Roll}, shown.userId);
             }
             else if (const auto* moved = event->getIf<sf::Event::MouseMoved>())
             {
@@ -159,7 +162,9 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
                      click != nullptr && click->button == sf::Mouse::Button::Left)
             {
-                betMaker.press(place(click->position));
+                const TableAction action = betMaker.press(shown, place(click->position));
+                if (action.what == TableAction::What::Bet) countOrder(shown, action.bet);
+                sendRequest(action, shown.userId);
             }
         }
         if (std::optional<ShownTable> newer = watcher_.take())
@@ -168,6 +173,8 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             shown = std::move(*newer);
             backdrop.expire();
         }
+        // After the table, because a roll takes the notice away
+        if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
         window.clear(table.style().background);
         backdrop.draw(window, [&](sf::RenderTarget& target)
         {

@@ -8,6 +8,7 @@
 #include <gui/table/TableLayout.h>
 #include <gui/table/Words.h>
 #include <algorithm>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -15,7 +16,7 @@ using namespace Gui;
 
 namespace {
 
-constexpr float widest  = 520.0f;  ///< Longer lines are folded
+constexpr float widest  = 480.0f;  ///< Longer lines are folded
 constexpr float margin  = 16.0f;
 constexpr float spacing = 27.0f;
 constexpr float away    = 26.0f;   ///< From the mouse
@@ -32,25 +33,18 @@ void
 addFolded(std::vector<Line>& lines, const Canvas& canvas,
           const std::string& words, const TextLook& look)
 {
-    std::string line;
-    std::size_t at = 0;
-    while (at < words.size())
+    const auto width = [&](const std::string& word)
     {
-        const std::size_t space = std::min(words.find(' ', at), words.size());
-        const std::string word  = words.substr(at, space - at);
-        const std::string longer = line.empty() ? word : line + " " + word;
-        if (!line.empty() && canvas.textWidth(longer, look) > widest)
+        return canvas.textWidth(word, look);
+    };
+    std::istringstream parts(words);
+    for (std::string part; std::getline(parts, part); )
+    {
+        for (const std::string& line : foldEvenly(part, widest, width))
         {
             lines.push_back({line, look});
-            line = word;
         }
-        else
-        {
-            line = longer;
-        }
-        at = space + 1;
     }
-    if (!line.empty()) lines.push_back({line, look});
 }
 
 //----------------------------------------------------------------
@@ -114,7 +108,7 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
     {
         addFolded(lines, canvas, offerPays(offer, table), plain(style));
         addFolded(lines, canvas, offerWins(offer), plain(style));
-        addFolded(lines, canvas, offerLimits(offer), plain(style));
+        lines.push_back({offerLimits(offer), plain(style)});
     }
     if (const auto& user = table.seats[ShownTable::userSeat])
     {
@@ -126,8 +120,10 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
                               Align::Left}});
         }
     }
+    const bool fine = plan.click == BetPlan::Click::Bets ||
+                      plan.click == BetPlan::Click::NeedsChips;
     addFolded(lines, canvas, plan.words,
-              {Face::TextBold, 18.0f, plan.ok ? style.gold : style.lose,
+              {Face::TextBold, 18.0f, fine ? style.gold : style.lose,
                Align::Left});
     drawLines(canvas, style, lines, mouse);
 }

@@ -20,6 +20,10 @@ namespace Gui {
 void drawBets(Canvas& canvas, const TableStyle& style, const TableLayout& layout,
               const ShownTable& table);
 
+/// The same for one location
+void drawBetsAt(Canvas& canvas, const TableStyle& style, const TableSpot& spot,
+                const ShownTable& table);
+
 /// The bet whose chip, or odds, is under a point
 struct ChipAt
 {

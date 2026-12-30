@@ -7,11 +7,15 @@
 #pragma once
 
 #include <gui/draw/Canvas.h>
+#include <gui/model/Notice.h>
 #include <gui/model/ShownTable.h>
+#include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
 #include <gui/table/TableLayout.h>
+#include <SFML/System/Clock.hpp>
+#include <SFML/System/Time.hpp>
 #include <optional>
 
 namespace Gui {
@@ -27,7 +31,8 @@ public:
     /// @name Modifiers
     /// @{
     void moveMouse(std::optional<sf::Vector2f> point) { mouse_ = point; }
-    void press(sf::Vector2f point);
+    TableAction press(const ShownTable& table, sf::Vector2f point);
+    void tell(const Notice& notice);
     void tableChanged(const ShownTable& before, const ShownTable& now);
     /// @}
 
@@ -35,6 +40,7 @@ public:
     /// @{
     Gen::Money chips() const { return strip_.amount(); }
     const ShownOffer* offerAt(const ShownTable& table, sf::Vector2f point) const;
+    const std::optional<Notice>& notice() const { return notice_; }
     BetPlan plan(const ShownTable& table, const ShownOffer& offer) const;
     void draw(Canvas& canvas, const ShownTable& table) const;
     /// @}
@@ -44,6 +50,13 @@ private:
     TableLayout layout_;
     ChipStrip   strip_;
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
+    std::optional<Notice> notice_;
+    sf::Clock             told_;         ///< Since the notice came
+
+    bool                  alarm_ = false; ///< The amount was wrong
+
+    bool flashing() const;
+    void drawNotice(Canvas& canvas) const;
 };
 
 /*-----------------------------------------------------------*//**
@@ -52,10 +65,16 @@ private:
 
 @brief The user's side of betting: the chips picked, and what the mouse is on.
 
+@li press() takes a click and gives what the user asked for with it. Asking
+    the Controller is left to the caller.
+@li tell() shows a notice above the strip, such as why a bet was refused. It
+    goes away after a few seconds, or with the next click or roll.
 @li It is drawn over the table for every frame, so moving the mouse does
     not draw the table again.
-@li A location lights up when a click on it would make a bet. The tip says
-    what the click would do, or why it would do nothing.
+@li A location lights up when a bet there is allowed now, and for no other
+    reason. The tip says what a click would do.
+@li A click that cannot bet gives a notice that says why. When the chips are
+    the reason, the amount in the strip flashes.
 @li On another player's chip the tip says whose it is instead. A click still
     bets on the location.
 @li The chips are cleared after each roll, and at another table, so that

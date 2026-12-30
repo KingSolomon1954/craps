@@ -83,3 +83,20 @@ TEST_CASE("Words:the tip of a location")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Words:a long text becomes lines of about the same length")
+{
+    using Lines = std::vector<std::string>;
+    const auto width = [](const std::string& word)
+    {
+        return static_cast<float>(word.size());
+    };
+    CHECK(Gui::foldEvenly("", 20.0f, width).empty());
+    CHECK(Gui::foldEvenly("one two", 20.0f, width) == Lines{"one two"});
+    CHECK(Gui::foldEvenly("aaa bbb ccc ddd", 12.0f, width) ==
+          Lines{"aaa bbb", "ccc ddd"});              // Not "aaa bbb ccc"
+    CHECK(Gui::foldEvenly("a verylongword b", 6.0f, width) ==
+          Lines{"a", "verylongword", "b"});
+}
+
+//----------------------------------------------------------------

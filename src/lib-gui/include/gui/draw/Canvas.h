@@ -46,6 +46,7 @@ public:
     /// @{
     void box  (const sf::FloatRect& area, const Gradient& fill, float corner = 0.0f);
     void box  (const sf::FloatRect& area, const Glow& fill, float corner = 0.0f);
+    void tint (const sf::FloatRect& area, sf::Color color);
     void frame(const sf::FloatRect& area, const Gradient& color, float width,
                float corner = 0.0f);
     void disc (sf::Vector2f center, float radius, const Gradient& fill);
@@ -92,6 +93,8 @@ The target's view turns design units into pixels. The scale is pixels per
 design unit. Letters are made at their size in pixels, so they are sharp
 at every size of the window.
 
+@li tint() adds a color to what is dark and hardly changes what is light, so
+    light lettering stays as it was on a background of another color.
 @li frame() and ring() draw a line of the given width, centered on the edge.
 @li dashes() is a ring with gaps as long as its pieces.
 @li text() takes UTF-8 and the point on the baseline that align refers to.

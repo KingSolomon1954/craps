@@ -65,7 +65,7 @@ Rolling and the Countdown
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
 * The roll number counts the rolls of the session, as on the console.
-* Until there is a roll button the R key rolls the dice.
+* The R key rolls the dice too.
 * With no point the point area says COME OUT, and the marker is turned to OFF
   and rests in the empty box to the left of the numbers.
 
@@ -224,8 +224,9 @@ Betting with the Mouse
 
 #. The user clicks chips in the bottom strip to form an amount. Clear sets it
    back to nothing, and so does every roll.
-#. When the mouse is over a location where a click would make a bet, the
-   location lights up. Otherwise it does not, and the tip says why.
+#. When the mouse is over a location where a bet is allowed now, the location
+   lights up in purple. That is all it means. Whether the chips suit the bet is
+   in the tip.
 #. A click sends the same request the console sends. When the engine accepts
    the bet, the user's hands carry the chips there. If it refuses, a message
    says why and nothing moves.
@@ -240,9 +241,12 @@ What a click does:
      - A click
    * - Some chips
      - Adds them to the bet. The console sets a bet to the amount instead.
-   * - Nothing, and the bet has a last fill
-     - Sets the bet to its last fill, so a second click cannot double it.
-   * - Nothing, and no last fill
+   * - Nothing, no bet there, and a last fill
+     - Bets the last fill.
+   * - Nothing, and a bet is there
+     - Does nothing, so a second click cannot double it. The tip says to pick
+       chips to change the bet. The last fill no longer matters.
+   * - Nothing, and neither
      - Does nothing. The tip says to pick chips.
 
 So each round starts with the last fills, and picking chips is the exception.
@@ -260,6 +264,18 @@ click does, with where the amount comes from: *Click to bet $10 (last fill)* or
 Other players are not in it. With the mouse on another player's chip, a small
 tip says whose it is and how much instead. The location stays lit, and a click
 there still bets for the user. The title of the progressive strip has a tip too.
+
+A click that cannot bet shows the reason in a notice above the strip. When the
+reason is the amount, too small, too large, not a multiple or no chips, the
+amount in the strip flashes red as well. There is no dialog to close.
+
+The bet appears when the engine has accepted it. If it refuses, a notice above
+the strip says why. The notice goes away after a few seconds, or with the next
+click or roll. Two quick clicks add twice: the first is counted as done until the
+next copy of the table arrives.
+
+Undo takes back the last change since the roll, and the notice says what that
+was. It is dimmed when there is nothing to undo.
 
 A click with the right button will open a menu for the bet: take it or its odds
 down, bet the last fill, type an amount, AutoOdds, QuickBets, and turn the bet

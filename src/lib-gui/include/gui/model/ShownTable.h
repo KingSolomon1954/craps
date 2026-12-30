@@ -84,6 +84,7 @@ struct ShownOffer
     Gen::Money  current  = 0;     ///< Already bet, or already on the odds
     Gen::Money  lastFill = 0;     ///< 0 when there is none
     ShownPays   pays;             ///< Nothing when it depends on the roll
+    unsigned    betId    = 0;     ///< Of the user's bet there, 0 if none
 };
 
 struct ShownTable
@@ -94,6 +95,7 @@ struct ShownTable
     using Pays = ShownPays;
 
     std::string name;
+    std::string userId;
     unsigned    minBet  = 0;
     unsigned    maxBet  = 0;
     unsigned    maxOdds = 0;
@@ -106,11 +108,12 @@ struct ShownTable
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
     std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
+    bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat and offers need more than the table, and are left to the caller.
+/// rollFormat, offers and canUndo need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

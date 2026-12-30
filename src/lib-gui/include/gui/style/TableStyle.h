@@ -33,8 +33,11 @@ struct TableStyle
     Gradient  lose;
     Gradient  point;       ///< A point being made, and the come out
     Gradient  openSeat;
+    Gradient  off;         ///< A button that does nothing now
     Gradient  hot;         ///< A button under the mouse
-    Gradient  glint;       ///< Over a location that takes a bet, see through
+    Gradient  roll;        ///< The button that rolls the dice
+    Gradient  rollHot;     ///< The same, under the mouse
+    sf::Color glint;       ///< Added to the blue of a location that takes a bet: purple
     std::array<Gradient, 6> seats;  ///< Each seat's own color
 
     std::array<ChipStyle, 4> chips; ///< From the smallest value up

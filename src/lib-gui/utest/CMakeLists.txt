@@ -12,6 +12,7 @@ add_executable(gui-ut
     GradientTest.cpp
     GuiViewTest.cpp
     OffersTest.cpp
+    RequestsTest.cpp
     ScreenFitTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp

@@ -158,8 +158,9 @@ main(int argc, char* argv[])
             maker.moveMouse(sf::Vector2f{std::stof(argv[5]), std::stof(argv[6])});
             for (int i = std::stoi(argv[7]); i > 0; --i)
             {
-                maker.press(Gui::ChipStrip::chipCenter(1));
+                (void) maker.press({}, Gui::ChipStrip::chipCenter(1));
             }
+            maker.tell({"Took down your $10 Place 6 bet"});
         }
         const Gui::ScreenFit fit(Gui::TableLayout::screen, picture.getSize());
         picture.setView(fit.view);

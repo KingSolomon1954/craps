@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gui/model/Notice.h>
 #include <gui/model/ShownTable.h>
 #include <functional>
 #include <memory>
@@ -31,6 +32,7 @@ public:
     /// @name Modifiers
     /// @{
     std::optional<ShownTable> take();
+    std::optional<Notice>     takeNotice();
     /// @}
 
 private:
@@ -49,6 +51,9 @@ private:
     its events are delivered, so a copy is never half of a change.
 @li take() gives the newest copy to the GUI thread, once. Older copies that
     were not taken are skipped.
+@li takeNotice() gives, once, what the Controller answered last: why it
+    refused, or what an undo did. Every answer also makes a copy, so what was
+    counted on beforehand is put right after a refusal.
 @li When stop() returns, copy is not running and is never called again. The
     event manager cannot forget a subscriber, so the handlers share the
     inbox and find it closed.

@@ -13,6 +13,15 @@ void
 Gui::drawBets(Canvas& canvas, const TableStyle& style, const TableLayout& layout,
               const ShownTable& table)
 {
+    for (const TableSpot& spot : layout.spots()) drawBetsAt(canvas, style, spot, table);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawBetsAt(Canvas& canvas, const TableStyle& style, const TableSpot& spot,
+                const ShownTable& table)
+{
     for (std::size_t seat = 0; seat < TableLayout::numSeats; ++seat)
     {
         if (!table.seats[seat]) continue;
@@ -24,15 +33,14 @@ Gui::drawBets(Canvas& canvas, const TableStyle& style, const TableLayout& layout
         };
         for (const ShownBet& bet : table.seats[seat]->bets)
         {
-            const TableSpot* spot = layout.find(bet.name, bet.number);
-            if (!spot) continue;
+            if (bet.name != spot.bet || bet.number != spot.number) continue;
             if (bet.odds == 0)
             {
-                chip(TableLayout::chipCenter(*spot, seat), bet.amount);
+                chip(TableLayout::chipCenter(spot, seat), bet.amount);
                 continue;
             }
-            chip(TableLayout::oddsCenter(*spot, seat), bet.odds);
-            chip(TableLayout::betCenter (*spot, seat), bet.amount);
+            chip(TableLayout::oddsCenter(spot, seat), bet.odds);
+            chip(TableLayout::betCenter (spot, seat), bet.amount);
         }
     }
 }

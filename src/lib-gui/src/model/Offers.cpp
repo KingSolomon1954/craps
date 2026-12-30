@@ -123,6 +123,7 @@ Maker::offer(BetName name, unsigned number) const
     shown.maximum  = limits.maximum;
     shown.multiple = std::max<Gen::Money>(limits.increment, 1);
     shown.current  = !bet ? 0 : shown.odds ? bet->oddsAmount() : bet->contractAmount();
+    shown.betId    = bet ? bet->betId() : 0;
     shown.pays     = paysOf(name, shown.point, shown.odds);
     shown.lastFill = lastFill(name, shown.point, shown.odds);
 

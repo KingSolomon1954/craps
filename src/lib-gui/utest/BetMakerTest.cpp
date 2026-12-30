@@ -6,6 +6,7 @@
 
 #include <gui/table/BetMaker.h>
 #include <gui/table/Bets.h>
+#include <gui/table/RollButton.h>
 #include <doctest/doctest.h>
 
 using Gui::BetMaker;
@@ -17,18 +18,19 @@ using Gui::ShownTable;
 TEST_CASE("BetMaker:chips make an amount, until Clear or a roll")
 {
     BetMaker maker(Gui::TableStyle::royalBlue());
+    const ShownTable table;
     CHECK(maker.chips() == 0);
-    maker.press(ChipStrip::chipCenter(1));
-    maker.press(ChipStrip::chipCenter(1));
-    maker.press(ChipStrip::chipCenter(2));
+    (void) maker.press(table, ChipStrip::chipCenter(1));
+    (void) maker.press(table, ChipStrip::chipCenter(1));
+    (void) maker.press(table, ChipStrip::chipCenter(2));
     CHECK(maker.chips() == 35);
-    maker.press({960.0f, 400.0f});              // The felt
+    (void) maker.press(table, {960.0f, 400.0f});              // The felt
     CHECK(maker.chips() == 35);
-    maker.press(ChipStrip::clearButton().getCenter());
+    (void) maker.press(table, ChipStrip::clearButton().getCenter());
     CHECK(maker.chips() == 0);
 
     ShownTable before, now;
-    maker.press(ChipStrip::chipCenter(3));
+    (void) maker.press(table, ChipStrip::chipCenter(3));
     now.point = 6;                               // Not a roll
     maker.tableChanged(before, now);
     CHECK(maker.chips() == 100);
@@ -36,7 +38,7 @@ TEST_CASE("BetMaker:chips make an amount, until Clear or a roll")
     maker.tableChanged(before, now);
     CHECK(maker.chips() == 0);
 
-    for (int i = 0; i < 10'001; ++i) maker.press(ChipStrip::chipCenter(3));
+    for (int i = 0; i < 10'001; ++i) (void) maker.press(table, ChipStrip::chipCenter(3));
     CHECK(maker.chips() == ChipStrip::most);
 }
 
@@ -58,10 +60,10 @@ TEST_CASE("BetMaker:finds what is under the mouse, and plans with the balance")
     CHECK(maker.offerAt(table, dont) == nullptr);          // No offer for it
     CHECK(maker.offerAt(table, {5.0f, 5.0f}) == nullptr);  // Not on the felt
 
-    maker.press(ChipStrip::chipCenter(2));
+    (void) maker.press(table, ChipStrip::chipCenter(2));
     CHECK(maker.plan(table, *offer).total == 25);
-    maker.press(ChipStrip::chipCenter(2));
-    CHECK_FALSE(maker.plan(table, *offer).ok);             // More than $40
+    (void) maker.press(table, ChipStrip::chipCenter(2));
+    CHECK(maker.plan(table, *offer).click == Gui::BetPlan::Click::WrongAmount);             // More than $40
 }
 
 //----------------------------------------------------------------
@@ -92,6 +94,83 @@ TEST_CASE("Bets:finds the chip under the mouse")
     CHECK_FALSE(Gui::chipAt(layout, table, layout.chipCenter(line, 2)));  // No player
     CHECK_FALSE(Gui::chipAt(layout, table, line.area.position + edge));   // Felt
     CHECK_FALSE(Gui::chipAt(layout, table, {5.0f, 5.0f}));
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetMaker:a click asks for a bet, an undo or a roll")
+{
+    using What = Gui::TableAction::What;
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable table;
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy", .balance = 100};
+    table.offers = {{.name = BetName::Come, .number = 6, .odds = true, .minimum = 5,
+                     .maximum = 50, .multiple = 5, .lastFill = 30, .betId = 7},
+                    {.name = BetName::Field, .whyNot = "Betting is closed.",
+                     .minimum = 5, .maximum = 50, .lastFill = 5}};
+
+    const Gui::TableLayout layout;
+    const sf::Vector2f come  = layout.find(BetName::Come, 6)->area.getCenter();
+    const sf::Vector2f field = layout.find(BetName::Field)->area.getCenter();
+
+    const Gui::TableAction fill = maker.press(table, come);
+    REQUIRE(fill.what == What::Bet);
+    CHECK(fill.bet.name   == BetName::Come);
+    CHECK(fill.bet.number == 6);
+    CHECK(fill.bet.odds);
+    CHECK(fill.bet.betId  == 7);
+    CHECK(fill.bet.total  == 30);
+
+    CHECK(maker.press(table, {5.0f, 5.0f}).what == What::Nothing);
+    CHECK_FALSE(maker.notice());
+    CHECK(maker.press(table, field).what == What::Nothing);
+
+    REQUIRE(maker.notice());                                        // And says why
+    CHECK(maker.notice()->words == "Betting is closed.");
+
+    CHECK(maker.press(table, ChipStrip::chipCenter(0)).what == What::Nothing);
+    CHECK_FALSE(maker.notice());
+    CHECK(maker.press(table, come).what == What::Nothing);          // $1 of $5
+    REQUIRE(maker.notice());
+    CHECK(maker.notice()->words == "$1 is under the minimum.");
+    CHECK_FALSE(maker.notice()->good);
+    (void) maker.press(table, ChipStrip::clearButton().getCenter());
+
+    // A second click before the table is copied again adds to the first
+    CHECK(maker.press(table, ChipStrip::chipCenter(1)).what == What::Nothing);
+    for (Gen::Money total : {5u, 10u})
+    {
+        const Gui::TableAction add = maker.press(table, come);
+        CHECK(add.bet.total == total);
+        Gui::countOrder(table, add.bet);
+        CHECK(table.seats[ShownTable::userSeat]->balance == 100 - total);
+    }
+    CHECK(maker.chips() == 5);                                      // They stay
+
+    const sf::Vector2f undo = ChipStrip::undoButton().getCenter();
+    CHECK(maker.press(table, undo).what == What::Nothing);
+    table.canUndo = true;
+    CHECK(maker.press(table, undo).what == What::Undo);
+    CHECK(maker.press(table, Gui::rollButton().getCenter()).what == What::Roll);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetMaker:a notice stays until the next click or roll")
+{
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable before, now;
+    maker.tell({"No", false});
+    maker.tableChanged(before, now);
+    REQUIRE(maker.notice());
+    CHECK(maker.notice()->words == "No");
+    now.rolls = 1;
+    maker.tableChanged(before, now);
+    CHECK_FALSE(maker.notice());
+
+    maker.tell({"Done"});
+    (void) maker.press(now, {5.0f, 5.0f});
+    CHECK_FALSE(maker.notice());
 }
 
 //----------------------------------------------------------------

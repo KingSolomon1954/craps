@@ -7,7 +7,9 @@
 #pragma once
 
 #include <gui/model/ShownTable.h>
+#include <functional>
 #include <string>
+#include <vector>
 
 namespace Gui {
 
@@ -22,10 +24,15 @@ std::string betWords(const ShownBet& bet);        ///< "$10, odds $25"
 
 /// The bet at a location, for the tip
 std::string offerName  (const ShownOffer& offer);  ///< "Come 6 odds"
-std::string offerPays  (const ShownOffer& offer, const ShownTable& table);
+std::string offerPays  (const ShownOffer& offer, const ShownTable& table);  ///< Can be two lines
 std::string offerWins  (const ShownOffer& offer);
 std::string offerLimits(const ShownOffer& offer);
 bool        paysMore(const ShownTable::Pays& pays);  ///< More than even money
+
+/// Breaks a text into as few lines as the widest allows, of about the same
+/// length. The function gives the width of a word.
+std::vector<std::string> foldEvenly(const std::string& text, float widest,
+                                    const std::function<float(const std::string&)>& width);
 
 } // namespace Gui
 

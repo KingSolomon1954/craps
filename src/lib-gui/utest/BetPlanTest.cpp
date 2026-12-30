@@ -7,6 +7,7 @@
 #include <gui/table/BetPlan.h>
 #include <doctest/doctest.h>
 
+using Click = Gui::BetPlan::Click;
 using Gui::planBet;
 using Gui::ShownOffer;
 
@@ -16,9 +17,10 @@ TEST_CASE("BetPlan:chips add and the last fill replaces")
 {
     ShownOffer offer{.name = BetName::Place, .number = 6, .minimum = 12,
                      .maximum = 60, .multiple = 6};
-    CHECK_FALSE(planBet(offer, 0, 1000).ok);          // Neither chips nor a fill
+    CHECK(planBet(offer, 0, 1000).click == Click::NeedsChips);  // No fill either
+    CHECK(planBet(offer, 0, 1000).words == "Pick chips below to bet");
 
-    CHECK(planBet(offer, 12, 1000).ok);
+    CHECK(planBet(offer, 12, 1000).click == Click::Bets);
     CHECK(planBet(offer, 12, 1000).total == 12);
     CHECK(planBet(offer, 12, 1000).words == "Click to bet $12 (chip bar)");
 
@@ -30,13 +32,10 @@ TEST_CASE("BetPlan:chips add and the last fill replaces")
     offer.current = 12;
     CHECK(planBet(offer, 6, 1000).total == 18);
     CHECK(planBet(offer, 6, 1000).words == "Click to add $6 (chip bar), making the bet $18");
-    CHECK(planBet(offer, 0, 1000).words == "Click to change the bet to $30 (last fill)");
-    CHECK(planBet(offer, 0, 1000).total == 30);       // Not 42
 
-    offer.current = 30;
-    CHECK_FALSE(planBet(offer, 0, 1000).ok);          // Already there
-    offer.current = 42;
-    CHECK(planBet(offer, 0, 0).total == 30);          // Less costs nothing
+    // The last fill does not matter once there is a bet
+    CHECK(planBet(offer, 0, 1000).click == Click::NeedsChips);
+    CHECK(planBet(offer, 0, 1000).words == "Pick chips below to change");
 }
 
 //----------------------------------------------------------------
@@ -50,16 +49,18 @@ TEST_CASE("BetPlan:says why a click does nothing")
     CHECK(planBet(offer, 25, 20).words   == "Your balance is only $20.");
     CHECK(planBet(offer, 25, 25).words   == "Click to add $25 (chip bar), making the odds $50");
 
-    offer.lastFill = 100;
-    CHECK(planBet(offer, 0, 1000).words  == "Last fill $100 is over the maximum.");
+    CHECK(planBet(offer, 7, 1000).click  == Click::WrongAmount);
 
-    offer.current = 0;
+    offer.lastFill = 100;
+    offer.current  = 0;
+    CHECK(planBet(offer, 0, 1000).words  == "Last fill $100 is over the maximum.");
+    CHECK(planBet(offer, 0, 1000).click  == Click::WrongAmount);
     CHECK(planBet(offer, 25, 1000).words == "Click to bet $25 odds (chip bar)");
     offer.minimum = 10;
     CHECK(planBet(offer, 5, 1000).words  == "$5 is under the minimum.");
 
     offer.whyNot = "Betting is closed.";
-    CHECK_FALSE(planBet(offer, 10, 1000).ok);
+    CHECK(planBet(offer, 10, 1000).click == Click::NotAllowed);
     CHECK(planBet(offer, 10, 1000).words == "Betting is closed.");
 }
 
