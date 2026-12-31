@@ -48,6 +48,7 @@ public:
     bool menuOpen() const { return menu_.isOpen() || entry_.isOpen(); }
     bool isTyping() const { return entry_.isTyping(); }
     const FloatingWindow& progressiveWindow() const { return progressive_; }
+    bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
     Gen::Money chips() const { return strip_.amount(); }
     const ShownOffer* offerAt(const ShownTable& table, sf::Vector2f point) const;
@@ -70,7 +71,10 @@ private:
     bool                  alarm_ = false; ///< The amount was wrong
     bool                  tips_  = true;  ///< For the places to bet
 
+    bool payouts_ = false;                ///< The window is on that page
+
     bool flashing() const;
+    void drawProgressive(Canvas& canvas, const ShownTable& table) const;
     TableAction click(const ShownTable& table, sf::Vector2f point);
     std::optional<BetPlace> litPlace(const ShownTable& table) const;
     TableAction chosen(const ShownTable& table, const ShownOffer* offer,
@@ -109,6 +113,8 @@ private:
     window of the progressive bets. It is over the table and takes the clicks
     there. Play goes on while it is open. The first box of a bet in it works like
     a location of the felt, and the right button works on all of its boxes.
+@li The button in that window, and the p key, change to the page of the payouts
+    and back. It takes no bets. Escape goes back too, and then closes.
 @li The check box in the corner of the rail turns the tips of the betting
     places off. The place still lights up, a click still says why it cannot
     bet, and the tips of chips, seats and the roll history stay.

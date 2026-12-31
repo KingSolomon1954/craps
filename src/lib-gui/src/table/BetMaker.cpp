@@ -9,6 +9,7 @@
 #include <gui/table/BetTip.h>
 #include <gui/table/ProgressiveBoard.h>
 #include <gui/table/ProgressiveLayout.h>
+#include <gui/table/ProgressivePayouts.h>
 #include <gui/table/RollButton.h>
 #include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
@@ -42,12 +43,16 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     }
     if (progressive_.press(point))
     {
-        const bool used = !progressive_.isOpen() || progressive_.isMoving();
+        if (!progressive_.isOpen()) payouts_ = false;
+        const bool pages = payoutsButton().contains(progressive_.inside(point));
+        if (pages && progressive_.isOpen()) payouts_ = !payouts_;
+        const bool used = pages || !progressive_.isOpen() || progressive_.isMoving();
         return used ? TableAction{} : click(table, point);
     }
     if (TableLayout::progressiveTitle.contains(point))
     {
         progressive_.toggle();
+        payouts_ = false;
         return {};
     }
     if (strip_.press(point, style_))    return {};
@@ -93,6 +98,7 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
     menu_.close();
     if (progressive_.covers(point))
     {
+        if (payouts_) return;
         const ProgressiveLayout layout(table);
         const auto box = layout.boxAt(progressive_.inside(point));
         const ShownOffer* bet = box ? findOffer(table, box->row->place()) : nullptr;
@@ -114,8 +120,13 @@ BetMaker::key(const ShownTable& table, char key)
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.key(table, key));
     }
-    if (key == 'v')                   progressive_.toggle();
-    else if (key == MenuItem::escape) progressive_.close();
+    if (key == 'p' && progressive_.isOpen()) payouts_ = !payouts_;
+    else if (key == 'v' || key == MenuItem::escape)
+    {
+        if (key == 'v')     progressive_.toggle();
+        else if (!payouts_) progressive_.close();
+        payouts_ = false;
+    }
     return {key == 'r' ? TableAction::What::Roll : TableAction::What::Nothing};
 }
 
@@ -171,6 +182,7 @@ BetMaker::offerAt(const ShownTable& table, sf::Vector2f point) const
 {
     if (progressive_.covers(point))
     {
+        if (payouts_) return nullptr;
         const ProgressiveLayout layout(table);
         const auto box = layout.boxAt(progressive_.inside(point));
         return box && box->count == 0 ? findOffer(table, box->row->place()) : nullptr;
@@ -206,7 +218,7 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
     drawTable(canvas, table);
     progressive_.draw(canvas, style_, mouse_, [&](Canvas& inside)
     {
-        drawProgressiveBoard(inside, style_, table, litPlace(table));
+        drawProgressive(inside, table);
     });
     if (menuOpen())
     {
@@ -215,6 +227,17 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
     }
     drawNotice(canvas);
     if (!menuOpen() && !progressive_.isMoving()) drawTips(canvas, table);
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::drawProgressive(Canvas& canvas, const ShownTable& table) const
+{
+    if (payouts_) drawPayouts(canvas, style_, table);
+    else          drawProgressiveBoard(canvas, style_, table, litPlace(table));
+    drawPayoutsButton(canvas, style_, payouts_, mouse_ && !menuOpen() &&
+                      payoutsButton().contains(progressive_.inside(*mouse_)));
 }
 
 //----------------------------------------------------------------
@@ -292,6 +315,7 @@ BetMaker::drawTips(Canvas& canvas, const ShownTable& table) const
     const sf::Vector2f mouse = *mouse_;
     if (progressive_.covers(mouse))
     {
+        if (payouts_) return;
         const ProgressiveLayout layout(table);
         const sf::Vector2f      at = progressive_.inside(mouse);
         if (const auto marker = layout.markerAt(at))

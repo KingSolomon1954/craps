@@ -174,7 +174,9 @@ The window has the console's layout, with every player's bets in it:
   that counted, what it pays now, and the next count that pays more. Over an
   empty box, a tip says what the bet counts and what that count pays. The
   check box for the betting tips turns this one off.
-* *Payouts* shows what every count pays at this table.
+* *Payouts*, or the ``p`` key as in the console, changes to a page with what
+  every count pays at this table, and back again. The numbers of a bet that pay
+  the same share a line. Esc goes back too.
 
 The seats, the chips and the roll button stay in sight while the window is
 open, so the user can keep playing with it open. It does not hold a buddy's

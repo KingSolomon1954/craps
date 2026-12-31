@@ -34,6 +34,7 @@ add_library(gui STATIC
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp
     src/table/ProgressiveLayout.cpp
+    src/table/ProgressivePayouts.cpp
     src/table/RollButton.cpp
     src/table/RollHistory.cpp
     src/table/Seats.cpp

@@ -18,6 +18,7 @@ add_executable(gui-ut
     OffersTest.cpp
     RequestsTest.cpp
     ProgressiveLayoutTest.cpp
+    ProgressivePayoutsTest.cpp
     ScreenFitTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp
