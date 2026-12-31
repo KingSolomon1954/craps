@@ -39,6 +39,9 @@ std::string whyNotTotal(const ShownOffer& offer, Gen::Money total,
 
 bool canHaveOdds(BetName name);
 
+/// For the bet, or the odds, that a click at the offer's place changes
+BetOrder orderFor(const ShownOffer& offer, Gen::Money total);
+
 /// Counts an order as done until the next copy of the table arrives, so a
 /// second click right after the first adds to it.
 void countOrder(ShownTable& table, const BetOrder& order);

@@ -60,6 +60,7 @@ struct ShownLadder
     std::vector<Tier> tiers;      ///< Lowest first
     unsigned          bonus  = 0; ///< The royal bonus, 0 if it has none
     bool              offComeOut = false;  ///< Come out rolls do nothing to it
+    bool              standard   = false;  ///< Pays what it does at most tables
 };
 
 struct ShownPlayer
@@ -135,11 +136,23 @@ struct ShownBetStats
     unsigned   diceLost  = 0;
 };
 
-/// What the user can do at one location of the felt right now.
+/// Where a bet can be made: a location of the felt, or a progressive bet
+struct BetPlace
+{
+    BetName  name   = BetName::Invalid;   ///< Or a progressive bet, never both
+    unsigned number = 0;                  ///< 0 if it has none
+    Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
+
+    bool isProgressive() const { return progressive != Craps::ProgressiveKind::Invalid; }
+    bool operator==(const BetPlace&) const = default;
+};
+
+/// What the user can do at one place right now.
 struct ShownOffer
 {
     BetName     name     = BetName::Invalid;
     unsigned    number   = 0;     ///< Of the location, 0 if it has none
+    Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
     unsigned    point    = 0;     ///< The number the bet wins or loses on
     bool        odds     = false; ///< A click is for the odds, not the bet
     std::string whyNot;           ///< Empty when a bet is allowed
@@ -152,12 +165,15 @@ struct ShownOffer
     unsigned    betId    = 0;     ///< Of the user's bet there, 0 if none
     Gen::Money  betNow   = 0;     ///< The user's bet there, without the odds
     Gen::Money  oddsNow  = 0;
+    Gen::Money  returns    = 0;   ///< What the user gets back for taking it down
     bool        removable  = false;
     bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
     std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
     unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
     std::string autoOdds;         ///< "3x", "$50" or "max", empty when not set
     ShownBetStats stats;
+
+    BetPlace place() const { return {name, number, progressive}; }
 };
 
 /// A QuickBet of the user
@@ -187,12 +203,16 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
-    std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
+    std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
+
+/// Nothing when there is none for the place
+const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
+const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
 /// rollFormat, offers, quickBets and canUndo need more than the table, and are left to the caller.

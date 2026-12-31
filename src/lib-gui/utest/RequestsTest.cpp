@@ -103,6 +103,30 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(saved.spec.amount  == 12);
     CHECK_FALSE(saved.spec.isOdds);
 
+    using Craps::ProgressiveKind;
+    const Gui::BetOrder progressive{.number = 6, .betId = 9, .total = 15,
+                                    .progressive = ProgressiveKind::PlaceRun};
+    auto run = next<Ctrl::ReqMakeProgressiveBet>();
+    Gui::sendRequest({What::Bet, progressive}, "Ivy");
+    const Ctrl::ReqMakeProgressiveBet running = run.get();
+    CHECK(running.playerId == "Ivy");
+    CHECK(running.kind     == ProgressiveKind::PlaceRun);
+    CHECK(running.number   == 6);
+    CHECK(running.wager    == 15);
+
+    auto down = next<Ctrl::ReqRemoveProgressiveBet>();
+    Gui::sendRequest({What::RemoveBet, progressive}, "Ivy");
+    CHECK(down.get().progressiveId == 9);
+
+    auto quickRun = next<Ctrl::ReqEditQuickBets>();
+    action = {What::SaveQuickBet, progressive};
+    action.quickBet = {"Inside", false};
+    Gui::sendRequest(action, "Ivy");
+    const Ctrl::ReqEditQuickBets kept = quickRun.get();
+    CHECK(kept.spec.progressive == ProgressiveKind::PlaceRun);
+    CHECK(kept.spec.pivot       == 6);
+    CHECK(kept.spec.amount      == 15);
+
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");
     CHECK(undo.get().playerId == "Ivy");

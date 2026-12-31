@@ -53,9 +53,10 @@ TEST_CASE("Offers:one for every location of the felt")
     Game game;
     const Gui::TableLayout layout;
     const auto all = Gui::copyOffers(game.table, game.player->getPlayerId(), {});
-    CHECK(all.size() == layout.spots().size());
+    CHECK(all.size() == layout.spots().size() + 29);       // The progressive bets
     for (const Gui::ShownOffer& offer : all)
     {
+        if (offer.place().isProgressive()) continue;
         CAPTURE(EnumBetName::toString(offer.name));
         CHECK(layout.find(offer.name, offer.number) != nullptr);
     }
@@ -242,6 +243,64 @@ TEST_CASE("Offers:how a bet did this session")
     CHECK(eight.fee.hundredths == 0);
     CHECK(game.offer(BetName::Buy, 4).stats.fee.hundredths ==
           game.table.getTableRules().buyCommission.basisPoints);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Offers:a progressive bet, before and after its first roll")
+{
+    using Craps::ProgressiveKind;
+    Game game;
+    Ctrl::LastFill::LastFillEntry fill;
+    fill.progressive = ProgressiveKind::PlaceRun;
+    fill.pivot       = 6;
+    fill.amount      = 15;
+    game.fills.setLastFill(fill);
+    const auto offer = [&](ProgressiveKind kind, unsigned number)
+    {
+        Gui::ShownTable shown;
+        shown.offers = Gui::copyOffers(game.table, game.player->getPlayerId(),
+                                       game.fills.getLastFills());
+        const Gui::ShownOffer* found =
+            Gui::findOffer(shown, {BetName::Invalid, number, kind});
+        REQUIRE(found);
+        return *found;
+    };
+    const auto run   = [&] { return offer(ProgressiveKind::PassLineRun, 0); };
+    const auto place = [&] { return offer(ProgressiveKind::PlaceRun, 6); };
+
+    CHECK(run().whyNot.empty());
+    CHECK(run().minimum  == 5);
+    CHECK(run().maximum  == 99);
+    CHECK(run().multiple == 1);
+    CHECK(run().lastFill == 0);
+    CHECK(place().lastFill == 15);
+    CHECK(offer(ProgressiveKind::PlaceRun, 8).lastFill == 0);
+
+    REQUIRE(game.player->makeProgressiveBet(ProgressiveKind::PassLineRun, 0, 10));
+    CHECK(run().whyNot.empty());
+    CHECK(run().current == 10);
+    CHECK(run().returns == 10);
+    CHECK(run().removable);
+
+    game.table.testRollDice(2, 2);                         // The point is 4
+    CHECK(run().whyNot.contains("fixed"));
+    CHECK_FALSE(run().removable);
+    CHECK_FALSE(offer(ProgressiveKind::EdgeRatchet, 0).whyNot.empty());
+
+    REQUIRE(place().whyNot.empty());
+    REQUIRE(game.player->makeProgressiveBet(ProgressiveKind::PlaceRun, 6, 10));
+    game.table.testRollDice(1, 5);
+    CHECK(place().removable);
+    CHECK(place().returns == 12);                          // 0.29 to 1, rounded down
+
+    game.table.testRollDice(3, 4);
+    CHECK(place().betId       == 0);
+    CHECK(place().stats.won   == 1);
+    CHECK(place().stats.net   == 2);
+    CHECK(run().stats.lost    == 1);
+    CHECK(run().stats.net     == -10);
+    CHECK(run().stats.wagered == 10);
 }
 
 //----------------------------------------------------------------

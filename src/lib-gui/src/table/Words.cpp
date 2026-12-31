@@ -228,6 +228,34 @@ Gui::progressiveWords(const ShownProgressive& bet)
 
 //----------------------------------------------------------------
 //
+// One line, so that a long ladder can be folded.
+//
+std::vector<std::string>
+Gui::progressiveRules(const ShownLadder& ladder)
+{
+    std::string counts;
+    for (const ShownLadder::Tier& tier : ladder.tiers)
+    {
+        counts += (counts.empty() ? "A count of " : ", ") + std::to_string(tier.count) +
+                  " pays " + toOne(tier.pays);
+    }
+    std::vector<std::string> rules{progressiveCounts(ladder.kind), counts,
+                                   "The highest count reached pays, when the bet is over"};
+    if (ladder.bonus != 0)
+    {
+        rules.push_back("The royal bonus pays " + toOne(ladder.bonus) + " instead");
+    }
+    if (ladder.offComeOut) rules.push_back("Does not count come out rolls");
+    if (ladder.standard)   rules.push_back("House edge about 1.5%");
+    const bool point = Craps::EnumProgressiveKind::dependsOnPoint(ladder.kind);
+    rules.push_back(std::string("The wager can be changed until the first roll. The bet ") +
+                    (point ? "can be taken down on a come out roll, or once it pays"
+                           : "can be taken down at any time"));
+    return rules;
+}
+
+//----------------------------------------------------------------
+//
 // With a count of 0 only from where on it pays.
 //
 std::vector<std::string>
@@ -261,6 +289,10 @@ Gui::offerName(const ShownOffer& offer)
 {
     const std::string number = offer.number ? " " + std::to_string(offer.number) : "";
     const std::string odds   = offer.odds ? " odds" : "";
+    if (offer.place().isProgressive())
+    {
+        return progressiveName(offer.progressive, offer.number);
+    }
     switch (offer.name)
     {
         case BetName::PassLine: return "Pass Line" + odds;
@@ -343,7 +375,8 @@ std::string
 Gui::offerLimits(const ShownOffer& offer)
 {
     return "Min " + toString(offer.minimum) + "   Max " + toString(offer.maximum) +
-           (offer.multiple > 1 ? "   Multiples of " + toString(offer.multiple) : "");
+           (offer.multiple <= 1 ? "" : offer.place().isProgressive()
+                ? "   In steps of " + toString(offer.multiple) : "   Multiples of " + toString(offer.multiple));
 }
 
 //----------------------------------------------------------------
@@ -351,7 +384,8 @@ Gui::offerLimits(const ShownOffer& offer)
 std::string
 Gui::betTitle(const ShownOffer& offer)
 {
-    return offerName({.name = offer.name, .number = offer.number}) + " Stats";
+    return offerName({.name = offer.name, .number = offer.number,
+                      .progressive = offer.progressive}) + " Stats";
 }
 
 //----------------------------------------------------------------

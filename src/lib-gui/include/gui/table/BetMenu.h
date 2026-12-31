@@ -49,14 +49,14 @@ public:
 private:
     struct Place
     {
-        BetName      name;
-        unsigned     number;
+        BetPlace     bet;
         sf::Vector2f corner;
         bool         allBets = false;  ///< On the page for all bets
     };
     std::optional<Place> place_;
 
     const ShownOffer* offer(const ShownTable& table) const;
+    static Menu progressiveMenu(const ShownTable& table, const ShownOffer& offer);
     Choice choose(const ShownTable& table, const MenuItem& item);
 };
 
@@ -64,9 +64,10 @@ private:
 
 @class BetMenu
 
-@brief The menu for one location of the felt, opened with the right button.
+@brief The menu for one place to bet, opened with the right button.
 
-@li It keeps only which location it is for. The items are made from the shown
+@li A progressive bet has a shorter menu, without odds and flags.
+@li It keeps only which place it is for. The items are made from the shown
     table each time, so they are never out of date.
 @li An item closes the menu, except the one that goes to the flags of all
     bets. A grey item says why it does not apply, and the menu stays.

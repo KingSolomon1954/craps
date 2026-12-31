@@ -66,11 +66,18 @@ drawRow(Canvas& canvas, const TableStyle& style, const ProgressiveRow& row,
 //----------------------------------------------------------------
 
 void
-Gui::drawProgressiveBoard(Canvas& canvas, const TableStyle& style, const ShownTable& table)
+Gui::drawProgressiveBoard(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                          const std::optional<BetPlace>& lit)
 {
     const ProgressiveLayout layout(table);
     const auto markers = layout.markers();
     for (const ProgressiveRow& row : layout.rows()) drawRow(canvas, style, row, markers);
+    for (const ProgressiveRow& row : layout.rows())
+    {
+        if (!lit || row.place() != *lit) continue;
+        canvas.tint(row.box(0), style.glint);
+        canvas.frame(row.box(0), style.gold, 4.0f);
+    }
     for (const auto& marker : markers)
     {
         drawMarker(canvas, style, marker.seat,

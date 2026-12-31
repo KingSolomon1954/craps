@@ -86,7 +86,9 @@ copyLadders(const Craps::ProgressiveRules& rules)
             ShownLadder shown{.kind = kind, .number = number, .tiers = {},
                               .bonus = ladder.royalCenti(),
                               .offComeOut = Kinds::needsNumber(kind) &&
-                                            !rules.worksOnComeOut(kind)};
+                                            !rules.worksOnComeOut(kind),
+                              .standard = ladder ==
+                                          Craps::ProgressiveLadder::standard(kind, number)};
             for (const Craps::ProgressiveTier& tier : ladder.tiers())
             {
                 shown.tiers.push_back({tier.count, tier.centi});
@@ -98,6 +100,27 @@ copyLadders(const Craps::ProgressiveRules& rules)
 }
 
 } // namespace
+
+//----------------------------------------------------------------
+
+const ShownOffer*
+Gui::findOffer(const ShownTable& table, const BetPlace& place)
+{
+    const auto it = std::ranges::find(table.offers, place, &ShownOffer::place);
+    return it == table.offers.end() ? nullptr : &*it;
+}
+
+//----------------------------------------------------------------
+
+const ShownLadder*
+Gui::findLadder(const ShownTable& table, const BetPlace& place)
+{
+    const auto it = std::ranges::find_if(table.ladders, [&](const ShownLadder& ladder)
+    {
+        return ladder.kind == place.progressive && ladder.number == place.number;
+    });
+    return it == table.ladders.end() ? nullptr : &*it;
+}
 
 //----------------------------------------------------------------
 

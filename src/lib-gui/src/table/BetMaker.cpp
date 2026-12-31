@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/table/BetMaker.h>
+#include <gui/table/BetPlan.h>
 #include <gui/table/BetTip.h>
 #include <gui/table/ProgressiveBoard.h>
 #include <gui/table/ProgressiveLayout.h>
@@ -39,7 +40,11 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.press(table, point));
     }
-    if (progressive_.press(point))      return {};
+    if (progressive_.press(point))
+    {
+        const bool used = !progressive_.isOpen() || progressive_.isMoving();
+        return used ? TableAction{} : click(table, point);
+    }
     if (TableLayout::progressiveTitle.contains(point))
     {
         progressive_.toggle();
@@ -56,17 +61,24 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     {
         return {table.canUndo ? What::Undo : What::Nothing};
     }
+    return click(table, point);
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::click(const ShownTable& table, sf::Vector2f point)
+{
     const ShownOffer* offer = offerAt(table, point);
     if (!offer) return {};
-    const BetPlan click = plan(table, *offer);
-    if (click.click != BetPlan::Click::Bets)
+    const BetPlan does = plan(table, *offer);
+    if (does.click != BetPlan::Click::Bets)
     {
-        tell({click.words, false});
-        alarm_ = click.click != BetPlan::Click::NotAllowed;
+        tell({does.words, false});
+        alarm_ = does.click != BetPlan::Click::NotAllowed;
         return {};
     }
-    return {What::Bet, {offer->name, offer->number, offer->odds, offer->betId,
-                        click.total}};
+    return {TableAction::What::Bet, orderFor(*offer, does.total)};
 }
 
 //----------------------------------------------------------------
@@ -79,7 +91,14 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
     alarm_ = false;
     entry_.close();
     menu_.close();
-    if (progressive_.covers(point)) return;
+    if (progressive_.covers(point))
+    {
+        const ProgressiveLayout layout(table);
+        const auto box = layout.boxAt(progressive_.inside(point));
+        const ShownOffer* bet = box ? findOffer(table, box->row->place()) : nullptr;
+        if (bet) menu_.open(*bet, point);
+        return;
+    }
     if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
 
@@ -150,13 +169,15 @@ BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 const ShownOffer*
 BetMaker::offerAt(const ShownTable& table, sf::Vector2f point) const
 {
+    if (progressive_.covers(point))
+    {
+        const ProgressiveLayout layout(table);
+        const auto box = layout.boxAt(progressive_.inside(point));
+        return box && box->count == 0 ? findOffer(table, box->row->place()) : nullptr;
+    }
     const TableSpot* spot = layout_.spotAt(point);
     if (!spot) return nullptr;
-    const auto it = std::ranges::find_if(table.offers, [&](const ShownOffer& offer)
-    {
-        return offer.name == spot->bet && offer.number == spot->number;
-    });
-    return it == table.offers.end() ? nullptr : &*it;
+    return findOffer(table, {spot->bet, spot->number});
 }
 
 //----------------------------------------------------------------
@@ -185,7 +206,7 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
     drawTable(canvas, table);
     progressive_.draw(canvas, style_, mouse_, [&](Canvas& inside)
     {
-        drawProgressiveBoard(inside, style_, table);
+        drawProgressiveBoard(inside, style_, table, litPlace(table));
     });
     if (menuOpen())
     {
@@ -194,6 +215,34 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
     }
     drawNotice(canvas);
     if (!menuOpen() && !progressive_.isMoving()) drawTips(canvas, table);
+}
+
+//----------------------------------------------------------------
+//
+// The progressive bet that a click bets on now, or that the menu is about.
+//
+std::optional<BetPlace>
+BetMaker::litPlace(const ShownTable& table) const
+{
+    if (menuOpen())
+    {
+        const auto about = std::ranges::find_if(table.offers, [this](const ShownOffer& o)
+        {
+            return menu_.isAbout(o) || entry_.isAbout(o);
+        });
+        if (about != table.offers.end()) return about->place();
+        return std::nullopt;
+    }
+    if (!mouse_ || progressive_.isMoving() || !progressive_.covers(*mouse_))
+    {
+        return std::nullopt;
+    }
+    const ShownOffer* offer = offerAt(table, *mouse_);
+    if (!offer || plan(table, *offer).click == BetPlan::Click::NotAllowed)
+    {
+        return std::nullopt;
+    }
+    return offer->place();
 }
 
 //----------------------------------------------------------------
@@ -248,6 +297,10 @@ BetMaker::drawTips(Canvas& canvas, const ShownTable& table) const
         if (const auto marker = layout.markerAt(at))
         {
             drawMarkerTip(canvas, style_, table, marker->seat, *marker->bet, mouse);
+        }
+        else if (const ShownOffer* bet = offerAt(table, mouse); bet && tips_)
+        {
+            drawBetTip(canvas, style_, table, *bet, plan(table, *bet), mouse);
         }
         else if (const auto box = layout.boxAt(at); box && tips_)
         {

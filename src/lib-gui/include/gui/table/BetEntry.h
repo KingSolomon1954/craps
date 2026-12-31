@@ -48,8 +48,7 @@ private:
     enum class Page { Amount, AutoOdds, QuickBets, NewQuickBet, Stats };
     struct Place
     {
-        BetName      name;
-        unsigned     number;
+        BetPlace     bet;
         sf::Vector2f corner;
         Page         page;
     };

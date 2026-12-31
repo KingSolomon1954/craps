@@ -112,6 +112,22 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
     addFolded(lines, canvas, plan.words,
               {Face::TextBold, 18.0f, fine ? style.gold : style.lose,
                Align::Left});
+    if (const ShownLadder* ladder = findLadder(table, offer.place()))
+    {
+        for (const std::string& words : ladderWords(*ladder, 0))
+        {
+            addFolded(lines, canvas, words, plain(style));
+        }
+        lines.push_back({offerLimits(offer), plain(style)});
+        if (offer.betId != 0)
+        {
+            lines.push_back({"Your bet " + Gen::MoneyUtils::toString(offer.betNow),
+                             {Face::TextBold, 18.0f, style.seats[ShownTable::userSeat],
+                              Align::Left}});
+        }
+        drawLines(canvas, style, lines, mouse);
+        return;
+    }
     if (offer.maximum != 0)  // Not a place where no bet can be made
     {
         addFolded(lines, canvas, offerPays(offer, table), plain(style));

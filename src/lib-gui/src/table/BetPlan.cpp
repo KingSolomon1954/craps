@@ -21,13 +21,29 @@ Gui::canHaveOdds(BetName name)
 
 //----------------------------------------------------------------
 
+BetOrder
+Gui::orderFor(const ShownOffer& offer, Gen::Money total)
+{
+    return {offer.name, offer.number, offer.odds, offer.betId, total, offer.progressive};
+}
+
+//----------------------------------------------------------------
+
 std::string
 Gui::whyNotTotal(const ShownOffer& offer, Gen::Money total, Gen::Money balance,
                  const std::string& name)
 {
     if (total > offer.maximum) return name + " is over the maximum.";
     if (total < offer.minimum) return name + " is under the minimum.";
-    if (total % offer.multiple != 0)
+    if (offer.place().isProgressive())  // Counted from the minimum
+    {
+        if ((total - offer.minimum) % offer.multiple != 0)
+        {
+            return name + " is not " + toString(offer.minimum) + " plus a multiple of " +
+                   toString(offer.multiple) + ".";
+        }
+    }
+    else if (total % offer.multiple != 0)
     {
         return name + " is not a multiple of " + toString(offer.multiple) + ".";
     }
@@ -80,7 +96,7 @@ Gui::countOrder(ShownTable& table, const BetOrder& order)
 {
     const auto offer = std::ranges::find_if(table.offers, [&](const ShownOffer& o)
     {
-        return o.name == order.name && o.number == order.number;
+        return o.place() == order.place();
     });
     auto& user = table.seats[ShownTable::userSeat];
     if (offer == table.offers.end() || !user) return;

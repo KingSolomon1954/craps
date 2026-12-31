@@ -17,6 +17,16 @@ namespace {
 void
 sendBet(const BetOrder& bet, const std::string& userId)
 {
+    if (bet.place().isProgressive())
+    {
+        Ctrl::ReqMakeProgressiveBet request;
+        request.playerId = userId;
+        request.kind     = bet.progressive;
+        request.number   = bet.number;
+        request.wager    = bet.total;
+        Gen::EventManager::instance().publish(request);
+        return;
+    }
     if (bet.odds)
     {
         Ctrl::ReqOddsBet request;
@@ -35,6 +45,25 @@ sendBet(const BetOrder& bet, const std::string& userId)
 }
 
 //----------------------------------------------------------------
+
+void
+sendRemoval(const BetOrder& bet, const std::string& userId)
+{
+    if (bet.place().isProgressive())
+    {
+        Ctrl::ReqRemoveProgressiveBet request;
+        request.playerId      = userId;
+        request.progressiveId = bet.betId;
+        Gen::EventManager::instance().publish(request);
+        return;
+    }
+    Ctrl::ReqRemoveBet request;
+    request.playerId = userId;
+    request.betId    = bet.betId;
+    Gen::EventManager::instance().publish(request);
+}
+
+//----------------------------------------------------------------
 //
 // The odds are a bet of their own in a QuickBet.
 //
@@ -49,6 +78,7 @@ saveQuickBet(const BetOrder& bet, const QuickBetOrder& where, const std::string&
     request.spec.betName = bet.name;
     request.spec.pivot   = bet.number;
     request.spec.amount  = bet.total;
+    request.spec.progressive = bet.progressive;
     Gen::EventManager::instance().publish(request);
     if (where.odds == 0) return;
     request.action      = Action::AddBet;
@@ -72,13 +102,8 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             sendBet(action.bet, userId);
             return;
         case TableAction::What::RemoveBet:
-        {
-            Ctrl::ReqRemoveBet request;
-            request.playerId = userId;
-            request.betId    = action.bet.betId;
-            Gen::EventManager::instance().publish(request);
+            sendRemoval(action.bet, userId);
             return;
-        }
         case TableAction::What::SetFlags:
         {
             using Scope = Ctrl::BetFlags::Scope;

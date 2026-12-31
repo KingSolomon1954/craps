@@ -140,6 +140,7 @@ public:
         : table_(table), user_(user), fills_(fills) {}
 
     ShownOffer offer(BetName name, unsigned number) const;
+    ShownOffer offer(Craps::ProgressiveKind kind, unsigned number) const;
 
 private:
     const Craps::CrapsTable&         table_;
@@ -147,6 +148,8 @@ private:
     const Ctrl::LastFill::LastFills& fills_;
 
     Gen::Money lastFill(BetName name, unsigned pivot, bool odds) const;
+    std::string whyNot(Craps::ProgressiveKind kind, unsigned number,
+                       const Craps::ProgressiveEntry* bet) const;
 };
 
 //----------------------------------------------------------------
@@ -198,6 +201,7 @@ Maker::offer(BetName name, unsigned number) const
     {
         shown.betNow     = bet->contractAmount();
         shown.oddsNow    = bet->oddsAmount();
+        shown.returns    = shown.betNow + shown.oddsNow;
         shown.removable  = table_.isBetRemovable(bet);
         shown.takesFlags = bet->canTakeFlag();
         if (shown.takesFlags) shown.flags = flagsOf(*bet);
@@ -210,6 +214,64 @@ Maker::offer(BetName name, unsigned number) const
     {
         shown.lastFill = lastFill(name, 0, false);
     }
+    return shown;
+}
+
+//----------------------------------------------------------------
+//
+// A bet can be changed until its first roll, also when a new one could
+// not be made now.
+//
+std::string
+Maker::whyNot(Craps::ProgressiveKind kind, unsigned number,
+              const Craps::ProgressiveEntry* bet) const
+{
+    if (!table_.isBettingOpen()) return "Betting is closed.";
+    if (bet && bet->rolled)
+    {
+        return "Your bet has been rolled, so its wager is fixed until it is over.";
+    }
+    if (bet) return "";
+    const Craps::ProgressiveRules& rules = table_.getTableRules().progressive;
+    return user_.getProgressiveBets().checkPlace(kind, number, rules.wager.minimum,
+                                                 table_.getPoint(), rules);
+}
+
+//----------------------------------------------------------------
+
+ShownOffer
+Maker::offer(Craps::ProgressiveKind kind, unsigned number) const
+{
+    const Craps::ProgressiveRules& rules = table_.getTableRules().progressive;
+    const Craps::ProgressiveEntry* bet   = user_.getProgressiveBets().find(kind, number);
+    ShownOffer shown{.number = number, .progressive = kind};
+
+    shown.whyNot   = whyNot(kind, number, bet);
+    shown.minimum  = rules.wager.minimum;
+    shown.maximum  = rules.wager.maximum;
+    shown.multiple = std::max<Gen::Money>(rules.wager.increment, 1);
+    if (bet)
+    {
+        shown.current   = bet->wager;
+        shown.betId     = bet->id;
+        shown.betNow    = bet->wager;
+        shown.returns   = bet->wager + Craps::ProgressiveRules::winFor(
+                              bet->wager, bet->bet.centiNow().value_or(0));
+        shown.removable = !bet->rolled || bet->bet.canRemove(table_.getPoint());
+    }
+    const auto fill = std::ranges::find_if(fills_, [&](const auto& entry)
+    {
+        return entry.progressive == kind && entry.pivot == number;
+    });
+    if (fill != fills_.end()) shown.lastFill = fill->amount;
+
+    const Craps::BetOutcomeStats mine =
+        user_.getCurrentStats().betStats.tallyProgressive(kind, number);
+    shown.stats.won     = mine.wins.count;
+    shown.stats.lost    = mine.losses.count;
+    shown.stats.wagered = mine.wins.amountBet + mine.losses.amountBet;
+    shown.stats.net     = static_cast<int>(mine.wins.amount) -
+                          static_cast<int>(mine.losses.amount);
     return shown;
 }
 
@@ -270,6 +332,14 @@ Gui::copyOffers(const Craps::CrapsTable& table, const std::string& userId,
     for (unsigned number : {4u, 6u, 8u, 10u})
     {
         offers.push_back(maker.offer(BetName::Hardway, number));
+    }
+    for (Craps::ProgressiveKind kind : Craps::EnumProgressiveKind::enumerators)
+    {
+        for (unsigned number : {0u, 4u, 5u, 6u, 8u, 9u, 10u})
+        {
+            if (!Craps::EnumProgressiveKind::validNumber(kind, number)) continue;
+            offers.push_back(maker.offer(kind, number));
+        }
     }
     return offers;
 }

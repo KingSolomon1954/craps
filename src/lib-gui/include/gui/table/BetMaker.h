@@ -71,6 +71,8 @@ private:
     bool                  tips_  = true;  ///< For the places to bet
 
     bool flashing() const;
+    TableAction click(const ShownTable& table, sf::Vector2f point);
+    std::optional<BetPlace> litPlace(const ShownTable& table) const;
     TableAction chosen(const ShownTable& table, const ShownOffer* offer,
                        const BetMenu::Choice& choice);
     const ShownOffer* menuOffer(const ShownTable& table) const;
@@ -105,7 +107,8 @@ private:
     the reason, the amount in the strip flashes.
 @li The title of the progressive strip, and the v key, open and close the
     window of the progressive bets. It is over the table and takes the clicks
-    there. Play goes on while it is open.
+    there. Play goes on while it is open. The first box of a bet in it works like
+    a location of the felt, and the right button works on all of its boxes.
 @li The check box in the corner of the rail turns the tips of the betting
     places off. The place still lights up, a click still says why it cannot
     bet, and the tips of chips, seats and the roll history stay.

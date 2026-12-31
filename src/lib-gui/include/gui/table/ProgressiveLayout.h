@@ -24,6 +24,7 @@ struct ProgressiveRow
     bool               inGrid  = false;   ///< One number of several, below each other
     bool               first   = false;   ///< The top one there, or on its own
 
+    BetPlace      place() const { return {BetName::Invalid, ladder->number, ladder->kind}; }
     sf::FloatRect box(unsigned count) const;
     sf::Vector2f  marker(unsigned count, std::size_t seat) const;
 };

@@ -163,7 +163,13 @@ The window has the console's layout, with every player's bets in it:
   and moves along as the count goes up. A box has a fixed place for each of
   the six seats, the same as on the felt. The players are listed at the bottom,
   with the number and total of their bets.
-* The user bets as on the table: form an amount, then click the first box.
+* The user bets as on the table: form an amount, then click the first box. It
+  lights up when a bet can be made. More chips are added to the bet until its
+  first roll. After that the wager is fixed, and the tip says so.
+* The right button opens the menu on any box of a bet: *Apply Last Fill*,
+  *Enter Amount*, *Remove Bet* with how much comes back, *Save as a QuickBet*
+  and the statistics. There are no odds and no flags. When a bet has to stay,
+  *Remove Bet* says why.
 * With the mouse over a marker, a tip gives the player, the wager, the rolls
   that counted, what it pays now, and the next count that pays more. Over an
   empty box, a tip says what the bet counts and what that count pays. The
@@ -178,6 +184,10 @@ The number of boxes comes from the table's own payouts, so a table with a longer
 ladder gets more boxes, and narrower ones when they would not fit.
 ``ProgressiveLayout`` places them and ``FloatingWindow`` is the window itself,
 which knows nothing about its contents.
+
+A ``BetPlace`` is a location of the felt or a progressive bet. Both have a
+``ShownOffer``, so the plan of a click, the menu and the window to type in are
+the same code for both.
 
 Windows over the Table
 ^^^^^^^^^^^^^^^^^^^^^^

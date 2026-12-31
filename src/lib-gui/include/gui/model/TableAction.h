@@ -8,6 +8,7 @@
 
 #include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
+#include <gui/model/ShownTable.h>
 #include <gen/MoneyUtils.h>
 #include <string>
 
@@ -21,6 +22,9 @@ struct BetOrder
     bool       odds   = false;
     unsigned   betId  = 0;      ///< The bet the odds are for
     Gen::Money total  = 0;
+    Craps::ProgressiveKind progressive = Craps::ProgressiveKind::Invalid;
+
+    BetPlace place() const { return {name, number, progressive}; }
 };
 
 /// Turning bets off or on

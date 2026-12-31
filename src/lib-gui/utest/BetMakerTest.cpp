@@ -6,6 +6,7 @@
 
 #include <gui/table/BetMaker.h>
 #include <gui/table/Bets.h>
+#include <gui/table/ProgressiveLayout.h>
 #include <gui/table/RollButton.h>
 #include <gui/table/Seats.h>
 #include <gui/table/TipsSwitch.h>
@@ -321,6 +322,71 @@ TEST_CASE("BetMaker:the progressive window opens over the table")
     maker.release();
     maker.moveMouse(corner);
     CHECK(window.area().position == corner + sf::Vector2f{-10.0f, 30.0f});
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetMaker:bets in the progressive window")
+{
+    using What = Gui::TableAction::What;
+    using Craps::ProgressiveKind;
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable table;
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy", .balance = 500};
+    table.ladders = {{.kind = ProgressiveKind::PlaceRun, .number = 6,
+                      .tiers = {{1, 29}, {2, 94}}}};
+    table.offers  = {{.number = 6, .progressive = ProgressiveKind::PlaceRun,
+                      .minimum = 5, .maximum = 99, .lastFill = 20}};
+    (void) maker.key(table, 'v');
+
+    const Gui::ProgressiveLayout layout(table);
+    const auto box = [&](unsigned count)
+    {
+        return maker.progressiveWindow().area().position +
+               layout.rows()[0].box(count).getCenter();
+    };
+
+    Gui::TableAction action = maker.press(table, box(0));   // The last fill
+    CHECK(action.what            == What::Bet);
+    CHECK(action.bet.progressive == ProgressiveKind::PlaceRun);
+    CHECK(action.bet.number      == 6);
+    CHECK(action.bet.total       == 20);
+    Gui::countOrder(table, action.bet);
+    CHECK(table.offers[0].current == 20);
+    CHECK(table.seats[ShownTable::userSeat]->balance == 480);
+
+    (void) maker.press(table, ChipStrip::chipCenter(1));
+    CHECK(maker.press(table, box(0)).bet.total == 25);      // Adds the chips
+    CHECK(maker.press(table, box(1)).what == What::Nothing);
+    (void) maker.press(table, ChipStrip::chipCenter(3));
+    CHECK(maker.press(table, box(0)).what == What::Nothing);
+    REQUIRE(maker.notice());                                // Over the $99
+    CHECK_FALSE(maker.notice()->good);
+
+    // The menu opens on every box, and has no odds or flags
+    table.offers[0].betId     = 3;
+    table.offers[0].betNow    = 20;
+    table.offers[0].returns   = 25;
+    table.offers[0].removable = true;
+    maker.pressRight(table, box(2));
+    REQUIRE(maker.menuOpen());
+    CHECK(maker.key(table, 'o').what == What::Nothing);
+    CHECK(maker.key(table, '1').what == What::Nothing);
+    REQUIRE(maker.menuOpen());
+    action = maker.key(table, 'x');
+    CHECK(action.what      == What::RemoveBet);
+    CHECK(action.bet.betId == 3);
+    CHECK_FALSE(maker.menuOpen());
+
+    maker.pressRight(table, box(0));
+    (void) maker.key(table, 'a');
+    CHECK(maker.isTyping());
+    maker.type(U'3');
+    maker.type(U'5');
+    action = maker.key(table, Gui::EntryWindow::enter);
+    CHECK(action.what            == What::Bet);
+    CHECK(action.bet.progressive == ProgressiveKind::PlaceRun);
+    CHECK(action.bet.total       == 35);
 }
 
 //----------------------------------------------------------------
