@@ -231,6 +231,22 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
   the colors of the roll history, or closes it. The newest is at the top left and
   the rest follow down each column, as in the console. The window can stay open
   during play.
+* *Shooter Hands* opens a window that shows how the hands went, from the same
+  120 rolls. ``Gui::handsOf`` splits them at each seven out.
+
+  - Each hand is a line, the newest on top, read from left to right. The one being
+    rolled is marked *Now*.
+  - The milestones are pucks: point established, point made and seven out. The
+    rolls between them are a bar with their number, as long as there were rolls.
+    Rolls of the come out that set no point are dots.
+  - All lines have the same scale, so their lengths compare. A crown marks the
+    longest hand shown.
+  - The tip gives the rolls that a puck, a bar or the dots stand for.
+  - The oldest hand has a + when it may have begun before those 120 rolls. Only 15
+    hands are shown.
+
+  It takes the place of the console's Deep Point History, which has the same
+  points, spans and results.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

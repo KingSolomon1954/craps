@@ -16,6 +16,7 @@ add_executable(gui-ut
     GradientTest.cpp
     GuiMemoryTest.cpp
     GuiViewTest.cpp
+    HandsTest.cpp
     OffersTest.cpp
     RequestsTest.cpp
     RollMenuTest.cpp

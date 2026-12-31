@@ -6,6 +6,7 @@
 
 #include <gui/table/RollMenu.h>
 #include <gui/table/Words.h>
+#include <algorithm>
 #include <array>
 #include <string>
 
@@ -16,6 +17,7 @@ namespace {
 
 constexpr char formatKey = 'f';
 constexpr char deepKey   = 'd';
+constexpr char handsKey  = 'h';
 
 //----------------------------------------------------------------
 //
@@ -48,7 +50,7 @@ example(RollHistoryFormat format)
 //----------------------------------------------------------------
 
 Menu
-RollMenu::menu(const ShownTable& table, bool deepRollsOpen) const
+RollMenu::menu(const ShownTable& table, const std::vector<Window>& open) const
 {
     Menu menu;
     if (formats_)
@@ -62,11 +64,13 @@ RollMenu::menu(const ShownTable& table, bool deepRollsOpen) const
         menu.items.push_back({MenuItem::escape, "Back"});
         return menu;
     }
+    const auto isOpen = [&](Window window) { return std::ranges::contains(open, window); };
     menu.title = "Roll History";
     menu.items =
     {
         { formatKey, "Format Roll History..." },
-        { deepKey,   "Deep Roll History", "", deepRollsOpen },
+        { deepKey,   "Deep Roll History", "", isOpen(Window::DeepRolls) },
+        { handsKey,  "Shooter Hands", "", isOpen(Window::ShooterHands) },
         { MenuItem::escape, "Close" }
     };
     return menu;
@@ -115,7 +119,12 @@ RollMenu::choose(const MenuItem& item)
         return {};
     }
     close();
-    if (!formats_) return {.deepRolls = item.key == deepKey};
+    if (!formats_)
+    {
+        if (item.key == deepKey)  return {.window = Window::DeepRolls};
+        if (item.key == handsKey) return {.window = Window::ShooterHands};
+        return {};
+    }
 
     const auto format = Ctrl::parseRollHistoryFormat(std::string(1, item.key));
     if (!format) return {};
@@ -126,9 +135,9 @@ RollMenu::choose(const MenuItem& item)
 
 void
 RollMenu::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
-               bool deepRollsOpen, std::optional<sf::Vector2f> mouse) const
+               const std::vector<Window>& open, std::optional<sf::Vector2f> mouse) const
 {
-    if (corner_) menu(table, deepRollsOpen).draw(canvas, style, *corner_, mouse);
+    if (corner_) menu(table, open).draw(canvas, style, *corner_, mouse);
 }
 
 //----------------------------------------------------------------

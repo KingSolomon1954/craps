@@ -127,7 +127,8 @@ sample()
                                             .wager = 5, .count = count});
     }
     using What = Gui::ShownRoll::What;
-    for (int i = 0; i < 17; ++i)
+    t.history = {{3, 1}, {2, 6}, {4, 5, What::Point}, {5, 6}};  // The shooter now
+    for (int i = 0; i < 16; ++i)
     {
         for (Gui::ShownRoll r : {Gui::ShownRoll{5, 4, What::Point},
                                  Gui::ShownRoll{6, 6, What::Plain},

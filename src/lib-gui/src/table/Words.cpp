@@ -100,6 +100,22 @@ Gui::rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format)
 //----------------------------------------------------------------
 
 std::string
+Gui::handPartName(HandPart::Kind kind)
+{
+    switch (kind)
+    {
+        case HandPart::Kind::ComeOut:  return "Come Out, No Point";
+        case HandPart::Kind::Point:    return "Point Established";
+        case HandPart::Kind::PointOn:  return "Rolls With the Point On";
+        case HandPart::Kind::Made:     return "Point Made";
+        case HandPart::Kind::SevenOut: return "Seven Out";
+    }
+    return "";
+}
+
+//----------------------------------------------------------------
+
+std::string
 Gui::winsAndLosses(const ShownPlayer& player)
 {
     const unsigned total = player.won + player.lost;

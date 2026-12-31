@@ -18,6 +18,7 @@ add_library(gui STATIC
     src/draw/Chip.cpp
     src/draw/Die.cpp
     src/menus/Menu.cpp
+    src/model/Hands.cpp
     src/model/Offers.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
@@ -41,6 +42,7 @@ add_library(gui STATIC
     src/table/RollHistory.cpp
     src/table/RollMenu.cpp
     src/table/Seats.cpp
+    src/table/ShooterHands.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
     src/table/TipsSwitch.cpp

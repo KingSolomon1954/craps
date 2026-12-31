@@ -27,8 +27,8 @@ TEST_CASE("RollMenu:the formats are on a page of their own")
     CHECK_FALSE(menu.isOpen());
 
     menu.open({100.0f, 60.0f});
-    CHECK(menu.menu(table, true).items[1].marked);           // The window is open
-    CHECK_FALSE(menu.menu(table, false).items[1].marked);
+    CHECK(menu.menu(table, {RollMenu::Window::DeepRolls}).items[1].marked);           // The window is open
+    CHECK_FALSE(menu.menu(table, {RollMenu::Window::ShooterHands}).items[1].marked);
     CHECK(menu.key(table, 'f').action.what == What::Nothing);
     const Gui::Menu formats = menu.menu(table);
     REQUIRE(formats.items.size() == 5);
@@ -46,7 +46,7 @@ TEST_CASE("RollMenu:the formats are on a page of their own")
     const auto chosen = menu.key(table, '4');
     CHECK(chosen.action.what == What::SetRollFormat);
     CHECK(chosen.action.rollFormat == RollHistoryFormat::DiceComma);
-    CHECK_FALSE(chosen.deepRolls);
+    CHECK_FALSE(chosen.window);
     CHECK_FALSE(menu.isOpen());
 
     menu.open({100.0f, 60.0f});                              // On the first page again
@@ -104,6 +104,11 @@ TEST_CASE("BetMaker:the roll history has a menu and a window")
     REQUIRE(window.isOpen());
     maker.pressRight(table, bar);
     (void) maker.key(table, 'd');
+    CHECK_FALSE(window.isOpen());
+
+    maker.pressRight(table, bar);
+    (void) maker.key(table, 'h');
+    CHECK(maker.shooterHandsWindow().isOpen());
     CHECK_FALSE(window.isOpen());
 
     maker.pressRight(table, bar);

@@ -217,6 +217,23 @@ Gui::drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse)
 //----------------------------------------------------------------
 
 void
+Gui::drawHandTip(Canvas& canvas, const TableStyle& style, const HandPart& part,
+                 sf::Vector2f mouse)
+{
+    std::string rolls;
+    for (const ShownRoll& roll : part.rolls)
+    {
+        if (!rolls.empty()) rolls += "  ";
+        rolls += rollWords(roll, Ctrl::RollHistoryFormat::DiceComma);
+    }
+    std::vector<Line> lines{{handPartName(part.kind), heading(style.gold)}};
+    addFolded(lines, canvas, rolls, plain(style));
+    drawLines(canvas, style, lines, mouse);
+}
+
+//----------------------------------------------------------------
+
+void
 Gui::drawMarkerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                    std::size_t seat, const ShownProgressive& bet, sf::Vector2f mouse)
 {

@@ -23,6 +23,7 @@
 #include <SFML/System/Time.hpp>
 #include <cstddef>
 #include <optional>
+#include <vector>
 
 namespace Gui {
 
@@ -57,6 +58,7 @@ public:
     bool isTyping() const { return entry_.isTyping(); }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
+    const FloatingWindow& shooterHandsWindow() const { return windows_.at(shooterHands); }
     GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
@@ -68,8 +70,9 @@ public:
     /// @}
 
 private:
-    static constexpr std::size_t progressive = 0;  ///< In windows_
-    static constexpr std::size_t deepRolls   = 1;
+    static constexpr std::size_t progressive  = 0; ///< In windows_
+    static constexpr std::size_t deepRolls    = 1;
+    static constexpr std::size_t shooterHands = 2;
 
     TableStyle  style_;
     TableLayout layout_;
@@ -90,6 +93,8 @@ private:
     bool flashing() const;
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }
     void toggleProgressive();
+    std::vector<RollMenu::Window> openRollWindows() const;
+    void drawWindowTips(Canvas& canvas, const ShownTable& table, sf::Vector2f mouse) const;
     void drawProgressive(Canvas& canvas, const ShownTable& table) const;
     TableAction click(const ShownTable& table, sf::Vector2f point);
     std::optional<BetPlace> litPlace(const ShownTable& table) const;
@@ -133,7 +138,7 @@ private:
 @li The button in that window, and the p key, change to the page of the payouts
     and back. It takes no bets. Escape goes back too, and then closes.
 @li The right button on the roll history opens its menu, which opens and closes the
-    window of the last 120 rolls. Where windows overlap, the one clicked last is
+    windows of the last 120 rolls and of the shooters' hands. Where windows overlap, the one clicked last is
     in front, and Escape closes that one.
 @li memory() is what recall() needs in the next game: the check box, and where
     the windows are.

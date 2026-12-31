@@ -12,17 +12,21 @@
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
 #include <optional>
+#include <vector>
 
 namespace Gui {
 
 class RollMenu
 {
 public:
+    /// The windows it opens
+    enum class Window { DeepRolls, ShooterHands };
+
     /// What choosing an item came to
     struct Choice
     {
         TableAction action{};
-        bool        deepRolls = false;   ///< Open that window, or close it
+        std::optional<Window> window{};   ///< Open that one, or close it
     };
 
     /// @name Modifiers
@@ -36,9 +40,9 @@ public:
     /// @name Observers
     /// @{
     bool isOpen() const { return corner_.has_value(); }
-    Menu menu(const ShownTable& table, bool deepRollsOpen = false) const;
+    Menu menu(const ShownTable& table, const std::vector<Window>& open = {}) const;
     void draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
-              bool deepRollsOpen, std::optional<sf::Vector2f> mouse) const;
+              const std::vector<Window>& open, std::optional<sf::Vector2f> mouse) const;
     /// @}
 
 private:
@@ -55,7 +59,7 @@ private:
 @brief The menu of the roll history, opened with the right button.
 
 @li The formats are on a second page, each shown as what it makes of the same
-    rolls. A dot marks the one in effect, and the window that is open.
+    rolls. A dot marks the one in effect, and the windows that are open.
 @li Escape goes back from the formats, and closes the menu. So does a click
     outside of it.
 @li Opening windows is left to the caller.
