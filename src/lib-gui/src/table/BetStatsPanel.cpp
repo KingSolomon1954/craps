@@ -37,8 +37,12 @@ Gui::drawBetStats(Canvas& canvas, const TableStyle& style, const ShownTable& tab
     const TextLook plain{Face::Text, 18.0f, style.white, Align::Left};
     const TextLook head {Face::TextBold, 18.0f, style.gold, Align::Left};
 
+    // The rules are the ladder, and there is nothing to expect of each roll
+    const ShownLadder* ladder = findLadder(table, offer.place());
+
     std::vector<std::string> rules;
-    for (const std::string& rule : betRules(offer, table))
+    for (const std::string& rule : ladder ? progressiveRules(*ladder)
+                                          : betRules(offer, table))
     {
         for (std::string& line : foldEvenly(rule, inside, [&](const std::string& word)
                                             { return canvas.textWidth(word, plain); }))
@@ -47,7 +51,7 @@ Gui::drawBetStats(Canvas& canvas, const TableStyle& style, const ShownTable& tab
         }
     }
     const sf::FloatRect all = TableLayout::onScreen(corner,
-        {width, titleHigh + lineHigh * static_cast<float>(rules.size() + (stats.odds ? 6 : 5)) +
+        {width, titleHigh + lineHigh * static_cast<float>(rules.size() + (ladder ? 3 : stats.odds ? 6 : 5)) +
                 2.0f * gap + margin});
 
     canvas.box(sf::FloatRect{all.position + sf::Vector2f{5.0f, 6.0f}, all.size},
@@ -83,22 +87,29 @@ Gui::drawBetStats(Canvas& canvas, const TableStyle& style, const ShownTable& tab
     {
         const unsigned decided = won + lost;
         row({name, std::to_string(decided), std::to_string(won), std::to_string(lost),
-             decided ? percent(won, decided) : "-", percent(stats.winRate)},
+             decided ? percent(won, decided) : "-",
+             ladder ? "" : percent(stats.winRate)},
             plain, plain);
     };
     canvas.box({{left, y - 14.0f}, {inside, 1.5f}}, style.gold);
     y += gap;
-    row({"This Session", "Decided", "Won", "Lost", "Win rate", "Expected"}, head, head);
+    row({"This Session", "Decided", "Won", "Lost", "Win rate",
+         ladder ? "" : "Expected"}, head, head);
     counts("Your bets", stats.won, stats.lost);
-    counts("Every roll", stats.diceWon, stats.diceLost);
-    canvas.text("Every roll: had this bet been made whenever it could be.", {left, y},
-                {Face::Text, 18.0f, style.off, Align::Left});
-    y += lineHigh + gap;
+    if (!ladder)
+    {
+        counts("Every roll", stats.diceWon, stats.diceLost);
+        canvas.text("Every roll: had this bet been made whenever it could be.", {left, y},
+                    {Face::Text, 18.0f, style.off, Align::Left});
+        y += lineHigh;
+    }
+    y += gap;
 
     TextLook net = plain;
     net.color = stats.net > 0 ? style.win : stats.net < 0 ? style.lose : style.white;
     canvas.text("You bet " + Gen::MoneyUtils::toString(stats.wagered), {left, y}, plain);
     canvas.text("Net " + signedMoney(stats.net), {left + 260.0f, y}, net);
+    if (ladder) return;
     canvas.text("Expected " + expectedNet(stats), {left + 440.0f, y}, plain);
     y += lineHigh;
     if (stats.odds != 0)

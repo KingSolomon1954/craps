@@ -16,6 +16,8 @@
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
 #include <gui/table/TableLayout.h>
+#include <gui/core/GuiMemory.h>
+#include <gui/windows/FloatingWindow.h>
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 #include <optional>
@@ -32,12 +34,15 @@ public:
 
     /// @name Modifiers
     /// @{
-    void moveMouse(std::optional<sf::Vector2f> point) { mouse_ = point; }
+    void moveMouse(std::optional<sf::Vector2f> point);
+    void release() { progressive_.release(); }
     TableAction press(const ShownTable& table, sf::Vector2f point);
     void pressRight(const ShownTable& table, sf::Vector2f point);
     void type(char32_t character) { entry_.type(character); }
     TableAction key(const ShownTable& table, char key);
     void tell(const Notice& notice);
+    void recall(const GuiMemory& memory);
+    void setPixels(float scale);     ///< For one design unit
     void tableChanged(const ShownTable& before, const ShownTable& now);
     /// @}
 
@@ -45,6 +50,9 @@ public:
     /// @{
     bool menuOpen() const { return menu_.isOpen() || entry_.isOpen(); }
     bool isTyping() const { return entry_.isTyping(); }
+    const FloatingWindow& progressiveWindow() const { return progressive_; }
+    GuiMemory memory() const;
+    bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
     Gen::Money chips() const { return strip_.amount(); }
     const ShownOffer* offerAt(const ShownTable& table, sf::Vector2f point) const;
@@ -59,6 +67,7 @@ private:
     ChipStrip   strip_;
     BetMenu     menu_;
     BetEntry    entry_;
+    FloatingWindow progressive_;
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
     std::optional<Notice> notice_;
     sf::Clock             told_;         ///< Since the notice came
@@ -66,12 +75,19 @@ private:
     bool                  alarm_ = false; ///< The amount was wrong
     bool                  tips_  = true;  ///< For the places to bet
 
+    bool payouts_ = false;                ///< The window is on that page
+
     bool flashing() const;
+    void drawProgressive(Canvas& canvas, const ShownTable& table) const;
+    TableAction click(const ShownTable& table, sf::Vector2f point);
+    std::optional<BetPlace> litPlace(const ShownTable& table) const;
     TableAction chosen(const ShownTable& table, const ShownOffer* offer,
                        const BetMenu::Choice& choice);
     const ShownOffer* menuOffer(const ShownTable& table) const;
     void lightUp(Canvas& canvas, const ShownTable& table, const TableSpot& spot) const;
     void drawNotice(Canvas& canvas) const;
+    void drawTable(Canvas& canvas, const ShownTable& table) const;
+    void drawTips(Canvas& canvas, const ShownTable& table) const;
 };
 
 /*-----------------------------------------------------------*//**
@@ -97,6 +113,14 @@ private:
     reason. The tip says what a click would do.
 @li A click that cannot bet gives a notice that says why. When the chips are
     the reason, the amount in the strip flashes.
+@li The title of the progressive strip, and the v key, open and close the
+    window of the progressive bets. It is over the table and takes the clicks
+    there. Play goes on while it is open. The first box of a bet in it works like
+    a location of the felt, and the right button works on all of its boxes.
+@li The button in that window, and the p key, change to the page of the payouts
+    and back. It takes no bets. Escape goes back too, and then closes.
+@li memory() is what recall() needs in the next game: the check box, and where
+    the window is.
 @li The check box in the corner of the rail turns the tips of the betting
     places off. The place still lights up, a click still says why it cannot
     bet, and the tips of chips, seats and the roll history stay.

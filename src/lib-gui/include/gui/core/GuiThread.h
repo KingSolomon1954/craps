@@ -32,8 +32,13 @@ private:
     std::atomic<bool> stopRequested_{false};
     TableWatcher      watcher_;
 
-    void threadFunc(std::promise<void> opened, std::filesystem::path fontsDir);
-    void run(std::promise<void>& opened, const std::filesystem::path& fontsDir);
+    struct Dirs
+    {
+        std::filesystem::path fonts;
+        std::filesystem::path state;
+    };
+    void threadFunc(std::promise<void> opened, const Dirs& dirs);
+    void run(std::promise<void>& opened, const Dirs& dirs);
 };
 
 /*-----------------------------------------------------------*//**
@@ -47,6 +52,7 @@ private:
     opened.
 @li It draws from the copies of the table that TableWatcher makes, and never
     reads the model.
+@li It starts with what GuiMemory remembers, and keeps that at the end.
 @li Closing the window asks the Controller to end the game. The window
     itself goes away in shutdown(), which the Controller calls.
 

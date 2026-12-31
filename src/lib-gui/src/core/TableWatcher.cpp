@@ -103,6 +103,17 @@ TableWatcher::start(Copy copy)
     {
         inbox->onAnswer(rsp.accepted, "", rsp.error);
     });
+    events.subscribe<Ctrl::RspMakeProgressiveBet>(
+        [inbox = inbox_](const Ctrl::RspMakeProgressiveBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "", rsp.error);
+    });
+    events.subscribe<Ctrl::RspRemoveProgressiveBet>(
+        [inbox = inbox_](const Ctrl::RspRemoveProgressiveBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "Took down your progressive bet, " +
+                        Gen::MoneyUtils::toString(rsp.returned) + " back", rsp.error);
+    });
     events.subscribe<Ctrl::RspSetBetFlags>([inbox = inbox_](const Ctrl::RspSetBetFlags& rsp)
     {
         inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);

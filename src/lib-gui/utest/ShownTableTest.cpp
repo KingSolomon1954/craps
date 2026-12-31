@@ -180,3 +180,60 @@ TEST_CASE("ShownTable:has every bet where it is on the felt")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("ShownTable:has the progressive bets and what they pay")
+{
+    using Craps::ProgressiveKind;
+    Craps::TableConfig config;
+    config.maxSessions    = 50;
+    config.maxRecentRolls = 25;
+    const std::unique_ptr<Craps::Player> p1(Craps::Player::createPlayer("Ivy"));
+    Craps::CrapsTable table("Table-1", config);
+    REQUIRE(p1->joinTable(table));
+    REQUIRE(p1->makeProgressiveBet(ProgressiveKind::DontPassRun, 0, 10));
+    REQUIRE(p1->makeProgressiveBet(ProgressiveKind::FieldRun, 0, 5));
+
+    const Gui::ShownTable before = Gui::copyTable(table, p1->getPlayerId());
+    CHECK(before.ladders.size() == 9 + 6 + 6 + 4 + 4);
+    for (const Gui::ShownLadder& ladder : before.ladders)
+    {
+        CHECK_FALSE(ladder.tiers.empty());
+        CHECK(ladder.offComeOut == (ladder.kind == ProgressiveKind::PlaceRun ||
+                                    ladder.kind == ProgressiveKind::DontPlaceRun));
+    }
+    REQUIRE(before.seats[1]->progressives.size() == 2);
+    const Gui::ShownProgressive& fresh = before.seats[1]->progressives[0];
+    CHECK(fresh.kind      == ProgressiveKind::DontPassRun);
+    CHECK(fresh.wager     == 10);
+    CHECK(fresh.count     == 0);
+    CHECK(fresh.paysNow   == 0);
+    CHECK(fresh.nextCount == 3);
+    CHECK(fresh.nextPays  == 70);
+    CHECK(fresh.bonus     == 15000);
+
+    auto sevenOut = [&](unsigned d1, unsigned d2)
+    {
+        table.testRollDice(d1, d2);
+        table.testRollDice(3, 4);
+    };
+    sevenOut(1, 3);
+    sevenOut(1, 4);
+    sevenOut(1, 5);
+    const auto three = Gui::copyTable(table, p1->getPlayerId()).seats[1]->progressives[0];
+    CHECK(three.hits      == std::vector<unsigned>{4, 5, 6});
+    CHECK(three.paysNow   == 70);
+    CHECK(three.winsNow   == 7);
+    CHECK(three.nextCount == 4);
+
+    // The bonus is more than all the counts after it
+    sevenOut(2, 6);
+    sevenOut(3, 6);
+    sevenOut(4, 6);
+    const auto royal = Gui::copyTable(table, p1->getPlayerId()).seats[1]->progressives[0];
+    CHECK(royal.count     == 6);
+    CHECK(royal.paysNow   == 15000);
+    CHECK(royal.nextCount == 0);
+    CHECK(royal.bonus     == 0);
+}
+
+//----------------------------------------------------------------

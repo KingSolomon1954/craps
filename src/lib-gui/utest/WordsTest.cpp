@@ -167,3 +167,35 @@ TEST_CASE("Words:the statistics of a bet")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("Words:progressive bets")
+{
+    using Craps::ProgressiveKind;
+    using Lines = std::vector<std::string>;
+    CHECK(Gui::toOne(470) == "4.7 to 1");
+
+    Gui::ShownProgressive bet{.kind = ProgressiveKind::PlaceRun, .number = 6, .wager = 10,
+                              .nextCount = 1, .nextPays = 29};
+    CHECK(Gui::progressiveWords(bet) ==
+          Lines{"Place Run 6: $10", "Nothing counted yet", "Pays nothing if it ends now",
+                "A count of 1 pays 0.29 to 1"});
+    bet = {.kind = ProgressiveKind::DontPassRun, .wager = 10, .count = 3, .hits = {4, 5, 6},
+           .paysNow = 70, .winsNow = 7, .nextCount = 4, .nextPays = 130, .bonus = 15000};
+    CHECK(Gui::progressiveWords(bet) ==
+          Lines{"DontPass Run: $10", "Points lost: 4, 5, 6",
+                "Pays $7 if it ends now, 0.7 to 1", "A count of 4 pays 1.3 to 1",
+                "The royal bonus of 150 to 1 is still possible"});
+
+    const Gui::ShownLadder ladder{.kind = ProgressiveKind::PlaceRun, .number = 6,
+                                  .tiers = {{2, 94}, {3, 230}}, .offComeOut = true};
+    CHECK(Gui::ladderWords(ladder, 0)[1] == "Pays from a count of 2, 0.94 to 1");
+    CHECK(Gui::ladderWords(ladder, 1)[1] == "Pays from a count of 2, 0.94 to 1");
+    CHECK(Gui::ladderWords(ladder, 3)[1] == "A count of 3 pays 2.3 to 1");
+    CHECK(Gui::ladderWords(ladder, 3)[2] == "Does not count come out rolls");
+    for (ProgressiveKind kind : Craps::EnumProgressiveKind::enumerators)
+    {
+        CHECK_FALSE(Gui::progressiveCounts(kind).empty());
+    }
+}
+
+//----------------------------------------------------------------

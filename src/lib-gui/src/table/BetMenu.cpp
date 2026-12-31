@@ -93,6 +93,10 @@ std::string
 whyNoRemove(const ShownOffer& offer)
 {
     if (offer.betId == 0) return "You have no bet here.";
+    if (!offer.removable && offer.place().isProgressive())
+    {
+        return "This bet has to stay while a point is on, until it reaches a count that pays.";
+    }
     return offer.removable ? "" : "This bet has to stay until it wins or loses.";
 }
 
@@ -128,7 +132,7 @@ addFlags(Menu& menu, const std::string& whyNot, const std::vector<Change>& now)
 void
 BetMenu::open(const ShownOffer& offer, sf::Vector2f corner)
 {
-    place_ = Place{offer.name, offer.number, corner};
+    place_ = Place{offer.place(), corner};
 }
 
 //----------------------------------------------------------------
@@ -136,7 +140,7 @@ BetMenu::open(const ShownOffer& offer, sf::Vector2f corner)
 bool
 BetMenu::isAbout(const ShownOffer& offer) const
 {
-    return place_ && offer.name == place_->name && offer.number == place_->number;
+    return place_ && offer.place() == place_->bet;
 }
 
 //----------------------------------------------------------------
@@ -144,11 +148,29 @@ BetMenu::isAbout(const ShownOffer& offer) const
 const ShownOffer*
 BetMenu::offer(const ShownTable& table) const
 {
-    const auto it = std::ranges::find_if(table.offers, [this](const ShownOffer& o)
+    return place_ ? findOffer(table, place_->bet) : nullptr;
+}
+
+//----------------------------------------------------------------
+
+Menu
+BetMenu::progressiveMenu(const ShownTable& table, const ShownOffer& offer)
+{
+    Menu menu;
+    menu.title = offerName(offer);
+    menu.items =
     {
-        return isAbout(o);
-    });
-    return it == table.offers.end() ? nullptr : &*it;
+        { fillKey,   withAmount("Apply Last Fill", offer.lastFill), whyNoFill(offer, table) },
+        { amountKey, "Enter Amount...", offer.whyNot },
+        { removeKey, offer.betId == 0 ? "Remove Bet"
+                     : "Remove Bet (" + toString(offer.returns) + " back)",
+          whyNoRemove(offer) },
+        { quickKey,  "Save as a QuickBet...",
+          offer.betId == 0 ? "You have no bet here to save." : "" },
+        { statsKey,  betTitle(offer) + "..." },
+        { MenuItem::escape, "Close" }
+    };
+    return menu;
 }
 
 //----------------------------------------------------------------
@@ -159,6 +181,7 @@ BetMenu::menu(const ShownTable& table) const
     Menu menu;
     const ShownOffer* bet = offer(table);
     if (!bet) return menu;
+    if (place_->bet.isProgressive()) return progressiveMenu(table, *bet);
 
     if (place_->allBets)
     {
@@ -242,7 +265,7 @@ BetMenu::choose(const ShownTable& table, const MenuItem& item)
     close();
     if (!bet || item.key == MenuItem::escape) return {};
 
-    BetOrder order{bet->name, bet->number, bet->odds, bet->betId, 0};
+    BetOrder order = orderFor(*bet, 0);
     switch (item.key)
     {
         case amountKey: return {{}, "", BetEntry::Kind::Amount,   corner};

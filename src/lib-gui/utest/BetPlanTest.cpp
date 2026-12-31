@@ -65,3 +65,14 @@ TEST_CASE("BetPlan:says why a click does nothing")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("BetPlan:a progressive wager counts its steps from the minimum")
+{
+    const Gui::ShownOffer offer{.progressive = Craps::ProgressiveKind::FieldRun,
+                                .minimum = 5, .maximum = 99, .multiple = 2};
+    CHECK(Gui::whyNotTotal(offer, 7, 100, "$7").empty());
+    CHECK(Gui::whyNotTotal(offer, 8, 100, "$8") == "$8 is not $5 plus a multiple of $2.");
+    CHECK_FALSE(Gui::whyNotTotal(offer, 100, 100, "$100").empty());
+}
+
+//----------------------------------------------------------------

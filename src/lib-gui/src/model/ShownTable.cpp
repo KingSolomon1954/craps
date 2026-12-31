@@ -10,6 +10,7 @@
 #include <craps/Player.h>
 #include <craps/PlayerStats.h>
 #include <algorithm>
+#include <utility>
 
 using namespace Gui;
 
@@ -38,7 +39,88 @@ copyBets(const Craps::Player& player, unsigned point)
     return bets;
 }
 
+//----------------------------------------------------------------
+
+std::vector<ShownProgressive>
+copyProgressives(const Craps::Player& player)
+{
+    std::vector<ShownProgressive> bets;
+    for (const Craps::ProgressiveEntry& entry : player.getProgressiveBets().entries())
+    {
+        const Craps::ProgressiveBet&    bet    = entry.bet;
+        const Craps::ProgressiveLadder& ladder = bet.ladder();
+        const unsigned now  = bet.centiNow().value_or(0);
+        // The royal bonus, once earned, can be more than the next tiers
+        const auto more = std::ranges::find_if(ladder.tiers(), [&](const auto& tier)
+        {
+            return tier.count > bet.count() && tier.centi > now;
+        });
+        const auto next = more == ladder.tiers().end() ? Craps::ProgressiveTier{} : *more;
+        bets.push_back({.kind      = bet.kind(),
+                        .number    = bet.number(),
+                        .wager     = entry.wager,
+                        .count     = bet.count(),
+                        .hits      = {bet.hits().begin(), bet.hits().end()},
+                        .paysNow   = now,
+                        .winsNow   = Craps::ProgressiveRules::winFor(entry.wager, now),
+                        .nextCount = next.count,
+                        .nextPays  = next.centi,
+                        .bonus     = bet.royalAlive() && !bet.royalEarned() ? ladder.royalCenti() : 0});
+    }
+    return bets;
+}
+
+//----------------------------------------------------------------
+
+std::vector<ShownLadder>
+copyLadders(const Craps::ProgressiveRules& rules)
+{
+    namespace Kinds = Craps::EnumProgressiveKind;
+    std::vector<ShownLadder> ladders;
+    for (Craps::ProgressiveKind kind : Kinds::enumerators)
+    {
+        for (unsigned number : {0u, 4u, 5u, 6u, 8u, 9u, 10u})
+        {
+            if (!Kinds::validNumber(kind, number)) continue;
+            const Craps::ProgressiveLadder ladder = rules.ladderFor(kind, number);
+            ShownLadder shown{.kind = kind, .number = number, .tiers = {},
+                              .bonus = ladder.royalCenti(),
+                              .offComeOut = Kinds::needsNumber(kind) &&
+                                            !rules.worksOnComeOut(kind),
+                              .standard = ladder ==
+                                          Craps::ProgressiveLadder::standard(kind, number)};
+            for (const Craps::ProgressiveTier& tier : ladder.tiers())
+            {
+                shown.tiers.push_back({tier.count, tier.centi});
+            }
+            ladders.push_back(std::move(shown));
+        }
+    }
+    return ladders;
+}
+
 } // namespace
+
+//----------------------------------------------------------------
+
+const ShownOffer*
+Gui::findOffer(const ShownTable& table, const BetPlace& place)
+{
+    const auto it = std::ranges::find(table.offers, place, &ShownOffer::place);
+    return it == table.offers.end() ? nullptr : &*it;
+}
+
+//----------------------------------------------------------------
+
+const ShownLadder*
+Gui::findLadder(const ShownTable& table, const BetPlace& place)
+{
+    const auto it = std::ranges::find_if(table.ladders, [&](const ShownLadder& ladder)
+    {
+        return ladder.kind == place.progressive && ladder.number == place.number;
+    });
+    return it == table.ladders.end() ? nullptr : &*it;
+}
 
 //----------------------------------------------------------------
 
@@ -63,6 +145,8 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
         shown.field[total] = {rules.fieldPayouts[total].numerator,
                               rules.fieldPayouts[total].denominator};
     }
+
+    shown.ladders = copyLadders(rules.progressive);
 
     const Craps::Player* shooter = table.getCurrentShooter();
     const auto players = table.getPlayers();
@@ -93,7 +177,8 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .lastLost  = player->getLastRollStats().amountLose,
             .isUser    = isUser(player),
             .isShooter = player == shooter,
-            .bets      = copyBets(*player, shown.point)
+            .bets      = copyBets(*player, shown.point),
+            .progressives = copyProgressives(*player)
         };
     }
 

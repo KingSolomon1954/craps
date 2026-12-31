@@ -41,7 +41,8 @@ std::string
 savedBet(const ShownOffer& offer)
 {
     const ShownOffer bet{.name = offer.name,
-                         .number = canHaveOdds(offer.name) ? 0 : offer.number};
+                         .number = canHaveOdds(offer.name) ? 0 : offer.number,
+                         .progressive = offer.progressive};
     return offerName(bet) + " " + toString(offer.betNow) +
            (oddsToSave(offer) ? ", odds " + toString(offer.oddsNow) : "");
 }
@@ -55,20 +56,9 @@ saveAction(const ShownOffer& offer, const std::string& entry, bool isNew)
     action.bet.name   = offer.name;
     action.bet.number = canHaveOdds(offer.name) ? 0 : offer.number;
     action.bet.total  = offer.betNow;
+    action.bet.progressive = offer.progressive;
     action.quickBet   = {entry, isNew, oddsToSave(offer)};
     return action;
-}
-
-//----------------------------------------------------------------
-
-const ShownOffer*
-offerOf(const ShownTable& table, BetName name, unsigned number)
-{
-    const auto it = std::ranges::find_if(table.offers, [&](const ShownOffer& o)
-    {
-        return o.name == name && o.number == number;
-    });
-    return it == table.offers.end() ? nullptr : &*it;
 }
 
 } // namespace
@@ -79,7 +69,7 @@ void
 BetEntry::open(Kind kind, const ShownTable& table, const ShownOffer& offer,
                sf::Vector2f corner)
 {
-    place_ = Place{offer.name, offer.number, corner, Page::Amount};
+    place_ = Place{offer.place(), corner, Page::Amount};
     switch (kind)
     {
         case Kind::Amount:
@@ -132,7 +122,7 @@ BetEntry::askName(const ShownOffer& offer)
 bool
 BetEntry::isAbout(const ShownOffer& offer) const
 {
-    return place_ && offer.name == place_->name && offer.number == place_->number;
+    return place_ && offer.place() == place_->bet;
 }
 
 //----------------------------------------------------------------
@@ -141,8 +131,7 @@ Menu
 BetEntry::quickBets(const ShownTable& table) const
 {
     Menu menu;
-    const ShownOffer* offer = place_ ? offerOf(table, place_->name, place_->number)
-                                     : nullptr;
+    const ShownOffer* offer = place_ ? findOffer(table, place_->bet) : nullptr;
     if (!offer) return menu;
     menu.width = 720.0f;
     menu.title = "Save " + savedBet(*offer) + " in a QuickBet";
@@ -213,7 +202,7 @@ BetEntry::press(const ShownTable& table, sf::Vector2f point)
 TableAction
 BetEntry::choose(const ShownTable& table, const MenuItem& item)
 {
-    const ShownOffer* offer = offerOf(table, place_->name, place_->number);
+    const ShownOffer* offer = findOffer(table, place_->bet);
     if (!offer || item.key == MenuItem::escape)
     {
         close();
@@ -234,7 +223,7 @@ TableAction
 BetEntry::answer(const ShownTable& table, EntryWindow::Answer answer)
 {
     if (answer == EntryWindow::Answer::None) return {};
-    const ShownOffer* offer = offerOf(table, place_->name, place_->number);
+    const ShownOffer* offer = findOffer(table, place_->bet);
     if (!offer || answer == EntryWindow::Answer::Cancelled)
     {
         if (place_->page == Page::NewQuickBet && !table.quickBets.empty())
@@ -276,8 +265,7 @@ BetEntry::amount(const ShownTable& table, const ShownOffer& offer)
     }
     close();
     if (total == offer.current) return {};
-    return {TableAction::What::Bet,
-            {offer.name, offer.number, offer.odds, offer.betId, total}};
+    return {TableAction::What::Bet, orderFor(offer, total)};
 }
 
 //----------------------------------------------------------------
@@ -333,7 +321,7 @@ BetEntry::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
     if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
     else if (place_->page == Page::Stats)
     {
-        const ShownOffer* offer = offerOf(table, place_->name, place_->number);
+        const ShownOffer* offer = findOffer(table, place_->bet);
         if (offer) drawBetStats(canvas, style, table, *offer, place_->corner);
     }
     else quickBets(table).draw(canvas, style, place_->corner, mouse);

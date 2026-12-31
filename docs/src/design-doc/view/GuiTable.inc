@@ -144,7 +144,8 @@ Progressive Bets on the Table
 
 The strip on the felt has a box for each seat, in the seat's color, with how
 many progressive bets the player has and their total. A click on its title
-opens the window. The title is blue like the other titles on the felt, and
+opens the window, and closes it again. So does the ``v`` key. The cross and Esc
+close it too. The title is blue like the other titles on the felt, and
 lights up like a betting location when the mouse is over it. Red titles are
 only for windows.
 
@@ -160,14 +161,35 @@ The window has the console's layout, with every player's bets in it:
   the counts. The counts that pay have gold numbers.
 * A player's bet is a marker in the seat's color. It starts in the first box
   and moves along as the count goes up. A box has a fixed place for each of
-  the six seats.
-* The user bets as on the table: form an amount, then click the first box.
+  the six seats, the same as on the felt. The players are listed at the bottom,
+  with the number and total of their bets.
+* The user bets as on the table: form an amount, then click the first box. It
+  lights up when a bet can be made. More chips are added to the bet until its
+  first roll. After that the wager is fixed, and the tip says so.
+* The right button opens the menu on any box of a bet: *Apply Last Fill*,
+  *Enter Amount*, *Remove Bet* with how much comes back, *Save as a QuickBet*
+  and the statistics. There are no odds and no flags. When a bet has to stay,
+  *Remove Bet* says why.
 * With the mouse over a marker, a tip gives the player, the wager, the rolls
-  that counted, and what it pays now.
-* *Payouts* shows what every count pays at this table.
+  that counted, what it pays now, and the next count that pays more. Over an
+  empty box, a tip says what the bet counts and what that count pays. The
+  check box for the betting tips turns this one off.
+* *Payouts*, or the ``p`` key as in the console, changes to a page with what
+  every count pays at this table, and back again. The numbers of a bet that pay
+  the same share a line. Esc goes back too.
 
 The seats, the chips and the roll button stay in sight while the window is
-open, so the user can keep playing with it open.
+open, so the user can keep playing with it open. It does not hold a buddy's
+roll, as a menu does.
+
+The number of boxes comes from the table's own payouts, so a table with a longer
+ladder gets more boxes, and narrower ones when they would not fit.
+``ProgressiveLayout`` places them and ``FloatingWindow`` is the window itself,
+which knows nothing about its contents.
+
+A ``BetPlace`` is a location of the felt or a progressive bet. Both have a
+``ShownOffer``, so the plan of a click, the menu and the window to type in are
+the same code for both.
 
 Windows over the Table
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -185,10 +207,14 @@ Windows over the Table
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
-* The game remembers where each window was, its size, and whether it was
-  open, and restores that at the next start.
+* The game remembers where each window was and its size. It does not remember
+  whether it was open: a game is a new session and starts with only the table.
+  ``GuiMemory`` keeps this, with the check box for the betting tips, in
+  ``gui-state.yaml`` in the user's state directory. It is written when the game
+  ends and is always safe to delete.
 * When the progressive window is made smaller its contents shrink with it, down
-  to the smallest size that can be read. The messages window keeps its text
+  to the smallest size that can be read, which is a larger part of the table when
+  the game's own window is small. The messages window keeps its text
   size and shows fewer lines.
 
 Color Gradients
@@ -273,7 +299,7 @@ progressive title. The places still light up, and a click still says why it
 cannot bet. The panels of the seats and the tip of the roll history
 stay, and so do the small tips of the chips, because they are the only place that
 gives an exact amount.
-The switch is not remembered from one start to the next yet.
+The switch is remembered from one start to the next.
 
 A click that cannot bet shows the reason in a notice above the strip. When the
 reason is the amount, too small, too large, not a multiple or no chips, the

@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/core/GuiThread.h>
+#include <gui/core/GuiMemory.h>
 #include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
@@ -83,8 +84,9 @@ GuiThread::start()
     std::future<void>  result = opened.get_future();
     const std::filesystem::path shared = Gbl::pConfigMgr->getString(
         Ctrl::ConfigManager::KeyDirsSysShared).value();
-    thread_ = std::thread(&GuiThread::threadFunc, this, std::move(opened),
-                          shared / "fonts");
+    const Dirs dirs{shared / "fonts", Gbl::pConfigMgr->getString(
+        Ctrl::ConfigManager::KeyDirsUsrState).value()};
+    thread_ = std::thread(&GuiThread::threadFunc, this, std::move(opened), dirs);
     result.get();  // Waits, and throws here what went wrong there
 
     watcher_.start([]
@@ -119,11 +121,11 @@ GuiThread::shutdown()
 // What goes wrong before the window is open is passed on to start().
 //
 void
-GuiThread::threadFunc(std::promise<void> opened, std::filesystem::path fontsDir)
+GuiThread::threadFunc(std::promise<void> opened, const Dirs& dirs)
 {
     try
     {
-        run(opened, fontsDir);
+        run(opened, dirs);
     }
     catch (...)
     {
@@ -144,11 +146,11 @@ GuiThread::threadFunc(std::promise<void> opened, std::filesystem::path fontsDir)
 // The window belongs to this thread from beginning to end.
 //
 void
-GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir)
+GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
 {
     constexpr sf::Vector2u smallest{1280u, 720u};
 
-    const Fonts       fonts(fontsDir);
+    const Fonts       fonts(dirs.fonts);
     const TableScreen table(TableStyle::royalBlue());
 
     sf::RenderWindow window(sf::VideoMode(smallest), Gbl::appNameScreen,
@@ -162,6 +164,7 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
     ShownTable shown;
     Backdrop   backdrop;  // Changes only when the shown table does
     BetMaker   betMaker(table.style());
+    betMaker.recall(GuiMemory::load(dirs.state));
 
     bool       held   = false;  // The countdown, for a menu
     bool       typing = false;  // Before the last key went down
@@ -205,6 +208,11 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 betMaker.moveMouse(std::nullopt);
             }
+            else if (event->is<sf::Event::MouseButtonReleased>() ||
+                     event->is<sf::Event::FocusLost>())
+            {
+                betMaker.release();
+            }
             else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
                      click != nullptr)
             {
@@ -243,9 +251,19 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
         });
         const ScreenFit fit(TableLayout::screen, window.getSize());
         window.setView(fit.view);
+        betMaker.setPixels(fit.scale);
         Canvas canvas(window, fonts, fit.scale);
         betMaker.draw(canvas, shown);
         window.display();
+    }
+
+    try
+    {
+        betMaker.memory().save(dirs.state);
+    }
+    catch (const std::exception& e)  // The game is over all the same
+    {
+        LOG_ERROR(e.what());
     }
 }
 

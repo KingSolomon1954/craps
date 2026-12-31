@@ -8,9 +8,10 @@
 // needs a display.
 //
 //   gui-table-picture <fonts folder> <file.png>
-//                     [width height [mouse-x mouse-y chips]]
+//                     [width height [mouse-x mouse-y chips [keys]]]
 //
-// The mouse is in design units. The chips are how many of $5 to pick.
+// The mouse is in design units. The chips are how many of $5 to pick. The keys
+// are pressed at the end, such as v for the progressive bets.
 
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
@@ -18,10 +19,24 @@
 #include <gui/style/Fonts.h>
 #include <gui/table/BetMaker.h>
 #include <gui/table/TableScreen.h>
+#include <craps/CrapsTable.h>
+#include <craps/TableConfig.h>
 #include <SFML/Graphics.hpp>
 #include <exception>
 #include <iostream>
 #include <string>
+#include <vector>
+
+//----------------------------------------------------------------
+
+static std::vector<Gui::ShownLadder>
+standardLadders()
+{
+    Craps::TableConfig config;
+    config.maxSessions    = 50;
+    config.maxRecentRolls = 25;
+    return Gui::copyTable(Craps::CrapsTable("Sample", config), "").ladders;
+}
 
 //----------------------------------------------------------------
 //
@@ -93,6 +108,23 @@ sample()
     t.seats[0]->progressive    = 30;
     t.seats[3]->numProgressive = 13;
     t.seats[3]->progressive    = 1234567;
+    using Kind = Craps::ProgressiveKind;
+    t.ladders = standardLadders();
+    t.seats[0]->progressives =
+        {{.kind = Kind::PassLineRun, .wager = 10, .count = 4, .hits = {6, 8, 4, 9},
+          .paysNow = 1100, .winsNow = 110, .nextCount = 5, .nextPays = 2900,
+          .bonus = 71000},
+         {.kind = Kind::PlaceRun, .number = 6, .wager = 20, .count = 1, .hits = {6}}};
+    for (const Gui::ShownLadder& ladder : t.ladders)  // Every place in a box
+    {
+        const unsigned count = ladder.tiers.front().count;
+        t.seats[3]->progressives.push_back({.kind = ladder.kind, .number = ladder.number,
+                                            .wager = 5, .count = count});
+        t.seats[4]->progressives.push_back({.kind = ladder.kind, .number = ladder.number,
+                                            .wager = 5});
+        t.seats[2]->progressives.push_back({.kind = ladder.kind, .number = ladder.number,
+                                            .wager = 5, .count = count});
+    }
     using What = Gui::ShownRoll::What;
     for (int i = 0; i < 8; ++i)
     {
@@ -115,10 +147,10 @@ sample()
 int
 main(int argc, char* argv[])
 {
-    if (argc != 3 && argc != 5 && argc != 8)
+    if (argc != 3 && argc != 5 && argc != 8 && argc != 9)
     {
         std::cerr << "Usage: gui-table-picture <fonts folder> <file.png>"
-                     " [width height [mouse-x mouse-y chips]]\n";
+                     " [width height [mouse-x mouse-y chips [keys]]]\n";
         return 1;
     }
     try
@@ -154,14 +186,15 @@ main(int argc, char* argv[])
         std::cout << "after a change " << clock.restart().asMicroseconds() << " us\n";
 
         Gui::BetMaker maker(table.style());
-        if (argc == 8)
+        if (argc >= 8)
         {
             maker.moveMouse(sf::Vector2f{std::stof(argv[5]), std::stof(argv[6])});
             for (int i = std::stoi(argv[7]); i > 0; --i)
             {
                 (void) maker.press({}, Gui::ChipStrip::chipCenter(1));
             }
-            maker.tell({"Took down your $10 Place 6 bet"});
+            if (argc == 8) maker.tell({"Took down your $10 Place 6 bet"});
+            else for (char key : std::string(argv[8])) (void) maker.key({}, key);
         }
         const Gui::ScreenFit fit(Gui::TableLayout::screen, picture.getSize());
         picture.setView(fit.view);

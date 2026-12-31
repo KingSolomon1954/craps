@@ -10,6 +10,7 @@
 #include <SFML/Graphics/Glyph.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
+#include <SFML/Graphics/View.hpp>
 #include <SFML/System/String.hpp>
 #include <algorithm>
 #include <array>
@@ -485,6 +486,24 @@ Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
         text(piece.words, {x, baseline.y}, look);
         x += textWidth(piece.words, look);
     }
+}
+
+//----------------------------------------------------------------
+//
+// The origin goes on a whole pixel, or the letters blur.
+//
+void
+Canvas::inside(sf::Vector2f origin, float scale, const std::function<void(Canvas&)>& draw)
+{
+    const sf::View     before = target_.getView();
+    const sf::Vector2f start{std::round(origin.x * scale_) / scale_,
+                             std::round(origin.y * scale_) / scale_};
+    sf::View moved((before.getCenter() - start) / scale, before.getSize() / scale);
+    moved.setViewport(before.getViewport());
+    target_.setView(moved);
+    Canvas canvas(target_, fonts_, scale_ * scale);
+    draw(canvas);
+    target_.setView(before);
 }
 
 //----------------------------------------------------------------

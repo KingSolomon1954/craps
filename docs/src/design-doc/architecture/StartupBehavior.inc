@@ -42,7 +42,8 @@ variable, when set, replaces the default shown.
      - read/write
      - ``state.yaml``: last table and players, written at quit; a
        memory only, see `Choosing the Table and Players`_.
-       Also the log file.
+       Also the log file, and ``gui-state.yaml``, where the graphical
+       edition keeps its windows.
 
 The configuration is resolved in layers, each overriding the one before:
 built-in defaults, the files (packaged ``sys-config.yaml``, then the

@@ -8,6 +8,7 @@ find_package(SFML REQUIRED CONFIG)
 
 add_library(gui STATIC
     src/GuiView.cpp
+    src/core/GuiMemory.cpp
     src/core/GuiThread.cpp
     src/core/Requests.cpp
     src/core/ScreenFit.cpp
@@ -32,6 +33,9 @@ add_library(gui STATIC
     src/table/ChipStrip.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
+    src/table/ProgressiveBoard.cpp
+    src/table/ProgressiveLayout.cpp
+    src/table/ProgressivePayouts.cpp
     src/table/RollButton.cpp
     src/table/RollHistory.cpp
     src/table/Seats.cpp
@@ -40,6 +44,7 @@ add_library(gui STATIC
     src/table/TipsSwitch.cpp
     src/table/Words.cpp
     src/windows/EntryWindow.cpp
+    src/windows/FloatingWindow.cpp
 )
 
 target_include_directories(gui

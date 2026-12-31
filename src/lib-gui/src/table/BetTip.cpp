@@ -112,6 +112,22 @@ Gui::drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table
     addFolded(lines, canvas, plan.words,
               {Face::TextBold, 18.0f, fine ? style.gold : style.lose,
                Align::Left});
+    if (const ShownLadder* ladder = findLadder(table, offer.place()))
+    {
+        for (const std::string& words : ladderWords(*ladder, 0))
+        {
+            addFolded(lines, canvas, words, plain(style));
+        }
+        lines.push_back({offerLimits(offer), plain(style)});
+        if (offer.betId != 0)
+        {
+            lines.push_back({"Your bet " + Gen::MoneyUtils::toString(offer.betNow),
+                             {Face::TextBold, 18.0f, style.seats[ShownTable::userSeat],
+                              Align::Left}});
+        }
+        drawLines(canvas, style, lines, mouse);
+        return;
+    }
     if (offer.maximum != 0)  // Not a place where no bet can be made
     {
         addFolded(lines, canvas, offerPays(offer, table), plain(style));
@@ -200,11 +216,48 @@ Gui::drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse)
 //----------------------------------------------------------------
 
 void
+Gui::drawMarkerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                   std::size_t seat, const ShownProgressive& bet, sf::Vector2f mouse)
+{
+    const TextLook name = heading(style.seats[seat]);
+    std::vector<Line> lines
+    {
+        {canvas.cutToFit(table.seats[seat]->name, name, widest), name}
+    };
+    for (const std::string& words : progressiveWords(bet))
+    {
+        addFolded(lines, canvas, words, plain(style));
+    }
+    drawLines(canvas, style, lines, mouse);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawLadderTip(Canvas& canvas, const TableStyle& style, const ShownLadder& ladder,
+                   unsigned count, sf::Vector2f mouse)
+{
+    std::vector<Line> lines
+    {
+        {progressiveName(ladder.kind, ladder.number), heading(style.gold)}
+    };
+    for (const std::string& words : ladderWords(ladder, count))
+    {
+        addFolded(lines, canvas, words, plain(style));
+    }
+    drawLines(canvas, style, lines, mouse);
+}
+
+//----------------------------------------------------------------
+
+void
 Gui::drawProgressiveTip(Canvas& canvas, const TableStyle& style,
-                        const ShownTable& table, sf::Vector2f mouse)
+                        const ShownTable& table, bool isOpen, sf::Vector2f mouse)
 {
     std::vector<Line> lines;
     lines.push_back({"Progressive Bets", heading(style.gold)});
+    lines.push_back({isOpen ? "Click or v to close" : "Click or v to open",
+                     {Face::TextBold, 18.0f, style.gold, Align::Left}});
     addFolded(lines, canvas, "Small bets that pay more as a streak builds",
               plain(style));
     if (const auto& user = table.seats[ShownTable::userSeat];
