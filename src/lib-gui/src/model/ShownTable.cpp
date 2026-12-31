@@ -5,11 +5,40 @@
 //----------------------------------------------------------------
 
 #include <gui/model/ShownTable.h>
+#include <craps/CrapsBet.h>
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
+#include <craps/PlayerStats.h>
 #include <algorithm>
 
 using namespace Gui;
+
+namespace {
+
+//----------------------------------------------------------------
+//
+// A Pass Line or Don't Pass bet has the point as its pivot, but stays on
+// its line. All others with a pivot are on that number.
+//
+std::vector<ShownBet>
+copyBets(const Craps::Player& player, unsigned point)
+{
+    std::vector<ShownBet> bets;
+    for (const Craps::BetPtr& bet : player.getBets())
+    {
+        const BetName name   = bet->betName();
+        const bool    onLine = name == BetName::PassLine || name == BetName::DontPass;
+        const bool    flags  = bet->canTakeFlag();
+        bets.push_back({name, onLine ? 0 : bet->pivot(),
+                        bet->contractAmount(), bet->oddsAmount(),
+                        flags && !bet->isLiveNextRoll(point),
+                        flags && !bet->flagsAreDefault()
+                            ? Ctrl::BetFlags::flagText(*bet) : ""});
+    }
+    return bets;
+}
+
+} // namespace
 
 //----------------------------------------------------------------
 
@@ -58,8 +87,13 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
             .onTable   = player->getAmountOnTable(),
             .numProgressive = player->getNumProgressiveBets(),
             .progressive    = player->getProgressiveAmountOnTable(),
+            .won       = player->getCurrentStats().betStats.totNumWinsAllBets,
+            .lost      = player->getCurrentStats().betStats.totNumLoseAllBets,
+            .lastWon   = player->getLastRollStats().amountWin,
+            .lastLost  = player->getLastRollStats().amountLose,
             .isUser    = isUser(player),
-            .isShooter = player == shooter
+            .isShooter = player == shooter,
+            .bets      = copyBets(*player, shown.point)
         };
     }
 

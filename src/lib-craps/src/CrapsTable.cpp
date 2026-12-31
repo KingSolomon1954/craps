@@ -10,7 +10,6 @@
 #include <controller/core/Globals.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
-#include <fmt/format.h>
 #include <algorithm>
 #include <iterator>
 #include <cassert>
@@ -471,25 +470,21 @@ CrapsTable::isBetAllowed(BetName betName, std::string& diag) const
         return false;
     }
 
-    const auto name = EnumBetName::toString(betName);
-
     if (point_ == 0 &&
         (betName == BetName::Come || betName == BetName::DontCome))
     {
-        const auto alternative =
-            betName == BetName::Come ? "Pass line" : "Dont Pass";
-
-        diag = fmt::format(
-            "{} bet is not allowed on come out roll. Use {} bet instead.",
-            name, alternative);
+        diag = betName == BetName::Come
+            ? "A Come bet is not allowed on the come out roll. "
+              "Use a Pass Line bet instead."
+            : "A Don't Come bet is not allowed on the come out roll. "
+              "Use a Don't Pass bet instead.";
         return false;
     }
 
     if (point_ != 0 && betName == BetName::DontPass)
     {
-        diag = fmt::format(
-            "{} bet is not allowed on after established point. "
-            "Use Dont Come bet instead.", name);
+        diag = "A Don't Pass bet is not allowed after the point is established. "
+               "Use a Don't Come bet instead.";
         return false;
     }
 

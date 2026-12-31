@@ -1,0 +1,41 @@
+//----------------------------------------------------------------
+//
+// File: BetTip.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <gui/draw/Canvas.h>
+#include <gui/model/ShownTable.h>
+#include <gui/style/TableStyle.h>
+#include <gui/table/BetPlan.h>
+#include <gui/table/Bets.h>
+#include <cstddef>
+
+namespace Gui {
+
+/// Draws the tip for the location under the mouse: the bet, what a click
+/// does, what it pays, when it wins, the limits, and the user's bet there.
+void drawBetTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                const ShownOffer& offer, const BetPlan& plan, sf::Vector2f mouse);
+
+/// Draws the tip for a chip, the user's own too: whose it is, and the bet.
+void drawChipTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                 const ChipAt& chip, sf::Vector2f mouse);
+
+/// Draws the panel for the player at a seat: the full name, and the same
+/// numbers as the console's Player area.
+void drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                   std::size_t seat, sf::Vector2f mouse);
+
+/// Draws the tip for the roll history: what its colors mean.
+void drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse);
+
+/// Draws the tip for the title of the progressive strip.
+void drawProgressiveTip(Canvas& canvas, const TableStyle& style,
+                        const ShownTable& table, sf::Vector2f mouse);
+
+} // namespace Gui
+
+//----------------------------------------------------------------

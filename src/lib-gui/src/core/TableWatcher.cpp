@@ -7,6 +7,7 @@
 #include <gui/core/TableWatcher.h>
 #include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
+#include <algorithm>
 #include <mutex>
 #include <utility>
 
@@ -19,11 +20,20 @@ struct TableWatcher::Inbox
     std::mutex                mutex;
     Copy                      copy;     // Empty when closed
     std::optional<ShownTable> newest;
+    std::optional<Notice>     notice;
 
     void onChange()
     {
         std::lock_guard<std::mutex> lock(mutex);
         if (copy) newest = copy();
+    }
+
+    void onAnswer(bool accepted, const std::string& done, const Gen::ErrorPass& error)
+    {
+        onChange();
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!accepted)          notice = Notice{error.description(), false};
+        else if (!done.empty()) notice = Notice{done, true};
     }
 };
 
@@ -73,12 +83,47 @@ TableWatcher::start(Copy copy)
         Ctrl::UslTableSwitched,
         Ctrl::UslPlayerBetsChanged,
         Ctrl::UslPlayerSessionStatsChanged,
+        Ctrl::UslPlayerLastRollStatsChanged,
         Ctrl::UslPlayerBalanceChanged,
         Ctrl::UslPlayerJoinedTable,
         Ctrl::UslPlayerLeftTable,
         Ctrl::UslPlayerRenamed,
         Ctrl::UslUserPlayerSwitched>(inbox_);
-    Gen::EventManager::instance().publish(CopyNow{});
+
+    auto& events = Gen::EventManager::instance();
+    events.subscribe<Ctrl::RspMakeBet>([inbox = inbox_](const Ctrl::RspMakeBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "", rsp.error);
+    });
+    events.subscribe<Ctrl::RspOddsBet>([inbox = inbox_](const Ctrl::RspOddsBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "", rsp.error);
+    });
+    events.subscribe<Ctrl::RspRemoveBet>([inbox = inbox_](const Ctrl::RspRemoveBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, "", rsp.error);
+    });
+    events.subscribe<Ctrl::RspSetBetFlags>([inbox = inbox_](const Ctrl::RspSetBetFlags& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
+    events.subscribe<Ctrl::RspEditQuickBets>(
+        [inbox = inbox_](const Ctrl::RspEditQuickBets& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
+    events.subscribe<Ctrl::RspEditAutoOdds>(
+        [inbox = inbox_](const Ctrl::RspEditAutoOdds& rsp)
+    {
+        std::string words = rsp.message;
+        std::ranges::replace(words, '\n', ' ');  // A notice is one line
+        inbox->onAnswer(rsp.accepted, words, rsp.error);
+    });
+    events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.description, rsp.error);
+    });
+    events.publish(CopyNow{});
 }
 
 //----------------------------------------------------------------
@@ -99,6 +144,16 @@ TableWatcher::take()
     if (!inbox_) return std::nullopt;
     std::lock_guard<std::mutex> lock(inbox_->mutex);
     return std::exchange(inbox_->newest, std::nullopt);
+}
+
+//----------------------------------------------------------------
+
+std::optional<Notice>
+TableWatcher::takeNotice()
+{
+    if (!inbox_) return std::nullopt;
+    std::lock_guard<std::mutex> lock(inbox_->mutex);
+    return std::exchange(inbox_->notice, std::nullopt);
 }
 
 //----------------------------------------------------------------

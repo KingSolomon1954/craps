@@ -59,10 +59,33 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     REQUIRE(newest);
     CHECK(newest->rolls == 3);
 
+    CHECK_FALSE(watcher.takeNotice());
+    Ctrl::RspUndoBet undone;
+    undone.accepted    = true;
+    undone.description = "Took it down";
+    Gen::EventManager::instance().publish(undone);
+    waitForEvents();
+    CHECK(watcher.take());
+    const auto notice = watcher.takeNotice();
+    REQUIRE(notice);
+    CHECK(notice->good);
+    CHECK(notice->words == "Took it down");
+
+    Ctrl::RspMakeBet refused;
+    refused.error.setDescription("Too late");
+    Gen::EventManager::instance().publish(refused);
+    waitForEvents();
+    CHECK(watcher.take());                       // Puts right what was counted on
+    const auto why = watcher.takeNotice();
+    REQUIRE(why);
+    CHECK_FALSE(why->good);
+    CHECK(why->words == "Too late");
+    CHECK_FALSE(watcher.takeNotice());
+
     watcher.stop();
     Gen::EventManager::instance().publish(Ctrl::UslBettingOpened{});
     waitForEvents();
-    CHECK(copies == 3);
+    CHECK(copies == 5);
     CHECK_FALSE(watcher.take());
 }
 

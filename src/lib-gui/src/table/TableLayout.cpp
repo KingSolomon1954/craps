@@ -149,6 +149,16 @@ TableLayout::find(BetName bet, unsigned number) const
 
 //----------------------------------------------------------------
 
+sf::FloatRect
+TableLayout::onScreen(sf::Vector2f corner, sf::Vector2f size)
+{
+    const sf::Vector2f most = screen - size;
+    return {{std::clamp(corner.x, 0.0f, most.x), std::clamp(corner.y, 0.0f, most.y)},
+            size};
+}
+
+//----------------------------------------------------------------
+
 sf::Vector2f
 TableLayout::chipCenter(const TableSpot& spot, std::size_t seat)
 {

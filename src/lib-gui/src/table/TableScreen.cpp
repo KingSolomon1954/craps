@@ -6,6 +6,7 @@
 
 #include <gui/table/TableScreen.h>
 #include <gui/draw/Die.h>
+#include <gui/table/Bets.h>
 #include <gui/table/HousePanel.h>
 #include <gui/table/PointPanel.h>
 #include <gui/table/RollHistory.h>
@@ -50,6 +51,7 @@ TableScreen::draw(Canvas& canvas, const ShownTable& table) const
     drawHardways(canvas);
     drawOneRolls(canvas);
     drawProgressive(canvas, table);
+    drawBets(canvas, style_, layout_, table);
 }
 
 //----------------------------------------------------------------
@@ -61,10 +63,9 @@ void
 TableScreen::drawBars(Canvas& canvas, const ShownTable& table) const
 {
     const float width = TableLayout::screen.x;
-    const sf::FloatRect history{{0.0f,  46.0f}, {width,  44.0f}};
-    const sf::FloatRect strip  {{0.0f, 980.0f}, {width, 100.0f}};
+    const sf::FloatRect strip{{0.0f, 980.0f}, {width, 100.0f}};
     canvas.box({{0.0f, 0.0f}, {width, 46.0f}}, style_.bar);
-    canvas.frame(history, style_.gold, 2.0f);
+    canvas.frame(rollHistoryArea(), style_.gold, 2.0f);
     canvas.box(strip, style_.bar);
     canvas.frame(strip, style_.gold, 2.0f);
     if (table.name.empty()) return;  // Nothing to show yet
@@ -322,7 +323,7 @@ void
 TableScreen::drawProgressive(Canvas& canvas, const ShownTable& table) const
 {
     const float left = TableLayout::propsLeft;
-    titleCell(canvas, {{left, 702.0f}, {propsWidth, 46.0f}}, "PROGRESSIVE BETS");
+    titleCell(canvas, TableLayout::progressiveTitle, "PROGRESSIVE BETS");
 
     const float width = propsWidth / static_cast<float>(TableLayout::numSeats);
     for (std::size_t seat = 0; seat < TableLayout::numSeats; ++seat)

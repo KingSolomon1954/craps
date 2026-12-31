@@ -12,6 +12,7 @@
 #include <cui/managers/SurfaceManager.h>
 #include <controller/automation/LastFill.h>
 #include <controller/core/CrapsReaders.h>
+#include <craps/BetOdds.h>
 #include <craps/CrapsTypes.h>
 #include <craps/EnumBetName.h>
 #include <craps/PlayerStats.h>
@@ -21,6 +22,7 @@
 #include <gen/Logger.h>
 #include <ncurses.h>
 #include <array>
+#include <cmath>
 #include <limits>
 #include <map>
 #include <stdexcept>
@@ -126,85 +128,45 @@ std::string percent(unsigned wins, unsigned losses)
 
 //----------------------------------------------------------------
 
-struct BetProfile
+// The odds and the house edge of the bet itself, from the rules of the table
+std::string
+houseEdgeLine(BetName name, unsigned pivot)
 {
-    double houseEdgePct = -1.0;
-    double winPct = -1.0;       // Win percentage among resolved bets.
-    unsigned payoutNum = 0;
-    unsigned payoutDen = 0;
-    std::string_view loses;
-    std::string_view wins;
-};
-
-//----------------------------------------------------------------
-
-BetProfile
-profileFor(BetName name, unsigned pivot)
-{
-    BetProfile p;
-    if (name == BetName::Place)
-    {
-        p.wins = "Wins on the point";
-        p.loses = "Loses on 7";
-        switch (pivot)
-        {
-        case 4: case 10: p = {6.6667, 33.3333, 9, 5, "Loses on 7", "Wins on point"}; break;
-        case 5: case 9:  p = {4.0000, 40.0000, 7, 5, "Loses on 7", "Wins on point"}; break;
-        case 6: case 8:  p = {1.5152, 45.4545, 7, 6, "Loses on 7", "Wins on point"}; break;
-        }
-    }
-    else if (name == BetName::Buy)
-    {
-        switch (pivot)
-        {
-        case 4: case 10: p = {1.6667, 33.3333, 2, 1, "Loses on 7", "Wins on point"}; break;
-        case 5: case 9:  p = {2.0000, 40.0000, 3, 2, "Loses on 7", "Wins on point"}; break;
-        case 6: case 8:  p = {2.2727, 45.4545, 6, 5, "Loses on 7", "Wins on point"}; break;
-        }
-    }
-    else if (name == BetName::Lay)
-    {
-        switch (pivot)
-        {
-        case 4: case 10: p = {1.6667, 66.6667, 1, 2, "Wins on 7", "Loses on point"}; break;
-        case 5: case 9:  p = {2.0000, 60.0000, 2, 3, "Wins on 7", "Loses on point"}; break;
-        case 6: case 8:  p = {2.2727, 54.5455, 5, 6, "Wins on 7", "Loses on point"}; break;
-        }
-    }
-    else if (name == BetName::PassLine || name == BetName::Come)
-        p = {1.4141, 49.2929, 1, 1, "Loses on 7 or craps", "Wins on 7 or point"};
-    else if (name == BetName::DontPass || name == BetName::DontCome)
-        p = {1.3636, 49.2929, 1, 1, "Loses on point", "Wins on 7"};
-    else if (name == BetName::Hardway)
-    {
-        if (Craps::FourTenNums.contains(pivot))
-            p = {11.1111, 11.1111, 7, 1, "Loses on 7 or easy way", "Wins on hard way"};
-        else if (Craps::SixEightNums.contains(pivot))
-            p = {9.0909, 16.6667, 9, 1, "Loses on 7 or easy way", "Wins on hard way"};
-    }
-    else if (name == BetName::Field)
-        p = {5.5556, 44.4444, 0, 0, "Loses on 5, 6, 7, 8", "Wins on 2, 3, 4, 9, 10, 11, 12"};
-    else if (name == BetName::AnyCraps)
-        p = {11.1111, 11.1111, 0, 0, "Loses on all other rolls", "Wins on 2, 3, 12"};
-    else if (name == BetName::AnySeven)
-        p = {16.6667, 16.6667, 0, 0, "Loses on all other rolls", "Wins on 7"};
-    else if (name == BetName::Any711)
-        p = {11.1111, 22.2222, 0, 0, "Loses on all other rolls", "Wins on 7 or 11"};
-    else if (name == BetName::CandE)
-        p = {2.7778, 16.6667, 0, 0, "Loses on all other rolls", "Wins on craps or 11"};
-    else if (name == BetName::Horn)
-        p = {0.0, 16.6667, 0, 0, "Loses on all other rolls", "Wins on 2, 3, 11, 12"};
-    else if (name == BetName::World)
-        p = {13.3333, 33.3333, 0, 0, "Loses on all other rolls", "Wins on 2, 3, 7, 11, 12"};
-    return p;
+    const auto odds = Craps::BetOdds::of(name, pivot,
+                                         Ctrl::CrapsReaders::readTableRules());
+    const bool line = name == BetName::PassLine || name == BetName::DontPass ||
+                      name == BetName::Come     || name == BetName::DontCome;
+    const std::string trueOdds = line || odds.against == 0 ? std::string()
+        : fmt::format("True Odds {}:{} ", odds.against, odds.infavor);
+    return trueOdds + fmt::format("House Edge {:.2f}%", 100.0 * odds.houseEdge);
 }
 
 //----------------------------------------------------------------
 
+/// The Field numbers that pay more than even money, e.g. "Pays 2:1 on 2, 3:1 on 12"
+std::string
+fieldPaysMoreLine()
+{
+    const auto rules = Ctrl::CrapsReaders::readTableRules();
+    std::string text;
+    for (const unsigned total : {2u, 3u, 4u, 9u, 10u, 11u, 12u})
+    {
+        const auto& pays = rules.fieldPayouts[total];
+        if (pays.numerator <= pays.denominator) continue;
+        text += fmt::format("{}{}:{} on {}", text.empty() ? "Pays " : ", ",
+                            pays.numerator, pays.denominator, total);
+    }
+    return text;
+}
+
+//----------------------------------------------------------------
+
+/// First a line with what the bet pays. drawReference() adds the house edge to it,
+/// except for odds, which are fair at every table.
 using RefArray = std::array<std::string_view, 6>;
 
 static constexpr RefArray Place4or10{
-    "Pays 9:5 True Odds 2:1 House Edge 6.67%",
+    "Pays 9:5",
     "Loses on 7. Wins on 4 or 10 respectively",
     "$10 bet -> $18 profit; $28 total returned",
     "Bet stays on table until a 7 or 4/10 is rolled",
@@ -212,7 +174,7 @@ static constexpr RefArray Place4or10{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Place5or9{
-    "Pays 7:5 True Odds 3:2 House Edge 4.00%",
+    "Pays 7:5",
     "Loses on 7. Wins on 5 or 9 respectively",
     "$10 bet -> $14 profit; $24 total returned",
     "Bet stays on table until a 7 or 5/9 is rolled",
@@ -220,7 +182,7 @@ static constexpr RefArray Place5or9{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Place6or8{
-    "Pays 7:6 True Odds 6:5 House Edge 1.52%",
+    "Pays 7:6",
     "Loses on 7. Wins on 6 or 8 respectively",
     "$12 bet -> $14 profit; $26 total returned",
     "Bet stays on table until a 7 or 6/8 is rolled",
@@ -228,7 +190,7 @@ static constexpr RefArray Place6or8{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Buy4or10{
-    "Pays 2:1 True Odds 2:1 House Edge 1.67%",
+    "Pays 2:1",
     "Loses on 7. Wins on 4 or 10 respectively",
     "$5 bet -> $10 profit; $15 total returned",
     "Bet stays on table until a 7 or 4/10 is rolled",
@@ -236,7 +198,7 @@ static constexpr RefArray Buy4or10{
     "Buy vig/commission rules depend on table settings"
 };
 static constexpr RefArray Buy5or9{
-    "Pays 3:2 True Odds 3:2 House Edge 2.00%",
+    "Pays 3:2",
     "Loses on 7. Wins on 5 or 9 respectively",
     "$2 bet -> $3 profit; $5 total returned",
     "Bet stays on table until a 7 or 5/9 is rolled",
@@ -244,7 +206,7 @@ static constexpr RefArray Buy5or9{
     "Buy vig/commission rules depend on table settings"
 };
 static constexpr RefArray Buy6or8{
-    "Pays 6:5 True Odds 6:5 House Edge 2.27%",
+    "Pays 6:5",
     "Loses on 7. Wins on 6 or 8 respectively",
     "$5 bet -> $6 profit; $11 total returned",
     "Bet stays on table until a 7 or 6/8 is rolled",
@@ -252,7 +214,7 @@ static constexpr RefArray Buy6or8{
     "Buy vig/commission rules depend on table settings"
 };
 static constexpr RefArray Lay4or10{
-    "Pays 1:2 True Odds 1:2 House Edge 1.67%",
+    "Pays 1:2",
     "Wins on 7. Loses on 4 or 10 respectively",
     "$10 bet -> $5 profit; $15 total returned",
     "Bet stays on table until a 7 or 4/10 is rolled",
@@ -260,7 +222,7 @@ static constexpr RefArray Lay4or10{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Lay5or9{
-    "Pays 2:3 True Odds 2:3 House Edge 2.00%",
+    "Pays 2:3",
     "Wins on 7. Loses on 5 or 9 respectively",
     "$9 bet -> $6 profit; $15 total returned",
     "Bet stays on table until a 7 or 5/9 is rolled",
@@ -268,7 +230,7 @@ static constexpr RefArray Lay5or9{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Lay6or8{
-    "Pays 5:6 True Odds 5:6 House Edge 2.27%",
+    "Pays 5:6",
     "Wins on 7. Loses on 6 or 8 respectively",
     "$12 bet -> $10 profit; $22 total returned",
     "Bet stays on table until a 7 or 6/8 is rolled",
@@ -276,7 +238,7 @@ static constexpr RefArray Lay6or8{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Passline{
-    "Pays 1:1 True Odds 2:9. House Edge 1.41%",
+    "Pays 1:1",
     "Wins on 7,11; loses on 2,3,12 (comeout roll)",
     "Otherwise a point is chosen; later wins on point",
     "$10 bet -> $10 profit; $20 total returned",
@@ -284,7 +246,7 @@ static constexpr RefArray Passline{
     "Only bet on comeout; normally cannot be removed"
 };
 static constexpr RefArray Come{
-    "Pays 1:1 True Odds 2:9. House Edge 1.41%",
+    "Pays 1:1",
     "Wins on 7,11; loses on 2,3,12 on comeout roll",
     "Otherwise follows the rolled number as its point",
     "$10 bet -> $10 profit; $20 total returned",
@@ -292,7 +254,7 @@ static constexpr RefArray Come{
     "Can be bet after the comeout roll"
 };
 static constexpr RefArray Dontpass{
-    "Pays 1:1 True Odds 1:12. House Edge 1.36%",
+    "Pays 1:1",
     "Wins on 2,3; loses on 7,11; 12 pushes (comeout)",
     "Otherwise point is chosen; later wins on 7",
     "$10 bet -> $10 profit; $20 total returned",
@@ -300,7 +262,7 @@ static constexpr RefArray Dontpass{
     "Only bet on comeout; may be removed by table rules"
 };
 static constexpr RefArray Dontcome{
-    "Pays 1:1 True Odds 1:12. House Edge 1.36%",
+    "Pays 1:1",
     "Wins on 2,3; loses on 7,11; 12 pushes on comeout",
     "Otherwise follows rolled number; later wins on 7",
     "$10 bet -> $10 profit; $20 total returned",
@@ -356,7 +318,7 @@ static constexpr RefArray DontOddsBet6or8{
     "Off on comeout roll by default (configurable)"
 };
 static constexpr RefArray Hardway4or10{
-    "Pays 7:1 True Odds 8:1 House Edge 11.11%",
+    "Pays 7:1",
     "Wins when the point rolls hard (double 2s or 5s)",
     "Loses on 7 or when the point rolls easy",
     "$1 bet -> $7 profit; $8 total returned",
@@ -364,7 +326,7 @@ static constexpr RefArray Hardway4or10{
     "Can be bet anytime; may be turned off by rules"
 };
 static constexpr RefArray Hardway6or8{
-    "Pays 9:1 True Odds 10:1 House Edge 9.09%",
+    "Pays 9:1",
     "Wins when the point rolls hard (double 3s or 4s)",
     "Loses on 7 or when the point rolls easy",
     "$1 bet -> $9 profit; $10 total returned",
@@ -372,15 +334,15 @@ static constexpr RefArray Hardway6or8{
     "Can be bet anytime; may be turned off by rules"
 };
 static constexpr RefArray Field{
-    "Pays 1:1, True Odds 4:5. House Edge 5.56%",
-    "Pays 2:1 on 2,12",
+    "Pays 1:1",
+    "",  // What pays more, from the table's rules
     "Loses on 5,6,7,8 Wins on 2,3,4,9,10,11,12",
     "$10 bet -> $10 profit; $20 total returned",
     "Bet stays on table for one roll",
     "Can be bet anytime"
 };
 static constexpr RefArray AnyCraps{
-    "Pays 7:1. House Edge depends on table payout",
+    "Pays 7:1",
     "Wins on 2, 3, or 12",
     "Loses on every other roll",
     "$1 bet -> $7 profit; $8 total returned",
@@ -388,7 +350,7 @@ static constexpr RefArray AnyCraps{
     "Can be bet before any roll"
 };
 static constexpr RefArray AnySeven{
-    "Pays 4:1. House Edge depends on table payout",
+    "Pays 4:1",
     "Wins on 7",
     "Loses on every other roll",
     "$1 bet -> $4 profit; $5 total returned",
@@ -396,7 +358,7 @@ static constexpr RefArray AnySeven{
     "Can be bet before any roll"
 };
 static constexpr RefArray Any711{
-    "Pays 3:1. House Edge depends on table payout",
+    "Pays 3:1",
     "Wins on 7 or 11",
     "Loses on every other roll",
     "$1 bet -> $3 profit; $4 total returned",
@@ -404,7 +366,7 @@ static constexpr RefArray Any711{
     "Can be bet before any roll"
 };
 static constexpr RefArray CandE{
-    "Craps & Eleven pays depend on table rules",
+    "",
     "Wins on craps (2,3,12) or 11",
     "Loses on every other roll",
     "Payout depends on which number is rolled",
@@ -412,7 +374,7 @@ static constexpr RefArray CandE{
     "Can be bet before any roll"
 };
 static constexpr RefArray Horn{
-    "Horn payout depends on the number rolled",
+    "",
     "Wins on 2, 3, 11, or 12",
     "Loses on every other roll",
     "Payout depends on which number is rolled",
@@ -653,9 +615,16 @@ DialogBetAmount::drawReference()
     // in the reference area, along with the remaining bet-specific guidance.
     for (std::size_t i = 0; i < lines.size(); ++i)
     {
-        const std::string line = i == 0
-            ? referencePayoutDetails(lines[i])
-            : std::string(lines[i]);
+        std::string line(lines[i]);
+        if (i == 0)
+        {
+            line = cb.isOddsBet() ? referencePayoutDetails(lines[i])
+                                  : houseEdgeLine(cb.getBetName(), cb.getPivot());
+        }
+        else if (i == 1 && cb.getBetName() == BetName::Field)
+        {
+            line = fieldPaysMoreLine();
+        }
         mvwaddstr(pWin_, 13 + static_cast<int>(i), 2,
                   padLine(line).c_str());
     }
@@ -692,25 +661,18 @@ DialogBetAmount::drawStatistics()
     const Gen::Money playerTotal      = playerWins.amountBet + playerLosses.amountBet;
     const Gen::Money playerWinAmount  = playerWins.amount;
     const Gen::Money playerLoseAmount = playerLosses.amount;
-    const BetProfile profile          = profileFor(cb.getBetName(), cb.getPivot());
-    std::string expected = "--";
-    std::string expectedPct = "--.-%";
-
-    if (profile.winPct >= 0.0)
-        expectedPct = fmt::format("{:.1f}%", profile.winPct);
+    const auto odds = Craps::BetOdds::of(cb.getBetName(), cb.getPivot(),
+                                         Ctrl::CrapsReaders::readTableRules());
+    const std::string expectedPct = fmt::format("{:.1f}%", 100.0 * odds.winRate);
 
     // The house edge applies to the contract portion only; odds bets are
     // fair. Use the recorded contract-only amount for the expected result.
     const Gen::Money contractTotal =
         playerTotal - playerWins.oddsBet - playerLosses.oddsBet;
-    if (profile.houseEdgePct >= 0.0)
-    {
-        const double loss =
-            static_cast<double>(contractTotal) * profile.houseEdgePct / 100.0;
-        expected = profile.houseEdgePct == 0.0
-            ? expectedMoney(loss)
-            : "-" + expectedMoney(loss);
-    }
+    const double net = odds.profit * static_cast<double>(contractTotal);
+    const std::string expected =
+        std::string(net <= -0.005 ? "-" : net >= 0.005 ? "+" : "") +
+        expectedMoney(std::abs(net));
 
     // Explicit field widths keep the labels aligned between all three rows.
     // The statistics area has 56 usable columns starting at column 2.

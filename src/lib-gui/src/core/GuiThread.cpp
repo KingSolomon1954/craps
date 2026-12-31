@@ -5,15 +5,20 @@
 //----------------------------------------------------------------
 
 #include <gui/core/GuiThread.h>
+#include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
+#include <gui/model/Offers.h>
 #include <gui/style/Fonts.h>
+#include <gui/table/BetMaker.h>
 #include <gui/table/TableScreen.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/CrapsReaders.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/Globals.h>
+#include <controller/core/PlayerManager.h>
+#include <controller/core/UndoManager.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <SFML/Graphics.hpp>
@@ -23,6 +28,36 @@
 #include <utility>
 
 using namespace Gui;
+
+namespace {
+
+//----------------------------------------------------------------
+//
+// The character of a hot key, or 0. Not from typed text, which repeats
+// while a key is down.
+//
+char
+hotKey(sf::Keyboard::Key key)
+{
+    using Key = sf::Keyboard::Key;
+    const auto from = [key](Key first, char character)
+    {
+        return static_cast<char>(character + static_cast<int>(key) -
+                                 static_cast<int>(first));
+    };
+    if (key >= Key::A       && key <= Key::Z)       return from(Key::A, 'a');
+    if (key >= Key::Num0    && key <= Key::Num9)    return from(Key::Num0, '0');
+    if (key >= Key::Numpad0 && key <= Key::Numpad9) return from(Key::Numpad0, '0');
+    switch (key)
+    {
+        case Key::Escape:    return MenuItem::escape;
+        case Key::Enter:     return EntryWindow::enter;  // The number pad's too
+        case Key::Backspace: return EntryWindow::backspace;
+        default:             return '\0';
+    }
+}
+
+} // namespace
 
 //----------------------------------------------------------------
 
@@ -54,8 +89,16 @@ GuiThread::start()
 
     watcher_.start([]
     {
-        ShownTable copy = copyTable(*Gbl::pTable,
-                                    Ctrl::CrapsReaders::getUserPlayerId());
+        const std::string user = Ctrl::CrapsReaders::getUserPlayerId();
+        ShownTable copy = copyTable(*Gbl::pTable, user);
+        if (Ctrl::PlayerPrefs* prefs = Gbl::pPlayerMgr->getPrefs(user))
+        {
+            copy.offers = copyOffers(*Gbl::pTable, user,
+                                     prefs->lastFill().getLastFills());
+            copyAutomation(copy, prefs->quickBets(), prefs->autoOdds());
+        }
+        copy.userId     = user;
+        copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
         return copy;
     });
@@ -118,26 +161,76 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
 
     ShownTable shown;
     Backdrop   backdrop;  // Changes only when the shown table does
+    BetMaker   betMaker(table.style());
+
+    bool       held   = false;  // The countdown, for a menu
+    bool       typing = false;  // Before the last key went down
+
+    auto carryOut = [&](const TableAction& action)
+    {
+        if (action.what == TableAction::What::Bet) countOrder(shown, action.bet);
+        sendRequest(action, shown.userId);
+    };
 
     while (!stopRequested_)
     {
+        // From pixels to where that is in the design
+        auto place = [&](sf::Vector2i pixel)
+        {
+            return window.mapPixelToCoords(
+                pixel, ScreenFit(TableLayout::screen, window.getSize()).view);
+        };
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
             {
                 Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             }
-            // Until there is a roll button
-            else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
-                     key != nullptr && key->code == sf::Keyboard::Key::R)
+            else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
             {
-                Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
+                // The hot key that opens a window is not typed in it
+                typing = betMaker.isTyping();
+                if (key->control || key->alt || key->system) continue;
+                if (const char hot = hotKey(key->code)) carryOut(betMaker.key(shown, hot));
+            }
+            else if (const auto* text = event->getIf<sf::Event::TextEntered>())
+            {
+                if (typing) betMaker.type(text->unicode);
+            }
+            else if (const auto* moved = event->getIf<sf::Event::MouseMoved>())
+            {
+                betMaker.moveMouse(place(moved->position));
+            }
+            else if (event->is<sf::Event::MouseLeft>())
+            {
+                betMaker.moveMouse(std::nullopt);
+            }
+            else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
+                     click != nullptr)
+            {
+                const sf::Vector2f point = place(click->position);
+                if (click->button == sf::Mouse::Button::Left)
+                {
+                    carryOut(betMaker.press(shown, point));
+                }
+                else if (click->button == sf::Mouse::Button::Right)
+                {
+                    betMaker.pressRight(shown, point);
+                }
             }
         }
         if (std::optional<ShownTable> newer = watcher_.take())
         {
+            betMaker.tableChanged(shown, *newer);
             shown = std::move(*newer);
             backdrop.expire();
+        }
+        // After the table, because a roll takes the notice away
+        if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
+        if (betMaker.menuOpen() != held)
+        {
+            held = !held;
+            holdCountdown(held);
         }
         window.clear(table.style().background);
         backdrop.draw(window, [&](sf::RenderTarget& target)
@@ -148,6 +241,10 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             Canvas canvas(target, fonts, fit.scale);
             table.draw(canvas, shown);
         });
+        const ScreenFit fit(TableLayout::screen, window.getSize());
+        window.setView(fit.view);
+        Canvas canvas(window, fonts, fit.scale);
+        betMaker.draw(canvas, shown);
         window.display();
     }
 }

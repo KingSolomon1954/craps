@@ -11,6 +11,13 @@
 
 namespace Gui {
 
+/// A chip of one value, in dollars
+struct ChipStyle
+{
+    unsigned value;
+    Gradient color;
+};
+
 struct TableStyle
 {
     sf::Color background;  ///< Behind everything, and around the table
@@ -26,8 +33,16 @@ struct TableStyle
     Gradient  lose;
     Gradient  point;       ///< A point being made, and the come out
     Gradient  openSeat;
+    Gradient  off;         ///< A button that does nothing now
+    Gradient  hot;         ///< A button under the mouse
+    Gradient  roll;        ///< The button that rolls the dice
+    Gradient  rollHot;     ///< The same, under the mouse
+    sf::Color glint;       ///< Added to the blue of a location that takes a bet: purple
     std::array<Gradient, 6> seats;  ///< Each seat's own color
 
+    std::array<ChipStyle, 4> chips; ///< From the smallest value up
+
+    const ChipStyle& chipFor(unsigned amount) const;
     static TableStyle royalBlue();
 };
 
@@ -39,6 +54,8 @@ struct TableStyle
 
 Everything that draws takes its colors from here, so another table is
 another TableStyle. royalBlue() is the Las Vegas Strip.
+
+chipFor() is the largest chip that is not more than the amount.
 
 */
 

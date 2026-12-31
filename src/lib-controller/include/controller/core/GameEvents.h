@@ -1074,9 +1074,9 @@ struct RspEditQuickBets : public GameEvent
 /// | Action     | Uses                                                   |
 /// | ---------- | ------------------------------------------------------ |
 /// | SetEnabled | enabled                                                |
-/// | Set        | betName, point (0 = all points), and multiple or       |
-/// |            | amount. An amount is exact dollars; otherwise multiple |
-/// |            | is times the contract. Both zero unsets.               |
+/// | Set        | betName, point (0 = all points), and one of multiple,  |
+/// |            | amount or maxOdds. An amount is exact dollars, a       |
+/// |            | multiple is times the contract. None of them unsets.   |
 /// | Preset345  | nothing; 3x on 4 and 10, 4x on 5 and 9, 5x on 6 and 8  |
 /// | Clear      | nothing; clears every setting                          |
 struct ReqEditAutoOdds : public GameEvent
@@ -1090,6 +1090,7 @@ struct ReqEditAutoOdds : public GameEvent
     unsigned        point    = 0;
     unsigned        multiple = 0;
     Gen::Money      amount   = 0;
+    bool            maxOdds  = false;   ///< The most the table allows
 
     ReqEditAutoOdds()
         : GameEvent{EventSource::View, EventType::ReqEditAutoOdds}

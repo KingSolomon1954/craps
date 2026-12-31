@@ -21,7 +21,8 @@ What Is Where
    * - Roll history
      - The rolls, newest first, across the whole width, in the console's
        colors for a point, a winner and a seven-out, and in the format the
-       player chose there.
+       player chose there. With the mouse over it, a tip says what the colors
+       mean.
    * - Far rail
      - The point, the roll number, the shooter and the last roll, where they
        are easy to find. Then the house's chips, and the house's numbers, the
@@ -65,7 +66,7 @@ Rolling and the Countdown
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
 * The roll number counts the rolls of the session, as on the console.
-* Until there is a roll button the R key rolls the dice.
+* The r key rolls the dice too.
 * With no point the point area says COME OUT, and the marker is turned to OFF
   and rests in the empty box to the left of the numbers.
 
@@ -134,8 +135,9 @@ places at the ends are narrower, so a long name is cut short there. Amounts
 are never cut. They get smaller when they do not fit.
 
 With the mouse over a seat, a panel shows the same information as the
-console's Player area, with the full name. It works for every player, buddies
-too.
+console's Player area, with the full name: the balance and net, the bets on the
+table, how many bets were won and lost this session, and the last roll. It works
+for every player, buddies too.
 
 Progressive Bets on the Table
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -223,17 +225,111 @@ Betting with the Mouse
 ^^^^^^^^^^^^^^^^^^^^^^
 
 #. The user clicks chips in the bottom strip to form an amount. Clear sets it
-   back to nothing.
-#. When the mouse is over a location where a bet is legal right now, the
-   location changes color, and a tip gives its name, its payout and what a
-   click will do. A location where a bet is not legal does not light up, and
-   the tip says why.
+   back to nothing, and so does every roll.
+#. When the mouse is over a location where a bet is allowed now, the location
+   lights up in purple. That is all it means. Whether the chips suit the bet is
+   in the tip.
 #. A click sends the same request the console sends. When the engine accepts
    the bet, the user's hands carry the chips there. If it refuses, a message
    says why and nothing moves.
 
-Whether a bet is legal comes from the engine. The GUI keeps no rules of its
-own.
+What a click does:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Amount in the strip
+     - A click
+   * - Some chips
+     - Adds them to the bet. The console sets a bet to the amount instead.
+   * - Nothing, no bet there, and a last fill
+     - Bets the last fill.
+   * - Nothing, and a bet is there
+     - Does nothing, so a second click cannot double it. The tip says to pick
+       chips to change the bet. The last fill no longer matters.
+   * - Nothing, and neither
+     - Does nothing. The tip says to pick chips.
+
+So each round starts with the last fills, and picking chips is the exception.
+The strip shows *Last fill* in place of the amount.
+
+A Pass Line, Don't Pass, Come or Don't Come bet that has its number takes odds,
+and then the click, the limits and the last fill are those of the odds. The
+engine would also allow a larger Pass Line bet. That is left to a menu.
+
+The tip gives the bet's name, and then right away what a click does, with where
+the amount comes from: *Click to bet $10 (last fill)* or *Click to bet $15 (chip
+bar)*. Below that is what the bet pays, when it wins, the smallest and largest
+amount and the multiple to use, and the user's own bet there. The largest odds depend on the bet they are for.
+
+Other players are not in it. With the mouse on a chip, the user's own too, a small
+tip says whose it is and how much instead. The location stays lit, and a click
+there still bets for the user. The title of the progressive strip has a tip too.
+
+Experienced players do not need the tips. The *Bet tips* check box in the lower
+right corner of the rail turns off those of the betting places and of the
+progressive title. The places still light up, and a click still says why it
+cannot bet. The panels of the seats and the tip of the roll history
+stay, and so do the small tips of the chips, because they are the only place that
+gives an exact amount.
+The switch is not remembered from one start to the next yet.
+
+A click that cannot bet shows the reason in a notice above the strip. When the
+reason is the amount, too small, too large, not a multiple or no chips, the
+amount in the strip flashes red as well. There is no dialog to close.
+
+The bet appears when the engine has accepted it. If it refuses, a notice above
+the strip says why. The notice goes away after a few seconds, or with the next
+click or roll. Two quick clicks add twice: the first is counted as done until the
+next copy of the table arrives.
+
+Undo takes back the last change since the roll, and the notice says what that
+was. It is dimmed when there is nothing to undo.
+
+A click with the right button opens a menu for the bet:
+
+* Bet the last fill, which replaces what is there, and take down the odds or the
+  whole bet. The amounts are in the menu.
+* Turn the bet, or its odds, off or on: the five choices of the console's Bet
+  Flags. A dot marks those in effect.
+* The same five for all bets, on a second page of the menu.
+* Type an amount, which the bet, or its odds, becomes. That can be less than
+  what is there.
+* Set the AutoOdds for the bet's number: a multiple, dollars, *max* for the most
+  the table allows, or 0 for none.
+* Save the bet as it is now in a QuickBet, a new one or one there is. The odds
+  are saved with a Pass Line or Don't Pass bet. A Come or Don't Come bet is saved
+  without its number and odds, as it would be made again.
+* Show the statistics of the bet: what it pays and when it wins, the house edge,
+  how many of the user's bets were won this session against what to expect, and how
+  the bet would have done had it been made on every roll. A bet with a number is
+  counted for that number. Pass Line and Don't Pass are counted for all points.
+
+The expected rates and the house edge are worked out from the dice and the rules of
+the table (``Craps::BetOdds``), so they follow a table that pays more on the Field
+or takes another commission.
+
+The items are always the same and in the same place. One that does not apply is
+grey, and says why when it is chosen. Every item of every menu has a hot key,
+shown in front of it in lower case, because no Shift is needed (``Gui::Menu``).
+While a menu is open it takes all the keys and clicks, so r does not roll, and the countdown to a buddy's roll is held.
+Escape or a click outside closes it, and so does a roll.
+
+What has to be typed is typed in a small window where the menu was
+(``Gui::EntryWindow``). It starts with what is set now, which the first key
+replaces. Enter accepts and Escape cancels. When the text will not do, the window
+says why and stays open. A click outside does nothing, so a slip of the mouse does
+not lose what was typed. The countdown is held here too.
+
+A chip whose bet does not work on the next roll is darker, with a small black
+button on it, like the OFF side of the puck. With odds it is on the chip of the
+odds. The tip says the same in words, with the flags the player set.
+
+Whether a bet is allowed, and its limits, come from the engine. They are copied
+with the table for every location (``Gui::ShownOffer``), so the tip does not read
+the model. The GUI compares an amount with them only to say beforehand what a
+click will do. The engine has the last word.
 
 Sizes and Scaling
 ^^^^^^^^^^^^^^^^^

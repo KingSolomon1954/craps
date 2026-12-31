@@ -9,22 +9,37 @@ find_package(SFML REQUIRED CONFIG)
 add_library(gui STATIC
     src/GuiView.cpp
     src/core/GuiThread.cpp
+    src/core/Requests.cpp
     src/core/ScreenFit.cpp
     src/core/TableWatcher.cpp
     src/draw/Backdrop.cpp
     src/draw/Canvas.cpp
+    src/draw/Chip.cpp
     src/draw/Die.cpp
+    src/menus/Menu.cpp
+    src/model/Offers.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/BetEntry.cpp
+    src/table/BetMaker.cpp
+    src/table/BetMenu.cpp
+    src/table/BetPlan.cpp
+    src/table/BetStatsPanel.cpp
+    src/table/BetTip.cpp
+    src/table/Bets.cpp
+    src/table/ChipStrip.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
+    src/table/RollButton.cpp
     src/table/RollHistory.cpp
     src/table/Seats.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
+    src/table/TipsSwitch.cpp
     src/table/Words.cpp
+    src/windows/EntryWindow.cpp
 )
 
 target_include_directories(gui

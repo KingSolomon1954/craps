@@ -14,6 +14,16 @@ the Unreleased text as its notes and leaves this file alone.
 ### Changed
 - Updated the compiler and libraries the game is built with. No change to
   how it plays.
+- Clearer wording when a Come, Don't Come or Don't Pass bet is not allowed
+  because of the point.
+
+### Fixed
+- Typing `max` as an AutoOdds setting now sets the most the table allows. It
+  cleared the setting instead.
+- The bet screen now shows the right house edge for C & E (11.11%), Horn
+  (12.5%), and the Field at tables that pay 3 to 1 on 12 (2.78%), and the
+  right expected win rate for the hard 6 and 8 (9.1%) and for a Pass Line,
+  Don't Pass, Come or Don't Come bet that has its number. What the bets pay has not changed.
 
 ### Removed
 - The `--con` and `--gui` options and the `ROYALCRAPS_VIEW_TYPE` environment

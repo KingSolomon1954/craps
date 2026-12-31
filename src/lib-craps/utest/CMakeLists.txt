@@ -7,6 +7,7 @@
 add_executable(craps-ut
     utest-lib-craps.cpp
     BankTest.cpp
+    BetOddsTest.cpp
     BetStatsTest.cpp
     CrapsBetFlagsTest.cpp
     CrapsBetPart1Test.cpp

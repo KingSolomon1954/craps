@@ -7,6 +7,8 @@
 #pragma once
 
 #include <controller/configuration/RollHistoryFormat.h>
+#include <controller/core/BetFlags.h>
+#include <craps/EnumBetName.h>
 #include <gen/MoneyUtils.h>
 #include <array>
 #include <cstddef>
@@ -18,6 +20,17 @@ namespace Craps { class CrapsTable; }  // fwd
 
 namespace Gui {
 
+/// One bet on the felt. Progressive bets are not among them.
+struct ShownBet
+{
+    BetName    name   = BetName::Invalid;
+    unsigned   number = 0;        ///< The number it is on, 0 if on none
+    Gen::Money amount = 0;        ///< Without the odds
+    Gen::Money odds   = 0;
+    bool       off    = false;    ///< Not on the next roll. For a bet with odds, the odds.
+    std::string flags;            ///< How the player set that, if not left to the table
+};
+
 struct ShownPlayer
 {
     std::string name;
@@ -27,8 +40,13 @@ struct ShownPlayer
     Gen::Money  onTable = 0;
     unsigned    numProgressive = 0;  ///< Those of numBets that are progressive
     Gen::Money  progressive    = 0;  ///< Their part of onTable
+    unsigned    won     = 0;      ///< Bets, this session
+    unsigned    lost    = 0;
+    Gen::Money  lastWon  = 0;     ///< On the last roll
+    Gen::Money  lastLost = 0;
     bool        isUser    = false;
     bool        isShooter = false;
+    std::vector<ShownBet> bets;
 };
 
 struct ShownRoll
@@ -52,19 +70,80 @@ struct ShownHouse
     unsigned   lost    = 0;
 };
 
+/// What a bet pays. Nothing when to is 0.
+struct ShownPays
+{
+    unsigned pays = 0;
+    unsigned to   = 0;
+};
+
+/// A part of the bet, or of what it wins, that the house keeps
+struct ShownFee
+{
+    unsigned hundredths = 0;      ///< Of a percent, so 500 is 5%. 0 for no fee.
+    bool     ofWin      = false;  ///< Or of the bet
+    bool     atOnce     = false;  ///< Or only when it wins
+};
+
+/// The mathematics of a bet, and how it did this session
+struct ShownBetStats
+{
+    double     winRate   = 0.0;   ///< What to expect, 0 to 1
+    double     houseEdge = 0.0;   ///< Of the whole bet, without odds, 0 to 1
+    double     profit    = 0.0;   ///< Expected for each dollar, without odds
+    unsigned   against   = 0;     ///< True odds, 6 to 5 against. 0 when there are none.
+    unsigned   infavor   = 0;
+    ShownFee   fee;
+    unsigned   won       = 0;     ///< The user's bets
+    unsigned   lost      = 0;
+    Gen::Money wagered   = 0;     ///< On those, with the odds
+    Gen::Money odds      = 0;     ///< Their part of it
+    int        net       = 0;
+    unsigned   diceWon   = 0;     ///< Had the bet been made on every roll
+    unsigned   diceLost  = 0;
+};
+
+/// What the user can do at one location of the felt right now.
+struct ShownOffer
+{
+    BetName     name     = BetName::Invalid;
+    unsigned    number   = 0;     ///< Of the location, 0 if it has none
+    unsigned    point    = 0;     ///< The number the bet wins or loses on
+    bool        odds     = false; ///< A click is for the odds, not the bet
+    std::string whyNot;           ///< Empty when a bet is allowed
+    Gen::Money  minimum  = 0;
+    Gen::Money  maximum  = 0;
+    Gen::Money  multiple = 1;
+    Gen::Money  current  = 0;     ///< Already bet, or already on the odds
+    Gen::Money  lastFill = 0;     ///< 0 when there is none
+    ShownPays   pays;             ///< Nothing when it depends on the roll
+    unsigned    betId    = 0;     ///< Of the user's bet there, 0 if none
+    Gen::Money  betNow   = 0;     ///< The user's bet there, without the odds
+    Gen::Money  oddsNow  = 0;
+    bool        removable  = false;
+    bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
+    std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
+    unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
+    std::string autoOdds;         ///< "3x", "$50" or "max", empty when not set
+    ShownBetStats stats;
+};
+
+/// A QuickBet of the user
+struct ShownQuickBet
+{
+    std::string name;
+    std::string bets;             ///< "Place 6 $24, Place 8 $24"
+};
+
 struct ShownTable
 {
     static constexpr std::size_t numSeats = 6;
     static constexpr std::size_t userSeat = 1;  ///< Lower left
 
-    /// What a bet pays. Nothing when to is 0.
-    struct Pays
-    {
-        unsigned pays = 0;
-        unsigned to   = 0;
-    };
+    using Pays = ShownPays;
 
     std::string name;
+    std::string userId;
     unsigned    minBet  = 0;
     unsigned    maxBet  = 0;
     unsigned    maxOdds = 0;
@@ -76,11 +155,14 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
+    std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
+    std::vector<ShownQuickBet> quickBets;
+    bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat is a setting of the player, and is left to the caller.
+/// rollFormat, offers, quickBets and canUndo need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

@@ -10,10 +10,10 @@
 
 using namespace Gui;
 
-namespace {
+//----------------------------------------------------------------
 
 const Gradient&
-colorOf(const TableStyle& style, ShownRoll::What what)
+Gui::rollColor(const TableStyle& style, ShownRoll::What what)
 {
     switch (what)
     {
@@ -25,7 +25,13 @@ colorOf(const TableStyle& style, ShownRoll::What what)
     return style.white;
 }
 
-} // namespace
+//----------------------------------------------------------------
+
+sf::FloatRect
+Gui::rollHistoryArea()
+{
+    return {{0.0f, 46.0f}, {1920.0f, 44.0f}};
+}
 
 //----------------------------------------------------------------
 
@@ -45,7 +51,7 @@ Gui::drawRollHistory(Canvas& canvas, const TableStyle& style, const ShownTable& 
     {
         const bool plain = roll.what == ShownRoll::What::Plain;
         const TextLook look{plain ? Face::Text : Face::TextBold, 22.0f,
-                            colorOf(style, roll.what), Align::Left};
+                            rollColor(style, roll.what), Align::Left};
         const std::string words = rollWords(roll, table.rollFormat);
         const float       wide  = canvas.textWidth(words, look);
         if (x + wide > right) break;

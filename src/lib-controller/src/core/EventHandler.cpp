@@ -551,6 +551,7 @@ EventHandler::onReqEditAutoOdds(const Ctrl::ReqEditAutoOdds& ev) const
             AutoOdds::Setting st;
             st.multiple = ev.multiple;
             st.amount   = ev.amount;
+            st.maxOdds  = ev.maxOdds;
             why = ao.set(ev.betName, ev.point, st);
             if (why.empty())
             {

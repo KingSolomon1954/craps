@@ -46,6 +46,8 @@ public:
     static constexpr float tagWidth      = 96.0f;   ///< LAY, PLACE and so on
     static constexpr float numberWidth   = 158.0f;  ///< Column of one number
     static constexpr float propsLeft     = 1172.0f; ///< Hardways and the rest
+    static constexpr sf::FloatRect progressiveTitle{{propsLeft, 702.0f},
+                                                    {620.0f, 46.0f}};
     static constexpr float chipDiameter  = 28.0f;
     static constexpr float oddsShift     = 7.0f;    ///< See oddsCenter()
     static constexpr std::size_t numSeats = 6;
@@ -62,6 +64,8 @@ public:
     const std::vector<TableSpot>& spots() const { return spots_; }
     const TableSpot* spotAt(sf::Vector2f point) const;
     const TableSpot* find(BetName bet, unsigned number = 0) const;
+    /// The area with this corner, moved as needed to stay on the screen
+    static sf::FloatRect onScreen(sf::Vector2f corner, sf::Vector2f size);
     static sf::Vector2f chipCenter(const TableSpot& spot, std::size_t seat);
     static sf::Vector2f betCenter (const TableSpot& spot, std::size_t seat);
     static sf::Vector2f oddsCenter(const TableSpot& spot, std::size_t seat);
@@ -95,7 +99,8 @@ GUI part of the design document.
 @li A bet with odds uses betCenter() and oddsCenter() instead, which put the
     odds half behind the bet.
 
-The progressive bets are not here. They have a window of their own.
+The progressive bets have a window of their own. Only the title of their strip
+is here.
 
 */
 

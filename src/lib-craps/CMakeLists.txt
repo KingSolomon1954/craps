@@ -10,6 +10,7 @@ find_package(fmt CONFIG REQUIRED)
 add_library(craps STATIC
     src/Bank.cpp
     src/BankStats.cpp
+    src/BetOdds.cpp
     src/BetStats.cpp
     src/CrapsBet.cpp
     src/CrapsTable.cpp

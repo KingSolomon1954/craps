@@ -1,0 +1,67 @@
+//----------------------------------------------------------------
+//
+// File: TableAction.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <controller/core/BetFlags.h>
+#include <craps/EnumBetName.h>
+#include <gen/MoneyUtils.h>
+#include <string>
+
+namespace Gui {
+
+/// What a bet, or its odds, is to become
+struct BetOrder
+{
+    BetName    name   = BetName::Invalid;
+    unsigned   number = 0;      ///< Of the location, 0 if it has none
+    bool       odds   = false;
+    unsigned   betId  = 0;      ///< The bet the odds are for
+    Gen::Money total  = 0;
+};
+
+/// Turning bets off or on
+struct FlagOrder
+{
+    bool allBets = false;       ///< Or only the one of the BetOrder
+    Ctrl::BetFlags::Change change = Ctrl::BetFlags::Change::TableDefault;
+};
+
+/// The odds to put on by themselves. All nothing takes the setting away.
+struct AutoOddsOrder
+{
+    unsigned   point    = 0;
+    unsigned   multiple = 0;    ///< Times the bet,
+    Gen::Money amount   = 0;    ///< or in dollars,
+    bool       most     = false;  ///< or what the table allows
+};
+
+/// Where to save the bet of the BetOrder
+struct QuickBetOrder
+{
+    std::string entry;
+    bool        isNew = false;
+    Gen::Money  odds  = 0;      ///< Saved with the bet when not 0
+};
+
+/// What the user asked for on the table
+struct TableAction
+{
+    enum class What
+    {
+        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, Undo, Roll
+    };
+
+    What      what = What::Nothing;
+    BetOrder  bet{};            ///< For all but Undo and Roll
+    FlagOrder flags{};          ///< For SetFlags
+    AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
+    QuickBetOrder quickBet{};   ///< For SaveQuickBet
+};
+
+} // namespace Gui
+
+//----------------------------------------------------------------
