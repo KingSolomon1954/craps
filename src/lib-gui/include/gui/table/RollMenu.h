@@ -20,7 +20,7 @@ class RollMenu
 {
 public:
     /// The windows it opens
-    enum class Window { DeepRolls, ShooterHands };
+    enum class Window { DeepRolls, ShooterHands, DiceStats };
 
     /// What choosing an item came to
     struct Choice

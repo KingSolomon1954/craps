@@ -234,6 +234,20 @@ Gui::drawHandTip(Canvas& canvas, const TableStyle& style, const HandPart& part,
 //----------------------------------------------------------------
 
 void
+Gui::drawWordsTip(Canvas& canvas, const TableStyle& style,
+                  const std::vector<std::string>& words, sf::Vector2f mouse)
+{
+    std::vector<Line> lines;
+    for (const std::string& line : words)
+    {
+        lines.push_back({line, lines.empty() ? heading(style.gold) : plain(style)});
+    }
+    drawLines(canvas, style, lines, mouse);
+}
+
+//----------------------------------------------------------------
+
+void
 Gui::drawMarkerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                    std::size_t seat, const ShownProgressive& bet, sf::Vector2f mouse)
 {

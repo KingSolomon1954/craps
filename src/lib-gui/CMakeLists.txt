@@ -33,6 +33,7 @@ add_library(gui STATIC
     src/table/Bets.cpp
     src/table/ChipStrip.cpp
     src/table/DeepRolls.cpp
+    src/table/DiceStats.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp

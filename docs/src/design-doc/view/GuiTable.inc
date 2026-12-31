@@ -247,6 +247,18 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
 
   It takes the place of the console's Deep Point History, which has the same
   points, spans and results.
+* *Dice Stats* opens a window that compares the dice with fair ones.
+
+  - A column for each total is its share of the rolls. A gold line across it is
+    what fair dice give in the long run. Below are how often it was rolled and how
+    many rolls ago that was last.
+  - The hardways have the same as bars: how often each was made before the easy way
+    or a seven.
+  - One switch, or the a key, goes from this session to all time, which has this
+    session in it. The console's all-time numbers do not, until it is over. The
+    other, or the p key, leaves only the rolls with the point on in the columns.
+    The keys are for this window while it is in front.
+  - The tips give the exact numbers, and how many of the 36 ways make a total.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

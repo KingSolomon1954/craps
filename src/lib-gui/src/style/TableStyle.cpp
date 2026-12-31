@@ -33,6 +33,8 @@ TableStyle::royalBlue()
         .point      = {rgb(0xd9a2ff)},
         .sevenOut   = {rgb(0xf5222f), rgb(0xd00f1e)},
         .pointOn    = {rgb(0x5f82e0), rgb(0x3f5fc0)},
+        .emptyBar   = {rgb(0x33478c), rgb(0x283a78)},
+        .gridLine   = {rgb(0x34487f)},
         .openSeat   = {rgb(0x8fc3a4)},
         .off        = {rgb(0x6f7fb8)},
         .hot        = {rgb(0x6b92ff), rgb(0x3f66dc)},

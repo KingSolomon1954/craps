@@ -18,6 +18,7 @@ namespace {
 constexpr char formatKey = 'f';
 constexpr char deepKey   = 'd';
 constexpr char handsKey  = 'h';
+constexpr char statsKey  = 's';
 
 //----------------------------------------------------------------
 //
@@ -71,6 +72,7 @@ RollMenu::menu(const ShownTable& table, const std::vector<Window>& open) const
         { formatKey, "Format Roll History..." },
         { deepKey,   "Deep Roll History", "", isOpen(Window::DeepRolls) },
         { handsKey,  "Shooter Hands", "", isOpen(Window::ShooterHands) },
+        { statsKey,  "Dice Stats", "", isOpen(Window::DiceStats) },
         { MenuItem::escape, "Close" }
     };
     return menu;
@@ -123,6 +125,7 @@ RollMenu::choose(const MenuItem& item)
     {
         if (item.key == deepKey)  return {.window = Window::DeepRolls};
         if (item.key == handsKey) return {.window = Window::ShooterHands};
+        if (item.key == statsKey) return {.window = Window::DiceStats};
         return {};
     }
 

@@ -20,6 +20,7 @@ struct GuiMemory
     std::optional<WindowPlace> progressive;   ///< Nothing when it was never kept
     std::optional<WindowPlace> deepRolls;     ///< The same
     std::optional<WindowPlace> shooterHands;
+    std::optional<WindowPlace> diceStats;
 
     static GuiMemory load(const std::filesystem::path& stateDir);
     void save(const std::filesystem::path& stateDir) const;  // throws std::runtime_error
@@ -38,6 +39,7 @@ windows:
   progressive:  { x: 236, y: 100, scale: 1 }
   deepRolls:    { x: 588, y: 120, scale: 1 }
   shooterHands: { x: 380, y: 120, scale: 1 }
+  diceStats:    { x: 380, y: 110, scale: 1 }
 @endcode
 
 It is in the user's state directory. It is apart from state.yaml, which the

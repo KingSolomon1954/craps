@@ -13,6 +13,8 @@
 #include <gui/table/BetPlan.h>
 #include <gui/table/Bets.h>
 #include <cstddef>
+#include <string>
+#include <vector>
 
 namespace Gui {
 
@@ -36,6 +38,10 @@ void drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse);
 /// Draws the tip for a part of a shooter's hand: every roll in it.
 void drawHandTip(Canvas& canvas, const TableStyle& style, const HandPart& part,
                  sf::Vector2f mouse);
+
+/// Draws a tip with these lines, the first one as its title.
+void drawWordsTip(Canvas& canvas, const TableStyle& style,
+                  const std::vector<std::string>& words, sf::Vector2f mouse);
 
 /// Draws the tip for a player's marker in the progressive window.
 void drawMarkerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,

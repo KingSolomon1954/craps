@@ -183,6 +183,24 @@ struct ShownQuickBet
     std::string bets;             ///< "Place 6 $24, Place 8 $24"
 };
 
+/// What the dice did, in one session or in all of them
+struct ShownDice
+{
+    struct Hardway
+    {
+        unsigned made   = 0;
+        unsigned easy   = 0;      ///< Lost to the number made the easy way
+        unsigned sevens = 0;      ///< Lost to a seven
+    };
+    unsigned rolls = 0;
+    unsigned hands = 0;           ///< Ended by a seven out
+    unsigned made  = 0;           ///< Points
+    std::array<unsigned, 13> all{};      ///< By the total of the dice
+    std::array<unsigned, 13> pointOn{};  ///< Only rolls with the point on
+    std::array<unsigned, 13> since{};    ///< Rolls since the total. Only for a session.
+    std::array<Hardway, 11>  hardways{}; ///< At 4, 6, 8 and 10
+};
+
 struct ShownTable
 {
     static constexpr std::size_t numSeats = 6;
@@ -203,6 +221,8 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
+    ShownDice                dice;      ///< This session
+    ShownDice                diceAllTime;  ///< This session too
     std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
