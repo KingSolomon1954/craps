@@ -111,6 +111,6 @@ Work in small steps. For each one: compile cleanly, pass the unit tests, then ha
 
 ## CI and releases
 
-Every push runs the shared build: debug and prod with tests, static analysis, coverage, docs. Keywords in the commit message skip parts, such as `[skip-all]`, `[skip-docs]`, `[skip-analysis]` or `[skip-coverage]` (full list in `.github/workflows/shared-build.yml`).
+Every push runs the shared build, as four jobs at the same time: debug and prod, each with tests, coverage, and static analysis with docs. Keywords in the commit message skip parts, such as `[skip-all]`, `[skip-docs]`, `[skip-analysis]` or `[skip-coverage]` (full list in `.github/workflows/shared-build.yml`).
 
 Releases are started by hand from the Release workflow; see `etc/ReleaseHowTo.md`. The release writes `version`, so do not edit it by hand. Do not use `make -n` on release targets: lines containing `$(MAKE)` still run.

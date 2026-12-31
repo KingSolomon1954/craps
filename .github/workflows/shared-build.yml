@@ -2,6 +2,11 @@
 #
 # Builds and tests the code. Called by build.yml on every push.
 #
+# The jobs run at the same time, each on a machine of its own. None uses
+# what another one made: a build tree is large, and handing it over would
+# take away most of the time saved. All of them run to the end when
+# one fails.
+#
 # Releases are not made here. They have their own workflow, release.yml,
 # so a plain build can never publish anything.
 #
@@ -36,12 +41,15 @@ permissions:
 
 jobs:
 
-  shared-build:
+  # Debug build and its unit tests
+  debug:
     runs-on: ubuntu-24.04
-    if: "!contains(github.event.head_commit.message, '[skip-all]')"
+    if: "!contains(github.event.head_commit.message, '[skip-all]') && \
+         !contains(github.event.head_commit.message, '[skip-compile-both]') && \
+         !contains(github.event.head_commit.message, '[skip-compile-debug]')"
 
     steps:
-      
+
       - name: Checkout repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
 
@@ -49,38 +57,73 @@ jobs:
         run: sudo apt install -y podman
 
       - name: Build debug
-        if: "!contains(github.event.head_commit.message, '[skip-compile-both]') && \
-             !contains(github.event.head_commit.message, '[skip-compile-debug]')"
         run: make debug
 
       - name: Run unit tests on debug
-        if: "!contains(github.event.head_commit.message, '[skip-compile-both]') && \
-             !contains(github.event.head_commit.message, '[skip-compile-debug]') && \
-             !contains(github.event.head_commit.message, '[skip-utest-both]') && \
+        if: "!contains(github.event.head_commit.message, '[skip-utest-both]') && \
              !contains(github.event.head_commit.message, '[skip-utest-debug]')"
         run: make unit-test-debug
 
+  # Prod build and its unit tests
+  prod:
+    runs-on: ubuntu-24.04
+    if: "!contains(github.event.head_commit.message, '[skip-all]') && \
+         !contains(github.event.head_commit.message, '[skip-compile-both]') && \
+         !contains(github.event.head_commit.message, '[skip-compile-prod]')"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+
+      - name: Install podman
+        run: sudo apt install -y podman
+
       - name: Build prod
-        if: "!contains(github.event.head_commit.message, '[skip-compile-both]') && \
-             !contains(github.event.head_commit.message, '[skip-compile-prod]')"
         run: make prod
 
       - name: Run unit tests on prod
-        if: "!contains(github.event.head_commit.message, '[skip-compile-both]') && \
-             !contains(github.event.head_commit.message, '[skip-compile-prod]') && \
-             !contains(github.event.head_commit.message, '[skip-utest-both]') && \
+        if: "!contains(github.event.head_commit.message, '[skip-utest-both]') && \
              !contains(github.event.head_commit.message, '[skip-utest-prod]')"
         run: make unit-test-prod
+
+  # A debug build of its own, with profiling, and the unit tests once more
+  coverage:
+    runs-on: ubuntu-24.04
+    if: "!contains(github.event.head_commit.message, '[skip-all]') && \
+         !contains(github.event.head_commit.message, '[skip-coverage]')"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+
+      - name: Install podman
+        run: sudo apt install -y podman
+
+      - name: Run code coverage
+        run: make code-coverage
+
+  # What needs no build. The docs say that there is no coverage report
+  # here. The docs of a release have it, see release.yml.
+  analysis-docs:
+    runs-on: ubuntu-24.04
+    if: "!contains(github.event.head_commit.message, '[skip-all]')"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+
+      - name: Install podman
+        run: sudo apt install -y podman
 
       - name: Run static analysis
         if: "!contains(github.event.head_commit.message, '[skip-analysis]')"
         run: make static-analysis
 
-      - name: Run code coverage
-        if: "!contains(github.event.head_commit.message, '[skip-coverage]')"
-        run: make code-coverage
-
+      # Also when the analysis found something
       - name: Build docs
-        if: "!contains(github.event.head_commit.message, '[skip-docs]')"
-        run: |
-          make docs
+        if: "!cancelled() && \
+             !contains(github.event.head_commit.message, '[skip-docs]')"
+        run: make docs

@@ -24,10 +24,13 @@ include $(D_MAK)/container-registry.mak
 
 _D_CNTR_FILES := $(D_CNTRS)/spec-files
 
+# The gcc16 tools image also compiles the Conan libraries. The build context is
+# the Conan folder, which holds conanfile.py and the lock files.
+#
 cntr-build-gcc16-tools:
-	# Building gcc16 tools container
+	# Building gcc16 tools container, compiles libraries, be patient
 	$(CNTR_TECH) build -t $(CNTR_GCC_16_TOOLS_PATH) \
-	    -f $(_D_CNTR_FILES)/dockerfile-gcc16-tools .
+	    -f $(_D_CNTR_FILES)/dockerfile-gcc16-tools $(D_CONAN)
 
 cntr-push-gcc16-tools: login-$(CNTR_GCC_16_TOOLS_REPO)
 	# Pushing gcc16 tools container
@@ -115,7 +118,7 @@ cntr-pull-sphinx-tools: login-$(CNTR_SPHINX_TOOLS_REPO)
 # ------------ Help Section ------------
 
 HELP_TXT += "\n\
-cntr-build-gcc16-tools,  Creates $(CNTR_GCC_16_TOOLS_NAME) image\n\
+cntr-build-gcc16-tools,  Creates $(CNTR_GCC_16_TOOLS_NAME) image, compiles libraries\n\
 cntr-push-gcc16-tools,   Pushes  $(CNTR_GCC_16_TOOLS_NAME) to $(CNTR_GCC_16_TOOLS_REPO)\n\
 cntr-pull-gcc16-tools,   Pulls   $(CNTR_GCC_16_TOOLS_NAME) from $(CNTR_GCC_16_TOOLS_REPO)\n\
 cntr-build-gcc14-tools,  Creates $(CNTR_GCC_14_TOOLS_NAME) image\n\
