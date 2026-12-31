@@ -260,8 +260,8 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
     The keys are for this window while it is in front.
   - The tips give the exact numbers, and how many of the 36 ways make a total.
 
-The Menu of a Player
-^^^^^^^^^^^^^^^^^^^^
+The Menu of a Seat
+^^^^^^^^^^^^^^^^^^
 
 The right button on a player opens a menu (``Gui::SeatMenu``):
 
@@ -274,6 +274,20 @@ The right button on a player opens a menu (``Gui::SeatMenu``):
   starts with all bets.
 * *Betting Flags* is only for the user: the five choices for all bets, as in the menu
   of a bet.
+* *Switch to Player* and *Rename Player* are only for the user too. The first has a list
+  of the user's other players. The second asks for the name in an entry window,
+  which says at once when another player has it.
+* *Paige Leaves Table* is only for a buddy.
+
+On an open seat the menu is the list of the buddies who are not at the table. Whoever is chosen
+gets the next seat in the order of the shooters, which can be another one than
+was clicked.
+
+A switch, or a buddy leaving, takes the player's bets down and gives the money back. The
+menu asks first when there are any. After a switch the chips that were picked, any open
+menu, and the choice to show one player's bets are gone, as for a new table. The
+names come with the copy of the table (``Gui::copyRoster()``), so the menus read
+nothing from the model.
 
 The bets the user makes while another player is shown alone are on the screen until
 the next roll, so that a click has something to show. The totals at the seats and in

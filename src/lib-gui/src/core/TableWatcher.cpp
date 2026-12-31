@@ -50,6 +50,20 @@ subscribeTo(const std::shared_ptr<Inbox>& inbox)
         [inbox](const Events&) { inbox->onChange(); }), ...);
 }
 
+//----------------------------------------------------------------
+
+std::string
+managed(const Ctrl::RspManagePlayer& rsp)
+{
+    switch (rsp.action)
+    {
+        case Ctrl::PlayerAction::Rename:      return "Your name is now " + rsp.name;
+        case Ctrl::PlayerAction::BuddyJoins:  return rsp.name + " joined the table";
+        case Ctrl::PlayerAction::BuddyLeaves: return rsp.name + " left the table";
+        default:                              return "";
+    }
+}
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -129,6 +143,16 @@ TableWatcher::start(Copy copy)
         std::string words = rsp.message;
         std::ranges::replace(words, '\n', ' ');  // A notice is one line
         inbox->onAnswer(rsp.accepted, words, rsp.error);
+    });
+    events.subscribe<Ctrl::RspSwitchPlayer>(
+        [inbox = inbox_](const Ctrl::RspSwitchPlayer& rsp)
+    {
+        inbox->onAnswer(rsp.switched, "", rsp.error);  // The table says who it is now
+    });
+    events.subscribe<Ctrl::RspManagePlayer>(
+        [inbox = inbox_](const Ctrl::RspManagePlayer& rsp)
+    {
+        inbox->onAnswer(rsp.ok, managed(rsp), rsp.error);
     });
     events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
     {

@@ -20,6 +20,7 @@ add_library(gui STATIC
     src/menus/Menu.cpp
     src/model/Hands.cpp
     src/model/Offers.cpp
+    src/model/Roster.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp

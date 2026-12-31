@@ -171,7 +171,11 @@ void
 Gui::drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                    std::size_t seat, sf::Vector2f mouse)
 {
-    if (!table.seats[seat]) return;
+    if (!table.seats[seat])
+    {
+        drawWordsTip(canvas, style, {"Open Seat", "Right click for a buddy to join"}, mouse);
+        return;
+    }
     const ShownPlayer& player = *table.seats[seat];
     const auto colored = [&](int amount)
     {

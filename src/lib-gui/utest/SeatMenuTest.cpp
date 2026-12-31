@@ -4,6 +4,7 @@
 //
 //----------------------------------------------------------------
 
+#include <gui/model/Roster.h>
 #include <gui/table/BetMaker.h>
 #include <gui/table/Bets.h>
 #include <gui/table/ProgressiveLayout.h>
@@ -40,7 +41,7 @@ TEST_CASE("SeatMenu:only the user has the betting flags")
     SeatMenu   menu;
     menu.open("P-2", {500.0f, 500.0f});
     CHECK(menu.menu(table).title == "Paige");
-    REQUIRE(menu.menu(table).items.size() == 3);
+    REQUIRE(menu.menu(table).items.size() == 4);
     CHECK(menu.menu(table).items[0].words == "Show Paige’s Bets Only");
     CHECK(menu.menu(table).items[1].marked);                  // All, now
     CHECK(menu.key(table, 'g').action.what == What::Nothing);
@@ -147,6 +148,164 @@ TEST_CASE("BetMaker:shows the bets of one player")
     CHECK_FALSE(maker.applyFocus(back));
 
     maker.pressRight(table, Gui::seatArea(4).getCenter());    // Nobody there
+    CHECK(maker.menuOpen());
+    CHECK(maker.key(table, '1').what == What::Nothing);       // Nobody can come
+    CHECK(maker.menuOpen());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SeatMenu:a buddy joins at an open seat, and leaves")
+{
+    ShownTable table = sample();
+    table.buddies = {{"P-3", "Lenny", "Throws dice hard"}, {"P-4", "Winnifred", ""}};
+    SeatMenu menu;
+    menu.openEmpty({500.0f, 500.0f});
+    menu.tableChanged(table);
+    REQUIRE(menu.menu(table).items.size() == 3);
+    CHECK(menu.menu(table).items[0].detail == "Throws dice hard");
+    const Gui::TableAction joins = menu.key(table, '2').action;
+    CHECK(joins.what == What::BuddyJoins);
+    CHECK(joins.player.id == "P-4");
+    CHECK_FALSE(menu.isOpen());
+
+    table.buddies.clear();
+    menu.openEmpty({500.0f, 500.0f});
+    CHECK(menu.menu(table).items[0].key == 0);                // Says why
+    (void) menu.key(table, Gui::MenuItem::escape);
+    CHECK_FALSE(menu.isOpen());
+
+    menu.open("P-2", {500.0f, 500.0f});                       // No bets, so at once
+    CHECK(menu.menu(table).items[2].words == "Paige Leaves Table");
+    const Gui::TableAction leaves = menu.key(table, 'l').action;
+    CHECK(leaves.what == What::BuddyLeaves);
+    CHECK(leaves.player.id == "P-2");
+
+    table.seats[2]->numBets = 2;
+    table.seats[2]->onTable = 61;
+    menu.open("P-2", {500.0f, 500.0f});
+    CHECK(menu.key(table, 'l').action.what == What::Nothing);
+    CHECK(menu.menu(table).items[0].words ==
+          "2 bets, $61, come down. The money goes back to Paige.");
+    (void) menu.key(table, Gui::MenuItem::escape);            // No
+    CHECK(menu.menu(table).title == "Paige");
+    (void) menu.key(table, 'l');
+    CHECK(menu.key(table, 'y').action.what == What::BuddyLeaves);
+    CHECK_FALSE(menu.isOpen());
+
+    menu.open("P-1", {500.0f, 500.0f});                       // Not the user
+    CHECK(menu.key(table, 'l').action.what == What::Nothing);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SeatMenu:the user switches to another player")
+{
+    ShownTable table = sample();
+    SeatMenu   menu;
+    menu.open("P-1", {500.0f, 500.0f});
+    CHECK_FALSE(menu.key(table, 's').whyNot.empty());         // There is no other
+    table.others = {{"P-5", "Nathan", "Primary player"}};
+    (void) menu.key(table, 's');
+    const Gui::TableAction action = menu.key(table, '1').action;
+    CHECK(action.what == What::SwitchPlayer);
+    CHECK(action.player.id == "P-5");
+    CHECK_FALSE(menu.isOpen());
+
+    table.seats[1]->numBets = 1;
+    table.seats[1]->onTable = 5;
+    menu.open("P-1", {500.0f, 500.0f});
+    (void) menu.key(table, 's');
+    CHECK(menu.key(table, '1').action.what == What::Nothing);
+    CHECK(menu.menu(table).title == "Switch to Nathan?");
+    CHECK(menu.menu(table).items[0].words ==
+          "1 bet, $5, comes down. The money goes back to you.");
+    const Gui::TableAction sure = menu.key(table, 'y').action;
+    CHECK(sure.what == What::SwitchPlayer);
+    CHECK(sure.player.id == "P-5");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SeatMenu:the user types a new name")
+{
+    ShownTable table = sample();
+    table.takenNames = {"Paige", "Lenny"};
+    SeatMenu   menu;
+    const auto enter = [&](const std::string& text)
+    {
+        for (char c : text) menu.type(static_cast<char32_t>(c));
+        return menu.key(table, Gui::EntryWindow::enter).action;
+    };
+    menu.type('x');                                           // Not open
+    menu.open("P-1", {500.0f, 500.0f});
+    CHECK_FALSE(menu.isTyping());
+    (void) menu.key(table, 'n');
+    REQUIRE(menu.isTyping());
+    CHECK(menu.window().text() == "Ivy");
+    CHECK(enter("lenny").what == What::Nothing);              // Whatever the case
+    CHECK(menu.window().whyNot() == "A player named Lenny already exists.");
+    for (int i = 0; i < 5; ++i) (void) menu.key(table, Gui::EntryWindow::backspace);
+    CHECK(enter("  ").what == What::Nothing);
+    CHECK(menu.window().whyNot() == "A player needs a name.");
+    const Gui::TableAction action = enter("Rose ");
+    CHECK(action.what == What::RenamePlayer);
+    CHECK(action.player.id   == "P-1");
+    CHECK(action.player.name == "Rose");
+    CHECK_FALSE(menu.isOpen());
+
+    menu.open("P-1", {500.0f, 500.0f});
+    (void) menu.key(table, 'n');
+    (void) menu.press(table, {5.0f, 5.0f});                   // Outside is no answer
+    CHECK(menu.isTyping());
+    (void) menu.key(table, Gui::MenuItem::escape);
+    CHECK(menu.isOpen());
+    CHECK_FALSE(menu.isTyping());
+    (void) menu.key(table, 'n');
+    CHECK(enter("").what == What::Nothing);                   // The same name
+    CHECK_FALSE(menu.isOpen());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("Roster:who can come to the table")
+{
+    using Kind = Ctrl::PlayerKind;
+    ShownTable table;
+    Gui::copyRoster(table,
+        {{.playerId = "1", .name = "Ivy",    .kind = Kind::User, .isUser = true, .atTable = true},
+         {.playerId = "2", .name = "Nathan", .description = "Me too", .kind = Kind::User},
+         {.playerId = "3", .name = "Paige",  .kind = Kind::Buddy, .atTable = true},
+         {.playerId = "4", .name = "Lenny",  .kind = Kind::Buddy}});
+    REQUIRE(table.others.size() == 1);
+    CHECK(table.others[0].id == "2");
+    CHECK(table.others[0].about == "Me too");
+    REQUIRE(table.buddies.size() == 1);
+    CHECK(table.buddies[0].name == "Lenny");
+    CHECK(Gui::whyNotName(table, "ivy").empty());             // The user's own
+    CHECK_FALSE(Gui::whyNotName(table, "PAIGE").empty());
+    CHECK_FALSE(Gui::whyNotName(table, std::string(17, 'x')).empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("BetMaker:another user starts with nothing chosen")
+{
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    ShownTable before = sample();
+    before.userId = "P-1";
+    maker.pressRight(before, Gui::seatArea(1).getCenter());
+    (void) maker.key(before, 'o');
+    CHECK(maker.applyFocus(before));
+    maker.pressRight(before, Gui::seatArea(1).getCenter());
+    (void) maker.key(before, 'n');
+    CHECK(maker.isTyping());
+
+    ShownTable now = sample();
+    now.seats[1]->id = now.userId = "P-5";
+    maker.tableChanged(before, now);
+    (void) maker.applyFocus(now);
+    CHECK_FALSE(now.focus);
     CHECK_FALSE(maker.menuOpen());
 }
 

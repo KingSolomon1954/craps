@@ -87,6 +87,18 @@ saveQuickBet(const BetOrder& bet, const QuickBetOrder& where, const std::string&
     Gen::EventManager::instance().publish(request);
 }
 
+//----------------------------------------------------------------
+
+void
+sendManage(Ctrl::PlayerAction action, const PlayerOrder& player)
+{
+    Ctrl::ReqManagePlayer request;
+    request.action   = action;
+    request.playerId = player.id;
+    request.name     = player.name;
+    Gen::EventManager::instance().publish(request);
+}
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -138,6 +150,22 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SwitchPlayer:
+        {
+            Ctrl::ReqSwitchPlayer request;
+            request.playerId = action.player.id;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::RenamePlayer:
+            sendManage(Ctrl::PlayerAction::Rename, action.player);
+            return;
+        case TableAction::What::BuddyJoins:
+            sendManage(Ctrl::PlayerAction::BuddyJoins, action.player);
+            return;
+        case TableAction::What::BuddyLeaves:
+            sendManage(Ctrl::PlayerAction::BuddyLeaves, action.player);
+            return;
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;

@@ -202,6 +202,14 @@ struct ShownDice
     std::array<Hardway, 11>  hardways{}; ///< At 4, 6, 8 and 10
 };
 
+/// A player who is not at the table but can come
+struct ShownCandidate
+{
+    std::string id;
+    std::string name;
+    std::string about;            ///< A few words, or nothing
+};
+
 struct ShownTable
 {
     static constexpr std::size_t numSeats = 6;
@@ -227,6 +235,9 @@ struct ShownTable
     std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
+    std::vector<ShownCandidate> others;     ///< Whom the user can switch to
+    std::vector<ShownCandidate> buddies;    ///< Who can join
+    std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 
@@ -245,7 +256,7 @@ const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
 const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, offers, quickBets and canUndo need more than the table, and are left to the caller.
+/// rollFormat, offers, quickBets, canUndo and who can come need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

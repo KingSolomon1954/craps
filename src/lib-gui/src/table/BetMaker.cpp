@@ -144,7 +144,7 @@ BetMaker::click(const ShownTable& table, sf::Vector2f point)
 void
 BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
 {
-    if (entry_.isTyping()) return;  // What was typed is not lost
+    if (isTyping()) return;  // What was typed is not lost
     notice_.reset();
     alarm_ = false;
     entry_.close();
@@ -161,9 +161,10 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
         return;
     }
     if (rollHistoryArea().contains(point)) rollMenu_.open(point);
-    else if (const auto seat = seatAt(point); seat && table.seats[*seat])
+    else if (const auto seat = seatAt(point))
     {
-        seatMenu_.open(table.seats[*seat]->id, point);
+        if (table.seats[*seat]) seatMenu_.open(table.seats[*seat]->id, point);
+        else                    seatMenu_.openEmpty(point);
     }
     else if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
@@ -320,7 +321,8 @@ BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 {
     seatMenu_.tableChanged(now);
     if (!focus_.empty() && !seatOf(now, focus_)) focusOn("");
-    if (before.rolls == now.rolls && before.name == now.name) return;
+    const bool switched = before.userId != now.userId;
+    if (before.rolls == now.rolls && before.name == now.name && !switched) return;
     fresh_.clear();
     seatMenu_.close();
     strip_.clear();
@@ -328,6 +330,11 @@ BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
     entry_.close();
     rollMenu_.close();
     notice_.reset();
+    const auto& user = now.seats[ShownTable::userSeat];
+    if (switched && !before.userId.empty() && user)
+    {
+        tell({"You are now playing as " + user->name, true});
+    }
 }
 
 //----------------------------------------------------------------

@@ -51,13 +51,20 @@ struct QuickBetOrder
     Gen::Money  odds  = 0;      ///< Saved with the bet when not 0
 };
 
+/// Whom to switch to, rename, or have join or leave
+struct PlayerOrder
+{
+    std::string id;
+    std::string name;           ///< The new one, for RenamePlayer
+};
+
 /// What the user asked for on the table
 struct TableAction
 {
     enum class What
     {
         Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, SetRollFormat,
-        Undo, Roll
+        SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll
     };
 
     What      what = What::Nothing;
@@ -66,6 +73,7 @@ struct TableAction
     AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
     QuickBetOrder quickBet{};   ///< For SaveQuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
+    PlayerOrder player{};       ///< For what is about a player
 };
 
 } // namespace Gui

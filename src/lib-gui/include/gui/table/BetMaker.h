@@ -44,7 +44,7 @@ public:
     void release() { windows_.release(); }
     TableAction press(const ShownTable& table, sf::Vector2f point);
     void pressRight(const ShownTable& table, sf::Vector2f point);
-    void type(char32_t character) { entry_.type(character); }
+    void type(char32_t character) { entry_.type(character); seatMenu_.type(character); }
     TableAction key(const ShownTable& table, char key);
     void tell(const Notice& notice);
     void recall(const GuiMemory& memory);
@@ -61,7 +61,7 @@ public:
         return menu_.isOpen() || entry_.isOpen() || rollMenu_.isOpen() ||
                seatMenu_.isOpen();
     }
-    bool isTyping() const { return entry_.isTyping(); }
+    bool isTyping() const { return entry_.isTyping() || seatMenu_.isTyping(); }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
     const FloatingWindow& shooterHandsWindow() const { return windows_.at(shooterHands); }
@@ -158,7 +158,7 @@ private:
     windows of the last 120 rolls, of the shooters' hands and of the dice. The a
     and p keys change what the last one is about, while it is in front. Where windows overlap, the one clicked last is
     in front, and Escape closes that one.
-@li The right button on a player opens their menu, which can show their bets alone.
+@li The right button on a seat opens its menu, which can show the player's bets alone.
     The label that says so brings back the others, and so does Escape when no
     window is open. applyFocus() puts it in the copy of the table that is drawn. The user's
     own new bets, which ordered() is told of, show until the next roll.
