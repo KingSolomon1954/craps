@@ -207,6 +207,8 @@ Windows over the Table
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
+* Where windows overlap, the one opened or clicked last is in front
+  (``Gui::WindowStack``). Escape closes the one in front.
 * The game remembers where each window was and its size. It does not remember
   whether it was open: a game is a new session and starts with only the table.
   ``GuiMemory`` keeps this, with the check box for the betting tips, in
@@ -216,6 +218,19 @@ Windows over the Table
   to the smallest size that can be read, which is a larger part of the table when
   the game's own window is small. The messages window keeps its text
   size and shows fewer lines.
+
+The Roll History Menu
+^^^^^^^^^^^^^^^^^^^^^
+
+The right button on the roll history opens a menu (``Gui::RollMenu``):
+
+* *Format Roll History* has the console's four formats on a second page, each
+  as an example, with a dot at the one in effect. It is the same setting as the
+  console's, and is remembered with it.
+* *Deep Roll History* opens a window with the last 120 rolls and their dice, in
+  the colors of the roll history, or closes it. The newest is at the top left and
+  the rest follow down each column, as in the console. The window can stay open
+  during play.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

@@ -205,6 +205,7 @@ Gui::drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse)
     };
     drawLines(canvas, style,
               {{"Roll History", heading(style.gold)},
+               {"Right click for the menu", plain(style)},
                {"Newest roll first", plain(style)},
                {"Purple: point established", colored(What::Point)},
                {"Gold: point made", colored(What::Winner)},

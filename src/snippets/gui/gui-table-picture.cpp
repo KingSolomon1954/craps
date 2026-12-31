@@ -11,7 +11,8 @@
 //                     [width height [mouse-x mouse-y chips [keys]]]
 //
 // The mouse is in design units. The chips are how many of $5 to pick. The keys
-// are pressed at the end, such as v for the progressive bets.
+// are pressed at the end, such as v for the progressive bets. M is the right
+// button instead.
 
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
@@ -126,7 +127,7 @@ sample()
                                             .wager = 5, .count = count});
     }
     using What = Gui::ShownRoll::What;
-    for (int i = 0; i < 8; ++i)
+    for (int i = 0; i < 17; ++i)
     {
         for (Gui::ShownRoll r : {Gui::ShownRoll{5, 4, What::Point},
                                  Gui::ShownRoll{6, 6, What::Plain},
@@ -194,7 +195,11 @@ main(int argc, char* argv[])
                 (void) maker.press({}, Gui::ChipStrip::chipCenter(1));
             }
             if (argc == 8) maker.tell({"Took down your $10 Place 6 bet"});
-            else for (char key : std::string(argv[8])) (void) maker.key({}, key);
+            else for (char key : std::string(argv[8]))
+            {
+                if (key == 'M') maker.pressRight({}, {std::stof(argv[5]), std::stof(argv[6])});
+                else            (void) maker.key({}, key);
+            }
         }
         const Gui::ScreenFit fit(Gui::TableLayout::screen, picture.getSize());
         picture.setView(fit.view);

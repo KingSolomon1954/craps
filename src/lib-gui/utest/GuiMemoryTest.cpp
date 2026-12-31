@@ -47,7 +47,8 @@ TEST_CASE("GuiMemory:the next game has the window's place and the check box back
     CHECK(first.tipsOn());
     CHECK_FALSE(first.progressiveWindow().isOpen());
 
-    first.recall({.betTips = false, .progressive = Gui::WindowPlace{{30.0f, 40.5f}, 0.75f}});
+    first.recall({.betTips = false, .progressive = Gui::WindowPlace{{30.0f, 40.5f}, 0.75f},
+                  .deepRolls = Gui::WindowPlace{{70.0f, 80.0f}, 1.25f}});
     first.memory().save(folder.dir);
     Gui::BetMaker second(Gui::TableStyle::royalBlue());
     second.recall(GuiMemory::load(folder.dir));
@@ -55,6 +56,8 @@ TEST_CASE("GuiMemory:the next game has the window's place and the check box back
     const Gui::WindowPlace& place = second.progressiveWindow().place();
     CHECK(place.corner == sf::Vector2f{30.0f, 40.5f});
     CHECK(place.scale  == 0.75f);
+    CHECK(second.deepRollsWindow().place().corner == sf::Vector2f{70.0f, 80.0f});
+    CHECK(second.deepRollsWindow().place().scale  == 1.25f);
     CHECK_FALSE(second.progressiveWindow().isOpen());     // A new session
 
     CHECK_THROWS_AS(first.memory().save(folder.dir / "none"), std::runtime_error);

@@ -56,14 +56,16 @@ struct TableAction
 {
     enum class What
     {
-        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, Undo, Roll
+        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, SetRollFormat,
+        Undo, Roll
     };
 
     What      what = What::Nothing;
-    BetOrder  bet{};            ///< For all but Undo and Roll
+    BetOrder  bet{};            ///< For what is about a bet
     FlagOrder flags{};          ///< For SetFlags
     AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
     QuickBetOrder quickBet{};   ///< For SaveQuickBet
+    Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };
 
 } // namespace Gui

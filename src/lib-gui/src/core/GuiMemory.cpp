@@ -63,7 +63,11 @@ GuiMemory::load(const std::filesystem::path& stateDir)
         file.load("settings");
         memory.betTips = file.getSection("settings")["betTips"].as<bool>(true);
         const YAML::Node windows = file.getSection("windows");
-        if (windows.IsMap()) memory.progressive = readPlace(windows["progressive"]);
+        if (windows.IsMap())
+        {
+            memory.progressive = readPlace(windows["progressive"]);
+            memory.deepRolls   = readPlace(windows["deepRolls"]);
+        }
     }
     catch (const std::exception& e)
     {
@@ -81,6 +85,7 @@ GuiMemory::save(const std::filesystem::path& stateDir) const
     settings["betTips"] = betTips;
     YAML::Node windows(YAML::NodeType::Map);
     if (progressive) windows["progressive"] = writePlace(*progressive);
+    if (deepRolls)   windows["deepRolls"]   = writePlace(*deepRolls);
 
     Ctrl::YamlFile file(stateDir / fileName);
     file.setSection("settings", settings);

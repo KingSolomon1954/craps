@@ -131,6 +131,13 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::SaveQuickBet:
             saveQuickBet(action.bet, action.quickBet, userId);
             return;
+        case TableAction::What::SetRollFormat:
+        {
+            Ctrl::ReqSetRollHistoryFormat request;
+            request.format = action.rollFormat;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;

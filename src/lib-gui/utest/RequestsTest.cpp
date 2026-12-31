@@ -127,6 +127,11 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(kept.spec.pivot       == 6);
     CHECK(kept.spec.amount      == 15);
 
+    auto format = next<Ctrl::ReqSetRollHistoryFormat>();
+    Gui::sendRequest({.what = What::SetRollFormat,
+                      .rollFormat = Ctrl::RollHistoryFormat::DiceComma}, "Ivy");
+    CHECK(format.get().format == Ctrl::RollHistoryFormat::DiceComma);
+
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");
     CHECK(undo.get().playerId == "Ivy");
