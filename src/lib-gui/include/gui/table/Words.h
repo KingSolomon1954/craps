@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gui/model/Hands.h>
 #include <gui/model/ShownTable.h>
 #include <functional>
 #include <string>
@@ -20,6 +21,7 @@ std::string limits(const ShownTable& table);
 std::string pays(const ShownTable::Pays& pays);   ///< "2 to 1", or nothing
 std::string percent(unsigned part, unsigned total);          ///< "63.79%"
 std::string percent(double part);                 ///< 0.4545 is "45.45%"
+std::string handPartName(HandPart::Kind kind);
 std::string rollWords(const ShownRoll& roll, Ctrl::RollHistoryFormat format);
 std::string winsAndLosses(const ShownPlayer& player);   ///< "32.84% W, 67.16% L"
 std::string betCounts(const ShownPlayer& player);       ///< "67, 22W, 45L"

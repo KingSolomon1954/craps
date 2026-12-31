@@ -207,6 +207,8 @@ Windows over the Table
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
+* Where windows overlap, the one opened or clicked last is in front
+  (``Gui::WindowStack``). Escape closes the one in front.
 * The game remembers where each window was and its size. It does not remember
   whether it was open: a game is a new session and starts with only the table.
   ``GuiMemory`` keeps this, with the check box for the betting tips, in
@@ -216,6 +218,81 @@ Windows over the Table
   to the smallest size that can be read, which is a larger part of the table when
   the game's own window is small. The messages window keeps its text
   size and shows fewer lines.
+
+The Roll History Menu
+^^^^^^^^^^^^^^^^^^^^^
+
+The right button on the roll history opens a menu (``Gui::RollMenu``):
+
+* *Format Roll History* has the console's four formats on a second page, each
+  as an example, with a dot at the one in effect. It is the same setting as the
+  console's, and is remembered with it.
+* *Deep Roll History* opens a window with the last 120 rolls and their dice, in
+  the colors of the roll history, or closes it. The newest is at the top left and
+  the rest follow down each column, as in the console. The window can stay open
+  during play.
+* *Shooter Hands* opens a window that shows how the hands went, from the same
+  120 rolls. ``Gui::handsOf`` splits them at each seven out.
+
+  - Each hand is a line, the newest on top, read from left to right. The one being
+    rolled is marked *Now*.
+  - The milestones are pucks: point established, point made and seven out. The
+    rolls between them are a bar with their number, as long as there were rolls.
+    Rolls of the come out that set no point are dots.
+  - All lines have the same scale, so their lengths compare. A crown marks the
+    longest hand shown.
+  - The tip gives the rolls that a puck, a bar or the dots stand for.
+  - The oldest hand has a + when it may have begun before those 120 rolls. Only 15
+    hands are shown.
+
+  It takes the place of the console's Deep Point History, which has the same
+  points, spans and results.
+* *Dice Stats* opens a window that compares the dice with fair ones.
+
+  - A column for each total is its share of the rolls. A gold line across it is
+    what fair dice give in the long run. Below are how often it was rolled and how
+    many rolls ago that was last.
+  - The hardways have the same as bars: how often each was made before the easy way
+    or a seven.
+  - One switch, or the a key, goes from this session to all time, which has this
+    session in it. The console's all-time numbers do not, until it is over. The
+    other, or the p key, leaves only the rolls with the point on in the columns.
+    The keys are for this window while it is in front.
+  - The tips give the exact numbers, and how many of the 36 ways make a total.
+
+The Menu of a Seat
+^^^^^^^^^^^^^^^^^^
+
+The right button on a player opens a menu (``Gui::SeatMenu``):
+
+* *Show My Bets Only*, or *Show Paige's Bets Only* for another player, takes the
+  chips and progressive markers of everybody else off the screen. The seat gets a
+  white frame, and a label between the panels of the point and the house says whose
+  bets these are.
+* *Show All Bets* brings them back. So does a click on the label, and Escape
+  when no window is open. So does the player leaving the table. A game always
+  starts with all bets.
+* *Betting Flags* is only for the user: the five choices for all bets, as in the menu
+  of a bet.
+* *Switch to Player* and *Rename Player* are only for the user too. The first has a list
+  of the user's other players. The second asks for the name in an entry window,
+  which says at once when another player has it.
+* *Paige Leaves Table* is only for a buddy.
+
+On an open seat the menu is the list of the buddies who are not at the table. Whoever is chosen
+gets the next seat in the order of the shooters, which can be another one than
+was clicked.
+
+A switch, or a buddy leaving, takes the player's bets down and gives the money back. The
+menu asks first when there are any. After a switch the chips that were picked, any open
+menu, and the choice to show one player's bets are gone, as for a new table. The
+names come with the copy of the table (``Gui::copyRoster()``), so the menus read
+nothing from the model.
+
+The bets the user makes while another player is shown alone are on the screen until
+the next roll, so that a click has something to show. The totals at the seats and in
+the progressive strip are always those of everybody. ``ShownTable::shows()``
+decides what is drawn, and what is under the mouse.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

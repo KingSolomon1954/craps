@@ -27,18 +27,21 @@ using Points = std::vector<sf::Vector2f>;
 //----------------------------------------------------------------
 //
 // Points around a rectangle with round corners. Long sides get points
-// along the way, so that colors between them follow the shading.
+// along the way, so that colors between them follow the shading. A corner gets
+// as many points as show in that many pixels for a unit.
 //
 Points
-outline(const sf::FloatRect& area, float corner)
+outline(const sf::FloatRect& area, float corner, float pixels)
 {
     constexpr float step = 40.0f;
-    constexpr int   arcs = 10;
     const float pi = std::numbers::pi_v<float>;
 
     const sf::Vector2f a = area.position;
     const sf::Vector2f b = area.position + area.size;
     const float        r = std::min({corner, area.size.x / 2.0f, area.size.y / 2.0f});
+
+    const int          arcs = std::clamp(
+        static_cast<int>(std::ceil(2.0f * std::sqrt(r * pixels))), 2, 10);
 
     // Middle of each corner's arc, clockwise from the top left
     const std::array<sf::Vector2f, 4> mid
@@ -119,7 +122,7 @@ void
 Canvas::fill(const sf::FloatRect& area, float corner, const Shade& shade,
              int rings)
 {
-    const Points       edge   = outline(area, corner);
+    const Points       edge   = outline(area, corner, scale_);
     const sf::Vector2f middle = area.getCenter();
 
     sf::VertexArray shape(sf::PrimitiveType::TriangleStrip);
@@ -179,7 +182,7 @@ Canvas::frame(const sf::FloatRect& area, const Gradient& color, float width,
     const float half = width / 2.0f;
 
     // Both edges come from one outline, so their points match up
-    const Points       edge   = outline(area, corner);
+    const Points       edge   = outline(area, corner, scale_);
     const sf::Vector2f middle = area.getCenter();
     const sf::Vector2f size   = area.size / 2.0f;
     const sf::FloatRect inner = grow(area, -std::min(corner, std::min(size.x, size.y)));

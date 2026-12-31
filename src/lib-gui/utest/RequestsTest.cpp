@@ -73,6 +73,23 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     Gui::sendRequest({What::SetFlags, {.betId = 7}, {true, Change::NotWorking}}, "Ivy");
     CHECK(flags.get().scope == Scope::All);
 
+    auto change = next<Ctrl::ReqSwitchPlayer>();
+    Gui::sendRequest({.what = What::SwitchPlayer, .player = {"Bob", ""}}, "Ivy");
+    CHECK(change.get().playerId == "Bob");
+
+    for (const auto& [what, wanted] :
+         {std::pair{What::RenamePlayer, Ctrl::PlayerAction::Rename},
+          std::pair{What::BuddyJoins,   Ctrl::PlayerAction::BuddyJoins},
+          std::pair{What::BuddyLeaves,  Ctrl::PlayerAction::BuddyLeaves}})
+    {
+        auto manage = next<Ctrl::ReqManagePlayer>();
+        Gui::sendRequest({.what = what, .player = {"Bob", "Rob"}}, "Ivy");
+        const Ctrl::ReqManagePlayer request = manage.get();
+        CHECK(request.action   == wanted);
+        CHECK(request.playerId == "Bob");
+        CHECK(request.name     == "Rob");
+    }
+
     auto hold = next<Ctrl::ReqSetPaused>();
     Gui::holdCountdown(true);
     const Ctrl::ReqSetPaused held = hold.get();
@@ -126,6 +143,11 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(kept.spec.progressive == ProgressiveKind::PlaceRun);
     CHECK(kept.spec.pivot       == 6);
     CHECK(kept.spec.amount      == 15);
+
+    auto format = next<Ctrl::ReqSetRollHistoryFormat>();
+    Gui::sendRequest({.what = What::SetRollFormat,
+                      .rollFormat = Ctrl::RollHistoryFormat::DiceComma}, "Ivy");
+    CHECK(format.get().format == Ctrl::RollHistoryFormat::DiceComma);
 
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");

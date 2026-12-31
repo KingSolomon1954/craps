@@ -66,6 +66,7 @@ struct ShownLadder
 struct ShownPlayer
 {
     std::string name;
+    std::string id;
     Gen::Money  balance = 0;
     int         net     = 0;      ///< Since the session started
     unsigned    numBets = 0;      ///< On the table, progressive bets too
@@ -183,6 +184,32 @@ struct ShownQuickBet
     std::string bets;             ///< "Place 6 $24, Place 8 $24"
 };
 
+/// What the dice did, in one session or in all of them
+struct ShownDice
+{
+    struct Hardway
+    {
+        unsigned made   = 0;
+        unsigned easy   = 0;      ///< Lost to the number made the easy way
+        unsigned sevens = 0;      ///< Lost to a seven
+    };
+    unsigned rolls = 0;
+    unsigned hands = 0;           ///< Ended by a seven out
+    unsigned made  = 0;           ///< Points
+    std::array<unsigned, 13> all{};      ///< By the total of the dice
+    std::array<unsigned, 13> pointOn{};  ///< Only rolls with the point on
+    std::array<unsigned, 13> since{};    ///< Rolls since the total. Only for a session.
+    std::array<Hardway, 11>  hardways{}; ///< At 4, 6, 8 and 10
+};
+
+/// A player who is not at the table but can come
+struct ShownCandidate
+{
+    std::string id;
+    std::string name;
+    std::string about;            ///< A few words, or nothing
+};
+
 struct ShownTable
 {
     static constexpr std::size_t numSeats = 6;
@@ -203,19 +230,33 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
+    ShownDice                dice;      ///< This session
+    ShownDice                diceAllTime;  ///< This session too
     std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
+    std::vector<ShownCandidate> others;     ///< Whom the user can switch to
+    std::vector<ShownCandidate> buddies;    ///< Who can join
+    std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
+
+    // Not from the table: what the user wants to see of it
+    std::optional<std::size_t> focus;   ///< Only the bets of this seat, or of all
+    std::vector<BetPlace>      fresh;   ///< The user's bets there are shown all the same
+
+    bool shows(std::size_t seat, const BetPlace& place) const;
 };
+
+/// Where a player sits, nothing for one who is not at the table
+std::optional<std::size_t> seatOf(const ShownTable& table, const std::string& playerId);
 
 /// Nothing when there is none for the place
 const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
 const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, offers, quickBets and canUndo need more than the table, and are left to the caller.
+/// rollFormat, offers, quickBets, canUndo and who can come need more than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

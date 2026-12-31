@@ -11,6 +11,7 @@
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
 #include <gui/model/Offers.h>
+#include <gui/model/Roster.h>
 #include <gui/style/Fonts.h>
 #include <gui/table/BetMaker.h>
 #include <gui/table/TableScreen.h>
@@ -99,6 +100,7 @@ GuiThread::start()
                                      prefs->lastFill().getLastFills());
             copyAutomation(copy, prefs->quickBets(), prefs->autoOdds());
         }
+        copyRoster(copy, Gbl::pPlayerMgr->listPlayers());
         copy.userId     = user;
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
@@ -172,6 +174,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
     auto carryOut = [&](const TableAction& action)
     {
         if (action.what == TableAction::What::Bet) countOrder(shown, action.bet);
+        betMaker.ordered(action);
         sendRequest(action, shown.userId);
     };
 
@@ -233,6 +236,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
             shown = std::move(*newer);
             backdrop.expire();
         }
+        if (betMaker.applyFocus(shown)) backdrop.expire();
         // After the table, because a roll takes the notice away
         if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
         if (betMaker.menuOpen() != held)

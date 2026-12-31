@@ -171,7 +171,11 @@ void
 Gui::drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
                    std::size_t seat, sf::Vector2f mouse)
 {
-    if (!table.seats[seat]) return;
+    if (!table.seats[seat])
+    {
+        drawWordsTip(canvas, style, {"Open Seat", "Right click for a buddy to join"}, mouse);
+        return;
+    }
     const ShownPlayer& player = *table.seats[seat];
     const auto colored = [&](int amount)
     {
@@ -183,6 +187,7 @@ Gui::drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& ta
     drawLines(canvas, style,
               {{canvas.cutToFit(player.name, name, widest) +
                     (player.isShooter ? " (shooter)" : ""), name},
+               {"Right click for the menu", plain(style)},
                {"Balance: " + Gen::MoneyUtils::toString(player.balance), plain(style)},
                {"Net: " + signedMoney(player.net), colored(player.net)},
                {"On table: " + betsOnTable(player.numBets, player.onTable), plain(style)},
@@ -205,12 +210,44 @@ Gui::drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse)
     };
     drawLines(canvas, style,
               {{"Roll History", heading(style.gold)},
+               {"Right click for the menu", plain(style)},
                {"Newest roll first", plain(style)},
                {"Purple: point established", colored(What::Point)},
                {"Gold: point made", colored(What::Winner)},
                {"Red: seven out", colored(What::SevenOut)},
                {"White: any other roll", colored(What::Plain)}},
               mouse);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawHandTip(Canvas& canvas, const TableStyle& style, const HandPart& part,
+                 sf::Vector2f mouse)
+{
+    std::string rolls;
+    for (const ShownRoll& roll : part.rolls)
+    {
+        if (!rolls.empty()) rolls += "  ";
+        rolls += rollWords(roll, Ctrl::RollHistoryFormat::DiceComma);
+    }
+    std::vector<Line> lines{{handPartName(part.kind), heading(style.gold)}};
+    addFolded(lines, canvas, rolls, plain(style));
+    drawLines(canvas, style, lines, mouse);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawWordsTip(Canvas& canvas, const TableStyle& style,
+                  const std::vector<std::string>& words, sf::Vector2f mouse)
+{
+    std::vector<Line> lines;
+    for (const std::string& line : words)
+    {
+        lines.push_back({line, lines.empty() ? heading(style.gold) : plain(style)});
+    }
+    drawLines(canvas, style, lines, mouse);
 }
 
 //----------------------------------------------------------------

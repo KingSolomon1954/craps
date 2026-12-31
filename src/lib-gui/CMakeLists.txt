@@ -18,7 +18,9 @@ add_library(gui STATIC
     src/draw/Chip.cpp
     src/draw/Die.cpp
     src/menus/Menu.cpp
+    src/model/Hands.cpp
     src/model/Offers.cpp
+    src/model/Roster.cpp
     src/model/ShownTable.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
@@ -31,6 +33,9 @@ add_library(gui STATIC
     src/table/BetTip.cpp
     src/table/Bets.cpp
     src/table/ChipStrip.cpp
+    src/table/DeepRolls.cpp
+    src/table/DiceStats.cpp
+    src/table/FlagItems.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp
@@ -38,13 +43,17 @@ add_library(gui STATIC
     src/table/ProgressivePayouts.cpp
     src/table/RollButton.cpp
     src/table/RollHistory.cpp
+    src/table/RollMenu.cpp
+    src/table/SeatMenu.cpp
     src/table/Seats.cpp
+    src/table/ShooterHands.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
     src/table/TipsSwitch.cpp
     src/table/Words.cpp
     src/windows/EntryWindow.cpp
     src/windows/FloatingWindow.cpp
+    src/windows/WindowStack.cpp
 )
 
 target_include_directories(gui

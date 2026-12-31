@@ -10,21 +10,26 @@ add_executable(gui-ut
     BetMakerTest.cpp
     BetMenuTest.cpp
     BetPlanTest.cpp
+    DiceStatsTest.cpp
     EntryWindowTest.cpp
     FloatingWindowTest.cpp
     FontsTest.cpp
     GradientTest.cpp
     GuiMemoryTest.cpp
     GuiViewTest.cpp
+    HandsTest.cpp
     OffersTest.cpp
     RequestsTest.cpp
+    RollMenuTest.cpp
     ProgressiveLayoutTest.cpp
     ProgressivePayoutsTest.cpp
     ScreenFitTest.cpp
+    SeatMenuTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp
     TableStyleTest.cpp
     TableWatcherTest.cpp
+    WindowStackTest.cpp
     WordsTest.cpp
 )
 

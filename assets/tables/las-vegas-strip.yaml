@@ -163,47 +163,47 @@ Table:
     refillThreshold: 1500000
     refillAmount: 2000000
     bankStats:
-      numDeposits: 60
-      amtDeposited: 617
-      numWithdrawals: 23
-      amtWithdrawn: 279
+      numDeposits: 0
+      amtDeposited: 0
+      numWithdrawals: 0
+      amtWithdrawn: 0
       numRefills: 0
       amtRefilled: 0
-      maxAmtDepositedSession: 380
-      maxAmtWithdrawnSession: 109
-      maxAmtDepositedSessionDate: 2026-11-12T21:52:22.795218082
-      maxAmtWithdrawnSessionDate: 2026-11-12T21:52:22.795218082
+      maxAmtDepositedSession: 0
+      maxAmtWithdrawnSession: 0
+      maxAmtDepositedSessionDate: 2025-06-25T14:30:00.000000000
+      maxAmtWithdrawnSessionDate: 2025-06-25T14:30:00.000000000
   BetStats:
     overall:
       bets:
-        count: 83
-        wins: 23
-        losses: 60
-        kept: 107
+        count: 0
+        wins: 0
+        losses: 0
+        kept: 0
       amounts:
-        bet: 828
-        won: 279
-        lost: 617
-        kept: 1375
+        bet: 0
+        won: 0
+        lost: 0
+        kept: 0
       maximums:
-        bet: 20
-        win: 35
-        loss: 20
-        kept: 20
+        bet: 0
+        win: 0
+        loss: 0
+        kept: 0
     byBet:
       Any711:
         wins:
-          count: 3
-          totDistance: 3
-          amount: 45
-          amountBet: 15
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 14
-          totDistance: 14
-          amount: 70
-          amountBet: 70
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@10:
@@ -215,18 +215,18 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@11:
         wins:
-          count: 1
-          totDistance: 1
-          amount: 15
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -245,10 +245,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 5
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@3:
@@ -260,10 +260,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 5
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@4:
@@ -275,10 +275,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@5:
@@ -290,10 +290,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 5
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@6:
@@ -305,18 +305,18 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 5
-          totDistance: 5
-          amount: 25
-          amountBet: 25
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Any711@7:
         wins:
-          count: 2
-          totDistance: 2
-          amount: 30
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -335,25 +335,25 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       AnyCraps:
         wins:
-          count: 1
-          totDistance: 1
-          amount: 7
-          amountBet: 1
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 2
-          amountBet: 2
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       AnyCraps@10:
@@ -365,18 +365,18 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 1
-          amountBet: 1
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       AnyCraps@2:
         wins:
-          count: 1
-          totDistance: 1
-          amount: 7
-          amountBet: 1
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -395,10 +395,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 1
-          amountBet: 1
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       AnySeven:
@@ -560,10 +560,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 8
-          totDistance: 8
-          amount: 32
-          amountBet: 32
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       "C&E@10":
@@ -575,10 +575,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 8
-          amountBet: 8
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       "C&E@4":
@@ -590,10 +590,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 4
-          amountBet: 4
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       "C&E@6":
@@ -605,10 +605,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 4
-          amountBet: 4
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       "C&E@7":
@@ -620,10 +620,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 8
-          amountBet: 8
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       "C&E@9":
@@ -635,57 +635,57 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 8
-          amountBet: 8
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Come:
         wins:
-          count: 9
-          totDistance: 9
-          amount: 90
-          amountBet: 90
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 6
-          totDistance: 6
-          amount: 60
-          amountBet: 60
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Come10:
         wins:
-          count: 1
-          totDistance: 6
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 4
-          totDistance: 21
-          amount: 60
-          amountBet: 70
-          oddsBet: 20
-          oddsAmount: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Come4:
         wins:
-          count: 2
-          totDistance: 7
-          amount: 40
-          amountBet: 30
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 3
-          amount: 20
-          amountBet: 20
-          oddsBet: 10
-          oddsAmount: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Come5:
         wins:
           count: 0
@@ -695,42 +695,42 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 6
-          amount: 30
-          amountBet: 30
-          oddsBet: 10
-          oddsAmount: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Come6:
         wins:
-          count: 2
-          totDistance: 5
-          amount: 20
-          amountBet: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 6
-          totDistance: 21
-          amount: 90
-          amountBet: 90
-          oddsBet: 30
-          oddsAmount: 30
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Come8:
         wins:
-          count: 1
-          totDistance: 2
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 2
-          amount: 20
-          amountBet: 20
-          oddsBet: 10
-          oddsAmount: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Come9:
         wins:
           count: 0
@@ -740,12 +740,12 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 3
-          totDistance: 9
-          amount: 50
-          amountBet: 50
-          oddsBet: 20
-          oddsAmount: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       DontCome:
         wins:
           count: 0
@@ -763,7 +763,7 @@ Table:
           oddsAmount: 0
       DontCome10:
         wins:
-          count: 1
+          count: 0
           totDistance: 0
           amount: 0
           amountBet: 0
@@ -1048,10 +1048,10 @@ Table:
           oddsAmount: 0
       Field4:
         wins:
-          count: 1
-          totDistance: 1
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -1115,10 +1115,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Field9:
@@ -1153,10 +1153,10 @@ Table:
           oddsAmount: 0
       Hardway4:
         wins:
-          count: 1
-          totDistance: 1
-          amount: 35
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -1205,10 +1205,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 2
-          totDistance: 2
-          amount: 16
-          amountBet: 16
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Horn@5:
@@ -1220,10 +1220,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 8
-          amountBet: 8
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Horn@9:
@@ -1235,10 +1235,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 8
-          amountBet: 8
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Lay:
@@ -1348,10 +1348,10 @@ Table:
           oddsAmount: 0
       PassLine:
         wins:
-          count: 2
-          totDistance: 2
-          amount: 20
-          amountBet: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
         losses:
@@ -1370,12 +1370,12 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 3
-          totDistance: 13
-          amount: 50
-          amountBet: 50
-          oddsBet: 20
-          oddsAmount: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       PassLine4:
         wins:
           count: 0
@@ -1385,12 +1385,12 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 6
-          amount: 20
-          amountBet: 20
-          oddsBet: 10
-          oddsAmount: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       PassLine5:
         wins:
           count: 0
@@ -1408,12 +1408,12 @@ Table:
           oddsAmount: 0
       PassLine6:
         wins:
-          count: 1
-          totDistance: 2
-          amount: 22
-          amountBet: 20
-          oddsBet: 10
-          oddsAmount: 12
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
         losses:
           count: 0
           totDistance: 0
@@ -1430,12 +1430,12 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 3
-          totDistance: 11
-          amount: 50
-          amountBet: 50
-          oddsBet: 20
-          oddsAmount: 20
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       PassLine9:
         wins:
           count: 0
@@ -1445,12 +1445,12 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 3
-          totDistance: 24
-          amount: 40
-          amountBet: 40
-          oddsBet: 10
-          oddsAmount: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
+          oddsBet: 0
+          oddsAmount: 0
       Place:
         wins:
           count: 0
@@ -1505,10 +1505,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 4
-          amount: 10
-          amountBet: 10
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       Place6:
@@ -1565,10 +1565,10 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 5
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
       World@5:
@@ -1580,91 +1580,91 @@ Table:
           oddsBet: 0
           oddsAmount: 0
         losses:
-          count: 1
-          totDistance: 1
-          amount: 5
-          amountBet: 5
+          count: 0
+          totDistance: 0
+          amount: 0
+          amountBet: 0
           oddsBet: 0
           oddsAmount: 0
     rollActivity:
       betsEvaluated:
-        allRolls: 190
-        busiestRoll: 6
+        allRolls: 0
+        busiestRoll: 0
       betsWon:
-        allRolls: 23
-        busiestRoll: 1
+        allRolls: 0
+        busiestRoll: 0
       betsLost:
-        allRolls: 60
-        busiestRoll: 5
+        allRolls: 0
+        busiestRoll: 0
       betsKept:
-        allRolls: 107
-        busiestRoll: 5
+        allRolls: 0
+        busiestRoll: 0
       amounts:
         evaluated:
-          allRolls: 2203
-          busiestRoll: 100
+          allRolls: 0
+          busiestRoll: 0
         won:
-          allRolls: 279
-          busiestRoll: 35
+          allRolls: 0
+          busiestRoll: 0
         lost:
-          allRolls: 617
-          busiestRoll: 90
+          allRolls: 0
+          busiestRoll: 0
         kept:
-          allRolls: 1375
-          busiestRoll: 80
+          allRolls: 0
+          busiestRoll: 0
   RollStats:
     numberCounts:
       2:
-        count: 2
+        count: 0
         maxRepeats: 0
       3:
-        count: 4
+        count: 0
         maxRepeats: 0
       4:
-        count: 8
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       5:
-        count: 6
+        count: 0
         maxRepeats: 0
       6:
-        count: 18
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       7:
-        count: 16
-        maxRepeats: 2
+        count: 0
+        maxRepeats: 0
       8:
-        count: 8
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       9:
-        count: 6
+        count: 0
         maxRepeats: 0
       10:
-        count: 14
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       11:
-        count: 4
+        count: 0
         maxRepeats: 0
       12:
-        count: 2
+        count: 0
         maxRepeats: 0
     anyEstPntCnts:
       4:
-        count: 2
+        count: 0
         maxRepeats: 0
       5:
-        count: 3
+        count: 0
         maxRepeats: 0
       6:
-        count: 3
+        count: 0
         maxRepeats: 0
       8:
-        count: 4
+        count: 0
         maxRepeats: 0
       9:
-        count: 3
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       10:
-        count: 5
+        count: 0
         maxRepeats: 0
     passPntCnts:
       4:
@@ -1672,54 +1672,54 @@ Table:
           count: 0
           maxRepeats: 0
         lose:
-          count: 1
+          count: 0
           maxRepeats: 0
       5:
         wins:
           count: 0
           maxRepeats: 0
         lose:
-          count: 2
+          count: 0
           maxRepeats: 0
       6:
         wins:
-          count: 3
+          count: 0
           maxRepeats: 0
         lose:
           count: 0
           maxRepeats: 0
       8:
         wins:
-          count: 1
+          count: 0
           maxRepeats: 0
         lose:
-          count: 3
+          count: 0
           maxRepeats: 0
       9:
         wins:
           count: 0
           maxRepeats: 0
         lose:
-          count: 3
-          maxRepeats: 1
+          count: 0
+          maxRepeats: 0
       10:
         wins:
           count: 0
           maxRepeats: 0
         lose:
-          count: 4
-          maxRepeats: 1
+          count: 0
+          maxRepeats: 0
     dontPassPntCnts:
       4:
         wins:
-          count: 1
+          count: 0
           maxRepeats: 0
         lose:
           count: 0
           maxRepeats: 0
       5:
         wins:
-          count: 2
+          count: 0
           maxRepeats: 0
         lose:
           count: 0
@@ -1729,403 +1729,313 @@ Table:
           count: 0
           maxRepeats: 0
         lose:
-          count: 3
+          count: 0
           maxRepeats: 0
       8:
         wins:
-          count: 3
+          count: 0
           maxRepeats: 0
         lose:
-          count: 1
+          count: 0
           maxRepeats: 0
       9:
         wins:
-          count: 3
-          maxRepeats: 1
+          count: 0
+          maxRepeats: 0
         lose:
           count: 0
           maxRepeats: 0
       10:
         wins:
-          count: 4
-          maxRepeats: 1
+          count: 0
+          maxRepeats: 0
         lose:
           count: 0
           maxRepeats: 0
     comePntCnts:
       4:
         wins:
-          count: 3
+          count: 0
           maxRepeats: 0
         lose:
-          count: 3
+          count: 0
           maxRepeats: 0
       5:
         wins:
-          count: 1
+          count: 0
           maxRepeats: 0
         lose:
-          count: 3
+          count: 0
           maxRepeats: 0
       6:
         wins:
-          count: 12
-          maxRepeats: 1
-        lose:
-          count: 9
-          maxRepeats: 0
-      8:
-        wins:
-          count: 1
+          count: 0
           maxRepeats: 0
         lose:
-          count: 2
+          count: 0
           maxRepeats: 0
-      9:
-        wins:
-          count: 2
-          maxRepeats: 1
-        lose:
-          count: 3
-          maxRepeats: 0
-      10:
-        wins:
-          count: 6
-          maxRepeats: 1
-        lose:
-          count: 5
-          maxRepeats: 0
-    dontComePntCnts:
-      4:
-        wins:
-          count: 3
-          maxRepeats: 0
-        lose:
-          count: 3
-          maxRepeats: 0
-      5:
-        wins:
-          count: 3
-          maxRepeats: 0
-        lose:
-          count: 1
-          maxRepeats: 0
-      6:
-        wins:
-          count: 9
-          maxRepeats: 0
-        lose:
-          count: 12
-          maxRepeats: 1
-      8:
-        wins:
-          count: 2
-          maxRepeats: 0
-        lose:
-          count: 1
-          maxRepeats: 0
-      9:
-        wins:
-          count: 3
-          maxRepeats: 0
-        lose:
-          count: 2
-          maxRepeats: 1
-      10:
-        wins:
-          count: 5
-          maxRepeats: 0
-        lose:
-          count: 6
-          maxRepeats: 1
-    hardwayCounts:
-      4:
-        wins:
-          count: 3
-          maxRepeats: 0
-        lose:
-          count: 21
-          maxRepeats: 5
-      6:
-        wins:
-          count: 5
-          maxRepeats: 0
-        lose:
-          count: 29
-          maxRepeats: 8
       8:
         wins:
           count: 0
           maxRepeats: 0
         lose:
-          count: 24
-          maxRepeats: 8
-      10:
+          count: 0
+          maxRepeats: 0
+      9:
         wins:
-          count: 4
+          count: 0
           maxRepeats: 0
         lose:
-          count: 26
-          maxRepeats: 8
+          count: 0
+          maxRepeats: 0
+      10:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+    dontComePntCnts:
+      4:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      5:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      6:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      8:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      9:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      10:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+    hardwayCounts:
+      4:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      6:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      8:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
+      10:
+        wins:
+          count: 0
+          maxRepeats: 0
+        lose:
+          count: 0
+          maxRepeats: 0
     hardwayEasyCounts:
       4:
-        count: 5
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       6:
-        count: 13
-        maxRepeats: 2
+        count: 0
+        maxRepeats: 0
       8:
-        count: 8
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       10:
-        count: 10
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
     hardwaySevenCounts:
       4:
-        count: 16
-        maxRepeats: 5
+        count: 0
+        maxRepeats: 0
       6:
-        count: 16
-        maxRepeats: 4
+        count: 0
+        maxRepeats: 0
       8:
-        count: 16
-        maxRepeats: 4
+        count: 0
+        maxRepeats: 0
       10:
-        count: 16
-        maxRepeats: 2
+        count: 0
+        maxRepeats: 0
     pointNumberCounts:
       2:
-        count: 1
+        count: 0
         maxRepeats: 0
       3:
-        count: 4
+        count: 0
         maxRepeats: 0
       4:
-        count: 6
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       5:
-        count: 3
+        count: 0
         maxRepeats: 0
       6:
-        count: 15
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       7:
-        count: 13
+        count: 0
         maxRepeats: 0
       8:
-        count: 4
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       9:
-        count: 3
+        count: 0
         maxRepeats: 0
       10:
-        count: 9
-        maxRepeats: 1
+        count: 0
+        maxRepeats: 0
       11:
-        count: 2
+        count: 0
         maxRepeats: 0
       12:
-        count: 2
+        count: 0
         maxRepeats: 0
-    numRolls: 88
-    numPointsEstablished: 28
+    numRolls: 0
+    numPointsEstablished: 0
     comeOutRolls:
-      count: 26
-      maxRepeats: 2
+      count: 0
+      maxRepeats: 0
     pointRolls:
-      count: 62
-      maxRepeats: 9
+      count: 0
+      maxRepeats: 0
     passWinsComeOut:
-      count: 5
-      maxRepeats: 1
+      count: 0
+      maxRepeats: 0
     passLoseComeOut:
-      count: 1
+      count: 0
       maxRepeats: 0
     comeWinsComeOut:
-      count: 15
-      maxRepeats: 3
+      count: 0
+      maxRepeats: 0
     comeLoseComeOut:
-      count: 7
-      maxRepeats: 1
+      count: 0
+      maxRepeats: 0
     dontPassWinsComeOut:
-      count: 1
+      count: 0
       maxRepeats: 0
     dontPassLoseComeOut:
-      count: 5
-      maxRepeats: 1
+      count: 0
+      maxRepeats: 0
     dontComeWinsComeOut:
-      count: 5
-      maxRepeats: 1
+      count: 0
+      maxRepeats: 0
     dontComeLoseComeOut:
-      count: 15
-      maxRepeats: 3
+      count: 0
+      maxRepeats: 0
     fieldBetWins:
-      count: 40
-      maxRepeats: 2
+      count: 0
+      maxRepeats: 0
     fieldBetLose:
-      count: 48
-      maxRepeats: 5
+      count: 0
+      maxRepeats: 0
     sevenOuts:
-      count: 13
-      maxRepeats: 3
+      count: 0
+      maxRepeats: 0
     shooterCounts:
-      count: 10
-      maxRepeats: 10
+      count: 0
+      maxRepeats: 0
     twosOnComeOutRoll:
-      count: 1
+      count: 0
       maxRepeats: 0
     threesOnComeOutRoll:
       count: 0
       maxRepeats: 0
     sevensOnComeOutRoll:
-      count: 3
-      maxRepeats: 1
+      count: 0
+      maxRepeats: 0
     elevensOnComeOutRoll:
-      count: 2
+      count: 0
       maxRepeats: 0
     twelvesOnComeOutRoll:
       count: 0
       maxRepeats: 0
     crapsOnComeOutRoll:
-      count: 1
+      count: 0
       maxRepeats: 0
     pointRepeaters:
       2:
         {}
       3:
-        1: 1
+        1: 0
       4:
-        2: 1
+        2: 0
       5:
-        1: 3
+        1: 0
       6:
-        2: 4
+        2: 0
       8:
-        1: 1
-        2: 1
+        1: 0
+        2: 0
       9:
-        1: 2
+        1: 0
       10:
-        1: 2
-        2: 1
-        3: 1
+        1: 0
+        2: 0
+        3: 0
       11:
-        1: 2
+        1: 0
       12:
-        1: 2
+        1: 0
     placeRepeaters:
       4:
-        0: 4
-        2: 1
+        0: 0
+        2: 0
       5:
-        0: 3
-        1: 2
+        0: 0
+        1: 0
       6:
-        0: 1
-        1: 1
-        2: 3
+        0: 0
+        1: 0
+        2: 0
       8:
-        0: 4
-        2: 1
+        0: 0
+        2: 0
       9:
-        0: 5
+        0: 0
       10:
-        0: 2
-        1: 1
-        2: 1
-        3: 1
+        0: 0
+        1: 0
+        2: 0
+        3: 0
   SessionStats:
-    numSessionsAlltime: 15
-    firstSessionDate: 2026-09-13T06:34:17.562100548
-    longestSessionAlltime: 0d 00:26:45
-    history:
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-09-13T06:34:17.562100548
-        duration: 0d 00:00:01
-      - numBets: 39
-        amtIntake: 380
-        amtPayout: 109
-        numPlayers: 0
-        date: 2026-11-12T21:34:34.798063315
-        duration: 0d 00:17:47
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-12T22:02:17.842670303
-        duration: 0d 00:00:05
-      - numBets: 1
-        amtIntake: 0
-        amtPayout: 35
-        numPlayers: 0
-        date: 2026-11-12T22:38:49.825953169
-        duration: 0d 00:00:55
-      - numBets: 2
-        amtIntake: 13
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-12T22:40:44.147915297
-        duration: 0d 00:00:57
-      - numBets: 4
-        amtIntake: 44
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-12T23:09:31.828131827
-        duration: 0d 00:01:16
-      - numBets: 1
-        amtIntake: 0
-        amtPayout: 10
-        numPlayers: 0
-        date: 2026-11-12T23:32:10.975241573
-        duration: 0d 00:00:44
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-12T23:33:03.280527489
-        duration: 0d 00:26:45
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-13T00:03:05.140037272
-        duration: 0d 00:00:03
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-13T00:03:09.620887324
-        duration: 0d 00:00:02
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-13T00:09:00.614796803
-        duration: 0d 00:00:03
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-13T00:09:05.254920971
-        duration: 0d 00:00:02
-      - numBets: 17
-        amtIntake: 70
-        amtPayout: 45
-        numPlayers: 0
-        date: 2026-11-13T11:00:35.242719210
-        duration: 0d 00:06:34
-      - numBets: 0
-        amtIntake: 0
-        amtPayout: 0
-        numPlayers: 0
-        date: 2026-11-13T23:19:30.106304050
-        duration: 0d 00:01:22
-      - numBets: 19
-        amtIntake: 110
-        amtPayout: 80
-        numPlayers: 0
-        date: 2026-11-13T23:40:14.221737269
-        duration: 0d 00:04:05
+    numSessionsAlltime: 0
+    firstSessionDate: 2025-06-25T14:30:00.000000000
+    longestSessionAlltime: 0d 00:00:00
+    history: []

@@ -7,12 +7,14 @@
 #include <gui/table/BetMaker.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/BetTip.h>
+#include <gui/table/DeepRolls.h>
 #include <gui/table/ProgressiveBoard.h>
 #include <gui/table/ProgressiveLayout.h>
 #include <gui/table/ProgressivePayouts.h>
 #include <gui/table/RollButton.h>
 #include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
+#include <gui/table/ShooterHands.h>
 #include <gui/table/TipsSwitch.h>
 #include <algorithm>
 
@@ -22,7 +24,10 @@ using namespace Gui;
 
 BetMaker::BetMaker(const TableStyle& style)
     : style_(style)
-    , progressive_("Progressive Bets", {{236.0f, 100.0f}, ProgressiveLayout::size})
+    , windows_({{"Progressive Bets", {{236.0f, 100.0f}, ProgressiveLayout::size}},
+                {"Deep Roll History", {{588.0f, 120.0f}, DeepRolls::size}},
+                {"Shooter Hands", {{380.0f, 120.0f}, ShooterHands::size}},
+                {"Dice Stats", {{380.0f, 110.0f}, DiceStats::size}}})
 {
 }
 
@@ -32,7 +37,10 @@ void
 BetMaker::recall(const GuiMemory& memory)
 {
     tips_ = memory.betTips;
-    if (memory.progressive) progressive_.put(*memory.progressive);
+    if (memory.progressive)  windows_.put(progressive,  *memory.progressive);
+    if (memory.deepRolls)    windows_.put(deepRolls,    *memory.deepRolls);
+    if (memory.shooterHands) windows_.put(shooterHands, *memory.shooterHands);
+    if (memory.diceStats)    windows_.put(diceStats,    *memory.diceStats);
 }
 
 //----------------------------------------------------------------
@@ -40,12 +48,15 @@ BetMaker::recall(const GuiMemory& memory)
 GuiMemory
 BetMaker::memory() const
 {
-    return {.betTips = tips_, .progressive = progressive_.place()};
+    return {.betTips = tips_, .progressive = progressiveWindow().place(),
+            .deepRolls = deepRollsWindow().place(),
+            .shooterHands = shooterHandsWindow().place(),
+            .diceStats = diceStatsWindow().place()};
 }
 
 //----------------------------------------------------------------
 //
-// The least that can be read is about nine pixels for the text in the window.
+// The least that can be read is about nine pixels for the text in the windows.
 // In a very large window it would still be lost at that size.
 //
 void
@@ -53,7 +64,7 @@ BetMaker::setPixels(float scale)
 {
     constexpr float text = 18.0f;
     constexpr float read = 9.0f;
-    progressive_.setSmallest(std::clamp(read / (text * scale), 0.4f, 1.0f));
+    windows_.setSmallest(std::clamp(read / (text * scale), 0.4f, 1.0f));
 }
 
 //----------------------------------------------------------------
@@ -71,18 +82,30 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.press(table, point));
     }
-    if (progressive_.press(point))
+    if (rollMenu_.isOpen()) return chosen(rollMenu_.press(table, point));
+    if (seatMenu_.isOpen()) return chosen(seatMenu_.press(table, point));
+    if (const auto window = windows_.press(point))
     {
-        if (!progressive_.isOpen()) payouts_ = false;
-        const bool pages = payoutsButton().contains(progressive_.inside(point));
-        if (pages && progressive_.isOpen()) payouts_ = !payouts_;
-        const bool used = pages || !progressive_.isOpen() || progressive_.isHeld();
+        if (window == diceStats && diceStatsWindow().isOpen() && !diceStatsWindow().isHeld())
+        {
+            diceView_ = DiceStats::pressed(diceView_, diceStatsWindow().inside(point));
+        }
+        if (window != progressive) return {};
+        const FloatingWindow& bets = progressiveWindow();
+        if (!bets.isOpen()) payouts_ = false;
+        const bool pages = payoutsButton().contains(bets.inside(point));
+        if (pages && bets.isOpen()) payouts_ = !payouts_;
+        const bool used = pages || !bets.isOpen() || bets.isHeld();
         return used ? TableAction{} : click(table, point);
     }
     if (TableLayout::progressiveTitle.contains(point))
     {
-        progressive_.toggle();
-        payouts_ = false;
+        toggleProgressive();
+        return {};
+    }
+    if (table.focus && focusButton().contains(point))
+    {
+        focusOn("");
         return {};
     }
     if (strip_.press(point, style_))    return {};
@@ -121,21 +144,29 @@ BetMaker::click(const ShownTable& table, sf::Vector2f point)
 void
 BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
 {
-    if (entry_.isTyping()) return;  // What was typed is not lost
+    if (isTyping()) return;  // What was typed is not lost
     notice_.reset();
     alarm_ = false;
     entry_.close();
     menu_.close();
-    if (progressive_.covers(point))
+    rollMenu_.close();
+    seatMenu_.close();
+    if (windows_.under(point))
     {
-        if (payouts_) return;
+        if (!onProgressive(point) || payouts_) return;
         const ProgressiveLayout layout(table);
-        const auto box = layout.boxAt(progressive_.inside(point));
+        const auto box = layout.boxAt(progressiveWindow().inside(point));
         const ShownOffer* bet = box ? findOffer(table, box->row->place()) : nullptr;
         if (bet) menu_.open(*bet, point);
         return;
     }
-    if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
+    if (rollHistoryArea().contains(point)) rollMenu_.open(point);
+    else if (const auto seat = seatAt(point))
+    {
+        if (table.seats[*seat]) seatMenu_.open(table.seats[*seat]->id, point);
+        else                    seatMenu_.openEmpty(point);
+    }
+    else if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
 
 //----------------------------------------------------------------
@@ -150,14 +181,104 @@ BetMaker::key(const ShownTable& table, char key)
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.key(table, key));
     }
-    if (key == 'p' && progressive_.isOpen()) payouts_ = !payouts_;
-    else if (key == 'v' || key == MenuItem::escape)
+    if (rollMenu_.isOpen())
     {
-        if (key == 'v')     progressive_.toggle();
-        else if (!payouts_) progressive_.close();
-        payouts_ = false;
+        notice_.reset();
+        return chosen(rollMenu_.key(table, key));
+    }
+    if (seatMenu_.isOpen())
+    {
+        notice_.reset();
+        return chosen(seatMenu_.key(table, key));
+    }
+    if (windows_.front() == diceStats && DiceStats::typed(diceView_, key) != diceView_)
+    {
+        diceView_ = DiceStats::typed(diceView_, key);
+    }
+    else if (key == 'p' && progressiveWindow().isOpen()) payouts_ = !payouts_;
+    else if (key == 'v') toggleProgressive();
+    else if (key == MenuItem::escape)
+    {
+        if (payouts_ && windows_.front() == progressive) payouts_ = false;
+        else if (windows_.front()) windows_.closeFront();
+        else focusOn("");
     }
     return {key == 'r' ? TableAction::What::Roll : TableAction::What::Nothing};
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::toggleProgressive()
+{
+    windows_.toggle(progressive);
+    payouts_ = false;
+}
+
+//----------------------------------------------------------------
+
+std::vector<RollMenu::Window>
+BetMaker::openRollWindows() const
+{
+    std::vector<RollMenu::Window> open;
+    if (deepRollsWindow().isOpen())    open.push_back(RollMenu::Window::DeepRolls);
+    if (shooterHandsWindow().isOpen()) open.push_back(RollMenu::Window::ShooterHands);
+    if (diceStatsWindow().isOpen())    open.push_back(RollMenu::Window::DiceStats);
+    return open;
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::chosen(const RollMenu::Choice& choice)
+{
+    if (choice.window == RollMenu::Window::DeepRolls)    windows_.toggle(deepRolls);
+    if (choice.window == RollMenu::Window::ShooterHands) windows_.toggle(shooterHands);
+    if (choice.window == RollMenu::Window::DiceStats)    windows_.toggle(diceStats);
+    return choice.action;
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::chosen(const SeatMenu::Choice& choice)
+{
+    if (!choice.whyNot.empty()) tell({choice.whyNot, false});
+    if (choice.show == SeatMenu::Show::OnlyThis) focusOn(choice.playerId);
+    if (choice.show == SeatMenu::Show::All)      focusOn("");
+    return choice.action;
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::focusOn(const std::string& playerId)
+{
+    focus_ = playerId;
+    fresh_.clear();
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::ordered(const TableAction& action)
+{
+    if (action.what == TableAction::What::Bet && !focus_.empty())
+    {
+        fresh_.push_back(action.bet.place());
+    }
+}
+
+//----------------------------------------------------------------
+
+bool
+BetMaker::applyFocus(ShownTable& table) const
+{
+    const auto seat = focus_.empty() ? std::nullopt : seatOf(table, focus_);
+    if (table.focus == seat && table.fresh == fresh_) return false;
+    table.focus = seat;
+    table.fresh = fresh_;
+    return true;
 }
 
 //----------------------------------------------------------------
@@ -198,11 +319,22 @@ BetMaker::tell(const Notice& notice)
 void
 BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 {
-    if (before.rolls == now.rolls && before.name == now.name) return;
+    seatMenu_.tableChanged(now);
+    if (!focus_.empty() && !seatOf(now, focus_)) focusOn("");
+    const bool switched = before.userId != now.userId;
+    if (before.rolls == now.rolls && before.name == now.name && !switched) return;
+    fresh_.clear();
+    seatMenu_.close();
     strip_.clear();
     menu_.close();
     entry_.close();
+    rollMenu_.close();
     notice_.reset();
+    const auto& user = now.seats[ShownTable::userSeat];
+    if (switched && !before.userId.empty() && user)
+    {
+        tell({"You are now playing as " + user->name, true});
+    }
 }
 
 //----------------------------------------------------------------
@@ -210,11 +342,11 @@ BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 const ShownOffer*
 BetMaker::offerAt(const ShownTable& table, sf::Vector2f point) const
 {
-    if (progressive_.covers(point))
+    if (windows_.under(point))
     {
-        if (payouts_) return nullptr;
+        if (!onProgressive(point) || payouts_) return nullptr;
         const ProgressiveLayout layout(table);
-        const auto box = layout.boxAt(progressive_.inside(point));
+        const auto box = layout.boxAt(progressiveWindow().inside(point));
         return box && box->count == 0 ? findOffer(table, box->row->place()) : nullptr;
     }
     const TableSpot* spot = layout_.spotAt(point);
@@ -237,7 +369,7 @@ void
 BetMaker::moveMouse(std::optional<sf::Vector2f> point)
 {
     mouse_ = point;
-    if (point) progressive_.drag(*point);
+    if (point) windows_.drag(*point);
 }
 
 //----------------------------------------------------------------
@@ -246,17 +378,39 @@ void
 BetMaker::draw(Canvas& canvas, const ShownTable& table) const
 {
     drawTable(canvas, table);
-    progressive_.draw(canvas, style_, mouse_, [&](Canvas& inside)
+    windows_.draw(canvas, style_, mouse_, [&](Canvas& inside, std::size_t window)
     {
-        drawProgressive(inside, table);
+        switch (window)
+        {
+            case progressive:  drawProgressive(inside, table); break;
+            case deepRolls:    DeepRolls::draw(inside, style_, table); break;
+            case shooterHands: ShooterHands::draw(inside, style_, table); break;
+            case diceStats:    drawDiceStats(inside, table); break;
+            default:           break;
+        }
     });
     if (menuOpen())
     {
         menu_.draw(canvas, style_, table, mouse_);
         entry_.draw(canvas, style_, table, mouse_);
+        rollMenu_.draw(canvas, style_, table, openRollWindows(), mouse_);
+        seatMenu_.draw(canvas, style_, table, mouse_);
     }
     drawNotice(canvas);
-    if (!menuOpen() && !progressive_.isHeld()) drawTips(canvas, table);
+    if (!menuOpen() && !windows_.isHeld()) drawTips(canvas, table);
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::drawDiceStats(Canvas& canvas, const ShownTable& table) const
+{
+    std::optional<sf::Vector2f> at;
+    if (mouse_ && !menuOpen() && windows_.under(*mouse_) == diceStats)
+    {
+        at = diceStatsWindow().inside(*mouse_);
+    }
+    DiceStats::draw(canvas, style_, table, diceView_, at);
 }
 
 //----------------------------------------------------------------
@@ -266,8 +420,9 @@ BetMaker::drawProgressive(Canvas& canvas, const ShownTable& table) const
 {
     if (payouts_) drawPayouts(canvas, style_, table);
     else          drawProgressiveBoard(canvas, style_, table, litPlace(table));
-    drawPayoutsButton(canvas, style_, payouts_, mouse_ && !menuOpen() &&
-                      payoutsButton().contains(progressive_.inside(*mouse_)));
+    drawPayoutsButton(canvas, style_, payouts_,
+                      mouse_ && !menuOpen() && onProgressive(*mouse_) &&
+                      payoutsButton().contains(progressiveWindow().inside(*mouse_)));
 }
 
 //----------------------------------------------------------------
@@ -286,7 +441,7 @@ BetMaker::litPlace(const ShownTable& table) const
         if (about != table.offers.end()) return about->place();
         return std::nullopt;
     }
-    if (!mouse_ || progressive_.isHeld() || !progressive_.covers(*mouse_))
+    if (!mouse_ || windows_.isHeld() || !onProgressive(*mouse_))
     {
         return std::nullopt;
     }
@@ -305,10 +460,11 @@ BetMaker::litPlace(const ShownTable& table) const
 void
 BetMaker::drawTable(Canvas& canvas, const ShownTable& table) const
 {
-    const bool covered = mouse_ && progressive_.covers(*mouse_);
+    const bool covered = mouse_ && windows_.under(*mouse_);
     const auto mouse   = covered ? std::nullopt : mouse_;
     strip_.draw(canvas, style_, mouse, table.canUndo, flashing());
     drawRollButton(canvas, style_, mouse && rollButton().contains(*mouse));
+    drawFocusButton(canvas, style_, table, mouse && !menuOpen() && focusButton().contains(*mouse));
     drawTipsSwitch(canvas, style_, tips_, mouse && tipsSwitch().contains(*mouse));
 
     if (menuOpen())
@@ -339,32 +495,54 @@ BetMaker::drawTable(Canvas& canvas, const ShownTable& table) const
 //----------------------------------------------------------------
 
 void
+BetMaker::drawWindowTips(Canvas& canvas, const ShownTable& table, sf::Vector2f mouse) const
+{
+    if (windows_.under(mouse) == shooterHands)
+    {
+        if (const auto part = ShooterHands::partAt(table, shooterHandsWindow().inside(mouse)))
+        {
+            drawHandTip(canvas, style_, *part, mouse);
+        }
+        return;
+    }
+    if (windows_.under(mouse) == diceStats)
+    {
+        const auto words = DiceStats::tipAt(table, diceView_, diceStatsWindow().inside(mouse));
+        if (!words.empty()) drawWordsTip(canvas, style_, words, mouse);
+        return;
+    }
+    if (!onProgressive(mouse) || payouts_) return;
+    const ProgressiveLayout layout(table);
+    const sf::Vector2f      at = progressiveWindow().inside(mouse);
+    if (const auto marker = layout.markerAt(at))
+    {
+        drawMarkerTip(canvas, style_, table, marker->seat, *marker->bet, mouse);
+    }
+    else if (const ShownOffer* bet = offerAt(table, mouse); bet && tips_)
+    {
+        drawBetTip(canvas, style_, table, *bet, plan(table, *bet), mouse);
+    }
+    else if (const auto box = layout.boxAt(at); box && tips_)
+    {
+        drawLadderTip(canvas, style_, *box->row->ladder, box->count, mouse);
+    }
+}
+
+//----------------------------------------------------------------
+
+void
 BetMaker::drawTips(Canvas& canvas, const ShownTable& table) const
 {
     if (!mouse_) return;
     const sf::Vector2f mouse = *mouse_;
-    if (progressive_.covers(mouse))
+    if (windows_.under(mouse))
     {
-        if (payouts_) return;
-        const ProgressiveLayout layout(table);
-        const sf::Vector2f      at = progressive_.inside(mouse);
-        if (const auto marker = layout.markerAt(at))
-        {
-            drawMarkerTip(canvas, style_, table, marker->seat, *marker->bet, mouse);
-        }
-        else if (const ShownOffer* bet = offerAt(table, mouse); bet && tips_)
-        {
-            drawBetTip(canvas, style_, table, *bet, plan(table, *bet), mouse);
-        }
-        else if (const auto box = layout.boxAt(at); box && tips_)
-        {
-            drawLadderTip(canvas, style_, *box->row->ladder, box->count, mouse);
-        }
+        drawWindowTips(canvas, table, mouse);
         return;
     }
     if (TableLayout::progressiveTitle.contains(mouse))
     {
-        if (tips_) drawProgressiveTip(canvas, style_, table, progressive_.isOpen(), mouse);
+        if (tips_) drawProgressiveTip(canvas, style_, table, progressiveWindow().isOpen(), mouse);
         return;
     }
     if (rollHistoryArea().contains(mouse))

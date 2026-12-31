@@ -9,6 +9,7 @@
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
 #include <craps/PlayerStats.h>
+#include <craps/RollStats.h>
 #include <algorithm>
 #include <utility>
 
@@ -124,6 +125,54 @@ Gui::findLadder(const ShownTable& table, const BetPlace& place)
 
 //----------------------------------------------------------------
 
+bool
+ShownTable::shows(std::size_t seat, const BetPlace& place) const
+{
+    return !focus || *focus == seat ||
+           (seat == userSeat && std::ranges::contains(fresh, place));
+}
+
+//----------------------------------------------------------------
+
+std::optional<std::size_t>
+Gui::seatOf(const ShownTable& table, const std::string& playerId)
+{
+    for (std::size_t seat = 0; seat < table.seats.size(); ++seat)
+    {
+        if (table.seats[seat] && table.seats[seat]->id == playerId) return seat;
+    }
+    return std::nullopt;
+}
+
+//----------------------------------------------------------------
+//
+// Adds them, because the engine keeps all time without the session that is on.
+//
+static void
+addDice(ShownDice& dice, const Craps::RollStats& stats)
+{
+    dice.rolls += stats.numRolls;
+    dice.hands += stats.sevenOuts.count();
+    for (unsigned number : {4u, 5u, 6u, 8u, 9u, 10u})
+    {
+        dice.made += stats.passPntCnts[number].wins.count();
+    }
+    for (unsigned total = 2; total <= 12; ++total)
+    {
+        dice.all[total]     += stats.numberCounts[total].count();
+        dice.pointOn[total] += stats.pointNumberCounts[total].count();
+        dice.since[total]    = stats.droughts[total].run();
+    }
+    for (unsigned number : {4u, 6u, 8u, 10u})
+    {
+        dice.hardways[number].made   += stats.hardwayCounts[number].wins.count();
+        dice.hardways[number].easy   += stats.hardwayEasy[number].count();
+        dice.hardways[number].sevens += stats.hardwaySeven[number].count();
+    }
+}
+
+//----------------------------------------------------------------
+
 ShownTable
 Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
 {
@@ -165,6 +214,7 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
         shown.seats[(ShownTable::userSeat + i) % ShownTable::numSeats] = ShownPlayer
         {
             .name      = player->getName(),
+            .id        = player->getPlayerId(),
             .balance   = player->getBalance(),
             .net       = player->getSessionNet(),
             .numBets   = player->getNumBetsOnTable(),
@@ -194,6 +244,10 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
         .won     = stats.totNumLoseAllBets,
         .lost    = stats.totNumWinsAllBets
     };
+
+    addDice(shown.dice,        table.getCurrentStats().rollStats);
+    addDice(shown.diceAllTime, table.getAlltimeStats().rollStats);
+    addDice(shown.diceAllTime, table.getCurrentStats().rollStats);
 
     for (const Craps::RollRecord& roll : table.getRollRecorder().records())
     {

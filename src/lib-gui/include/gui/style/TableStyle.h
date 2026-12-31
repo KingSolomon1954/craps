@@ -32,6 +32,10 @@ struct TableStyle
     Gradient  win;
     Gradient  lose;
     Gradient  point;       ///< A point being made, and the come out
+    Gradient  sevenOut;    ///< Behind black lettering
+    Gradient  pointOn;     ///< Bars of rolls, behind white lettering
+    Gradient  emptyBar;    ///< The rest of a bar
+    Gradient  gridLine;    ///< Thin lines behind a chart
     Gradient  openSeat;
     Gradient  off;         ///< A button that does nothing now
     Gradient  hot;         ///< A button under the mouse
