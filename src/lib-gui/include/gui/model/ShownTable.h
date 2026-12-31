@@ -9,6 +9,7 @@
 #include <controller/configuration/RollHistoryFormat.h>
 #include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
+#include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
 #include <array>
 #include <cstddef>
@@ -31,6 +32,36 @@ struct ShownBet
     std::string flags;            ///< How the player set that, if not left to the table
 };
 
+/// One progressive bet
+struct ShownProgressive
+{
+    Craps::ProgressiveKind kind = Craps::ProgressiveKind::Invalid;
+    unsigned   number = 0;        ///< 0 for the kinds that take none
+    Gen::Money wager  = 0;
+    unsigned   count  = 0;        ///< How far it has come
+    std::vector<unsigned> hits;   ///< The numbers that counted, in order
+    unsigned   paysNow   = 0;     ///< Hundredths to 1 if it ended now, 0 for a loss
+    Gen::Money winsNow   = 0;     ///< The same in dollars
+    unsigned   nextCount = 0;     ///< The next that pays more, 0 if none
+    unsigned   nextPays  = 0;
+    unsigned   bonus     = 0;     ///< Hundredths to 1, while it can still be won
+};
+
+/// What a progressive bet pays at this table
+struct ShownLadder
+{
+    struct Tier
+    {
+        unsigned count = 0;
+        unsigned pays  = 0;       ///< Hundredths to 1
+    };
+    Craps::ProgressiveKind kind = Craps::ProgressiveKind::Invalid;
+    unsigned          number = 0; ///< 0 for the kinds that take none
+    std::vector<Tier> tiers;      ///< Lowest first
+    unsigned          bonus  = 0; ///< The royal bonus, 0 if it has none
+    bool              offComeOut = false;  ///< Come out rolls do nothing to it
+};
+
 struct ShownPlayer
 {
     std::string name;
@@ -47,6 +78,7 @@ struct ShownPlayer
     bool        isUser    = false;
     bool        isShooter = false;
     std::vector<ShownBet> bets;
+    std::vector<ShownProgressive> progressives;
 };
 
 struct ShownRoll
@@ -157,6 +189,7 @@ struct ShownTable
     std::vector<ShownRoll>   history;   ///< Newest first
     std::vector<ShownOffer>  offers;    ///< One for each location, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
+    std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
 };

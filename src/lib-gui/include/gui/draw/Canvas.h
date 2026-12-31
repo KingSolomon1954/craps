@@ -62,6 +62,8 @@ public:
                const TextLook& look);
     void row  (const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
                TextLook look, float width);
+    void inside(sf::Vector2f origin, float scale,
+                const std::function<void(Canvas&)>& draw);
     /// @}
 
     /// @name Observers
@@ -105,6 +107,8 @@ at every size of the window.
     wider than the width. cutToFit() shortens words instead, with an
     ellipsis.
 
+@li inside() lets the function draw with the origin moved to a point, and larger
+    or smaller by the scale.
 @li crown() and castle() are as high as their size. The gate and the windows
     of the castle are open, so what is behind them shows.
 

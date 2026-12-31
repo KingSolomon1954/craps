@@ -144,7 +144,8 @@ Progressive Bets on the Table
 
 The strip on the felt has a box for each seat, in the seat's color, with how
 many progressive bets the player has and their total. A click on its title
-opens the window. The title is blue like the other titles on the felt, and
+opens the window, and closes it again. So does the ``v`` key. The cross and Esc
+close it too. The title is blue like the other titles on the felt, and
 lights up like a betting location when the mouse is over it. Red titles are
 only for windows.
 
@@ -160,14 +161,23 @@ The window has the console's layout, with every player's bets in it:
   the counts. The counts that pay have gold numbers.
 * A player's bet is a marker in the seat's color. It starts in the first box
   and moves along as the count goes up. A box has a fixed place for each of
-  the six seats.
+  the six seats, the same as on the felt. The players are listed at the bottom,
+  with the number and total of their bets.
 * The user bets as on the table: form an amount, then click the first box.
 * With the mouse over a marker, a tip gives the player, the wager, the rolls
-  that counted, and what it pays now.
+  that counted, what it pays now, and the next count that pays more. Over an
+  empty box, a tip says what the bet counts and what that count pays. The
+  check box for the betting tips turns this one off.
 * *Payouts* shows what every count pays at this table.
 
 The seats, the chips and the roll button stay in sight while the window is
-open, so the user can keep playing with it open.
+open, so the user can keep playing with it open. It does not hold a buddy's
+roll, as a menu does.
+
+The number of boxes comes from the table's own payouts, so a table with a longer
+ladder gets more boxes, and narrower ones when they would not fit.
+``ProgressiveLayout`` places them and ``FloatingWindow`` is the window itself,
+which knows nothing about its contents.
 
 Windows over the Table
 ^^^^^^^^^^^^^^^^^^^^^^

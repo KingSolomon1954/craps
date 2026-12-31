@@ -205,6 +205,11 @@ GuiThread::run(std::promise<void>& opened, const std::filesystem::path& fontsDir
             {
                 betMaker.moveMouse(std::nullopt);
             }
+            else if (event->is<sf::Event::MouseButtonReleased>() ||
+                     event->is<sf::Event::FocusLost>())
+            {
+                betMaker.release();
+            }
             else if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>();
                      click != nullptr)
             {

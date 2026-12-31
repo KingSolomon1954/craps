@@ -32,9 +32,17 @@ void drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& ta
 /// Draws the tip for the roll history: what its colors mean.
 void drawRollTip(Canvas& canvas, const TableStyle& style, sf::Vector2f mouse);
 
+/// Draws the tip for a player's marker in the progressive window.
+void drawMarkerTip(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                   std::size_t seat, const ShownProgressive& bet, sf::Vector2f mouse);
+
+/// Draws the tip for one box of a progressive bet: what it counts and pays.
+void drawLadderTip(Canvas& canvas, const TableStyle& style, const ShownLadder& ladder,
+                   unsigned count, sf::Vector2f mouse);
+
 /// Draws the tip for the title of the progressive strip.
 void drawProgressiveTip(Canvas& canvas, const TableStyle& style,
-                        const ShownTable& table, sf::Vector2f mouse);
+                        const ShownTable& table, bool isOpen, sf::Vector2f mouse);
 
 } // namespace Gui
 

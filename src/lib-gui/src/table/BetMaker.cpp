@@ -6,6 +6,8 @@
 
 #include <gui/table/BetMaker.h>
 #include <gui/table/BetTip.h>
+#include <gui/table/ProgressiveBoard.h>
+#include <gui/table/ProgressiveLayout.h>
 #include <gui/table/RollButton.h>
 #include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
@@ -18,6 +20,7 @@ using namespace Gui;
 
 BetMaker::BetMaker(const TableStyle& style)
     : style_(style)
+    , progressive_("Progressive Bets", {{236.0f, 100.0f}, ProgressiveLayout::size})
 {
 }
 
@@ -35,6 +38,12 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     {
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.press(table, point));
+    }
+    if (progressive_.press(point))      return {};
+    if (TableLayout::progressiveTitle.contains(point))
+    {
+        progressive_.toggle();
+        return {};
     }
     if (strip_.press(point, style_))    return {};
     if (rollButton().contains(point))   return {What::Roll};
@@ -70,6 +79,7 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
     alarm_ = false;
     entry_.close();
     menu_.close();
+    if (progressive_.covers(point)) return;
     if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
 
@@ -85,6 +95,8 @@ BetMaker::key(const ShownTable& table, char key)
         const ShownOffer* about = menuOffer(table);
         return chosen(table, about, menu_.key(table, key));
     }
+    if (key == 'v')                   progressive_.toggle();
+    else if (key == MenuItem::escape) progressive_.close();
     return {key == 'r' ? TableAction::What::Roll : TableAction::What::Nothing};
 }
 
@@ -159,11 +171,43 @@ BetMaker::plan(const ShownTable& table, const ShownOffer& offer) const
 //----------------------------------------------------------------
 
 void
+BetMaker::moveMouse(std::optional<sf::Vector2f> point)
+{
+    mouse_ = point;
+    if (point) progressive_.drag(*point);
+}
+
+//----------------------------------------------------------------
+
+void
 BetMaker::draw(Canvas& canvas, const ShownTable& table) const
 {
-    strip_.draw(canvas, style_, mouse_, table.canUndo, flashing());
-    drawRollButton(canvas, style_, mouse_ && rollButton().contains(*mouse_));
-    drawTipsSwitch(canvas, style_, tips_, mouse_ && tipsSwitch().contains(*mouse_));
+    drawTable(canvas, table);
+    progressive_.draw(canvas, style_, mouse_, [&](Canvas& inside)
+    {
+        drawProgressiveBoard(inside, style_, table);
+    });
+    if (menuOpen())
+    {
+        menu_.draw(canvas, style_, table, mouse_);
+        entry_.draw(canvas, style_, table, mouse_);
+    }
+    drawNotice(canvas);
+    if (!menuOpen() && !progressive_.isMoving()) drawTips(canvas, table);
+}
+
+//----------------------------------------------------------------
+//
+// What changes on the table with the mouse, below the windows.
+//
+void
+BetMaker::drawTable(Canvas& canvas, const ShownTable& table) const
+{
+    const bool covered = mouse_ && progressive_.covers(*mouse_);
+    const auto mouse   = covered ? std::nullopt : mouse_;
+    strip_.draw(canvas, style_, mouse, table.canUndo, flashing());
+    drawRollButton(canvas, style_, mouse && rollButton().contains(*mouse));
+    drawTipsSwitch(canvas, style_, tips_, mouse && tipsSwitch().contains(*mouse));
 
     if (menuOpen())
     {
@@ -175,41 +219,65 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
                 lightUp(canvas, table, spot);
             }
         }
-        menu_.draw(canvas, style_, table, mouse_);
-        entry_.draw(canvas, style_, table, mouse_);
-        drawNotice(canvas);
         return;
     }
-    drawNotice(canvas);
+    if (mouse && TableLayout::progressiveTitle.contains(*mouse))
+    {
+        canvas.tint(TableLayout::progressiveTitle, style_.glint);
+        canvas.frame(TableLayout::progressiveTitle, style_.gold, 5.0f);
+        return;
+    }
+    const ShownOffer* offer = mouse ? offerAt(table, *mouse) : nullptr;
+    if (offer && plan(table, *offer).click != BetPlan::Click::NotAllowed)
+    {
+        lightUp(canvas, table, *layout_.spotAt(*mouse));
+    }
+}
 
-    if (mouse_ && TableLayout::progressiveTitle.contains(*mouse_))
+//----------------------------------------------------------------
+
+void
+BetMaker::drawTips(Canvas& canvas, const ShownTable& table) const
+{
+    if (!mouse_) return;
+    const sf::Vector2f mouse = *mouse_;
+    if (progressive_.covers(mouse))
     {
-        if (tips_) drawProgressiveTip(canvas, style_, table, *mouse_);
+        const ProgressiveLayout layout(table);
+        const sf::Vector2f      at = progressive_.inside(mouse);
+        if (const auto marker = layout.markerAt(at))
+        {
+            drawMarkerTip(canvas, style_, table, marker->seat, *marker->bet, mouse);
+        }
+        else if (const auto box = layout.boxAt(at); box && tips_)
+        {
+            drawLadderTip(canvas, style_, *box->row->ladder, box->count, mouse);
+        }
         return;
     }
-    if (mouse_ && rollHistoryArea().contains(*mouse_))
+    if (TableLayout::progressiveTitle.contains(mouse))
     {
-        drawRollTip(canvas, style_, *mouse_);
+        if (tips_) drawProgressiveTip(canvas, style_, table, progressive_.isOpen(), mouse);
         return;
     }
-    if (const auto seat = mouse_ ? seatAt(*mouse_) : std::nullopt)
+    if (rollHistoryArea().contains(mouse))
     {
-        drawPlayerTip(canvas, style_, table, *seat, *mouse_);
+        drawRollTip(canvas, style_, mouse);
         return;
     }
-    const ShownOffer* offer = mouse_ ? offerAt(table, *mouse_) : nullptr;
+    if (const auto seat = seatAt(mouse))
+    {
+        drawPlayerTip(canvas, style_, table, *seat, mouse);
+        return;
+    }
+    const ShownOffer* offer = offerAt(table, mouse);
     if (!offer) return;
-    const BetPlan click = plan(table, *offer);
-    if (click.click != BetPlan::Click::NotAllowed)
+    if (const auto chip = chipAt(layout_, table, mouse))
     {
-        lightUp(canvas, table, *layout_.spotAt(*mouse_));
-    }
-    if (const auto chip = chipAt(layout_, table, *mouse_))
-    {
-        drawChipTip(canvas, style_, table, *chip, *mouse_);
+        drawChipTip(canvas, style_, table, *chip, mouse);
         return;
     }
-    if (tips_) drawBetTip(canvas, style_, table, *offer, click, *mouse_);
+    if (tips_) drawBetTip(canvas, style_, table, *offer, plan(table, *offer), mouse);
 }
 
 //----------------------------------------------------------------

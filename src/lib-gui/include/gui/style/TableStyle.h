@@ -37,6 +37,10 @@ struct TableStyle
     Gradient  hot;         ///< A button under the mouse
     Gradient  roll;        ///< The button that rolls the dice
     Gradient  rollHot;     ///< The same, under the mouse
+    Gradient  windowTitle; ///< Only for windows
+    Gradient  betBox;      ///< Of a progressive bet: takes the bet,
+    Gradient  countBox;    ///< a count that does not pay,
+    Gradient  payBox;      ///< and one that does
     sf::Color glint;       ///< Added to the blue of a location that takes a bet: purple
     std::array<Gradient, 6> seats;  ///< Each seat's own color
 

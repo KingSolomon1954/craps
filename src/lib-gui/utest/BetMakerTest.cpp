@@ -279,3 +279,48 @@ TEST_CASE("BetMaker:an item of the menu opens the window to type in")
 }
 
 //----------------------------------------------------------------
+
+TEST_CASE("BetMaker:the progressive window opens over the table")
+{
+    BetMaker maker(Gui::TableStyle::royalBlue());
+    ShownTable table;
+    const sf::Vector2f title = Gui::TableLayout::progressiveTitle.getCenter();
+    const Gui::FloatingWindow& window = maker.progressiveWindow();
+
+    CHECK_FALSE(window.isOpen());
+    (void) maker.press(table, title);
+    CHECK(window.isOpen());
+    (void) maker.press(table, window.cross().getCenter());
+    CHECK_FALSE(window.isOpen());
+    (void) maker.key(table, 'v');
+    CHECK(window.isOpen());
+    (void) maker.key(table, Gui::MenuItem::escape);
+    CHECK_FALSE(window.isOpen());
+    (void) maker.key(table, 'v');
+
+    // It takes the clicks for what is under it, and the rest can be used
+    table.offers = {{.name = BetName::PassLine, .minimum = 10, .maximum = 2000,
+                     .lastFill = 10}};
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy", .balance = 100};
+    const Gui::TableLayout layout;
+    const sf::Vector2f line = layout.find(BetName::PassLine)->area.getCenter();
+    REQUIRE(window.covers(line));
+    CHECK(maker.press(table, line).what == Gui::TableAction::What::Nothing);
+    maker.pressRight(table, line);
+    CHECK_FALSE(maker.menuOpen());
+    CHECK(maker.press(table, Gui::rollButton().getCenter()).what ==
+          Gui::TableAction::What::Roll);
+    (void) maker.press(table, ChipStrip::chipCenter(1));
+    CHECK(maker.chips() == 5);
+
+    // Moves with the mouse until the button is up
+    const sf::Vector2f corner = window.area().position;
+    (void) maker.press(table, corner + sf::Vector2f{100.0f, 10.0f});
+    maker.moveMouse(corner + sf::Vector2f{90.0f, 40.0f});
+    CHECK(window.area().position == corner + sf::Vector2f{-10.0f, 30.0f});
+    maker.release();
+    maker.moveMouse(corner);
+    CHECK(window.area().position == corner + sf::Vector2f{-10.0f, 30.0f});
+}
+
+//----------------------------------------------------------------

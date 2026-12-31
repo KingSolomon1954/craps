@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/table/Words.h>
+#include <craps/ProgressiveMessages.h>
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -149,6 +150,108 @@ Gui::workingWords(const ShownBet& bet)
                                 : bet.off ? "Not working" : "Working") +
            " on the next roll" +
            (bet.flags.empty() ? "" : " (" + bet.flags + ")");
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::progressiveName(Craps::ProgressiveKind kind, unsigned number)
+{
+    return Craps::ProgressiveMessages::label(kind, number);
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::progressiveCounts(Craps::ProgressiveKind kind)
+{
+    using Kind = Craps::ProgressiveKind;
+    switch (kind)
+    {
+        case Kind::PassLineRun:    return "Counts points made in a row";
+        case Kind::DontPassRun:    return "Counts seven-outs in a row";
+        case Kind::NaturalRun:     return "Counts 7 and 11 on come out rolls in a row";
+        case Kind::CrapsRun:       return "Counts 2 and 3 on come out rolls in a row. "
+                                          "A 12 changes nothing";
+        case Kind::FieldRun:       return "Counts Field winners in a row";
+        case Kind::DontFieldRun:   return "Counts 5, 6, 7 and 8 in a row";
+        case Kind::PlaceRun:       return "Counts the number until a 7";
+        case Kind::DontPlaceRun:   return "Counts the other point numbers until a 7 or "
+                                          "the number";
+        case Kind::HardwayRun:     return "Counts the number the hard way, until a 7 or "
+                                          "the easy way";
+        case Kind::EasywayRun:     return "Counts the number the easy way, until a 7 or "
+                                          "the hard way";
+        case Kind::PointRatchet:   return "Counts different point numbers, until the point "
+                                          "is made or a 7";
+        case Kind::EdgeRatchet:    return "Counts different ones of 2, 3, 11 and 12, and "
+                                          "the point, until the point is made or a 7";
+        case Kind::RainbowRatchet: return "Counts different ones of 2, 3, 11, 12 and the point "
+                                          "numbers, until the point is made or a 7";
+        default:                   return "";
+    }
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::toOne(unsigned hundredths)
+{
+    return Craps::ProgressiveMessages::oddsText(hundredths) + " to 1";
+}
+
+//----------------------------------------------------------------
+
+std::vector<std::string>
+Gui::progressiveWords(const ShownProgressive& bet)
+{
+    std::vector<std::string> lines{progressiveName(bet.kind, bet.number) + ": " +
+                                   toString(bet.wager)};
+    std::string hits;
+    for (unsigned hit : bet.hits) hits += (hits.empty() ? "" : ", ") + std::to_string(hit);
+    lines.push_back(hits.empty() ? "Nothing counted yet" :
+        bet.kind == Craps::ProgressiveKind::DontPassRun ? "Points lost: " + hits
+                                                        : "Counted " + hits);
+    lines.push_back(bet.paysNow == 0 ? "Pays nothing if it ends now"
+        : "Pays " + toString(bet.winsNow) + " if it ends now, " + toOne(bet.paysNow));
+    if (bet.nextCount != 0)
+    {
+        lines.push_back("A count of " + std::to_string(bet.nextCount) + " pays " +
+                        toOne(bet.nextPays));
+    }
+    if (bet.bonus != 0)
+    {
+        lines.push_back("The royal bonus of " + toOne(bet.bonus) + " is still possible");
+    }
+    return lines;
+}
+
+//----------------------------------------------------------------
+//
+// With a count of 0 only from where on it pays.
+//
+std::vector<std::string>
+Gui::ladderWords(const ShownLadder& ladder, unsigned count)
+{
+    std::vector<std::string> lines{progressiveCounts(ladder.kind)};
+    unsigned pays = 0;
+    for (const ShownLadder::Tier& tier : ladder.tiers)
+    {
+        if (tier.count <= count) pays = tier.pays;
+    }
+    if (pays != 0)
+    {
+        lines.push_back("A count of " + std::to_string(count) + " pays " + toOne(pays));
+    }
+    else if (!ladder.tiers.empty())
+    {
+        lines.push_back("Pays from a count of " +
+                        std::to_string(ladder.tiers.front().count) + ", " +
+                        toOne(ladder.tiers.front().pays));
+    }
+    if (ladder.offComeOut) lines.push_back("Does not count come out rolls");
+    if (ladder.bonus != 0) lines.push_back("Royal bonus " + toOne(ladder.bonus));
+    return lines;
 }
 
 //----------------------------------------------------------------
