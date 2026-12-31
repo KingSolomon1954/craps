@@ -8,6 +8,7 @@ find_package(SFML REQUIRED CONFIG)
 
 add_library(gui STATIC
     src/GuiView.cpp
+    src/core/GuiMemory.cpp
     src/core/GuiThread.cpp
     src/core/Requests.cpp
     src/core/ScreenFit.cpp

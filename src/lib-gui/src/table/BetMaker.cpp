@@ -28,6 +28,36 @@ BetMaker::BetMaker(const TableStyle& style)
 
 //----------------------------------------------------------------
 
+void
+BetMaker::recall(const GuiMemory& memory)
+{
+    tips_ = memory.betTips;
+    if (memory.progressive) progressive_.put(*memory.progressive);
+}
+
+//----------------------------------------------------------------
+
+GuiMemory
+BetMaker::memory() const
+{
+    return {.betTips = tips_, .progressive = progressive_.place()};
+}
+
+//----------------------------------------------------------------
+//
+// The least that can be read is about nine pixels for the text in the window.
+// In a very large window it would still be lost at that size.
+//
+void
+BetMaker::setPixels(float scale)
+{
+    constexpr float text = 18.0f;
+    constexpr float read = 9.0f;
+    progressive_.setSmallest(std::clamp(read / (text * scale), 0.4f, 1.0f));
+}
+
+//----------------------------------------------------------------
+
 TableAction
 BetMaker::press(const ShownTable& table, sf::Vector2f point)
 {
@@ -46,7 +76,7 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
         if (!progressive_.isOpen()) payouts_ = false;
         const bool pages = payoutsButton().contains(progressive_.inside(point));
         if (pages && progressive_.isOpen()) payouts_ = !payouts_;
-        const bool used = pages || !progressive_.isOpen() || progressive_.isMoving();
+        const bool used = pages || !progressive_.isOpen() || progressive_.isHeld();
         return used ? TableAction{} : click(table, point);
     }
     if (TableLayout::progressiveTitle.contains(point))
@@ -226,7 +256,7 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
         entry_.draw(canvas, style_, table, mouse_);
     }
     drawNotice(canvas);
-    if (!menuOpen() && !progressive_.isMoving()) drawTips(canvas, table);
+    if (!menuOpen() && !progressive_.isHeld()) drawTips(canvas, table);
 }
 
 //----------------------------------------------------------------
@@ -256,7 +286,7 @@ BetMaker::litPlace(const ShownTable& table) const
         if (about != table.offers.end()) return about->place();
         return std::nullopt;
     }
-    if (!mouse_ || progressive_.isMoving() || !progressive_.covers(*mouse_))
+    if (!mouse_ || progressive_.isHeld() || !progressive_.covers(*mouse_))
     {
         return std::nullopt;
     }

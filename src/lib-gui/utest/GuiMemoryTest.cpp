@@ -1,0 +1,81 @@
+//----------------------------------------------------------------
+//
+// File: GuiMemoryTest.cpp
+//
+//----------------------------------------------------------------
+
+#include <gui/core/GuiMemory.h>
+#include <gui/table/BetMaker.h>
+#include <doctest/doctest.h>
+#include <unistd.h>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+#include <string>
+
+using Gui::GuiMemory;
+namespace fs = std::filesystem;
+
+namespace {
+
+struct Folder
+{
+    fs::path dir = fs::temp_directory_path() /
+                   ("royalcraps-gui-memory-" + std::to_string(getpid()));
+
+    Folder()  { fs::create_directories(dir); }
+    ~Folder() { std::error_code ignore; fs::remove_all(dir, ignore); }
+    Folder(const Folder&) = delete;
+    Folder& operator=(const Folder&) = delete;
+
+    GuiMemory with(const std::string& text) const
+    {
+        std::ofstream(dir / GuiMemory::fileName) << text;
+        return GuiMemory::load(dir);
+    }
+};
+
+} // namespace
+
+//----------------------------------------------------------------
+
+TEST_CASE("GuiMemory:the next game has the window's place and the check box back")
+{
+    const Folder folder;
+    Gui::BetMaker first(Gui::TableStyle::royalBlue());
+    first.recall(GuiMemory::load(folder.dir));             // Nothing yet
+    CHECK(first.tipsOn());
+    CHECK_FALSE(first.progressiveWindow().isOpen());
+
+    first.recall({.betTips = false, .progressive = Gui::WindowPlace{{30.0f, 40.5f}, 0.75f}});
+    first.memory().save(folder.dir);
+    Gui::BetMaker second(Gui::TableStyle::royalBlue());
+    second.recall(GuiMemory::load(folder.dir));
+    CHECK_FALSE(second.tipsOn());
+    const Gui::WindowPlace& place = second.progressiveWindow().place();
+    CHECK(place.corner == sf::Vector2f{30.0f, 40.5f});
+    CHECK(place.scale  == 0.75f);
+    CHECK_FALSE(second.progressiveWindow().isOpen());     // A new session
+
+    CHECK_THROWS_AS(first.memory().save(folder.dir / "none"), std::runtime_error);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("GuiMemory:a file that makes no sense is no file")
+{
+    const Folder folder;
+    CHECK(folder.with("{{{").betTips);
+    CHECK(folder.with("").betTips);
+    CHECK(folder.with("formatVersion: 99\nsettings: {betTips: false}\n").betTips);
+    CHECK(folder.with("settings: {betTips: maybe}\n").betTips);
+
+    const GuiMemory part = folder.with("settings: {betTips: false}\n"
+        "windows: {progressive: {x: .nan, y: 1, scale: 1}}\n");
+    CHECK_FALSE(part.betTips);
+    CHECK_FALSE(part.progressive);
+    CHECK_FALSE(folder.with("settings: {}\nwindows: {progressive: {x: 5}}\n").progressive);
+    CHECK_FALSE(folder.with("settings: {}\nwindows: 7\n").progressive);
+}
+
+//----------------------------------------------------------------

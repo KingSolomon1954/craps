@@ -14,6 +14,7 @@ add_executable(gui-ut
     FloatingWindowTest.cpp
     FontsTest.cpp
     GradientTest.cpp
+    GuiMemoryTest.cpp
     GuiViewTest.cpp
     OffersTest.cpp
     RequestsTest.cpp

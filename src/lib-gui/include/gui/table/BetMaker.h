@@ -16,6 +16,7 @@
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
 #include <gui/table/TableLayout.h>
+#include <gui/core/GuiMemory.h>
 #include <gui/windows/FloatingWindow.h>
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
@@ -40,6 +41,8 @@ public:
     void type(char32_t character) { entry_.type(character); }
     TableAction key(const ShownTable& table, char key);
     void tell(const Notice& notice);
+    void recall(const GuiMemory& memory);
+    void setPixels(float scale);     ///< For one design unit
     void tableChanged(const ShownTable& before, const ShownTable& now);
     /// @}
 
@@ -48,6 +51,7 @@ public:
     bool menuOpen() const { return menu_.isOpen() || entry_.isOpen(); }
     bool isTyping() const { return entry_.isTyping(); }
     const FloatingWindow& progressiveWindow() const { return progressive_; }
+    GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
     Gen::Money chips() const { return strip_.amount(); }
@@ -115,6 +119,8 @@ private:
     a location of the felt, and the right button works on all of its boxes.
 @li The button in that window, and the p key, change to the page of the payouts
     and back. It takes no bets. Escape goes back too, and then closes.
+@li memory() is what recall() needs in the next game: the check box, and where
+    the window is.
 @li The check box in the corner of the rail turns the tips of the betting
     places off. The place still lights up, a click still says why it cannot
     bet, and the tips of chips, seats and the roll history stay.

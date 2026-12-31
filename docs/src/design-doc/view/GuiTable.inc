@@ -207,10 +207,14 @@ Windows over the Table
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
-* The game remembers where each window was, its size, and whether it was
-  open, and restores that at the next start.
+* The game remembers where each window was and its size. It does not remember
+  whether it was open: a game is a new session and starts with only the table.
+  ``GuiMemory`` keeps this, with the check box for the betting tips, in
+  ``gui-state.yaml`` in the user's state directory. It is written when the game
+  ends and is always safe to delete.
 * When the progressive window is made smaller its contents shrink with it, down
-  to the smallest size that can be read. The messages window keeps its text
+  to the smallest size that can be read, which is a larger part of the table when
+  the game's own window is small. The messages window keeps its text
   size and shows fewer lines.
 
 Color Gradients
@@ -295,7 +299,7 @@ progressive title. The places still light up, and a click still says why it
 cannot bet. The panels of the seats and the tip of the roll history
 stay, and so do the small tips of the chips, because they are the only place that
 gives an exact amount.
-The switch is not remembered from one start to the next yet.
+The switch is remembered from one start to the next.
 
 A click that cannot bet shows the reason in a notice above the strip. When the
 reason is the amount, too small, too large, not a multiple or no chips, the

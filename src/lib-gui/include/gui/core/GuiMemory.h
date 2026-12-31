@@ -1,0 +1,52 @@
+//----------------------------------------------------------------
+//
+// File: GuiMemory.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <gui/windows/FloatingWindow.h>
+#include <filesystem>
+#include <optional>
+
+namespace Gui {
+
+struct GuiMemory
+{
+    static constexpr auto fileName = "gui-state.yaml";
+
+    bool                       betTips = true;
+    std::optional<WindowPlace> progressive;   ///< Nothing when it was never kept
+
+    static GuiMemory load(const std::filesystem::path& stateDir);
+    void save(const std::filesystem::path& stateDir) const;  // throws std::runtime_error
+};
+
+/*-----------------------------------------------------------*//**
+
+@struct GuiMemory
+
+@brief What the GUI remembers between games: where its windows go, and settings.
+
+@code
+settings:
+  betTips: true
+windows:
+  progressive: { x: 236, y: 100, scale: 1 }
+@endcode
+
+It is in the user's state directory. It is apart from state.yaml, which the
+console writes too, and which says who plays where.
+
+Whether a window was open is not kept. A game is a new session and starts with
+only the table.
+
+load() never throws. A file that is missing or cannot be read is the same as
+none, and so is a part of it that makes no sense. The game can always start.
+
+*/
+
+} // namespace Gui
+
+//----------------------------------------------------------------
