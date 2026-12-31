@@ -111,6 +111,7 @@ ProgressiveLayout::markers() const
         if (!table_.seats[seat]) continue;
         for (const ShownProgressive& bet : table_.seats[seat]->progressives)
         {
+            if (!table_.shows(seat, {BetName::Invalid, bet.number, bet.kind})) continue;
             const auto row = std::ranges::find_if(rows_, [&](const ProgressiveRow& r)
             {
                 return r.ladder->kind == bet.kind && r.ladder->number == bet.number;

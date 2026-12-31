@@ -83,6 +83,7 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
         return chosen(table, about, menu_.press(table, point));
     }
     if (rollMenu_.isOpen()) return chosen(rollMenu_.press(table, point));
+    if (seatMenu_.isOpen()) return chosen(seatMenu_.press(table, point));
     if (const auto window = windows_.press(point))
     {
         if (window == diceStats && diceStatsWindow().isOpen() && !diceStatsWindow().isHeld())
@@ -100,6 +101,11 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     if (TableLayout::progressiveTitle.contains(point))
     {
         toggleProgressive();
+        return {};
+    }
+    if (table.focus && focusButton().contains(point))
+    {
+        focusOn("");
         return {};
     }
     if (strip_.press(point, style_))    return {};
@@ -144,6 +150,7 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
     entry_.close();
     menu_.close();
     rollMenu_.close();
+    seatMenu_.close();
     if (windows_.under(point))
     {
         if (!onProgressive(point) || payouts_) return;
@@ -154,6 +161,10 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
         return;
     }
     if (rollHistoryArea().contains(point)) rollMenu_.open(point);
+    else if (const auto seat = seatAt(point); seat && table.seats[*seat])
+    {
+        seatMenu_.open(table.seats[*seat]->id, point);
+    }
     else if (const ShownOffer* offer = offerAt(table, point)) menu_.open(*offer, point);
 }
 
@@ -174,6 +185,11 @@ BetMaker::key(const ShownTable& table, char key)
         notice_.reset();
         return chosen(rollMenu_.key(table, key));
     }
+    if (seatMenu_.isOpen())
+    {
+        notice_.reset();
+        return chosen(seatMenu_.key(table, key));
+    }
     if (windows_.front() == diceStats && DiceStats::typed(diceView_, key) != diceView_)
     {
         diceView_ = DiceStats::typed(diceView_, key);
@@ -183,7 +199,8 @@ BetMaker::key(const ShownTable& table, char key)
     else if (key == MenuItem::escape)
     {
         if (payouts_ && windows_.front() == progressive) payouts_ = false;
-        else windows_.closeFront();
+        else if (windows_.front()) windows_.closeFront();
+        else focusOn("");
     }
     return {key == 'r' ? TableAction::What::Roll : TableAction::What::Nothing};
 }
@@ -218,6 +235,49 @@ BetMaker::chosen(const RollMenu::Choice& choice)
     if (choice.window == RollMenu::Window::ShooterHands) windows_.toggle(shooterHands);
     if (choice.window == RollMenu::Window::DiceStats)    windows_.toggle(diceStats);
     return choice.action;
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::chosen(const SeatMenu::Choice& choice)
+{
+    if (!choice.whyNot.empty()) tell({choice.whyNot, false});
+    if (choice.show == SeatMenu::Show::OnlyThis) focusOn(choice.playerId);
+    if (choice.show == SeatMenu::Show::All)      focusOn("");
+    return choice.action;
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::focusOn(const std::string& playerId)
+{
+    focus_ = playerId;
+    fresh_.clear();
+}
+
+//----------------------------------------------------------------
+
+void
+BetMaker::ordered(const TableAction& action)
+{
+    if (action.what == TableAction::What::Bet && !focus_.empty())
+    {
+        fresh_.push_back(action.bet.place());
+    }
+}
+
+//----------------------------------------------------------------
+
+bool
+BetMaker::applyFocus(ShownTable& table) const
+{
+    const auto seat = focus_.empty() ? std::nullopt : seatOf(table, focus_);
+    if (table.focus == seat && table.fresh == fresh_) return false;
+    table.focus = seat;
+    table.fresh = fresh_;
+    return true;
 }
 
 //----------------------------------------------------------------
@@ -258,7 +318,11 @@ BetMaker::tell(const Notice& notice)
 void
 BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 {
+    seatMenu_.tableChanged(now);
+    if (!focus_.empty() && !seatOf(now, focus_)) focusOn("");
     if (before.rolls == now.rolls && before.name == now.name) return;
+    fresh_.clear();
+    seatMenu_.close();
     strip_.clear();
     menu_.close();
     entry_.close();
@@ -323,6 +387,7 @@ BetMaker::draw(Canvas& canvas, const ShownTable& table) const
         menu_.draw(canvas, style_, table, mouse_);
         entry_.draw(canvas, style_, table, mouse_);
         rollMenu_.draw(canvas, style_, table, openRollWindows(), mouse_);
+        seatMenu_.draw(canvas, style_, table, mouse_);
     }
     drawNotice(canvas);
     if (!menuOpen() && !windows_.isHeld()) drawTips(canvas, table);
@@ -392,6 +457,7 @@ BetMaker::drawTable(Canvas& canvas, const ShownTable& table) const
     const auto mouse   = covered ? std::nullopt : mouse_;
     strip_.draw(canvas, style_, mouse, table.canUndo, flashing());
     drawRollButton(canvas, style_, mouse && rollButton().contains(*mouse));
+    drawFocusButton(canvas, style_, table, mouse && !menuOpen() && focusButton().contains(*mouse));
     drawTipsSwitch(canvas, style_, tips_, mouse && tipsSwitch().contains(*mouse));
 
     if (menuOpen())

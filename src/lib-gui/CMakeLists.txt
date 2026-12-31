@@ -34,6 +34,7 @@ add_library(gui STATIC
     src/table/ChipStrip.cpp
     src/table/DeepRolls.cpp
     src/table/DiceStats.cpp
+    src/table/FlagItems.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp
@@ -42,6 +43,7 @@ add_library(gui STATIC
     src/table/RollButton.cpp
     src/table/RollHistory.cpp
     src/table/RollMenu.cpp
+    src/table/SeatMenu.cpp
     src/table/Seats.cpp
     src/table/ShooterHands.cpp
     src/table/TableLayout.cpp

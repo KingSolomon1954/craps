@@ -109,6 +109,13 @@ Gui::drawSeats(Canvas& canvas, const TableStyle& style, const ShownTable& table)
         const Seat seat = place(i);
         if (table.seats[i])
         {
+            if (table.focus == i)
+            {
+                constexpr float more = 7.0f;
+                canvas.frame({seat.area.position - sf::Vector2f{more, more},
+                              seat.area.size + sf::Vector2f{2.0f * more, 2.0f * more}},
+                             style.white, 5.0f, corner + more);
+            }
             drawPlayer(canvas, style, *table.seats[i], seat, style.seats[i]);
             continue;
         }
@@ -124,6 +131,41 @@ sf::FloatRect
 Gui::seatArea(std::size_t seat)
 {
     return place(seat).area;
+}
+
+//----------------------------------------------------------------
+//
+// Between the panels of the point and the house.
+//
+sf::FloatRect
+Gui::focusButton()
+{
+    return {{766.0f, 110.0f}, {398.0f, 60.0f}};
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::drawFocusButton(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+                     bool lit)
+{
+    if (!table.focus || !table.seats[*table.focus]) return;
+    const ShownPlayer&  player = *table.seats[*table.focus];
+    const sf::FloatRect area   = focusButton();
+    const sf::Vector2f  middle = area.getCenter();
+    const float         width  = area.size.x - 24.0f;
+    canvas.box(area, lit ? style.hot : style.bar, 10.0f);
+    canvas.frame(area, style.white, 3.0f, 10.0f);
+
+    const Gradient& color = style.seats[*table.focus];
+    const TextLook  bold{Face::TextBold, 20.0f, color};
+    const float     words = canvas.textWidth("Showing ’s bets only", bold);
+    const std::string whose = player.isUser ? "your"
+        : canvas.cutToFit(player.name, bold, width - words) + "’s";
+    canvas.row({{"Showing ", style.white}, {whose, color}, {" bets only", style.white}},
+               middle + sf::Vector2f{0.0f, -4.0f}, bold, width);
+    canvas.text("Click to show all bets", middle + sf::Vector2f{0.0f, 20.0f},
+                {Face::Text, 17.0f, style.white});
 }
 
 //----------------------------------------------------------------

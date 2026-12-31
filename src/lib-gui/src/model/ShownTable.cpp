@@ -124,6 +124,27 @@ Gui::findLadder(const ShownTable& table, const BetPlace& place)
 }
 
 //----------------------------------------------------------------
+
+bool
+ShownTable::shows(std::size_t seat, const BetPlace& place) const
+{
+    return !focus || *focus == seat ||
+           (seat == userSeat && std::ranges::contains(fresh, place));
+}
+
+//----------------------------------------------------------------
+
+std::optional<std::size_t>
+Gui::seatOf(const ShownTable& table, const std::string& playerId)
+{
+    for (std::size_t seat = 0; seat < table.seats.size(); ++seat)
+    {
+        if (table.seats[seat] && table.seats[seat]->id == playerId) return seat;
+    }
+    return std::nullopt;
+}
+
+//----------------------------------------------------------------
 //
 // Adds them, because the engine keeps all time without the session that is on.
 //
@@ -193,6 +214,7 @@ Gui::copyTable(const Craps::CrapsTable& table, const std::string& userId)
         shown.seats[(ShownTable::userSeat + i) % ShownTable::numSeats] = ShownPlayer
         {
             .name      = player->getName(),
+            .id        = player->getPlayerId(),
             .balance   = player->getBalance(),
             .net       = player->getSessionNet(),
             .numBets   = player->getNumBetsOnTable(),

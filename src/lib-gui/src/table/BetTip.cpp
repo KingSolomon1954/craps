@@ -183,6 +183,7 @@ Gui::drawPlayerTip(Canvas& canvas, const TableStyle& style, const ShownTable& ta
     drawLines(canvas, style,
               {{canvas.cutToFit(player.name, name, widest) +
                     (player.isShooter ? " (shooter)" : ""), name},
+               {"Right click for the menu", plain(style)},
                {"Balance: " + Gen::MoneyUtils::toString(player.balance), plain(style)},
                {"Net: " + signedMoney(player.net), colored(player.net)},
                {"On table: " + betsOnTable(player.numBets, player.onTable), plain(style)},

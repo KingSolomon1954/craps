@@ -260,6 +260,26 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
     The keys are for this window while it is in front.
   - The tips give the exact numbers, and how many of the 36 ways make a total.
 
+The Menu of a Player
+^^^^^^^^^^^^^^^^^^^^
+
+The right button on a player opens a menu (``Gui::SeatMenu``):
+
+* *Show My Bets Only*, or *Show Paige's Bets Only* for another player, takes the
+  chips and progressive markers of everybody else off the screen. The seat gets a
+  white frame, and a label between the panels of the point and the house says whose
+  bets these are.
+* *Show All Bets* brings them back. So does a click on the label, and Escape
+  when no window is open. So does the player leaving the table. A game always
+  starts with all bets.
+* *Betting Flags* is only for the user: the five choices for all bets, as in the menu
+  of a bet.
+
+The bets the user makes while another player is shown alone are on the screen until
+the next roll, so that a click has something to show. The totals at the seats and in
+the progressive strip are always those of everybody. ``ShownTable::shows()``
+decides what is drawn, and what is under the mouse.
+
 Color Gradients
 ^^^^^^^^^^^^^^^
 

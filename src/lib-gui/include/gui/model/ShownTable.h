@@ -66,6 +66,7 @@ struct ShownLadder
 struct ShownPlayer
 {
     std::string name;
+    std::string id;
     Gen::Money  balance = 0;
     int         net     = 0;      ///< Since the session started
     unsigned    numBets = 0;      ///< On the table, progressive bets too
@@ -228,7 +229,16 @@ struct ShownTable
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
+
+    // Not from the table: what the user wants to see of it
+    std::optional<std::size_t> focus;   ///< Only the bets of this seat, or of all
+    std::vector<BetPlace>      fresh;   ///< The user's bets there are shown all the same
+
+    bool shows(std::size_t seat, const BetPlace& place) const;
 };
+
+/// Where a player sits, nothing for one who is not at the table
+std::optional<std::size_t> seatOf(const ShownTable& table, const std::string& playerId);
 
 /// Nothing when there is none for the place
 const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);

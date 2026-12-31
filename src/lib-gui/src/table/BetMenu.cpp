@@ -6,12 +6,10 @@
 
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
+#include <gui/table/FlagItems.h>
 #include <gui/table/Words.h>
-#include <algorithm>
-#include <array>
 
 using namespace Gui;
-using Ctrl::BetFlags::Change;
 using Gen::MoneyUtils::toString;
 
 namespace {
@@ -27,16 +25,6 @@ constexpr char allBetsKey = 'g';
 
 constexpr const char* neverOdds =
     "Only Pass Line, Don’t Pass, Come and Don’t Come bets have odds.";
-
-struct FlagItem { char key; Change change; };
-constexpr std::array<FlagItem, 5> flagItems
-{{
-    { '1', Change::NotWorking },
-    { '2', Change::NotWorkingNextRoll },
-    { '3', Change::Working },
-    { '4', Change::WorkingNextRoll },
-    { '5', Change::TableDefault }
-}};
 
 //----------------------------------------------------------------
 
@@ -111,20 +99,6 @@ whyNoFlags(const ShownOffer& offer)
     return "This kind of bet cannot be turned off.";
 }
 
-//----------------------------------------------------------------
-
-void
-addFlags(Menu& menu, const std::string& whyNot, const std::vector<Change>& now)
-{
-    for (const FlagItem& item : flagItems)
-    {
-        const bool toDefault = item.change == Change::TableDefault;
-        menu.items.push_back({item.key,
-                              (toDefault ? "Set to " : "Set ") + changeText(item.change),
-                              whyNot, std::ranges::contains(now, item.change)});
-    }
-}
-
 } // namespace
 
 //----------------------------------------------------------------
@@ -186,8 +160,7 @@ BetMenu::menu(const ShownTable& table) const
     if (place_->allBets)
     {
         menu.title = "All Bets";
-        const bool any = std::ranges::any_of(table.offers, &ShownOffer::takesFlags);
-        addFlags(menu, any ? "" : "You have no bets that can be turned off.", {});
+        addFlagItems(menu, whyNoFlagsForAll(table), {});
         menu.items.push_back({MenuItem::escape, "Back"});
         return menu;
     }
@@ -207,7 +180,7 @@ BetMenu::menu(const ShownTable& table) const
         { statsKey,  betTitle(*bet) + "..." },
         { 0, canHaveOdds(bet->name) ? "Flags for the Odds" : "Flags for This Bet" }
     };
-    addFlags(menu, whyNoFlags(*bet), bet->flags);
+    addFlagItems(menu, whyNoFlags(*bet), bet->flags);
     menu.items.push_back({0, "All Bets"});
     menu.items.push_back({allBetsKey, "Flags for All Bets..."});
     menu.items.push_back({MenuItem::escape, "Close"});
@@ -283,9 +256,9 @@ BetMenu::choose(const ShownTable& table, const MenuItem& item)
         default:
             break;
     }
-    const auto flag = std::ranges::find(flagItems, item.key, &FlagItem::key);
-    if (flag == flagItems.end()) return {};
-    return {{What::SetFlags, order, {allBets, flag->change}}};
+    const auto change = flagFor(item.key);
+    if (!change) return {};
+    return {{What::SetFlags, order, {allBets, *change}}};
 }
 
 //----------------------------------------------------------------

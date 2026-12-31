@@ -24,6 +24,7 @@ add_executable(gui-ut
     ProgressiveLayoutTest.cpp
     ProgressivePayoutsTest.cpp
     ScreenFitTest.cpp
+    SeatMenuTest.cpp
     ShownTableTest.cpp
     TableLayoutTest.cpp
     TableStyleTest.cpp

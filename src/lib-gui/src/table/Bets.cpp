@@ -35,6 +35,7 @@ Gui::drawBetsAt(Canvas& canvas, const TableStyle& style, const TableSpot& spot,
         for (const ShownBet& bet : table.seats[seat]->bets)
         {
             if (bet.name != spot.bet || bet.number != spot.number) continue;
+            if (!table.shows(seat, {bet.name, bet.number})) continue;
             if (bet.odds == 0)
             {
                 chip(TableLayout::chipCenter(spot, seat), bet.amount, bet.off);
@@ -67,6 +68,7 @@ Gui::chipAt(const TableLayout& layout, const ShownTable& table, sf::Vector2f poi
         for (const ShownBet& bet : table.seats[seat]->bets)
         {
             if (bet.name != spot->bet || bet.number != spot->number) continue;
+            if (!table.shows(seat, {bet.name, bet.number})) continue;
             const bool hit = bet.odds == 0
                 ? on(TableLayout::chipCenter(*spot, seat))
                 : on(TableLayout::betCenter(*spot, seat)) ||
