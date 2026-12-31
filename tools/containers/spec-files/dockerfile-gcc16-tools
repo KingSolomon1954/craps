@@ -47,8 +47,7 @@ RUN conan remote remove conancenter
 #
 # On a slow connection the package index can fail to download, which apt
 # only warns about, and then every package is "not found". So retry, and
-# treat it as an error. This layer is last so that changing it does not
-# redo the ones above.
+# treat it as an error.
 RUN printf 'Acquire::Retries "10";\nAcquire::http::Timeout "60";\n' \
         > /etc/apt/apt.conf.d/80-retries \
  && apt-get update --error-on=any \
@@ -71,3 +70,27 @@ RUN printf 'Acquire::Retries "10";\nAcquire::http::Timeout "60";\n' \
  && apt-get install -y --no-install-recommends \
         libgl1-mesa-dri libglx-mesa0 xauth xvfb \
  && rm -rf /var/lib/apt/lists/*
+
+# Compile the libraries once, for debug and for prod, so that a new
+# container and every GitHub build start with them. The GUI lock files have
+# all the libraries, also those of the console.
+#
+# The folders are as in the repo, because conanfile.py says where its files go
+# from there. The remote stays enabled, unlike in the Alpine image: after a
+# change to conanfile.py or a lock file, Conan gets only what is missing here.
+# The game still builds then, but raise the number after the dash and
+# build a new image to have it prebuilt again.
+#
+# The last command takes away the sources and build folders, more than half of the
+# size. This layer is last because it changes most often.
+COPY conanfile.py gui-debug.lock gui-prod.lock /tmp/bake/tools/conan/
+RUN conan profile detect \
+ && conan remote add conancenter2 https://center2.conan.io \
+ && cd /tmp/bake/tools/conan \
+ && conan install conanfile.py --options="&:gui=True" --build=missing \
+        --settings=build_type=Debug --lockfile=gui-debug.lock \
+ && conan install conanfile.py --options="&:gui=True" --build=missing \
+        --settings=build_type=Release --lockfile=gui-prod.lock \
+ && cd / \
+ && rm -rf /tmp/bake \
+ && conan cache clean "*"
