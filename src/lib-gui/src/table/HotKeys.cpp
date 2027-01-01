@@ -26,7 +26,8 @@ playing()
         { "p", "Pass Line" },
         { "c", "Come" },
         { "d", "Don't Pass" },
-        { "k", "Don't Come" }
+        { "k", "Don't Come" },
+        { "q", "A QuickBet, from a list" }
     };
     return lines;
 }

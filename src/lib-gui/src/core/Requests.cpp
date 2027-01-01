@@ -140,6 +140,29 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SwitchAutoOdds:
+        case TableAction::What::PresetAutoOdds:
+        case TableAction::What::ClearAutoOdds:
+        {
+            using Action = Ctrl::ReqEditAutoOdds::Action;
+            Ctrl::ReqEditAutoOdds request;
+            request.playerId = userId;
+            request.enabled  = action.autoOdds.on;
+            request.action   =
+                action.what == TableAction::What::SwitchAutoOdds ? Action::SetEnabled :
+                action.what == TableAction::What::PresetAutoOdds ? Action::Preset345 :
+                                                                   Action::Clear;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::ApplyQuickBet:
+        {
+            Ctrl::ReqApplyQuickBets request;
+            request.playerId = userId;
+            request.name     = action.quickBet.entry;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::SaveQuickBet:
             saveQuickBet(action.bet, action.quickBet, userId);
             return;

@@ -132,6 +132,17 @@ TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:best effort, a failure does not 
 
 //----------------------------------------------------------------
 
+TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:says in plain words what the point does not allow")
+{
+    const auto r = apply({spec(BetName::Come, 0, 100)});
+    REQUIRE(r.outcomes.size() == 1);
+    CHECK(r.outcomes[0].status == Status::Skipped);
+    CHECK(r.outcomes[0].reason == "A Come bet is not allowed on the come out roll. "
+                                  "Use a Pass Line bet instead.");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE_FIXTURE(ExecutorFixture, "BetExecutor:nothing applied records no undo step")
 {
     const auto r = apply({spec(BetName::Field, 0, balance + 1000),

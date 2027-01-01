@@ -116,6 +116,98 @@ TEST_CASE("TopMenu:what the items do")
 
 //----------------------------------------------------------------
 
+TEST_CASE("TopMenu:the list of QuickBets")
+{
+    ShownTable table = sample();
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    (void) maker.key(table, 'q');                             // There are none
+    CHECK_FALSE(maker.menuOpen());
+    REQUIRE(maker.notice());
+    CHECK_FALSE(maker.notice()->good);
+
+    table.quickBets = {{"Inside", "Place 6 $12", {{BetName::Place, 6}}},
+                       {"Line", "PassLine $10", {{BetName::PassLine, 0}}}};
+    (void) maker.key(table, 'q');
+    CHECK(maker.menuOpen());
+    (void) maker.key(table, MenuItem::escape);                // At once, no Betting menu
+    CHECK_FALSE(maker.menuOpen());
+    (void) maker.key(table, 'q');
+    const Gui::TableAction apply = maker.key(table, '2');
+    CHECK(apply.what == What::ApplyQuickBet);
+    CHECK(apply.quickBet.entry == "Line");
+    CHECK_FALSE(maker.menuOpen());
+
+    (void) maker.key(table, 'b');
+    (void) maker.key(table, 'q');
+    (void) maker.key(table, MenuItem::escape);                // Back to Betting
+    CHECK(maker.menuOpen());
+    (void) maker.key(table, MenuItem::escape);
+
+    // Its bets show when those of another player are shown alone
+    table.seats[2] = Gui::ShownPlayer{.name = "Arthur", .id = "P-2"};
+    (void) maker.applyFocus(table);
+    CHECK(table.fresh.empty());
+    (void) maker.key(table, 'v');
+    (void) maker.key(table, 'o');
+    (void) maker.key(table, 'q');
+    (void) maker.key(table, '1');
+    (void) maker.applyFocus(table);
+    REQUIRE(table.fresh.size() == 1);
+    CHECK(table.fresh[0] == Gui::BetPlace{BetName::Place, 6});
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("TopMenu:the AutoOdds")
+{
+    ShownTable table = sample();
+    table.autoOdds = {.on = true, .anySet = false,
+                      .bets = {{BetName::PassLine, "6:5x",
+                                {"none", "none", "5x", "none", "none", "none"}}}};
+    BetMaker maker(Gui::TableStyle::royalBlue());
+    (void) maker.key(table, 'b');
+    (void) maker.key(table, 'a');
+    const Gui::TableAction off = maker.key(table, 't');
+    CHECK(off.what == What::SwitchAutoOdds);
+    CHECK_FALSE(off.autoOdds.on);
+    CHECK(maker.menuOpen());                                  // Shows what became of it
+    CHECK(maker.key(table, '3').what == What::PresetAutoOdds);
+
+    (void) maker.key(table, 'x');                             // Nothing to clear
+    CHECK(maker.key(table, 'y').what == What::Nothing);
+    table.autoOdds.anySet = true;
+    (void) maker.key(table, 'x');
+    CHECK(maker.key(table, 'y').what == What::ClearAutoOdds);
+
+    (void) maker.key(table, 'p');
+    (void) maker.key(table, '6');
+    REQUIRE(maker.isTyping());
+    const Gui::TableAction same = maker.key(table, Gui::EntryWindow::enter);
+    CHECK(same.what == What::SetAutoOdds);
+    CHECK(same.bet.name == BetName::PassLine);
+    CHECK(same.autoOdds.point == 6);
+    CHECK(same.autoOdds.multiple == 5);                       // It starts with what is set
+    CHECK_FALSE(maker.isTyping());
+
+    (void) maker.key(table, '0');                             // Point 10
+    for (char32_t c : U"nonsense") if (c) maker.type(c);
+    CHECK(maker.key(table, Gui::EntryWindow::enter).what == What::Nothing);
+    CHECK(maker.isTyping());
+    (void) maker.key(table, MenuItem::escape);
+    (void) maker.key(table, 'a');
+    for (char32_t c : U"max") if (c) maker.type(c);
+    const Gui::TableAction all = maker.key(table, Gui::EntryWindow::enter);
+    CHECK(all.autoOdds.point == 0);
+    CHECK(all.autoOdds.most);
+
+    (void) maker.key(table, MenuItem::escape);                // Points, AutoOdds, Betting
+    (void) maker.key(table, MenuItem::escape);
+    (void) maker.key(table, MenuItem::escape);
+    CHECK_FALSE(maker.menuOpen());
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("TopMenu:asks before it quits")
 {
     const ShownTable table = sample();

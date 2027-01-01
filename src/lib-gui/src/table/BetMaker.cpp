@@ -16,7 +16,10 @@
 #include <gui/table/Seats.h>
 #include <gui/table/ShooterHands.h>
 #include <gui/table/TipsSwitch.h>
+#include <gui/table/Words.h>
 #include <algorithm>
+#include <sstream>
+#include <utility>
 
 using namespace Gui;
 
@@ -205,6 +208,16 @@ BetMaker::pressRight(const ShownTable& table, sf::Vector2f point)
 
 //----------------------------------------------------------------
 
+void
+BetMaker::type(char32_t character)
+{
+    entry_.type(character);
+    seatMenu_.type(character);
+    topMenu_.type(character);
+}
+
+//----------------------------------------------------------------
+
 TableAction
 BetMaker::key(const ShownTable& table, char key)
 {
@@ -249,6 +262,12 @@ BetMaker::key(const ShownTable& table, char key)
         case 'c': return betByKey(table, BetName::Come);
         case 'd': return betByKey(table, BetName::DontPass);
         case 'k': return betByKey(table, BetName::DontCome);
+        case 'q':
+            if (const std::string why = topMenu_.openQuickBets(table); !why.empty())
+            {
+                tell({why, false});
+            }
+            return {};
         default:  return {};
     }
 }
@@ -314,6 +333,15 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
         case Does::OnlyMyBets:   focusOn(table.userId); break;
         case Does::AllBets:      focusOn(""); break;
         case Does::BetTips:      tips_ = !tips_; break;
+    }
+    if (choice.action.what == TableAction::What::ApplyQuickBet && !focus_.empty())
+    {
+        const auto it = std::ranges::find(table.quickBets, choice.action.quickBet.entry,
+                                          &ShownQuickBet::name);
+        if (it != table.quickBets.end())
+        {
+            fresh_.insert(fresh_.end(), it->places.begin(), it->places.end());
+        }
     }
     return choice.action;
 }
@@ -702,18 +730,47 @@ BetMaker::flashing() const
 void
 BetMaker::drawNotice(Canvas& canvas) const
 {
-    constexpr float seconds = 5.0f;
+    constexpr float seconds = 5.0f;    // And more for each line below the first
     constexpr float widest  = 1100.0f;
-    if (!notice_ || told_.getElapsedTime().asSeconds() > seconds) return;
+    constexpr float spacing = 28.0f;
+    constexpr float bottom  = 974.0f;
+    if (!notice_) return;
 
-    const TextLook look{Face::TextBold, 22.0f,
-                        notice_->good ? style_.gold : style_.lose};
-    const std::string words = canvas.cutToFit(notice_->words, look, widest);
-    const sf::Vector2f size{canvas.textWidth(words, look) + 40.0f, 44.0f};
-    const sf::FloatRect area{{(TableLayout::screen.x - size.x) / 2.0f, 930.0f}, size};
+    const Gradient& color = notice_->good ? style_.gold : style_.lose;
+    const TextLook  first{Face::TextBold, 22.0f, color};
+    const TextLook  rest{Face::Text, 20.0f, style_.white};
+    std::vector<std::pair<std::string, TextLook>> lines;
+    std::istringstream parts(notice_->words);
+    for (std::string part; std::getline(parts, part); )
+    {
+        const TextLook& look  = lines.empty() ? first : rest;
+        const auto      width = [&](const std::string& word)
+        {
+            return canvas.textWidth(word, look);
+        };
+        for (const std::string& line : foldEvenly(part, widest, width))
+        {
+            lines.push_back({line, look});
+        }
+    }
+    if (lines.empty()) return;
+    const float more = static_cast<float>(lines.size() - 1);
+    if (told_.getElapsedTime().asSeconds() > seconds + 2.0f * more) return;
+
+    sf::Vector2f size{0.0f, 44.0f + spacing * more};
+    for (const auto& [words, look] : lines)
+    {
+        size.x = std::max(size.x, canvas.textWidth(words, look) + 40.0f);
+    }
+    const sf::FloatRect area{{(TableLayout::screen.x - size.x) / 2.0f, bottom - size.y}, size};
     canvas.box(area, style_.bar, 10.0f);
-    canvas.frame(area, look.color, 2.5f, 10.0f);
-    canvas.text(words, area.getCenter() + sf::Vector2f{0.0f, 8.0f}, look);
+    canvas.frame(area, color, 2.5f, 10.0f);
+    float y = area.position.y + 30.0f;
+    for (const auto& [words, look] : lines)
+    {
+        canvas.text(words, {area.getCenter().x, y}, look);
+        y += spacing;
+    }
 }
 
 //----------------------------------------------------------------

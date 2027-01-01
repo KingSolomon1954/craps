@@ -269,8 +269,13 @@ opens that one.
 
 * *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
   console's Control and Configure in one, because there is little in each.
-* *Betting* has the betting flags for all bets, and *Undo*. The bets themselves are made on the
-  felt.
+* *Betting* has the betting flags for all bets, and *Undo*, and:
+
+  - *Apply QuickBet* lists the user's QuickBets with what is in them. Choosing one makes its
+    bets. A notice says how many were placed, and why others were not.
+  - *AutoOdds* turns them on and off, sets 3-4-5 for all bets, and clears them. It shows
+    what is set for each bet, and opens a page to set a point or all points. These pages
+    stay open, to show the result. Odds that are put on after a roll give a notice.
 * *View* opens and closes the windows, shows only the user's bets or all, and
   turns the betting tips on and off.
 * *Stats* opens the dice window.
@@ -298,6 +303,8 @@ These keys work without a menu:
      - Bets on Don't Pass
    * - k
      - Bets on Don't Come
+   * - q
+     - Opens the list of QuickBets
 
 A bet by key is the same as a click on the place: the chips that were picked, or else
 the last fill, and the odds once the bet has its point. A second press without

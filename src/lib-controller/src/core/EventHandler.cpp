@@ -560,7 +560,7 @@ EventHandler::onReqEditAutoOdds(const Ctrl::ReqEditAutoOdds& ev) const
                 rsp.message = "AutoOdds for " + where + ": " +
                               (st.isSet() ? "set to " + st.toString() : "unset");
                 if (st.isSet() && !ao.enabled())
-                    rsp.message += "\nAutoOdds is off; turn it on in Configure.";
+                    rsp.message += "\nAutoOdds is off; turn it on in the AutoOdds menu.";
             }
             break;
         }

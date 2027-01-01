@@ -286,7 +286,22 @@ Gui::copyAutomation(ShownTable& copy, const Ctrl::QuickBets& quickBets,
     copy.quickBets.clear();
     for (const Ctrl::BetPlan& plan : quickBets.plans())
     {
-        copy.quickBets.push_back({plan.name, Ctrl::describe(plan)});
+        ShownQuickBet entry{plan.name, Ctrl::describe(plan)};
+        for (const Ctrl::BetSpec& spec : plan.specs)
+        {
+            entry.places.push_back({spec.betName, spec.pivot, spec.progressive});
+        }
+        copy.quickBets.push_back(std::move(entry));
+    }
+    copy.autoOdds = {.on = autoOdds.enabled(), .anySet = autoOdds.anySet(), .bets = {}};
+    for (BetName name : Ctrl::AutoOdds::oddsBetNames())
+    {
+        ShownAutoOdds::Bet bet{.name = name, .all = autoOdds.summary(name)};
+        for (std::size_t i = 0; i < bet.each.size(); ++i)
+        {
+            bet.each[i] = autoOdds.setting(name, ShownAutoOdds::points[i]).toString();
+        }
+        copy.autoOdds.bets.push_back(std::move(bet));
     }
     for (ShownOffer& offer : copy.offers)
     {

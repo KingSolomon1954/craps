@@ -1352,6 +1352,22 @@ Player::findBet(BetName betName, unsigned pivot) const
 }
 
 //----------------------------------------------------------------
+//
+// Whether a new bet could be made now, going by the point. If not, diag is
+// why, in words for the player. See CrapsTable::isBetAllowed().
+//
+bool
+Player::isBetAllowed(BetName betName, std::string& diag) const
+{
+    if (pTable_ == nullptr)
+    {
+        diag = "You are not at a table.";
+        return false;
+    }
+    return pTable_->isBetAllowed(betName, diag);
+}
+
+//----------------------------------------------------------------
 
 Craps::BetId
 Player::getBet(BetName betName, size_t pivot, Gen::ErrorPass& ep) const

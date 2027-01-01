@@ -182,6 +182,23 @@ struct ShownQuickBet
 {
     std::string name;
     std::string bets;             ///< "Place 6 $24, Place 8 $24"
+    std::vector<BetPlace> places{};  ///< Of those bets
+};
+
+/// The user's AutoOdds
+struct ShownAutoOdds
+{
+    static constexpr std::array<unsigned, 6> points{4, 5, 6, 8, 9, 10};
+
+    struct Bet
+    {
+        BetName     name = BetName::Invalid;
+        std::string all;                    ///< "4:3x 5:4x", or "none"
+        std::array<std::string, 6> each{};  ///< "3x", "$50", "max" or "none"
+    };
+    bool             on     = false;
+    bool             anySet = false;
+    std::vector<Bet> bets;        ///< The four that can have odds
 };
 
 /// What the dice did, in one session or in all of them
@@ -234,6 +251,7 @@ struct ShownTable
     ShownDice                diceAllTime;  ///< This session too
     std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
+    ShownAutoOdds              autoOdds;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     std::vector<ShownCandidate> others;     ///< Whom the user can switch to
     std::vector<ShownCandidate> buddies;    ///< Who can join
@@ -256,7 +274,8 @@ const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
 const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, offers, quickBets, canUndo and who can come need more than the table, and are left to the caller.
+/// rollFormat, offers, quickBets, autoOdds, canUndo and who can come need more
+/// than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

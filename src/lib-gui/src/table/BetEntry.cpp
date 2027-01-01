@@ -7,19 +7,18 @@
 #include <gui/table/BetEntry.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/BetStatsPanel.h>
+#include <gui/table/QuickBetItems.h>
 #include <gui/table/Words.h>
 #include <controller/automation/AutoOdds.h>
 #include <controller/automation/QuickBets.h>
 #include <gen/StringUtils.h>
-#include <algorithm>
-#include <string_view>
 
 using namespace Gui;
 using Gen::MoneyUtils::toString;
 
 namespace {
 
-constexpr char newKey = 'n';
+constexpr char newKey = 'n';   ///< None of the entries has it
 
 //----------------------------------------------------------------
 
@@ -28,10 +27,6 @@ oddsToSave(const ShownOffer& offer)
 {
     return Ctrl::isPlanOddsBet(offer.name) ? offer.oddsNow : 0;
 }
-
-/// One for each entry there can be, without the key for a new one
-constexpr std::string_view entryKeys = "123456789abcdefghijk";
-static_assert(entryKeys.size() == Ctrl::QuickBets::MaxEntries);
 
 //----------------------------------------------------------------
 //
@@ -135,12 +130,7 @@ BetEntry::quickBets(const ShownTable& table) const
     if (!offer) return menu;
     menu.width = 720.0f;
     menu.title = "Save " + savedBet(*offer) + " in a QuickBet";
-    for (std::size_t i = 0; i < std::min(table.quickBets.size(), entryKeys.size()); ++i)
-    {
-        const ShownQuickBet& entry = table.quickBets[i];
-        menu.items.push_back({.key = entryKeys[i], .words = entry.name,
-                              .detail = entry.bets});
-    }
+    addQuickBetItems(menu, table);
     const bool full = table.quickBets.size() >= Ctrl::QuickBets::MaxEntries;
     menu.items.push_back({newKey, "New QuickBet...",
                           full ? "You already have " +

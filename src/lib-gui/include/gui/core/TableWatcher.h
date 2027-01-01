@@ -52,7 +52,7 @@ private:
 @li take() gives the newest copy to the GUI thread, once. Older copies that
     were not taken are skipped.
 @li takeNotice() gives, once, what the Controller answered last: why it
-    refused, or what an undo did. Every answer also makes a copy, so what was
+    refused, or what an undo did. AutoOdds after a roll tell of themselves too. Every answer also makes a copy, so what was
     counted on beforehand is put right after a refusal.
 @li When stop() returns, copy is not running and is never called again. The
     event manager cannot forget a subscriber, so the handlers share the

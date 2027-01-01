@@ -46,7 +46,7 @@ public:
     void release() { windows_.release(); }
     TableAction press(const ShownTable& table, sf::Vector2f point);
     void pressRight(const ShownTable& table, sf::Vector2f point);
-    void type(char32_t character) { entry_.type(character); seatMenu_.type(character); }
+    void type(char32_t character);
     TableAction key(const ShownTable& table, char key);
     TableAction closeGame();         ///< Asks first, but not a second time
     void tell(const Notice& notice);
@@ -64,7 +64,10 @@ public:
         return menu_.isOpen() || entry_.isOpen() || rollMenu_.isOpen() ||
                seatMenu_.isOpen() || topMenu_.isOpen();
     }
-    bool isTyping() const { return entry_.isTyping() || seatMenu_.isTyping(); }
+    bool isTyping() const
+    {
+        return entry_.isTyping() || seatMenu_.isTyping() || topMenu_.isTyping();
+    }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
     const FloatingWindow& shooterHandsWindow() const { return windows_.at(shooterHands); }
@@ -160,7 +163,8 @@ private:
 @li A click that cannot bet gives a notice that says why. When the chips are
     the reason, the amount in the strip flashes.
 @li The keys p, c, d and k do what a click on Pass Line, Come, Don't Pass and
-    Don't Come does. Without chips and a last fill they ask for the amount.
+    Don't Come does. Without chips and a last fill they ask for the amount. The q key opens the
+    list of QuickBets.
 @li The names in the top bar open a TopMenu, and so do the keys g, b, v, s and h.
     closeGame() is for when the window is closed.
 @li The title of the progressive strip, and the View menu, open and close the

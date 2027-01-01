@@ -37,16 +37,17 @@ struct FlagOrder
 /// The odds to put on by themselves. All nothing takes the setting away.
 struct AutoOddsOrder
 {
-    unsigned   point    = 0;
+    unsigned   point    = 0;    ///< 0 for all of them
     unsigned   multiple = 0;    ///< Times the bet,
     Gen::Money amount   = 0;    ///< or in dollars,
     bool       most     = false;  ///< or what the table allows
+    bool       on       = false;  ///< For SwitchAutoOdds
 };
 
 /// Where to save the bet of the BetOrder
 struct QuickBetOrder
 {
-    std::string entry;
+    std::string entry;          ///< Also the one to apply
     bool        isNew = false;
     Gen::Money  odds  = 0;      ///< Saved with the bet when not 0
 };
@@ -63,7 +64,8 @@ struct TableAction
 {
     enum class What
     {
-        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, SetRollFormat,
+        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SwitchAutoOdds,
+        PresetAutoOdds, ClearAutoOdds, SaveQuickBet, ApplyQuickBet, SetRollFormat,
         SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll,
         Quit
     };
@@ -72,7 +74,7 @@ struct TableAction
     BetOrder  bet{};            ///< For what is about a bet
     FlagOrder flags{};          ///< For SetFlags
     AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
-    QuickBetOrder quickBet{};   ///< For SaveQuickBet
+    QuickBetOrder quickBet{};   ///< For SaveQuickBet and ApplyQuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
     PlayerOrder player{};       ///< For what is about a player
 };

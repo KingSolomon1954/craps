@@ -7,7 +7,10 @@
 #include <gui/table/TopMenu.h>
 #include <gui/table/FlagItems.h>
 #include <gui/table/FormatItems.h>
+#include <gui/table/QuickBetItems.h>
 #include <gui/table/TableLayout.h>
+#include <gui/table/Words.h>
+#include <controller/automation/AutoOdds.h>
 #include <algorithm>
 #include <array>
 
@@ -36,6 +39,8 @@ constexpr char formatKey    = 'f';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
 // Betting
+constexpr char quickKey     = 'q';
+constexpr char autoKey      = 'a';
 constexpr char flagsKey     = 'g';
 constexpr char undoKey      = 'u';
 // View
@@ -49,6 +54,93 @@ constexpr char tipsKey        = 't';
 constexpr char diceKey        = 'd';
 // Help
 constexpr char keysKey        = 'k';
+// AutoOdds
+constexpr char toggleKey      = 't';
+constexpr char presetKey      = '3';
+constexpr char clearKey       = 'x';
+constexpr char allPointsKey   = 'a';
+
+/// The same as the hot keys that bet there
+struct OddsBet { BetName name; char key; };
+constexpr std::array<OddsBet, 4> oddsBets
+{{
+    { BetName::PassLine, 'p' },
+    { BetName::Come,     'c' },
+    { BetName::DontPass, 'd' },
+    { BetName::DontCome, 'k' }
+}};
+
+/// For ShownAutoOdds::points. The last is 10.
+constexpr std::array<char, 6> pointKeys{'4', '5', '6', '8', '9', '0'};
+
+//----------------------------------------------------------------
+
+std::string
+betName(BetName name)
+{
+    return offerName(ShownOffer{.name = name});
+}
+
+//----------------------------------------------------------------
+
+const ShownAutoOdds::Bet*
+findBet(const ShownTable& table, BetName name)
+{
+    const auto& bets = table.autoOdds.bets;
+    const auto  it   = std::ranges::find(bets, name, &ShownAutoOdds::Bet::name);
+    return it == bets.end() ? nullptr : &*it;
+}
+
+//----------------------------------------------------------------
+
+Menu
+autoOddsMenu(const ShownTable& table)
+{
+    Menu menu;
+    menu.title = "AutoOdds";
+    menu.width = 720.0f;
+    menu.items.push_back({toggleKey, "Toggle AutoOdds On/Off", "", table.autoOdds.on});
+    for (const OddsBet& odds : oddsBets)
+    {
+        const ShownAutoOdds::Bet* bet = findBet(table, odds.name);
+        menu.items.push_back({.key = odds.key, .words = betName(odds.name) + "...",
+                              .detail = bet ? bet->all : ""});
+    }
+    menu.items.push_back({.key = presetKey, .words = "Set 3-4-5 for All",
+                          .detail = "3x on 4 and 10, 4x on 5 and 9, 5x on 6 and 8"});
+    menu.items.push_back({clearKey, "Clear All...",
+                          table.autoOdds.anySet ? "" : "No AutoOdds are set."});
+    menu.items.push_back({MenuItem::escape, "Back"});
+    return menu;
+}
+
+//----------------------------------------------------------------
+
+Menu
+pointsMenu(const ShownTable& table, BetName name)
+{
+    Menu menu;
+    menu.title = "AutoOdds for " + betName(name);
+    const ShownAutoOdds::Bet* bet = findBet(table, name);
+    for (std::size_t i = 0; i < pointKeys.size(); ++i)
+    {
+        menu.items.push_back({.key = pointKeys[i],
+            .words = "Point " + std::to_string(ShownAutoOdds::points[i]) + "...",
+            .detail = bet ? bet->each[i] : ""});
+    }
+    menu.items.push_back({allPointsKey, "All Points..."});
+    menu.items.push_back({MenuItem::escape, "Back"});
+    return menu;
+}
+
+//----------------------------------------------------------------
+
+std::string
+whyNoQuickBets(const ShownTable& table)
+{
+    return table.quickBets.empty()
+        ? "You have no QuickBets yet. Right click a bet you have made to save one." : "";
+}
 
 } // namespace
 
@@ -93,6 +185,26 @@ TopMenu::open(Name name)
 
 //----------------------------------------------------------------
 
+std::string
+TopMenu::openQuickBets(const ShownTable& table)
+{
+    if (std::string why = whyNoQuickBets(table); !why.empty()) return why;
+    open(Name::Betting);
+    place_->page   = Page::QuickBets;
+    place_->direct = true;
+    return "";
+}
+
+//----------------------------------------------------------------
+
+void
+TopMenu::type(char32_t character)
+{
+    if (isTyping()) window_.type(character);
+}
+
+//----------------------------------------------------------------
+
 void
 TopMenu::askQuit(std::optional<sf::Vector2f> corner)
 {
@@ -107,7 +219,7 @@ TopMenu::askQuit(std::optional<sf::Vector2f> corner)
 void
 TopMenu::hover(sf::Vector2f point)
 {
-    if (!place_ || isAsking()) return;
+    if (!place_ || isAsking() || isTyping()) return;
     const auto name = nameAt(point);
     if (name && *name != place_->name) open(*name);
 }
@@ -136,6 +248,21 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             addFlagItems(menu, whyNoFlagsForAll(table), {});
             menu.items.push_back({MenuItem::escape, "Back"});
             return menu;
+        case Page::QuickBets:
+            menu.title = "Apply a QuickBet";
+            menu.width = 720.0f;
+            addQuickBetItems(menu, table);
+            menu.items.push_back({MenuItem::escape, place_->direct ? "Close" : "Back"});
+            return menu;
+        case Page::AutoOdds:
+            return autoOddsMenu(table);
+        case Page::AutoOddsBet:
+        case Page::AutoOddsAmount:
+            return pointsMenu(table, place_->bet);
+        case Page::AskClear:
+            menu.title = "Clear all AutoOdds?";
+            menu.items = {{ yesKey, "Yes, clear them" }, { MenuItem::escape, "No" }};
+            return menu;
         case Page::AskQuit:
             menu.title = "Quit Royal Craps?";
             menu.items = {{ yesKey, "Yes, quit" }, { MenuItem::escape, "No" }};
@@ -160,6 +287,8 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             menu.title = "Betting";
             menu.items =
             {
+                { quickKey, "Apply QuickBet...", whyNoQuickBets(table) },
+                { autoKey,  "AutoOdds..." },
                 { flagsKey, "Betting Flags..." },
                 { undoKey,  "Undo Last", table.canUndo ? "" : "There is nothing to undo." }
             };
@@ -195,6 +324,7 @@ TopMenu::Choice
 TopMenu::press(const ShownTable& table, sf::Vector2f point)
 {
     if (!place_) return {};
+    if (isTyping()) return answer(window_.press(place_->corner, point));
     const Menu now = menu(table, {});
     if (!now.area(place_->corner).contains(point))
     {
@@ -205,7 +335,7 @@ TopMenu::press(const ShownTable& table, sf::Vector2f point)
         return {};
     }
     const auto item = now.itemAt(place_->corner, point);
-    return item ? choose(now.items[*item]) : Choice{};
+    return item ? choose(table, now.items[*item]) : Choice{};
 }
 
 //----------------------------------------------------------------
@@ -214,9 +344,10 @@ TopMenu::Choice
 TopMenu::key(const ShownTable& table, char key)
 {
     if (!place_) return {};
+    if (isTyping()) return answer(window_.key(key));
     const Menu now  = menu(table, {});
     const auto item = now.itemFor(key);
-    return item ? choose(now.items[*item]) : Choice{};
+    return item ? choose(table, now.items[*item]) : Choice{};
 }
 
 //----------------------------------------------------------------
@@ -230,9 +361,21 @@ TopMenu::back()
         case Page::AskQuit:
             close();
             return;
+        case Page::QuickBets:
+            if (place_->direct) close();
+            else place_->page = Page::Main;
+            return;
         case Page::Formats:
         case Page::Flags:
+        case Page::AutoOdds:
             place_->page = Page::Main;
+            return;
+        case Page::AutoOddsBet:
+        case Page::AskClear:
+            place_->page = Page::AutoOdds;
+            return;
+        case Page::AutoOddsAmount:
+            place_->page = Page::AutoOddsBet;
             return;
     }
 }
@@ -240,7 +383,7 @@ TopMenu::back()
 //----------------------------------------------------------------
 
 TopMenu::Choice
-TopMenu::choose(const MenuItem& item)
+TopMenu::choose(const ShownTable& table, const MenuItem& item)
 {
     if (!item.whyNot.empty()) return {.whyNot = item.whyNot};
     if (item.key == MenuItem::escape)
@@ -266,11 +409,101 @@ TopMenu::choose(const MenuItem& item)
             close();
             return {.action = {.what = What::SetFlags, .flags = {true, *change}}};
         }
+        case Page::QuickBets:
+            close();
+            return {.action = {.what = What::ApplyQuickBet,
+                               .quickBet = {.entry = item.words}}};
+        case Page::AutoOdds:
+            return chooseAutoOdds(table, item.key);
+        case Page::AutoOddsBet:
+            askAmount(table, item.key);
+            return {};
+        case Page::AskClear:
+            back();
+            return {.action = {.what = What::ClearAutoOdds}};
+        case Page::AutoOddsAmount:
+            return {};
         case Page::AskQuit:
             close();
             return {.action = {.what = What::Quit}};
     }
     return {};
+}
+
+//----------------------------------------------------------------
+//
+// The page stays, to show what became of it.
+//
+TopMenu::Choice
+TopMenu::chooseAutoOdds(const ShownTable& table, char key)
+{
+    switch (key)
+    {
+        case toggleKey:
+            return {.action = {.what = What::SwitchAutoOdds,
+                               .autoOdds = {.on = !table.autoOdds.on}}};
+        case presetKey:
+            return {.action = {.what = What::PresetAutoOdds}};
+        case clearKey:
+            place_->page = Page::AskClear;
+            return {};
+        default:
+            break;
+    }
+    const auto it = std::ranges::find(oddsBets, key, &OddsBet::key);
+    if (it == oddsBets.end()) return {};
+    place_->bet  = it->name;
+    place_->page = Page::AutoOddsBet;
+    return {};
+}
+
+//----------------------------------------------------------------
+
+void
+TopMenu::askAmount(const ShownTable& table, char key)
+{
+    std::string now;
+    place_->point = 0;
+    const auto it = std::ranges::find(pointKeys, key);
+    if (it != pointKeys.end())
+    {
+        const auto which = static_cast<std::size_t>(it - pointKeys.begin());
+        const ShownAutoOdds::Bet* bet = findBet(table, place_->bet);
+        place_->point = ShownAutoOdds::points[which];
+        if (bet && bet->each[which] != "none") now = bet->each[which];
+    }
+    place_->page = Page::AutoOddsAmount;
+    window_.open({.title = "AutoOdds for " + betName(place_->bet) +
+                      (place_->point ? " " + std::to_string(place_->point) : ", All Points"),
+                  .lines = {"3x is three times the bet. 50 is $50.",
+                            "max is the most allowed. 0 is none."},
+                  .text  = now, .longest = 10});
+}
+
+//----------------------------------------------------------------
+
+TopMenu::Choice
+TopMenu::answer(EntryWindow::Answer answer)
+{
+    if (answer == EntryWindow::Answer::None) return {};
+    if (answer == EntryWindow::Answer::Cancelled)
+    {
+        back();
+        return {};
+    }
+    Ctrl::AutoOdds::Setting setting;
+    const std::string why = Ctrl::AutoOdds::parseSetting(window_.text(), setting);
+    if (!why.empty())
+    {
+        window_.refuse(why);
+        return {};
+    }
+    back();
+    Choice choice{.action = {.what = What::SetAutoOdds}};
+    choice.action.bet.name = place_->bet;
+    choice.action.autoOdds = {.point = place_->point, .multiple = setting.multiple,
+                              .amount = setting.amount, .most = setting.maxOdds};
+    return choice;
 }
 
 //----------------------------------------------------------------
@@ -282,6 +515,11 @@ TopMenu::chooseMain(char key)
     if (name == Name::Game && key == quitKey)
     {
         askQuit(place_->corner);
+        return {};
+    }
+    if (name == Name::Betting && (key == quickKey || key == autoKey))
+    {
+        place_->page = key == quickKey ? Page::QuickBets : Page::AutoOdds;
         return {};
     }
     if (name == Name::Betting && key == flagsKey)
@@ -321,7 +559,9 @@ void
 TopMenu::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
               const Marks& marks, std::optional<sf::Vector2f> mouse) const
 {
-    if (place_) menu(table, marks).draw(canvas, style, place_->corner, mouse);
+    if (!place_) return;
+    if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
+    else menu(table, marks).draw(canvas, style, place_->corner, mouse);
 }
 
 //----------------------------------------------------------------

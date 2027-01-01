@@ -7,7 +7,6 @@
 #include <gui/core/TableWatcher.h>
 #include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
-#include <algorithm>
 #include <mutex>
 #include <utility>
 
@@ -28,12 +27,13 @@ struct TableWatcher::Inbox
         if (copy) newest = copy();
     }
 
-    void onAnswer(bool accepted, const std::string& done, const Gen::ErrorPass& error)
+    void onAnswer(bool accepted, const std::string& done, const Gen::ErrorPass& error,
+                  bool allDone = true)
     {
         onChange();
         std::lock_guard<std::mutex> lock(mutex);
         if (!accepted)          notice = Notice{error.description(), false};
-        else if (!done.empty()) notice = Notice{done, true};
+        else if (!done.empty()) notice = Notice{done, allDone};
     }
 };
 
@@ -48,6 +48,14 @@ subscribeTo(const std::shared_ptr<Inbox>& inbox)
 {
     (Gen::EventManager::instance().subscribe<Events>(
         [inbox](const Events&) { inbox->onChange(); }), ...);
+}
+
+//----------------------------------------------------------------
+
+std::string
+withReasons(const std::string& headline, const std::string& reasons)
+{
+    return reasons.empty() ? headline : headline + "\n" + reasons;
 }
 
 //----------------------------------------------------------------
@@ -140,9 +148,19 @@ TableWatcher::start(Copy copy)
     events.subscribe<Ctrl::RspEditAutoOdds>(
         [inbox = inbox_](const Ctrl::RspEditAutoOdds& rsp)
     {
-        std::string words = rsp.message;
-        std::ranges::replace(words, '\n', ' ');  // A notice is one line
-        inbox->onAnswer(rsp.accepted, words, rsp.error);
+        inbox->onAnswer(rsp.accepted, rsp.message, rsp.error);
+    });
+    events.subscribe<Ctrl::RspApplyQuickBets>(
+        [inbox = inbox_](const Ctrl::RspApplyQuickBets& rsp)
+    {
+        inbox->onAnswer(rsp.accepted, rsp.name + ": " + withReasons(rsp.headline,
+                        rsp.skippedDetail), rsp.error, rsp.skipped == 0);
+    });
+    events.subscribe<Ctrl::UslAutoOddsApplied>(
+        [inbox = inbox_](const Ctrl::UslAutoOddsApplied& usl)
+    {
+        inbox->onAnswer(true, withReasons(usl.headline, usl.skippedDetail), {},
+                        usl.skipped == 0);
     });
     events.subscribe<Ctrl::RspSwitchPlayer>(
         [inbox = inbox_](const Ctrl::RspSwitchPlayer& rsp)
