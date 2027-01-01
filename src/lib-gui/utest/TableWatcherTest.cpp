@@ -71,6 +71,22 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     CHECK(notice->good);
     CHECK(notice->words == "Took it down");
 
+    Ctrl::RspSwitchTable moved;
+    moved.switched           = true;
+    moved.toTableName        = "High Roller";
+    moved.numBuddiesFollowed = 2;
+    moved.numBetsReturned    = 1;
+    Gen::EventManager::instance().publish(moved);
+    waitForEvents();
+    const auto arrived = watcher.takeNotice();
+    REQUIRE(arrived);
+    CHECK(arrived->words == "Now at High Roller. 2 buddies came along. 1 bet came down.");
+    (void) watcher.take();
+    Gen::EventManager::instance().publish(Ctrl::ReqSetBuddyFollow{});
+    waitForEvents();
+    waitForEvents();                             // It asks for the copy in turn
+    CHECK(watcher.take());
+
     Ctrl::RspMakeBet refused;
     refused.error.setDescription("Too late");
     Gen::EventManager::instance().publish(refused);
@@ -108,7 +124,7 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     watcher.stop();
     Gen::EventManager::instance().publish(Ctrl::UslBettingOpened{});
     waitForEvents();
-    CHECK(copies == 7);
+    CHECK(copies == 9);
     CHECK_FALSE(watcher.take());
 }
 

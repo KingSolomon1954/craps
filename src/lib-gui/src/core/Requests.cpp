@@ -112,6 +112,7 @@ sendManage(Ctrl::PlayerAction action, const PlayerOrder& player)
     request.action   = action;
     request.playerId = player.id;
     request.name     = player.name;
+    request.description = player.about;
     Gen::EventManager::instance().publish(request);
 }
 
@@ -224,6 +225,33 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::BuddyLeaves:
             sendManage(Ctrl::PlayerAction::BuddyLeaves, action.player);
             return;
+        case TableAction::What::CreatePlayer:
+            sendManage(Ctrl::PlayerAction::Create, action.player);
+            return;
+        case TableAction::What::DeletePlayer:
+            sendManage(Ctrl::PlayerAction::Delete, action.player);
+            return;
+        case TableAction::What::BuddyPlays:
+            sendManage(Ctrl::PlayerAction::BuddyPlays, action.player);
+            return;
+        case TableAction::What::BuddyWatches:
+            sendManage(Ctrl::PlayerAction::BuddyWatches, action.player);
+            return;
+        case TableAction::What::SwitchTable:
+        {
+            Ctrl::ReqSwitchTable request;
+            request.tableId       = action.table.id;
+            request.buddiesFollow = action.table.buddiesFollow;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::SetBuddyFollow:
+        {
+            Ctrl::ReqSetBuddyFollow request;
+            request.value = action.table.follow;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;

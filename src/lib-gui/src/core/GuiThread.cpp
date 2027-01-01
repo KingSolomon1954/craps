@@ -21,6 +21,7 @@
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/UndoManager.h>
+#include <craps/CrapsTable.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <SFML/Graphics.hpp>
@@ -101,6 +102,12 @@ GuiThread::start()
             copyAutomation(copy, prefs->quickBets(), prefs->autoOdds());
         }
         copyRoster(copy, Gbl::pPlayerMgr->listPlayers());
+        for (const auto& place : Ctrl::CrapsReaders::readTableList())
+        {
+            copy.tables.push_back({place.tableId, place.tableName, place.shortDescription,
+                                   place.tableId == Gbl::pTable->getTableId()});
+        }
+        copy.buddyFollow = Ctrl::CrapsReaders::readBuddyFollow();
         copy.userId     = user;
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();

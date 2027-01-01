@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/configuration/BuddyFollow.h>
 #include <controller/configuration/RollHistoryFormat.h>
 #include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
@@ -232,6 +233,16 @@ struct ShownCandidate
     std::string id;
     std::string name;
     std::string about;            ///< A few words, or nothing
+    bool        playing = false;  ///< A buddy who makes bets, not one who only watches
+};
+
+/// A table the user can go to, or is at
+struct ShownPlace
+{
+    std::string id;
+    std::string name;
+    std::string about;
+    bool        here = false;
 };
 
 struct ShownTable
@@ -262,6 +273,9 @@ struct ShownTable
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     std::vector<ShownCandidate> others;     ///< Whom the user can switch to
     std::vector<ShownCandidate> buddies;    ///< Who can join
+    std::vector<ShownCandidate> seated;     ///< The buddies at the table
+    std::vector<ShownPlace>     tables;     ///< All of them
+    Ctrl::BuddyFollow           buddyFollow = Ctrl::BuddyFollow::Follow;
     std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;

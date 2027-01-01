@@ -68,8 +68,39 @@ managed(const Ctrl::RspManagePlayer& rsp)
         case Ctrl::PlayerAction::Rename:      return "Your name is now " + rsp.name;
         case Ctrl::PlayerAction::BuddyJoins:  return rsp.name + " joined the table";
         case Ctrl::PlayerAction::BuddyLeaves: return rsp.name + " left the table";
-        default:                              return "";
+        case Ctrl::PlayerAction::Create:
+            return rsp.name + " is ready. To play as " + rsp.name + ", use Switch to Player.";
+        case Ctrl::PlayerAction::Delete:
+            return rsp.name + " is deleted. The file is in the trash folder of the players.";
+        case Ctrl::PlayerAction::BuddyPlays:   return rsp.name + " makes bets";
+        case Ctrl::PlayerAction::BuddyWatches: return rsp.name + " only watches now";
     }
+    return "";
+}
+
+//----------------------------------------------------------------
+
+std::string
+atNewTable(const Ctrl::RspSwitchTable& rsp)
+{
+    const auto count = [](unsigned number, const char* one, const char* many)
+    {
+        return std::to_string(number) + (number == 1 ? one : many);
+    };
+    std::string words = "Now at " + rsp.toTableName + ".";
+    if (rsp.numBuddiesFollowed > 0)
+    {
+        words += " " + count(rsp.numBuddiesFollowed, " buddy", " buddies") + " came along.";
+    }
+    if (rsp.numBuddiesLeft > 0)
+    {
+        words += " " + count(rsp.numBuddiesLeft, " buddy", " buddies") + " left the game.";
+    }
+    if (rsp.numBetsReturned > 0)
+    {
+        words += " " + count(rsp.numBetsReturned, " bet", " bets") + " came down.";
+    }
+    return words;
 }
 
 } // namespace
@@ -176,6 +207,15 @@ TableWatcher::start(Copy copy)
         [inbox = inbox_](const Ctrl::RspManagePlayer& rsp)
     {
         inbox->onAnswer(rsp.ok, managed(rsp), rsp.error);
+    });
+    events.subscribe<Ctrl::RspSwitchTable>(
+        [inbox = inbox_](const Ctrl::RspSwitchTable& rsp)
+    {
+        inbox->onAnswer(rsp.switched, atNewTable(rsp), rsp.error);
+    });
+    events.subscribe<Ctrl::ReqSetBuddyFollow>([](const Ctrl::ReqSetBuddyFollow&)
+    {
+        Gen::EventManager::instance().publish(CopyNow{});   // It has no answer
     });
     events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
     {

@@ -11,7 +11,10 @@
 #include <gui/model/ShownTable.h>
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
+#include <gui/table/BuddyPages.h>
+#include <gui/table/PlayerPages.h>
 #include <gui/table/QuickBetEditor.h>
+#include <gui/table/TablePages.h>
 #include <gui/windows/EntryWindow.h>
 #include <optional>
 #include <string>
@@ -67,7 +70,8 @@ public:
     bool isOpen() const { return place_.has_value(); }
     bool isTyping() const
     {
-        return place_ && (place_->page == Page::AutoOddsAmount || isEditing(true));
+        return place_ && (pages() ? pages()->isTyping()
+                                  : place_->page == Page::AutoOddsAmount);
     }
     bool isAsking() const { return place_ && place_->page == Page::AskQuit; }
     Menu menu(const ShownTable& table, const Marks& marks) const;
@@ -84,7 +88,7 @@ private:
     enum class Page
     {
         Main, Formats, Flags, QuickBets, AutoOdds, AutoOddsBet, AutoOddsAmount,
-        AskClear, EditQuickBets, TakeDown, AskTakeDownAll, AskQuit
+        AskClear, EditQuickBets, TakeDown, AskTakeDownAll, Players, Buddies, Tables, AskQuit
     };
     struct Place
     {
@@ -97,14 +101,16 @@ private:
     };
     std::optional<Place> place_;     ///< Nothing when closed
     EntryWindow          window_;    ///< For the AutoOdds of a point
-    QuickBetEditor       editor_;    ///< For the page EditQuickBets
+    QuickBetEditor       quickBets_; ///< For the page EditQuickBets
+    PlayerPages          players_;   ///< For the page of that name, as the next two
+    BuddyPages           buddies_;
+    TablePages           tables_;
 
-    bool   isEditing(bool typing) const
-    {
-        return place_ && place_->page == Page::EditQuickBets &&
-               editor_.isTyping() == typing;
-    }
-    EntryWindow& window();
+    const MenuPages*   pages() const;    ///< Of the page now, nullptr for the others
+    MenuPages*         pages();
+    const EntryWindow& window() const;
+    EntryWindow&       window();
+    Choice openPages(Page page);
     Choice choose(const ShownTable& table, const MenuItem& item);
     Choice chooseAutoOdds(const ShownTable& table, char key);
     Choice answer(const ShownTable& table, EntryWindow::Answer answer);
@@ -127,7 +133,9 @@ private:
     of it.
 @li The list of QuickBets can be opened by itself, with openQuickBets(). Choosing
     one applies it.
-@li A QuickBetEditor has the pages to change the QuickBets.
+@li The pages to change the QuickBets, for the players, the buddies and the tables are
+    MenuPages. They stay after a change, except when the player or the table is
+    another one.
 @li The pages of the AutoOdds show what is set, and stay when something is
     changed. An amount is typed: then isTyping(), and the text goes to type().
 @li The question whether to quit is a page of it. It does not need the menu:

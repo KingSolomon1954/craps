@@ -268,7 +268,18 @@ with their first letter in lower case. With one open, the mouse over another nam
 opens that one.
 
 * *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
-  console's Control and Configure in one, because there is little in each.
+  console's Control and Configure in one, because there is little in each. It also has:
+
+  - *Players* switches to another of the user's players, renames the one who plays, and
+    creates or deletes one (``Gui::PlayerPages``). A new player can get a few words about
+    them. The user does not become the new player; that takes a switch.
+  - *Buddies* lists all of them, those at the table first (``Gui::BuddyPages``). Each can
+    join or leave the table, and bet or only watch. The pages stay open, to seat several.
+  - *Switch Table* lists the tables (``Gui::TablePages``), and has a page for what the
+    buddies do then: come along, leave the game, or ask each time.
+
+  It asks first when bets would come down. That question also settles what the buddies
+  do, when that is to be asked.
 * *Betting* has the betting flags for all bets, and *Undo*, and:
 
   - *Apply QuickBet* lists the user's QuickBets with what is in them. Choosing one makes its

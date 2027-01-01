@@ -276,13 +276,21 @@ TEST_CASE("Roster:who can come to the table")
     Gui::copyRoster(table,
         {{.playerId = "1", .name = "Ivy",    .kind = Kind::User, .isUser = true, .atTable = true},
          {.playerId = "2", .name = "Nathan", .description = "Me too", .kind = Kind::User},
-         {.playerId = "3", .name = "Paige",  .kind = Kind::Buddy, .atTable = true},
+         {.playerId = "3", .name = "Paige",  .kind = Kind::Buddy, .atTable = true,
+          .playing = true},
          {.playerId = "4", .name = "Lenny",  .kind = Kind::Buddy}});
     REQUIRE(table.others.size() == 1);
     CHECK(table.others[0].id == "2");
     CHECK(table.others[0].about == "Me too");
     REQUIRE(table.buddies.size() == 1);
     CHECK(table.buddies[0].name == "Lenny");
+    REQUIRE(table.seated.size() == 1);
+    CHECK(table.seated[0].id == "3");
+    CHECK(table.seated[0].playing);
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy"};
+    CHECK_FALSE(Gui::whyNotNewName(table, "ivy").empty());
+    CHECK_FALSE(Gui::whyNotNewName(table, "Lenny").empty());
+    CHECK(Gui::whyNotNewName(table, "Rose").empty());
     CHECK(Gui::whyNotName(table, "ivy").empty());             // The user's own
     CHECK_FALSE(Gui::whyNotName(table, "PAIGE").empty());
     CHECK_FALSE(Gui::whyNotName(table, std::string(17, 'x')).empty());

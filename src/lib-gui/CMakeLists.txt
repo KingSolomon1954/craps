@@ -32,6 +32,7 @@ add_library(gui STATIC
     src/table/BetStatsPanel.cpp
     src/table/BetTip.cpp
     src/table/Bets.cpp
+    src/table/BuddyPages.cpp
     src/table/ChipStrip.cpp
     src/table/DeepRolls.cpp
     src/table/DiceStats.cpp
@@ -39,6 +40,8 @@ add_library(gui STATIC
     src/table/FormatItems.cpp
     src/table/HotKeys.cpp
     src/table/HousePanel.cpp
+    src/table/PlayerItems.cpp
+    src/table/PlayerPages.cpp
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp
     src/table/ProgressiveLayout.cpp
@@ -52,6 +55,7 @@ add_library(gui STATIC
     src/table/Seats.cpp
     src/table/ShooterHands.cpp
     src/table/TableLayout.cpp
+    src/table/TablePages.cpp
     src/table/TableScreen.cpp
     src/table/TakeDownItems.cpp
     src/table/TipsSwitch.cpp

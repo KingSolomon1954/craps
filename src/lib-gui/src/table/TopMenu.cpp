@@ -14,6 +14,7 @@
 #include <controller/automation/AutoOdds.h>
 #include <algorithm>
 #include <array>
+#include <utility>
 
 using namespace Gui;
 using What = TableAction::What;
@@ -36,6 +37,9 @@ constexpr float high = 44.0f;
 
 // Game
 constexpr char rollKey      = 'r';
+constexpr char playersKey   = 'p';
+constexpr char buddiesKey   = 'b';
+constexpr char tableKey     = 't';
 constexpr char formatKey    = 'f';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
@@ -208,10 +212,52 @@ TopMenu::type(char32_t character)
 
 //----------------------------------------------------------------
 
+const MenuPages*
+TopMenu::pages() const
+{
+    if (!place_) return nullptr;
+    switch (place_->page)
+    {
+        case Page::EditQuickBets: return &quickBets_;
+        case Page::Players:       return &players_;
+        case Page::Buddies:       return &buddies_;
+        case Page::Tables:        return &tables_;
+        default:                  return nullptr;
+    }
+}
+
+//----------------------------------------------------------------
+
+MenuPages*
+TopMenu::pages()
+{
+    return const_cast<MenuPages*>(std::as_const(*this).pages());
+}
+
+//----------------------------------------------------------------
+
+const EntryWindow&
+TopMenu::window() const
+{
+    return pages() ? pages()->window() : window_;
+}
+
+//----------------------------------------------------------------
+
 EntryWindow&
 TopMenu::window()
 {
-    return isEditing(true) ? editor_.window() : window_;
+    return pages() ? pages()->window() : window_;
+}
+
+//----------------------------------------------------------------
+
+TopMenu::Choice
+TopMenu::openPages(Page page)
+{
+    place_->page = page;
+    pages()->open();
+    return {};
 }
 
 //----------------------------------------------------------------
@@ -249,7 +295,8 @@ Menu
 TopMenu::menu(const ShownTable& table, const Marks& marks) const
 {
     Menu menu;
-    if (!place_) return menu;
+    if (!place_)  return menu;
+    if (pages()) return pages()->menu(table);
     switch (place_->page)
     {
         case Page::Formats:
@@ -265,8 +312,6 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             addQuickBetItems(menu, table);
             menu.items.push_back({MenuItem::escape, place_->direct ? "Close" : "Back"});
             return menu;
-        case Page::EditQuickBets:
-            return editor_.menu(table);
         case Page::TakeDown:
             menu.title = "Take Down a Bet";
             menu.width = 560.0f;
@@ -295,6 +340,10 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             menu.items = {{ yesKey, "Yes, quit" }, { MenuItem::escape, "No" }};
             return menu;
         case Page::Main:
+        case Page::EditQuickBets:
+        case Page::Players:
+        case Page::Buddies:
+        case Page::Tables:
             break;
     }
 
@@ -305,9 +354,12 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             menu.title = "Game";
             menu.items =
             {
-                { rollKey,   "Roll Dice" },
-                { formatKey, "Format Roll History..." },
-                { quitKey,   "Quit..." }
+                { rollKey,    "Roll Dice" },
+                { playersKey, "Players..." },
+                { buddiesKey, "Buddies..." },
+                { tableKey,   "Switch Table..." },
+                { formatKey,  "Format Roll History..." },
+                { quitKey,    "Quit..." }
             };
             break;
         case Name::Betting:
@@ -399,7 +451,10 @@ TopMenu::back()
             else place_->page = Page::Main;
             return;
         case Page::EditQuickBets:
-            if (!editor_.back()) place_->page = Page::Main;
+        case Page::Players:
+        case Page::Buddies:
+        case Page::Tables:
+            if (!pages()->back()) place_->page = Page::Main;
             return;
         case Page::Formats:
         case Page::Flags:
@@ -431,6 +486,13 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
         back();
         return {};
     }
+    if (pages())
+    {
+        Choice choice{.action = pages()->choose(table, item.key)};
+        const What what = choice.action.what;
+        if (what == What::SwitchPlayer || what == What::SwitchTable) close();
+        return choice;
+    }
     switch (place_->page)
     {
         case Page::Main:
@@ -453,8 +515,6 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             close();
             return {.action = {.what = What::ApplyQuickBet,
                                .quickBet = {.entry = item.words}}};
-        case Page::EditQuickBets:
-            return {.action = editor_.choose(table, item.key)};
         case Page::TakeDown:
             if (item.key == downKey)
             {
@@ -472,6 +532,10 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             back();
             return {.action = {.what = What::ClearAutoOdds}};
         case Page::AutoOddsAmount:
+        case Page::EditQuickBets:
+        case Page::Players:
+        case Page::Buddies:
+        case Page::Tables:
             return {};
         case Page::AskTakeDownAll:
             close();
@@ -538,7 +602,7 @@ TopMenu::askAmount(const ShownTable& table, char key)
 TopMenu::Choice
 TopMenu::answer(const ShownTable& table, EntryWindow::Answer answer)
 {
-    if (isEditing(true)) return {.action = editor_.answer(table, answer)};
+    if (pages()) return {.action = pages()->answer(table, answer)};
     if (answer == EntryWindow::Answer::None) return {};
     if (answer == EntryWindow::Answer::Cancelled)
     {
@@ -576,12 +640,10 @@ TopMenu::chooseMain(char key)
         place_->page = key == quickKey ? Page::QuickBets : Page::AutoOdds;
         return {};
     }
-    if (name == Name::Betting && key == editKey)
-    {
-        editor_.open();
-        place_->page = Page::EditQuickBets;
-        return {};
-    }
+    if (name == Name::Betting && key == editKey)  return openPages(Page::EditQuickBets);
+    if (name == Name::Game && key == playersKey)  return openPages(Page::Players);
+    if (name == Name::Game && key == buddiesKey)  return openPages(Page::Buddies);
+    if (name == Name::Game && key == tableKey)    return openPages(Page::Tables);
     if (name == Name::Betting && (key == flagsKey || key == downKey))
     {
         place_->page = key == flagsKey ? Page::Flags : Page::TakeDown;
@@ -620,8 +682,7 @@ TopMenu::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
               const Marks& marks, std::optional<sf::Vector2f> mouse) const
 {
     if (!place_) return;
-    if (isEditing(true)) editor_.window().draw(canvas, style, place_->corner, mouse);
-    else if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
+    if (isTyping()) window().draw(canvas, style, place_->corner, mouse);
     else menu(table, marks).draw(canvas, style, place_->corner, mouse);
 }
 

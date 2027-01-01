@@ -123,9 +123,7 @@ QuickBetEditor::change(TableAction::What what) const
 }
 
 //----------------------------------------------------------------
-//
-// Only for keys of the menu now, and not for its grey items or Escape.
-//
+
 TableAction
 QuickBetEditor::choose(const ShownTable& table, char key)
 {

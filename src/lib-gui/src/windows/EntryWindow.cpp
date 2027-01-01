@@ -122,7 +122,12 @@ EntryWindow::draw(Canvas& canvas, const TableStyle& style, sf::Vector2f corner,
     }
 
     const sf::FloatRect box{{all.position.x + margin, y}, {inside, boxHigh}};
-    const TextLook      typed{Face::TextBold, 24.0f, style.white, Align::Left};
+    TextLook            typed{Face::TextBold, 24.0f, style.white, Align::Left};
+    const float         room = inside - 36.0f;
+    if (const float full = canvas.textWidth(form_.text, typed); full > room)
+    {
+        typed.size *= room / full;                          // Smaller, to stay in the box
+    }
     const float         wide = canvas.textWidth(form_.text, typed);
     const sf::Vector2f  at   = box.position + sf::Vector2f{14.0f, 32.0f};
     canvas.box(box, Gradient{sf::Color::Black}, 6.0f);

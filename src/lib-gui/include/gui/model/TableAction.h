@@ -59,7 +59,16 @@ struct QuickBetOrder
 struct PlayerOrder
 {
     std::string id;
-    std::string name;           ///< The new one, for RenamePlayer
+    std::string name{};         ///< The new one, for RenamePlayer and CreatePlayer
+    std::string about{};        ///< For CreatePlayer
+};
+
+/// For SwitchTable and SetBuddyFollow
+struct TableOrder
+{
+    std::string id{};
+    bool        buddiesFollow = true;
+    Ctrl::BuddyFollow follow  = Ctrl::BuddyFollow::Follow;
 };
 
 /// What the user asked for on the table
@@ -70,7 +79,8 @@ struct TableAction
         Nothing, Bet, RemoveBet, TakeDownAll, SetFlags, SetAutoOdds, SwitchAutoOdds,
         PresetAutoOdds, ClearAutoOdds, SaveQuickBet, ApplyQuickBet,
         RenameQuickBet, DeleteQuickBet, SetQuickBetAmount, RemoveFromQuickBet, SetRollFormat,
-        SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll,
+        SwitchPlayer, RenamePlayer, CreatePlayer, DeletePlayer, BuddyJoins, BuddyLeaves,
+        BuddyPlays, BuddyWatches, SwitchTable, SetBuddyFollow, Undo, Roll,
         Quit
     };
 
@@ -81,6 +91,7 @@ struct TableAction
     QuickBetOrder quickBet{};   ///< For what is about a QuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
     PlayerOrder player{};       ///< For what is about a player
+    TableOrder  table{};        ///< For what is about going to another table
 };
 
 } // namespace Gui
