@@ -103,7 +103,7 @@ TEST_CASE("BetMaker:the dice window has two switches")
     openStats();
     REQUIRE(maker.diceStatsWindow().isOpen());
     (void) maker.key(table, 'a');
-    (void) maker.key(table, 'p');
+    (void) maker.key(table, 'o');
     CHECK(maker.diceView() == Stats::View{true, true});
     CHECK(maker.key(table, 'r').what == What::Roll);
 
@@ -118,8 +118,10 @@ TEST_CASE("BetMaker:the dice window has two switches")
     (void) maker.press(table, at(900.0f));
     CHECK(maker.diceView() == Stats::View{});
 
-    (void) maker.key(table, 'v');                       // Now p is for the front one
+    (void) maker.key(table, 'v');
     (void) maker.key(table, 'p');
+    (void) maker.key(table, 'o');                       // Not the front one now
+    (void) maker.key(table, 't');
     CHECK(maker.onPayouts());
     CHECK(maker.diceView() == Stats::View{});
 }

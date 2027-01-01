@@ -29,6 +29,7 @@ add_executable(gui-ut
     TableLayoutTest.cpp
     TableStyleTest.cpp
     TableWatcherTest.cpp
+    TopMenuTest.cpp
     WindowStackTest.cpp
     WordsTest.cpp
 )

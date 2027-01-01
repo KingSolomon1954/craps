@@ -125,6 +125,7 @@ TEST_CASE("BetMaker:shows the bets of one player")
     CHECK_FALSE(table.focus);
     CHECK(choose(2, 'o'));
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     (void) maker.key(table, Gui::MenuItem::escape);           // Only the window
     CHECK_FALSE(maker.applyFocus(table));
     (void) maker.key(table, Gui::MenuItem::escape);

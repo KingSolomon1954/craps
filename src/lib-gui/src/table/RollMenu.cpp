@@ -5,13 +5,10 @@
 //----------------------------------------------------------------
 
 #include <gui/table/RollMenu.h>
-#include <gui/table/Words.h>
+#include <gui/table/FormatItems.h>
 #include <algorithm>
-#include <array>
-#include <string>
 
 using namespace Gui;
-using Ctrl::RollHistoryFormat;
 
 namespace {
 
@@ -19,32 +16,6 @@ constexpr char formatKey = 'f';
 constexpr char deepKey   = 'd';
 constexpr char handsKey  = 'h';
 constexpr char statsKey  = 's';
-
-//----------------------------------------------------------------
-//
-// The console uses the same numbers.
-//
-char
-keyOf(RollHistoryFormat format)
-{
-    return Ctrl::toString(format).front();
-}
-
-//----------------------------------------------------------------
-
-std::string
-example(RollHistoryFormat format)
-{
-    constexpr std::array<ShownRoll, 4> rolls{{{3, 4}, {4, 4}, {5, 1}, {6, 4}}};
-    std::string words;
-    for (const ShownRoll& roll : rolls)
-    {
-        if (!words.empty() && words.back() != ',') words += ' ';
-        words += rollWords(roll, format);
-    }
-    if (words.back() == ',') words.pop_back();
-    return words;
-}
 
 } // namespace
 
@@ -54,17 +25,7 @@ Menu
 RollMenu::menu(const ShownTable& table, const std::vector<Window>& open) const
 {
     Menu menu;
-    if (formats_)
-    {
-        menu.title = "Format Roll History";
-        for (RollHistoryFormat format : Ctrl::AllRollHistoryFormats)
-        {
-            menu.items.push_back({keyOf(format), example(format), "",
-                                  format == table.rollFormat});
-        }
-        menu.items.push_back({MenuItem::escape, "Back"});
-        return menu;
-    }
+    if (formats_) return formatMenu(table.rollFormat);
     const auto isOpen = [&](Window window) { return std::ranges::contains(open, window); };
     menu.title = "Roll History";
     menu.items =
@@ -129,7 +90,7 @@ RollMenu::choose(const MenuItem& item)
         return {};
     }
 
-    const auto format = Ctrl::parseRollHistoryFormat(std::string(1, item.key));
+    const auto format = formatFor(item.key);
     if (!format) return {};
     return {.action = {.what = TableAction::What::SetRollFormat, .rollFormat = *format}};
 }

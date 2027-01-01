@@ -62,7 +62,7 @@ TEST_CASE("ProgressivePayouts:a table with its own payouts")
 
 //----------------------------------------------------------------
 
-TEST_CASE("ProgressivePayouts:the button and p change the page")
+TEST_CASE("ProgressivePayouts:the button and t change the page")
 {
     using What = Gui::TableAction::What;
     Gui::BetMaker maker(Gui::TableStyle::royalBlue());
@@ -76,9 +76,10 @@ TEST_CASE("ProgressivePayouts:the button and p change the page")
     const sf::Vector2f box    = corner +
         Gui::ProgressiveLayout(table).rows()[0].box(0).getCenter();
 
-    (void) maker.key(table, 'p');                          // Not without the window
+    (void) maker.key(table, 't');                          // Not without the window
     CHECK_FALSE(maker.onPayouts());
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     CHECK(maker.press(table, box).what == What::Bet);
 
     (void) maker.press(table, button);
@@ -89,14 +90,15 @@ TEST_CASE("ProgressivePayouts:the button and p change the page")
     (void) maker.press(table, button);
     CHECK_FALSE(maker.onPayouts());
 
-    (void) maker.key(table, 'p');
+    (void) maker.key(table, 't');
     CHECK(maker.onPayouts());
     (void) maker.key(table, Gui::MenuItem::escape);        // Back, and then closed
     CHECK_FALSE(maker.onPayouts());
     CHECK(maker.progressiveWindow().isOpen());
-    (void) maker.key(table, 'p');
+    (void) maker.key(table, 't');
     (void) maker.press(table, maker.progressiveWindow().cross().getCenter());
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     CHECK_FALSE(maker.onPayouts());                        // Opens with the bets
 }
 

@@ -176,6 +176,9 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::Roll:
             Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
             return;
+        case TableAction::What::Quit:
+            Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
+            return;
     }
 }
 

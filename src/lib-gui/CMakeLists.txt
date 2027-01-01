@@ -36,6 +36,8 @@ add_library(gui STATIC
     src/table/DeepRolls.cpp
     src/table/DiceStats.cpp
     src/table/FlagItems.cpp
+    src/table/FormatItems.cpp
+    src/table/HotKeys.cpp
     src/table/HousePanel.cpp
     src/table/PointPanel.cpp
     src/table/ProgressiveBoard.cpp
@@ -50,6 +52,7 @@ add_library(gui STATIC
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
     src/table/TipsSwitch.cpp
+    src/table/TopMenu.cpp
     src/table/Words.cpp
     src/windows/EntryWindow.cpp
     src/windows/FloatingWindow.cpp

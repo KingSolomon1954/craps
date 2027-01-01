@@ -115,8 +115,8 @@ buttons(View view)
     {{
         { at(24.0f,  150.0f), "This session", 'a', !view.allTime },
         { at(180.0f, 150.0f), "All time",     'a',  view.allTime },
-        { at(830.0f, 150.0f), "All rolls",    'p', !view.pointOn },
-        { at(986.0f, 150.0f), "Point on",     'p',  view.pointOn }
+        { at(830.0f, 150.0f), "All rolls",    'o', !view.pointOn },
+        { at(986.0f, 150.0f), "Point on",     'o',  view.pointOn }
     }};
 }
 
@@ -306,7 +306,7 @@ View
 DiceStats::typed(View view, char key)
 {
     if (key == 'a') view.allTime = !view.allTime;
-    if (key == 'p') view.pointOn = !view.pointOn;
+    if (key == 'o') view.pointOn = !view.pointOn;
     return view;
 }
 

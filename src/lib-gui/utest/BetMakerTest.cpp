@@ -294,10 +294,12 @@ TEST_CASE("BetMaker:the progressive window opens over the table")
     (void) maker.press(table, window.cross().getCenter());
     CHECK_FALSE(window.isOpen());
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     CHECK(window.isOpen());
     (void) maker.key(table, Gui::MenuItem::escape);
     CHECK_FALSE(window.isOpen());
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
 
     // It takes the clicks for what is under it, and the rest can be used
     table.offers = {{.name = BetName::PassLine, .minimum = 10, .maximum = 2000,
@@ -338,6 +340,7 @@ TEST_CASE("BetMaker:bets in the progressive window")
     table.offers  = {{.number = 6, .progressive = ProgressiveKind::PlaceRun,
                       .minimum = 5, .maximum = 99, .lastFill = 20}};
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
 
     const Gui::ProgressiveLayout layout(table);
     const auto box = [&](unsigned count)

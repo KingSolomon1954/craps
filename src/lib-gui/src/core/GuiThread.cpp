@@ -190,7 +190,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         {
             if (event->is<sf::Event::Closed>())
             {
-                Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
+                carryOut(betMaker.closeGame());
             }
             else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
             {

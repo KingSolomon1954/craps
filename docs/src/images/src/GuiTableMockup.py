@@ -262,7 +262,7 @@ def pair(seat, x, y, angle, gap, flips=(-1, 1)):
 def draw_bars():
     """The menus and the title, then the roll history"""
     rect(0, 0, W, 46, DARK)
-    for i, s in enumerate(["Control", "Betting", "View", "Stats", "Help"]):
+    for i, s in enumerate(["Game", "Betting", "View", "Stats", "Help"]):
         text(70 + i * 112, 31, s, 22, GOLD)
     text(960, 33, "♛  Las Vegas Strip  ♛", 30, GOLD)
     text(1890, 31, "Min $10   Max $2,000   Odds 5x", 20, WHITE, "end", False)

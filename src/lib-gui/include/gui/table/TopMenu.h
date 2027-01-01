@@ -1,0 +1,109 @@
+//----------------------------------------------------------------
+//
+// File: TopMenu.h
+//
+//----------------------------------------------------------------
+
+#pragma once
+
+#include <gui/draw/Canvas.h>
+#include <gui/menus/Menu.h>
+#include <gui/model/ShownTable.h>
+#include <gui/model/TableAction.h>
+#include <gui/style/TableStyle.h>
+#include <optional>
+#include <string>
+
+namespace Gui {
+
+class TopMenu
+{
+public:
+    enum class Name { Game, Betting, View, Stats, Help };
+
+    /// What is left to the caller
+    enum class Does
+    {
+        Nothing, Progressive, DeepRolls, ShooterHands, DiceStats,
+        OnlyMyBets, AllBets, BetTips, HotKeys
+    };
+
+    /// What the dots of the menus need, apart from the table
+    struct Marks
+    {
+        bool progressive  = false;   ///< The windows that are open
+        bool deepRolls    = false;
+        bool shooterHands = false;
+        bool diceStats    = false;
+        bool hotKeys      = false;
+        bool betTips      = false;
+    };
+
+    /// What choosing an item came to
+    struct Choice
+    {
+        TableAction action{};
+        std::string whyNot{};        ///< The item is grey, and the menu stays
+        Does        does = Does::Nothing;
+    };
+
+    /// @name Modifiers
+    /// @{
+    void open(Name name);
+    void askQuit(std::optional<sf::Vector2f> corner = std::nullopt);
+    void close() { place_.reset(); }
+    void hover(sf::Vector2f point);
+    void rolled();
+    Choice press(const ShownTable& table, sf::Vector2f point);
+    Choice key(const ShownTable& table, char key);
+    /// @}
+
+    /// @name Observers
+    /// @{
+    bool isOpen() const { return place_.has_value(); }
+    bool isAsking() const { return place_ && place_->page == Page::AskQuit; }
+    Menu menu(const ShownTable& table, const Marks& marks) const;
+    void draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
+              const Marks& marks, std::optional<sf::Vector2f> mouse) const;
+    void drawNames(Canvas& canvas, const TableStyle& style,
+                   std::optional<sf::Vector2f> mouse) const;
+    static sf::FloatRect       area(Name name);
+    static std::optional<Name> nameAt(sf::Vector2f point);
+    static std::optional<Name> nameFor(char key);
+    /// @}
+
+private:
+    enum class Page { Main, Formats, Flags, AskQuit };
+    struct Place
+    {
+        Name         name;
+        sf::Vector2f corner;
+        Page         page = Page::Main;
+    };
+    std::optional<Place> place_;     ///< Nothing when closed
+
+    Choice choose(const MenuItem& item);
+    Choice chooseMain(char key);
+    void   back();
+};
+
+/*-----------------------------------------------------------*//**
+
+@class TopMenu
+
+@brief The names at the left of the top bar, and the menu below one of them.
+
+@li With a menu open, the mouse over another name opens that one instead. A
+    click on the name of the open one closes it.
+@li Keys are those of the console where there is one. Each name opens with its first
+    letter in lower case.
+@li Escape goes back from another page, and closes the menu. So does a click outside
+    of it.
+@li The question whether to quit is a page of it. It does not need the menu:
+    closing the window asks as well. It stays during a roll.
+
+*/
+
+} // namespace Gui
+
+//----------------------------------------------------------------

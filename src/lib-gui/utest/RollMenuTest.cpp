@@ -86,12 +86,14 @@ TEST_CASE("BetMaker:the roll history has a menu and a window")
 
     // Escape closes the front one first
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     REQUIRE(maker.progressiveWindow().isOpen());
     (void) maker.key(table, Gui::MenuItem::escape);
     CHECK_FALSE(maker.progressiveWindow().isOpen());
     CHECK(window.isOpen());
     (void) maker.key(table, 'v');
-    (void) maker.key(table, 'p');                            // The payouts, in front
+    (void) maker.key(table, 'p');
+    (void) maker.key(table, 't');                            // The payouts, in front
     maker.pressRight(table, bar);
     (void) maker.key(table, 'd');                            // To the front again
     REQUIRE(window.isOpen());

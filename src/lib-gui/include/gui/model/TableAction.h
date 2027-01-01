@@ -64,7 +64,8 @@ struct TableAction
     enum class What
     {
         Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SaveQuickBet, SetRollFormat,
-        SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll
+        SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll,
+        Quit
     };
 
     What      what = What::Nothing;

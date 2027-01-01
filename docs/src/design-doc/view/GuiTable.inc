@@ -144,7 +144,7 @@ Progressive Bets on the Table
 
 The strip on the felt has a box for each seat, in the seat's color, with how
 many progressive bets the player has and their total. A click on its title
-opens the window, and closes it again. So does the ``v`` key. The cross and Esc
+opens the window, and closes it again. So does the View menu. The cross and Esc
 close it too. The title is blue like the other titles on the felt, and
 lights up like a betting location when the mouse is over it. Red titles are
 only for windows.
@@ -174,7 +174,7 @@ The window has the console's layout, with every player's bets in it:
   that counted, what it pays now, and the next count that pays more. Over an
   empty box, a tip says what the bet counts and what that count pays. The
   check box for the betting tips turns this one off.
-* *Payouts*, or the ``p`` key as in the console, changes to a page with what
+* *Payouts*, or the ``t`` key, changes to a page with what
   every count pays at this table, and back again. The numbers of a bet that pay
   the same share a line. Esc goes back too.
 
@@ -256,9 +256,54 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
     or a seven.
   - One switch, or the a key, goes from this session to all time, which has this
     session in it. The console's all-time numbers do not, until it is over. The
-    other, or the p key, leaves only the rolls with the point on in the columns.
+    other, or the o key, leaves only the rolls with the point on in the columns.
     The keys are for this window while it is in front.
   - The tips give the exact numbers, and how many of the 36 ways make a total.
+
+The Menus of the Top Bar
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+The names at the left of the top bar open their menus (``Gui::TopMenu``) with a click, or
+with their first letter in lower case. With one open, the mouse over another name
+opens that one.
+
+* *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
+  console's Control and Configure in one, because there is little in each.
+* *Betting* has the betting flags for all bets, and *Undo*. The bets themselves are made on the
+  felt.
+* *View* opens and closes the windows, shows only the user's bets or all, and
+  turns the betting tips on and off.
+* *Stats* opens the dice window.
+* *Help* opens the *Hot Keys* window with the keys below. It can stay open during
+  play.
+
+Quitting asks first, also when the window is closed. Closing it again while
+the question is there quits at once, so a window can always be closed.
+
+These keys work without a menu:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 88
+
+   * - Key
+     - Does
+   * - r
+     - Rolls the dice
+   * - p
+     - Bets on Pass Line
+   * - c
+     - Bets on Come
+   * - d
+     - Bets on Don't Pass
+   * - k
+     - Bets on Don't Come
+
+A bet by key is the same as a click on the place: the chips that were picked, or else
+the last fill, and the odds once the bet has its point. A second press without
+chips does not bet again. When there is no last fill either, the window to type
+the amount opens. These letters mean the same whatever window is open, so no
+window uses them.
 
 The Menu of a Seat
 ^^^^^^^^^^^^^^^^^^
