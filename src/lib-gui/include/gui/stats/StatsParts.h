@@ -26,6 +26,9 @@ constexpr sf::FloatRect body{{342.0f, 92.0f}, {1548.0f, 936.0f}};
 void drawCard(Canvas& canvas, const TableStyle& style, const sf::FloatRect& area,
               const std::string& title, const std::string& about);
 
+void drawButton(Canvas& canvas, const TableStyle& style, const sf::FloatRect& area,
+                const std::string& words, bool on, bool lit);
+
 /// A sentence in the middle of a page that has nothing else to show
 void drawNothing(Canvas& canvas, const TableStyle& style, const std::string& words);
 

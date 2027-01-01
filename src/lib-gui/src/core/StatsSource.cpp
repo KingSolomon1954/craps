@@ -19,13 +19,38 @@ namespace {
 template<typename Snapshot>
 void
 fill(ShownStats& shown, const Snapshot& snapshot, const Craps::TableRules* rules,
-     bool house)
+     bool house, Gen::Money onTable)
 {
     Craps::BetStats all = snapshot.alltime.betStats;    // Without the session
     all.merge(snapshot.session.betStats);
     shown.played  = !snapshot.fromFile;
     shown.session = betResults(snapshot.session.betStats, rules, house);
     shown.allTime = betResults(all, rules, house);
+
+    // The money on the table is not lost yet. The house has not got it.
+    const auto netOf = [](const Craps::BankStats& bank)
+    {
+        return static_cast<int>(bank.amtDeposited) - static_cast<int>(bank.amtWithdrawn);
+    };
+    const int net = netOf(snapshot.bankSession) + static_cast<int>(onTable);
+    if (shown.played)
+    {
+        shown.sessionMoney = storyOf(Ctrl::CrapsReaders::readMoneyTrail(), shown.subject);
+        shown.sessionMoney.net   = net;
+        shown.sessionMoney.start = snapshot.sessionStartBalance;
+        shown.sessionMoney.added = snapshot.bankSession.amtRefilled;
+        shown.sessionMoney.now   = snapshot.balance + onTable;
+    }
+    shown.allTimeMoney = storyOf(snapshot.alltime.sessionHistory.getSessions(),
+                                 netOf(snapshot.bankAlltime) + net,
+                                 shown.played ? std::optional<int>(net) : std::nullopt);
+    if (snapshot.originalStartBalance != 0)
+    {
+        shown.allTimeMoney.start = snapshot.originalStartBalance;
+    }
+    shown.allTimeMoney.added = snapshot.bankAlltime.amtRefilled +
+                               snapshot.bankSession.amtRefilled;
+    shown.allTimeMoney.now   = snapshot.balance + onTable;
 }
 
 } // namespace
@@ -74,14 +99,19 @@ StatsSource::copy()
         fine = Ctrl::CrapsReaders::readTableStatsSnapshot(id, snapshot, ep) ==
                Gen::ReturnCode::Success;
         // The rules of another table can be different
-        if (fine) fill(shown, snapshot, id == here ? &rules : nullptr, true);
+        if (fine) fill(shown, snapshot, id == here ? &rules : nullptr, true, 0);
     }
     else
     {
         Ctrl::PlayerStatsSnapshot snapshot;
         fine = Ctrl::CrapsReaders::readPlayerStatsSnapshot(asked->id, snapshot, ep) ==
                Gen::ReturnCode::Success;
-        if (fine) fill(shown, snapshot, &rules, false);
+        Gen::Money onTable = 0;
+        for (const Craps::Player* player : Gbl::pTable->getPlayers())
+        {
+            if (player->getPlayerId() == asked->id) onTable = player->getAmountOnTable();
+        }
+        if (fine) fill(shown, snapshot, &rules, false, onTable);
     }
     if (!fine) shown.error = ep.description();
     else if (!shown.played) fromFile_ = shown;

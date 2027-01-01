@@ -6,6 +6,7 @@
 
 #include <gui/stats/StatsScreen.h>
 #include <gui/stats/BetsPage.h>
+#include <gui/stats/MoneyPage.h>
 #include <gui/stats/NumbersPage.h>
 #include <gui/stats/StatsParts.h>
 #include <gui/table/BetTip.h>
@@ -17,13 +18,17 @@
 #include <utility>
 
 using namespace Gui;
+using StatsParts::drawButton;
 using Kind = StatsSubject::Kind;
 
 namespace {
 
 struct Tab { StatsScreen::Page page; const char* words; const char* about; };
-constexpr std::array<Tab, 2> tabs
+constexpr std::array<Tab, 3> tabs
 {{
+    { StatsScreen::Page::Money,   "Money",
+      "Point at the chart for any roll or session. Bets still on the table do not count as "
+      "lost. The o key shows or hides the other players." },
     { StatsScreen::Page::Bets,    "Bets",
       "The expected net is the average for fair dice and the money bet. The distance from it "
       "is mostly luck. Progressive bets have no mark." },
@@ -82,18 +87,6 @@ nameOf(const ShownTable& table, const std::string& id)
         if (one.id == id) return one.name;
     }
     return "Gone";
-}
-
-//----------------------------------------------------------------
-
-void
-drawButton(Canvas& canvas, const TableStyle& style, const sf::FloatRect& area,
-           const std::string& words, bool on, bool lit)
-{
-    canvas.box(area, on || lit ? style.hot : style.countBox, 9.0f);
-    canvas.frame(area, on ? style.gold : style.gridLine, 2.0f, 9.0f);
-    canvas.text(words, area.getCenter() + sf::Vector2f{0.0f, 7.5f},
-                {on ? Face::TextBold : Face::Text, 22.0f, style.white});
 }
 
 } // namespace
@@ -234,6 +227,10 @@ StatsScreen::press(const ShownTable& table, sf::Vector2f point)
     {
         if (switchArea(all).contains(point)) allTime_ = all;
     }
+    if (page_ == Page::Money && !allTime_ && MoneyPage::othersArea.contains(point))
+    {
+        others_ = !others_;
+    }
     if (pickArea(table).contains(point))
     {
         picking_ = true;
@@ -256,6 +253,7 @@ StatsScreen::key(const ShownTable& table, char key)
         return true;
     }
     if (key == 'a') allTime_ = !allTime_;
+    if (key == 'o') others_  = !others_;
     return key != MenuItem::escape;
 }
 
@@ -367,6 +365,13 @@ StatsScreen::drawPage(Canvas& canvas, const TableStyle& style, const ShownTable&
     std::vector<std::string> tip;
     switch (page_)
     {
+        case Page::Money:
+        {
+            const MoneyStory& story = allTime_ ? stats.allTimeMoney : stats.sessionMoney;
+            MoneyPage::draw(canvas, style, table, story, results, house, others_, mouse);
+            if (mouse) tip = MoneyPage::tipAt(story, *mouse);
+            break;
+        }
         case Page::Bets:
             BetsPage::draw(canvas, style, results, house, mouse);
             if (mouse) tip = BetsPage::tipAt(results, *mouse);

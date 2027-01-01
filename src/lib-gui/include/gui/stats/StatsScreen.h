@@ -22,7 +22,7 @@ namespace Gui {
 class StatsScreen
 {
 public:
-    enum class Page { Bets, Numbers };
+    enum class Page { Money, Bets, Numbers };
 
     /// One of the names at the left
     struct Entry
@@ -49,6 +49,7 @@ public:
     const StatsSubject& subject() const { return subject_; }
     Page page()    const { return page_; }
     bool allTime() const { return allTime_; }
+    bool others()  const { return others_; }
     bool picking() const { return picking_; }
     std::vector<Entry> entries(const ShownTable& table) const;
     Menu menu(const ShownTable& table) const;         ///< Of those who are not at the table
@@ -60,8 +61,9 @@ public:
 
 private:
     StatsSubject subject_;
-    Page         page_    = Page::Bets;
+    Page         page_    = Page::Money;
     bool         allTime_ = false;
+    bool         others_  = true;   ///< On the Money page too
     bool         picking_ = false;  ///< The menu is open
     std::optional<sf::Vector2f> mouse_;
 

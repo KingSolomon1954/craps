@@ -1313,6 +1313,14 @@ CrapsReaders::readRollHistoryFormat()
 
 //----------------------------------------------------------------
 
+const MoneyTrail&
+CrapsReaders::readMoneyTrail()
+{
+    return MoneyRecorder::instance().trail();
+}
+
+//----------------------------------------------------------------
+
 AnimationSpeed
 CrapsReaders::readAnimationSpeed()
 {

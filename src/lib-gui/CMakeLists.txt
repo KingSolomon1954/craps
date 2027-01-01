@@ -27,6 +27,7 @@ add_library(gui STATIC
     src/model/ShownStats.cpp
     src/model/ShownTable.cpp
     src/stats/BetsPage.cpp
+    src/stats/MoneyPage.cpp
     src/stats/NumbersPage.cpp
     src/stats/StatsParts.cpp
     src/stats/StatsScreen.cpp

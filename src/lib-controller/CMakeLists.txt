@@ -31,6 +31,7 @@ add_library(controller STATIC
     src/core/GameEvents.cpp
     src/core/GameMain.cpp
     src/core/Globals.cpp
+    src/core/MoneyRecorder.cpp
     src/core/PlayerManager.cpp
     src/core/PlayerManifest.cpp
     src/core/PlayerPrefs.cpp

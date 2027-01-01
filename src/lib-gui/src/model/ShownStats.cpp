@@ -9,6 +9,8 @@
 #include <craps/BetStats.h>
 #include <craps/TableRules.h>
 #include <algorithm>
+#include <cstddef>
+#include <numeric>
 #include <utility>
 
 using namespace Gui;
@@ -141,6 +143,66 @@ Gui::betResults(const Craps::BetStats& stats, const Craps::TableRules* rules, bo
     }
     std::ranges::stable_sort(results.bets, std::ranges::greater{}, &BetResult::net);
     return results;
+}
+
+//----------------------------------------------------------------
+
+MoneyStory
+Gui::storyOf(const Ctrl::MoneyTrail& trail, const StatsSubject& subject)
+{
+    MoneyStory story;
+    for (const Ctrl::MoneyTrail::Roll& roll : trail.rolls)
+    {
+        story.moments.push_back({.roll = roll.number, .total = roll.total,
+                                 .point = roll.point, .sevenOut = roll.sevenOut});
+    }
+    if (subject.kind == StatsSubject::Kind::Table)
+    {
+        story.lines.push_back({.subject = true, .net = trail.house});
+    }
+    for (const auto& [id, net] : trail.players)
+    {
+        const bool mine = subject.kind == StatsSubject::Kind::Player && id == subject.id;
+        story.lines.insert(mine ? story.lines.begin() : story.lines.end(),
+                           {.id = id, .subject = mine, .net = net});
+    }
+    return story;
+}
+
+//----------------------------------------------------------------
+//
+// Each session has only its own net, and the oldest ones are not kept. So it
+// starts from what there was before those that are.
+//
+MoneyStory
+Gui::storyOf(const Craps::SessionHistory::Sessions& sessions, int net,
+             std::optional<int> session)
+{
+    constexpr std::size_t most = 50;
+    MoneyStory story{.byRoll = false, .net = net};
+    std::vector<int> nets;
+    for (const Craps::SessionHistory::Summary& one : sessions)
+    {
+        story.moments.push_back({.day = one.date.toString().substr(0, 10)});
+        nets.push_back(static_cast<int>(one.amtIntake) - static_cast<int>(one.amtPayout));
+    }
+    if (session)
+    {
+        story.moments.push_back({.day = "today"});
+        nets.push_back(*session);
+    }
+    if (nets.size() > most)
+    {
+        const auto extra = static_cast<std::ptrdiff_t>(nets.size() - most);
+        nets.erase(nets.begin(), nets.begin() + extra);
+        story.moments.erase(story.moments.begin(), story.moments.begin() + extra);
+    }
+    story.before = net - std::accumulate(nets.begin(), nets.end(), 0);
+    MoneyStory::Line line{.subject = true};
+    int              sum = story.before;
+    for (int one : nets) line.net.push_back(sum += one);
+    story.lines.push_back(std::move(line));
+    return story;
 }
 
 //----------------------------------------------------------------

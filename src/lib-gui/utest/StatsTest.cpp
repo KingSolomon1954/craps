@@ -6,6 +6,7 @@
 
 #include <gui/model/ShownStats.h>
 #include <gui/stats/BetsPage.h>
+#include <gui/stats/MoneyPage.h>
 #include <gui/stats/NumbersPage.h>
 #include <gui/stats/StatsParts.h>
 #include <gui/stats/StatsScreen.h>
@@ -201,7 +202,9 @@ TEST_CASE("StatsScreen:the names and the pages")
     screen.press(table, StatsScreen::tabArea(StatsScreen::Page::Numbers).getCenter());
     CHECK(screen.page() == StatsScreen::Page::Numbers);
     screen.turn(1);
-    CHECK(screen.page() == StatsScreen::Page::Bets);
+    CHECK(screen.page() == StatsScreen::Page::Money);
+    screen.press(table, Gui::MoneyPage::othersArea.getCenter());
+    CHECK_FALSE(screen.others());
     screen.turn(-1);
     CHECK(screen.page() == StatsScreen::Page::Numbers);
     screen.press(table, StatsScreen::switchArea(true).getCenter());
@@ -263,6 +266,94 @@ TEST_CASE("BetMaker:the menus ask for the statistics")
     keys("t");
     CHECK(maker.takeStatistics() == StatsSubject{Kind::Player, "B-1"});
     CHECK_FALSE(maker.menuOpen());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("MoneyPage:the session, roll by roll")
+{
+    Ctrl::MoneyTrail trail;
+    trail.rolls   = {{1, 8, 0, false}, {2, 5, 8, false}, {3, 7, 8, true}};
+    trail.house   = {0, 10, 35};
+    trail.players = {{"P-1", {0, -10, -35}}, {"B-1", {std::nullopt, 0, 5}}};
+
+    Gui::MoneyStory story = Gui::storyOf(trail, {Kind::Player, "P-1"});
+    REQUIRE(story.lines.size() == 2);                       // Not that of the house
+    CHECK(story.lines[0].id == "P-1");
+    CHECK(story.lines[0].subject);
+    CHECK_FALSE(story.lines[1].subject);
+
+    const sf::FloatRect& plot = Gui::MoneyPage::plot;
+    const auto at = [&](float part)
+    {
+        return plot.position + sf::Vector2f{plot.size.x * part, 50.0f};
+    };
+    CHECK(Gui::MoneyPage::tipAt(story, at(0.99f)) == Lines{
+        "Roll 3: 7", "Seven-out, the point was 8", "This roll -$25", "So far -$35"});
+    CHECK(Gui::MoneyPage::tipAt(story, at(0.01f)) == Lines{
+        "Roll 1: 8", "Come out roll", "This roll $0", "So far $0"});
+    CHECK(Gui::MoneyPage::tipAt(story, {0.0f, 0.0f}).empty());
+
+    story = Gui::storyOf(trail, {Kind::Player, "B-1"});
+    CHECK(Gui::MoneyPage::tipAt(story, at(0.3f)) == Lines{
+        "Roll 1: 8", "Come out roll", "Not at the table"});
+
+    story = Gui::storyOf(trail, {Kind::Table, ""});
+    REQUIRE(story.lines.size() == 3);
+    CHECK(story.lines[0].subject);
+    CHECK(*story.lines[0].net[2] == 35);
+
+    story.start = 1000;
+    story.now   = 715;
+    CHECK(Gui::MoneyPage::balanceWords(story) == "started with $1,000, now $715");
+    story.added = 200;
+    CHECK(Gui::MoneyPage::balanceWords(story) == "started with $1,000, $200 added, now $715");
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("MoneyPage:all time, session by session")
+{
+    Craps::SessionHistory::Sessions sessions;
+    for (unsigned i = 0; i < 60; ++i)
+    {
+        Craps::SessionHistory::Summary one;
+        one.amtIntake = 110;
+        one.amtPayout = 100;
+        sessions.push_back(one);
+    }
+    const Gui::MoneyStory story = Gui::storyOf(sessions, 575, -25);
+    CHECK_FALSE(story.byRoll);
+    REQUIRE(story.moments.size() == 50);                    // This session is the last
+    REQUIRE(story.lines.size() == 1);
+    CHECK(story.before == 110);
+    CHECK(*story.lines[0].net.front() == 120);
+    CHECK(*story.lines[0].net[48] == 600);
+    CHECK(*story.lines[0].net[49] == 575);                  // Ends at what it all was
+    CHECK(Gui::storyOf(sessions, 600, std::nullopt).moments.size() == 50);
+    CHECK(Gui::storyOf({}, 0, std::nullopt).moments.empty());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("MoneyPage:round numbers on the scales")
+{
+    const auto check = [](int least, int most, int low, int high, int step)
+    {
+        CAPTURE(least);
+        CAPTURE(most);
+        const auto scale = Gui::MoneyPage::scaleFor(least, most);
+        CHECK(scale.low  == low);
+        CHECK(scale.high == high);
+        CHECK(scale.step == step);
+    };
+    check(-900, 950, -1000, 1000, 500);
+    check(-285, 371,  -300,  400, 100);
+    check(-40,    0,   -40,   10,  10);
+    check(0,      0,     0,    2,   2);
+    CHECK(Gui::MoneyPage::rollStep(8)   == 1);
+    CHECK(Gui::MoneyPage::rollStep(430) == 50);
+    CHECK(Gui::MoneyPage::rollStep(5000) == 500);
 }
 
 //----------------------------------------------------------------

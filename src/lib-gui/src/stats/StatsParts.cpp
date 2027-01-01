@@ -29,6 +29,18 @@ StatsParts::drawCard(Canvas& canvas, const TableStyle& style, const sf::FloatRec
 //----------------------------------------------------------------
 
 void
+StatsParts::drawButton(Canvas& canvas, const TableStyle& style, const sf::FloatRect& area,
+           const std::string& words, bool on, bool lit)
+{
+    canvas.box(area, on || lit ? style.hot : style.countBox, 9.0f);
+    canvas.frame(area, on ? style.gold : style.gridLine, 2.0f, 9.0f);
+    canvas.text(words, area.getCenter() + sf::Vector2f{0.0f, 7.5f},
+                {on ? Face::TextBold : Face::Text, 22.0f, style.white});
+}
+
+//----------------------------------------------------------------
+
+void
 StatsParts::drawNothing(Canvas& canvas, const TableStyle& style, const std::string& words)
 {
     canvas.row({{words, style.white}}, body.getCenter(),

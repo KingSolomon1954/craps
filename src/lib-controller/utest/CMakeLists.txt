@@ -12,6 +12,7 @@ add_executable(controller-ut
     configuration/ConfigSeedTest.cpp
     configuration/StartChoicesTest.cpp
     automation/LastFillTest.cpp
+    core/MoneyRecorderTest.cpp
     core/PlayerManagerNameTest.cpp
     core/PlayerManifestTest.cpp
     core/PlayerPrefsTest.cpp

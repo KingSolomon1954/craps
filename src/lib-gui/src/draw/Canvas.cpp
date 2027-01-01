@@ -221,6 +221,43 @@ Canvas::disc(sf::Vector2f center, float radius, const Gradient& color)
 }
 
 //----------------------------------------------------------------
+//
+// A strip with two points for each corner. A sharp corner is cut off, because
+// its tip would be far away.
+//
+void
+Canvas::line(const std::vector<sf::Vector2f>& points, float width, sf::Color color)
+{
+    constexpr float sharpest = 2.0f;
+    std::vector<sf::Vector2f> path;
+    for (const sf::Vector2f& point : points)
+    {
+        if (path.empty() || (point - path.back()).lengthSquared() > 0.0001f)
+        {
+            path.push_back(point);
+        }
+    }
+    if (path.size() < 2) return;
+
+    sf::VertexArray strip(sf::PrimitiveType::TriangleStrip);
+    for (std::size_t i = 0; i < path.size(); ++i)
+    {
+        const std::size_t  from   = i == 0 ? 0 : i - 1;
+        const std::size_t  to     = std::min(i + 1, path.size() - 1);
+        const sf::Vector2f before = (path[std::max<std::size_t>(i, 1)] - path[from]).normalized();
+        const sf::Vector2f after  = (path[to] - path[std::min(i, path.size() - 2)]).normalized();
+        const sf::Vector2f sum    = before.perpendicular() + after.perpendicular();
+        const bool         back   = sum.lengthSquared() < 0.0001f;
+        const sf::Vector2f out    = back ? before.perpendicular() : sum.normalized();
+        const float        reach  = std::min(
+            sharpest, 1.0f / std::max(0.01f, std::abs(out.dot(before.perpendicular()))));
+        strip.append({path[i] - out * (width / 2.0f * reach), color});
+        strip.append({path[i] + out * (width / 2.0f * reach), color});
+    }
+    target_.draw(strip);
+}
+
+//----------------------------------------------------------------
 
 void
 Canvas::ring(sf::Vector2f center, float radius, const Gradient& color, float width)

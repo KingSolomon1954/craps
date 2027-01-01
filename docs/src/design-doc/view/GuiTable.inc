@@ -382,6 +382,12 @@ in the tips.
   and the other tables. Those have only all time.
 * Along the top are the pages, and the switch between this session and all time. All time
   has this session in it, as in the dice window. The console leaves it out.
+* *Money* has the net, and a line of what was won or lost after every roll, with a mark
+  for each seven-out. The others are gray lines, which can be hidden. Then the scale
+  fits the one line. For all time there is a point for each session, the last 50. They end
+  at the net of all time, so what the older sessions made is in where the line starts.
+  ``Ctrl::MoneyRecorder`` keeps the net of everybody after each roll of this session. It
+  is not saved.
 * *Bets* has a bar for each kind of bet that was decided, the best first. A gold mark
   shows what to expect: the house edge at this table (``Craps::BetOdds``) of the
   money bet, without the odds, which are fair. There is no mark for progressive bets,
@@ -391,7 +397,7 @@ in the tips.
 * For the table everything is seen from the house's side.
 
 The pages are in one list in ``Gui::StatsScreen``, to which others will be added:
-money, dice and hands, streaks, repeats and sessions.
+dice and hands, streaks, repeats and sessions.
 
 ``Gui::StatsSource`` makes the numbers on the event thread, with each copy of the table,
 and only while the window is open. So they are as late as the table, and do not give a

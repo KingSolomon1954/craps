@@ -16,6 +16,7 @@
 #include <controller/core/BetFlags.h>
 #include <controller/configuration/BuddyFollow.h>
 #include <controller/configuration/RollHistoryFormat.h>
+#include <controller/core/MoneyRecorder.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/PlayerManifest.h>
 #include <controller/core/TableManifest.h>
@@ -331,6 +332,9 @@ public:
     static AnimationSpeed readAnimationSpeed();
     static BuddyRollSettings readBuddyRollSettings();
     static RollHistoryFormat readRollHistoryFormat();
+
+    // What everybody had won or lost after each roll. For the event thread.
+    static const MoneyTrail& readMoneyTrail();
     
     // QuickBets of the user player, in order. A copy.
     static std::vector<BetPlan> readQuickBets();

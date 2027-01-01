@@ -50,6 +50,7 @@ public:
     void frame(const sf::FloatRect& area, const Gradient& color, float width,
                float corner = 0.0f);
     void disc (sf::Vector2f center, float radius, const Gradient& fill);
+    void line (const std::vector<sf::Vector2f>& points, float width, sf::Color color);
     void ring (sf::Vector2f center, float radius, const Gradient& color,
                float width);
     void dashes(sf::Vector2f center, float radius, const Gradient& color,
@@ -98,6 +99,7 @@ at every size of the window.
 @li tint() adds a color to what is dark and hardly changes what is light, so
     light lettering stays as it was on a background of another color.
 @li frame() and ring() draw a line of the given width, centered on the edge.
+@li line() goes through the points, with its corners filled.
 @li dashes() is a ring with gaps as long as its pieces.
 @li text() takes UTF-8 and the point on the baseline that align refers to.
     The color goes from the top of the capitals to the baseline. No shader

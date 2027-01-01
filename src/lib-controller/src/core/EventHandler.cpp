@@ -9,6 +9,7 @@
 #include <controller/automation/BuddyRunner.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/EventHandler.h>
+#include <controller/core/MoneyRecorder.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/GameMain.h>
 #include <controller/core/Globals.h>
@@ -1101,7 +1102,9 @@ EventHandler::onReqRollDice(const Ctrl::ReqRollDice& ev) const
     autoRoller_.onRollStarting();           // A person rolling ends any count
     buddyRunner_.beforeRoll();              // Buddies that have not bet yet
     UndoManager::instance().clear();        // Bets are about to be decided
+    const unsigned point = Gbl::pTable->getPoint();
     Gbl::pTable->rollDice();
+    MoneyRecorder::instance().record(*Gbl::pTable, point);
     
     // No response event
 }
