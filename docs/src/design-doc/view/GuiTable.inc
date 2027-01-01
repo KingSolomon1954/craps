@@ -243,7 +243,9 @@ with their first letter in lower case. With one open, the mouse over another nam
 opens that one.
 
 * *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
-  console's Control and Configure in one, because there is little in each. It also has:
+  console's Control and Configure in one, because there is little in each. *Hot Keys*
+  opens a window over the table with the keys below. It stays until the user closes it.
+  The menu also has:
 
   - *Players* switches to another of the user's players, renames the one who plays, and
     creates or deletes one (``Gui::PlayerPages``). A new player can get a few words about
@@ -275,8 +277,8 @@ opens that one.
 * *Stats* opens the statistics of the table or of the user's player, which have a
   window of their own (see `The Statistics Window`_). Two items go right to the pages
   about the dice and the shooters' hands.
-* *Help* opens the *Hot Keys* window with the keys below. It can stay open during
-  play.
+* *Help* opens the help, which has a window of its own (see `The Help Window`_), at *Quick
+  Start*, *Basic Rules*, *User Guide* or *About*.
 
 Quitting asks first, also when the window is closed. Closing it again while
 the question is there quits at once, so a window can always be closed.
@@ -412,6 +414,27 @@ roll away. Whoever is not in the game is read from the file, once.
 The keys of this window are its own: the arrows, ``a`` and Escape. The keys that bet and
 roll work only in the window of the game. The place and the size are remembered, in
 pixels. It never opens by itself.
+
+The Help Window
+^^^^^^^^^^^^^^^
+
+The help is in a window of the desktop too (``Gui::HelpWindow``), so a beginner can keep it
+beside the table. ``Gui::HelpScreen`` has the list of pages at the left, and
+``Gui::HelpPages`` draws them:
+
+* *The Game* shows a round as a diagram, and what the house keeps of some bets. Those
+  numbers are from the rules of the table.
+* *Basic Rules* has a few sentences for each of the main bets.
+* *Your First Bet* has six steps, with the chips and buttons of the table.
+* *Worth Knowing* is about what is easy to miss.
+* *User Guide* opens the guide on the web in the browser, or copies its address. The
+  console only shows the address. ``Gui::Browser`` starts ``xdg-open``, and only after a
+  click on a button. Where that is missing, such as in a container, the page says so.
+* *About* has the version, and copies all about it for a report.
+
+Both user interfaces have the address from ``Ctrl::DocsSite``. ``Gui::DesktopWindow`` is
+what the help and the statistics have in common: where they open, their size, and when they
+are drawn.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

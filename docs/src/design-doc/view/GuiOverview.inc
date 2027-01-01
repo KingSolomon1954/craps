@@ -93,6 +93,8 @@ first file, so some of these do not exist yet.
        and bottom strip.
    * - ``stats``
      - The pages of the statistics window.
+   * - ``help``
+     - The pages of the help window.
    * - ``windows``
      - The windows over the table: messages, progressive bets, dice.
    * - ``animation``

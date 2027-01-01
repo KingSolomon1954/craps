@@ -27,6 +27,7 @@ add_library(controller STATIC
     src/automation/BuddyRunner.cpp
     src/automation/Strategy.cpp
     src/core/CrapsReaders.cpp
+    src/core/DocsSite.cpp
     src/core/EventHandler.cpp
     src/core/GameEvents.cpp
     src/core/GameMain.cpp

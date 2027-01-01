@@ -82,7 +82,11 @@ TEST_CASE("TopMenu:what the items do")
     CHECK(choose(Name::View, "a").does == Does::AllBets);
     CHECK(choose(Name::Stats, "d").does == Does::DiceStats);
     CHECK(choose(Name::View, "t").does == Does::BetTips);
-    CHECK(choose(Name::Help, "k").does == Does::HotKeys);
+    CHECK(choose(Name::Game, "k").does == Does::HotKeys);
+    CHECK(choose(Name::Help, "q").does == Does::QuickStart);
+    CHECK(choose(Name::Help, "b").does == Does::BasicRules);
+    CHECK(choose(Name::Help, "u").does == Does::UserGuide);
+    CHECK(choose(Name::Help, "a").does == Does::About);
     CHECK(choose(Name::Game, "r").action.what == What::Roll);
     CHECK_FALSE(menu.isOpen());
 
@@ -378,6 +382,10 @@ TEST_CASE("BetMaker:the View menu and what it opens")
     CHECK(maker.tipsOn() != tips);
 
     (void) maker.key(table, 'h');
+    (void) maker.key(table, 'b');
+    CHECK(maker.takeHelp() == Gui::HelpPage::Rules);
+    CHECK_FALSE(maker.takeHelp());
+    (void) maker.key(table, 'g');
     (void) maker.key(table, 'k');
     CHECK(maker.hotKeysWindow().isOpen());
     CHECK(maker.key(table, 'p').what == What::Bet);           // The keys work beside it

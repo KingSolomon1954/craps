@@ -8,8 +8,11 @@ find_package(SFML REQUIRED CONFIG)
 
 add_library(gui STATIC
     src/GuiView.cpp
+    src/core/Browser.cpp
+    src/core/DesktopWindow.cpp
     src/core/GuiMemory.cpp
     src/core/GuiThread.cpp
+    src/core/HelpWindow.cpp
     src/core/HotKey.cpp
     src/core/Requests.cpp
     src/core/ScreenFit.cpp
@@ -20,6 +23,9 @@ add_library(gui STATIC
     src/draw/Canvas.cpp
     src/draw/Chip.cpp
     src/draw/Die.cpp
+    src/help/HelpScreen.cpp
+    src/help/QuickStartPages.cpp
+    src/help/ReferencePages.cpp
     src/menus/Menu.cpp
     src/model/Hands.cpp
     src/model/Offers.cpp

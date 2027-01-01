@@ -322,6 +322,10 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
             statistics_ = StatsRequest{{StatsSubject::Kind::Player, table.userId}};
             break;
         case Does::HotKeys:      windows_.toggle(hotKeys); break;
+        case Does::QuickStart:   help_ = HelpPage::Round; break;
+        case Does::BasicRules:   help_ = HelpPage::Rules; break;
+        case Does::UserGuide:    help_ = HelpPage::UserGuide; break;
+        case Does::About:        help_ = HelpPage::About; break;
         case Does::OnlyMyBets:   focusOn(table.userId); break;
         case Does::AllBets:      focusOn(""); break;
         case Does::BetTips:      tips_ = !tips_; break;
@@ -344,6 +348,14 @@ std::optional<StatsRequest>
 BetMaker::takeStatistics()
 {
     return std::exchange(statistics_, std::nullopt);
+}
+
+//----------------------------------------------------------------
+
+std::optional<HelpPage>
+BetMaker::takeHelp()
+{
+    return std::exchange(help_, std::nullopt);
 }
 
 //----------------------------------------------------------------

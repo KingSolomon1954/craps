@@ -15,6 +15,7 @@
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
+#include <gui/help/HelpPage.h>
 #include <gui/table/HotKeys.h>
 #include <gui/table/RollMenu.h>
 #include <gui/table/SeatMenu.h>
@@ -55,6 +56,7 @@ public:
     void ordered(const TableAction& action);
     bool applyFocus(ShownTable& table) const;   ///< True when it changes what shows
     std::optional<StatsRequest> takeStatistics();   ///< What to show, once
+    std::optional<HelpPage> takeHelp();             ///< The same
     /// @}
 
     /// @name Observers
@@ -107,6 +109,7 @@ private:
     std::string           focus_;         ///< The player whose bets show alone, or empty
     std::vector<BetPlace> fresh_;         ///< Bets of the user since then, until a roll
     std::optional<StatsRequest> statistics_;  ///< Asked for, and not taken yet
+    std::optional<HelpPage>     help_;        ///< The same
 
     bool flashing() const;
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }

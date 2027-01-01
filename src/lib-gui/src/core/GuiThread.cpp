@@ -6,6 +6,7 @@
 
 #include <gui/core/GuiThread.h>
 #include <gui/core/GuiMemory.h>
+#include <gui/core/HelpWindow.h>
 #include <gui/core/HotKey.h>
 #include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
@@ -58,8 +59,9 @@ GuiThread::start()
     std::future<void>  result = opened.get_future();
     const std::filesystem::path shared = Gbl::pConfigMgr->getString(
         Ctrl::ConfigManager::KeyDirsSysShared).value();
-    const Dirs dirs{shared / "fonts", Gbl::pConfigMgr->getString(
-        Ctrl::ConfigManager::KeyDirsUsrState).value()};
+    const Dirs dirs{shared / "fonts", shared / "images", Gbl::pConfigMgr->getString(
+        Ctrl::ConfigManager::KeyDirsUsrState).value(), Gbl::pConfigMgr->getString(
+        Ctrl::ConfigManager::KeyDirsUsrConfig).value()};
     thread_ = std::thread(&GuiThread::threadFunc, this, std::move(opened), dirs);
     result.get();  // Waits, and throws here what went wrong there
 
@@ -152,6 +154,8 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
     StatsWindow                 statsWindow(fonts, table.style());
     std::optional<StatsSubject> asked;          // For the copies of the table
     statsWindow.recall(memory.statistics);
+    HelpWindow helpWindow(fonts, table.style(), dirs.images, dirs.settings);
+    helpWindow.recall(memory.help);
 
     bool       held   = false;  // The countdown, for a menu
     bool       typing = false;  // Before the last key went down
@@ -221,12 +225,18 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
             shown = std::move(*newer);
             backdrop.expire();
             statsWindow.expire();
+            helpWindow.expire();
         }
         if (const auto request = betMaker.takeStatistics())
         {
             statsWindow.open(*request, window.getPosition());
         }
+        if (const auto page = betMaker.takeHelp())
+        {
+            helpWindow.open(*page, window.getPosition());
+        }
         statsWindow.update(shown);
+        helpWindow.update(shown);
         if (statsWindow.subject() != asked)
         {
             asked = statsWindow.subject();
@@ -262,6 +272,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
     {
         GuiMemory now  = betMaker.memory();
         now.statistics = statsWindow.place();
+        now.help       = helpWindow.place();
         now.save(dirs.state);
     }
     catch (const std::exception& e)  // The game is over all the same

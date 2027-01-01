@@ -101,6 +101,7 @@ GuiMemory::load(const std::filesystem::path& stateDir)
             memory.deepRolls    = readPlace(windows["deepRolls"]);
             memory.hotKeys      = readPlace(windows["hotKeys"]);
             memory.statistics   = readDesktopPlace(windows["statistics"]);
+            memory.help         = readDesktopPlace(windows["help"]);
         }
     }
     catch (const std::exception& e)
@@ -122,6 +123,7 @@ GuiMemory::save(const std::filesystem::path& stateDir) const
     if (deepRolls)    windows["deepRolls"]    = writePlace(*deepRolls);
     if (hotKeys)      windows["hotKeys"]      = writePlace(*hotKeys);
     if (statistics)   windows["statistics"]   = writeDesktopPlace(*statistics);
+    if (help)         windows["help"]         = writeDesktopPlace(*help);
 
     Ctrl::YamlFile file(stateDir / fileName);
     file.setSection("settings", settings);

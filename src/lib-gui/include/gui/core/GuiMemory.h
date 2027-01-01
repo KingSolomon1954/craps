@@ -28,6 +28,7 @@ struct GuiMemory
     std::optional<WindowPlace> deepRolls;     ///< The same
     std::optional<WindowPlace> hotKeys;
     std::optional<DesktopPlace> statistics{};
+    std::optional<DesktopPlace> help{};
 
     static GuiMemory load(const std::filesystem::path& stateDir);
     void save(const std::filesystem::path& stateDir) const;  // throws std::runtime_error
@@ -47,6 +48,7 @@ windows:
   deepRolls:    { x: 588, y: 120, scale: 1 }
   hotKeys:      { x: 580, y: 300, scale: 1 }
   statistics:   { x: 1400, y: 90, width: 1280, height: 720 }   # Pixels
+  help:         { x: 1400, y: 90, width: 1280, height: 720 }
 @endcode
 
 It is in the user's state directory. It is apart from state.yaml, which the

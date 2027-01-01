@@ -41,6 +41,7 @@ constexpr char playersKey   = 'p';
 constexpr char buddiesKey   = 'b';
 constexpr char tableKey     = 't';
 constexpr char formatKey    = 'f';
+constexpr char keysKey      = 'k';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
 // Betting
@@ -62,7 +63,10 @@ constexpr char handsKey       = 'h';
 constexpr char tableStatsKey  = 't';
 constexpr char playerStatsKey = 'p';
 // Help
-constexpr char keysKey        = 'k';
+constexpr char quickStartKey  = 'q';
+constexpr char rulesKey       = 'b';
+constexpr char guideKey       = 'u';
+constexpr char aboutKey       = 'a';
 // AutoOdds
 constexpr char toggleKey      = 't';
 constexpr char presetKey      = '3';
@@ -361,6 +365,7 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
                 { buddiesKey, "Buddies..." },
                 { tableKey,   "Switch Table..." },
                 { formatKey,  "Format Roll History..." },
+                { keysKey,    "Hot Keys", "", marks.hotKeys },
                 { quitKey,    "Quit..." }
             };
             break;
@@ -403,7 +408,13 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             break;
         case Name::Help:
             menu.title = "Help";
-            menu.items = {{ keysKey, "Hot Keys", "", marks.hotKeys }};
+            menu.items =
+            {
+                { quickStartKey, "Quick Start" },
+                { rulesKey,      "Basic Rules" },
+                { guideKey,      "User Guide" },
+                { aboutKey,      "About" }
+            };
             break;
     }
     menu.items.push_back({MenuItem::escape, "Close"});
@@ -664,13 +675,18 @@ TopMenu::chooseMain(char key)
     close();
     switch (name)
     {
-        case Name::Game:    return {.action = {.what = What::Roll}};
+        case Name::Game:
+            if (key == keysKey) return {.does = Does::HotKeys};
+            return {.action = {.what = What::Roll}};
         case Name::Betting: return {.action = {.what = What::Undo}};
         case Name::Stats:
             return {.does = key == tableStatsKey  ? Does::TableStatistics  :
                             key == playerStatsKey ? Does::PlayerStatistics :
                             key == handsKey       ? Does::ShooterHands : Does::DiceStats};
-        case Name::Help:    return {.does = Does::HotKeys};
+        case Name::Help:
+            return {.does = key == quickStartKey ? Does::QuickStart :
+                            key == rulesKey      ? Does::BasicRules :
+                            key == guideKey      ? Does::UserGuide : Does::About};
         case Name::View:    break;
     }
     switch (key)

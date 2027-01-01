@@ -16,6 +16,7 @@
 #include <array>
 #include <cmath>
 #include <numbers>
+#include <sstream>
 #include <vector>
 
 using namespace Gui;
@@ -552,6 +553,56 @@ Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
 //
 // The origin goes on a whole pixel, or the letters blur.
 //
+std::vector<std::string>
+Canvas::lines(const std::string& words, const TextLook& look, float width) const
+{
+    std::vector<std::string> all;
+    std::istringstream       in(words);
+    for (std::string word; in >> word;)
+    {
+        if (!all.empty() && textWidth(all.back() + " " + word, look) <= width)
+        {
+            all.back() += " " + word;
+        }
+        else all.push_back(word);
+    }
+    return all;
+}
+
+//----------------------------------------------------------------
+
+std::size_t
+Canvas::paragraph(const std::string& words, sf::Vector2f baseline, const TextLook& look,
+                  float width, float lineHigh)
+{
+    const std::vector<std::string> all = lines(words, look, width);
+    for (const std::string& line : all)
+    {
+        text(line, baseline, look);
+        baseline.y += lineHigh;
+    }
+    return all.size();
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::picture(const sf::Texture& picture, const sf::FloatRect& area, float corner)
+{
+    const sf::Vector2f size(picture.getSize());
+    const auto vertex = [&](sf::Vector2f point)
+    {
+        const sf::Vector2f part = (point - area.position).componentWiseDiv(area.size);
+        return sf::Vertex{point, sf::Color::White, part.componentWiseMul(size)};
+    };
+    sf::VertexArray fan(sf::PrimitiveType::TriangleFan);
+    fan.append(vertex(area.getCenter()));
+    for (sf::Vector2f point : outline(area, corner, scale_)) fan.append(vertex(point));
+    target_.draw(fan, &picture);
+}
+
+//----------------------------------------------------------------
+
 void
 Canvas::inside(sf::Vector2f origin, float scale, const std::function<void(Canvas&)>& draw)
 {
