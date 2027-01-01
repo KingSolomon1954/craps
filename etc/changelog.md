@@ -18,6 +18,8 @@ the Unreleased text as its notes and leaves this file alone.
   because of the point, also when it is part of a QuickBet.
 
 ### Fixed
+- Undo after taking down odds now also puts back their flag, such as
+  Not-Working. It was lost before.
 - Typing `max` as an AutoOdds setting now sets the most the table allows. It
   cleared the setting instead.
 - The bet screen now shows the right house edge for C & E (11.11%), Horn

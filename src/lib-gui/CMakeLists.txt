@@ -43,6 +43,7 @@ add_library(gui STATIC
     src/table/ProgressiveBoard.cpp
     src/table/ProgressiveLayout.cpp
     src/table/ProgressivePayouts.cpp
+    src/table/QuickBetEditor.cpp
     src/table/QuickBetItems.cpp
     src/table/RollButton.cpp
     src/table/RollHistory.cpp
@@ -52,6 +53,7 @@ add_library(gui STATIC
     src/table/ShooterHands.cpp
     src/table/TableLayout.cpp
     src/table/TableScreen.cpp
+    src/table/TakeDownItems.cpp
     src/table/TipsSwitch.cpp
     src/table/TopMenu.cpp
     src/table/Words.cpp

@@ -11,6 +11,7 @@
 #include <gui/model/ShownTable.h>
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
+#include <gui/table/QuickBetEditor.h>
 #include <gui/windows/EntryWindow.h>
 #include <optional>
 #include <string>
@@ -64,7 +65,10 @@ public:
     /// @name Observers
     /// @{
     bool isOpen() const { return place_.has_value(); }
-    bool isTyping() const { return place_ && place_->page == Page::AutoOddsAmount; }
+    bool isTyping() const
+    {
+        return place_ && (place_->page == Page::AutoOddsAmount || isEditing(true));
+    }
     bool isAsking() const { return place_ && place_->page == Page::AskQuit; }
     Menu menu(const ShownTable& table, const Marks& marks) const;
     void draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
@@ -80,7 +84,7 @@ private:
     enum class Page
     {
         Main, Formats, Flags, QuickBets, AutoOdds, AutoOddsBet, AutoOddsAmount,
-        AskClear, AskQuit
+        AskClear, EditQuickBets, TakeDown, AskTakeDownAll, AskQuit
     };
     struct Place
     {
@@ -93,10 +97,17 @@ private:
     };
     std::optional<Place> place_;     ///< Nothing when closed
     EntryWindow          window_;    ///< For the AutoOdds of a point
+    QuickBetEditor       editor_;    ///< For the page EditQuickBets
 
+    bool   isEditing(bool typing) const
+    {
+        return place_ && place_->page == Page::EditQuickBets &&
+               editor_.isTyping() == typing;
+    }
+    EntryWindow& window();
     Choice choose(const ShownTable& table, const MenuItem& item);
     Choice chooseAutoOdds(const ShownTable& table, char key);
-    Choice answer(EntryWindow::Answer answer);
+    Choice answer(const ShownTable& table, EntryWindow::Answer answer);
     void   askAmount(const ShownTable& table, char key);
     Choice chooseMain(char key);
     void   back();
@@ -116,6 +127,7 @@ private:
     of it.
 @li The list of QuickBets can be opened by itself, with openQuickBets(). Choosing
     one applies it.
+@li A QuickBetEditor has the pages to change the QuickBets.
 @li The pages of the AutoOdds show what is set, and stay when something is
     changed. An amount is typed: then isTyping(), and the text goes to type().
 @li The question whether to quit is a page of it. It does not need the menu:

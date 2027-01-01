@@ -9,6 +9,7 @@
 #include <gui/table/FormatItems.h>
 #include <gui/table/QuickBetItems.h>
 #include <gui/table/TableLayout.h>
+#include <gui/table/TakeDownItems.h>
 #include <gui/table/Words.h>
 #include <controller/automation/AutoOdds.h>
 #include <algorithm>
@@ -40,7 +41,9 @@ constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
 // Betting
 constexpr char quickKey     = 'q';
+constexpr char editKey      = 'e';
 constexpr char autoKey      = 'a';
+constexpr char downKey      = 'x';
 constexpr char flagsKey     = 'g';
 constexpr char undoKey      = 'u';
 // View
@@ -200,7 +203,15 @@ TopMenu::openQuickBets(const ShownTable& table)
 void
 TopMenu::type(char32_t character)
 {
-    if (isTyping()) window_.type(character);
+    if (isTyping()) window().type(character);
+}
+
+//----------------------------------------------------------------
+
+EntryWindow&
+TopMenu::window()
+{
+    return isEditing(true) ? editor_.window() : window_;
 }
 
 //----------------------------------------------------------------
@@ -254,6 +265,15 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             addQuickBetItems(menu, table);
             menu.items.push_back({MenuItem::escape, place_->direct ? "Close" : "Back"});
             return menu;
+        case Page::EditQuickBets:
+            return editor_.menu(table);
+        case Page::TakeDown:
+            menu.title = "Take Down a Bet";
+            menu.width = 560.0f;
+            addTakeDownItems(menu, table);
+            menu.items.push_back({downKey, "Take Down All Bets...", whyNoTakeDownAll(table)});
+            menu.items.push_back({MenuItem::escape, "Back"});
+            return menu;
         case Page::AutoOdds:
             return autoOddsMenu(table);
         case Page::AutoOddsBet:
@@ -262,6 +282,13 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
         case Page::AskClear:
             menu.title = "Clear all AutoOdds?";
             menu.items = {{ yesKey, "Yes, clear them" }, { MenuItem::escape, "No" }};
+            return menu;
+        case Page::AskTakeDownAll:
+            menu.title = "Take down all bets?";
+            menu.width = 460.0f;
+            addTakeDownAllLines(menu, table);
+            menu.items.push_back({yesKey, "Yes, take them down", whyNoTakeDownAll(table)});
+            menu.items.push_back({MenuItem::escape, "No"});
             return menu;
         case Page::AskQuit:
             menu.title = "Quit Royal Craps?";
@@ -288,8 +315,14 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             menu.items =
             {
                 { quickKey, "Apply QuickBet...", whyNoQuickBets(table) },
+                { editKey,  "Edit QuickBets...", whyNoQuickBets(table) },
                 { autoKey,  "AutoOdds..." },
                 { flagsKey, "Betting Flags..." },
+                { downKey,  "Take Down a Bet...",
+                  std::ranges::any_of(table.offers, [](const ShownOffer& offer)
+                  {
+                      return offer.betId != 0;
+                  }) ? "" : "You have no bets on the table." },
                 { undoKey,  "Undo Last", table.canUndo ? "" : "There is nothing to undo." }
             };
             break;
@@ -324,7 +357,7 @@ TopMenu::Choice
 TopMenu::press(const ShownTable& table, sf::Vector2f point)
 {
     if (!place_) return {};
-    if (isTyping()) return answer(window_.press(place_->corner, point));
+    if (isTyping()) return answer(table, window().press(place_->corner, point));
     const Menu now = menu(table, {});
     if (!now.area(place_->corner).contains(point))
     {
@@ -344,7 +377,7 @@ TopMenu::Choice
 TopMenu::key(const ShownTable& table, char key)
 {
     if (!place_) return {};
-    if (isTyping()) return answer(window_.key(key));
+    if (isTyping()) return answer(table, window().key(key));
     const Menu now  = menu(table, {});
     const auto item = now.itemFor(key);
     return item ? choose(table, now.items[*item]) : Choice{};
@@ -365,10 +398,17 @@ TopMenu::back()
             if (place_->direct) close();
             else place_->page = Page::Main;
             return;
+        case Page::EditQuickBets:
+            if (!editor_.back()) place_->page = Page::Main;
+            return;
         case Page::Formats:
         case Page::Flags:
         case Page::AutoOdds:
+        case Page::TakeDown:
             place_->page = Page::Main;
+            return;
+        case Page::AskTakeDownAll:
+            place_->page = Page::TakeDown;
             return;
         case Page::AutoOddsBet:
         case Page::AskClear:
@@ -413,6 +453,16 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             close();
             return {.action = {.what = What::ApplyQuickBet,
                                .quickBet = {.entry = item.words}}};
+        case Page::EditQuickBets:
+            return {.action = editor_.choose(table, item.key)};
+        case Page::TakeDown:
+            if (item.key == downKey)
+            {
+                place_->page = Page::AskTakeDownAll;
+                return {};
+            }
+            close();
+            return {.action = takeDownFor(table, item.key).value_or(TableAction{})};
         case Page::AutoOdds:
             return chooseAutoOdds(table, item.key);
         case Page::AutoOddsBet:
@@ -423,6 +473,9 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             return {.action = {.what = What::ClearAutoOdds}};
         case Page::AutoOddsAmount:
             return {};
+        case Page::AskTakeDownAll:
+            close();
+            return {.action = {.what = What::TakeDownAll}};
         case Page::AskQuit:
             close();
             return {.action = {.what = What::Quit}};
@@ -483,8 +536,9 @@ TopMenu::askAmount(const ShownTable& table, char key)
 //----------------------------------------------------------------
 
 TopMenu::Choice
-TopMenu::answer(EntryWindow::Answer answer)
+TopMenu::answer(const ShownTable& table, EntryWindow::Answer answer)
 {
+    if (isEditing(true)) return {.action = editor_.answer(table, answer)};
     if (answer == EntryWindow::Answer::None) return {};
     if (answer == EntryWindow::Answer::Cancelled)
     {
@@ -522,9 +576,15 @@ TopMenu::chooseMain(char key)
         place_->page = key == quickKey ? Page::QuickBets : Page::AutoOdds;
         return {};
     }
-    if (name == Name::Betting && key == flagsKey)
+    if (name == Name::Betting && key == editKey)
     {
-        place_->page = Page::Flags;
+        editor_.open();
+        place_->page = Page::EditQuickBets;
+        return {};
+    }
+    if (name == Name::Betting && (key == flagsKey || key == downKey))
+    {
+        place_->page = key == flagsKey ? Page::Flags : Page::TakeDown;
         return {};
     }
     if (name == Name::Game && key == formatKey)
@@ -560,7 +620,8 @@ TopMenu::draw(Canvas& canvas, const TableStyle& style, const ShownTable& table,
               const Marks& marks, std::optional<sf::Vector2f> mouse) const
 {
     if (!place_) return;
-    if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
+    if (isEditing(true)) editor_.window().draw(canvas, style, place_->corner, mouse);
+    else if (isTyping()) window_.draw(canvas, style, place_->corner, mouse);
     else menu(table, marks).draw(canvas, style, place_->corner, mouse);
 }
 

@@ -340,7 +340,7 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
                                           &ShownQuickBet::name);
         if (it != table.quickBets.end())
         {
-            fresh_.insert(fresh_.end(), it->places.begin(), it->places.end());
+            for (const auto& bet : it->each) fresh_.push_back(bet.place);
         }
     }
     return choice.action;

@@ -135,6 +135,10 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     Gui::sendRequest({What::RemoveBet, progressive}, "Ivy");
     CHECK(down.get().progressiveId == 9);
 
+    auto allDown = next<Ctrl::ReqTakeDownAllBets>();
+    Gui::sendRequest({What::TakeDownAll}, "Ivy");
+    CHECK(allDown.get().playerId == "Ivy");
+
     auto quickRun = next<Ctrl::ReqEditQuickBets>();
     action = {What::SaveQuickBet, progressive};
     action.quickBet = {"Inside", false};

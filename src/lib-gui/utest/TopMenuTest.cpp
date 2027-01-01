@@ -125,8 +125,8 @@ TEST_CASE("TopMenu:the list of QuickBets")
     REQUIRE(maker.notice());
     CHECK_FALSE(maker.notice()->good);
 
-    table.quickBets = {{"Inside", "Place 6 $12", {{BetName::Place, 6}}},
-                       {"Line", "PassLine $10", {{BetName::PassLine, 0}}}};
+    table.quickBets = {{"Inside", "Place 6 $12", {{{BetName::Place, 6}, "Place 6 $12", 12}}},
+                       {"Line", "PassLine $10", {{{BetName::PassLine, 0}, "PassLine $10", 10}}}};
     (void) maker.key(table, 'q');
     CHECK(maker.menuOpen());
     (void) maker.key(table, MenuItem::escape);                // At once, no Betting menu
@@ -154,6 +154,96 @@ TEST_CASE("TopMenu:the list of QuickBets")
     (void) maker.applyFocus(table);
     REQUIRE(table.fresh.size() == 1);
     CHECK(table.fresh[0] == Gui::BetPlace{BetName::Place, 6});
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("TopMenu:edits the QuickBets")
+{
+    ShownTable table = sample();
+    table.quickBets =
+        {{"Inside", "Place 6 $12, Place 8 $12",
+          {{{BetName::Place, 6}, "Place 6 $12", 12}, {{BetName::Place, 8}, "Place 8 $12", 12}}},
+         {"Line", "PassLine $10", {{{BetName::PassLine, 0}, "PassLine $10", 10}}}};
+    BetMaker maker(Gui::TableStyle::royalBlue());
+    const auto keys = [&](const std::string& all)
+    {
+        Gui::TableAction last;
+        for (char key : all) last = maker.key(table, key);
+        return last;
+    };
+    const auto type = [&](const std::string& words)
+    {
+        for (char c : words) maker.type(static_cast<char32_t>(c));
+        return maker.key(table, Gui::EntryWindow::enter);
+    };
+    CHECK(keys("be1").what == What::Nothing);                 // Betting, Edit, Inside
+    (void) keys("2a");                                        // Place 8, its amount
+    REQUIRE(maker.isTyping());
+    CHECK(type("0").what == What::Nothing);
+    CHECK(maker.isTyping());
+    const Gui::TableAction amount = type("30");
+    CHECK(amount.what == What::SetQuickBetAmount);
+    CHECK(amount.quickBet.entry == "Inside");
+    CHECK(amount.quickBet.index == 1);
+    CHECK(amount.quickBet.amount == 30);
+    CHECK_FALSE(maker.isTyping());
+
+    const Gui::TableAction out = keys("1x");                  // Still at Inside
+    CHECK(out.what == What::RemoveFromQuickBet);
+    CHECK(out.quickBet.index == 0);
+
+    (void) keys("n");
+    REQUIRE(maker.isTyping());
+    CHECK(type("LINE").what == What::Nothing);                // Another one's name
+    (void) maker.key(table, MenuItem::escape);
+    (void) keys("n");
+    const Gui::TableAction renamed = type("inside");          // Only the capital is new
+    CHECK(renamed.what == What::RenameQuickBet);
+    CHECK(renamed.quickBet.entry == "Inside");
+    CHECK(renamed.quickBet.newName == "inside");
+
+    (void) keys("2");                                         // Line, from the list
+    CHECK(keys("1x").what == What::Nothing);                  // Its only bet
+    REQUIRE(maker.notice());
+    CHECK_FALSE(maker.notice()->good);
+    (void) maker.key(table, MenuItem::escape);
+    CHECK(keys("x").what == What::Nothing);                   // Asks
+    const Gui::TableAction gone = keys("y");
+    CHECK(gone.what == What::DeleteQuickBet);
+    CHECK(gone.quickBet.entry == "Line");
+
+    (void) maker.key(table, MenuItem::escape);                // The list, then Betting
+    CHECK(maker.menuOpen());
+    (void) maker.key(table, MenuItem::escape);
+    CHECK_FALSE(maker.menuOpen());
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("TopMenu:takes down a bet")
+{
+    ShownTable table = sample();
+    BetMaker   maker(Gui::TableStyle::royalBlue());
+    (void) maker.key(table, 'b');
+    (void) maker.key(table, 'x');
+    CHECK_FALSE(maker.notice()->good);                        // There are none
+    table.offers[0].betId     = 4;
+    table.offers[0].betNow    = 10;
+    table.offers[0].removable = true;
+    (void) maker.key(table, 'x');
+    const Gui::TableAction down = maker.key(table, '1');
+    CHECK(down.what == What::RemoveBet);
+    CHECK(down.bet.betId == 4);
+    CHECK_FALSE(maker.menuOpen());
+
+    (void) maker.key(table, 'b');                             // All of them asks first
+    (void) maker.key(table, 'x');
+    CHECK(maker.key(table, 'x').what == What::Nothing);
+    CHECK(maker.key(table, 'x').what == What::Nothing);
+    CHECK(maker.menuOpen());
+    CHECK(maker.key(table, 'y').what == What::TakeDownAll);
+    CHECK_FALSE(maker.menuOpen());
 }
 
 //----------------------------------------------------------------

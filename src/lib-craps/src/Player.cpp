@@ -715,8 +715,7 @@ Player::restoreAmounts(BetPtr pBet, const CrapsBet& prevState,
     {
         return Gen::ReturnCode::Fail;
     }
-    if (pTable_->restoreBetAmounts(pBet, prevState.contractAmount(),
-                                   prevState.oddsAmount(), ep) ==
+    if (pTable_->restoreBetAmounts(pBet, prevState, ep) ==
         Gen::ReturnCode::Fail)
     {
         return Gen::ReturnCode::Fail;

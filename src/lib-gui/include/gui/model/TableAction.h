@@ -44,12 +44,15 @@ struct AutoOddsOrder
     bool       on       = false;  ///< For SwitchAutoOdds
 };
 
-/// Where to save the bet of the BetOrder
+/// Where to save the bet of the BetOrder, or what to change in a QuickBet
 struct QuickBetOrder
 {
-    std::string entry;          ///< Also the one to apply
+    std::string entry;          ///< Also the one to apply or change
     bool        isNew = false;
     Gen::Money  odds  = 0;      ///< Saved with the bet when not 0
+    std::string newName{};      ///< For RenameQuickBet
+    std::size_t index   = 0;    ///< Which bet of the entry to change or remove
+    Gen::Money  amount  = 0;    ///< For SetQuickBetAmount
 };
 
 /// Whom to switch to, rename, or have join or leave
@@ -64,8 +67,9 @@ struct TableAction
 {
     enum class What
     {
-        Nothing, Bet, RemoveBet, SetFlags, SetAutoOdds, SwitchAutoOdds,
-        PresetAutoOdds, ClearAutoOdds, SaveQuickBet, ApplyQuickBet, SetRollFormat,
+        Nothing, Bet, RemoveBet, TakeDownAll, SetFlags, SetAutoOdds, SwitchAutoOdds,
+        PresetAutoOdds, ClearAutoOdds, SaveQuickBet, ApplyQuickBet,
+        RenameQuickBet, DeleteQuickBet, SetQuickBetAmount, RemoveFromQuickBet, SetRollFormat,
         SwitchPlayer, RenamePlayer, BuddyJoins, BuddyLeaves, Undo, Roll,
         Quit
     };
@@ -74,7 +78,7 @@ struct TableAction
     BetOrder  bet{};            ///< For what is about a bet
     FlagOrder flags{};          ///< For SetFlags
     AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
-    QuickBetOrder quickBet{};   ///< For SaveQuickBet and ApplyQuickBet
+    QuickBetOrder quickBet{};   ///< For what is about a QuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
     PlayerOrder player{};       ///< For what is about a player
 };

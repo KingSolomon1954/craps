@@ -81,8 +81,7 @@ public:
     // already satisfied. Betting must be open.
     Gen::ReturnCode restoreBet(BetPtr pBet, Gen::ErrorPass& ep);
     Gen::ReturnCode restoreBetAmounts(BetPtr pBet,
-                                      Gen::Money contractAmount,
-                                      Gen::Money oddsAmount,
+                                      const CrapsBet& prevState,
                                       Gen::ErrorPass& ep);
 
     // Table

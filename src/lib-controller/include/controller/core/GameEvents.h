@@ -42,6 +42,7 @@ enum class EventType
     ReqRemoveBet,
     ReqMakeProgressiveBet,
     ReqRemoveProgressiveBet,
+    ReqTakeDownAllBets,
     ReqUndoBet,
     ReqApplyQuickBets,
     ReqEditQuickBets,
@@ -66,6 +67,7 @@ enum class EventType
     RspRemoveBet,
     RspMakeProgressiveBet,
     RspRemoveProgressiveBet,
+    RspTakeDownAllBets,
     RspUndoBet,
     RspApplyQuickBets,
     RspEditQuickBets,
@@ -937,6 +939,39 @@ struct RspRemoveProgressiveBet : public GameEvent
 
     RspRemoveProgressiveBet()
         : GameEvent{EventSource::Controller, EventType::RspRemoveProgressiveBet}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// @brief Player takes down every bet that can come down
+///
+/// Progressive bets too. Bets that have to stay are left alone, but their
+/// odds come down. It is one undo step. The answer is RspTakeDownAllBets.
+struct ReqTakeDownAllBets : public GameEvent
+{
+    Craps::PlayerId playerId;
+
+    ReqTakeDownAllBets()
+        : GameEvent{EventSource::View, EventType::ReqTakeDownAllBets}
+    {}
+};
+
+//----------------------------------------------------------------
+
+/// @brief Answer to ReqTakeDownAllBets
+///
+/// When accepted, message says how many came down, what came back and how
+/// many had to stay. Otherwise error says why none did.
+struct RspTakeDownAllBets : public GameEvent
+{
+    bool            accepted = false;
+    Craps::PlayerId playerId;
+    std::string     message;
+    Gen::ErrorPass  error;
+
+    RspTakeDownAllBets()
+        : GameEvent{EventSource::Controller, EventType::RspTakeDownAllBets}
     {}
 };
 

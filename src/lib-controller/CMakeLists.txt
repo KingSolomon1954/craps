@@ -39,6 +39,7 @@ add_library(controller STATIC
     src/automation/LastFill.cpp
     src/core/TableManager.cpp
     src/core/TableManifest.cpp
+    src/core/TakeDownAll.cpp
     src/core/UndoBet.cpp
     src/core/UndoManager.cpp
     src/configuration/UserState.cpp

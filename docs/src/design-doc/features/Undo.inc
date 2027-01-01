@@ -51,6 +51,10 @@ same requests, is undoable the same way.
   or takes down odds.
 * ``ReqRemoveBet`` records ``UndoBetRemoved``. The stack keeps a shared
   pointer to the removed bet, which is what lets it be put back.
+* ``ReqTakeDownAllBets`` takes down every bet that can come down, and the
+  odds of those that have to stay (``Ctrl::takeDownAll()``), and records one step for all of them. A progressive
+  bet that has been through a roll is not in the step, because it cannot be put
+  back.
 * A change that is refused records nothing.
 * Taking down several bets at once sends one request per bet. All but the
   first carry ``undoJoinsPrevious``, which makes ``UndoManager`` merge the

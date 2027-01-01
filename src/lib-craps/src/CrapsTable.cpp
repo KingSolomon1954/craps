@@ -409,21 +409,23 @@ CrapsTable::restoreBet(BetPtr pBet, Gen::ErrorPass& ep)
 
 //----------------------------------------------------------------
 //
-// Puts the amounts of a bet on the table back to what they were.
+// Puts the amounts of a bet on the table back to what they were. Its flags
+// too, because taking the odds down cleared them.
 // Only for undo; see restoreBet().
 //
 Gen::ReturnCode
 CrapsTable::restoreBetAmounts(BetPtr pBet,
-                              Gen::Money contractAmount,
-                              Gen::Money oddsAmount,
+                              const CrapsBet& prevState,
                               Gen::ErrorPass& ep)
 {
     if (fifBetPtrNull(pBet, "restoreBetAmounts()", ep)) return Gen::ReturnCode::Fail;
     if (fifBettingClosed(*pBet, 6, ep))                 return Gen::ReturnCode::Fail;
     if (fifMissingBet   (*pBet, 6, ep))                 return Gen::ReturnCode::Fail;
 
-    pBet->setContractAmountInternal(contractAmount);
-    pBet->setOddsAmountInternal(oddsAmount);
+    pBet->setContractAmountInternal(prevState.contractAmount());
+    pBet->setOddsAmountInternal(prevState.oddsAmount());
+    pBet->setFlagStanding(prevState.flagStanding());
+    pBet->setFlagOneRoll(prevState.flagOneRoll());
 
     D(pBet->logBet("CrapsTable::restoreBetAmounts()");)
 

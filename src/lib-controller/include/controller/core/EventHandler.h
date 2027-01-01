@@ -36,6 +36,7 @@ private:
     void onReqRemoveBet(const Ctrl::ReqRemoveBet& ev)     const;
     void onReqMakeProgressiveBet  (const Ctrl::ReqMakeProgressiveBet& ev)   const;
     void onReqRemoveProgressiveBet(const Ctrl::ReqRemoveProgressiveBet& ev) const;
+    void onReqTakeDownAllBets(const Ctrl::ReqTakeDownAllBets& ev) const;
     void onReqUndoBet(const Ctrl::ReqUndoBet& ev)         const;
     void onReqSetBetFlags(const Ctrl::ReqSetBetFlags& ev) const;
     void onReqApplyQuickBets(const Ctrl::ReqApplyQuickBets& ev) const;

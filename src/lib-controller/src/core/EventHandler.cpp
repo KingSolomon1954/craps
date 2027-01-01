@@ -14,6 +14,7 @@
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/TableManager.h>
+#include <controller/core/TakeDownAll.h>
 #include <controller/automation/LastFill.h>
 #include <controller/core/UndoBet.h>
 #include <controller/core/UndoManager.h>
@@ -58,6 +59,12 @@ EventHandler::EventHandler()
         [this](const Ctrl::ReqRemoveProgressiveBet& ev)
         {
             this->onReqRemoveProgressiveBet(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqTakeDownAllBets>(
+        [this](const Ctrl::ReqTakeDownAllBets& ev)
+        {
+            this->onReqTakeDownAllBets(ev);
         });
 
     Gen::EventManager::instance().subscribe<Ctrl::ReqApplyQuickBets>(
@@ -802,6 +809,54 @@ EventHandler::onReqSetBetFlags(const Ctrl::ReqSetBetFlags& ev) const
         }
     }
     LOG_INFO("Bet flags for " + ev.playerId + ": " + rsp.message);
+    Gen::EventManager::instance().publish(rsp);
+}
+
+//----------------------------------------------------------------
+
+void
+EventHandler::onReqTakeDownAllBets(const Ctrl::ReqTakeDownAllBets& ev) const
+{
+    const std::string fname("EventHandler::onReqTakeDownAllBets(): ");
+    LOG_TRACE("Entered " + fname);
+
+    Ctrl::RspTakeDownAllBets rsp;
+    rsp.correlationId = ev.correlationId;
+    rsp.playerId      = ev.playerId;
+
+    Gen::ErrorPass ep;
+    Craps::Player* pPlayer = Gbl::pPlayerMgr->getPlayer(ev.playerId, ep);
+    std::string why;
+    if (pPlayer == nullptr || Gbl::pTable == nullptr)
+    {
+        why = "That player is not at a table.";
+    }
+    else if (!Gbl::pTable->isBettingOpen())
+    {
+        why = "Betting is closed while the dice are rolling. "
+              "Try again when betting reopens.";
+    }
+    else
+    {
+        const TakenDown result = takeDownAll(*pPlayer, *Gbl::pTable);
+        if (result.nothing()) why = result.message();
+        else                  rsp.message = result.message();
+    }
+
+    if (why.empty())
+    {
+        rsp.accepted = true;
+        LOG_INFO(fname + rsp.message);
+    }
+    else
+    {
+        Gen::ErrorPass error;
+        EP_SET(error, Gen::ErrorPass::ErrorName::NoPermissionError,
+                      Gen::ErrorPass::ErrorType::ProcessingError,
+                      Gen::ErrorPass::Severity::Indeterminate, why);
+        error.setErrorName("No Bets Taken Down");
+        rsp.error = std::move(error);
+    }
     Gen::EventManager::instance().publish(rsp);
 }
 

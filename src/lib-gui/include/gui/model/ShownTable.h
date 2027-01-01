@@ -168,6 +168,7 @@ struct ShownOffer
     Gen::Money  oddsNow  = 0;
     Gen::Money  returns    = 0;   ///< What the user gets back for taking it down
     bool        removable  = false;
+    bool        undoable   = true;   ///< Undo can put it back once it is down
     bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
     std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
     unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
@@ -180,9 +181,15 @@ struct ShownOffer
 /// A QuickBet of the user
 struct ShownQuickBet
 {
+    struct Bet
+    {
+        BetPlace    place;
+        std::string words;        ///< "Place 6 $24"
+        Gen::Money  amount = 0;
+    };
     std::string name;
     std::string bets;             ///< "Place 6 $24, Place 8 $24"
-    std::vector<BetPlace> places{};  ///< Of those bets
+    std::vector<Bet> each{};      ///< The same bets
 };
 
 /// The user's AutoOdds

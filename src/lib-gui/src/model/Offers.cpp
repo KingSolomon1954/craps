@@ -258,6 +258,7 @@ Maker::offer(Craps::ProgressiveKind kind, unsigned number) const
         shown.returns   = bet->wager + Craps::ProgressiveRules::winFor(
                               bet->wager, bet->bet.centiNow().value_or(0));
         shown.removable = !bet->rolled || bet->bet.canRemove(table_.getPoint());
+        shown.undoable  = !bet->rolled;
     }
     const auto fill = std::ranges::find_if(fills_, [&](const auto& entry)
     {
@@ -289,7 +290,8 @@ Gui::copyAutomation(ShownTable& copy, const Ctrl::QuickBets& quickBets,
         ShownQuickBet entry{plan.name, Ctrl::describe(plan)};
         for (const Ctrl::BetSpec& spec : plan.specs)
         {
-            entry.places.push_back({spec.betName, spec.pivot, spec.progressive});
+            entry.each.push_back({{spec.betName, spec.pivot, spec.progressive},
+                                  Ctrl::describe(spec), spec.amount});
         }
         copy.quickBets.push_back(std::move(entry));
     }

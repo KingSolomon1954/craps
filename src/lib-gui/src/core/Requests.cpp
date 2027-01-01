@@ -90,6 +90,22 @@ saveQuickBet(const BetOrder& bet, const QuickBetOrder& where, const std::string&
 //----------------------------------------------------------------
 
 void
+editQuickBet(Ctrl::ReqEditQuickBets::Action action, const QuickBetOrder& change,
+             const std::string& userId)
+{
+    Ctrl::ReqEditQuickBets request;
+    request.playerId = userId;
+    request.action   = action;
+    request.name     = change.entry;
+    request.newName  = change.newName;
+    request.index    = change.index;
+    request.amount   = change.amount;
+    Gen::EventManager::instance().publish(request);
+}
+
+//----------------------------------------------------------------
+
+void
 sendManage(Ctrl::PlayerAction action, const PlayerOrder& player)
 {
     Ctrl::ReqManagePlayer request;
@@ -116,6 +132,13 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::RemoveBet:
             sendRemoval(action.bet, userId);
             return;
+        case TableAction::What::TakeDownAll:
+        {
+            Ctrl::ReqTakeDownAllBets request;
+            request.playerId = userId;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::SetFlags:
         {
             using Scope = Ctrl::BetFlags::Scope;
@@ -165,6 +188,18 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         }
         case TableAction::What::SaveQuickBet:
             saveQuickBet(action.bet, action.quickBet, userId);
+            return;
+        case TableAction::What::RenameQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::Rename, action.quickBet, userId);
+            return;
+        case TableAction::What::DeleteQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::Delete, action.quickBet, userId);
+            return;
+        case TableAction::What::SetQuickBetAmount:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::SetAmount, action.quickBet, userId);
+            return;
+        case TableAction::What::RemoveFromQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::RemoveBet, action.quickBet, userId);
             return;
         case TableAction::What::SetRollFormat:
         {

@@ -273,6 +273,14 @@ opens that one.
 
   - *Apply QuickBet* lists the user's QuickBets with what is in them. Choosing one makes its
     bets. A notice says how many were placed, and why others were not.
+  - *Edit QuickBets* renames or deletes one, changes the amount of a bet in it, or takes
+    the bet out (``Gui::QuickBetEditor``). Bets are added on the table, with the menu of a
+    bet.
+  - *Take Down a Bet* lists the user's bets, progressive ones too, with what comes back.
+    For a bet that has to stay, only its odds come down. Without odds it is grey.
+    *Take Down All Bets* is on the same page, and takes the odds off the bets that have
+    to stay. It asks first, with what comes back, how many have to stay, and how many
+    progressive bets Undo could not put back.
   - *AutoOdds* turns them on and off, sets 3-4-5 for all bets, and clears them. It shows
     what is set for each bet, and opens a page to set a point or all points. These pages
     stay open, to show the result. Odds that are put on after a roll give a notice.

@@ -284,14 +284,7 @@ TableAction
 BetEntry::newQuickBet(const ShownTable& table, const ShownOffer& offer)
 {
     const std::string name = Gen::StringUtils::trimmed(window_.text());
-    std::string why = Ctrl::QuickBets::checkName(name);
-    for (const ShownQuickBet& entry : table.quickBets)
-    {
-        if (Gen::StringUtils::insensitiveEquals(entry.name, name))
-        {
-            why = "There already is a QuickBet named " + entry.name + ".";
-        }
-    }
+    const std::string why  = whyNoQuickBetName(table, name);
     if (!why.empty())
     {
         window_.refuse(why);

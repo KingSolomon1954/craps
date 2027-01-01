@@ -6,6 +6,7 @@
 
 #include <gui/table/QuickBetItems.h>
 #include <controller/automation/QuickBets.h>
+#include <gen/StringUtils.h>
 #include <algorithm>
 #include <string_view>
 
@@ -30,6 +31,22 @@ Gui::addQuickBetItems(Menu& menu, const ShownTable& table)
         menu.items.push_back({.key = entryKeys[i], .words = entry.name,
                               .detail = entry.bets});
     }
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::whyNoQuickBetName(const ShownTable& table, const std::string& name,
+                       const std::string& own)
+{
+    for (const ShownQuickBet& entry : table.quickBets)
+    {
+        if (entry.name != own && Gen::StringUtils::insensitiveEquals(entry.name, name))
+        {
+            return "There already is a QuickBet named " + entry.name + ".";
+        }
+    }
+    return Ctrl::QuickBets::checkName(name);
 }
 
 //----------------------------------------------------------------
