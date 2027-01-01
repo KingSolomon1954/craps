@@ -297,7 +297,8 @@ opens that one.
     stay open, to show the result. Odds that are put on after a roll give a notice.
 * *View* opens and closes the windows, shows only the user's bets or all, and
   turns the betting tips on and off.
-* *Stats* opens the dice window.
+* *Stats* opens the statistics of the table or of the user's player, which have a
+  window of their own (see `The Statistics Window`_), and the dice window.
 * *Help* opens the *Hot Keys* window with the keys below. It can stay open during
   play.
 
@@ -343,6 +344,7 @@ The right button on a player opens a menu (``Gui::SeatMenu``):
 * *Show All Bets* brings them back. So does a click on the label, and Escape
   when no window is open. So does the player leaving the table. A game always
   starts with all bets.
+* *My Statistics*, or *Paige's Statistics*, opens the statistics window for that player.
 * *Betting Flags* is only for the user: the five choices for all bets, as in the menu
   of a bet.
 * *Switch to Player* and *Rename Player* are only for the user too. The first has a list
@@ -364,6 +366,40 @@ The bets the user makes while another player is shown alone are on the screen un
 the next roll, so that a click has something to show. The totals at the seats and in
 the progressive strip are always those of everybody. ``ShownTable::shows()``
 decides what is drawn, and what is under the mouse.
+
+The Statistics Window
+^^^^^^^^^^^^^^^^^^^^^
+
+The statistics are in a second window of the desktop (``Gui::StatsWindow``), so they
+can be beside the game or on another monitor. The console pauses the game for its
+statistics. Here the game goes on, and the numbers follow it. The pages are not those
+of the console. They answer questions with pictures, and the exact numbers are
+in the tips.
+
+* At the left are the table in play and the players at it, each with what was won or
+  lost this session. Bets that are still on the table are not in it, so it is the
+  sum of the bets on the page. *Somebody Else* has the players who are not at the table
+  and the other tables. Those have only all time.
+* Along the top are the pages, and the switch between this session and all time. All time
+  has this session in it, as in the dice window. The console leaves it out.
+* *Bets* has a bar for each kind of bet that was decided, the best first. A gold mark
+  shows what to expect: the house edge at this table (``Craps::BetOdds``) of the
+  money bet, without the odds, which are fair. There is no mark for progressive bets,
+  nor for another table, whose rules can be different.
+* *Numbers* has a square for each bet on each number, green or red, and brighter the more
+  it won or cost.
+* For the table everything is seen from the house's side.
+
+The pages are in one list in ``Gui::StatsScreen``, to which others will be added:
+money, dice and hands, streaks, repeats and sessions.
+
+``Gui::StatsSource`` makes the numbers on the event thread, with each copy of the table,
+and only while the window is open. So they are as late as the table, and do not give a
+roll away. Whoever is not in the game is read from the file, once.
+
+The keys of this window are its own: the arrows, ``a`` and Escape. The keys that bet and
+roll work only in the window of the game. The place and the size are remembered, in
+pixels. It never opens by itself.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

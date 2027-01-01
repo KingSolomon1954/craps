@@ -12,6 +12,7 @@
 #include <craps/EnumBetName.h>
 #include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
+#include <gui/model/ShownStats.h>
 #include <array>
 #include <cstddef>
 #include <optional>
@@ -279,6 +280,7 @@ struct ShownTable
     std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
+    std::optional<ShownStats> stats;   ///< While the statistics window is open
 
     // Not from the table: what the user wants to see of it
     std::optional<std::size_t> focus;   ///< Only the bets of this seat, or of all

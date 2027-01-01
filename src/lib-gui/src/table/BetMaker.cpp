@@ -312,6 +312,7 @@ BetMaker::chosen(const SeatMenu::Choice& choice)
     if (!choice.whyNot.empty()) tell({choice.whyNot, false});
     if (choice.show == SeatMenu::Show::OnlyThis) focusOn(choice.playerId);
     if (choice.show == SeatMenu::Show::All)      focusOn("");
+    if (choice.statistics) statistics_ = {StatsSubject::Kind::Player, choice.playerId};
     return choice.action;
 }
 
@@ -329,6 +330,12 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
         case Does::DeepRolls:    windows_.toggle(deepRolls); break;
         case Does::ShooterHands: windows_.toggle(shooterHands); break;
         case Does::DiceStats:    windows_.toggle(diceStats); break;
+        case Does::TableStatistics:
+            statistics_ = StatsSubject{StatsSubject::Kind::Table};
+            break;
+        case Does::PlayerStatistics:
+            statistics_ = {StatsSubject::Kind::Player, table.userId};
+            break;
         case Does::HotKeys:      windows_.toggle(hotKeys); break;
         case Does::OnlyMyBets:   focusOn(table.userId); break;
         case Does::AllBets:      focusOn(""); break;
@@ -344,6 +351,14 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
         }
     }
     return choice.action;
+}
+
+//----------------------------------------------------------------
+
+std::optional<StatsSubject>
+BetMaker::takeStatistics()
+{
+    return std::exchange(statistics_, std::nullopt);
 }
 
 //----------------------------------------------------------------

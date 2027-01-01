@@ -10,8 +10,11 @@ add_library(gui STATIC
     src/GuiView.cpp
     src/core/GuiMemory.cpp
     src/core/GuiThread.cpp
+    src/core/HotKey.cpp
     src/core/Requests.cpp
     src/core/ScreenFit.cpp
+    src/core/StatsSource.cpp
+    src/core/StatsWindow.cpp
     src/core/TableWatcher.cpp
     src/draw/Backdrop.cpp
     src/draw/Canvas.cpp
@@ -21,7 +24,12 @@ add_library(gui STATIC
     src/model/Hands.cpp
     src/model/Offers.cpp
     src/model/Roster.cpp
+    src/model/ShownStats.cpp
     src/model/ShownTable.cpp
+    src/stats/BetsPage.cpp
+    src/stats/NumbersPage.cpp
+    src/stats/StatsParts.cpp
+    src/stats/StatsScreen.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp

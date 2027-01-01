@@ -59,6 +59,8 @@ constexpr char allKey         = 'a';
 constexpr char tipsKey        = 't';
 // Stats
 constexpr char diceKey        = 'd';
+constexpr char tableStatsKey  = 't';
+constexpr char playerStatsKey = 'p';
 // Help
 constexpr char keysKey        = 'k';
 // AutoOdds
@@ -392,7 +394,12 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             break;
         case Name::Stats:
             menu.title = "Stats";
-            menu.items = {{ diceKey, "Dice Stats", "", marks.diceStats }};
+            menu.items =
+            {
+                { tableStatsKey,  "Table Statistics" },
+                { playerStatsKey, "Player Statistics" },
+                { diceKey,        "Dice Stats", "", marks.diceStats }
+            };
             break;
         case Name::Help:
             menu.title = "Help";
@@ -659,7 +666,9 @@ TopMenu::chooseMain(char key)
     {
         case Name::Game:    return {.action = {.what = What::Roll}};
         case Name::Betting: return {.action = {.what = What::Undo}};
-        case Name::Stats:   return {.does = Does::DiceStats};
+        case Name::Stats:
+            return {.does = key == tableStatsKey  ? Does::TableStatistics  :
+                            key == playerStatsKey ? Does::PlayerStatistics : Does::DiceStats};
         case Name::Help:    return {.does = Does::HotKeys};
         case Name::View:    break;
     }

@@ -18,6 +18,7 @@ namespace {
 
 constexpr char onlyKey   = 'o';
 constexpr char allKey    = 'a';
+constexpr char statsKey  = 't';
 constexpr char flagsKey  = 'g';    ///< As in the console and the menu of a bet
 constexpr char switchKey = 's';
 constexpr char nameKey   = 'n';
@@ -74,7 +75,8 @@ SeatMenu::playerMenu(const ShownTable& table, std::size_t seat) const
     {
         { onlyKey, player.isUser ? "Show My Bets Only" : "Show " + player.name + "’s Bets Only",
           "", table.focus == seat },
-        { allKey,  "Show All Bets", "", !table.focus }
+        { allKey,  "Show All Bets", "", !table.focus },
+        { statsKey, player.isUser ? "My Statistics" : player.name + "’s Statistics" }
     };
     if (player.isUser)
     {
@@ -265,6 +267,9 @@ SeatMenu::choosePlayer(const ShownTable& table, char key)
         case allKey:
             close();
             return {.show = Show::All};
+        case statsKey:
+            close();
+            return {.playerId = id, .statistics = true};
         case flagsKey:
             place_->page = Page::Flags;
             return {};

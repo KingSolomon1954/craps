@@ -30,7 +30,7 @@ public:
     enum class Does
     {
         Nothing, Progressive, DeepRolls, ShooterHands, DiceStats,
-        OnlyMyBets, AllBets, BetTips, HotKeys
+        TableStatistics, PlayerStatistics, OnlyMyBets, AllBets, BetTips, HotKeys
     };
 
     /// What the dots of the menus need, apart from the table

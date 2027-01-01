@@ -55,6 +55,7 @@ public:
     void tableChanged(const ShownTable& before, const ShownTable& now);
     void ordered(const TableAction& action);
     bool applyFocus(ShownTable& table) const;   ///< True when it changes what shows
+    std::optional<StatsSubject> takeStatistics();   ///< Whose to show, once
     /// @}
 
     /// @name Observers
@@ -112,6 +113,7 @@ private:
     std::string           focus_;         ///< The player whose bets show alone, or empty
     std::vector<BetPlace> fresh_;         ///< Bets of the user since then, until a roll
     DiceStats::View diceView_;            ///< What that window is about
+    std::optional<StatsSubject> statistics_;  ///< Asked for, and not taken yet
 
     bool flashing() const;
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }

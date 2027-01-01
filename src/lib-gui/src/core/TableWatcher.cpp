@@ -236,6 +236,14 @@ TableWatcher::stop()
 
 //----------------------------------------------------------------
 
+void
+TableWatcher::copyAgain()
+{
+    if (inbox_) Gen::EventManager::instance().publish(CopyNow{});
+}
+
+//----------------------------------------------------------------
+
 std::optional<ShownTable>
 TableWatcher::take()
 {

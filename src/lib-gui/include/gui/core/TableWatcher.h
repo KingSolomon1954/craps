@@ -33,6 +33,7 @@ public:
     /// @{
     std::optional<ShownTable> take();
     std::optional<Notice>     takeNotice();
+    void copyAgain();             ///< Something else is to be in the copy
     /// @}
 
 private:

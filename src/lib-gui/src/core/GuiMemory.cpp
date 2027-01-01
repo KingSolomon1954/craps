@@ -21,7 +21,7 @@ namespace {
 std::optional<WindowPlace>
 readPlace(const YAML::Node& node)
 {
-    if (!node.IsMap()) return std::nullopt;
+    if (!node || !node.IsMap()) return std::nullopt;   // Not there, or senseless
     try
     {
         const WindowPlace place{{node["x"].as<float>(), node["y"].as<float>()},
@@ -46,6 +46,38 @@ writePlace(const WindowPlace& place)
     return node;
 }
 
+//----------------------------------------------------------------
+
+std::optional<DesktopPlace>
+readDesktopPlace(const YAML::Node& node)
+{
+    constexpr unsigned most = 16384u;
+    if (!node || !node.IsMap()) return std::nullopt;   // Not there, or senseless
+    try
+    {
+        const DesktopPlace place{{node["x"].as<int>(), node["y"].as<int>()},
+                                 {node["width"].as<unsigned>(), node["height"].as<unsigned>()}};
+        const bool fine = place.size.x > 0 && place.size.y > 0 &&
+                          place.size.x <= most && place.size.y <= most;
+        if (fine) return place;
+    }
+    catch (const YAML::Exception&) {}
+    return std::nullopt;
+}
+
+//----------------------------------------------------------------
+
+YAML::Node
+writeDesktopPlace(const DesktopPlace& place)
+{
+    YAML::Node node;
+    node["x"]      = place.corner.x;
+    node["y"]      = place.corner.y;
+    node["width"]  = place.size.x;
+    node["height"] = place.size.y;
+    return node;
+}
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -63,13 +95,14 @@ GuiMemory::load(const std::filesystem::path& stateDir)
         file.load("settings");
         memory.betTips = file.getSection("settings")["betTips"].as<bool>(true);
         const YAML::Node windows = file.getSection("windows");
-        if (windows.IsMap())
+        if (windows && windows.IsMap())
         {
             memory.progressive  = readPlace(windows["progressive"]);
             memory.deepRolls    = readPlace(windows["deepRolls"]);
             memory.shooterHands = readPlace(windows["shooterHands"]);
             memory.diceStats    = readPlace(windows["diceStats"]);
             memory.hotKeys      = readPlace(windows["hotKeys"]);
+            memory.statistics   = readDesktopPlace(windows["statistics"]);
         }
     }
     catch (const std::exception& e)
@@ -92,6 +125,7 @@ GuiMemory::save(const std::filesystem::path& stateDir) const
     if (shooterHands) windows["shooterHands"] = writePlace(*shooterHands);
     if (diceStats)    windows["diceStats"]    = writePlace(*diceStats);
     if (hotKeys)      windows["hotKeys"]      = writePlace(*hotKeys);
+    if (statistics)   windows["statistics"]   = writeDesktopPlace(*statistics);
 
     Ctrl::YamlFile file(stateDir / fileName);
     file.setSection("settings", settings);

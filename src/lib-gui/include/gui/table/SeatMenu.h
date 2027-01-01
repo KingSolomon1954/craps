@@ -29,7 +29,8 @@ public:
         TableAction         action{};
         std::string         whyNot{};     ///< The item is grey, and the menu stays
         std::optional<Show> show{};
-        std::string         playerId{};   ///< With show
+        std::string         playerId{};   ///< With show and statistics
+        bool                statistics = false;  ///< Of that player
     };
 
     /// @name Modifiers
@@ -80,7 +81,7 @@ private:
 
 @brief The menu of a seat at the table, opened with the right button.
 
-@li Every player's bets can be shown alone. Only the user's menu has the betting
+@li Every player's bets can be shown alone, and has statistics. Only the user's menu has the betting
     flags, the switch to another player and the new name. Only a buddy's has
     leaving the table.
 @li An open seat has the list of the buddies who can join.

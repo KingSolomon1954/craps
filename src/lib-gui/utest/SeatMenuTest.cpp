@@ -41,7 +41,7 @@ TEST_CASE("SeatMenu:only the user has the betting flags")
     SeatMenu   menu;
     menu.open("P-2", {500.0f, 500.0f});
     CHECK(menu.menu(table).title == "Paige");
-    REQUIRE(menu.menu(table).items.size() == 4);
+    REQUIRE(menu.menu(table).items.size() == 5);
     CHECK(menu.menu(table).items[0].words == "Show Paige’s Bets Only");
     CHECK(menu.menu(table).items[1].marked);                  // All, now
     CHECK(menu.key(table, 'g').action.what == What::Nothing);
@@ -177,7 +177,7 @@ TEST_CASE("SeatMenu:a buddy joins at an open seat, and leaves")
     CHECK_FALSE(menu.isOpen());
 
     menu.open("P-2", {500.0f, 500.0f});                       // No bets, so at once
-    CHECK(menu.menu(table).items[2].words == "Paige Leaves Table");
+    CHECK(menu.menu(table).items[3].words == "Paige Leaves Table");
     const Gui::TableAction leaves = menu.key(table, 'l').action;
     CHECK(leaves.what == What::BuddyLeaves);
     CHECK(leaves.player.id == "P-2");
