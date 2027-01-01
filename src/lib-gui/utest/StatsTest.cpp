@@ -8,12 +8,15 @@
 #include <gui/stats/BetsPage.h>
 #include <gui/stats/MoneyPage.h>
 #include <gui/stats/NumbersPage.h>
+#include <gui/stats/RepeatsPage.h>
+#include <gui/stats/SessionsPage.h>
 #include <gui/stats/StatsParts.h>
 #include <gui/stats/StatsScreen.h>
 #include <gui/table/BetMaker.h>
 #include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
 #include <craps/BetStats.h>
+#include <craps/RollStats.h>
 #include <craps/TableRules.h>
 #include <doctest/doctest.h>
 
@@ -203,11 +206,11 @@ TEST_CASE("StatsScreen:the names and the pages")
 
     screen.press(table, screen.tabArea(StatsScreen::Page::Numbers).getCenter());
     CHECK(screen.page() == StatsScreen::Page::Numbers);
-    screen.turn(1);
-    CHECK(screen.page() == StatsScreen::Page::Money);
+    screen.turn(3);
+    CHECK(screen.page() == StatsScreen::Page::Money);       // Round and round
     screen.press(table, Gui::MoneyPage::othersArea.getCenter());
     CHECK_FALSE(screen.others());
-    screen.turn(-1);
+    screen.turn(-3);
     CHECK(screen.page() == StatsScreen::Page::Numbers);
     screen.press(table, StatsScreen::switchArea(true).getCenter());
     CHECK(screen.allTime());
@@ -215,9 +218,9 @@ TEST_CASE("StatsScreen:the names and the pages")
     CHECK_FALSE(screen.allTime());
     CHECK_FALSE(screen.key(table, Gui::MenuItem::escape));  // Closes the window
 
-    CHECK(screen.pages().size() == 3);                      // A player has no dice
+    CHECK(screen.pages().size() == 5);                      // A player has no dice
     screen.show(StatsSubject{});
-    CHECK(screen.pages().size() == 6);
+    CHECK(screen.pages().size() == 8);
     screen.turn(1);
     REQUIRE(screen.page() == StatsScreen::Page::Dice);
     (void) screen.key(table, 'o');
@@ -232,6 +235,21 @@ TEST_CASE("StatsScreen:the names and the pages")
     screen.turn(1);
     screen.wheel(-1.0f);
     CHECK(screen.firstHand() == 1);
+    screen.turn(2);
+    REQUIRE(screen.page() == StatsScreen::Page::Repeats);
+    (void) screen.key(table, 'o');
+    CHECK(screen.way() == 1);
+    (void) screen.key(table, 'o');
+    CHECK(screen.way() == 0);
+    screen.step(table, 1);
+    REQUIRE(screen.page() == StatsScreen::Page::Repeats);   // A player has it too
+    screen.press(table, Gui::RepeatsPage::wayArea(2, 3).getCenter());
+    CHECK(screen.way() == 2);
+    screen.turn(1);
+    REQUIRE(screen.page() == StatsScreen::Page::Sessions);
+    (void) screen.key(table, 'a');                          // No switch there
+    screen.press(table, StatsScreen::switchArea(true).getCenter());
+    CHECK_FALSE(screen.allTime());
 }
 
 //----------------------------------------------------------------
@@ -379,6 +397,88 @@ TEST_CASE("MoneyPage:round numbers on the scales")
     CHECK(Gui::MoneyPage::rollStep(8)   == 1);
     CHECK(Gui::MoneyPage::rollStep(430) == 50);
     CHECK(Gui::MoneyPage::rollStep(5000) == 500);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("RepeatsPage:how often a number came before the seven")
+{
+    Craps::RollStats stats;
+    const auto run = [&](unsigned hits)
+    {
+        for (unsigned i = 0; i < hits; ++i) stats.pointRepeaters.hit(6);
+        stats.pointRepeaters.endRun();
+    };
+    for (unsigned hits : {1u, 1u, 2u, 8u, 11u}) run(hits);
+    stats.pointRepeaters.hit(6);                            // Goes on
+    stats.placeRepeaters.endRun(true);
+
+    const auto ways = Gui::repeatsOf(stats, &stats);
+    REQUIRE(ways.size() == 2);
+    const auto& six = ways[0].numbers[6];
+    CHECK(six.runs[1] == 2);
+    CHECK(six.runs[8] == 2);                                // And more
+    CHECK(six.total   == 5);
+    CHECK(six.most    == 11);
+    CHECK(*six.now    == 1);
+    CHECK(ways[1].numbers[6].total == 0);
+    CHECK(ways[1].numbers[6].none  == 1);
+    CHECK_FALSE(Gui::repeatsOf(stats, nullptr)[0].numbers[6].now);
+
+    for (unsigned number : {4u, 5u, 6u, 8u, 9u, 10u})
+    {
+        double sum = 0.0;
+        for (unsigned times = 1; times <= 8; ++times) sum += Gui::fairRepeats(number, times);
+        CHECK(sum == doctest::Approx(1.0));
+    }
+    namespace Page = Gui::RepeatsPage;
+    CHECK(Page::tipAt(ways[0], Page::column(6, 1).getCenter()) == Lines{
+        "6: once", "2 of 5 runs, 40.00%", "Expected 2.7, 54.55%"});
+    CHECK(Page::tipAt(ways[0], Page::column(6, 8).getCenter()).front() == "6: 8 times or more");
+    CHECK(Page::tipAt(ways[0], Page::card(6).position + sf::Vector2f{30.0f, 30.0f}) == Lines{
+        "Number 6", "It came in 5 runs", "At most 11 times in one", "Now once so far"});
+    CHECK(Page::card(5).position.x == Page::card(9).position.x);    // As likely
+    CHECK(Page::card(6).position.x == Page::card(8).position.x);
+}
+
+//----------------------------------------------------------------
+
+TEST_CASE("SessionsPage:the last sessions and the one of now")
+{
+    Craps::SessionHistory history;
+    history.setMaxSessions(60);
+    CHECK(Gui::sessionsOf(history, std::nullopt).sessions.empty());
+    history.addSessionSummary(1, 5, 100, 400);              // Lost 300
+    for (int i = 0; i < 54; ++i) history.addSessionSummary(1, 7, 150, 100);
+
+    Gui::SessionStory story = Gui::sessionsOf(history, std::nullopt);
+    REQUIRE(story.sessions.size() == 50);
+    CHECK(story.sessions.front().net == 50);
+    REQUIRE(story.worst);
+    CHECK(story.worst->net == -300);                        // Older than those
+    CHECK(story.best->net  == 50);
+
+    story = Gui::sessionsOf(history, Gui::SessionStory::Session{
+        .day = "now", .net = 80, .bets = 1, .seconds = 3900, .now = true});
+    CHECK(story.sessions.size() == 50);
+    CHECK(story.best->net == 80);
+    CHECK(story.longest == 3900);
+
+    const auto before = Gui::storyOf(history.getSessions(), 100, std::nullopt);
+    for (int i = 0; i < 3; ++i) history.addSessionSummary(1, 0, 0, 0);
+    CHECK(Gui::sessionsOf(history, Gui::SessionStory::Session{.now = true})
+              .sessions.back().bets == 7);                  // Without a bet they are left out
+    const auto after = Gui::storyOf(history.getSessions(), 100, std::nullopt);
+    CHECK(after.moments.size() == before.moments.size());
+    CHECK((after.lines[0].net == before.lines[0].net));
+
+    namespace Page = Gui::SessionsPage;
+    CHECK(Page::tipAt(story, Page::column(49, 50).getCenter()) == Lines{
+        "This Session", "Won $80", "1 bet", "1 h 05 min"});
+    CHECK(Page::durationWords(20)  == "under 1 min");
+    CHECK(Page::durationWords(240) == "4 min");
+    const sf::FloatRect last = Page::column(49, 50);
+    CHECK(last.position.x + last.size.x <= 1861.0f);
 }
 
 //----------------------------------------------------------------

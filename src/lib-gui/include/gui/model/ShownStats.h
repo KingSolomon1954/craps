@@ -7,6 +7,7 @@
 #pragma once
 
 #include <gui/model/ShownDice.h>
+#include <gui/model/ShownRepeats.h>
 #include <controller/core/MoneyRecorder.h>
 #include <craps/EnumBetName.h>
 #include <craps/SessionHistory.h>
@@ -20,8 +21,8 @@ namespace Craps { class BetStats; struct TableRules; }  // fwd
 
 namespace Gui {
 
-/// What the statistics window can show. Those from Dice on are only for a table.
-enum class StatsPage { Money, Bets, Numbers, Dice, Hands, Streaks };
+/// What the statistics window can show. Dice, Hands and Streaks are only for a table.
+enum class StatsPage { Money, Bets, Numbers, Dice, Hands, Streaks, Repeats, Sessions };
 
 /// Whose statistics to show
 struct StatsSubject
@@ -95,6 +96,29 @@ struct MoneyStory
     int                 net   = 0;      ///< Without the bets on the table
 };
 
+/// The sessions that were played, with the one that goes on now. Those without a bet are
+/// left out.
+struct SessionStory
+{
+    struct Session
+    {
+        std::string day{};
+        std::string time{};
+        int         net     = 0;
+        unsigned    bets    = 0;
+        long long   seconds = 0;     ///< It took
+        bool        now     = false;
+    };
+    std::vector<Session> sessions{}; ///< The last ones, oldest first
+
+    // Of all there ever were
+    unsigned               count = 0;
+    std::string            first{};  ///< Its day
+    std::optional<Session> best{};   ///< Only the day and the net, as of the worst
+    std::optional<Session> worst{};
+    long long              longest = 0;  ///< In seconds
+};
+
 /// What the statistics window shows of one player or table
 struct ShownStats
 {
@@ -107,6 +131,9 @@ struct ShownStats
     MoneyStory   allTimeMoney{};
     std::optional<ShownDice> sessionDice{};   ///< Only of a table
     std::optional<ShownDice> allTimeDice{};
+    std::vector<ShownRepeats> sessionRepeats{};   ///< One for each way to count
+    std::vector<ShownRepeats> allTimeRepeats{};
+    SessionStory sessions{};
 };
 
 /// The kinds of bets that have a number, in the order of BetResults::numbers
@@ -125,10 +152,14 @@ BetResults betResults(const Craps::BetStats& stats, const Craps::TableRules* rul
 /// the house is only for the house.
 MoneyStory storyOf(const Ctrl::MoneyTrail& trail, const StatsSubject& subject);
 
-/// The same for all time. net is that of everything, and session is the part of it
+/// The same for all time, without the sessions that had no bets. net is that of everything, and session is the part of it
 /// from this session, if there is one.
 MoneyStory storyOf(const Craps::SessionHistory::Sessions& sessions, int net,
                    std::optional<int> session);
+
+/// The sessions in the history and the one of now, if there is one
+SessionStory sessionsOf(const Craps::SessionHistory& history,
+                        const std::optional<SessionStory::Session>& now);
 
 } // namespace Gui
 

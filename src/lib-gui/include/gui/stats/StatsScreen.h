@@ -55,6 +55,7 @@ public:
     bool others()  const { return others_; }
     bool pointOn() const { return pointOn_; }
     std::size_t firstHand() const { return firstHand_; }
+    std::size_t way() const;                          ///< To count the repeats
     bool picking() const { return picking_; }
     std::vector<Entry> entries(const ShownTable& table) const;
     Menu menu(const ShownTable& table) const;         ///< Of those who are not at the table
@@ -71,6 +72,8 @@ private:
     bool         others_  = true;   ///< On the Money page too
     bool         pointOn_ = false;  ///< On the Dice page, only such rolls
     std::size_t  firstHand_ = 0;    ///< On the Hands page, the one on top
+    std::size_t  tableWay_  = 0;    ///< On the Repeats page of a table
+    std::size_t  playerWay_ = 0;
     bool         picking_ = false;  ///< The menu is open
     std::optional<sf::Vector2f> mouse_;
 
@@ -85,6 +88,9 @@ private:
     void flip();                    ///< What the o key does on this page
     void drawPage(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
     void drawMoney(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
+    std::size_t ways() const;
+    std::size_t& wayRef();
+    void drawRepeats(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
     void drawDice(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
     void drawAbout(Canvas& canvas, const TableStyle& style, const std::string& words) const;
     std::optional<sf::Vector2f> mouse() const { return picking_ ? std::nullopt : mouse_; }

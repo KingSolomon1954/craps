@@ -393,9 +393,17 @@ in the tips.
   from fair dice in as many rolls (``Gui::usualLongest``), as a long streak is
   not strange after many rolls.
 * The dice belong to the table, so a player does not have those three pages.
+* *Repeats* has a chart for each point number: how often it came once, twice and so on
+  before a seven ended it. The last column is for eight times and more. 10, 9 and 8 are
+  below 4, 5 and 6, because fair dice roll them as often. For the table it counts up to any 7
+  or only to the seven out. For a player it counts the hits of Pass Line and Come, Place
+  or Buy bets. The gold mark for fair dice is for a bet that always stays up.
+* *Sessions* has a bar for what each of the last sessions won or lost, and below it one
+  for the bets that were made. Above are the best, the worst and the longest of all. It
+  has no switch for all time. Sessions without a bet are left out, here and in the line of
+  *Money*.
 
-The pages are in one list in ``Gui::StatsScreen``, to which others will be added:
-repeats and sessions.
+The pages are in one list in ``Gui::StatsScreen``, so others are easy to add.
 
 ``Gui::StatsSource`` makes the numbers on the event thread, with each copy of the table,
 and only while the window is open. So they are as late as the table, and do not give a

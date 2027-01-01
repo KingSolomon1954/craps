@@ -10,6 +10,7 @@
 #include <craps/CrapsTable.h>
 #include <craps/Player.h>
 #include <algorithm>
+#include <chrono>
 
 using namespace Gui;
 
@@ -51,6 +52,19 @@ fill(ShownStats& shown, const Snapshot& snapshot, const Craps::TableRules* rules
     shown.allTimeMoney.added = snapshot.bankAlltime.amtRefilled +
                                snapshot.bankSession.amtRefilled;
     shown.allTimeMoney.now   = snapshot.balance + onTable;
+
+    std::optional<SessionStory::Session> now;
+    if (shown.played)
+    {
+        const Gen::Timepoint started = snapshot.alltime.sessionHistory.getCurSessionStartTime();
+        now = {.day     = "now",
+               .net     = net,
+               .bets    = snapshot.session.betStats.totNumBetsAllBets,
+               .seconds = std::chrono::duration_cast<std::chrono::seconds>(
+                              started.sinceNow()).count(),
+               .now     = true};
+    }
+    shown.sessions = sessionsOf(snapshot.alltime.sessionHistory, now);
 }
 
 } // namespace
@@ -107,7 +121,12 @@ StatsSource::copy()
             all.merge(session);
             const Craps::RollStats* now = shown.played ? &session : nullptr;
             shown.allTimeDice = diceOf(all, now);
-            if (now) shown.sessionDice = diceOf(session, now);
+            shown.allTimeRepeats = repeatsOf(all, now);
+            if (now)
+            {
+                shown.sessionDice    = diceOf(session, now);
+                shown.sessionRepeats = repeatsOf(session, now);
+            }
         }
     }
     else
@@ -120,7 +139,15 @@ StatsSource::copy()
         {
             if (player->getPlayerId() == asked->id) onTable = player->getAmountOnTable();
         }
-        if (fine) fill(shown, snapshot, &rules, false, onTable);
+        if (fine)
+        {
+            fill(shown, snapshot, &rules, false, onTable);
+            Craps::PlayerStats all = snapshot.alltime;
+            all.merge(snapshot.session);
+            const Craps::PlayerStats* now = shown.played ? &snapshot.session : nullptr;
+            shown.allTimeRepeats = repeatsOf(all, now);
+            if (now) shown.sessionRepeats = repeatsOf(*now, now);
+        }
     }
     if (!fine) shown.error = ep.description();
     else if (!shown.played) fromFile_ = shown;

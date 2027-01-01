@@ -25,6 +25,7 @@ add_library(gui STATIC
     src/model/Offers.cpp
     src/model/Roster.cpp
     src/model/ShownDice.cpp
+    src/model/ShownRepeats.cpp
     src/model/ShownStats.cpp
     src/model/ShownTable.cpp
     src/stats/BetsPage.cpp
@@ -32,6 +33,8 @@ add_library(gui STATIC
     src/stats/HandsPage.cpp
     src/stats/MoneyPage.cpp
     src/stats/NumbersPage.cpp
+    src/stats/RepeatsPage.cpp
+    src/stats/SessionsPage.cpp
     src/stats/StatsParts.cpp
     src/stats/StatsScreen.cpp
     src/stats/StreaksPage.cpp

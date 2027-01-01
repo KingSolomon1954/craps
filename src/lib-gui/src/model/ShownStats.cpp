@@ -9,6 +9,7 @@
 #include <craps/BetStats.h>
 #include <craps/TableRules.h>
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <numeric>
 #include <utility>
@@ -72,6 +73,15 @@ addExpected(BetResult& result, unsigned number, const Craps::TableRules* rules)
                                              static_cast<int>(result.odds));
     result.expectedWon = odds.winRate * result.decided();
     if (rules) result.expectedNet = odds.profit * plain;
+}
+
+//----------------------------------------------------------------
+
+/// Nobody bet, such as when the game was only started and left
+bool
+isIdle(const Craps::SessionHistory::Summary& session)
+{
+    return session.numBets == 0 && session.amtIntake == session.amtPayout;
 }
 
 //----------------------------------------------------------------
@@ -183,6 +193,7 @@ Gui::storyOf(const Craps::SessionHistory::Sessions& sessions, int net,
     std::vector<int> nets;
     for (const Craps::SessionHistory::Summary& one : sessions)
     {
+        if (isIdle(one)) continue;
         story.moments.push_back({.day = one.date.toString().substr(0, 10)});
         nets.push_back(static_cast<int>(one.amtIntake) - static_cast<int>(one.amtPayout));
     }
@@ -202,6 +213,59 @@ Gui::storyOf(const Craps::SessionHistory::Sessions& sessions, int net,
     int              sum = story.before;
     for (int one : nets) line.net.push_back(sum += one);
     story.lines.push_back(std::move(line));
+    return story;
+}
+
+//----------------------------------------------------------------
+//
+// The history keeps the best and worst as payout over intake, so what was won is the other
+// way around.
+//
+SessionStory
+Gui::sessionsOf(const Craps::SessionHistory& history,
+                const std::optional<SessionStory::Session>& now)
+{
+    constexpr std::size_t most = 50;
+    SessionStory story;
+    for (const Craps::SessionHistory::Summary& one : history.getSessions())
+    {
+        if (isIdle(one)) continue;
+        const std::string date = one.date.toString();
+        story.sessions.push_back(
+        {
+            .day     = date.substr(0, 10),
+            .time    = date.size() > 16 ? date.substr(11, 5) : "",
+            .net     = static_cast<int>(one.amtIntake) - static_cast<int>(one.amtPayout),
+            .bets    = one.numBets,
+            .seconds = std::chrono::duration_cast<std::chrono::seconds>(one.duration).count()
+        });
+    }
+    if (now && (now->bets > 0 || now->net != 0)) story.sessions.push_back(*now);
+    if (story.sessions.size() > most)
+    {
+        story.sessions.erase(story.sessions.begin(),
+                             story.sessions.end() - static_cast<std::ptrdiff_t>(most));
+    }
+
+    const auto kept = [](const Craps::SessionHistory::NetSession& net)
+        -> std::optional<SessionStory::Session>
+    {
+        if (!net.valid) return std::nullopt;
+        return SessionStory::Session{.day = net.date.toString().substr(0, 10),
+                                     .net = static_cast<int>(-net.net)};
+    };
+    story.count = history.getNumSessionsAlltime();
+    if (story.count > 0) story.first = history.getFirstSessionDate().toString().substr(0, 10);
+    story.best    = kept(history.getWorstNetSession());
+    story.worst   = kept(history.getBestNetSession());
+    story.longest = std::chrono::duration_cast<std::chrono::seconds>(
+        history.getLongestSessionAlltime()).count();
+    if (now)
+    {
+        if (!story.best  || now->net > story.best->net)  story.best  = now;
+        if (!story.worst || now->net < story.worst->net) story.worst = now;
+        story.longest = std::max(story.longest, now->seconds);
+    }
     return story;
 }
 
