@@ -20,13 +20,14 @@ class RollMenu
 {
 public:
     /// The windows it opens
-    enum class Window { DeepRolls, ShooterHands, DiceStats };
+    enum class Window { DeepRolls };
 
     /// What choosing an item came to
     struct Choice
     {
         TableAction action{};
         std::optional<Window> window{};   ///< Open that one, or close it
+        std::optional<StatsPage> statistics{};   ///< Of the table
     };
 
     /// @name Modifiers

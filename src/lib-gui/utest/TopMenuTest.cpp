@@ -77,7 +77,7 @@ TEST_CASE("TopMenu:what the items do")
     };
     CHECK(choose(Name::View, "p").does == Does::Progressive);
     CHECK(choose(Name::View, "d").does == Does::DeepRolls);
-    CHECK(choose(Name::View, "h").does == Does::ShooterHands);
+    CHECK(choose(Name::Stats, "h").does == Does::ShooterHands);
     CHECK(choose(Name::View, "o").does == Does::OnlyMyBets);
     CHECK(choose(Name::View, "a").does == Does::AllBets);
     CHECK(choose(Name::Stats, "d").does == Does::DiceStats);
@@ -110,8 +110,8 @@ TEST_CASE("TopMenu:what the items do")
     const Gui::Menu view = menu.menu(table, {.deepRolls = true});
     CHECK_FALSE(view.items[0].marked);
     CHECK(view.items[1].marked);
-    CHECK(view.items[3].marked);
-    CHECK_FALSE(view.items[4].marked);
+    CHECK(view.items[2].marked);
+    CHECK_FALSE(view.items[3].marked);
 }
 
 //----------------------------------------------------------------
@@ -367,7 +367,7 @@ TEST_CASE("BetMaker:the View menu and what it opens")
     CHECK(maker.key(table, 'r').what == What::Nothing);       // The menu has the keys
     maker.moveMouse(TopMenu::area(Name::Stats).getCenter());
     (void) maker.key(table, 'd');
-    CHECK(maker.diceStatsWindow().isOpen());
+    CHECK(maker.takeStatistics() == Gui::StatsRequest{{}, Gui::StatsPage::Dice});
     (void) maker.key(table, 'v');
     (void) maker.key(table, 'o');
     CHECK(maker.applyFocus(table));

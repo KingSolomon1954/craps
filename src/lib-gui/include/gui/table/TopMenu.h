@@ -38,8 +38,6 @@ public:
     {
         bool progressive  = false;   ///< The windows that are open
         bool deepRolls    = false;
-        bool shooterHands = false;
-        bool diceStats    = false;
         bool hotKeys      = false;
         bool betTips      = false;
     };

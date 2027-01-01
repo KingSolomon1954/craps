@@ -99,7 +99,16 @@ StatsSource::copy()
         fine = Ctrl::CrapsReaders::readTableStatsSnapshot(id, snapshot, ep) ==
                Gen::ReturnCode::Success;
         // The rules of another table can be different
-        if (fine) fill(shown, snapshot, id == here ? &rules : nullptr, true, 0);
+        if (fine)
+        {
+            fill(shown, snapshot, id == here ? &rules : nullptr, true, 0);
+            const Craps::RollStats& session = snapshot.session.rollStats;
+            Craps::RollStats        all     = snapshot.alltime.rollStats;
+            all.merge(session);
+            const Craps::RollStats* now = shown.played ? &session : nullptr;
+            shown.allTimeDice = diceOf(all, now);
+            if (now) shown.sessionDice = diceOf(session, now);
+        }
     }
     else
     {

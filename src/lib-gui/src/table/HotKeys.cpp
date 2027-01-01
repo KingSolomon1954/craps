@@ -47,8 +47,7 @@ looking()
         { "h",   "Help" },
         { "",    "Windows" },
         { "Esc", "Close the one in front" },
-        { "t",   "Progressive Bets: payouts" },
-        { "a o", "Dice Stats: all time, point on" }
+        { "t",   "Progressive Bets: payouts" }
     };
     return lines;
 }

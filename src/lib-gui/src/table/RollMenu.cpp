@@ -32,8 +32,8 @@ RollMenu::menu(const ShownTable& table, const std::vector<Window>& open) const
     {
         { formatKey, "Format Roll History..." },
         { deepKey,   "Deep Roll History", "", isOpen(Window::DeepRolls) },
-        { handsKey,  "Shooter Hands", "", isOpen(Window::ShooterHands) },
-        { statsKey,  "Dice Stats", "", isOpen(Window::DiceStats) },
+        { handsKey,  "Shooter Hands" },
+        { statsKey,  "Dice Statistics" },
         { MenuItem::escape, "Close" }
     };
     return menu;
@@ -85,8 +85,8 @@ RollMenu::choose(const MenuItem& item)
     if (!formats_)
     {
         if (item.key == deepKey)  return {.window = Window::DeepRolls};
-        if (item.key == handsKey) return {.window = Window::ShooterHands};
-        if (item.key == statsKey) return {.window = Window::DiceStats};
+        if (item.key == handsKey) return {.statistics = StatsPage::Hands};
+        if (item.key == statsKey) return {.statistics = StatsPage::Dice};
         return {};
     }
 

@@ -61,7 +61,7 @@ Rolling and the Countdown
   Pause and Resume on the console's Control menu. While paused the seconds and
   the bar stand still and the button says so.
 * The countdown also pauses while a menu or a window that needs an answer is
-  open. The messages, progressive and dice windows do not pause it, because
+  open. The messages and progressive windows do not pause it, because
   play goes on behind them. They do not need to: what they show is held until
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
@@ -201,9 +201,10 @@ Windows over the Table
    Mockup of the dice window, the messages window after the user moved and
    enlarged it, and the panel for the player under the mouse
 
-* The messages, progressive and dice windows are drawn by the game inside its
-  own window. They are not separate desktop windows, so they scale with the
-  table and look the same on every desktop.
+* The messages and progressive windows are drawn by the game inside its own
+  window. They are not separate desktop windows, so they scale with the table and
+  look the same on every desktop. The dice window of the mockup became a page of
+  the statistics.
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
@@ -231,34 +232,8 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
   the colors of the roll history, or closes it. The newest is at the top left and
   the rest follow down each column, as in the console. The window can stay open
   during play.
-* *Shooter Hands* opens a window that shows how the hands went, from the same
-  120 rolls. ``Gui::handsOf`` splits them at each seven out.
-
-  - Each hand is a line, the newest on top, read from left to right. The one being
-    rolled is marked *Now*.
-  - The milestones are pucks: point established, point made and seven out. The
-    rolls between them are a bar with their number, as long as there were rolls.
-    Rolls of the come out that set no point are dots.
-  - All lines have the same scale, so their lengths compare. A crown marks the
-    longest hand shown.
-  - The tip gives the rolls that a puck, a bar or the dots stand for.
-  - The oldest hand has a + when it may have begun before those 120 rolls. Only 15
-    hands are shown.
-
-  It takes the place of the console's Deep Point History, which has the same
-  points, spans and results.
-* *Dice Stats* opens a window that compares the dice with fair ones.
-
-  - A column for each total is its share of the rolls. A gold line across it is
-    what fair dice give in the long run. Below are how often it was rolled and how
-    many rolls ago that was last.
-  - The hardways have the same as bars: how often each was made before the easy way
-    or a seven.
-  - One switch, or the a key, goes from this session to all time, which has this
-    session in it. The console's all-time numbers do not, until it is over. The
-    other, or the o key, leaves only the rolls with the point on in the columns.
-    The keys are for this window while it is in front.
-  - The tips give the exact numbers, and how many of the 36 ways make a total.
+* *Shooter Hands* and *Dice Statistics* open those pages of the statistics window,
+  see `The Statistics Window`_.
 
 The Menus of the Top Bar
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -298,7 +273,8 @@ opens that one.
 * *View* opens and closes the windows, shows only the user's bets or all, and
   turns the betting tips on and off.
 * *Stats* opens the statistics of the table or of the user's player, which have a
-  window of their own (see `The Statistics Window`_), and the dice window.
+  window of their own (see `The Statistics Window`_). Two items go right to the pages
+  about the dice and the shooters' hands.
 * *Help* opens the *Hot Keys* window with the keys below. It can stay open during
   play.
 
@@ -381,7 +357,7 @@ in the tips.
   sum of the bets on the page. *Somebody Else* has the players who are not at the table
   and the other tables. Those have only all time.
 * Along the top are the pages, and the switch between this session and all time. All time
-  has this session in it, as in the dice window. The console leaves it out.
+  has this session in it. The console leaves it out.
 * *Money* has the net, and a line of what was won or lost after every roll, with a mark
   for each seven-out. The others are gray lines, which can be hidden. Then the scale
   fits the one line. For all time there is a point for each session, the last 50. They end
@@ -394,10 +370,32 @@ in the tips.
   nor for another table, whose rules can be different.
 * *Numbers* has a square for each bet on each number, green or red, and brighter the more
   it won or cost.
-* For the table everything is seen from the house's side.
+* For the table the money is seen from the house's side.
+* *Dice* has a column for each total with its share of the rolls, or only of those with
+  the point on. A gold mark is for fair dice, here and on the next pages. Below are
+  how long each number has not come, now and at most, and how often the hardways were made.
+* *Hands* follows the come out rolls to what became of them: naturals, craps or a point, and
+  the points to those that were made and the seven outs. Below are the shooters' hands from
+  the last 120 rolls, which ``Gui::handsOf`` splits at each seven out.
+
+  - Each hand is a line, the newest on top, read from left to right. The one being
+    rolled is marked *Now*. The mouse wheel goes to the older ones.
+  - The milestones are pucks: point set, point made and seven out. The rolls between
+    them are a bar with their number, as long as there were rolls. Rolls of the come out
+    that set no point are dots.
+  - All lines have the same scale, so their lengths compare. A crown marks the longest.
+  - The oldest hand has a + when it may have begun before those 120 rolls.
+
+  It takes the place of the console's Deep Point History, which has the same
+  points, spans and results.
+* *Streaks* has the longest of one shooter, of bets won or lost in a row, and of the same
+  number in a row, and those that go on now. The gold mark is the longest to expect
+  from fair dice in as many rolls (``Gui::usualLongest``), as a long streak is
+  not strange after many rolls.
+* The dice belong to the table, so a player does not have those three pages.
 
 The pages are in one list in ``Gui::StatsScreen``, to which others will be added:
-dice and hands, streaks, repeats and sessions.
+repeats and sessions.
 
 ``Gui::StatsSource`` makes the numbers on the event thread, with each copy of the table,
 and only while the window is open. So they are as late as the table, and do not give a

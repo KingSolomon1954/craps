@@ -28,7 +28,7 @@ public:
     /// @name Modifiers
     /// @{
     void recall(const std::optional<DesktopPlace>& place) { place_ = place; }
-    void open(const StatsSubject& subject, sf::Vector2i game);  ///< And where the game's window is
+    void open(const StatsRequest& request, sf::Vector2i game);  ///< And where the game's window is
     void expire() { stale_ = true; }              ///< There is a new copy of the table
     void update(const ShownTable& table);         ///< Once in each frame
     /// @}

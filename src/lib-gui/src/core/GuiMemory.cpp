@@ -99,8 +99,6 @@ GuiMemory::load(const std::filesystem::path& stateDir)
         {
             memory.progressive  = readPlace(windows["progressive"]);
             memory.deepRolls    = readPlace(windows["deepRolls"]);
-            memory.shooterHands = readPlace(windows["shooterHands"]);
-            memory.diceStats    = readPlace(windows["diceStats"]);
             memory.hotKeys      = readPlace(windows["hotKeys"]);
             memory.statistics   = readDesktopPlace(windows["statistics"]);
         }
@@ -122,8 +120,6 @@ GuiMemory::save(const std::filesystem::path& stateDir) const
     YAML::Node windows(YAML::NodeType::Map);
     if (progressive)  windows["progressive"]  = writePlace(*progressive);
     if (deepRolls)    windows["deepRolls"]    = writePlace(*deepRolls);
-    if (shooterHands) windows["shooterHands"] = writePlace(*shooterHands);
-    if (diceStats)    windows["diceStats"]    = writePlace(*diceStats);
     if (hotKeys)      windows["hotKeys"]      = writePlace(*hotKeys);
     if (statistics)   windows["statistics"]   = writeDesktopPlace(*statistics);
 

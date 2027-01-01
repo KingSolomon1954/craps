@@ -260,6 +260,26 @@ Canvas::line(const std::vector<sf::Vector2f>& points, float width, sf::Color col
 //----------------------------------------------------------------
 
 void
+Canvas::band(sf::Vector2f left, float leftHigh, sf::Vector2f right, float rightHigh,
+             sf::Color color)
+{
+    constexpr int steps = 32;
+    sf::VertexArray strip(sf::PrimitiveType::TriangleStrip);
+    for (int i = 0; i <= steps; ++i)
+    {
+        const float part = static_cast<float>(i) / static_cast<float>(steps);
+        const float bend = part * part * (3.0f - 2.0f * part);
+        const float x    = left.x + (right.x - left.x) * part;
+        const float y    = left.y + (right.y - left.y) * bend;
+        strip.append({{x, y}, color});
+        strip.append({{x, y + leftHigh + (rightHigh - leftHigh) * bend}, color});
+    }
+    target_.draw(strip);
+}
+
+//----------------------------------------------------------------
+
+void
 Canvas::ring(sf::Vector2f center, float radius, const Gradient& color, float width)
 {
     frame(around(center, radius), color, width, radius);

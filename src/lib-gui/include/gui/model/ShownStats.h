@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gui/model/ShownDice.h>
 #include <controller/core/MoneyRecorder.h>
 #include <craps/EnumBetName.h>
 #include <craps/SessionHistory.h>
@@ -19,6 +20,9 @@ namespace Craps { class BetStats; struct TableRules; }  // fwd
 
 namespace Gui {
 
+/// What the statistics window can show. Those from Dice on are only for a table.
+enum class StatsPage { Money, Bets, Numbers, Dice, Hands, Streaks };
+
 /// Whose statistics to show
 struct StatsSubject
 {
@@ -28,6 +32,15 @@ struct StatsSubject
     std::string id{};             ///< Empty for the table in play
 
     bool operator==(const StatsSubject&) const = default;
+};
+
+/// What a menu asks for
+struct StatsRequest
+{
+    StatsSubject             subject;
+    std::optional<StatsPage> page{};  ///< Or stay where it is
+
+    bool operator==(const StatsRequest&) const = default;
 };
 
 /// What became of the bets of one kind, or of one kind on one number
@@ -92,6 +105,8 @@ struct ShownStats
     BetResults   allTime;             ///< This session too
     MoneyStory   sessionMoney{};
     MoneyStory   allTimeMoney{};
+    std::optional<ShownDice> sessionDice{};   ///< Only of a table
+    std::optional<ShownDice> allTimeDice{};
 };
 
 /// The kinds of bets that have a number, in the order of BetResults::numbers

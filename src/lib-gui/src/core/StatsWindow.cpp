@@ -34,9 +34,10 @@ StatsWindow::StatsWindow(const Fonts& fonts, const TableStyle& style)
 //----------------------------------------------------------------
 
 void
-StatsWindow::open(const StatsSubject& subject, sf::Vector2i game)
+StatsWindow::open(const StatsRequest& request, sf::Vector2i game)
 {
-    screen_.show(subject);
+    screen_.show(request.subject);
+    if (request.page) screen_.show(*request.page);
     stale_ = true;
     if (window_.isOpen())
     {
@@ -113,6 +114,10 @@ StatsWindow::handle(const sf::Event& event, const ShownTable& table)
     else if (const auto* moved = event.getIf<sf::Event::MouseMoved>())
     {
         screen_.moveMouse(point(moved->position));
+    }
+    else if (const auto* wheel = event.getIf<sf::Event::MouseWheelScrolled>())
+    {
+        if (wheel->wheel == sf::Mouse::Wheel::Vertical) screen_.wheel(wheel->delta);
     }
     else if (event.is<sf::Event::MouseLeft>()) screen_.moveMouse(std::nullopt);
     else if (const auto* click = event.getIf<sf::Event::MouseButtonPressed>();

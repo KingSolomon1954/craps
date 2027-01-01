@@ -24,13 +24,17 @@ add_library(gui STATIC
     src/model/Hands.cpp
     src/model/Offers.cpp
     src/model/Roster.cpp
+    src/model/ShownDice.cpp
     src/model/ShownStats.cpp
     src/model/ShownTable.cpp
     src/stats/BetsPage.cpp
+    src/stats/DicePage.cpp
+    src/stats/HandsPage.cpp
     src/stats/MoneyPage.cpp
     src/stats/NumbersPage.cpp
     src/stats/StatsParts.cpp
     src/stats/StatsScreen.cpp
+    src/stats/StreaksPage.cpp
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
@@ -44,7 +48,6 @@ add_library(gui STATIC
     src/table/BuddyPages.cpp
     src/table/ChipStrip.cpp
     src/table/DeepRolls.cpp
-    src/table/DiceStats.cpp
     src/table/FlagItems.cpp
     src/table/FormatItems.cpp
     src/table/HotKeys.cpp
@@ -62,7 +65,6 @@ add_library(gui STATIC
     src/table/RollMenu.cpp
     src/table/SeatMenu.cpp
     src/table/Seats.cpp
-    src/table/ShooterHands.cpp
     src/table/TableLayout.cpp
     src/table/TablePages.cpp
     src/table/TableScreen.cpp

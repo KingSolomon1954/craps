@@ -11,6 +11,7 @@
 #include <gui/stats/StatsParts.h>
 #include <gui/stats/StatsScreen.h>
 #include <gui/table/BetMaker.h>
+#include <gui/table/RollHistory.h>
 #include <gui/table/Seats.h>
 #include <craps/BetStats.h>
 #include <craps/TableRules.h>
@@ -20,6 +21,7 @@ using Gui::BetResult;
 using Gui::BetResults;
 using Gui::ShownTable;
 using Gui::StatsScreen;
+using Gui::StatsRequest;
 using Gui::StatsSubject;
 using Kind  = StatsSubject::Kind;
 using Lines = std::vector<std::string>;
@@ -199,7 +201,7 @@ TEST_CASE("StatsScreen:the names and the pages")
     screen.step(table, -1);
     CHECK(screen.subject() == StatsSubject{Kind::Player, "B-2"});
 
-    screen.press(table, StatsScreen::tabArea(StatsScreen::Page::Numbers).getCenter());
+    screen.press(table, screen.tabArea(StatsScreen::Page::Numbers).getCenter());
     CHECK(screen.page() == StatsScreen::Page::Numbers);
     screen.turn(1);
     CHECK(screen.page() == StatsScreen::Page::Money);
@@ -212,6 +214,24 @@ TEST_CASE("StatsScreen:the names and the pages")
     CHECK(screen.key(table, 'a'));
     CHECK_FALSE(screen.allTime());
     CHECK_FALSE(screen.key(table, Gui::MenuItem::escape));  // Closes the window
+
+    CHECK(screen.pages().size() == 3);                      // A player has no dice
+    screen.show(StatsSubject{});
+    CHECK(screen.pages().size() == 6);
+    screen.turn(1);
+    REQUIRE(screen.page() == StatsScreen::Page::Dice);
+    (void) screen.key(table, 'o');
+    CHECK(screen.pointOn());
+    CHECK_FALSE(screen.others());                           // As it was
+    screen.step(table, 1);
+    CHECK(screen.page() == StatsScreen::Page::Money);
+    screen.step(table, -1);
+    CHECK(screen.page() == StatsScreen::Page::Dice);        // Back where it was
+    screen.wheel(-1.0f);
+    CHECK(screen.firstHand() == 0);
+    screen.turn(1);
+    screen.wheel(-1.0f);
+    CHECK(screen.firstHand() == 1);
 }
 
 //----------------------------------------------------------------
@@ -258,13 +278,18 @@ TEST_CASE("BetMaker:the menus ask for the statistics")
     };
     CHECK_FALSE(maker.takeStatistics());
     keys("st");
-    CHECK(maker.takeStatistics() == StatsSubject{});
+    CHECK(maker.takeStatistics() == StatsRequest{});
     CHECK_FALSE(maker.takeStatistics());                    // Once
     keys("sp");
-    CHECK(maker.takeStatistics() == StatsSubject{Kind::Player, "P-1"});
+    CHECK(maker.takeStatistics() == StatsRequest{{Kind::Player, "P-1"}});
     maker.pressRight(table, Gui::seatArea(3).getCenter());
     keys("t");
-    CHECK(maker.takeStatistics() == StatsSubject{Kind::Player, "B-1"});
+    CHECK(maker.takeStatistics() == StatsRequest{{Kind::Player, "B-1"}});
+    keys("sd");
+    CHECK(maker.takeStatistics() == StatsRequest{{}, Gui::StatsPage::Dice});
+    maker.pressRight(table, Gui::rollHistoryArea().getCenter());
+    keys("h");
+    CHECK(maker.takeStatistics() == StatsRequest{{}, Gui::StatsPage::Hands});
     CHECK_FALSE(maker.menuOpen());
 }
 

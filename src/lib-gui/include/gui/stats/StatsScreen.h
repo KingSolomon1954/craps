@@ -22,7 +22,7 @@ namespace Gui {
 class StatsScreen
 {
 public:
-    enum class Page { Money, Bets, Numbers };
+    using Page = StatsPage;
 
     /// One of the names at the left
     struct Entry
@@ -37,9 +37,11 @@ public:
     /// @name Modifiers
     /// @{
     void show(const StatsSubject& subject);
+    void show(Page page) { page_ = page; }
     void moveMouse(std::optional<sf::Vector2f> point) { mouse_ = point; }
     void press(const ShownTable& table, sf::Vector2f point);
     bool key(const ShownTable& table, char key);      ///< False when Escape has nothing to close
+    void wheel(float clicks);                         ///< Up when above 0
     void turn(int pages);                             ///< To another tab, round and round
     void step(const ShownTable& table, int entries);  ///< To another name, the same way
     /// @}
@@ -47,14 +49,17 @@ public:
     /// @name Observers
     /// @{
     const StatsSubject& subject() const { return subject_; }
-    Page page()    const { return page_; }
+    std::vector<Page> pages() const;                  ///< For the subject
+    Page page() const;                                ///< The one that shows
     bool allTime() const { return allTime_; }
     bool others()  const { return others_; }
+    bool pointOn() const { return pointOn_; }
+    std::size_t firstHand() const { return firstHand_; }
     bool picking() const { return picking_; }
     std::vector<Entry> entries(const ShownTable& table) const;
     Menu menu(const ShownTable& table) const;         ///< Of those who are not at the table
     void draw(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
-    static sf::FloatRect tabArea(Page page);
+    sf::FloatRect        tabArea(Page page) const;    ///< Of pages()
     static sf::FloatRect switchArea(bool allTime);
     sf::FloatRect        pickArea(const ShownTable& table) const;
     /// @}
@@ -64,6 +69,8 @@ private:
     Page         page_    = Page::Money;
     bool         allTime_ = false;
     bool         others_  = true;   ///< On the Money page too
+    bool         pointOn_ = false;  ///< On the Dice page, only such rolls
+    std::size_t  firstHand_ = 0;    ///< On the Hands page, the one on top
     bool         picking_ = false;  ///< The menu is open
     std::optional<sf::Vector2f> mouse_;
 
@@ -75,7 +82,12 @@ private:
     void pick(const ShownTable& table, char key);
     void drawEntries(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
     void drawTabs(Canvas& canvas, const TableStyle& style) const;
+    void flip();                    ///< What the o key does on this page
     void drawPage(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
+    void drawMoney(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
+    void drawDice(Canvas& canvas, const TableStyle& style, const ShownTable& table) const;
+    void drawAbout(Canvas& canvas, const TableStyle& style, const std::string& words) const;
+    std::optional<sf::Vector2f> mouse() const { return picking_ ? std::nullopt : mouse_; }
 };
 
 /*-----------------------------------------------------------*//**
@@ -87,6 +99,8 @@ private:
 
 @li The names are the table, the players at it in the order of the seats, and the
     last one that was picked from those who are not there.
+@li The dice are the table's, so their pages are not there for a player. The one that was
+    open comes back with the table.
 @li The page and the switch between this session and all time stay when another
     name is chosen.
 @li It draws from ShownTable, whose stats are those of the subject once the next

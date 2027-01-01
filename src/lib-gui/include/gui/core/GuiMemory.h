@@ -26,8 +26,6 @@ struct GuiMemory
     bool                       betTips = true;
     std::optional<WindowPlace> progressive;   ///< Nothing when it was never kept
     std::optional<WindowPlace> deepRolls;     ///< The same
-    std::optional<WindowPlace> shooterHands;
-    std::optional<WindowPlace> diceStats;
     std::optional<WindowPlace> hotKeys;
     std::optional<DesktopPlace> statistics{};
 
@@ -47,8 +45,6 @@ settings:
 windows:
   progressive:  { x: 236, y: 100, scale: 1 }
   deepRolls:    { x: 588, y: 120, scale: 1 }
-  shooterHands: { x: 380, y: 120, scale: 1 }
-  diceStats:    { x: 380, y: 110, scale: 1 }
   hotKeys:      { x: 580, y: 300, scale: 1 }
   statistics:   { x: 1400, y: 90, width: 1280, height: 720 }   # Pixels
 @endcode

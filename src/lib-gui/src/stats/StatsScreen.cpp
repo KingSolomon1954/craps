@@ -6,9 +6,12 @@
 
 #include <gui/stats/StatsScreen.h>
 #include <gui/stats/BetsPage.h>
+#include <gui/stats/DicePage.h>
+#include <gui/stats/HandsPage.h>
 #include <gui/stats/MoneyPage.h>
 #include <gui/stats/NumbersPage.h>
 #include <gui/stats/StatsParts.h>
+#include <gui/stats/StreaksPage.h>
 #include <gui/table/BetTip.h>
 #include <gui/table/PlayerItems.h>
 #include <gui/table/TableLayout.h>
@@ -24,7 +27,7 @@ using Kind = StatsSubject::Kind;
 namespace {
 
 struct Tab { StatsScreen::Page page; const char* words; const char* about; };
-constexpr std::array<Tab, 3> tabs
+constexpr std::array<Tab, 6> tabs
 {{
     { StatsScreen::Page::Money,   "Money",
       "Point at the chart for any roll or session. Bets still on the table do not count as "
@@ -33,7 +36,13 @@ constexpr std::array<Tab, 3> tabs
       "The expected net is the average for fair dice and the money bet. The distance from it "
       "is mostly luck. Progressive bets have no mark." },
     { StatsScreen::Page::Numbers, "Numbers",
-      "Point at a square for its bets won and lost, and the money." }
+      "Point at a square for its bets won and lost, and the money." },
+    { StatsScreen::Page::Dice,    "Dice",    "" },       // An example with real numbers
+    { StatsScreen::Page::Hands,   "Hands",
+      "Point at a name in the picture or a part of a hand for more about it." },
+    { StatsScreen::Page::Streaks, "Streaks",
+      "Pale bar: the longest so far. Bright bar: now. Gold mark: the longest to expect from "
+      "fair dice in as many rolls." }
 }};
 
 constexpr float railWide  = 312.0f;
@@ -43,7 +52,7 @@ constexpr float entryStep = 74.0f;
 constexpr float gap       = 20.0f;     ///< Below the table
 constexpr float tabTop    = 24.0f;
 constexpr float tabHigh   = 50.0f;
-constexpr float tabWide   = 170.0f;
+constexpr float tabWide   = 136.0f;
 
 constexpr sf::Color background{13, 24, 66};
 constexpr sf::Color rail{9, 16, 48};
@@ -94,9 +103,11 @@ nameOf(const ShownTable& table, const std::string& id)
 //----------------------------------------------------------------
 
 sf::FloatRect
-StatsScreen::tabArea(Page page)
+StatsScreen::tabArea(Page page) const
 {
-    return {{StatsParts::body.position.x + (tabWide + 10.0f) * static_cast<float>(page), tabTop},
+    const std::vector<Page> all = pages();
+    const auto which = std::ranges::find(all, page) - all.begin();
+    return {{StatsParts::body.position.x + (tabWide + 8.0f) * static_cast<float>(which), tabTop},
             {tabWide, tabHigh}};
 }
 
@@ -105,7 +116,7 @@ StatsScreen::tabArea(Page page)
 sf::FloatRect
 StatsScreen::switchArea(bool allTime)
 {
-    return {{1500.0f + (allTime ? 200.0f : 0.0f), tabTop}, {190.0f, tabHigh}};
+    return {{1514.0f + (allTime ? 192.0f : 0.0f), tabTop}, {184.0f, tabHigh}};
 }
 
 //----------------------------------------------------------------
@@ -177,10 +188,52 @@ StatsScreen::show(const StatsSubject& subject)
 
 //----------------------------------------------------------------
 
-void
-StatsScreen::turn(int pages)
+std::vector<StatsPage>
+StatsScreen::pages() const
 {
-    page_ = tabs[wrap(static_cast<std::size_t>(page_), pages, tabs.size())].page;
+    std::vector<Page> all;
+    for (const Tab& tab : tabs)
+    {
+        if (tab.page < Page::Dice || subject_.kind == Kind::Table) all.push_back(tab.page);
+    }
+    return all;
+}
+
+//----------------------------------------------------------------
+
+StatsPage
+StatsScreen::page() const
+{
+    return std::ranges::contains(pages(), page_) ? page_ : Page::Money;
+}
+
+//----------------------------------------------------------------
+
+void
+StatsScreen::turn(int by)
+{
+    const std::vector<Page> all = pages();
+    const auto at = std::ranges::find(all, page());
+    page_ = all[wrap(static_cast<std::size_t>(at - all.begin()), by, all.size())];
+}
+
+//----------------------------------------------------------------
+
+void
+StatsScreen::wheel(float clicks)
+{
+    if (page() != Page::Hands || clicks == 0.0f) return;
+    if (clicks < 0.0f) ++firstHand_;
+    else if (firstHand_ > 0) --firstHand_;
+}
+
+//----------------------------------------------------------------
+
+void
+StatsScreen::flip()
+{
+    if (page() == Page::Money) others_  = !others_;
+    if (page() == Page::Dice)  pointOn_ = !pointOn_;
 }
 
 //----------------------------------------------------------------
@@ -219,18 +272,20 @@ StatsScreen::press(const ShownTable& table, sf::Vector2f point)
         else if (!now.area(menuCorner(table)).contains(point)) picking_ = false;
         return;
     }
-    for (const Tab& tab : tabs)
+    for (Page page : pages())
     {
-        if (tabArea(tab.page).contains(point)) page_ = tab.page;
+        if (!tabArea(page).contains(point)) continue;
+        page_ = page;
+        return;
     }
     for (bool all : {false, true})
     {
         if (switchArea(all).contains(point)) allTime_ = all;
     }
-    if (page_ == Page::Money && !allTime_ && MoneyPage::othersArea.contains(point))
-    {
-        others_ = !others_;
-    }
+    const bool others = page() == Page::Money && !allTime_ &&
+                        MoneyPage::othersArea.contains(point);
+    const bool rolls  = page() == Page::Dice && DicePage::pointOnArea.contains(point);
+    if (others || rolls) flip();
     if (pickArea(table).contains(point))
     {
         picking_ = true;
@@ -253,7 +308,7 @@ StatsScreen::key(const ShownTable& table, char key)
         return true;
     }
     if (key == 'a') allTime_ = !allTime_;
-    if (key == 'o') others_  = !others_;
+    if (key == 'o') flip();
     return key != MenuItem::escape;
 }
 
@@ -325,10 +380,11 @@ StatsScreen::drawEntries(Canvas& canvas, const TableStyle& style,
 void
 StatsScreen::drawTabs(Canvas& canvas, const TableStyle& style) const
 {
-    for (const Tab& tab : tabs)
+    for (Page one : pages())
     {
-        const sf::FloatRect area = tabArea(tab.page);
-        drawButton(canvas, style, area, tab.words, tab.page == page_, over(area));
+        const sf::FloatRect area = tabArea(one);
+        drawButton(canvas, style, area, tabs[static_cast<std::size_t>(one)].words,
+                   one == page(), over(area));
     }
     for (bool all : {false, true})
     {
@@ -350,41 +406,101 @@ StatsScreen::drawPage(Canvas& canvas, const TableStyle& style, const ShownTable&
         StatsParts::drawNothing(canvas, style, stats.error);
         return;
     }
+    if (!allTime_ && !stats.played)
+    {
+        StatsParts::drawNothing(canvas, style,
+                                "Not in this session. All Time has the earlier ones.");
+    }
+    else if (page() >= Page::Dice) drawDice(canvas, style, table);
+    else drawMoney(canvas, style, table);
+}
+
+//----------------------------------------------------------------
+
+void
+StatsScreen::drawAbout(Canvas& canvas, const TableStyle& style, const std::string& words) const
+{
+    canvas.text(words, {StatsParts::body.position.x + 4.0f, 1060.0f},
+                {Face::Text, 19.0f, style.off, Align::Left});
+}
+
+//----------------------------------------------------------------
+
+/// The pages about the bets
+void
+StatsScreen::drawMoney(Canvas& canvas, const TableStyle& style, const ShownTable& table) const
+{
+    const ShownStats& stats   = *table.stats;
     const BetResults& results = allTime_ ? stats.allTime : stats.session;
     if (results.bets.empty())
     {
         StatsParts::drawNothing(canvas, style,
-            allTime_      ? "No bets were ever decided here." :
-            !stats.played ? "Not in this session. All Time has the earlier ones." :
-                            "No bets have been decided yet in this session.");
+            allTime_ ? "No bets were ever decided here." :
+                       "No bets have been decided yet in this session.");
         return;
     }
 
     const bool house = subject_.kind == Kind::Table;
-    const auto mouse = picking_ ? std::nullopt : mouse_;
     std::vector<std::string> tip;
-    switch (page_)
+    if (page() == Page::Bets)
     {
-        case Page::Money:
-        {
-            const MoneyStory& story = allTime_ ? stats.allTimeMoney : stats.sessionMoney;
-            MoneyPage::draw(canvas, style, table, story, results, house, others_, mouse);
-            if (mouse) tip = MoneyPage::tipAt(story, *mouse);
-            break;
-        }
-        case Page::Bets:
-            BetsPage::draw(canvas, style, results, house, mouse);
-            if (mouse) tip = BetsPage::tipAt(results, *mouse);
-            break;
-        case Page::Numbers:
-            NumbersPage::draw(canvas, style, results, house, mouse);
-            if (mouse) tip = NumbersPage::tipAt(results, *mouse);
-            break;
+        BetsPage::draw(canvas, style, results, house, mouse());
+        if (mouse()) tip = BetsPage::tipAt(results, *mouse());
     }
-    canvas.text(tabs[static_cast<std::size_t>(page_)].about,
-                {StatsParts::body.position.x + 4.0f, 1060.0f},
-                {Face::Text, 19.0f, style.off, Align::Left});
-    if (!tip.empty()) drawWordsTip(canvas, style, tip, *mouse);
+    else if (page() == Page::Numbers)
+    {
+        NumbersPage::draw(canvas, style, results, house, mouse());
+        if (mouse()) tip = NumbersPage::tipAt(results, *mouse());
+    }
+    else
+    {
+        const MoneyStory& story = allTime_ ? stats.allTimeMoney : stats.sessionMoney;
+        MoneyPage::draw(canvas, style, table, story, results, house, others_, mouse());
+        if (mouse()) tip = MoneyPage::tipAt(story, *mouse());
+    }
+    drawAbout(canvas, style, tabs[static_cast<std::size_t>(page())].about);
+    if (!tip.empty()) drawWordsTip(canvas, style, tip, *mouse());
+}
+
+//----------------------------------------------------------------
+
+/// The pages about the dice
+void
+StatsScreen::drawDice(Canvas& canvas, const TableStyle& style, const ShownTable& table) const
+{
+    const auto& dice = allTime_ ? table.stats->allTimeDice : table.stats->sessionDice;
+    if (!dice || dice->rolls == 0)
+    {
+        StatsParts::drawNothing(canvas, style,
+            allTime_ ? "The dice were never rolled here." :
+                       "The dice have not been rolled yet in this session.");
+        return;
+    }
+
+    std::string about = tabs[static_cast<std::size_t>(page())].about;
+    std::vector<std::string> tip;
+    std::optional<HandPart>  part;
+    if (page() == Page::Dice)
+    {
+        DicePage::draw(canvas, style, *dice, pointOn_, mouse());
+        if (mouse()) tip = DicePage::tipAt(*dice, pointOn_, *mouse());
+        about = DicePage::example(*dice);
+    }
+    else if (page() == Page::Hands)
+    {
+        const bool inPlay = subject_.id.empty();
+        HandsPage::draw(canvas, style, table, *dice, inPlay, firstHand_);
+        if (mouse())           tip  = HandsPage::tipAt(*dice, *mouse());
+        if (mouse() && inPlay) part = HandsPage::partAt(table, firstHand_, *mouse());
+    }
+    else
+    {
+        StreaksPage::draw(canvas, style, *dice, mouse());
+        if (mouse()) tip = StreaksPage::tipAt(*dice, *mouse());
+    }
+    drawAbout(canvas, style, about);
+    if (part) drawHandTip(canvas, style, *part, *mouse());
+    else if (!tip.empty()) drawWordsTip(canvas, style, tip, *mouse());
 }
 
 //----------------------------------------------------------------

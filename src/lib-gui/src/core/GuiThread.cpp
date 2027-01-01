@@ -222,9 +222,9 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
             backdrop.expire();
             statsWindow.expire();
         }
-        if (const auto subject = betMaker.takeStatistics())
+        if (const auto request = betMaker.takeStatistics())
         {
-            statsWindow.open(*subject, window.getPosition());
+            statsWindow.open(*request, window.getPosition());
         }
         statsWindow.update(shown);
         if (statsWindow.subject() != asked)

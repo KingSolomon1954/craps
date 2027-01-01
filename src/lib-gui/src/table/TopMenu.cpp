@@ -53,12 +53,12 @@ constexpr char undoKey      = 'u';
 // View
 constexpr char progressiveKey = 'p';
 constexpr char deepKey        = 'd';
-constexpr char handsKey       = 'h';
 constexpr char onlyKey        = 'o';
 constexpr char allKey         = 'a';
 constexpr char tipsKey        = 't';
 // Stats
 constexpr char diceKey        = 'd';
+constexpr char handsKey       = 'h';
 constexpr char tableStatsKey  = 't';
 constexpr char playerStatsKey = 'p';
 // Help
@@ -386,7 +386,6 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             {
                 { progressiveKey, "Progressive Bets",  "", marks.progressive },
                 { deepKey,        "Deep Roll History", "", marks.deepRolls },
-                { handsKey,       "Shooter Hands",     "", marks.shooterHands },
                 { onlyKey,        "Show My Bets Only", "", onlyMine },
                 { allKey,         "Show All Bets",     "", !table.focus },
                 { tipsKey,        "Toggle Bet Tips On/Off", "", marks.betTips }
@@ -398,7 +397,8 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             {
                 { tableStatsKey,  "Table Statistics" },
                 { playerStatsKey, "Player Statistics" },
-                { diceKey,        "Dice Stats", "", marks.diceStats }
+                { diceKey,        "Dice Statistics" },
+                { handsKey,       "Shooter Hands" }
             };
             break;
         case Name::Help:
@@ -668,7 +668,8 @@ TopMenu::chooseMain(char key)
         case Name::Betting: return {.action = {.what = What::Undo}};
         case Name::Stats:
             return {.does = key == tableStatsKey  ? Does::TableStatistics  :
-                            key == playerStatsKey ? Does::PlayerStatistics : Does::DiceStats};
+                            key == playerStatsKey ? Does::PlayerStatistics :
+                            key == handsKey       ? Does::ShooterHands : Does::DiceStats};
         case Name::Help:    return {.does = Does::HotKeys};
         case Name::View:    break;
     }
@@ -676,7 +677,6 @@ TopMenu::chooseMain(char key)
     {
         case progressiveKey: return {.does = Does::Progressive};
         case deepKey:        return {.does = Does::DeepRolls};
-        case handsKey:       return {.does = Does::ShooterHands};
         case onlyKey:        return {.does = Does::OnlyMyBets};
         case allKey:         return {.does = Does::AllBets};
         case tipsKey:        return {.does = Does::BetTips};

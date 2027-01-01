@@ -15,7 +15,6 @@
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
-#include <gui/table/DiceStats.h>
 #include <gui/table/HotKeys.h>
 #include <gui/table/RollMenu.h>
 #include <gui/table/SeatMenu.h>
@@ -55,7 +54,7 @@ public:
     void tableChanged(const ShownTable& before, const ShownTable& now);
     void ordered(const TableAction& action);
     bool applyFocus(ShownTable& table) const;   ///< True when it changes what shows
-    std::optional<StatsSubject> takeStatistics();   ///< Whose to show, once
+    std::optional<StatsRequest> takeStatistics();   ///< What to show, once
     /// @}
 
     /// @name Observers
@@ -71,10 +70,7 @@ public:
     }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
-    const FloatingWindow& shooterHandsWindow() const { return windows_.at(shooterHands); }
-    const FloatingWindow& diceStatsWindow()    const { return windows_.at(diceStats); }
     const FloatingWindow& hotKeysWindow()      const { return windows_.at(hotKeys); }
-    DiceStats::View diceView() const { return diceView_; }
     GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
@@ -88,9 +84,7 @@ public:
 private:
     static constexpr std::size_t progressive  = 0; ///< In windows_
     static constexpr std::size_t deepRolls    = 1;
-    static constexpr std::size_t shooterHands = 2;
-    static constexpr std::size_t diceStats    = 3;
-    static constexpr std::size_t hotKeys      = 4;
+    static constexpr std::size_t hotKeys      = 2;
 
     TableStyle  style_;
     TableLayout layout_;
@@ -112,8 +106,7 @@ private:
 
     std::string           focus_;         ///< The player whose bets show alone, or empty
     std::vector<BetPlace> fresh_;         ///< Bets of the user since then, until a roll
-    DiceStats::View diceView_;            ///< What that window is about
-    std::optional<StatsSubject> statistics_;  ///< Asked for, and not taken yet
+    std::optional<StatsRequest> statistics_;  ///< Asked for, and not taken yet
 
     bool flashing() const;
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }
@@ -123,7 +116,6 @@ private:
     std::vector<RollMenu::Window> openRollWindows() const;
     void drawWindowTips(Canvas& canvas, const ShownTable& table, sf::Vector2f mouse) const;
     void drawProgressive(Canvas& canvas, const ShownTable& table) const;
-    void drawDiceStats(Canvas& canvas, const ShownTable& table) const;
     TableAction click(const ShownTable& table, sf::Vector2f point);
     TableAction bet(const ShownTable& table, const ShownOffer& offer);
     TableAction betByKey(const ShownTable& table, BetName name);
@@ -176,8 +168,7 @@ private:
 @li The button in that window, and the t key, change to the page of the payouts
     and back. It takes no bets. Escape goes back too, and then closes.
 @li The right button on the roll history opens its menu, which opens and closes the
-    windows of the last 120 rolls, of the shooters' hands and of the dice. The a
-    and o keys change what the last one is about, while it is in front. Where windows overlap, the one clicked last is
+    window of the last 120 rolls. Where windows overlap, the one clicked last is
     in front, and Escape closes that one.
 @li The right button on a seat opens its menu, which can show the player's bets alone.
     The label that says so brings back the others, and so does Escape when no
