@@ -19,6 +19,7 @@
 #include <gui/help/HelpPage.h>
 #include <gui/table/HotKeys.h>
 #include <gui/animation/DiceShow.h>
+#include <gui/animation/PlayerHands.h>
 #include <gui/table/RollMenu.h>
 #include <gui/table/SeatMenu.h>
 #include <gui/table/TableLayout.h>
@@ -107,6 +108,8 @@ private:
     TopMenu     topMenu_;
     WindowStack windows_;
     DiceShow    dice_;
+    PlayerHands hands_;
+    std::string userId_;                 ///< Of the table seen last
     RollCountdown countdown_;            ///< Until a buddy rolls
     bool        paused_ = false;         ///< By the user. An open menu is not that.
     std::optional<sf::Clock> rolled_;    ///< Asked for a roll that is not there yet

@@ -11,6 +11,10 @@ add_library(gui STATIC
     src/animation/DiceScene.cpp
     src/animation/DiceShow.cpp
     src/animation/DiceThrow.cpp
+    src/animation/HandDrawing.cpp
+    src/animation/HandMotion.cpp
+    src/animation/PlayerHands.cpp
+    src/animation/ThrowView.cpp
     src/animation/Turn.cpp
     src/core/Browser.cpp
     src/core/DesktopWindow.cpp
@@ -65,6 +69,7 @@ add_library(gui STATIC
     src/table/DeepRolls.cpp
     src/table/FlagItems.cpp
     src/table/FormatItems.cpp
+    src/table/HandItems.cpp
     src/table/HotKeys.cpp
     src/table/HousePanel.cpp
     src/table/PlayerItems.cpp

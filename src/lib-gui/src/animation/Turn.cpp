@@ -34,7 +34,7 @@ Gui::operator*(const Turn& a, const Turn& b)
 sf::Vector3f
 Turn::operator()(sf::Vector3f point) const
 {
-    const Turn p = *this * Turn{0.0f, point.x, point.y, point.z} * Turn{w, -x, -y, -z};
+    const Turn p = *this * Turn{0.0f, point.x, point.y, point.z} * back();
     return {p.x, p.y, p.z};
 }
 

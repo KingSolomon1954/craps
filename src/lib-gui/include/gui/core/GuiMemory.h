@@ -7,6 +7,7 @@
 #pragma once
 
 #include <gui/animation/DiceShow.h>
+#include <gui/animation/PlayerHands.h>
 #include <gui/windows/FloatingWindow.h>
 #include <filesystem>
 #include <optional>
@@ -32,6 +33,7 @@ struct GuiMemory
     std::optional<WindowPlace> dice{};
     std::optional<DesktopPlace> statistics{};
     std::optional<DesktopPlace> help{};
+    PlayerHands::Looks hands{};               ///< How each player throws the dice
 
     static GuiMemory load(const std::filesystem::path& stateDir);
     void save(const std::filesystem::path& stateDir) const;  // throws std::runtime_error
@@ -54,6 +56,8 @@ windows:
   dice:         { x: 450, y: 180, scale: 1 }
   statistics:   { x: 1400, y: 90, width: 1280, height: 720 }   # Pixels
   help:         { x: 1400, y: 90, width: 1280, height: 720 }
+hands:               # By the player's id
+  e7fcde92-7a5a-4e8e-a565-5a42bcb40c14: { style: Wall Smacker, skin: Medium }
 @endcode
 
 It is in the user's state directory. It is apart from state.yaml, which the

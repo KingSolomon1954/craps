@@ -27,15 +27,26 @@ Dice
   animation speed, because reading the dice takes as long after a fast throw. The table can be
   used in the meantime. It shows the end of the table with its rubber wall
   (``Gui::DiceScene``). The user can move it, and it opens in the same place next time.
-* The dice come from the side where the shooter sits. Each seat has a style of its own:
-  wall smacker, fist shaker, hand spread, two finger, lob and backhand. A style sets the
-  height, the bounces and the spin. Later the style will belong to the player, and hands
-  will get the dice ready and throw them.
+* The shooter's hand gets the dice ready, throws them and goes away. It comes from the side
+  where the shooter sits, and its sleeve has the color of the seat.
+* There are six styles: wall smacker, fist shaker, hand spread, two finger, high lob and
+  backhand. A style sets how the hand moves, and the height, the bounces and the spin of the
+  dice.
+* The style and the skin tone belong to the player, not to the seat
+  (``Gui::PlayerHands``). The players that come with the game have a style that suits them.
+  Any other gets the one that the fewest at the table have. They stay the same from then on,
+  and are kept in ``gui-state.yaml``. The user can choose with *Your Throwing Hand* in the
+  *Game* menu.
+* ``Gui::HandMotion`` has a handful of poses for each style and moves the joints smoothly
+  between them. ``Gui::HandDrawing`` draws the hand from round shaded parts. There are no
+  pictures of hands, so they need no license.
 * While the dice are in the air, any click or key only makes them land. A bet would be
   about a table that is no longer so. Unlike the console, the user need not wait.
 * The console's animation speed setting applies to the GUI as well, and is in the *Game*
   menu. A throw takes about a second and a half at Slow, half of that at Normal, which is about
-  the pace of a real table, and less than half a second at Fast. With Off there is no window, and the results appear at once.
+  the pace of a real table, and less than half a second at Fast. Before that the hand takes
+  about 0.9, 0.6 and 0.4 seconds, and the fist shaker twice as long. With Off there is no
+  window, and the results appear at once.
 
 After a Roll
 ^^^^^^^^^^^^

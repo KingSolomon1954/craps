@@ -12,6 +12,7 @@
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
 #include <gui/table/BuddyPages.h>
+#include <gui/table/HandItems.h>
 #include <gui/table/PlayerPages.h>
 #include <gui/table/QuickBetEditor.h>
 #include <gui/table/TablePages.h>
@@ -44,6 +45,7 @@ public:
         bool betTips      = false;
         bool paused       = false;   ///< The user paused the buddies
         float diceStay    = 0.0f;    ///< In seconds
+        HandLook hand{};             ///< The user's
     };
 
     /// What choosing an item came to
@@ -53,6 +55,7 @@ public:
         std::string whyNot{};        ///< The item is grey, and the menu stays
         Does        does = Does::Nothing;
         std::optional<float> diceStay{};   ///< Chosen, in seconds
+        HandChange  hand{};          ///< Chosen for the user
     };
 
     /// @name Modifiers
@@ -90,7 +93,7 @@ public:
 private:
     enum class Page
     {
-        Main, Formats, Animation, DiceStay, Flags, QuickBets, AutoOdds, AutoOddsBet,
+        Main, Formats, Animation, DiceStay, Hand, Flags, QuickBets, AutoOdds, AutoOddsBet,
         AutoOddsAmount, AskClear, EditQuickBets, TakeDown, AskTakeDownAll, Players, Buddies, Tables, AskQuit
     };
     struct Place

@@ -78,6 +78,41 @@ writeDesktopPlace(const DesktopPlace& place)
     return node;
 }
 
+//----------------------------------------------------------------
+//
+// A player whose hand makes no sense gets a new one.
+//
+PlayerHands::Looks
+readHands(const YAML::Node& node)
+{
+    PlayerHands::Looks hands;
+    if (!node || !node.IsMap()) return hands;
+    for (const auto& entry : node)
+    {
+        if (!entry.first.IsScalar() || !entry.second.IsMap()) continue;
+        const auto style = styleCalled(entry.second["style"].as<std::string>(""));
+        const auto skin  = skinCalled(entry.second["skin"].as<std::string>(""));
+        if (style && skin) hands[entry.first.Scalar()] = {*style, *skin};
+    }
+    return hands;
+}
+
+//----------------------------------------------------------------
+
+YAML::Node
+writeHands(const PlayerHands::Looks& hands)
+{
+    YAML::Node node(YAML::NodeType::Map);
+    for (const auto& [player, look] : hands)
+    {
+        YAML::Node entry;
+        entry["style"] = wordsFor(look.style);
+        entry["skin"]  = wordsFor(look.skin);
+        node[player]   = entry;
+    }
+    return node;
+}
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -96,6 +131,7 @@ GuiMemory::load(const std::filesystem::path& stateDir)
         memory.betTips = file.getSection("settings")["betTips"].as<bool>(true);
         const float stay = file.getSection("settings")["diceStay"].as<float>(DiceShow::usualStay);
         if (std::isfinite(stay)) memory.diceStay = stay;
+        memory.hands = readHands(file.getSection("hands"));
         const YAML::Node windows = file.getSection("windows");
         if (windows && windows.IsMap())
         {
@@ -133,6 +169,7 @@ GuiMemory::save(const std::filesystem::path& stateDir) const
     Ctrl::YamlFile file(stateDir / fileName);
     file.setSection("settings", settings);
     file.setSection("windows", windows);
+    file.setSection("hands", writeHands(hands));
     file.save();
 }
 

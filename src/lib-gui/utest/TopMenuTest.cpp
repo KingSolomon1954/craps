@@ -108,6 +108,12 @@ TEST_CASE("TopMenu:what the items do")
     CHECK(stay.diceStay == 4.0f);
     CHECK(stay.action.what == What::Nothing);
     CHECK_FALSE(menu.isOpen());
+    CHECK((choose(Name::Game, "hb").hand.style == Gui::ThrowStyle::Backhand));
+    CHECK(menu.isOpen());                                     // The skin tone may be next
+    CHECK((menu.key(table, '3').hand.skin == Gui::SkinTone::Dark));
+    CHECK(menu.menu(table, {.hand = {Gui::ThrowStyle::Lob, Gui::SkinTone::Dark}}).items[4].marked);
+    (void) menu.key(table, MenuItem::escape);
+    CHECK(menu.menu(table, {}).title == "Game");
     (void) choose(Name::Game, "f");
     CHECK(menu.menu(table, {}).title == "Format Roll History");
     (void) menu.key(table, MenuItem::escape);

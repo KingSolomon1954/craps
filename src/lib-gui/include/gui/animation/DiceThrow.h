@@ -6,24 +6,13 @@
 
 #pragma once
 
+#include <gui/animation/PlayerHands.h>
 #include <gui/animation/Turn.h>
 #include <SFML/System/Vector3.hpp>
 #include <array>
-#include <cstddef>
 #include <vector>
 
 namespace Gui {
-
-/// The ways to throw
-enum class ThrowStyle
-{
-    WallSmacker,    ///< Straight and hard at the wall
-    FistShaker,     ///< Low, with a good bounce
-    HandSpread,     ///< The dice part as they fly
-    TwoFinger,      ///< A short toss with little spin
-    Lob,            ///< High and slow
-    Backhand        ///< Spinning sideways
-};
 
 /// Where a die is. Its edges are 1 long, x is to the right, y away to the wall, and z up
 /// from the felt.
@@ -40,14 +29,15 @@ public:
 
     /// @name Lifecycle
     /// @{
-    DiceThrow(ThrowStyle style, std::size_t seat, std::array<unsigned, 2> dice, unsigned seed);
+    /// The hand lets go of the dice at start, the one more to the left first
+    DiceThrow(ThrowStyle style, const std::array<sf::Vector3f, 2>& start,
+              std::array<unsigned, 2> dice, unsigned seed);
     /// @}
 
     /// @name Observers
     /// @{
     std::array<DiePose, 2> at(float seconds) const;
     float length() const;                                ///< In seconds, until both lie still
-    static ThrowStyle styleOf(std::size_t seat);
     static sf::Vector3f normal(unsigned face);           ///< Of a die that is not turned
     static Turn         faceUp(unsigned face);           ///< Brings it to the top
     /// @}
@@ -82,11 +72,10 @@ The engine has already picked the dice, so the way is made from its end: each di
 its number up, and before that it is turned back by the spin it still has to go. There is no
 physics.
 
-@li A throw starts at the side of the table where the shooter sits.
+@li A throw starts where the hand lets go, see HandMotion.
 @li The style gives the height, the bounces, the wall and the spin. The seed changes all of
     it a little, so no two throws look the same. The same seed gives the same throw.
 @li A turning die is lifted so that no corner goes into the felt.
-@li For now the style belongs to the seat.
 
 */
 

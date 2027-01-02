@@ -19,6 +19,7 @@ struct Turn
     float z = 0.0f;
 
     static Turn about(sf::Vector3f axis, float angle);   ///< In radians
+    Turn back() const { return {w, -x, -y, -z}; }        ///< Undoes it
     sf::Vector3f operator()(sf::Vector3f point) const;
 };
 

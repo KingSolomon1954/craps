@@ -31,6 +31,7 @@ add_executable(gui-ut
     SeatMenuTest.cpp
     StatsTest.cpp
     ShownTableTest.cpp
+    ThrowingHandTest.cpp
     TableLayoutTest.cpp
     TableStyleTest.cpp
     TableWatcherTest.cpp

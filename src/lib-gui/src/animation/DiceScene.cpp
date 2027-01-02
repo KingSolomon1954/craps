@@ -5,120 +5,26 @@
 //----------------------------------------------------------------
 
 #include <gui/animation/DiceScene.h>
-#include <gui/windows/FloatingWindow.h>
+#include <gui/animation/HandDrawing.h>
+#include <gui/animation/ThrowView.h>
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <numbers>
 
 using namespace Gui;
+using namespace Gui::ThrowView;
 
 namespace {
 
-using Mesh   = std::vector<sf::Vertex>;
-using Points = std::vector<sf::Vector2f>;
-
 constexpr float pi = std::numbers::pi_v<float>;
-constexpr sf::FloatRect scene{{0.0f, FloatingWindow::titleHigh},
-                              {DiceScene::size.x, DiceScene::size.y - FloatingWindow::titleHigh}};
-
-//----------------------------------------------------------------
-//
-// The eye is above and behind the shooter, and looks at the middle of the felt.
-//
-constexpr float away   = 13.0f;
-constexpr float tilt   = 0.72f;                  ///< From straight down
-constexpr float length = 1107.0f;                ///< Of the lens, in design units
-
-sf::Vector3f
-eye()
-{
-    return {0.0f, -away * std::sin(tilt), away * std::cos(tilt)};
-}
-
-//----------------------------------------------------------------
-
-/// How long 1 is at that place
-float
-sizeAt(sf::Vector3f point)
-{
-    const sf::Vector3f d = point - eye();
-    return length / (d.y * std::sin(tilt) - d.z * std::cos(tilt));
-}
-
-sf::Vector2f
-seen(sf::Vector3f point)
-{
-    const sf::Vector3f d  = point - eye();
-    const float        up = d.y * std::cos(tilt) + d.z * std::sin(tilt);
-    const float        k  = sizeAt(point);
-    return {scene.position.x + scene.size.x * 0.5f + d.x * k,
-            scene.position.y + scene.size.y * 0.6f - up * k};
-}
-
-//----------------------------------------------------------------
-
-sf::Color
-shaded(sf::Color color, float light)
-{
-    const auto part = [light](std::uint8_t c)
-    {
-        return static_cast<std::uint8_t>(std::clamp(static_cast<float>(c) * light, 0.0f, 255.0f));
-    };
-    return {part(color.r), part(color.g), part(color.b), color.a};
-}
-
-//----------------------------------------------------------------
-
-/// A shape without dents
-void
-add(Mesh& mesh, const Points& points, sf::Color color)
-{
-    for (std::size_t i = 2; i < points.size(); ++i)
-    {
-        for (std::size_t corner : {std::size_t{0}, i - 1, i})
-        {
-            mesh.push_back({points[corner], color, {}});
-        }
-    }
-}
-
-//----------------------------------------------------------------
-
-/// The smallest shape without dents around all of them
-Points
-around(Points points)
-{
-    std::ranges::sort(points, [](sf::Vector2f a, sf::Vector2f b)
-    {
-        return a.x != b.x ? a.x < b.x : a.y < b.y;
-    });
-    Points hull;
-    const auto side = [&hull](const auto& all)
-    {
-        const std::size_t first = hull.size();
-        for (sf::Vector2f p : all)
-        {
-            while (hull.size() > first + 1 &&
-                   (hull.back() - hull[hull.size() - 2]).cross(p - hull.back()) <= 0.0f)
-            {
-                hull.pop_back();
-            }
-            hull.push_back(p);
-        }
-        hull.pop_back();
-    };
-    side(points);
-    side(Points(points.rbegin(), points.rend()));
-    return hull;
-}
 
 //----------------------------------------------------------------
 
 void
 drawTableEnd(Canvas& canvas, const TableStyle& style)
 {
-    canvas.box(scene, style.throwFelt);
+    canvas.box(scene(), style.throwFelt);
     constexpr float wide = 9.0f;
     constexpr float step = 0.6f;
     constexpr int   rows = 4;
@@ -147,7 +53,7 @@ drawTableEnd(Canvas& canvas, const TableStyle& style)
     }
     canvas.mesh(mesh);
     const float y = seen({0.0f, 2.2f, 0.0f}).y;
-    canvas.line({{0.0f, y}, {scene.size.x, y}}, 3.0f, sf::Color{225, 232, 240});
+    canvas.line({{0.0f, y}, {scene().size.x, y}}, 3.0f, sf::Color{225, 232, 240});
 }
 
 //----------------------------------------------------------------
@@ -265,7 +171,7 @@ drawResult(Canvas& canvas, const TableStyle& style, const DiceShow::Result& resu
                                result.tone == Tone::Point ? style.gold : style.white;
     const TextLook look{Face::TextBold, 44.0f, color};
     const float    wide = std::max(130.0f, canvas.textWidth(words, look) + 56.0f);
-    const sf::FloatRect area{{(scene.size.x - wide) / 2.0f, DiceScene::size.y - 96.0f},
+    const sf::FloatRect area{{(scene().size.x - wide) / 2.0f, DiceScene::size.y - 96.0f},
                              {wide, 74.0f}};
     canvas.box(area, style.bar, 14.0f);
     canvas.frame(area, style.gold, 3.0f, 14.0f);
@@ -279,15 +185,23 @@ drawResult(Canvas& canvas, const TableStyle& style, const DiceShow::Result& resu
 void
 DiceScene::draw(Canvas& canvas, const TableStyle& style, const DiceShow& show)
 {
-    canvas.clipped(scene, [&](Canvas& inside)
+    canvas.clipped(scene(), [&](Canvas& inside)
     {
         drawTableEnd(inside, style);
         if (!show.current()) return;
-        std::array<DiePose, 2> dice = show.current()->at(show.seconds());
-        Mesh mesh;
-        for (const DiePose& die : dice) addShadow(mesh, die.middle);
+        const DiceShow::Picture picture = show.picture();
+        std::array<DiePose, 2>  dice    = picture.dice;
         if (dice[0].middle.y < dice[1].middle.y) std::swap(dice[0], dice[1]);   // Far one first
-        for (const DiePose& die : dice) addDie(mesh, style, die);
+        Mesh mesh;
+        if (!picture.held) for (const DiePose& die : dice) addShadow(mesh, die.middle);
+        const auto drawDie = [&](std::size_t which) { addDie(mesh, style, dice[which]); };
+        if (picture.hand)
+        {
+            HandDrawing::addShadow(mesh, *picture.hand);
+            HandDrawing::add(mesh, *picture.hand, picture.skin, style.seats[picture.seat].top,
+                             {dice[0].middle, dice[1].middle}, picture.held, drawDie);
+        }
+        else for (std::size_t which = 0; which < dice.size(); ++which) drawDie(which);
         inside.mesh(mesh);
         if (show.landed()) drawResult(inside, style, show.result());
     });

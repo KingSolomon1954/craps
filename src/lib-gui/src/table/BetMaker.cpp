@@ -41,6 +41,7 @@ BetMaker::recall(const GuiMemory& memory)
 {
     tips_ = memory.betTips;
     dice_.setStay(memory.diceStay);
+    hands_.recall(memory.hands);
     if (memory.progressive)  windows_.put(progressive,  *memory.progressive);
     if (memory.deepRolls)    windows_.put(deepRolls,    *memory.deepRolls);
     if (memory.hotKeys)      windows_.put(hotKeys,      *memory.hotKeys);
@@ -55,7 +56,8 @@ BetMaker::memory() const
     return {.betTips = tips_, .diceStay = dice_.stay(),
             .progressive = progressiveWindow().place(),
             .deepRolls = deepRollsWindow().place(),
-            .hotKeys = hotKeysWindow().place(), .dice = diceWindow().place()};
+            .hotKeys = hotKeysWindow().place(), .dice = diceWindow().place(),
+            .hands = hands_.all()};
 }
 
 //----------------------------------------------------------------
@@ -172,7 +174,7 @@ bool
 BetMaker::holdRoll(const ShownTable& shown, ShownTable& newer)
 {
     const bool before = dice_.inAir();
-    if (!dice_.hold(shown, newer)) return false;
+    if (!dice_.hold(shown, newer, hands_)) return false;
     if (!before)
     {
         rolled_.reset();
@@ -417,6 +419,13 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
         case Does::PauseBuddies: return pauseOrGoOn();
     }
     if (choice.diceStay) dice_.setStay(*choice.diceStay);
+    if (choice.hand)
+    {
+        HandLook look = hands_.lookOf(table.userId);
+        look.style = choice.hand.style.value_or(look.style);
+        look.skin  = choice.hand.skin.value_or(look.skin);
+        hands_.set(table.userId, look);
+    }
     if (choice.action.what == TableAction::What::ApplyQuickBet && !focus_.empty())
     {
         const auto it = std::ranges::find(table.quickBets, choice.action.quickBet.entry,
@@ -455,7 +464,8 @@ BetMaker::marks() const
             .hotKeys      = hotKeysWindow().isOpen(),
             .betTips      = tips_,
             .paused       = paused_,
-            .diceStay     = dice_.stay()};
+            .diceStay     = dice_.stay(),
+            .hand         = hands_.lookOf(userId_)};
 }
 
 //----------------------------------------------------------------
@@ -552,6 +562,8 @@ void
 BetMaker::tableChanged(const ShownTable& before, const ShownTable& now)
 {
     seatMenu_.tableChanged(now);
+    hands_.meet(now);
+    userId_ = now.userId;
     if (!focus_.empty() && !seatOf(now, focus_)) focusOn("");
     const bool switched = before.userId != now.userId;
     if (before.rolls == now.rolls && before.name == now.name && !switched) return;

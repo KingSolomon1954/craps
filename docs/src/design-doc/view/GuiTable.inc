@@ -221,7 +221,7 @@ Windows over the Table
 * The game remembers where each window was and its size. It does not remember
   whether it was open: a game is a new session and starts with only the table.
   ``GuiMemory`` keeps this, with the check box for the betting tips and how long the dice
-  window stays (``diceStay``, in seconds), in
+  window stays (``diceStay``, in seconds) and each player's throwing hand (``hands``), in
   ``gui-state.yaml`` in the user's state directory. It is written when the game
   ends and is always safe to delete.
 * When the progressive window is made smaller its contents shrink with it, down

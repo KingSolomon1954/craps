@@ -45,6 +45,7 @@ constexpr char formatKey    = 'f';
 constexpr char keysKey      = 'k';
 constexpr char animationKey = 'a';
 constexpr char stayKey      = 'd';
+constexpr char handKey      = 'h';
 constexpr char pauseKey     = 'u';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
@@ -315,6 +316,8 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
             return animationMenu(table.animationSpeed);
         case Page::DiceStay:
             return diceStayMenu(marks.diceStay);
+        case Page::Hand:
+            return handMenu(marks.hand);
         case Page::Flags:
             menu.title = "Betting Flags, All Bets";
             addFlagItems(menu, whyNoFlagsForAll(table), {});
@@ -377,6 +380,7 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
                 { formatKey,  "Format Roll History..." },
                 { animationKey, "Animation Speed..." },
                 { stayKey,    "Dice Window Stays..." },
+                { handKey,    "Your Throwing Hand..." },
                 { keysKey,    "Hot Keys", "", marks.hotKeys },
                 { quitKey,    "Quit..." }
             };
@@ -489,6 +493,7 @@ TopMenu::back()
         case Page::Formats:
         case Page::Animation:
         case Page::DiceStay:
+        case Page::Hand:
         case Page::Flags:
         case Page::AutoOdds:
         case Page::TakeDown:
@@ -543,6 +548,8 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             close();
             return {.diceStay = stay};
         }
+        case Page::Hand:                  // It stays, for the style and the skin tone
+            return {.hand = handChangeFor(item.key)};
         case Page::Animation:
         {
             const auto speed = animationFor(item.key);
@@ -695,10 +702,12 @@ TopMenu::chooseMain(char key)
         place_->page = key == flagsKey ? Page::Flags : Page::TakeDown;
         return {};
     }
-    if (name == Name::Game && (key == formatKey || key == animationKey || key == stayKey))
+    if (name == Name::Game && (key == formatKey || key == animationKey || key == stayKey ||
+                               key == handKey))
     {
         place_->page = key == formatKey    ? Page::Formats :
-                       key == animationKey ? Page::Animation : Page::DiceStay;
+                       key == animationKey ? Page::Animation :
+                       key == handKey      ? Page::Hand : Page::DiceStay;
         return {};
     }
     close();

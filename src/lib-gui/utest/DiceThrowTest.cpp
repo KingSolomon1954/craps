@@ -8,11 +8,13 @@
 #include <gui/table/BetMaker.h>
 #include <gui/table/RollButton.h>
 #include <doctest/doctest.h>
+#include <ranges>
 
 using Ctrl::AnimationSpeed;
 using Gui::BetMaker;
 using Gui::DiceShow;
 using Gui::DiceThrow;
+using Gui::HandMotion;
 using Gui::ShownTable;
 using What = Gui::TableAction::What;
 
@@ -49,11 +51,13 @@ after()
 
 TEST_CASE("DiceThrow:ends on the dice of the engine, whoever throws")
 {
-    for (std::size_t seat = 0; seat < 6; ++seat)
+    for (const auto& [style, seat] : std::views::cartesian_product(Gui::throwStyles,
+                                                                   std::views::iota(0u, 6u)))
     {
+        const HandMotion hand(style, seat);
         for (unsigned die = 1; die <= 6; ++die)
         {
-            const DiceThrow dice(DiceThrow::styleOf(seat), seat, {die, 7 - die}, die * 31);
+            const DiceThrow dice(style, hand.diceAt(hand.release()), {die, 7 - die}, die * 31);
             CHECK(dice.length() > 1.0f);
             CHECK(dice.length() < 2.2f);
             const auto end = dice.at(dice.length() + 1.0f);
@@ -92,16 +96,16 @@ TEST_CASE("DiceShow:nothing of a roll is seen before the dice land")
     DiceShow   show;
     ShownTable shown = before();
     ShownTable newer = before();
-    CHECK_FALSE(show.hold(shown, newer));                   // Only a bet, or so
+    CHECK_FALSE(show.hold(shown, newer, {}));                   // Only a bet, or so
     newer = after();
-    CHECK(show.hold(shown, newer));
+    CHECK(show.hold(shown, newer, {}));
     CHECK(show.inAir());
     CHECK(show.title() == "Arthur is rolling  ·  Point 6");
     CHECK_FALSE(show.takeLanded());
 
     newer = after();
     newer.point = 9;
-    CHECK(show.hold(shown, newer));                         // What comes later waits too
+    CHECK(show.hold(shown, newer, {}));                         // What comes later waits too
     show.skip();
     const auto landed = show.takeLanded();
     REQUIRE(landed);
@@ -139,10 +143,10 @@ TEST_CASE("DiceShow:no throw when it is off, or at another table")
     ShownTable shown = before();
     ShownTable newer = after();
     newer.animationSpeed = AnimationSpeed::Off;
-    CHECK_FALSE(show.hold(shown, newer));
+    CHECK_FALSE(show.hold(shown, newer, {}));
     newer = after();
     newer.name = "High Roller";
-    CHECK_FALSE(show.hold(shown, newer));
+    CHECK_FALSE(show.hold(shown, newer, {}));
     CHECK_FALSE(show.current());
 }
 
