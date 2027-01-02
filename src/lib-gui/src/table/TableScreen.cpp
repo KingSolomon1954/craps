@@ -56,7 +56,7 @@ TableScreen::draw(Canvas& canvas, const ShownTable& table) const
 
 //----------------------------------------------------------------
 //
-// The table's name and limits, and room for the menus.
+// The table's name and limits, and room for the names of the menus.
 // At the bottom, room for the chips and the roll button.
 //
 void
@@ -71,7 +71,7 @@ TableScreen::drawBars(Canvas& canvas, const ShownTable& table) const
     if (table.name.empty()) return;  // Nothing to show yet
 
     const TextLook name{Face::Heading, 30.0f, style_.gold};
-    canvas.title(canvas.cutToFit(table.name, name, 560.0f),
+    canvas.title(canvas.cutToFit(table.name, name, 500.0f),
                  {width / 2.0f, 34.0f}, name);
     canvas.text(limits(table), {width - 30.0f, 31.0f},
                 {Face::Text, 20.0f, style_.white, Align::Right});

@@ -71,6 +71,22 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     CHECK(notice->good);
     CHECK(notice->words == "Took it down");
 
+    Ctrl::RspSwitchTable moved;
+    moved.switched           = true;
+    moved.toTableName        = "High Roller";
+    moved.numBuddiesFollowed = 2;
+    moved.numBetsReturned    = 1;
+    Gen::EventManager::instance().publish(moved);
+    waitForEvents();
+    const auto arrived = watcher.takeNotice();
+    REQUIRE(arrived);
+    CHECK(arrived->words == "Now at High Roller. 2 buddies came along. 1 bet came down.");
+    (void) watcher.take();
+    Gen::EventManager::instance().publish(Ctrl::ReqSetBuddyFollow{});
+    waitForEvents();
+    waitForEvents();                             // It asks for the copy in turn
+    CHECK(watcher.take());
+
     Ctrl::RspMakeBet refused;
     refused.error.setDescription("Too late");
     Gen::EventManager::instance().publish(refused);
@@ -82,10 +98,33 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     CHECK(why->words == "Too late");
     CHECK_FALSE(watcher.takeNotice());
 
+    Ctrl::UslAutoOddsApplied odds;
+    odds.skipped       = 1;
+    odds.headline      = "AutoOdds: 0 placed, 1 skipped";
+    odds.skippedDetail = "PassLine odds $50: too little money";
+    Gen::EventManager::instance().publish(odds);
+    Ctrl::RspApplyQuickBets applied;
+    applied.accepted = true;
+    applied.name     = "Inside";
+    applied.headline = "2 placed";
+    waitForEvents();
+    CHECK(watcher.take());
+    const auto skipped = watcher.takeNotice();
+    REQUIRE(skipped);
+    CHECK_FALSE(skipped->good);
+    CHECK(skipped->words == odds.headline + "\n" + odds.skippedDetail);
+    Gen::EventManager::instance().publish(applied);
+    waitForEvents();
+    CHECK(watcher.take());
+    const auto placed = watcher.takeNotice();
+    REQUIRE(placed);
+    CHECK(placed->good);
+    CHECK(placed->words == "Inside: 2 placed");
+
     watcher.stop();
     Gen::EventManager::instance().publish(Ctrl::UslBettingOpened{});
     waitForEvents();
-    CHECK(copies == 5);
+    CHECK(copies == 9);
     CHECK_FALSE(watcher.take());
 }
 

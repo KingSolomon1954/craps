@@ -715,8 +715,7 @@ Player::restoreAmounts(BetPtr pBet, const CrapsBet& prevState,
     {
         return Gen::ReturnCode::Fail;
     }
-    if (pTable_->restoreBetAmounts(pBet, prevState.contractAmount(),
-                                   prevState.oddsAmount(), ep) ==
+    if (pTable_->restoreBetAmounts(pBet, prevState, ep) ==
         Gen::ReturnCode::Fail)
     {
         return Gen::ReturnCode::Fail;
@@ -1349,6 +1348,22 @@ Player::findBet(BetName betName, unsigned pivot) const
                               b->pivot()   == pivot;
                    });
     return (it != bets_.end()) ? *it : nullptr;
+}
+
+//----------------------------------------------------------------
+//
+// Whether a new bet could be made now, going by the point. If not, diag is
+// why, in words for the player. See CrapsTable::isBetAllowed().
+//
+bool
+Player::isBetAllowed(BetName betName, std::string& diag) const
+{
+    if (pTable_ == nullptr)
+    {
+        diag = "You are not at a table.";
+        return false;
+    }
+    return pTable_->isBetAllowed(betName, diag);
 }
 
 //----------------------------------------------------------------

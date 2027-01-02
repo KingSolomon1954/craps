@@ -16,6 +16,7 @@
 #include <array>
 #include <cmath>
 #include <numbers>
+#include <sstream>
 #include <vector>
 
 using namespace Gui;
@@ -218,6 +219,63 @@ void
 Canvas::disc(sf::Vector2f center, float radius, const Gradient& color)
 {
     box(around(center, radius), color, radius);
+}
+
+//----------------------------------------------------------------
+//
+// A strip with two points for each corner. A sharp corner is cut off, because
+// its tip would be far away.
+//
+void
+Canvas::line(const std::vector<sf::Vector2f>& points, float width, sf::Color color)
+{
+    constexpr float sharpest = 2.0f;
+    std::vector<sf::Vector2f> path;
+    for (const sf::Vector2f& point : points)
+    {
+        if (path.empty() || (point - path.back()).lengthSquared() > 0.0001f)
+        {
+            path.push_back(point);
+        }
+    }
+    if (path.size() < 2) return;
+
+    sf::VertexArray strip(sf::PrimitiveType::TriangleStrip);
+    for (std::size_t i = 0; i < path.size(); ++i)
+    {
+        const std::size_t  from   = i == 0 ? 0 : i - 1;
+        const std::size_t  to     = std::min(i + 1, path.size() - 1);
+        const sf::Vector2f before = (path[std::max<std::size_t>(i, 1)] - path[from]).normalized();
+        const sf::Vector2f after  = (path[to] - path[std::min(i, path.size() - 2)]).normalized();
+        const sf::Vector2f sum    = before.perpendicular() + after.perpendicular();
+        const bool         back   = sum.lengthSquared() < 0.0001f;
+        const sf::Vector2f out    = back ? before.perpendicular() : sum.normalized();
+        const float        reach  = std::min(
+            sharpest, 1.0f / std::max(0.01f, std::abs(out.dot(before.perpendicular()))));
+        strip.append({path[i] - out * (width / 2.0f * reach), color});
+        strip.append({path[i] + out * (width / 2.0f * reach), color});
+    }
+    target_.draw(strip);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::band(sf::Vector2f left, float leftHigh, sf::Vector2f right, float rightHigh,
+             sf::Color color)
+{
+    constexpr int steps = 32;
+    sf::VertexArray strip(sf::PrimitiveType::TriangleStrip);
+    for (int i = 0; i <= steps; ++i)
+    {
+        const float part = static_cast<float>(i) / static_cast<float>(steps);
+        const float bend = part * part * (3.0f - 2.0f * part);
+        const float x    = left.x + (right.x - left.x) * part;
+        const float y    = left.y + (right.y - left.y) * bend;
+        strip.append({{x, y}, color});
+        strip.append({{x, y + leftHigh + (rightHigh - leftHigh) * bend}, color});
+    }
+    target_.draw(strip);
 }
 
 //----------------------------------------------------------------
@@ -495,6 +553,56 @@ Canvas::row(const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
 //
 // The origin goes on a whole pixel, or the letters blur.
 //
+std::vector<std::string>
+Canvas::lines(const std::string& words, const TextLook& look, float width) const
+{
+    std::vector<std::string> all;
+    std::istringstream       in(words);
+    for (std::string word; in >> word;)
+    {
+        if (!all.empty() && textWidth(all.back() + " " + word, look) <= width)
+        {
+            all.back() += " " + word;
+        }
+        else all.push_back(word);
+    }
+    return all;
+}
+
+//----------------------------------------------------------------
+
+std::size_t
+Canvas::paragraph(const std::string& words, sf::Vector2f baseline, const TextLook& look,
+                  float width, float lineHigh)
+{
+    const std::vector<std::string> all = lines(words, look, width);
+    for (const std::string& line : all)
+    {
+        text(line, baseline, look);
+        baseline.y += lineHigh;
+    }
+    return all.size();
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::picture(const sf::Texture& picture, const sf::FloatRect& area, float corner)
+{
+    const sf::Vector2f size(picture.getSize());
+    const auto vertex = [&](sf::Vector2f point)
+    {
+        const sf::Vector2f part = (point - area.position).componentWiseDiv(area.size);
+        return sf::Vertex{point, sf::Color::White, part.componentWiseMul(size)};
+    };
+    sf::VertexArray fan(sf::PrimitiveType::TriangleFan);
+    fan.append(vertex(area.getCenter()));
+    for (sf::Vector2f point : outline(area, corner, scale_)) fan.append(vertex(point));
+    target_.draw(fan, &picture);
+}
+
+//----------------------------------------------------------------
+
 void
 Canvas::inside(sf::Vector2f origin, float scale, const std::function<void(Canvas&)>& draw)
 {

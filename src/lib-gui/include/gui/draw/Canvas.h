@@ -10,9 +10,12 @@
 #include <gui/style/Gradient.h>
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RenderTarget.hpp>
+#include <cstddef>
 #include <functional>
 #include <string>
 #include <vector>
+
+namespace sf { class Texture; }  // fwd
 
 namespace Gui {
 
@@ -50,6 +53,9 @@ public:
     void frame(const sf::FloatRect& area, const Gradient& color, float width,
                float corner = 0.0f);
     void disc (sf::Vector2f center, float radius, const Gradient& fill);
+    void line (const std::vector<sf::Vector2f>& points, float width, sf::Color color);
+    void band (sf::Vector2f left, float leftHigh, sf::Vector2f right, float rightHigh,
+               sf::Color color);
     void ring (sf::Vector2f center, float radius, const Gradient& color,
                float width);
     void dashes(sf::Vector2f center, float radius, const Gradient& color,
@@ -62,6 +68,9 @@ public:
                const TextLook& look);
     void row  (const std::vector<TextPiece>& pieces, sf::Vector2f baseline,
                TextLook look, float width);
+    std::size_t paragraph(const std::string& words, sf::Vector2f baseline,
+                          const TextLook& look, float width, float lineHigh);
+    void picture(const sf::Texture& picture, const sf::FloatRect& area, float corner = 0.0f);
     void inside(sf::Vector2f origin, float scale,
                 const std::function<void(Canvas&)>& draw);
     /// @}
@@ -69,6 +78,8 @@ public:
     /// @name Observers
     /// @{
     float textWidth(const std::string& words, const TextLook& look) const;
+    std::vector<std::string> lines(const std::string& words, const TextLook& look,
+                                   float width) const;
     std::string cutToFit(const std::string& words, const TextLook& look,
                          float width) const;
     /// @}
@@ -98,6 +109,9 @@ at every size of the window.
 @li tint() adds a color to what is dark and hardly changes what is light, so
     light lettering stays as it was on a background of another color.
 @li frame() and ring() draw a line of the given width, centered on the edge.
+@li line() goes through the points, with its corners filled.
+@li band() goes from one upright edge to another in a smooth bend. left and right are
+    their top ends.
 @li dashes() is a ring with gaps as long as its pieces.
 @li text() takes UTF-8 and the point on the baseline that align refers to.
     The color goes from the top of the capitals to the baseline. No shader
@@ -106,7 +120,9 @@ at every size of the window.
 @li row() is text in several colors, to the left or centered. It is made smaller when it is
     wider than the width. cutToFit() shortens words instead, with an
     ellipsis.
-
+@li paragraph() is text in as many lines as lines() needs for the width, and returns how
+    many.
+@li picture() fills the area with it, with round corners.
 @li inside() lets the function draw with the origin moved to a point, and larger
     or smaller by the scale.
 @li crown() and castle() are as high as their size. The gate and the windows

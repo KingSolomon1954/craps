@@ -209,6 +209,17 @@ TEST_CASE("Offers:the user's QuickBets and AutoOdds are copied")
     REQUIRE(copy.quickBets.size() == 1);
     CHECK(copy.quickBets[0].name == "Six");
     CHECK(copy.quickBets[0].bets == "Place 6 $12");
+    REQUIRE(copy.quickBets[0].each.size() == 1);
+    CHECK(copy.quickBets[0].each[0].place == Gui::BetPlace{BetName::Place, 6});
+    CHECK(copy.quickBets[0].each[0].words == "Place 6 $12");
+    CHECK(copy.quickBets[0].each[0].amount == 12);
+    CHECK(copy.autoOdds.on);
+    CHECK(copy.autoOdds.anySet);
+    REQUIRE(copy.autoOdds.bets.size() == 4);
+    CHECK(copy.autoOdds.bets[0].name == BetName::PassLine);
+    CHECK(copy.autoOdds.bets[0].all == "8:3x");
+    CHECK(copy.autoOdds.bets[0].each[3] == "3x");
+    CHECK(copy.autoOdds.bets[0].each[0] == "none");
 }
 
 //----------------------------------------------------------------

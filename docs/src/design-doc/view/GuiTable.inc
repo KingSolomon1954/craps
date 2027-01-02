@@ -61,7 +61,7 @@ Rolling and the Countdown
   Pause and Resume on the console's Control menu. While paused the seconds and
   the bar stand still and the button says so.
 * The countdown also pauses while a menu or a window that needs an answer is
-  open. The messages, progressive and dice windows do not pause it, because
+  open. The messages and progressive windows do not pause it, because
   play goes on behind them. They do not need to: what they show is held until
   the dice land, see `Keeping the Result Secret`_.
 * While the dice are in the air the button is dimmed and does nothing.
@@ -144,7 +144,7 @@ Progressive Bets on the Table
 
 The strip on the felt has a box for each seat, in the seat's color, with how
 many progressive bets the player has and their total. A click on its title
-opens the window, and closes it again. So does the ``v`` key. The cross and Esc
+opens the window, and closes it again. So does the View menu. The cross and Esc
 close it too. The title is blue like the other titles on the felt, and
 lights up like a betting location when the mouse is over it. Red titles are
 only for windows.
@@ -174,7 +174,7 @@ The window has the console's layout, with every player's bets in it:
   that counted, what it pays now, and the next count that pays more. Over an
   empty box, a tip says what the bet counts and what that count pays. The
   check box for the betting tips turns this one off.
-* *Payouts*, or the ``p`` key as in the console, changes to a page with what
+* *Payouts*, or the ``t`` key, changes to a page with what
   every count pays at this table, and back again. The numbers of a bet that pay
   the same share a line. Esc goes back too.
 
@@ -201,9 +201,10 @@ Windows over the Table
    Mockup of the dice window, the messages window after the user moved and
    enlarged it, and the panel for the player under the mouse
 
-* The messages, progressive and dice windows are drawn by the game inside its
-  own window. They are not separate desktop windows, so they scale with the
-  table and look the same on every desktop.
+* The messages and progressive windows are drawn by the game inside its own
+  window. They are not separate desktop windows, so they scale with the table and
+  look the same on every desktop. The dice window of the mockup became a page of
+  the statistics.
 * The title bar moves a window, the corner resizes it, and the cross closes
   it. The View menu opens it again.
 * A window that covers a betting location takes the clicks there.
@@ -231,34 +232,83 @@ The right button on the roll history opens a menu (``Gui::RollMenu``):
   the colors of the roll history, or closes it. The newest is at the top left and
   the rest follow down each column, as in the console. The window can stay open
   during play.
-* *Shooter Hands* opens a window that shows how the hands went, from the same
-  120 rolls. ``Gui::handsOf`` splits them at each seven out.
+* *Shooter Hands* and *Dice Statistics* open those pages of the statistics window,
+  see `The Statistics Window`_.
 
-  - Each hand is a line, the newest on top, read from left to right. The one being
-    rolled is marked *Now*.
-  - The milestones are pucks: point established, point made and seven out. The
-    rolls between them are a bar with their number, as long as there were rolls.
-    Rolls of the come out that set no point are dots.
-  - All lines have the same scale, so their lengths compare. A crown marks the
-    longest hand shown.
-  - The tip gives the rolls that a puck, a bar or the dots stand for.
-  - The oldest hand has a + when it may have begun before those 120 rolls. Only 15
-    hands are shown.
+The Menus of the Top Bar
+^^^^^^^^^^^^^^^^^^^^^^^^
 
-  It takes the place of the console's Deep Point History, which has the same
-  points, spans and results.
-* *Dice Stats* opens a window that compares the dice with fair ones.
+The names at the left of the top bar open their menus (``Gui::TopMenu``) with a click, or
+with their first letter in lower case. With one open, the mouse over another name
+opens that one.
 
-  - A column for each total is its share of the rolls. A gold line across it is
-    what fair dice give in the long run. Below are how often it was rolled and how
-    many rolls ago that was last.
-  - The hardways have the same as bars: how often each was made before the easy way
-    or a seven.
-  - One switch, or the a key, goes from this session to all time, which has this
-    session in it. The console's all-time numbers do not, until it is over. The
-    other, or the p key, leaves only the rolls with the point on in the columns.
-    The keys are for this window while it is in front.
-  - The tips give the exact numbers, and how many of the 36 ways make a total.
+* *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
+  console's Control and Configure in one, because there is little in each. *Hot Keys*
+  opens a window over the table with the keys below. It stays until the user closes it.
+  The menu also has:
+
+  - *Players* switches to another of the user's players, renames the one who plays, and
+    creates or deletes one (``Gui::PlayerPages``). A new player can get a few words about
+    them. The user does not become the new player; that takes a switch.
+  - *Buddies* lists all of them, those at the table first (``Gui::BuddyPages``). Each can
+    join or leave the table, and bet or only watch. The pages stay open, to seat several.
+  - *Switch Table* lists the tables (``Gui::TablePages``), and has a page for what the
+    buddies do then: come along, leave the game, or ask each time.
+
+  It asks first when bets would come down. That question also settles what the buddies
+  do, when that is to be asked.
+* *Betting* has the betting flags for all bets, and *Undo*, and:
+
+  - *Apply QuickBet* lists the user's QuickBets with what is in them. Choosing one makes its
+    bets. A notice says how many were placed, and why others were not.
+  - *Edit QuickBets* renames or deletes one, changes the amount of a bet in it, or takes
+    the bet out (``Gui::QuickBetEditor``). Bets are added on the table, with the menu of a
+    bet.
+  - *Take Down a Bet* lists the user's bets, progressive ones too, with what comes back.
+    For a bet that has to stay, only its odds come down. Without odds it is grey.
+    *Take Down All Bets* is on the same page, and takes the odds off the bets that have
+    to stay. It asks first, with what comes back, how many have to stay, and how many
+    progressive bets Undo could not put back.
+  - *AutoOdds* turns them on and off, sets 3-4-5 for all bets, and clears them. It shows
+    what is set for each bet, and opens a page to set a point or all points. These pages
+    stay open, to show the result. Odds that are put on after a roll give a notice.
+* *View* opens and closes the windows, shows only the user's bets or all, and
+  turns the betting tips on and off.
+* *Stats* opens the statistics of the table or of the user's player, which have a
+  window of their own (see `The Statistics Window`_). Two items go right to the pages
+  about the dice and the shooters' hands.
+* *Help* opens the help, which has a window of its own (see `The Help Window`_), at *Quick
+  Start*, *Basic Rules*, *User Guide* or *About*.
+
+Quitting asks first, also when the window is closed. Closing it again while
+the question is there quits at once, so a window can always be closed.
+
+These keys work without a menu:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 88
+
+   * - Key
+     - Does
+   * - r
+     - Rolls the dice
+   * - p
+     - Bets on Pass Line
+   * - c
+     - Bets on Come
+   * - d
+     - Bets on Don't Pass
+   * - k
+     - Bets on Don't Come
+   * - q
+     - Opens the list of QuickBets
+
+A bet by key is the same as a click on the place: the chips that were picked, or else
+the last fill, and the odds once the bet has its point. A second press without
+chips does not bet again. When there is no last fill either, the window to type
+the amount opens. These letters mean the same whatever window is open, so no
+window uses them.
 
 The Menu of a Seat
 ^^^^^^^^^^^^^^^^^^
@@ -272,6 +322,7 @@ The right button on a player opens a menu (``Gui::SeatMenu``):
 * *Show All Bets* brings them back. So does a click on the label, and Escape
   when no window is open. So does the player leaving the table. A game always
   starts with all bets.
+* *My Statistics*, or *Paige's Statistics*, opens the statistics window for that player.
 * *Betting Flags* is only for the user: the five choices for all bets, as in the menu
   of a bet.
 * *Switch to Player* and *Rename Player* are only for the user too. The first has a list
@@ -293,6 +344,97 @@ The bets the user makes while another player is shown alone are on the screen un
 the next roll, so that a click has something to show. The totals at the seats and in
 the progressive strip are always those of everybody. ``ShownTable::shows()``
 decides what is drawn, and what is under the mouse.
+
+The Statistics Window
+^^^^^^^^^^^^^^^^^^^^^
+
+The statistics are in a second window of the desktop (``Gui::StatsWindow``), so they
+can be beside the game or on another monitor. The console pauses the game for its
+statistics. Here the game goes on, and the numbers follow it. The pages are not those
+of the console. They answer questions with pictures, and the exact numbers are
+in the tips.
+
+* At the left are the table in play and the players at it, each with what was won or
+  lost this session. Bets that are still on the table are not in it, so it is the
+  sum of the bets on the page. *Somebody Else* has the players who are not at the table
+  and the other tables. Those have only all time.
+* Along the top are the pages, and the switch between this session and all time. All time
+  has this session in it. The console leaves it out.
+* *Money* has the net, and a line of what was won or lost after every roll, with a mark
+  for each seven-out. The others are gray lines, which can be hidden. Then the scale
+  fits the one line. For all time there is a point for each session, the last 50. They end
+  at the net of all time, so what the older sessions made is in where the line starts.
+  ``Ctrl::MoneyRecorder`` keeps the net of everybody after each roll of this session. It
+  is not saved.
+* *Bets* has a bar for each kind of bet that was decided, the best first. A gold mark
+  shows what to expect: the house edge at this table (``Craps::BetOdds``) of the
+  money bet, without the odds, which are fair. There is no mark for progressive bets,
+  nor for another table, whose rules can be different.
+* *Numbers* has a square for each bet on each number, green or red, and brighter the more
+  it won or cost.
+* For the table the money is seen from the house's side.
+* *Dice* has a column for each total with its share of the rolls, or only of those with
+  the point on. A gold mark is for fair dice, here and on the next pages. Below are
+  how long each number has not come, now and at most, and how often the hardways were made.
+* *Hands* follows the come out rolls to what became of them: naturals, craps or a point, and
+  the points to those that were made and the seven outs. Below are the shooters' hands from
+  the last 120 rolls, which ``Gui::handsOf`` splits at each seven out.
+
+  - Each hand is a line, the newest on top, read from left to right. The one being
+    rolled is marked *Now*. The mouse wheel goes to the older ones.
+  - The milestones are pucks: point set, point made and seven out. The rolls between
+    them are a bar with their number, as long as there were rolls. Rolls of the come out
+    that set no point are dots.
+  - All lines have the same scale, so their lengths compare. A crown marks the longest.
+  - The oldest hand has a + when it may have begun before those 120 rolls.
+
+  It takes the place of the console's Deep Point History, which has the same
+  points, spans and results.
+* *Streaks* has the longest of one shooter, of bets won or lost in a row, and of the same
+  number in a row, and those that go on now. The gold mark is the longest to expect
+  from fair dice in as many rolls (``Gui::usualLongest``), as a long streak is
+  not strange after many rolls.
+* The dice belong to the table, so a player does not have those three pages.
+* *Repeats* has a chart for each point number: how often it came once, twice and so on
+  before a seven ended it. The last column is for eight times and more. 10, 9 and 8 are
+  below 4, 5 and 6, because fair dice roll them as often. For the table it counts up to any 7
+  or only to the seven out. For a player it counts the hits of Pass Line and Come, Place
+  or Buy bets. The gold mark for fair dice is for a bet that always stays up.
+* *Sessions* has a bar for what each of the last sessions won or lost, and below it one
+  for the bets that were made. Above are the best, the worst and the longest of all. It
+  has no switch for all time. Sessions without a bet are left out, here and in the line of
+  *Money*.
+
+The pages are in one list in ``Gui::StatsScreen``, so others are easy to add.
+
+``Gui::StatsSource`` makes the numbers on the event thread, with each copy of the table,
+and only while the window is open. So they are as late as the table, and do not give a
+roll away. Whoever is not in the game is read from the file, once.
+
+The keys of this window are its own: the arrows, ``a`` and Escape. The keys that bet and
+roll work only in the window of the game. The place and the size are remembered, in
+pixels. It never opens by itself.
+
+The Help Window
+^^^^^^^^^^^^^^^
+
+The help is in a window of the desktop too (``Gui::HelpWindow``), so a beginner can keep it
+beside the table. ``Gui::HelpScreen`` has the list of pages at the left, and
+``Gui::HelpPages`` draws them:
+
+* *The Game* shows a round as a diagram, and what the house keeps of some bets. Those
+  numbers are from the rules of the table.
+* *Basic Rules* has a few sentences for each of the main bets.
+* *Your First Bet* has six steps, with the chips and buttons of the table.
+* *Worth Knowing* is about what is easy to miss.
+* *User Guide* opens the guide on the web in the browser, or copies its address. The
+  console only shows the address. ``Gui::Browser`` starts ``xdg-open``, and only after a
+  click on a button. Where that is missing, such as in a container, the page says so.
+* *About* has the version, and copies all about it for a report.
+
+Both user interfaces have the address from ``Ctrl::DocsSite``. ``Gui::DesktopWindow`` is
+what the help and the statistics have in common: where they open, their size, and when they
+are drawn.
 
 Color Gradients
 ^^^^^^^^^^^^^^^

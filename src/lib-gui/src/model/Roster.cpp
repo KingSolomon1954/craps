@@ -17,15 +17,16 @@ Gui::copyRoster(ShownTable& table,
 {
     table.others.clear();
     table.buddies.clear();
+    table.seated.clear();
     table.takenNames.clear();
     for (const auto& player : players)
     {
         if (player.isUser) continue;
         table.takenNames.push_back(player.name);
-        if (player.atTable) continue;
         const bool buddy = player.kind == Ctrl::PlayerKind::Buddy;
-        (buddy ? table.buddies : table.others).push_back(
-            {player.playerId, player.name, player.description});
+        if (player.atTable && !buddy) continue;
+        (!buddy ? table.others : player.atTable ? table.seated : table.buddies).push_back(
+            {player.playerId, player.name, player.description, player.playing});
     }
 }
 
@@ -44,6 +45,19 @@ Gui::whyNotName(const ShownTable& table, const std::string& name)
         }
     }
     return "";
+}
+
+//----------------------------------------------------------------
+
+std::string
+Gui::whyNotNewName(const ShownTable& table, const std::string& name)
+{
+    const auto& user = table.seats[ShownTable::userSeat];
+    if (user && Gen::StringUtils::insensitiveEquals(user->name, name))
+    {
+        return "A player named " + user->name + " already exists.";
+    }
+    return whyNotName(table, name);
 }
 
 //----------------------------------------------------------------

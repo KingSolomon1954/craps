@@ -91,6 +91,10 @@ first file, so some of these do not exist yet.
    * - ``table``
      - The table screen: the layout, felt, rail, seats, top bar, roll history
        and bottom strip.
+   * - ``stats``
+     - The pages of the statistics window.
+   * - ``help``
+     - The pages of the help window.
    * - ``windows``
      - The windows over the table: messages, progressive bets, dice.
    * - ``animation``
@@ -113,7 +117,7 @@ The GUI follows the rules the console View follows. See :ref:`Events` and
   from the ``Rsp`` event.
 * It draws only from a copy of the table, never from the model. See
   `Keeping the Result Secret`_.
-* One thread owns the window and does all the drawing. Handlers on the event
+* One thread owns the windows and does all the drawing. Handlers on the event
   thread only queue work for it.
 * It holds the results of a roll until the dice land, as the console does in
   :ref:`Roll Animation Synchronization`.

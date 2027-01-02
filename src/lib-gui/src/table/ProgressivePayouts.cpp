@@ -160,7 +160,7 @@ Gui::drawPayoutsButton(Canvas& canvas, const TableStyle& style, bool onPayouts, 
     const sf::FloatRect area = payoutsButton();
     canvas.box(area, lit ? style.hot : style.betBox, 10.0f);
     canvas.frame(area, style.gold, 2.5f, 10.0f);
-    canvas.text(onPayouts ? "Bets (p)" : "Payouts (p)",
+    canvas.text(onPayouts ? "Bets (t)" : "Payouts (t)",
                 area.getCenter() + sf::Vector2f{0.0f, 7.0f},
                 {Face::TextBold, 20.0f, style.white});
 }

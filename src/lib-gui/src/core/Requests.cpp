@@ -90,12 +90,29 @@ saveQuickBet(const BetOrder& bet, const QuickBetOrder& where, const std::string&
 //----------------------------------------------------------------
 
 void
+editQuickBet(Ctrl::ReqEditQuickBets::Action action, const QuickBetOrder& change,
+             const std::string& userId)
+{
+    Ctrl::ReqEditQuickBets request;
+    request.playerId = userId;
+    request.action   = action;
+    request.name     = change.entry;
+    request.newName  = change.newName;
+    request.index    = change.index;
+    request.amount   = change.amount;
+    Gen::EventManager::instance().publish(request);
+}
+
+//----------------------------------------------------------------
+
+void
 sendManage(Ctrl::PlayerAction action, const PlayerOrder& player)
 {
     Ctrl::ReqManagePlayer request;
     request.action   = action;
     request.playerId = player.id;
     request.name     = player.name;
+    request.description = player.about;
     Gen::EventManager::instance().publish(request);
 }
 
@@ -116,6 +133,13 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::RemoveBet:
             sendRemoval(action.bet, userId);
             return;
+        case TableAction::What::TakeDownAll:
+        {
+            Ctrl::ReqTakeDownAllBets request;
+            request.playerId = userId;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::SetFlags:
         {
             using Scope = Ctrl::BetFlags::Scope;
@@ -140,8 +164,43 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SwitchAutoOdds:
+        case TableAction::What::PresetAutoOdds:
+        case TableAction::What::ClearAutoOdds:
+        {
+            using Action = Ctrl::ReqEditAutoOdds::Action;
+            Ctrl::ReqEditAutoOdds request;
+            request.playerId = userId;
+            request.enabled  = action.autoOdds.on;
+            request.action   =
+                action.what == TableAction::What::SwitchAutoOdds ? Action::SetEnabled :
+                action.what == TableAction::What::PresetAutoOdds ? Action::Preset345 :
+                                                                   Action::Clear;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::ApplyQuickBet:
+        {
+            Ctrl::ReqApplyQuickBets request;
+            request.playerId = userId;
+            request.name     = action.quickBet.entry;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::SaveQuickBet:
             saveQuickBet(action.bet, action.quickBet, userId);
+            return;
+        case TableAction::What::RenameQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::Rename, action.quickBet, userId);
+            return;
+        case TableAction::What::DeleteQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::Delete, action.quickBet, userId);
+            return;
+        case TableAction::What::SetQuickBetAmount:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::SetAmount, action.quickBet, userId);
+            return;
+        case TableAction::What::RemoveFromQuickBet:
+            editQuickBet(Ctrl::ReqEditQuickBets::Action::RemoveBet, action.quickBet, userId);
             return;
         case TableAction::What::SetRollFormat:
         {
@@ -166,6 +225,33 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         case TableAction::What::BuddyLeaves:
             sendManage(Ctrl::PlayerAction::BuddyLeaves, action.player);
             return;
+        case TableAction::What::CreatePlayer:
+            sendManage(Ctrl::PlayerAction::Create, action.player);
+            return;
+        case TableAction::What::DeletePlayer:
+            sendManage(Ctrl::PlayerAction::Delete, action.player);
+            return;
+        case TableAction::What::BuddyPlays:
+            sendManage(Ctrl::PlayerAction::BuddyPlays, action.player);
+            return;
+        case TableAction::What::BuddyWatches:
+            sendManage(Ctrl::PlayerAction::BuddyWatches, action.player);
+            return;
+        case TableAction::What::SwitchTable:
+        {
+            Ctrl::ReqSwitchTable request;
+            request.tableId       = action.table.id;
+            request.buddiesFollow = action.table.buddiesFollow;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::SetBuddyFollow:
+        {
+            Ctrl::ReqSetBuddyFollow request;
+            request.value = action.table.follow;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;
@@ -175,6 +261,9 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
         }
         case TableAction::What::Roll:
             Gen::EventManager::instance().publish(Ctrl::ReqRollDice{});
+            return;
+        case TableAction::What::Quit:
+            Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
             return;
     }
 }

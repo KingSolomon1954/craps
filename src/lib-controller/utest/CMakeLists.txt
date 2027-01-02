@@ -12,6 +12,7 @@ add_executable(controller-ut
     configuration/ConfigSeedTest.cpp
     configuration/StartChoicesTest.cpp
     automation/LastFillTest.cpp
+    core/MoneyRecorderTest.cpp
     core/PlayerManagerNameTest.cpp
     core/PlayerManifestTest.cpp
     core/PlayerPrefsTest.cpp
@@ -23,12 +24,14 @@ add_executable(controller-ut
     automation/StrategyTest.cpp
     automation/QuickBetsTest.cpp
     core/TableManifestTest.cpp
+    core/TakeDownAllTest.cpp
     core/UndoManagerTest.cpp
     configuration/UserStateTest.cpp
     configuration/YamlFileTest.cpp
     configuration/FormatVersionTest.cpp
 )
 
+target_compile_definitions(controller-ut PRIVATE UNIT_TEST)
 target_link_libraries(controller-ut
     PRIVATE controller
     PRIVATE gen

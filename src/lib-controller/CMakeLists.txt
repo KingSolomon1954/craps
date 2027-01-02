@@ -27,10 +27,12 @@ add_library(controller STATIC
     src/automation/BuddyRunner.cpp
     src/automation/Strategy.cpp
     src/core/CrapsReaders.cpp
+    src/core/DocsSite.cpp
     src/core/EventHandler.cpp
     src/core/GameEvents.cpp
     src/core/GameMain.cpp
     src/core/Globals.cpp
+    src/core/MoneyRecorder.cpp
     src/core/PlayerManager.cpp
     src/core/PlayerManifest.cpp
     src/core/PlayerPrefs.cpp
@@ -39,6 +41,7 @@ add_library(controller STATIC
     src/automation/LastFill.cpp
     src/core/TableManager.cpp
     src/core/TableManifest.cpp
+    src/core/TakeDownAll.cpp
     src/core/UndoBet.cpp
     src/core/UndoManager.cpp
     src/configuration/UserState.cpp

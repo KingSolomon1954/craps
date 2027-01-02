@@ -7,11 +7,9 @@
 #include <gui/table/SeatMenu.h>
 #include <gui/model/Roster.h>
 #include <gui/table/FlagItems.h>
-#include <gui/table/Words.h>
+#include <gui/table/PlayerItems.h>
 #include <controller/core/PlayerManager.h>
 #include <gen/StringUtils.h>
-#include <algorithm>
-#include <string_view>
 
 using namespace Gui;
 using What = TableAction::What;
@@ -20,16 +18,12 @@ namespace {
 
 constexpr char onlyKey   = 'o';
 constexpr char allKey    = 'a';
+constexpr char statsKey  = 't';
 constexpr char flagsKey  = 'g';    ///< As in the console and the menu of a bet
 constexpr char switchKey = 's';
 constexpr char nameKey   = 'n';
 constexpr char leaveKey  = 'l';
 constexpr char yesKey    = 'y';
-
-constexpr float wide = 620.0f;     ///< With a sentence, or what a player is like
-
-/// For the players in a list
-constexpr std::string_view listKeys = "123456789abcdefghijklmnopqrstuvwxyz";
 
 //----------------------------------------------------------------
 
@@ -37,23 +31,10 @@ Menu
 listMenu(const std::string& title, const std::vector<ShownCandidate>& players,
          const std::string& leaving)
 {
-    Menu menu{.title = title, .items = {}, .width = wide};
-    for (std::size_t i = 0; i < std::min(players.size(), listKeys.size()); ++i)
-    {
-        menu.items.push_back({.key = listKeys[i], .words = players[i].name,
-                              .detail = players[i].about});
-    }
+    Menu menu{.title = title, .items = {}, .width = playerMenuWide};
+    addPlayerItems(menu, players);
     menu.items.push_back({MenuItem::escape, leaving});
     return menu;
-}
-
-//----------------------------------------------------------------
-
-const ShownCandidate*
-listed(const std::vector<ShownCandidate>& players, char key)
-{
-    const std::size_t at = listKeys.find(key);
-    return at < players.size() ? &players[at] : nullptr;
 }
 
 } // namespace
@@ -94,7 +75,8 @@ SeatMenu::playerMenu(const ShownTable& table, std::size_t seat) const
     {
         { onlyKey, player.isUser ? "Show My Bets Only" : "Show " + player.name + "’s Bets Only",
           "", table.focus == seat },
-        { allKey,  "Show All Bets", "", !table.focus }
+        { allKey,  "Show All Bets", "", !table.focus },
+        { statsKey, player.isUser ? "My Statistics" : player.name + "’s Statistics" }
     };
     if (player.isUser)
     {
@@ -122,13 +104,11 @@ SeatMenu::askMenu(const ShownTable& table, const ShownPlayer& player) const
         if (other.id == place_->switchTo) to = other.name;
     }
     Menu menu;
-    menu.width = wide;
+    menu.width = playerMenuWide;
     menu.title = leaves ? player.name + " Leaves Table?" : "Switch to " + to + "?";
     menu.items =
     {
-        { 0, betsOnTable(player.numBets, player.onTable) +
-             (player.numBets == 1 ? ", comes down." : ", come down.") +
-             " The money goes back to " + (player.isUser ? "you." : player.name + ".") },
+        { 0, betsComeDown(player) },
         { yesKey, leaves ? "Yes, " + player.name + " leaves" : "Yes, switch to " + to },
         { MenuItem::escape, "No" }
     };
@@ -249,7 +229,7 @@ SeatMenu::choose(const ShownTable& table, const MenuItem& item)
         }
         case Page::Players:
         {
-            const ShownCandidate* other = listed(table.others, item.key);
+            const ShownCandidate* other = playerFor(table.others, item.key);
             const auto&           user  = table.seats[ShownTable::userSeat];
             if (!other) return {};
             if (!user || user->numBets == 0) return order(What::SwitchPlayer, other->id);
@@ -259,7 +239,7 @@ SeatMenu::choose(const ShownTable& table, const MenuItem& item)
         }
         case Page::Buddies:
         {
-            const ShownCandidate* buddy = listed(table.buddies, item.key);
+            const ShownCandidate* buddy = playerFor(table.buddies, item.key);
             return buddy ? order(What::BuddyJoins, buddy->id) : Choice{};
         }
         case Page::AskSwitch:
@@ -287,6 +267,9 @@ SeatMenu::choosePlayer(const ShownTable& table, char key)
         case allKey:
             close();
             return {.show = Show::All};
+        case statsKey:
+            close();
+            return {.playerId = id, .statistics = true};
         case flagsKey:
             place_->page = Page::Flags;
             return {};

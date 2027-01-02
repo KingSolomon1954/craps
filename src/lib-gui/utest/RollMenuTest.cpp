@@ -28,7 +28,7 @@ TEST_CASE("RollMenu:the formats are on a page of their own")
 
     menu.open({100.0f, 60.0f});
     CHECK(menu.menu(table, {RollMenu::Window::DeepRolls}).items[1].marked);           // The window is open
-    CHECK_FALSE(menu.menu(table, {RollMenu::Window::ShooterHands}).items[1].marked);
+    CHECK_FALSE(menu.menu(table).items[1].marked);
     CHECK(menu.key(table, 'f').action.what == What::Nothing);
     const Gui::Menu formats = menu.menu(table);
     REQUIRE(formats.items.size() == 5);
@@ -86,12 +86,14 @@ TEST_CASE("BetMaker:the roll history has a menu and a window")
 
     // Escape closes the front one first
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     REQUIRE(maker.progressiveWindow().isOpen());
     (void) maker.key(table, Gui::MenuItem::escape);
     CHECK_FALSE(maker.progressiveWindow().isOpen());
     CHECK(window.isOpen());
     (void) maker.key(table, 'v');
-    (void) maker.key(table, 'p');                            // The payouts, in front
+    (void) maker.key(table, 'p');
+    (void) maker.key(table, 't');                            // The payouts, in front
     maker.pressRight(table, bar);
     (void) maker.key(table, 'd');                            // To the front again
     REQUIRE(window.isOpen());
@@ -108,7 +110,7 @@ TEST_CASE("BetMaker:the roll history has a menu and a window")
 
     maker.pressRight(table, bar);
     (void) maker.key(table, 'h');
-    CHECK(maker.shooterHandsWindow().isOpen());
+    CHECK(maker.takeStatistics());                           // In their own window
     CHECK_FALSE(window.isOpen());
 
     maker.pressRight(table, bar);

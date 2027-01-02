@@ -15,10 +15,12 @@
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/ChipStrip.h>
-#include <gui/table/DiceStats.h>
+#include <gui/help/HelpPage.h>
+#include <gui/table/HotKeys.h>
 #include <gui/table/RollMenu.h>
 #include <gui/table/SeatMenu.h>
 #include <gui/table/TableLayout.h>
+#include <gui/table/TopMenu.h>
 #include <gui/core/GuiMemory.h>
 #include <gui/windows/WindowStack.h>
 #include <SFML/System/Clock.hpp>
@@ -44,14 +46,17 @@ public:
     void release() { windows_.release(); }
     TableAction press(const ShownTable& table, sf::Vector2f point);
     void pressRight(const ShownTable& table, sf::Vector2f point);
-    void type(char32_t character) { entry_.type(character); seatMenu_.type(character); }
+    void type(char32_t character);
     TableAction key(const ShownTable& table, char key);
+    TableAction closeGame();         ///< Asks first, but not a second time
     void tell(const Notice& notice);
     void recall(const GuiMemory& memory);
     void setPixels(float scale);     ///< For one design unit
     void tableChanged(const ShownTable& before, const ShownTable& now);
     void ordered(const TableAction& action);
     bool applyFocus(ShownTable& table) const;   ///< True when it changes what shows
+    std::optional<StatsRequest> takeStatistics();   ///< What to show, once
+    std::optional<HelpPage> takeHelp();             ///< The same
     /// @}
 
     /// @name Observers
@@ -59,14 +64,15 @@ public:
     bool menuOpen() const
     {
         return menu_.isOpen() || entry_.isOpen() || rollMenu_.isOpen() ||
-               seatMenu_.isOpen();
+               seatMenu_.isOpen() || topMenu_.isOpen();
     }
-    bool isTyping() const { return entry_.isTyping() || seatMenu_.isTyping(); }
+    bool isTyping() const
+    {
+        return entry_.isTyping() || seatMenu_.isTyping() || topMenu_.isTyping();
+    }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
-    const FloatingWindow& shooterHandsWindow() const { return windows_.at(shooterHands); }
-    const FloatingWindow& diceStatsWindow()    const { return windows_.at(diceStats); }
-    DiceStats::View diceView() const { return diceView_; }
+    const FloatingWindow& hotKeysWindow()      const { return windows_.at(hotKeys); }
     GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
     bool tipsOn() const { return tips_; }
@@ -80,8 +86,7 @@ public:
 private:
     static constexpr std::size_t progressive  = 0; ///< In windows_
     static constexpr std::size_t deepRolls    = 1;
-    static constexpr std::size_t shooterHands = 2;
-    static constexpr std::size_t diceStats    = 3;
+    static constexpr std::size_t hotKeys      = 2;
 
     TableStyle  style_;
     TableLayout layout_;
@@ -90,6 +95,7 @@ private:
     BetEntry    entry_;
     RollMenu    rollMenu_;
     SeatMenu    seatMenu_;
+    TopMenu     topMenu_;
     WindowStack windows_;
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
     std::optional<Notice> notice_;
@@ -102,21 +108,26 @@ private:
 
     std::string           focus_;         ///< The player whose bets show alone, or empty
     std::vector<BetPlace> fresh_;         ///< Bets of the user since then, until a roll
-    DiceStats::View diceView_;            ///< What that window is about
+    std::optional<StatsRequest> statistics_;  ///< Asked for, and not taken yet
+    std::optional<HelpPage>     help_;        ///< The same
 
     bool flashing() const;
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }
     void toggleProgressive();
+    void closeMenus();
+    TopMenu::Marks marks() const;
     std::vector<RollMenu::Window> openRollWindows() const;
     void drawWindowTips(Canvas& canvas, const ShownTable& table, sf::Vector2f mouse) const;
     void drawProgressive(Canvas& canvas, const ShownTable& table) const;
-    void drawDiceStats(Canvas& canvas, const ShownTable& table) const;
     TableAction click(const ShownTable& table, sf::Vector2f point);
+    TableAction bet(const ShownTable& table, const ShownOffer& offer);
+    TableAction betByKey(const ShownTable& table, BetName name);
     std::optional<BetPlace> litPlace(const ShownTable& table) const;
     TableAction chosen(const ShownTable& table, const ShownOffer* offer,
                        const BetMenu::Choice& choice);
     TableAction chosen(const RollMenu::Choice& choice);
     TableAction chosen(const SeatMenu::Choice& choice);
+    TableAction chosen(const ShownTable& table, const TopMenu::Choice& choice);
     void focusOn(const std::string& playerId);
     const ShownOffer* menuOffer(const ShownTable& table) const;
     void lightUp(Canvas& canvas, const ShownTable& table, const TableSpot& spot) const;
@@ -148,15 +159,19 @@ private:
     reason. The tip says what a click would do.
 @li A click that cannot bet gives a notice that says why. When the chips are
     the reason, the amount in the strip flashes.
-@li The title of the progressive strip, and the v key, open and close the
+@li The keys p, c, d and k do what a click on Pass Line, Come, Don't Pass and
+    Don't Come does. Without chips and a last fill they ask for the amount. The q key opens the
+    list of QuickBets.
+@li The names in the top bar open a TopMenu, and so do the keys g, b, v, s and h.
+    closeGame() is for when the window is closed.
+@li The title of the progressive strip, and the View menu, open and close the
     window of the progressive bets. It is over the table and takes the clicks
     there. Play goes on while it is open. The first box of a bet in it works like
     a location of the felt, and the right button works on all of its boxes.
-@li The button in that window, and the p key, change to the page of the payouts
+@li The button in that window, and the t key, change to the page of the payouts
     and back. It takes no bets. Escape goes back too, and then closes.
 @li The right button on the roll history opens its menu, which opens and closes the
-    windows of the last 120 rolls, of the shooters' hands and of the dice. The a
-    and p keys change what the last one is about, while it is in front. Where windows overlap, the one clicked last is
+    window of the last 120 rolls. Where windows overlap, the one clicked last is
     in front, and Escape closes that one.
 @li The right button on a seat opens its menu, which can show the player's bets alone.
     The label that says so brings back the others, and so does Escape when no

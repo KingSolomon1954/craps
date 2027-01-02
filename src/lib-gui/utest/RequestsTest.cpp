@@ -80,6 +80,9 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     for (const auto& [what, wanted] :
          {std::pair{What::RenamePlayer, Ctrl::PlayerAction::Rename},
           std::pair{What::BuddyJoins,   Ctrl::PlayerAction::BuddyJoins},
+          std::pair{What::DeletePlayer, Ctrl::PlayerAction::Delete},
+          std::pair{What::BuddyPlays,   Ctrl::PlayerAction::BuddyPlays},
+          std::pair{What::BuddyWatches, Ctrl::PlayerAction::BuddyWatches},
           std::pair{What::BuddyLeaves,  Ctrl::PlayerAction::BuddyLeaves}})
     {
         auto manage = next<Ctrl::ReqManagePlayer>();
@@ -135,6 +138,10 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     Gui::sendRequest({What::RemoveBet, progressive}, "Ivy");
     CHECK(down.get().progressiveId == 9);
 
+    auto allDown = next<Ctrl::ReqTakeDownAllBets>();
+    Gui::sendRequest({What::TakeDownAll}, "Ivy");
+    CHECK(allDown.get().playerId == "Ivy");
+
     auto quickRun = next<Ctrl::ReqEditQuickBets>();
     action = {What::SaveQuickBet, progressive};
     action.quickBet = {"Inside", false};
@@ -148,6 +155,25 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     Gui::sendRequest({.what = What::SetRollFormat,
                       .rollFormat = Ctrl::RollHistoryFormat::DiceComma}, "Ivy");
     CHECK(format.get().format == Ctrl::RollHistoryFormat::DiceComma);
+
+    auto fresh = next<Ctrl::ReqManagePlayer>();
+    Gui::sendRequest({.what = What::CreatePlayer,
+                      .player = {"", "Rose", "Likes the field"}}, "Ivy");
+    const Ctrl::ReqManagePlayer create = fresh.get();
+    CHECK(create.action      == Ctrl::PlayerAction::Create);
+    CHECK(create.name        == "Rose");
+    CHECK(create.description == "Likes the field");
+
+    auto go = next<Ctrl::ReqSwitchTable>();
+    Gui::sendRequest({.what = What::SwitchTable, .table = {"T-2", false}}, "Ivy");
+    const Ctrl::ReqSwitchTable going = go.get();
+    CHECK(going.tableId == "T-2");
+    CHECK_FALSE(going.buddiesFollow);
+
+    auto follow = next<Ctrl::ReqSetBuddyFollow>();
+    Gui::sendRequest({.what = What::SetBuddyFollow,
+                      .table = {.follow = Ctrl::BuddyFollow::Ask}}, "Ivy");
+    CHECK((follow.get().value == Ctrl::BuddyFollow::Ask));   // No text for doctest
 
     auto undo = next<Ctrl::ReqUndoBet>();
     Gui::sendRequest({What::Undo}, "Ivy");

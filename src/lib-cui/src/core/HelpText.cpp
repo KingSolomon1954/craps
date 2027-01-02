@@ -92,16 +92,6 @@ HelpText::keys()
 //----------------------------------------------------------------
 
 std::string
-HelpText::docsBaseUrl(std::string_view describe)
-{
-    if (describe.empty() || describe.find('+') != std::string_view::npos)
-        return std::string(SiteRoot) + "latest/";
-    return std::string(SiteRoot) + "v" + std::string(describe) + "/";
-}
-
-//----------------------------------------------------------------
-
-std::string
 HelpText::userGuide(const std::string& docsBaseUrl)
 {
     // A long pre-release name can make the direct link wider than the

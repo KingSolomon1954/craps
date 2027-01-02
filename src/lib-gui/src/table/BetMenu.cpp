@@ -7,6 +7,7 @@
 #include <gui/table/BetMenu.h>
 #include <gui/table/BetPlan.h>
 #include <gui/table/FlagItems.h>
+#include <gui/table/TakeDownItems.h>
 #include <gui/table/Words.h>
 
 using namespace Gui;
@@ -78,19 +79,6 @@ whyNoAutoOdds(const ShownOffer& offer)
 //----------------------------------------------------------------
 
 std::string
-whyNoRemove(const ShownOffer& offer)
-{
-    if (offer.betId == 0) return "You have no bet here.";
-    if (!offer.removable && offer.place().isProgressive())
-    {
-        return "This bet has to stay while a point is on, until it reaches a count that pays.";
-    }
-    return offer.removable ? "" : "This bet has to stay until it wins or loses.";
-}
-
-//----------------------------------------------------------------
-
-std::string
 whyNoFlags(const ShownOffer& offer)
 {
     if (offer.takesFlags)        return "";
@@ -138,7 +126,7 @@ BetMenu::progressiveMenu(const ShownTable& table, const ShownOffer& offer)
         { amountKey, "Enter Amount...", offer.whyNot },
         { removeKey, offer.betId == 0 ? "Remove Bet"
                      : "Remove Bet (" + toString(offer.returns) + " back)",
-          whyNoRemove(offer) },
+          whyNoTakeDown(offer) },
         { quickKey,  "Save as a QuickBet...",
           offer.betId == 0 ? "You have no bet here to save." : "" },
         { statsKey,  betTitle(offer) + "..." },
@@ -171,7 +159,7 @@ BetMenu::menu(const ShownTable& table) const
         { amountKey, "Enter Amount...", bet->whyNot },
         { oddsKey,   withAmount("Remove Odds", bet->oddsNow), whyNoOdds(*bet) },
         { removeKey, withAmount(bet->oddsNow ? "Remove Bet and Odds" : "Remove Bet",
-                                bet->betNow + bet->oddsNow), whyNoRemove(*bet) },
+                                bet->betNow + bet->oddsNow), whyNoTakeDown(*bet) },
         { autoKey,   (bet->autoOdds.empty() ? "Set AutoOdds"
                                             : "Change AutoOdds (" + bet->autoOdds + ")") +
                      "...", whyNoAutoOdds(*bet) },

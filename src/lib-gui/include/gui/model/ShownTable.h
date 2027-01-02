@@ -6,11 +6,13 @@
 
 #pragma once
 
+#include <controller/configuration/BuddyFollow.h>
 #include <controller/configuration/RollHistoryFormat.h>
 #include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
 #include <craps/ProgressiveKind.h>
 #include <gen/MoneyUtils.h>
+#include <gui/model/ShownStats.h>
 #include <array>
 #include <cstddef>
 #include <optional>
@@ -168,6 +170,7 @@ struct ShownOffer
     Gen::Money  oddsNow  = 0;
     Gen::Money  returns    = 0;   ///< What the user gets back for taking it down
     bool        removable  = false;
+    bool        undoable   = true;   ///< Undo can put it back once it is down
     bool        takesFlags = false;   ///< The bet, or its odds, can be turned off
     std::vector<Ctrl::BetFlags::Change> flags;  ///< Those in effect
     unsigned    autoPoint = 0;    ///< The number its AutoOdds are for, 0 if none
@@ -180,26 +183,31 @@ struct ShownOffer
 /// A QuickBet of the user
 struct ShownQuickBet
 {
+    struct Bet
+    {
+        BetPlace    place;
+        std::string words;        ///< "Place 6 $24"
+        Gen::Money  amount = 0;
+    };
     std::string name;
     std::string bets;             ///< "Place 6 $24, Place 8 $24"
+    std::vector<Bet> each{};      ///< The same bets
 };
 
-/// What the dice did, in one session or in all of them
-struct ShownDice
+/// The user's AutoOdds
+struct ShownAutoOdds
 {
-    struct Hardway
+    static constexpr std::array<unsigned, 6> points{4, 5, 6, 8, 9, 10};
+
+    struct Bet
     {
-        unsigned made   = 0;
-        unsigned easy   = 0;      ///< Lost to the number made the easy way
-        unsigned sevens = 0;      ///< Lost to a seven
+        BetName     name = BetName::Invalid;
+        std::string all;                    ///< "4:3x 5:4x", or "none"
+        std::array<std::string, 6> each{};  ///< "3x", "$50", "max" or "none"
     };
-    unsigned rolls = 0;
-    unsigned hands = 0;           ///< Ended by a seven out
-    unsigned made  = 0;           ///< Points
-    std::array<unsigned, 13> all{};      ///< By the total of the dice
-    std::array<unsigned, 13> pointOn{};  ///< Only rolls with the point on
-    std::array<unsigned, 13> since{};    ///< Rolls since the total. Only for a session.
-    std::array<Hardway, 11>  hardways{}; ///< At 4, 6, 8 and 10
+    bool             on     = false;
+    bool             anySet = false;
+    std::vector<Bet> bets;        ///< The four that can have odds
 };
 
 /// A player who is not at the table but can come
@@ -208,6 +216,16 @@ struct ShownCandidate
     std::string id;
     std::string name;
     std::string about;            ///< A few words, or nothing
+    bool        playing = false;  ///< A buddy who makes bets, not one who only watches
+};
+
+/// A table the user can go to, or is at
+struct ShownPlace
+{
+    std::string id;
+    std::string name;
+    std::string about;
+    bool        here = false;
 };
 
 struct ShownTable
@@ -230,16 +248,19 @@ struct ShownTable
     std::array<std::optional<ShownPlayer>, numSeats> seats;
     ShownHouse               house;
     std::vector<ShownRoll>   history;   ///< Newest first
-    ShownDice                dice;      ///< This session
-    ShownDice                diceAllTime;  ///< This session too
     std::vector<ShownOffer>  offers;    ///< One for each place, see copyOffers()
     std::vector<ShownQuickBet> quickBets;
+    ShownAutoOdds              autoOdds;
     std::vector<ShownLadder>   ladders;  ///< One for each progressive bet and number
     std::vector<ShownCandidate> others;     ///< Whom the user can switch to
     std::vector<ShownCandidate> buddies;    ///< Who can join
+    std::vector<ShownCandidate> seated;     ///< The buddies at the table
+    std::vector<ShownPlace>     tables;     ///< All of them
+    Ctrl::BuddyFollow           buddyFollow = Ctrl::BuddyFollow::Follow;
     std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
+    std::optional<ShownStats> stats;   ///< While the statistics window is open
 
     // Not from the table: what the user wants to see of it
     std::optional<std::size_t> focus;   ///< Only the bets of this seat, or of all
@@ -256,7 +277,8 @@ const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
 const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, offers, quickBets, canUndo and who can come need more than the table, and are left to the caller.
+/// rollFormat, offers, quickBets, autoOdds, canUndo and who can come need more
+/// than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 
 /*-----------------------------------------------------------*//**

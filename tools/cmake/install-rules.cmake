@@ -15,7 +15,8 @@
 # /usr/local or /usr, so an install anywhere under those works. Nothing is
 # placed in a player's own areas; the game seeds those on first run.
 #
-# images/ and audio/ are not installed. Nothing reads them yet.
+# fonts/ and images/ are not installed. Only the GUI reads them, and it is not
+# released yet. Nothing reads audio/ yet.
 #
 # The third-party notices are not installed by this file. The release
 # packaging step generates them from docs/src/licenses.

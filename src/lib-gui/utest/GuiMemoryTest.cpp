@@ -79,6 +79,16 @@ TEST_CASE("GuiMemory:a file that makes no sense is no file")
     CHECK_FALSE(part.progressive);
     CHECK_FALSE(folder.with("settings: {}\nwindows: {progressive: {x: 5}}\n").progressive);
     CHECK_FALSE(folder.with("settings: {}\nwindows: 7\n").progressive);
+
+    CHECK_FALSE(folder.with("settings: {}\nwindows: {statistics: {x: 5, y: 5, width: 0,"
+                            " height: 720}}\n").statistics);
+    GuiMemory beside;
+    beside.statistics = Gui::DesktopPlace{{-1300, 90}, {1280u, 720u}};
+    beside.save(folder.dir);
+    const GuiMemory again = GuiMemory::load(folder.dir);
+    REQUIRE(again.statistics);
+    CHECK(again.statistics->corner == sf::Vector2i{-1300, 90});
+    CHECK(again.statistics->size   == sf::Vector2u{1280u, 720u});
 }
 
 //----------------------------------------------------------------

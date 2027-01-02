@@ -16,6 +16,8 @@ constexpr float titleHigh = 48.0f;
 constexpr float rowHigh   = 32.0f;
 constexpr float margin    = 8.0f;
 
+constexpr sf::Color detailInk{172, 190, 232};  ///< Not grey, which is for what is off
+
 } // namespace
 
 //----------------------------------------------------------------
@@ -106,7 +108,8 @@ Menu::draw(Canvas& canvas, const TableStyle& style, sf::Vector2f corner,
         {
             const float used = canvas.textWidth(item.words, look) + 18.0f;
             canvas.text(canvas.cutToFit(item.detail, look, room - used),
-                        at(62.0f + used), {Face::Text, 18.0f, style.off, Align::Left});
+                        at(62.0f + used), {Face::Text, 18.0f, on ? Gradient{detailInk} : style.off,
+                         Align::Left});
         }
         if (item.marked)
         {

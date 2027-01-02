@@ -172,7 +172,12 @@ BetExecutor::apply(Craps::Player& player,
             auto r = player.makeOrChangeBet(spec.betName, spec.amount, spec.pivot);
             if (!r)
             {
-                out.reason = r.error().description();
+                // The error is worded for the log, so ask the table first
+                if (player.findBet(spec.betName, spec.pivot) != nullptr ||
+                    player.isBetAllowed(spec.betName, out.reason))
+                {
+                    out.reason = r.error().description();
+                }
             }
             else
             {

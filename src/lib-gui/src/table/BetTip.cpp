@@ -293,7 +293,7 @@ Gui::drawProgressiveTip(Canvas& canvas, const TableStyle& style,
 {
     std::vector<Line> lines;
     lines.push_back({"Progressive Bets", heading(style.gold)});
-    lines.push_back({isOpen ? "Click or v to close" : "Click or v to open",
+    lines.push_back({isOpen ? "Click, or keys v p, to close" : "Click, or keys v p, to open",
                      {Face::TextBold, 18.0f, style.gold, Align::Left}});
     addFolded(lines, canvas, "Small bets that pay more as a streak builds",
               plain(style));

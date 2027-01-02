@@ -6,8 +6,11 @@
 
 #include <gui/core/GuiThread.h>
 #include <gui/core/GuiMemory.h>
+#include <gui/core/HelpWindow.h>
+#include <gui/core/HotKey.h>
 #include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
+#include <gui/core/StatsWindow.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/draw/Canvas.h>
 #include <gui/model/Offers.h>
@@ -21,6 +24,7 @@
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/UndoManager.h>
+#include <craps/CrapsTable.h>
 #include <gen/EventManager.h>
 #include <gen/Logger.h>
 #include <SFML/Graphics.hpp>
@@ -30,36 +34,6 @@
 #include <utility>
 
 using namespace Gui;
-
-namespace {
-
-//----------------------------------------------------------------
-//
-// The character of a hot key, or 0. Not from typed text, which repeats
-// while a key is down.
-//
-char
-hotKey(sf::Keyboard::Key key)
-{
-    using Key = sf::Keyboard::Key;
-    const auto from = [key](Key first, char character)
-    {
-        return static_cast<char>(character + static_cast<int>(key) -
-                                 static_cast<int>(first));
-    };
-    if (key >= Key::A       && key <= Key::Z)       return from(Key::A, 'a');
-    if (key >= Key::Num0    && key <= Key::Num9)    return from(Key::Num0, '0');
-    if (key >= Key::Numpad0 && key <= Key::Numpad9) return from(Key::Numpad0, '0');
-    switch (key)
-    {
-        case Key::Escape:    return MenuItem::escape;
-        case Key::Enter:     return EntryWindow::enter;  // The number pad's too
-        case Key::Backspace: return EntryWindow::backspace;
-        default:             return '\0';
-    }
-}
-
-} // namespace
 
 //----------------------------------------------------------------
 
@@ -85,12 +59,13 @@ GuiThread::start()
     std::future<void>  result = opened.get_future();
     const std::filesystem::path shared = Gbl::pConfigMgr->getString(
         Ctrl::ConfigManager::KeyDirsSysShared).value();
-    const Dirs dirs{shared / "fonts", Gbl::pConfigMgr->getString(
-        Ctrl::ConfigManager::KeyDirsUsrState).value()};
+    const Dirs dirs{shared / "fonts", shared / "images", Gbl::pConfigMgr->getString(
+        Ctrl::ConfigManager::KeyDirsUsrState).value(), Gbl::pConfigMgr->getString(
+        Ctrl::ConfigManager::KeyDirsUsrConfig).value()};
     thread_ = std::thread(&GuiThread::threadFunc, this, std::move(opened), dirs);
     result.get();  // Waits, and throws here what went wrong there
 
-    watcher_.start([]
+    watcher_.start([this]
     {
         const std::string user = Ctrl::CrapsReaders::getUserPlayerId();
         ShownTable copy = copyTable(*Gbl::pTable, user);
@@ -101,9 +76,16 @@ GuiThread::start()
             copyAutomation(copy, prefs->quickBets(), prefs->autoOdds());
         }
         copyRoster(copy, Gbl::pPlayerMgr->listPlayers());
+        for (const auto& place : Ctrl::CrapsReaders::readTableList())
+        {
+            copy.tables.push_back({place.tableId, place.tableName, place.shortDescription,
+                                   place.tableId == Gbl::pTable->getTableId()});
+        }
+        copy.buddyFollow = Ctrl::CrapsReaders::readBuddyFollow();
         copy.userId     = user;
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
+        copy.stats      = stats_.copy();
         return copy;
     });
 }
@@ -166,7 +148,14 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
     ShownTable shown;
     Backdrop   backdrop;  // Changes only when the shown table does
     BetMaker   betMaker(table.style());
-    betMaker.recall(GuiMemory::load(dirs.state));
+    const GuiMemory memory = GuiMemory::load(dirs.state);
+    betMaker.recall(memory);
+
+    StatsWindow                 statsWindow(fonts, table.style());
+    std::optional<StatsSubject> asked;          // For the copies of the table
+    statsWindow.recall(memory.statistics);
+    HelpWindow helpWindow(fonts, table.style(), dirs.images, dirs.settings);
+    helpWindow.recall(memory.help);
 
     bool       held   = false;  // The countdown, for a menu
     bool       typing = false;  // Before the last key went down
@@ -190,7 +179,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         {
             if (event->is<sf::Event::Closed>())
             {
-                Gen::EventManager::instance().publish(Ctrl::ReqTerminate{});
+                carryOut(betMaker.closeGame());
             }
             else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
             {
@@ -235,6 +224,24 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
             betMaker.tableChanged(shown, *newer);
             shown = std::move(*newer);
             backdrop.expire();
+            statsWindow.expire();
+            helpWindow.expire();
+        }
+        if (const auto request = betMaker.takeStatistics())
+        {
+            statsWindow.open(*request, window.getPosition());
+        }
+        if (const auto page = betMaker.takeHelp())
+        {
+            helpWindow.open(*page, window.getPosition());
+        }
+        statsWindow.update(shown);
+        helpWindow.update(shown);
+        if (statsWindow.subject() != asked)
+        {
+            asked = statsWindow.subject();
+            stats_.ask(asked);
+            watcher_.copyAgain();
         }
         if (betMaker.applyFocus(shown)) backdrop.expire();
         // After the table, because a roll takes the notice away
@@ -263,7 +270,10 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
 
     try
     {
-        betMaker.memory().save(dirs.state);
+        GuiMemory now  = betMaker.memory();
+        now.statistics = statsWindow.place();
+        now.help       = helpWindow.place();
+        now.save(dirs.state);
     }
     catch (const std::exception& e)  // The game is over all the same
     {

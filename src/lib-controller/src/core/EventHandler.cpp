@@ -9,11 +9,13 @@
 #include <controller/automation/BuddyRunner.h>
 #include <controller/configuration/ConfigManager.h>
 #include <controller/core/EventHandler.h>
+#include <controller/core/MoneyRecorder.h>
 #include <controller/core/GameEvents.h>
 #include <controller/core/GameMain.h>
 #include <controller/core/Globals.h>
 #include <controller/core/PlayerManager.h>
 #include <controller/core/TableManager.h>
+#include <controller/core/TakeDownAll.h>
 #include <controller/automation/LastFill.h>
 #include <controller/core/UndoBet.h>
 #include <controller/core/UndoManager.h>
@@ -58,6 +60,12 @@ EventHandler::EventHandler()
         [this](const Ctrl::ReqRemoveProgressiveBet& ev)
         {
             this->onReqRemoveProgressiveBet(ev);
+        });
+
+    Gen::EventManager::instance().subscribe<Ctrl::ReqTakeDownAllBets>(
+        [this](const Ctrl::ReqTakeDownAllBets& ev)
+        {
+            this->onReqTakeDownAllBets(ev);
         });
 
     Gen::EventManager::instance().subscribe<Ctrl::ReqApplyQuickBets>(
@@ -560,7 +568,7 @@ EventHandler::onReqEditAutoOdds(const Ctrl::ReqEditAutoOdds& ev) const
                 rsp.message = "AutoOdds for " + where + ": " +
                               (st.isSet() ? "set to " + st.toString() : "unset");
                 if (st.isSet() && !ao.enabled())
-                    rsp.message += "\nAutoOdds is off; turn it on in Configure.";
+                    rsp.message += "\nAutoOdds is off; turn it on in the AutoOdds menu.";
             }
             break;
         }
@@ -808,6 +816,54 @@ EventHandler::onReqSetBetFlags(const Ctrl::ReqSetBetFlags& ev) const
 //----------------------------------------------------------------
 
 void
+EventHandler::onReqTakeDownAllBets(const Ctrl::ReqTakeDownAllBets& ev) const
+{
+    const std::string fname("EventHandler::onReqTakeDownAllBets(): ");
+    LOG_TRACE("Entered " + fname);
+
+    Ctrl::RspTakeDownAllBets rsp;
+    rsp.correlationId = ev.correlationId;
+    rsp.playerId      = ev.playerId;
+
+    Gen::ErrorPass ep;
+    Craps::Player* pPlayer = Gbl::pPlayerMgr->getPlayer(ev.playerId, ep);
+    std::string why;
+    if (pPlayer == nullptr || Gbl::pTable == nullptr)
+    {
+        why = "That player is not at a table.";
+    }
+    else if (!Gbl::pTable->isBettingOpen())
+    {
+        why = "Betting is closed while the dice are rolling. "
+              "Try again when betting reopens.";
+    }
+    else
+    {
+        const TakenDown result = takeDownAll(*pPlayer, *Gbl::pTable);
+        if (result.nothing()) why = result.message();
+        else                  rsp.message = result.message();
+    }
+
+    if (why.empty())
+    {
+        rsp.accepted = true;
+        LOG_INFO(fname + rsp.message);
+    }
+    else
+    {
+        Gen::ErrorPass error;
+        EP_SET(error, Gen::ErrorPass::ErrorName::NoPermissionError,
+                      Gen::ErrorPass::ErrorType::ProcessingError,
+                      Gen::ErrorPass::Severity::Indeterminate, why);
+        error.setErrorName("No Bets Taken Down");
+        rsp.error = std::move(error);
+    }
+    Gen::EventManager::instance().publish(rsp);
+}
+
+//----------------------------------------------------------------
+
+void
 EventHandler::onReqUndoBet(const Ctrl::ReqUndoBet& ev) const
 {
     const std::string fname("EventHandler::onReqUndoBet(): ");
@@ -1046,7 +1102,9 @@ EventHandler::onReqRollDice(const Ctrl::ReqRollDice& ev) const
     autoRoller_.onRollStarting();           // A person rolling ends any count
     buddyRunner_.beforeRoll();              // Buddies that have not bet yet
     UndoManager::instance().clear();        // Bets are about to be decided
+    const unsigned point = Gbl::pTable->getPoint();
     Gbl::pTable->rollDice();
+    MoneyRecorder::instance().record(*Gbl::pTable, point);
     
     // No response event
 }

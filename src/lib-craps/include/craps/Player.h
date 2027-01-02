@@ -118,6 +118,7 @@ public:
     BetPtr               getBet(const BetId& betId, Gen::ErrorPass& ep) const;
     Craps::BetId         getBet(BetName betName, size_t pivot, Gen::ErrorPass& ep) const;
     BetPtr               findBet(BetName betName, unsigned pivot) const;
+    bool                 isBetAllowed(BetName betName, std::string& diag) const;
     Bets                 getBets()                                const;
     Bets                 getOddsBets()                            const;
 

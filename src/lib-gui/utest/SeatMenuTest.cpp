@@ -41,7 +41,7 @@ TEST_CASE("SeatMenu:only the user has the betting flags")
     SeatMenu   menu;
     menu.open("P-2", {500.0f, 500.0f});
     CHECK(menu.menu(table).title == "Paige");
-    REQUIRE(menu.menu(table).items.size() == 4);
+    REQUIRE(menu.menu(table).items.size() == 5);
     CHECK(menu.menu(table).items[0].words == "Show Paige’s Bets Only");
     CHECK(menu.menu(table).items[1].marked);                  // All, now
     CHECK(menu.key(table, 'g').action.what == What::Nothing);
@@ -125,6 +125,7 @@ TEST_CASE("BetMaker:shows the bets of one player")
     CHECK_FALSE(table.focus);
     CHECK(choose(2, 'o'));
     (void) maker.key(table, 'v');
+    (void) maker.key(table, 'p');
     (void) maker.key(table, Gui::MenuItem::escape);           // Only the window
     CHECK_FALSE(maker.applyFocus(table));
     (void) maker.key(table, Gui::MenuItem::escape);
@@ -176,7 +177,7 @@ TEST_CASE("SeatMenu:a buddy joins at an open seat, and leaves")
     CHECK_FALSE(menu.isOpen());
 
     menu.open("P-2", {500.0f, 500.0f});                       // No bets, so at once
-    CHECK(menu.menu(table).items[2].words == "Paige Leaves Table");
+    CHECK(menu.menu(table).items[3].words == "Paige Leaves Table");
     const Gui::TableAction leaves = menu.key(table, 'l').action;
     CHECK(leaves.what == What::BuddyLeaves);
     CHECK(leaves.player.id == "P-2");
@@ -275,13 +276,21 @@ TEST_CASE("Roster:who can come to the table")
     Gui::copyRoster(table,
         {{.playerId = "1", .name = "Ivy",    .kind = Kind::User, .isUser = true, .atTable = true},
          {.playerId = "2", .name = "Nathan", .description = "Me too", .kind = Kind::User},
-         {.playerId = "3", .name = "Paige",  .kind = Kind::Buddy, .atTable = true},
+         {.playerId = "3", .name = "Paige",  .kind = Kind::Buddy, .atTable = true,
+          .playing = true},
          {.playerId = "4", .name = "Lenny",  .kind = Kind::Buddy}});
     REQUIRE(table.others.size() == 1);
     CHECK(table.others[0].id == "2");
     CHECK(table.others[0].about == "Me too");
     REQUIRE(table.buddies.size() == 1);
     CHECK(table.buddies[0].name == "Lenny");
+    REQUIRE(table.seated.size() == 1);
+    CHECK(table.seated[0].id == "3");
+    CHECK(table.seated[0].playing);
+    table.seats[ShownTable::userSeat] = Gui::ShownPlayer{.name = "Ivy"};
+    CHECK_FALSE(Gui::whyNotNewName(table, "ivy").empty());
+    CHECK_FALSE(Gui::whyNotNewName(table, "Lenny").empty());
+    CHECK(Gui::whyNotNewName(table, "Rose").empty());
     CHECK(Gui::whyNotName(table, "ivy").empty());             // The user's own
     CHECK_FALSE(Gui::whyNotName(table, "PAIGE").empty());
     CHECK_FALSE(Gui::whyNotName(table, std::string(17, 'x')).empty());
