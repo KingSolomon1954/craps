@@ -7,6 +7,7 @@
 #include "gen/TimerManager.h"
 
 #include <atomic>
+#include <future>
 #include <iostream>
 #include <string>
 #include <thread>
@@ -130,6 +131,23 @@ TEST_CASE("TimerManager")
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
         CHECK(fired == true);
+    }
+}
+
+//----------------------------------------------------------------
+//
+// The thread once started before the members it uses were there. About one
+// in a thousand then never fired, and could not be stopped.
+//
+TEST_CASE("TimerManager:each one works from the start")
+{
+    for (int i = 0; i < 5000; ++i)
+    {
+        std::promise<void> fired;
+        TimerManager manager;
+        manager.createTimer([&] { fired.set_value(); }, std::chrono::milliseconds(0));
+        REQUIRE(fired.get_future().wait_for(std::chrono::seconds(10)) ==
+                std::future_status::ready);
     }
 }
 
