@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/table/TopMenu.h>
+#include <gui/table/AnimationItems.h>
 #include <gui/table/FlagItems.h>
 #include <gui/table/FormatItems.h>
 #include <gui/table/QuickBetItems.h>
@@ -42,6 +43,8 @@ constexpr char buddiesKey   = 'b';
 constexpr char tableKey     = 't';
 constexpr char formatKey    = 'f';
 constexpr char keysKey      = 'k';
+constexpr char animationKey = 'a';
+constexpr char stayKey      = 'd';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
 // Betting
@@ -307,6 +310,10 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
     {
         case Page::Formats:
             return formatMenu(table.rollFormat);
+        case Page::Animation:
+            return animationMenu(table.animationSpeed);
+        case Page::DiceStay:
+            return diceStayMenu(marks.diceStay);
         case Page::Flags:
             menu.title = "Betting Flags, All Bets";
             addFlagItems(menu, whyNoFlagsForAll(table), {});
@@ -365,6 +372,8 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
                 { buddiesKey, "Buddies..." },
                 { tableKey,   "Switch Table..." },
                 { formatKey,  "Format Roll History..." },
+                { animationKey, "Animation Speed..." },
+                { stayKey,    "Dice Window Stays..." },
                 { keysKey,    "Hot Keys", "", marks.hotKeys },
                 { quitKey,    "Quit..." }
             };
@@ -475,6 +484,8 @@ TopMenu::back()
             if (!pages()->back()) place_->page = Page::Main;
             return;
         case Page::Formats:
+        case Page::Animation:
+        case Page::DiceStay:
         case Page::Flags:
         case Page::AutoOdds:
         case Page::TakeDown:
@@ -521,6 +532,20 @@ TopMenu::choose(const ShownTable& table, const MenuItem& item)
             if (!format) return {};
             close();
             return {.action = {.what = What::SetRollFormat, .rollFormat = *format}};
+        }
+        case Page::DiceStay:
+        {
+            const auto stay = diceStayFor(item.key);
+            if (!stay) return {};
+            close();
+            return {.diceStay = stay};
+        }
+        case Page::Animation:
+        {
+            const auto speed = animationFor(item.key);
+            if (!speed) return {};
+            close();
+            return {.action = {.what = What::SetAnimationSpeed, .animationSpeed = *speed}};
         }
         case Page::Flags:
         {
@@ -667,9 +692,10 @@ TopMenu::chooseMain(char key)
         place_->page = key == flagsKey ? Page::Flags : Page::TakeDown;
         return {};
     }
-    if (name == Name::Game && key == formatKey)
+    if (name == Name::Game && (key == formatKey || key == animationKey || key == stayKey))
     {
-        place_->page = Page::Formats;
+        place_->page = key == formatKey    ? Page::Formats :
+                       key == animationKey ? Page::Animation : Page::DiceStay;
         return {};
     }
     close();

@@ -25,6 +25,8 @@ public:
     /// @name Modifiers
     /// @{
     void toggle(std::size_t which);
+    void open(std::size_t which, const std::string& title);   ///< In front
+    void close(std::size_t which) { windows_[which].close(); }
     void closeFront();
     void put(std::size_t which, const WindowPlace& place) { windows_[which].put(place); }
     void setSmallest(float scale);

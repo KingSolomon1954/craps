@@ -20,13 +20,22 @@ Dice
 
 * The engine picks the dice, and the animation has to end on them. So the
   throw is a prepared path with some variation, and there is no physics
-  engine.
-* A window opens over the table for the throw, and closes a moment after the
-  dice land. The user can move it, and it opens in the same place next time.
-* The throw should be more appealing than dice that only change faces. Each
-  shooter gets ready and throws in a way of its own.
-* The console's animation speed setting, including Off, applies to the GUI as
-  well.
+  engine. ``Gui::DiceThrow`` makes the path from its end: each die lies with its
+  number up, and before that it is turned back by the spin it still has to go.
+* A window opens over the table for the throw, and closes two seconds after
+  the dice land. The *Game* menu can make that one to five seconds. It does not depend on the
+  animation speed, because reading the dice takes as long after a fast throw. The table can be
+  used in the meantime. It shows the end of the table with its rubber wall
+  (``Gui::DiceScene``). The user can move it, and it opens in the same place next time.
+* The dice come from the side where the shooter sits. Each seat has a style of its own:
+  wall smacker, fist shaker, hand spread, two finger, lob and backhand. A style sets the
+  height, the bounces and the spin. Later the style will belong to the player, and hands
+  will get the dice ready and throw them.
+* While the dice are in the air, any click or key only makes them land. A bet would be
+  about a table that is no longer so. Unlike the console, the user need not wait.
+* The console's animation speed setting applies to the GUI as well, and is in the *Game*
+  menu. A throw takes about a second and a half at Slow, half of that at Normal, which is about
+  the pace of a real table, and less than half a second at Fast. With Off there is no window, and the results appear at once.
 
 After a Roll
 ^^^^^^^^^^^^
@@ -107,15 +116,19 @@ with a window open. So the GUI does not depend on pausing:
 * From the start of the throw until the dice land, new copies are held and the
   shown table does not change. Then the croupier's moves bring it up to date
   one step at a time.
-* The statistics screens read the model, since they are too large to copy.
-  They pause the countdown and cannot be opened while the dice are in the
-  air, and the dice cannot be rolled while one is open.
+* The numbers of the statistics window come with the same copy, so that window can stay
+  open during a roll.
 
 ``Gui::ShownTable`` is the shown table and ``Gui::copyTable()`` makes the copy.
 ``Gui::TableWatcher`` calls it on the event thread after each change, and gives
 the GUI thread the newest one. ``Gui::copyOffers()`` adds what the user can bet
 at each location, with the limits and last fills. The single progressive bets are not in it yet,
-only their number and total. Nothing is held yet, since there is no throw to wait for.
+only their number and total.
+
+``Gui::DiceShow`` holds the copies back. A copy with a new roll in it starts the throw, and
+waits there with all later ones until the dice have landed. It looks at the number of rolls
+and not at the events, because a copy made for an event from before the roll can already have
+the result. Notices wait as well, such as that of AutoOdds.
 
 One place holds back the results, so a window added later cannot give a roll
 away by mistake. A unit test can start a throw, change the model, and check

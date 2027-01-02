@@ -85,6 +85,7 @@ GuiThread::start()
         copy.userId     = user;
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
+        copy.animationSpeed = Ctrl::CrapsReaders::readAnimationSpeed();
         copy.stats      = stats_.copy();
         return copy;
     });
@@ -219,7 +220,10 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
                 }
             }
         }
-        if (std::optional<ShownTable> newer = watcher_.take())
+        std::optional<ShownTable> newer = watcher_.take();
+        if (newer && betMaker.holdRoll(shown, *newer)) newer.reset();
+        if (!newer) newer = betMaker.takeLanded();
+        if (newer)
         {
             betMaker.tableChanged(shown, *newer);
             shown = std::move(*newer);
@@ -245,7 +249,10 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         }
         if (betMaker.applyFocus(shown)) backdrop.expire();
         // After the table, because a roll takes the notice away
-        if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
+        if (!betMaker.diceInAir())
+        {
+            if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
+        }
         if (betMaker.menuOpen() != held)
         {
             held = !held;

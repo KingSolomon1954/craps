@@ -29,6 +29,8 @@ struct TableStyle
     Gradient  white;       ///< Lines of the felt and other lettering
     Gradient  die;
     Gradient  dieEdge;
+    Gradient  throwFelt;   ///< Of the dice window
+    sf::Color bumper;      ///< The rubber wall there
     Gradient  win;
     Gradient  lose;
     Gradient  point;       ///< A point being made, and the come out

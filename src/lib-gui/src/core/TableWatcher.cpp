@@ -217,6 +217,10 @@ TableWatcher::start(Copy copy)
     {
         Gen::EventManager::instance().publish(CopyNow{});   // It has no answer
     });
+    events.subscribe<Ctrl::ReqSetAnimationSpeed>([](const Ctrl::ReqSetAnimationSpeed&)
+    {
+        Gen::EventManager::instance().publish(CopyNow{});   // The same
+    });
     events.subscribe<Ctrl::RspUndoBet>([inbox = inbox_](const Ctrl::RspUndoBet& rsp)
     {
         inbox->onAnswer(rsp.accepted, rsp.description, rsp.error);

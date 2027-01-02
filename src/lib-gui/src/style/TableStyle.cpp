@@ -28,6 +28,8 @@ TableStyle::royalBlue()
         .white      = {sf::Color::White},
         .die        = {rgb(0xe0304a), rgb(0x970f20)},
         .dieEdge    = {rgb(0x5c0a14)},
+        .throwFelt  = {rgb(0x1a8a4c), rgb(0x0e4d2b)},
+        .bumper     = rgb(0x227052),
         .win        = {rgb(0x5fe08a)},
         .lose       = {rgb(0xff7a70)},
         .point      = {rgb(0xd9a2ff)},

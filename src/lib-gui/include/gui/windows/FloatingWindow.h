@@ -35,8 +35,10 @@ public:
     /// @name Modifiers
     /// @{
     void toggle() { isOpen_ = !isOpen_; release(); }
+    void open()   { isOpen_ = true;     release(); }
     void close()  { isOpen_ = false;    release(); }
     void put(const WindowPlace& place);
+    void rename(const std::string& title) { title_ = title; }
     void setSmallest(float scale) { smallest_ = scale; }
     bool press(sf::Vector2f point);
     void drag(sf::Vector2f point);

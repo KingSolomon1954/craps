@@ -604,6 +604,34 @@ Canvas::picture(const sf::Texture& picture, const sf::FloatRect& area, float cor
 //----------------------------------------------------------------
 
 void
+Canvas::mesh(const std::vector<sf::Vertex>& triangles)
+{
+    if (triangles.empty()) return;
+    target_.draw(triangles.data(), triangles.size(), sf::PrimitiveType::Triangles);
+}
+
+//----------------------------------------------------------------
+
+void
+Canvas::clipped(const sf::FloatRect& area, const std::function<void(Canvas&)>& draw)
+{
+    const sf::View     before = target_.getView();
+    const sf::Vector2f all(target_.getSize());
+    const sf::Vector2f low (target_.mapCoordsToPixel(area.position));
+    const sf::Vector2f high(target_.mapCoordsToPixel(area.position + area.size));
+    const auto part = [](float pixel, float most) { return std::clamp(pixel / most, 0.0f, 1.0f); };
+    const sf::Vector2f from{part(low.x,  all.x), part(low.y,  all.y)};
+    const sf::Vector2f to  {part(high.x, all.x), part(high.y, all.y)};
+    sf::View cut = before;
+    cut.setScissor({from, to - from});
+    target_.setView(cut);
+    draw(*this);
+    target_.setView(before);
+}
+
+//----------------------------------------------------------------
+
+void
 Canvas::inside(sf::Vector2f origin, float scale, const std::function<void(Canvas&)>& draw)
 {
     const sf::View     before = target_.getView();
@@ -611,6 +639,7 @@ Canvas::inside(sf::Vector2f origin, float scale, const std::function<void(Canvas
                              std::round(origin.y * scale_) / scale_};
     sf::View moved((before.getCenter() - start) / scale, before.getSize() / scale);
     moved.setViewport(before.getViewport());
+    moved.setScissor(before.getScissor());
     target_.setView(moved);
     Canvas canvas(target_, fonts_, scale_ * scale);
     draw(canvas);

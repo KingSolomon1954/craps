@@ -94,12 +94,15 @@ GuiMemory::load(const std::filesystem::path& stateDir)
         Ctrl::YamlFile file(path);
         file.load("settings");
         memory.betTips = file.getSection("settings")["betTips"].as<bool>(true);
+        const float stay = file.getSection("settings")["diceStay"].as<float>(DiceShow::usualStay);
+        if (std::isfinite(stay)) memory.diceStay = stay;
         const YAML::Node windows = file.getSection("windows");
         if (windows && windows.IsMap())
         {
             memory.progressive  = readPlace(windows["progressive"]);
             memory.deepRolls    = readPlace(windows["deepRolls"]);
             memory.hotKeys      = readPlace(windows["hotKeys"]);
+            memory.dice         = readPlace(windows["dice"]);
             memory.statistics   = readDesktopPlace(windows["statistics"]);
             memory.help         = readDesktopPlace(windows["help"]);
         }
@@ -117,11 +120,13 @@ void
 GuiMemory::save(const std::filesystem::path& stateDir) const
 {
     YAML::Node settings;
-    settings["betTips"] = betTips;
+    settings["betTips"]  = betTips;
+    settings["diceStay"] = diceStay;
     YAML::Node windows(YAML::NodeType::Map);
     if (progressive)  windows["progressive"]  = writePlace(*progressive);
     if (deepRolls)    windows["deepRolls"]    = writePlace(*deepRolls);
     if (hotKeys)      windows["hotKeys"]      = writePlace(*hotKeys);
+    if (dice)         windows["dice"]         = writePlace(*dice);
     if (statistics)   windows["statistics"]   = writeDesktopPlace(*statistics);
     if (help)         windows["help"]         = writeDesktopPlace(*help);
 

@@ -41,6 +41,7 @@ public:
         bool deepRolls    = false;
         bool hotKeys      = false;
         bool betTips      = false;
+        float diceStay    = 0.0f;    ///< In seconds
     };
 
     /// What choosing an item came to
@@ -49,6 +50,7 @@ public:
         TableAction action{};
         std::string whyNot{};        ///< The item is grey, and the menu stays
         Does        does = Does::Nothing;
+        std::optional<float> diceStay{};   ///< Chosen, in seconds
     };
 
     /// @name Modifiers
@@ -86,8 +88,8 @@ public:
 private:
     enum class Page
     {
-        Main, Formats, Flags, QuickBets, AutoOdds, AutoOddsBet, AutoOddsAmount,
-        AskClear, EditQuickBets, TakeDown, AskTakeDownAll, Players, Buddies, Tables, AskQuit
+        Main, Formats, Animation, DiceStay, Flags, QuickBets, AutoOdds, AutoOddsBet,
+        AutoOddsAmount, AskClear, EditQuickBets, TakeDown, AskTakeDownAll, Players, Buddies, Tables, AskQuit
     };
     struct Place
     {

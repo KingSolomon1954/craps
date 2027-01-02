@@ -100,6 +100,14 @@ TEST_CASE("TopMenu:what the items do")
     CHECK(flags.flags.allBets);
     CHECK(flags.flags.change == Ctrl::BetFlags::Change::Working);
 
+    const Gui::TableAction speed = choose(Name::Game, "ao").action;
+    CHECK(speed.what == What::SetAnimationSpeed);
+    CHECK((speed.animationSpeed == Ctrl::AnimationSpeed::Off));
+    CHECK_FALSE(menu.isOpen());
+    const TopMenu::Choice stay = choose(Name::Game, "d4");
+    CHECK(stay.diceStay == 4.0f);
+    CHECK(stay.action.what == What::Nothing);
+    CHECK_FALSE(menu.isOpen());
     (void) choose(Name::Game, "f");
     CHECK(menu.menu(table, {}).title == "Format Roll History");
     (void) menu.key(table, MenuItem::escape);

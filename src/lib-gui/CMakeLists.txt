@@ -8,6 +8,10 @@ find_package(SFML REQUIRED CONFIG)
 
 add_library(gui STATIC
     src/GuiView.cpp
+    src/animation/DiceScene.cpp
+    src/animation/DiceShow.cpp
+    src/animation/DiceThrow.cpp
+    src/animation/Turn.cpp
     src/core/Browser.cpp
     src/core/DesktopWindow.cpp
     src/core/GuiMemory.cpp
@@ -47,6 +51,7 @@ add_library(gui STATIC
     src/style/Fonts.cpp
     src/style/Gradient.cpp
     src/style/TableStyle.cpp
+    src/table/AnimationItems.cpp
     src/table/BetEntry.cpp
     src/table/BetMaker.cpp
     src/table/BetMenu.cpp

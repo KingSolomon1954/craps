@@ -98,7 +98,7 @@ first file, so some of these do not exist yet.
    * - ``windows``
      - The windows over the table: messages, progressive bets, dice.
    * - ``animation``
-     - Timing and movement: the hands, the croupier, the throw.
+     - Timing and movement: the throw, and later the hands and the croupier.
    * - ``dialogs``, ``menus``, ``pages``
      - Questions, menus, and full screen pages such as Statistics and Help.
 

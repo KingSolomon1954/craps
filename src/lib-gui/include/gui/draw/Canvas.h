@@ -10,6 +10,7 @@
 #include <gui/style/Gradient.h>
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RenderTarget.hpp>
+#include <SFML/Graphics/Vertex.hpp>
 #include <cstddef>
 #include <functional>
 #include <string>
@@ -71,6 +72,8 @@ public:
     std::size_t paragraph(const std::string& words, sf::Vector2f baseline,
                           const TextLook& look, float width, float lineHigh);
     void picture(const sf::Texture& picture, const sf::FloatRect& area, float corner = 0.0f);
+    void mesh(const std::vector<sf::Vertex>& triangles);
+    void clipped(const sf::FloatRect& area, const std::function<void(Canvas&)>& draw);
     void inside(sf::Vector2f origin, float scale,
                 const std::function<void(Canvas&)>& draw);
     /// @}
@@ -123,6 +126,8 @@ at every size of the window.
 @li paragraph() is text in as many lines as lines() needs for the width, and returns how
     many.
 @li picture() fills the area with it, with round corners.
+@li mesh() draws triangles, each three corners with their colors.
+@li clipped() lets the function draw, and shows only what is in the area.
 @li inside() lets the function draw with the origin moved to a point, and larger
     or smaller by the scale.
 @li crown() and castle() are as high as their size. The gate and the windows

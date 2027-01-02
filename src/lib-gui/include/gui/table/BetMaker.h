@@ -17,6 +17,7 @@
 #include <gui/table/ChipStrip.h>
 #include <gui/help/HelpPage.h>
 #include <gui/table/HotKeys.h>
+#include <gui/animation/DiceShow.h>
 #include <gui/table/RollMenu.h>
 #include <gui/table/SeatMenu.h>
 #include <gui/table/TableLayout.h>
@@ -52,6 +53,8 @@ public:
     void tell(const Notice& notice);
     void recall(const GuiMemory& memory);
     void setPixels(float scale);     ///< For one design unit
+    bool holdRoll(const ShownTable& shown, ShownTable& newer);   ///< See DiceShow::hold()
+    std::optional<ShownTable> takeLanded();
     void tableChanged(const ShownTable& before, const ShownTable& now);
     void ordered(const TableAction& action);
     bool applyFocus(ShownTable& table) const;   ///< True when it changes what shows
@@ -72,6 +75,8 @@ public:
     }
     const FloatingWindow& progressiveWindow() const { return windows_.at(progressive); }
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
+    const FloatingWindow& diceWindow()        const { return windows_.at(diceRoll); }
+    bool diceInAir() const { return dice_.inAir(); }
     const FloatingWindow& hotKeysWindow()      const { return windows_.at(hotKeys); }
     GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
@@ -87,6 +92,7 @@ private:
     static constexpr std::size_t progressive  = 0; ///< In windows_
     static constexpr std::size_t deepRolls    = 1;
     static constexpr std::size_t hotKeys      = 2;
+    static constexpr std::size_t diceRoll     = 3;
 
     TableStyle  style_;
     TableLayout layout_;
@@ -97,6 +103,8 @@ private:
     SeatMenu    seatMenu_;
     TopMenu     topMenu_;
     WindowStack windows_;
+    DiceShow    dice_;
+    std::optional<sf::Clock> rolled_;    ///< Asked for a roll that is not there yet
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
     std::optional<Notice> notice_;
     sf::Clock             told_;         ///< Since the notice came
@@ -112,6 +120,8 @@ private:
     std::optional<HelpPage>     help_;        ///< The same
 
     bool flashing() const;
+    TableAction roll();
+    void pressInAir(sf::Vector2f point);
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }
     void toggleProgressive();
     void closeMenus();
@@ -184,6 +194,11 @@ private:
     bet, and the tips of chips, seats and the roll history stay.
 @li On a chip, the user's own too, the tip says whose it is instead. A click still
     bets on the location.
+@li holdRoll() is for each new copy of the table. A new roll opens the dice window, and the
+    copy comes back from takeLanded() when the dice lie still. Until then any click or key
+    only makes them land, because a bet would be about a table that is no longer so.
+    Only the dice window can be moved.
+@li The second click of a double click does not roll again.
 @li The chips are cleared after each roll, and at another table, so that
     a click then bets the last fill.
 
