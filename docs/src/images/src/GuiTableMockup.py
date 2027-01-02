@@ -466,13 +466,14 @@ def roll_button(x, y, state):
              "#b8a878" if rolling else GOLD)
         return
     left = 0.6                          # the part of the wait that is left
-    text(x + 150, y + 33, "ROLL DICE", 28, GOLD)
-    text(x + 150, y + 57,
-         f"{SEATS[SHOOTER][0]} rolls in 6" +
-         (" (paused)" if state == "paused" else ""), 18, WHITE)
-    rect(x + 20, y + 65, 260, 8, "#3d0a1a", r=4)
-    rect(x + 20, y + 65, 260 * left, 8,
-         "#a9a9b8" if state == "paused" else GOLD, r=4)
+    rect(x, y, 300, 82, "#451823", r=16)
+    rect(x, y, 300 * left, 82, RED, r=16)
+    rect(x + 150, y, 300 * left - 150, 82, RED)         # its end is straight
+    rect(x, y, 300, 82, "none", GOLD, 5, 16)
+    text(x + 150, y + 42, "ROLL DICE", 32, GOLD)
+    text(x + 150, y + 68,
+         f"{SEATS[SHOOTER][0]} in 6 s" +
+         (" (paused)" if state == "paused" else ""), 20, WHITE)
 
 
 def draw_table(reaching=True, button="counting"):

@@ -99,6 +99,16 @@ TEST_CASE("Requests:each click becomes the Controller's request")
     CHECK(held.paused);
     CHECK(held.kind == Ctrl::PauseKind::Surface);
 
+    hold = next<Ctrl::ReqSetPaused>();
+    Gui::sendRequest({.what = What::PauseBuddyRolls, .pause = true}, "Ivy");
+    const Ctrl::ReqSetPaused byUser = hold.get();
+    CHECK(byUser.paused);
+    CHECK(byUser.kind == Ctrl::PauseKind::User);
+
+    auto rolls = next<Ctrl::ReqSetBuddyRollSettings>();
+    Gui::sendRequest({.what = What::SetBuddyRolls, .buddyRolls = {.automation = true}}, "Ivy");
+    CHECK(rolls.get().settings.automation);
+
     auto autoOdds = next<Ctrl::ReqEditAutoOdds>();
     Gui::TableAction action{What::SetAutoOdds, {.name = BetName::Come}};
     action.autoOdds = {.point = 6, .most = true};

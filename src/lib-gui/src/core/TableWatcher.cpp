@@ -20,6 +20,7 @@ struct TableWatcher::Inbox
     Copy                      copy;     // Empty when closed
     std::optional<ShownTable> newest;
     std::optional<Notice>     notice;
+    std::vector<Ctrl::UslAutoRollTimer> timer;
 
     void onChange()
     {
@@ -217,6 +218,16 @@ TableWatcher::start(Copy copy)
     {
         Gen::EventManager::instance().publish(CopyNow{});   // It has no answer
     });
+    events.subscribe<Ctrl::ReqSetBuddyRollSettings>([](const Ctrl::ReqSetBuddyRollSettings&)
+    {
+        Gen::EventManager::instance().publish(CopyNow{});   // The same
+    });
+    events.subscribe<Ctrl::UslAutoRollTimer>(
+        [inbox = inbox_](const Ctrl::UslAutoRollTimer& usl)
+    {
+        std::lock_guard<std::mutex> lock(inbox->mutex);
+        if (inbox->copy) inbox->timer.push_back(usl);
+    });
     events.subscribe<Ctrl::ReqSetAnimationSpeed>([](const Ctrl::ReqSetAnimationSpeed&)
     {
         Gen::EventManager::instance().publish(CopyNow{});   // The same
@@ -264,6 +275,16 @@ TableWatcher::takeNotice()
     if (!inbox_) return std::nullopt;
     std::lock_guard<std::mutex> lock(inbox_->mutex);
     return std::exchange(inbox_->notice, std::nullopt);
+}
+
+//----------------------------------------------------------------
+
+std::vector<Ctrl::UslAutoRollTimer>
+TableWatcher::takeTimer()
+{
+    if (!inbox_) return {};
+    std::lock_guard<std::mutex> lock(inbox_->mutex);
+    return std::exchange(inbox_->timer, {});
 }
 
 //----------------------------------------------------------------

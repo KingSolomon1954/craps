@@ -155,6 +155,29 @@ TEST_CASE("UserState: roll history format round trips")
 
 //----------------------------------------------------------------
 
+TEST_CASE("UserState: buddy rolls round trip, and bad ones are ignored")
+{
+    StateFixture fx;
+    UserState s;
+    s.table      = "las-vegas-strip.yaml";
+    s.userPlayer = "paige.yaml";
+    s.buddyRolls = {{"automation", "true"}, {"rollDelay", "4.5"}};
+    s.save(fx.dir);
+    UserState got;
+    std::string why;
+    REQUIRE(UserState::read(fx.file(), got, why));
+    CHECK(got.buddyRolls == s.buddyRolls);
+
+    fx.write("last:\n  table: a.yaml\n  userPlayer: b.yaml\n  buddyPlayers: []\n"
+             "settings:\n  buddyRolls:\n    automation: maybe\n    rollDelay: 500\n"
+             "    rollJitter: 1x\n    idleMinutes: [1]\n    other: 3\n    idleStop: false\n");
+    REQUIRE(UserState::read(fx.file(), got, why));
+    REQUIRE(got.buddyRolls.size() == 1);
+    CHECK(got.buddyRolls.at("idleStop") == "false");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE("UserState: a bad roll history format is ignored, not fatal")
 {
     StateFixture fx;

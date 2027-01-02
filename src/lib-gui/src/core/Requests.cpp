@@ -7,6 +7,8 @@
 #include <gui/core/Requests.h>
 #include <controller/core/GameEvents.h>
 #include <gen/EventManager.h>
+#include <chrono>
+#include <optional>
 
 using namespace Gui;
 
@@ -259,6 +261,21 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SetBuddyRolls:
+        {
+            Ctrl::ReqSetBuddyRollSettings request;
+            request.settings = action.buddyRolls;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
+        case TableAction::What::PauseBuddyRolls:
+        {
+            Ctrl::ReqSetPaused request;
+            request.kind   = Ctrl::PauseKind::User;
+            request.paused = action.pause;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::Undo:
         {
             Ctrl::ReqUndoBet request;
@@ -284,6 +301,27 @@ Gui::holdCountdown(bool hold)
     request.kind   = Ctrl::PauseKind::Surface;
     request.paused = hold;
     Gen::EventManager::instance().publish(request);
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::readyForRoll()
+{
+    Gen::EventManager::instance().publish(Ctrl::ReqReadyForRoll{});
+}
+
+//----------------------------------------------------------------
+
+void
+Gui::userActive()
+{
+    using Clock = std::chrono::steady_clock;
+    static std::optional<Clock::time_point> last;
+    const auto now = Clock::now();
+    if (last && now - *last < std::chrono::seconds(1)) return;
+    last = now;
+    Gen::EventManager::instance().publish(Ctrl::ReqUserActive{});
 }
 
 //----------------------------------------------------------------

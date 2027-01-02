@@ -119,8 +119,8 @@ How |AppName| Remembers
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 When you quit, |AppName| writes down your table, your player, your
-buddies, your dice animation speed and your roll history format in
-``state.yaml``. Next time, any setting you did not make in
+buddies, your dice animation speed, your roll history format and your
+buddy roll settings in ``state.yaml``. Next time, any setting you did not make in
 ``config.yaml`` is taken from there. Your own settings always take
 priority over it. If you quit with nobody else at the table, the next
 game starts that way too.
@@ -301,8 +301,8 @@ Configuration, then Buddy Rolls (press ``r``). The list shows each setting
 with its value. Pick a yes or no setting to flip it, or a number to type a
 new one. The list comes back after each change, so you can change several;
 press Esc when you are done. The change takes hold at once, even for a count
-already running, and lasts for the rest of this game. To keep a value for
-every game, put it in ``config.yaml``.
+already running, and the next games have it too. A value in ``config.yaml`` is
+used at the start of every game, no matter what you chose last time.
 
 A value in ``config.yaml`` out of range is logged and the default is used. If the buddies
 have stopped for lack of activity, a message says so, and the next key

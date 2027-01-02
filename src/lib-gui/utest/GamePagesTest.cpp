@@ -184,6 +184,44 @@ TEST_CASE_FIXTURE(GameMenu, "TablePages:goes to another table")
 
 //----------------------------------------------------------------
 
+TEST_CASE_FIXTURE(GameMenu, "BuddyPages:they can roll by themselves")
+{
+    (void) game("u");
+    CHECK_FALSE(whyNot.empty());                              // Nothing to pause
+    (void) menu.key(table, MenuItem::escape);
+
+    const TableAction on = game("brb");
+    CHECK(on.what == What::SetBuddyRolls);
+    CHECK(on.buddyRolls.automation);
+    CHECK(on.buddyRolls.rollDelay == 10.0);
+    CHECK(title() == "Buddy Rolls");                          // It stays
+    table.buddyRolls = on.buddyRolls;
+    CHECK_FALSE(keys("s").buddyRolls.idleStop);
+
+    (void) keys("d");
+    CHECK(menu.isTyping());
+    CHECK(type("1").what == What::Nothing);                   // Too short
+    CHECK(menu.isTyping());
+    (void) menu.key(table, Gui::EntryWindow::backspace);
+    CHECK(type("4x").what == What::Nothing);
+    (void) menu.key(table, Gui::EntryWindow::backspace);
+    (void) menu.key(table, Gui::EntryWindow::backspace);
+    const TableAction delay = type("4.5");
+    CHECK(delay.what == What::SetBuddyRolls);
+    CHECK(delay.buddyRolls.rollDelay == 4.5);
+    CHECK(delay.buddyRolls.automation);
+    CHECK_FALSE(menu.isTyping());
+    (void) keys("i");
+    CHECK(type("20").buddyRolls.idleMinutes == 20.0);
+    (void) keys("m");
+    (void) menu.key(table, Gui::EntryWindow::escape);
+    CHECK(title() == "Buddy Rolls");
+    (void) menu.key(table, MenuItem::escape);
+    CHECK(title() == "Buddies");
+}
+
+//----------------------------------------------------------------
+
 TEST_CASE_FIXTURE(GameMenu, "TablePages:what the buddies do")
 {
     CHECK(game("tb").what == What::Nothing);

@@ -22,6 +22,7 @@ playing()
     {
         { "",  "Play" },
         { "r", "Roll the dice, or land them" },
+        { "u", "Pause or resume the buddies' rolls" },
         { "",  "Bet" },
         { "p", "Pass Line" },
         { "c", "Come" },
@@ -44,10 +45,7 @@ looking()
         { "b",   "Betting" },
         { "v",   "View" },
         { "s",   "Stats" },
-        { "h",   "Help" },
-        { "",    "Windows" },
-        { "Esc", "Close the one in front" },
-        { "t",   "Progressive Bets: payouts" }
+        { "h",   "Help" }
     };
     return lines;
 }
@@ -83,7 +81,7 @@ void
 HotKeys::draw(Canvas& canvas, const TableStyle& style)
 {
     drawLines(canvas, style, playing(), 24.0f);
-    drawLines(canvas, style, looking(), 370.0f);
+    drawLines(canvas, style, looking(), 500.0f);
     canvas.text("A bet key does the same as a click there: it bets your chips, or else the last fill.",
                 {24.0f, 352.0f}, {Face::Text, 18.0f, style.white, Align::Left});
 }

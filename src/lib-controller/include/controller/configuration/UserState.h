@@ -9,6 +9,7 @@
 #include <controller/configuration/AnimationSpeed.h>
 #include <controller/configuration/RollHistoryFormat.h>
 #include <filesystem>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -34,6 +35,7 @@ public:
     // Settings the person changed while playing. Absent if never changed.
     std::optional<AnimationSpeed> animationSpeed;
     std::optional<RollHistoryFormat> rollHistoryFormat;
+    std::map<std::string, std::string> buddyRolls;  // See BuddyRollSettings::words()
 
     /// @name Observers
     /// @{
@@ -66,6 +68,9 @@ last:
 settings:
   animationSpeed: fast
   rollHistoryFormat: 2
+  buddyRolls:
+    automation: true
+    rollDelay: 5.0
 @endcode
 
 The settings section is optional. A setting in it is only used when

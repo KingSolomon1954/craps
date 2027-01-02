@@ -7,6 +7,7 @@
 #pragma once
 
 #include <controller/configuration/BuddyFollow.h>
+#include <controller/configuration/BuddyRollSettings.h>
 #include <controller/configuration/AnimationSpeed.h>
 #include <controller/configuration/RollHistoryFormat.h>
 #include <controller/core/BetFlags.h>
@@ -258,6 +259,7 @@ struct ShownTable
     std::vector<ShownCandidate> seated;     ///< The buddies at the table
     std::vector<ShownPlace>     tables;     ///< All of them
     Ctrl::BuddyFollow           buddyFollow = Ctrl::BuddyFollow::Follow;
+    Ctrl::BuddyRollSettings     buddyRolls; ///< Whether and when they roll by themselves
     std::vector<std::string>    takenNames; ///< Of everybody but the user
     bool                     canUndo = false;  ///< The user, a bet since the roll
     Ctrl::RollHistoryFormat  rollFormat = Ctrl::RollHistoryFormat::Spaced;
@@ -279,7 +281,7 @@ const ShownOffer*  findOffer(const ShownTable& table, const BetPlace& place);
 const ShownLadder* findLadder(const ShownTable& table, const BetPlace& place);
 
 /// Copies a table. Only for the event thread, where nothing else changes it.
-/// rollFormat, animationSpeed, offers, quickBets, autoOdds, canUndo and who can come need more
+/// rollFormat, animationSpeed, buddyRolls, offers, quickBets, autoOdds, canUndo and who can come need more
 /// than the table, and are left to the caller.
 ShownTable copyTable(const Craps::CrapsTable& table, const std::string& userId);
 

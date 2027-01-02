@@ -363,9 +363,9 @@ HelpPages::drawWorthKnowing(Canvas& canvas, const TableStyle& style)
           "Bets on streaks, made for this game. They have a window of their own in "
           "the View menu, where you bet them and watch them grow." },
         { "Buddies",
-          "Buddies are players who bet by themselves, each in their own way. Choose Buddies in "
-          "the Game menu to let one join or leave the table. When a buddy has the dice, you "
-          "roll for them." },
+          "Buddies are players who bet by themselves. Choose Buddies in the Game menu to seat "
+          "them. When one has the dice, you roll. Or turn on Buddy Rolls there: then ROLL DICE "
+          "counts down, and they roll." },
         { "More Than One You",
           "Choose Players in the Game menu to create more players and to switch between them. "
           "Each has their own bank, statistics, QuickBets and AutoOdds." },

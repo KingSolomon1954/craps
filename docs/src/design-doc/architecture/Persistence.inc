@@ -27,8 +27,8 @@ user's directories. There is no database. The directories are described in
        descriptions, and say which players are buddies.
    * - ``state.yaml``
      - ``GameMain``, ``UserState``
-     - The table and players in use at quit, and the animation speed and
-       roll history format, so the next start can resume.
+     - The table and players in use at quit, and the animation speed,
+       roll history format and buddy roll settings, so the next start can resume.
    * - ``config.yaml``
      - The user
      - Preferences edited by hand. The game never rewrites it.

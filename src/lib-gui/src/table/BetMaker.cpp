@@ -121,6 +121,7 @@ BetMaker::press(const ShownTable& table, sf::Vector2f point)
     }
     if (strip_.press(point, style_))    return {};
     if (rollButton().contains(point))   return roll();
+    if (canPauseBuddies(table) && pauseButton().contains(point)) return pauseOrGoOn();
     if (tipsSwitch().contains(point))
     {
         tips_ = !tips_;
@@ -142,8 +143,18 @@ TableAction
 BetMaker::roll()
 {
     if (rolled_ && rolled_->getElapsedTime() < sf::milliseconds(400)) return {};
+    if (countdown_.isOn() && !countdown_.isPaused() && countdown_.seconds() < 0.15f) return {};
     rolled_.emplace();
     return {TableAction::What::Roll};
+}
+
+//----------------------------------------------------------------
+
+TableAction
+BetMaker::pauseOrGoOn()
+{
+    paused_ = !paused_;
+    return {.what = TableAction::What::PauseBuddyRolls, .pause = paused_};
 }
 
 //----------------------------------------------------------------
@@ -310,6 +321,13 @@ BetMaker::key(const ShownTable& table, char key)
     switch (key)
     {
         case 'r': return roll();
+        case 'u':
+            if (const std::string why = whyNoPause(table); !why.empty())
+            {
+                tell({why, false});
+                return {};
+            }
+            return pauseOrGoOn();
         case 'p': return betByKey(table, BetName::PassLine);
         case 'c': return betByKey(table, BetName::Come);
         case 'd': return betByKey(table, BetName::DontPass);
@@ -396,6 +414,7 @@ BetMaker::chosen(const ShownTable& table, const TopMenu::Choice& choice)
         case Does::OnlyMyBets:   focusOn(table.userId); break;
         case Does::AllBets:      focusOn(""); break;
         case Does::BetTips:      tips_ = !tips_; break;
+        case Does::PauseBuddies: return pauseOrGoOn();
     }
     if (choice.diceStay) dice_.setStay(*choice.diceStay);
     if (choice.action.what == TableAction::What::ApplyQuickBet && !focus_.empty())
@@ -435,6 +454,7 @@ BetMaker::marks() const
             .deepRolls    = deepRollsWindow().isOpen(),
             .hotKeys      = hotKeysWindow().isOpen(),
             .betTips      = tips_,
+            .paused       = paused_,
             .diceStay     = dice_.stay()};
 }
 
@@ -668,7 +688,23 @@ BetMaker::drawTable(Canvas& canvas, const ShownTable& table) const
     const auto mouse   = covered ? std::nullopt : mouse_;
     strip_.draw(canvas, style_, mouse, table.canUndo, flashing());
     topMenu_.drawNames(canvas, style_, menuOpen() && !topMenu_.isOpen() ? std::nullopt : mouse);
-    drawRollButton(canvas, style_, mouse && rollButton().contains(*mouse));
+    RollFace face{.rolling = dice_.inAir()};
+    const auto shooter = std::ranges::find_if(table.seats, [](const auto& seat)
+    {
+        return seat && seat->isShooter;
+    });
+    if (countdown_.isOn() && shooter != table.seats.end())
+    {
+        face.who     = (*shooter)->name;
+        face.seconds = countdown_.seconds();
+        face.part    = countdown_.part();
+        face.paused  = countdown_.isPaused();
+    }
+    drawRollButton(canvas, style_, face, mouse && rollButton().contains(*mouse));
+    if (canPauseBuddies(table))
+    {
+        drawPauseButton(canvas, style_, paused_, mouse && pauseButton().contains(*mouse));
+    }
     drawFocusButton(canvas, style_, table, mouse && !menuOpen() && focusButton().contains(*mouse));
     drawTipsSwitch(canvas, style_, tips_, mouse && tipsSwitch().contains(*mouse));
 

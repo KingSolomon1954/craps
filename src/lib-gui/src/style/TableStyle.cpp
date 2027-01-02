@@ -41,6 +41,7 @@ TableStyle::royalBlue()
         .off        = {rgb(0x6f7fb8)},
         .hot        = {rgb(0x6b92ff), rgb(0x3f66dc)},
         .roll       = {rgb(0xc22a42), rgb(0x7d0c1b)},
+        .rollDim    = {rgb(0x54202e), rgb(0x361019)},
         .rollHot    = {rgb(0xe8485f), rgb(0xa81a2c)},
         .windowTitle = {rgb(0xc22a55), rgb(0x5e0a22)},
         .betBox     = {rgb(0x2447b8), rgb(0x16307f)},

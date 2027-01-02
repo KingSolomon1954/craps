@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <gui/core/DesktopWindow.h>
+#include <gui/core/Requests.h>
 #include <gui/core/ScreenFit.h>
 #include <gui/draw/Backdrop.h>
 #include <gui/table/TableLayout.h>
@@ -96,7 +97,12 @@ DesktopWindow::update(const std::function<void(const sf::Event&)>& handle,
         if (!event) break;
         stale_ = true;
         if (event->is<sf::Event::Closed>()) close();
-        else handle(*event);
+        else
+        {
+            if (event->is<sf::Event::KeyPressed>() || event->is<sf::Event::MouseMoved>() ||
+                event->is<sf::Event::MouseButtonPressed>()) userActive();
+            handle(*event);
+        }
     }
     if (!window_.isOpen()) return;
     if (!stale_ && drawn_.getElapsedTime() <= sf::milliseconds(250)) return;

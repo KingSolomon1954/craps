@@ -23,6 +23,7 @@ add_executable(gui-ut
     HelpTest.cpp
     OffersTest.cpp
     RequestsTest.cpp
+    RollCountdownTest.cpp
     RollMenuTest.cpp
     ProgressiveLayoutTest.cpp
     ProgressivePayoutsTest.cpp

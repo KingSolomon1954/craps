@@ -279,6 +279,16 @@ StartChoices::apply(const Gen::MultiLayerConfig& multiConfig,
         }
     }
 
+    // Buddy rolls: the same rule for each of the values
+    if (r.last)
+    {
+        for (const auto& [name, text] : r.last->buddyRolls)
+        {
+            cfg.set(K::KeyBuddiesRemembered + name, text);
+            if (!cfg.get(K::KeyBuddies + name)) cfg.set(K::KeyBuddies + name, text);
+        }
+    }
+
     cfg.set(K::KeyTableStart,        res.table);
     cfg.set(K::KeyTableUserIsPlayer, res.userPlayer);
 

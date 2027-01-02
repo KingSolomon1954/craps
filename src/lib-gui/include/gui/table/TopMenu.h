@@ -31,6 +31,7 @@ public:
     {
         Nothing, Progressive, DeepRolls, ShooterHands, DiceStats,
         TableStatistics, PlayerStatistics, OnlyMyBets, AllBets, BetTips, HotKeys,
+        PauseBuddies,
         QuickStart, BasicRules, UserGuide, About
     };
 
@@ -41,6 +42,7 @@ public:
         bool deepRolls    = false;
         bool hotKeys      = false;
         bool betTips      = false;
+        bool paused       = false;   ///< The user paused the buddies
         float diceStay    = 0.0f;    ///< In seconds
     };
 
