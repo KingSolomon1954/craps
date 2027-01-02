@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <gui/animation/DiceShow.h>
 #include <gui/windows/FloatingWindow.h>
 #include <filesystem>
 #include <optional>
@@ -24,9 +25,11 @@ struct GuiMemory
     static constexpr auto fileName = "gui-state.yaml";
 
     bool                       betTips = true;
+    float                      diceStay = DiceShow::usualStay;  ///< In seconds, after landing
     std::optional<WindowPlace> progressive;   ///< Nothing when it was never kept
     std::optional<WindowPlace> deepRolls;     ///< The same
     std::optional<WindowPlace> hotKeys;
+    std::optional<WindowPlace> dice{};
     std::optional<DesktopPlace> statistics{};
     std::optional<DesktopPlace> help{};
 
@@ -43,10 +46,12 @@ struct GuiMemory
 @code
 settings:
   betTips: true
+  diceStay: 2        # Seconds the dice window stays after the dice land
 windows:
   progressive:  { x: 236, y: 100, scale: 1 }
   deepRolls:    { x: 588, y: 120, scale: 1 }
   hotKeys:      { x: 580, y: 300, scale: 1 }
+  dice:         { x: 450, y: 180, scale: 1 }
   statistics:   { x: 1400, y: 90, width: 1280, height: 720 }   # Pixels
   help:         { x: 1400, y: 90, width: 1280, height: 720 }
 @endcode

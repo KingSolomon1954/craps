@@ -21,7 +21,7 @@ playing()
     static const std::vector<Line> lines
     {
         { "",  "Play" },
-        { "r", "Roll the dice" },
+        { "r", "Roll the dice, or land them" },
         { "",  "Bet" },
         { "p", "Pass Line" },
         { "c", "Come" },

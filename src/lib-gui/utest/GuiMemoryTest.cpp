@@ -47,12 +47,13 @@ TEST_CASE("GuiMemory:the next game has the window's place and the check box back
     CHECK(first.tipsOn());
     CHECK_FALSE(first.progressiveWindow().isOpen());
 
-    first.recall({.betTips = false, .progressive = Gui::WindowPlace{{30.0f, 40.5f}, 0.75f},
+    first.recall({.betTips = false, .diceStay = 3.5f, .progressive = Gui::WindowPlace{{30.0f, 40.5f}, 0.75f},
                   .deepRolls = Gui::WindowPlace{{70.0f, 80.0f}, 1.25f}});
     first.memory().save(folder.dir);
     Gui::BetMaker second(Gui::TableStyle::royalBlue());
     second.recall(GuiMemory::load(folder.dir));
     CHECK_FALSE(second.tipsOn());
+    CHECK(second.memory().diceStay == 3.5f);
     const Gui::WindowPlace& place = second.progressiveWindow().place();
     CHECK(place.corner == sf::Vector2f{30.0f, 40.5f});
     CHECK(place.scale  == 0.75f);
@@ -72,6 +73,10 @@ TEST_CASE("GuiMemory:a file that makes no sense is no file")
     CHECK(folder.with("").betTips);
     CHECK(folder.with("formatVersion: 99\nsettings: {betTips: false}\n").betTips);
     CHECK(folder.with("settings: {betTips: maybe}\n").betTips);
+    CHECK(folder.with("settings: {betTips: true}\n").diceStay    == 2.0f);   // An older file
+    CHECK(folder.with("settings: {diceStay: long}\n").diceStay   == 2.0f);
+    CHECK(folder.with("settings: {diceStay: .nan}\n").diceStay   == 2.0f);
+    CHECK(folder.with("settings: {diceStay: 2.5}\n").diceStay    == 2.5f);
 
     const GuiMemory part = folder.with("settings: {betTips: false}\n"
         "windows: {progressive: {x: .nan, y: 1, scale: 1}}\n");

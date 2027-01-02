@@ -58,6 +58,16 @@ WindowStack::toggle(std::size_t which)
 //----------------------------------------------------------------
 
 void
+WindowStack::open(std::size_t which, const std::string& title)
+{
+    if (!windows_[which].isOpen()) windows_[which].open();    // Or the user is moving it
+    windows_[which].rename(title);
+    raise(which);
+}
+
+//----------------------------------------------------------------
+
+void
 WindowStack::closeFront()
 {
     if (const auto which = front()) windows_[*which].close();

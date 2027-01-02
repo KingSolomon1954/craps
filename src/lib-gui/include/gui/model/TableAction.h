@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <controller/configuration/AnimationSpeed.h>
 #include <controller/core/BetFlags.h>
 #include <craps/EnumBetName.h>
 #include <gui/model/ShownTable.h>
@@ -79,6 +80,7 @@ struct TableAction
         Nothing, Bet, RemoveBet, TakeDownAll, SetFlags, SetAutoOdds, SwitchAutoOdds,
         PresetAutoOdds, ClearAutoOdds, SaveQuickBet, ApplyQuickBet,
         RenameQuickBet, DeleteQuickBet, SetQuickBetAmount, RemoveFromQuickBet, SetRollFormat,
+        SetAnimationSpeed,
         SwitchPlayer, RenamePlayer, CreatePlayer, DeletePlayer, BuddyJoins, BuddyLeaves,
         BuddyPlays, BuddyWatches, SwitchTable, SetBuddyFollow, Undo, Roll,
         Quit
@@ -90,6 +92,7 @@ struct TableAction
     AutoOddsOrder autoOdds{};   ///< For SetAutoOdds
     QuickBetOrder quickBet{};   ///< For what is about a QuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
+    Ctrl::AnimationSpeed animationSpeed = Ctrl::AnimationSpeed::Normal;
     PlayerOrder player{};       ///< For what is about a player
     TableOrder  table{};        ///< For what is about going to another table
 };

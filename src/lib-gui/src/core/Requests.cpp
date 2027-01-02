@@ -209,6 +209,13 @@ Gui::sendRequest(const TableAction& action, const std::string& userId)
             Gen::EventManager::instance().publish(request);
             return;
         }
+        case TableAction::What::SetAnimationSpeed:
+        {
+            Ctrl::ReqSetAnimationSpeed request;
+            request.speed = action.animationSpeed;
+            Gen::EventManager::instance().publish(request);
+            return;
+        }
         case TableAction::What::SwitchPlayer:
         {
             Ctrl::ReqSwitchPlayer request;

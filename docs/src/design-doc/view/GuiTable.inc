@@ -212,7 +212,8 @@ Windows over the Table
   (``Gui::WindowStack``). Escape closes the one in front.
 * The game remembers where each window was and its size. It does not remember
   whether it was open: a game is a new session and starts with only the table.
-  ``GuiMemory`` keeps this, with the check box for the betting tips, in
+  ``GuiMemory`` keeps this, with the check box for the betting tips and how long the dice
+  window stays (``diceStay``, in seconds), in
   ``gui-state.yaml`` in the user's state directory. It is written when the game
   ends and is always safe to delete.
 * When the progressive window is made smaller its contents shrink with it, down
@@ -242,7 +243,8 @@ The names at the left of the top bar open their menus (``Gui::TopMenu``) with a 
 with their first letter in lower case. With one open, the mouse over another name
 opens that one.
 
-* *Game* has *Roll Dice*, the format of the roll history and *Quit*. It is the
+* *Game* has *Roll Dice*, the format of the roll history, the animation speed,
+  how long the dice window stays and *Quit*. It is the
   console's Control and Configure in one, because there is little in each. *Hot Keys*
   opens a window over the table with the keys below. It stays until the user closes it.
   The menu also has:
