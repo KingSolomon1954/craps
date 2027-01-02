@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <map>
 #include <string>
 
 namespace Ctrl {
@@ -30,6 +31,12 @@ struct BuddyRollSettings
     /// Which of the values are out of range, as sentences, one per value.
     /// Leaves the values as they are.
     std::string problems() const;
+
+    /// The values by their names in config.yaml, without "buddies."
+    std::map<std::string, std::string> words() const;
+
+    /// True when a value with that name can be this text
+    static bool isUsable(const std::string& name, const std::string& text);
 
     /// Replaces each out-of-range value by its default
     void fixRanges();

@@ -6,11 +6,13 @@
 
 #pragma once
 
+#include <controller/core/GameEvents.h>
 #include <gui/model/Notice.h>
 #include <gui/model/ShownTable.h>
 #include <functional>
 #include <memory>
 #include <optional>
+#include <vector>
 
 namespace Gui {
 
@@ -33,6 +35,7 @@ public:
     /// @{
     std::optional<ShownTable> take();
     std::optional<Notice>     takeNotice();
+    std::vector<Ctrl::UslAutoRollTimer> takeTimer();   ///< What the countdown did, in order
     void copyAgain();             ///< Something else is to be in the copy
     /// @}
 

@@ -240,6 +240,7 @@ GameMain::gatherUserState() const
     }
     state.animationSpeed = Gbl::pConfigMgr->animationSpeedToRemember();
     state.rollHistoryFormat = Gbl::pConfigMgr->rollHistoryFormatToRemember();
+    state.buddyRolls = Gbl::pConfigMgr->buddyRollsToRemember();
     return state;
 }
 

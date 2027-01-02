@@ -8,6 +8,7 @@
 
 #include <gui/draw/Canvas.h>
 #include <gui/model/Notice.h>
+#include <gui/model/RollCountdown.h>
 #include <gui/model/ShownTable.h>
 #include <gui/model/TableAction.h>
 #include <gui/style/TableStyle.h>
@@ -51,6 +52,7 @@ public:
     TableAction key(const ShownTable& table, char key);
     TableAction closeGame();         ///< Asks first, but not a second time
     void tell(const Notice& notice);
+    void hear(const Ctrl::UslAutoRollTimer& news) { countdown_.hear(news); }
     void recall(const GuiMemory& memory);
     void setPixels(float scale);     ///< For one design unit
     bool holdRoll(const ShownTable& shown, ShownTable& newer);   ///< See DiceShow::hold()
@@ -77,6 +79,7 @@ public:
     const FloatingWindow& deepRollsWindow()   const { return windows_.at(deepRolls); }
     const FloatingWindow& diceWindow()        const { return windows_.at(diceRoll); }
     bool diceInAir() const { return dice_.inAir(); }
+    const RollCountdown& countdown() const { return countdown_; }
     const FloatingWindow& hotKeysWindow()      const { return windows_.at(hotKeys); }
     GuiMemory memory() const;
     bool onPayouts() const { return payouts_; }
@@ -104,6 +107,8 @@ private:
     TopMenu     topMenu_;
     WindowStack windows_;
     DiceShow    dice_;
+    RollCountdown countdown_;            ///< Until a buddy rolls
+    bool        paused_ = false;         ///< By the user. An open menu is not that.
     std::optional<sf::Clock> rolled_;    ///< Asked for a roll that is not there yet
     std::optional<sf::Vector2f> mouse_;  ///< Nothing when outside the window
     std::optional<Notice> notice_;
@@ -121,6 +126,7 @@ private:
 
     bool flashing() const;
     TableAction roll();
+    TableAction pauseOrGoOn();
     void pressInAir(sf::Vector2f point);
     bool onProgressive(sf::Vector2f point) const { return windows_.under(point) == progressive; }
     void toggleProgressive();
@@ -198,7 +204,10 @@ private:
     copy comes back from takeLanded() when the dice lie still. Until then any click or key
     only makes them land, because a bet would be about a table that is no longer so.
     Only the dice window can be moved.
-@li The second click of a double click does not roll again.
+@li The second click of a double click does not roll again. Nor does a click when the
+    countdown is about to end, because the buddy's own roll is as good as on its way.
+@li While a buddy rolls by themselves the roll button shows the countdown, which hear() is
+    for. The button beside it pauses it, and is there when buddies roll by themselves.
 @li The chips are cleared after each roll, and at another table, so that
     a click then bets the last fill.
 

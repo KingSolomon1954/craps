@@ -33,6 +33,7 @@ add_library(gui STATIC
     src/menus/Menu.cpp
     src/model/Hands.cpp
     src/model/Offers.cpp
+    src/model/RollCountdown.cpp
     src/model/Roster.cpp
     src/model/ShownDice.cpp
     src/model/ShownRepeats.cpp

@@ -86,6 +86,7 @@ GuiThread::start()
         copy.canUndo    = Ctrl::UndoManager::instance().canUndo(user);
         copy.rollFormat = Ctrl::CrapsReaders::readRollHistoryFormat();
         copy.animationSpeed = Ctrl::CrapsReaders::readAnimationSpeed();
+        copy.buddyRolls = Ctrl::CrapsReaders::readBuddyRollSettings();
         copy.stats      = stats_.copy();
         return copy;
     });
@@ -178,6 +179,8 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         };
         while (const std::optional event = window.pollEvent())
         {
+            if (event->is<sf::Event::KeyPressed>() || event->is<sf::Event::MouseMoved>() ||
+                event->is<sf::Event::MouseButtonPressed>()) userActive();
             if (event->is<sf::Event::Closed>())
             {
                 carryOut(betMaker.closeGame());
@@ -225,6 +228,8 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         if (!newer) newer = betMaker.takeLanded();
         if (newer)
         {
+            // A buddy's wait begins when the result is seen, and at the start of the game
+            if (shown.name.empty() || newer->rolls != shown.rolls) readyForRoll();
             betMaker.tableChanged(shown, *newer);
             shown = std::move(*newer);
             backdrop.expire();
@@ -253,6 +258,7 @@ GuiThread::run(std::promise<void>& opened, const Dirs& dirs)
         {
             if (const auto notice = watcher_.takeNotice()) betMaker.tell(*notice);
         }
+        for (const auto& news : watcher_.takeTimer()) betMaker.hear(news);
         if (betMaker.menuOpen() != held)
         {
             held = !held;

@@ -128,19 +128,28 @@ ConfigManager::setBuddyRollSettings(const BuddyRollSettings& in)
     BuddyRollSettings s = in;
     s.fixRanges();
 
-    auto text = [](double v)
+    // Only what changed, so that what config.yaml says is not remembered
+    const auto before = buddyRollSettings().words();
+    for (const auto& [name, value] : s.words())
     {
-        std::string t = std::to_string(v);
-        while (t.size() > 1 && t.back() == '0') t.pop_back();
-        if (t.back() == '.') t.push_back('0');
-        return t;
-    };
+        if (before.at(name) != value) set(LayerNameSession, KeyBuddies + name, value);
+    }
+}
 
-    set(LayerNameSession, KeyBuddiesAutomation,  s.automation ? "true" : "false");
-    set(LayerNameSession, KeyBuddiesIdleStop,    s.idleStop   ? "true" : "false");
-    set(LayerNameSession, KeyBuddiesRollDelay,   text(s.rollDelay));
-    set(LayerNameSession, KeyBuddiesRollJitter,  text(s.rollJitter));
-    set(LayerNameSession, KeyBuddiesIdleMinutes, text(s.idleMinutes));
+//----------------------------------------------------------------
+
+std::map<std::string, std::string>
+ConfigManager::buddyRollsToRemember() const
+{
+    std::map<std::string, std::string> all;
+    auto& session = const_cast<ConfigManager*>(this)->getLayer(LayerNameSession);
+    for (const auto& [name, unused] : BuddyRollSettings{}.words())
+    {
+        auto value = session.get(KeyBuddies + name);              // Changed in this game,
+        if (!value) value = getString(KeyBuddiesRemembered + name);   // or in one before
+        if (value)  all[name] = *value;
+    }
+    return all;
 }
 
 //----------------------------------------------------------------

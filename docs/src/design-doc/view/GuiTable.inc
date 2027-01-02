@@ -55,16 +55,24 @@ Rolling and the Countdown
    point, and the title of the progressive strip with the mouse over it
 
 * When a buddy has the dice and rolls automatically, the countdown is on the
-  roll button: who rolls, the seconds left, and a bar that runs down. The user
-  can still click it to roll at once.
+  roll button: who rolls, the seconds left, and its red, which runs down. The user
+  can still click it to roll at once. The Controller has the timer, and
+  ``Gui::RollCountdown`` counts along between its events.
 * The button beside it pauses the countdown and starts it again, the same as
   Pause and Resume on the console's Control menu. While paused the seconds and
-  the bar stand still and the button says so.
+  the red stand still and the button says so. It is there when buddies roll by themselves
+  and one is at the table, also while the user has the dice. The *Game* menu and
+  the u key do the same.
 * The countdown also pauses while a menu or a window that needs an answer is
-  open. The messages and progressive windows do not pause it, because
+  open. The progressive and statistics windows do not pause it, because
   play goes on behind them. They do not need to: what they show is held until
   the dice land, see `Keeping the Result Secret`_.
-* While the dice are in the air the button is dimmed and does nothing.
+* The wait begins when the dice have landed and the table shows the result. The window then
+  sends ``ReqReadyForRoll``, as it does at the start of the game.
+* A click when the count is about to end does nothing, or the dice would roll twice.
+* A key, a click or a move of the mouse in any of the game's windows counts as input for the
+  idle stop.
+* While the dice are in the air the button is dimmed. A click lands them, as anywhere else.
 * The roll number counts the rolls of the session, as on the console.
 * The r key rolls the dice too.
 * With no point the point area says COME OUT, and the marker is turned to OFF
@@ -254,6 +262,9 @@ opens that one.
     them. The user does not become the new player; that takes a switch.
   - *Buddies* lists all of them, those at the table first (``Gui::BuddyPages``). Each can
     join or leave the table, and bet or only watch. The pages stay open, to seat several.
+    *Buddy Rolls* is there too: whether they roll by themselves, how long they wait, and
+    when they stop because nobody is there. The next
+    game has them too, unless ``config.yaml`` says otherwise.
   - *Switch Table* lists the tables (``Gui::TablePages``), and has a page for what the
     buddies do then: come along, leave the game, or ask each time.
 
@@ -295,6 +306,8 @@ These keys work without a menu:
      - Does
    * - r
      - Rolls the dice
+   * - u
+     - Pauses the buddies' own rolls, or lets them go on
    * - p
      - Bets on Pass Line
    * - c

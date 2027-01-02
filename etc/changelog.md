@@ -12,12 +12,17 @@ the Unreleased text as its notes and leaves this file alone.
 ## Unreleased
 
 ### Changed
+- The game remembers your Buddy Rolls settings when you quit, such as whether
+  the buddies roll by themselves. Before, a change lasted for one game.
 - Updated the compiler and libraries the game is built with. No change to
   how it plays.
 - Clearer wording when a Come, Don't Come or Don't Pass bet is not allowed
   because of the point, also when it is part of a QuickBet.
 
 ### Fixed
+- In rare cases the game started without working timers, which the dice
+  animation and the countdown to a buddy's roll need, and it could hang when
+  you quit.
 - Undo after taking down odds now also puts back their flag, such as
   Not-Working. It was lost before.
 - Typing `max` as an AutoOdds setting now sets the most the table allows. It

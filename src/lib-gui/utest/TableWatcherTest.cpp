@@ -87,6 +87,17 @@ TEST_CASE("TableWatcher:gives the newest copy once, until it is stopped")
     waitForEvents();                             // It asks for the copy in turn
     CHECK(watcher.take());
 
+    Ctrl::UslAutoRollTimer timer;
+    timer.what = Ctrl::UslAutoRollTimer::What::Started;
+    Gen::EventManager::instance().publish(timer);
+    timer.what = Ctrl::UslAutoRollTimer::What::Paused;
+    Gen::EventManager::instance().publish(timer);
+    waitForEvents();
+    const auto both = watcher.takeTimer();
+    REQUIRE(both.size() == 2);
+    CHECK((both[1].what == Ctrl::UslAutoRollTimer::What::Paused));
+    CHECK(watcher.takeTimer().empty());
+
     Ctrl::RspMakeBet refused;
     refused.error.setDescription("Too late");
     Gen::EventManager::instance().publish(refused);

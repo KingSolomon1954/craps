@@ -62,7 +62,6 @@ private:
     void timerThread();
     bool hasActiveTimer() const;
 
-    std::thread thread_;
     std::mutex mutex_;
     std::condition_variable cv_;
 
@@ -70,6 +69,9 @@ private:
 
     TimerId nextId_ = 0;
     bool running_ = false;
+
+    // Last, because it starts at once and uses all of the above
+    std::thread thread_;
 };
 
 /*-----------------------------------------------------------*//**

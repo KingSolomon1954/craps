@@ -200,25 +200,26 @@ TimerManager::timerThread()
 
     while (running_)
     {
-        // Find the earliest active timer.
-        auto nextTimer = timers_.end();
+        // Find the earliest active timer. A pointer, because an iterator
+        // does not survive a timer created during the wait.
+        TimerEntry* nextTimer = nullptr;
 
-        for (auto it = timers_.begin(); it != timers_.end(); ++it)
+        for (auto& [id, entry] : timers_)
         {
-            if (!it->second.active)
+            if (!entry.active)
             {
                 continue;
             }
 
-            if (nextTimer == timers_.end() ||
-                it->second.expiresAt < nextTimer->second.expiresAt)
+            if (nextTimer == nullptr ||
+                entry.expiresAt < nextTimer->expiresAt)
             {
-                nextTimer = it;
+                nextTimer = &entry;
             }
         }
 
         // No active timers. Wait until something changes.
-        if (nextTimer == timers_.end())
+        if (nextTimer == nullptr)
         {
             cv_.wait(lock, [this]
             {
@@ -228,7 +229,7 @@ TimerManager::timerThread()
             continue;
         }
 
-        const auto expiresAt = nextTimer->second.expiresAt;
+        const auto expiresAt = nextTimer->expiresAt;
 
         // Wait until this timer expires, or until another
         // operation changes the timer set.
@@ -244,13 +245,13 @@ TimerManager::timerThread()
 
             // Re-check because the timer may have been
             // cancelled or restarted while we were waiting.
-            if (!nextTimer->second.active ||
-                nextTimer->second.expiresAt > now)
+            if (!nextTimer->active ||
+                nextTimer->expiresAt > now)
             {
                 continue;
             }
 
-            auto& entry = nextTimer->second;
+            auto& entry = *nextTimer;
 
             TimerCallback callback = entry.callback;
 

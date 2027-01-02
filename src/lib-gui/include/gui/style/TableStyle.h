@@ -42,6 +42,7 @@ struct TableStyle
     Gradient  off;         ///< A button that does nothing now
     Gradient  hot;         ///< A button under the mouse
     Gradient  roll;        ///< The button that rolls the dice
+    Gradient  rollDim;     ///< In the air, or the part of a wait that is over
     Gradient  rollHot;     ///< The same, under the mouse
     Gradient  windowTitle; ///< Only for windows
     Gradient  betBox;      ///< Of a progressive bet: takes the bet,

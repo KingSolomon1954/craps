@@ -371,8 +371,9 @@ The Configure menu's *Buddy Rolls* entry (``BuddyRollsOperation``) changes the
 five settings while playing. It loops over a pick list, sends
 ``ReqSetBuddyRollSettings``, and ``ConfigManager`` puts the values in the
 session layer, which wins over ``config.yaml``. ``AutoRoller`` throws away a
-count made from the old settings and starts one from the new. The values are
-not remembered in ``state.yaml``.
+count made from the old settings and starts one from the new. Each
+value that was changed is remembered in ``state.yaml`` at quit, and used in the
+next game unless ``config.yaml`` states it.
 
 The Control menu's *Buddies* entry lists the buddies at the table and
 switches each between **Playing** and **Watching**

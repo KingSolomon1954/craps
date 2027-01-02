@@ -684,10 +684,12 @@
 <rect x="1551" y="1016" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
 <rect x="1565" y="1016" width="8" height="28" rx="2" fill="url(#gold)" stroke="none" stroke-width="2" />
 <rect x="1602" y="989" width="300" height="82" rx="16" fill="url(#red)" stroke="url(#gold)" stroke-width="5" />
-<text x="1752" y="1022" font-size="28" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
-<text x="1752" y="1046" font-size="18" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola rolls in 6</text>
-<rect x="1622" y="1054" width="260" height="8" rx="4" fill="#3d0a1a" stroke="none" stroke-width="2" />
-<rect x="1622" y="1054" width="156.0" height="8" rx="4" fill="url(#gold)" stroke="none" stroke-width="2" />
+<rect x="1602" y="989" width="300" height="82" rx="16" fill="#451823" stroke="none" stroke-width="2" />
+<rect x="1602" y="989" width="180.0" height="82" rx="16" fill="url(#red)" stroke="none" stroke-width="2" />
+<rect x="1752" y="989" width="30.0" height="82" rx="0" fill="url(#red)" stroke="none" stroke-width="2" />
+<rect x="1602" y="989" width="300" height="82" rx="16" fill="none" stroke="url(#gold)" stroke-width="5" />
+<text x="1752" y="1031" font-size="32" fill="url(#gold)" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">ROLL DICE</text>
+<text x="1752" y="1057" font-size="20" fill="#ffffff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">Lola in 6 s</text>
 <rect x="16" y="992" width="640" height="96" rx="12" fill="#000" stroke="none" stroke-width="2" opacity="0.45"/>
 <rect x="8" y="982" width="640" height="96" rx="12" fill="url(#dark)" stroke="url(#gold)" stroke-width="4" />
 <path d="M10 1022 v-26 a12 12 0 0 1 12 -12 h612 a12 12 0 0 1 12 12 v26 z" fill="url(#red)"/>

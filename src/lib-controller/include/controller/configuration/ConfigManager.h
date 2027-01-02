@@ -10,6 +10,7 @@
 #include <controller/automation/AutoRollClock.h>
 #include <controller/configuration/RollHistoryFormat.h>
 #include <gen/MultiLayerConfig.h>
+#include <map>
 #include <optional>
 #include <string>
 
@@ -57,6 +58,8 @@ public:
     /// What state.yaml should remember: this game's choice if there
     /// was one, otherwise what the last game remembered.
     std::optional<AnimationSpeed> animationSpeedToRemember() const;
+    /// The same for the buddy rolls, only the values that were ever changed
+    std::map<std::string, std::string> buddyRollsToRemember() const;
     /// @}
 
 public:
@@ -105,6 +108,8 @@ public:
     static constexpr auto KeyRollHistoryFormatRemembered = "rollHistory.remembered";
 
     // Buddies rolling the dice for themselves
+    static inline const std::string KeyBuddies           = "buddies.";
+    static inline const std::string KeyBuddiesRemembered = "buddiesRemembered.";
     static constexpr auto KeyBuddiesAutomation  = "buddies.automation";
     static constexpr auto KeyBuddiesRollDelay   = "buddies.rollDelay";
     static constexpr auto KeyBuddiesRollJitter  = "buddies.rollJitter";

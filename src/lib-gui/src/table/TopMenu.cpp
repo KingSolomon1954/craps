@@ -45,6 +45,7 @@ constexpr char formatKey    = 'f';
 constexpr char keysKey      = 'k';
 constexpr char animationKey = 'a';
 constexpr char stayKey      = 'd';
+constexpr char pauseKey     = 'u';
 constexpr char quitKey      = 'q';
 constexpr char yesKey       = 'y';
 // Betting
@@ -370,6 +371,8 @@ TopMenu::menu(const ShownTable& table, const Marks& marks) const
                 { rollKey,    "Roll Dice" },
                 { playersKey, "Players..." },
                 { buddiesKey, "Buddies..." },
+                { pauseKey,   marks.paused ? "Resume Buddy Rolls" : "Pause Buddy Rolls",
+                  whyNoPause(table) },
                 { tableKey,   "Switch Table..." },
                 { formatKey,  "Format Roll History..." },
                 { animationKey, "Animation Speed..." },
@@ -702,7 +705,8 @@ TopMenu::chooseMain(char key)
     switch (name)
     {
         case Name::Game:
-            if (key == keysKey) return {.does = Does::HotKeys};
+            if (key == keysKey)  return {.does = Does::HotKeys};
+            if (key == pauseKey) return {.does = Does::PauseBuddies};
             return {.action = {.what = What::Roll}};
         case Name::Betting: return {.action = {.what = What::Undo}};
         case Name::Stats:

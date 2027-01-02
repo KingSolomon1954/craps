@@ -82,7 +82,8 @@ struct TableAction
         RenameQuickBet, DeleteQuickBet, SetQuickBetAmount, RemoveFromQuickBet, SetRollFormat,
         SetAnimationSpeed,
         SwitchPlayer, RenamePlayer, CreatePlayer, DeletePlayer, BuddyJoins, BuddyLeaves,
-        BuddyPlays, BuddyWatches, SwitchTable, SetBuddyFollow, Undo, Roll,
+        BuddyPlays, BuddyWatches, SwitchTable, SetBuddyFollow, SetBuddyRolls, PauseBuddyRolls,
+        Undo, Roll,
         Quit
     };
 
@@ -93,6 +94,8 @@ struct TableAction
     QuickBetOrder quickBet{};   ///< For what is about a QuickBet
     Ctrl::RollHistoryFormat rollFormat = Ctrl::RollHistoryFormat::Spaced;
     Ctrl::AnimationSpeed animationSpeed = Ctrl::AnimationSpeed::Normal;
+    Ctrl::BuddyRollSettings buddyRolls{};   ///< For SetBuddyRolls
+    bool        pause = false;  ///< For PauseBuddyRolls, or else go on
     PlayerOrder player{};       ///< For what is about a player
     TableOrder  table{};        ///< For what is about going to another table
 };

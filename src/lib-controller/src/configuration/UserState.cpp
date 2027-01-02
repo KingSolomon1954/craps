@@ -5,6 +5,7 @@
 //----------------------------------------------------------------
 
 #include <controller/configuration/UserState.h>
+#include <controller/configuration/BuddyRollSettings.h>
 #include <controller/configuration/FormatVersion.h>
 #include <fstream>
 #include <stdexcept>
@@ -117,6 +118,18 @@ UserState::read(const fs::path& file, UserState& state, std::string& whyNot)
             catch (const std::exception&) {}
         }
 
+        if (settings && settings.IsMap() && settings["buddyRolls"] &&
+            settings["buddyRolls"].IsMap())
+        {
+            for (const auto& entry : settings["buddyRolls"])
+            {
+                if (!entry.first.IsScalar() || !entry.second.IsScalar()) continue;
+                const std::string name = entry.first.Scalar();
+                const std::string text = entry.second.Scalar();
+                if (BuddyRollSettings::isUsable(name, text)) s.buddyRolls[name] = text;
+            }
+        }
+
         state = std::move(s);
         return true;
     }
@@ -160,6 +173,11 @@ UserState::save(const fs::path& stateDir) const
     if (rollHistoryFormat)
     {
         root["settings"]["rollHistoryFormat"] = toString(*rollHistoryFormat);
+    }
+
+    for (const auto& [name, text] : buddyRolls)
+    {
+        root["settings"]["buddyRolls"][name] = text;
     }
 
     YAML::Emitter out;
